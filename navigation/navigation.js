@@ -146,6 +146,8 @@
                 closeHeaderMenu(true);
             }
         });
+        const closedPanels = doc.getElementById('closedPanels');
+        // Open panels keep their original positioning and keyboard order.
         const stuffPanel = doc.getElementById('myStuffPanel');
         const stuffToggle = doc.getElementById('myStuffToggle');
         const stuffName = doc.getElementById('myStuffName');
@@ -191,6 +193,7 @@
         function closeMyStuff(focus=false) {
             if (stuffPanel.hidden) return;
             stuffPanel.hidden = true;
+            closedPanels.append(stuffPanel);
             stuffToggle.setAttribute('aria-expanded','false');
             doc.getElementById('myStuffBackdrop').hidden = true;
             doc.body.classList.remove('my-stuff-open');
@@ -207,6 +210,7 @@
         stuffToggle.addEventListener('click',()=>{
             if(!stuffPanel.hidden){closeMyStuff(true);return;}
             closeCategories();closeHeaderMenu();
+            stuffToggle.parentElement.append(stuffPanel);
             stuffPanel.hidden=false;stuffToggle.setAttribute('aria-expanded','true');
             doc.getElementById('myStuffBackdrop').hidden=false;
             doc.body.classList.add('my-stuff-open');
@@ -305,7 +309,11 @@
         let suppressFocus = false, hoverBlockPoint = null, pendingMenuFocus = null;
         function closeCategories(focus=false) {
             win.clearTimeout(dismissTimer);
-            panel.hidden = true; pendingMenuFocus = null;
+            if (!panel.hidden) {
+                panel.hidden = true;
+                closedPanels.append(panel);
+            }
+            pendingMenuFocus = null;
             sportTabs.querySelectorAll('a').forEach(button => button.setAttribute('aria-expanded','false'));
             doc.getElementById('categoryToggle').setAttribute('aria-expanded','false');
             if (focus && opener?.isConnected) {
@@ -440,6 +448,7 @@
         }
         function openSportMenu(id,button) {
             win.clearTimeout(dismissTimer);
+            if (panel.hidden) region.append(panel);
             menuSport = id; opener = button; panel.hidden = false;
             sportTabs.querySelectorAll('a').forEach(node=>node.setAttribute('aria-expanded',String(node === button)));
             doc.getElementById('categoryToggle').setAttribute('aria-expanded',String(button.id === 'categoryToggle'));
@@ -485,7 +494,12 @@
             if (event.pointerType !== 'touch') dismissTimer = win.setTimeout(()=>closeCategories(),180);
         });
         doc.getElementById('categoryToggle').addEventListener('click',event=> {
-            if (!panel.hidden) closeCategories(); else openSportMenu(state(win.location.href,config).sport.id,event.currentTarget);
+            if (!panel.hidden) {
+                closeCategories(true);
+            } else {
+                openSportMenu(state(win.location.href,config).sport.id,event.currentTarget);
+                if (event.detail === 0) doc.getElementById('categoryClose').focus({preventScroll:true});
+            }
         });
         doc.getElementById('categoryClose').addEventListener('click',()=>closeCategories(true));
         doc.addEventListener('pointerdown',event=>{if(!event.target.closest('.browse-nav'))closeCategories();});

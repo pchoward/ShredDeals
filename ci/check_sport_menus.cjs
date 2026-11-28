@@ -63,6 +63,13 @@ const path=require('node:path');
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     results.push({sport,width,status:'pass'});
    }
+   const categoryToggle=page.locator('#categoryToggle');
+   await categoryToggle.focus();
+   await page.keyboard.press('Enter');
+   assert(await page.locator('#categoryClose').evaluate(node=>node===document.activeElement));
+   await page.keyboard.press('Escape');
+   assert.equal(await page.locator('#closedPanels > #categoryPanel[hidden]').count(),1);
+   assert(await categoryToggle.evaluate(node=>node===document.activeElement));
    // Focus opens without switching catalog, Escape returns focus without reopening.
    await page.locator('#shellSearch').focus();const prior=page.url();
    await page.locator('#sport-skate').focus();

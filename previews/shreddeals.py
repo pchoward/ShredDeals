@@ -64,7 +64,8 @@ def render_shell(config, asset_prefix=''):
     )).replace('__NOSCRIPT_LINKS__', ' · '.join(sport_link(*link, current) for link in links))
     if production:
         template = template.replace('<span class="preview-badge">Development prototype</span>', '')
-    template = template.replace('__TAGLINE__', f'<p class="site-tagline">{escape(TAGLINE)}</p>' if production else '')
+    template = template.replace('__TAGLINE__', f'<h1 class="site-tagline">{escape(TAGLINE)}</h1>' if production
+                                else '<h1 class="sr-only">ShredDeals</h1>')
     template = template.replace('__METADATA__', metadata() if production else '<title>ShredDeals development preview</title>')
     payload = json.dumps(config).replace('<', '\\u003c')
     return template.replace('__CONFIG__', payload)

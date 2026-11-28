@@ -164,7 +164,7 @@ main { flex:1; min-height:0; overflow:auto; }
 #catalogViewport { position:relative; flex:1; min-height:0; display:flex; }
 #skateFrame[data-loading] { opacity:0; pointer-events:none; }
 #catalogLoading { position:absolute; inset:0; overflow:hidden; padding:12px; background:var(--ground); }
-.loading-announcement { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+.sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
 .catalog-skeleton { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; }
 .catalog-skeleton span { height:300px; padding:12px; border:1px solid var(--line); border-radius:5px; background:var(--paper); }
 .catalog-skeleton span::before, .catalog-skeleton span::after {
@@ -242,5 +242,5 @@ main { flex:1; min-height:0; overflow:auto; }
  .top-row .shell-search-icon { display:none; }
 }
 
-.site-tagline { flex:none; margin:0; padding:2px 8px; text-align:center; color:var(--muted); font-size:11px; line-height:14px; }
+.site-tagline { flex:none; margin:0; padding:2px 8px; text-align:center; color:var(--muted); font-size:11px; font-weight:400; line-height:14px; }
 .no-script-links, #catalogUnavailable { margin:12px; font-size:13px; }
