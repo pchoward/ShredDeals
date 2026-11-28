@@ -3,6 +3,9 @@
 include:
   - ".well-known"
 exclude:
+  # Old design mockups ("Ski deals are coming soon"); kept in the repo, not
+  # published (owner, 2026-11-28: an outside review found stale text there).
+  - "design"
   - "catalog-search.js"
   - "test_catalog_search.py"
   - "explore"
