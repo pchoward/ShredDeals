@@ -413,8 +413,14 @@ class SkateShopProtection:
         if items is None:
             return None
         kept = []
+        from filters import percent_off_value
         for item in items:
             if multisport_part(item.get("name", "")) != "Protection":
+                continue
+            # Only confirmed markdowns: a skate shop's tile with no "was" price
+            # (2026-11-28, Tactics) isn't one.
+            percent = percent_off_value(item.get("price_new"), item.get("price_old"))
+            if percent is None or percent <= 0:
                 continue
             item = dict(item, part="Protection")
             for key in ("technical_offers", "technical_specs", "kind", "prot_type", "prot_sizes"):
