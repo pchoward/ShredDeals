@@ -43,6 +43,13 @@ class ProductionNavigationTests(unittest.TestCase):
             soup = BeautifulSoup(html, 'html.parser')
             url = 'https://shreddeals.com/' + page_path
             self.assertEqual(soup.title.string, title)
+            headings = soup.find_all('h1')
+            self.assertEqual(len(headings), 1)
+            if page_path:
+                self.assertEqual(headings[0].text, f'ShredDeals: {current} deals')
+                self.assertIn('sr-only', headings[0]['class'])
+            else:
+                self.assertEqual(headings[0], soup.select_one('main .site-tagline'))
             description = soup.select_one('meta[name="description"]')['content']
             self.assertTrue(description)
             for key, value in {
@@ -69,6 +76,16 @@ class ProductionNavigationTests(unittest.TestCase):
                 html = build_report_html({}, {}, sport=sport, generated_at='2026-10-31T10:00:00+00:00')
                 check_page(html, f'ShredDeals · {sport.label} deals', sport.page_path,
                            '.catalog-sport-links a', sport.label)
+
+    def test_closed_homepage_drawers_follow_the_catalog_in_source_order(self):
+        with tempfile.TemporaryDirectory() as directory:
+            html = publish(Path(directory)).read_text()
+            soup = BeautifulSoup(html, 'html.parser')
+            self.assertLess(html.index('id="sportTabs"'), html.index('Save current view'))
+            drawers = soup.select_one('main + #closedPanels')
+            self.assertIsNotNone(drawers)
+            self.assertEqual([panel['id'] for panel in drawers.select('section[hidden]')],
+                             ['myStuffPanel', 'categoryPanel'])
 
     def test_category_metadata_uses_published_taxonomy_order_counts_and_versions(self):
         import hashlib

@@ -2126,6 +2126,7 @@ def render_page(data, changes, price_history=None, failed_keys=None, generated_a
         f"<style>{_read_asset('mobile.css')}</style>",
         "<script>try{if(localStorage.getItem('salesscraper2.layout')!=='table')document.documentElement.classList.add('layout-cards')}catch(e){document.documentElement.classList.add('layout-cards')}</script>",
         "</head><body>",
+        f'<h1 class="sr-only">ShredDeals: {escape(sport.label)} deals</h1>',
     ]
     store_options = ['<option value="all">All stores</option>']
     for store in sorted(store_counts):
@@ -2884,12 +2885,12 @@ def render_page(data, changes, price_history=None, failed_keys=None, generated_a
         catalog_sport_nav(sport, asset_prefix)
         + '<header id="stickyBar">'
         '<div class="topnav">'
-        '<h1 class="brand"><button type="button" class="brand-home" id="homeReset" title="Back to default view">'
+        '<div class="brand"><button type="button" class="brand-home" id="homeReset" title="Back to default view">'
         '<svg class="brand-mark" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">'
         '<rect x="2" y="8" width="20" height="5.5" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.7"/>'
         '<circle cx="7.2" cy="17.2" r="1.7" fill="currentColor"/>'
         '<circle cx="16.8" cy="17.2" r="1.7" fill="currentColor"/>'
-        f"</svg>{escape(sport.brand)}</button></h1>"
+        f"</svg>{escape(sport.brand)}</button></div>"
         '<div class="topnav-links" role="group" aria-label="Sections">'
         '<button type="button" class="nav-link" id="navDeals" aria-pressed="true">Deals</button>'
         '<button type="button" class="nav-link" id="navTrack" aria-pressed="false">Track</button>'
