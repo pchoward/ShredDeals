@@ -39,6 +39,19 @@ class NewsletterPromoTests(unittest.TestCase):
             mail("Someone Else", "50% off everything with code EVIL50."),
         ], TODAY), [])
 
+    def test_welcome_mail_codes_are_sign_up_codes(self):
+        # The real welcome mails, 2026-11-28.
+        self.assertEqual(promos.newsletter_promos([
+            mail("Competitive Cyclist", "Take 20% off one item with code HELLO20 at checkout.",
+                 subject="Welcome to Competitive Cyclist. Use This Coupon On Your Next Purchase"),
+            mail("Jenson USA", "Here's 15% off one full-priced item with code JENSON15.",
+                 subject="Welcome, . We're stoked to keep you exploring."),
+            mail("Dan's Comp", "Get 10% off with code THANKS10.", subject="Thanks for signing up!"),
+        ], TODAY), [])
+        # A sale mail still counts.
+        self.assertEqual(len(promos.newsletter_promos([
+            mail("Jenson USA", "25% off sitewide with code CYBER25. Ends 12/2.", subject="Cyber Monday is here")], TODAY)), 1)
+
     def test_lifetime(self):
         old = SENT - 9 * 86400
         found = promos.newsletter_promos([
