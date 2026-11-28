@@ -97,3 +97,37 @@ class TacticsCodeTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Decisions20261128Tests(unittest.TestCase):
+    """The owner's answers on #326, 2026-11-28."""
+
+    def test_skatewarehouse_completes_drop_goes_through(self):
+        key = "SkateWarehouse_Completes"
+        self.assertEqual(health.ACCEPTED_DROPS[key], "2026-11-28")
+        runs = [{"date": f"2026-11-{day:02d}", "results": {key: {"count": 33}}} for day in range(10, 28)]
+        result = health.assess_run({key: [{}] * 6}, [], {"runs": runs}, "2026-11-29")[key]
+        self.assertFalse(result["failed"])
+
+    def test_shoe_wipes_are_not_protective_gear(self):
+        import protection
+        self.assertIsNone(protection.classify("Jason Markk Quick Wipes 3 Pack", "Accessories"))
+        self.assertEqual(protection.classify("Triple 8 Saver Series Pad Set 3 Pack", ""), "Pad Set")
+
+    def test_a_liner_helmet_is_a_helmet(self):
+        from sports.protection import protects
+        self.assertEqual(protects("Triple 8 Sweatsaver Liner Skateboard Helmet", "Skate Helmets"), ["Helmets"])
+        self.assertEqual(protects("Triple 8 Sweatsaver Helmet Liner Replacement", "Skate Helmets"), [])
+
+    def test_track_and_half_inch_pedals_leave_mtb(self):
+        from sports.mtb.rules import filter_reason
+        for name in ("Origin8 Pro Lite Track 9/16` Loose Ball PC-Black Alloy", "VP Grind 1/2inch Black Pair Pedal",
+                     'Wellgo B087 Pedals - Platform Aluminum 1/2" Silver', "Sunlite Juvenile 1/2` Black"):
+            self.assertEqual(filter_reason(name, "Pedals"), "track or 1/2-inch pedal", name)
+        for name in ('Crankbrothers Stamp 7 Pedals - 9/16"', "Shimano Deore XT M8100 SPD Pedals"):
+            self.assertIsNone(filter_reason(name, "Pedals"), name)
+
+    def test_fiend_is_gone(self):
+        import sports.bmx.stores as bmx
+        self.assertNotIn("Fiend", {s.store for s in bmx.BMX_BRANDS})
+        self.assertNotIn("Fiend", _names(bmx.scrapers()))

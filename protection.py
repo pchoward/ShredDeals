@@ -47,7 +47,10 @@ _HIP = _RE(
 _ANKLE = _RE(r"\bankle\s*(?:guards?|braces?|supports?|protectors?|pads?|savers?)\b")
 _SHIN = _RE(r"\bshin\s*(?:guards?|pads?|protectors?|savers?)\b")
 # Pads that are not body protection: riser and shock pads are hardware.
-_NOT_GEAR = _RE(r"\briser\b|\bshock\s*pads?\b|\bgrip\b|\bhelmet\s*(?:stickers?|bags?|cams?|mounts?)\b")
+# Shoe care (owner, 2026-11-28: CCS's "Jason Markk Quick Wipes 3 Pack" read
+# as a pad set from "3 Pack") isn't protective gear.
+_NOT_GEAR = _RE(r"\briser\b|\bshock\s*pads?\b|\bgrip\b|\bhelmet\s*(?:stickers?|bags?|cams?|mounts?)\b"
+                r"|\bwipes?\b|\bjason\s*markk\b|\bcrep\s*protect\b|\bshoe\s*(?:care|cleaner|cleaning)\b|\bsneaker\s*cleaner\b")
 # A product type that says the whole product is protective gear.
 _GEAR_TYPE = _RE(r"\b(?:protect\w*|pads?|helmets?|guards?|safety)\b")
 

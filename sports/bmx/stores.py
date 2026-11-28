@@ -367,6 +367,9 @@ EMPIRE = shopify.ShopifyStore(
 )
 
 
+# Fiend (added 2026-11-04) was removed 2026-11-28 (owner): its robots.txt
+# couldn't be read for several runs, so it wasn't scraped, and it rarely had
+# more than 2 listings. Re-add only if its robots.txt reads cleanly again.
 # Stacked BMX (added 2026-11-11) was removed 2026-11-21: its robots.txt now
 # disallows every crawler ("User-agent: *" / "Disallow: /") and its Shopify
 # feed answers HTTP 402 (store paused). It never listed anything after the
@@ -376,7 +379,6 @@ EMPIRE = shopify.ShopifyStore(
 BMX_BRANDS = (
     bmx_brand("Kink", "https://www.kinkbmx.com", "sale"),
     bmx_brand("Haro", "https://www.harobikes.com", "summer-parts-sale"),
-    bmx_brand("Fiend", "https://www.fiendbmx.com", "clearance", whole_site=True),  # audit 2026-11-06: 3 more
     # Sparky's Brands (store probe 2026-11-12, owner approved): the rider-owned
     # distributor's own store for Shadow Conspiracy, Subrosa, Rant and Shadow
     # Riding Gear. Shopify, USD, public retail prices (dealer pricing is behind

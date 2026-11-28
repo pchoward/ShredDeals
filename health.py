@@ -56,6 +56,9 @@ MIN_TYPICAL_COUNT = 5
 # 2026-11-26: Tactics' deck sale ended; Albe's has fewer frames on sale).
 ACCEPTED_DROPS = {
     "Albe's BMX_Frames & Forks": "2026-11-26",
+    # Owner, 2026-11-28: SkateWarehouse's completes sale really shrank (48 -> 19
+    # on sale, 6 pass the filters); let the lower count through.
+    "SkateWarehouse_Completes": "2026-11-28",
     # Owner, 2026-11-27: Tactics' Black Friday skate grids listed ~600
     # full-price items as 20% off (the code, not a markdown). They are no
     # longer read; the counts fall back, so the baselines restart cleanly.
