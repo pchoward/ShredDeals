@@ -537,6 +537,13 @@ def fetch_newsletters(env=None, transport=None, now=None):
     return [entry for entry in mail or [] if isinstance(entry, dict)]
 
 
+# A welcome mail's code is a sign-up code, not a sale ("Welcome to
+# Competitive Cyclist. Use This Coupon On Your Next Purchase"; Jenson's
+# "Welcome... Here's 15% off one full-priced item", 2026-11-28).
+_WELCOME_MAIL = re.compile(r"\bwelcome\b|\bthanks?\s+(?:you\s+)?for\s+(?:signing|joining|subscribing)\b|"
+                           r"\byou(?:'re|\s+are)\s+(?:in|subscribed|on\s+the\s+list)\b|\bconfirm\s+your\b", re.I)
+
+
 def newsletter_promos(mail, today=None):
     """Current promos from stored store mail, newest mail first per code."""
     today = today or datetime.date.today()
@@ -548,6 +555,8 @@ def newsletter_promos(mail, today=None):
         try:
             received = datetime.datetime.fromtimestamp(int(entry.get("received_at")), datetime.timezone.utc).date()
         except (TypeError, ValueError, OverflowError, OSError):
+            continue
+        if _WELCOME_MAIL.search(str(entry.get("subject") or "")):
             continue
         home, sport_ids = NEWSLETTER_STORES[store]
         text = html_lib.escape(f"{entry.get('subject') or ''}\n{entry.get('text') or ''}", quote=False)
