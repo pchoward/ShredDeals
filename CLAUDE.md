@@ -29,15 +29,34 @@ ShredDeals (shreddeals.com) lists marked-down gear from many shops, on four spor
   - Scrapes: `scrape.yml` (Skate, 07:17 UTC plus backups) and `scrape-sports.yml` (BMX/Ski/MTB, 21:37 UTC plus backups).
   - Sale checker every 2 hours: `sale-sniffer.yml`.
   - Page rebuild after each merge: `rebuild-page.yml`.
+  - Promo codes twice a day: `promo-check.yml` (store pages, plus store newsletters through a separate job).
+  - Worker deploy, by hand: **"Alerts - Deploy Worker"** (`deploy-worker.yml`, dry run by default; no codespace needed). `worker-drift.yml` flags undeployed `worker/` changes nightly.
+  - Monthly MTB specialist shop check: `specialist-check.yml` (2nd of the month).
+- **Store monitor:** a nightly routine follows `docs/monitoring-agent.md` and posts on issue #326 ("Store monitor").
 - **Data:** Skate's files are at the repo root; other sports are in `catalogs/<sport>/`. Published pages are `sale_items_chart.html` and `<sport>/sale_items_chart.html`.
 - **Sale history:** `sale_events.py` finds a sale as many listings cut by the same percent on one day, until the prices go back up.
 
-## Open work as of 2026-11-20
-- Codex's queue is `docs/codex-backlog-2026-11-07.md`. Tasks 14 and 15 are done (PRs 286, 289); task 16, the promo-code strip on the pages, has been sent to Codex.
+## Open work as of 2026-11-28
+- Codex's queue is `docs/codex-backlog-2026-11-07.md`. Tasks 23, 25, 26, 27 and 28 are done. Task 29 (one `<h1>` per page, closed drawers after the content) is written (PR 381).
+- **Search traffic is parked** (owner, 2026-11-28: stay low-key for now). Don't add a sitemap or structured data, and don't render the catalog on the homepage instead of in the frame, until the owner asks. No `noindex` either (owner's choice).
 - Task 10, trucks "Fits deck": data side in PR 238 (truck `spec_offers`); Codex builds the UI.
-- **Live Shopify search: parked, waiting on Shopify.** Shopify's Dev Dashboard (Agents) won't issue a Catalogs API key until the organization's identity is verified. It shows no way to start verification, so the owner is contacting Shopify Partner Support (2026-11-20). Done so far:
-  - The `ShredDeals` saved catalog exists.
-  - The Worker `skatedeals-alerts` exists: staging, D1 `0c3db810-…`, `TOKEN_PEPPER` set. The owner's private `worker/wrangler.toml` has `CATALOG_SEARCH_ENABLED = "true"`, `PUBLIC_ORIGIN` and `MANAGE_PAGE_URL` on shreddeals.com, and `EMAIL_FROM` `alerts@shreddeals.com`. Whether that config has been deployed with `./worker/deploy.sh` isn't confirmed.
-  - **To finish:** Agents → **New identity** → `wrangler secret put SHOPIFY_CATALOG_CLIENT_ID` and `SHOPIFY_CATALOG_CLIENT_SECRET` → test `/v1/catalog-search` → turn on `LIVE_CATALOG_UI_CONFIG` in `page.py` (`docs/live-search-implementation.md`).
+- **Store newsletters are live (2026-11-28):** `docs/newsletter-inbox.md`.
+  - **Routing:** Cloudflare Email Routing is on for shreddeals.com. The catch-all forwards to the owner's Gmail, and `deals@shreddeals.com` goes to the Worker.
+  - **Resend:** its receiving MX was removed; nothing used it. Sending is unchanged.
+  - **Subscriptions:** the inbox is subscribed to Jenson USA (`hello@jensonusa.com`), Dan's Comp and Competitive Cyclist (`orders.competitivecyclist.com`).
+  - **Monitor:** watch per-store mail counts and new `"source": "email"` offers for the first weeks.
+- **Worker `skatedeals-alerts`:** deployed from main via the deploy workflow on 2026-11-28.
+  - **Settings:** staging; `PUBLIC_ORIGIN`/`MANAGE_PAGE_URL` on shreddeals.com; `EMAIL_FROM` `ShredDeals <alerts@shreddeals.com>`; `NEWSLETTER_INBOX`. They come from `worker/write_wrangler_toml.py`, and are overridden with `WORKER_<NAME>` repository variables.
+  - **Secrets:** they live on the Worker (`HMAC_SECRET` matches GitHub's `ALERTS_HMAC_SECRET`).
+  - **GitHub:** has `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `WORKER_D1_ID`, `ALERTS_API_URL` and `NEWSLETTERS_ENABLED=1`.
+  - **Not on:** alert *delivery* (`ALERTS_DELIVERY_ENABLED`).
+- **Live Shopify search: parked, waiting on Shopify.** Shopify's Dev Dashboard (Agents) won't issue a Catalogs API key until the organization's identity is verified. The owner contacted Shopify Partner Support (2026-11-20).
+  - The `ShredDeals` saved catalog exists. `CATALOG_SEARCH_ENABLED` is `"true"` on the Worker but inert without keys.
+  - **To finish:**
+    1. Agents → **New identity**.
+    2. Add Worker secrets `SHOPIFY_CATALOG_CLIENT_ID` and `SHOPIFY_CATALOG_CLIENT_SECRET` (Cloudflare dashboard → Variables and Secrets).
+    3. Test `/v1/catalog-search`.
+    4. Turn on `LIVE_CATALOG_UI_CONFIG` in `page.py` (`docs/live-search-implementation.md`).
   - Don't use Shopify's anonymous tier; Shopify says it isn't for production. Commission and promoted placements stay off unless the owner asks.
+- **Tactics (until its BFCM26 code ends):** its Black Friday skate grids aren't read, and sale tiles whose badge equals the live code's percent are skipped (Completes exempt). Both are needed because the badge is the code on full-price items. The Black Friday shoe grids are read until Dec 3.
 - **TSG** is read from Zeitbike (`sports/zeitbike.py`, filed by Zeitbike's tags). It shows up only when Zeitbike marks pieces down.
