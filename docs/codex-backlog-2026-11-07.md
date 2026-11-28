@@ -511,3 +511,20 @@ Brand stays first, as it is today. Open/closed state and counts are unchanged.
   - with JavaScript disabled, the homepage and the MTB page show four working sport links;
   - with JavaScript, tabs look and behave as today at desktop and 390 px;
   - the "Coming soon" text appears nowhere in the HTML.
+
+## 29. Page structure: an `<h1>`, and closed drawers after the content (owner, 2026-11-28)
+**Why:** a second outside review (read without JavaScript) still found clutter first. Task 28 fixed the links, the tagline and the titles, which are live. But in `index.html` the **My stuff** drawer's text ("Saved views… View name… Save current view… Cancel rename") comes **before** the sport links and the catalog in the HTML. The drawer is correctly `hidden` with `role="dialog"`, so screen readers skip it; the problem is the source order a bot reads. **No page has an `<h1>`**.
+
+**Wanted:**
+1. **One `<h1>` per page.**
+   - **Homepage:** the tagline can be the `<h1>` ("Every shop's sale rack for skate, ski, bike and BMX, in one place"), or use a visually-hidden `<h1>ShredDeals</h1>` with the tagline kept as is.
+   - **Sport pages:** a visually-hidden `<h1>ShredDeals: Skate deals</h1>` (etc.), or the existing heading promoted.
+   - No visible layout change.
+2. **Closed drawers after the main content.** Move the **My stuff** panel (`#myStuffPanel`) and the categories panel in the HTML so they come after `<main>`, or keep their markup in a `<template>` that's cloned when first opened. The toggle buttons stay where they are; the drawers open, look, focus-trap and close exactly as today.
+3. **Don't change** URL parameters, `localStorage` keys, saved-view format or element ids the scripts and tests use.
+
+**Not now:** deals visible without JavaScript on the homepage (parked with the search-traffic work, task 28 "Not now").
+
+**Tests:**
+- **Python:** each built page has exactly one `<h1>`; in `index.html` the sport links come before "Save current view".
+- **Browser checks:** My stuff and Categories open and close as before at desktop and 390 px; keyboard focus moves into the drawer and back to its button.
