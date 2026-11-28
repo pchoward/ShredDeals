@@ -192,39 +192,48 @@ def _host(url):
     return f"{parts.scheme}://{parts.netloc}" if parts.scheme and parts.netloc else ""
 
 
-def polite_pages(urls, fetch=None, policy=None, sleep=None, delay=STOCK_DELAY, per_store=MAX_PER_STORE):
-    """{url: html or None} for ``urls``, store by store: robots.txt checked,
-    pages spaced and capped, and a store that refuses is left alone."""
+def polite_pages(urls, fetch=None, policy=None, sleep=None, delay=STOCK_DELAY, per_store=MAX_PER_STORE, clock=None):
+    """{url: html or None} for ``urls``: robots.txt checked, each store's pages
+    at least ``delay`` apart and capped, and a store that refuses is left alone.
+
+    Stores are taken in turn, one page each (2026-11-28: one store after
+    another made the BMX/Ski/MTB scrape 12 minutes longer, 42 of its 45), so
+    the wait for one store overlaps the others' requests."""
     import time as _time
     from stores.shopify import _USER_AGENT as SHOP_AGENT, robots_policy
     fetch = fetch or _fetch_checked
     policy = policy or robots_policy
     sleep = sleep or _time.sleep
-    by_host = {}
+    clock = clock or _time.monotonic
+    queues, gaps = {}, {}
     for url in urls:
-        by_host.setdefault(_host(url), []).append(url)
-    pages = {}
-    for host, wanted in by_host.items():
+        queues.setdefault(_host(url), []).append(url)
+    for host in list(queues):
         rules = policy(host) if host else None
         if rules is None:
             logger.info("Stock check: %s robots.txt unreadable; its pages not read", host or "(no host)")
+            del queues[host]
             continue
         parser, crawl_delay = rules
-        read = 0
-        for url in wanted:
-            if read >= per_store:
-                logger.info("Stock check: %s capped at %s pages this run", host, per_store)
-                break
-            if not parser.can_fetch(SHOP_AGENT, url):
-                continue
-            if read:
-                sleep(max(delay, crawl_delay or 0))
+        allowed = [url for url in queues[host] if parser.can_fetch(SHOP_AGENT, url)]
+        if len(allowed) > per_store:
+            logger.info("Stock check: %s capped at %s pages this run", host, per_store)
+        queues[host] = allowed[:per_store]
+        gaps[host] = max(delay, crawl_delay or 0)
+    pages, last = {}, {}
+    while any(queues.values()):
+        for host in [h for h in queues if queues[h]]:
+            if host in last:
+                wait = gaps[host] - (clock() - last[host])
+                if wait > 0:
+                    sleep(wait)
+            url = queues[host].pop(0)
             try:
                 pages[url] = fetch(url)
             except _Refused as refused:
                 logger.warning("Stock check: %s answered %s; no more of its pages this run", host, refused)
-                break
-            read += 1
+                queues[host] = []
+            last[host] = clock()
     return pages
 
 
