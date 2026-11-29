@@ -1,6 +1,6 @@
 // Four-sport acceptance coverage, reusing the topbar preview server/Playwright.
 // node ci/audit_sports.cjs PREVIEW_DIR OUTPUT_DIR
-const {serve} = require('./check_topbar.cjs');
+const {serve,catalogSports} = require('./check_topbar.cjs');
 const {chromium} = require('playwright');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -37,7 +37,7 @@ async function main(){
  fs.mkdirSync(output,{recursive:true});const {server,base}=await serve(site);
  const browser=await chromium.launch({headless:true,...(process.env.BROWSER_BINARY?{executablePath:process.env.BROWSER_BINARY}:{}),args:['--no-sandbox','--disable-dev-shm-usage']});
  try{
-  for(const width of (process.env.AUDIT_WIDTHS === 'fixtures' ? [] : (process.env.AUDIT_WIDTHS||'1440,1024,768,430,390').split(',').map(Number))) for(const sport of ['skate','bmx','ski','mtb']){
+  for(const width of (process.env.AUDIT_WIDTHS === 'fixtures' ? [] : (process.env.AUDIT_WIDTHS||'1440,1024,768,430,390').split(',').map(Number))) for(const sport of catalogSports(site,['skate','bmx','ski','mtb'])){
     const mobile=width<=800;
     const errors=[];
     let page,frame;
@@ -104,7 +104,7 @@ async function main(){
      const alerts=await frame.locator('.card-alert:visible').count();assert.equal(alerts>0,supported);
      assert(await frame.locator('.star:visible').count()>0,'local Watch remains usable');
     });
-    const category={skate:'Decks',bmx:'Frames & Forks',ski:'Skis',mtb:'Suspension'}[sport];
+    const category={skate:'Decks',bmx:'Frames & Forks',ski:'Skis',snowboard:'Snowboards',mtb:'Suspension'}[sport];
     await scenario('Category, store, brand, search, sort and ranges',async()=>{
      await control(frame,'partSelect',category);
      const baseRows=await rows(frame);assert(baseRows.length>0);assert(baseRows.every(r=>r.part===category));
@@ -151,8 +151,9 @@ async function main(){
     if(sport!=='skate') await scenario('Technical combinations and variant price oracle',async()=>{
      await control(frame,'partSelect',category);
      const config=await frame.locator('#technicalCatalog').evaluate(n=>JSON.parse(n.textContent));
-     const preferred={bmx:['wheel_size','22'],ski:['length','170–179 cm'],mtb:['wheel_size','29']}[sport];
-     const field=config.fields.find(f=>f.key===preferred[0]);assert(field&&field.values.includes(preferred[1]));
+     const preferred={bmx:['wheel_size','22'],ski:['length','170–179 cm'],snowboard:['board_size',config.fields.find(f=>f.key==='board_size')?.values[0]],mtb:['wheel_size','29']}[sport];
+     const field=config.fields.find(f=>f.key===preferred[0]);if(sport==='snowboard'&&!field)return 'No board size offers in saved catalog';
+     assert(field&&field.values.includes(preferred[1]));
      await technical(frame,field.key,preferred[1],mobile);
      let selection=await frame.evaluate(()=>SportSpecFilters.capture());
      const original=await frame.evaluate(()=>[...document.querySelectorAll('.deal-row')].filter(r=>r.dataset.part===document.getElementById('partSelect').value&&r.dataset.removed!=='1').map(r=>({...r.dataset})));

@@ -1,11 +1,11 @@
 // #212: real category navigation, shared facet counts, no live retailer calls.
 const {chromium}=require('playwright');
-const {serve}=require('./check_topbar.cjs');
+const {serve,catalogSports}=require('./check_topbar.cjs');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
 const sportPaths = {
- skate: '/sale_items_chart.html', ski: '/ski/sale_items_chart.html',
+ skate: '/sale_items_chart.html', ski: '/ski/sale_items_chart.html', snowboard: '/snowboard/sale_items_chart.html',
  mtb: '/mtb/sale_items_chart.html', bmx: '/bmx/sale_items_chart.html',
 };
 async function checkStaticSportLinks(browser, base, site) {
@@ -20,10 +20,13 @@ async function checkStaticSportLinks(browser, base, site) {
     const response = await page.goto(base + source);
     assert(response.ok());
     const links = page.locator(selector).getByRole('link');
-    assert.equal(await links.count(), 4);
+    assert.equal(await links.count(), Object.keys(sportPaths).length);
     assert.equal(await page.locator(selector + ' a[aria-current="page"]').innerText(), current);
     const link = page.locator(selector + ' a').nth(Object.keys(sportPaths).indexOf(sport));
-    await Promise.all([page.waitForURL(base + destination), link.click()]);
+    const published = fs.existsSync(path.join(site, destination.slice(1)));
+    const target = source === '/' && !published ? '/?sport='+sport : destination;
+    assert.equal(new URL(await link.getAttribute('href'), base + source).href, base + target);
+    if (published || source === '/') await Promise.all([page.waitForURL(base + target), link.click()]);
    }
   }
  } finally { await page.close(); }
@@ -38,7 +41,38 @@ async function main(){
  const widths=(process.env.CATEGORY_WIDTHS||'1440,1024,768,430,390,320').split(',').map(Number);
  try{
   await checkStaticSportLinks(browser, base, site);
-  for(const width of widths)for(const sport of ['skate','ski','mtb','bmx']){
+  for (const width of widths.filter(width=>[320,390,1440].includes(width))) {
+   const phone=width<641;
+   const page=await browser.newPage({viewport:{width,height:844},isMobile:phone,hasTouch:phone});
+   try {
+    await page.route('**/*',route=>new URL(route.request().url()).origin===base?route.continue():route.abort());
+    await page.goto(base+'/?sport=snowboard');
+    const tabs=page.locator('#sportTabs [role="tab"]');
+    await tabs.nth(4).waitFor();
+    assert.deepEqual(await tabs.evaluateAll(links=>links.map(link=>link.id.slice(6))), Object.keys(sportPaths));
+    assert.equal(await page.locator('#sport-snowboard').getAttribute('aria-current'),'page');
+    await page.goto(base+'/?sport=skate');
+    await page.waitForFunction(()=>document.getElementById('skateFrame').contentDocument?.shredCatalogReady &&
+        !document.getElementById('categoryToggle').disabled);
+    await page.screenshot({path:path.join(output,`five-sports-${width}.png`)});
+    for (const sport of Object.keys(sportPaths)){
+     const tab=page.locator('#sport-'+sport);
+     await tab.scrollIntoViewIfNeeded();
+     if(phone){
+      await tab.tap();
+      const all=page.locator('#categoryChoices [data-part="all"]');
+      if(fs.existsSync(path.join(site,sportPaths[sport].slice(1)))) await all.click();
+     }else await tab.click();
+     await page.waitForURL(url=>url.searchParams.get('sport')===sport);
+     assert.equal(await tab.getAttribute('aria-current'),'page');
+     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+     const button=phone?'#headerMenuToggle':'#myStuffToggle';
+     const box=await page.locator(button).boundingBox();
+     assert(box&&box.x>=0&&box.x+box.width<=width,'header controls fit the viewport');
+    }
+   }finally{await page.close();}
+  }
+  for(const width of widths)for(const sport of catalogSports(site,['skate','ski','mtb','bmx'])){
    console.log('Category navigation',sport,width);
    const page=await browser.newPage({viewport:{width,height:width===320?640:width===390?844:950}});const errors=[];
    page.on('pageerror',e=>errors.push(String(e)));
@@ -81,9 +115,9 @@ async function main(){
     },{id,value});
     await counts();
    }
-   if(prior&&(width===1440||width===390)){
+   if(prior&&catalogSports(before,['skate','ski','mtb','bmx']).includes(sport)&&(width===1440||width===390)){
     await page.goto(prior.base+'/?sport='+sport);const old=await frame();await old.waitForSelector('.deal-row',{state:'attached'});
-    await old.evaluate(part=>filterByPart(part),({skate:'Wheels',ski:'Skis',mtb:'Suspension',bmx:'Bikes'})[sport]);
+    await old.evaluate(part=>filterByPart(part),({skate:'Wheels',ski:'Skis',snowboard:'Snowboards',mtb:'Suspension',bmx:'Bikes'})[sport]);
     await page.waitForTimeout(150);await page.screenshot({path:path.join(output,`before-${sport}-${width}.png`)});
    }
    if(prior&&sport==='bmx'&&width<=390){
@@ -93,7 +127,7 @@ async function main(){
     await page.locator('#categoryToggle').click();await page.screenshot({path:path.join(output,`before-menu-${width}.png`)});
    }
    await page.goto(base+'/?sport='+sport);await ready();let child=await frame();await counts();
-   assert.equal(await page.locator('#sportTabs a[role="tab"]').count(),4);
+   assert.equal(await page.locator('#sportTabs a[role="tab"]').count(),Object.keys(sportPaths).length);
    assert.equal(await page.locator('#sport-'+sport).getAttribute('aria-current'),'page');
    if(width===390){
     const lines=await page.locator('.site-tagline').evaluate(node=>{
@@ -186,7 +220,7 @@ async function main(){
     await page.waitForFunction(()=>document.getElementById('categoryLabel').textContent==='Decks');
     await counts();
    }
-   const targets={skate:'Wheels',ski:'Skis',mtb:'Suspension',bmx:'Bikes'};
+   const targets={skate:'Wheels',ski:'Skis',snowboard:'Snowboards',mtb:'Suspension',bmx:'Bikes'};
    const target=targets[sport];
    await select(target);
    if(sport==='skate'){

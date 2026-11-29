@@ -20,17 +20,16 @@ class ProductionNavigationTests(unittest.TestCase):
             self.assertEqual({str(p.relative_to(root)) for p in root.rglob('*') if p.is_file()},
                              {'index.html','navigation/navigation.js','navigation/navigation.css','navigation/skate-bridge.js',
                               'discover/view.js','discover/mtb-dirt-jump/index.html','.well-known/ucp-agent.json',
-                              *{'navigation/'+sport+'-categories.json' for sport in ('skate','ski','mtb','bmx')}})
+                              *{'navigation/'+sport+'-categories.json' for sport in ('skate', *sports.published_catalogs(SOURCE))}})
             html=path.read_text();soup=BeautifulSoup(html,'html.parser')
             config=json.loads(soup.select_one('#sportConfig').string)
             self.assertTrue(config['production'])
-            self.assertEqual([s['id'] for s in config['sports']],['skate','ski','mtb','bmx'])
+            self.assertEqual([s['id'] for s in config['sports']],['skate','ski','snowboard','mtb','bmx'])
             self.assertEqual(config['sports'][0]['catalog'],'sale_items_chart.html')
             self.assertNotIn('Development prototype',html)
             self.assertNotIn('live delivery is disabled',html)
             self.assertTrue(soup.select_one('noscript a[href="sale_items_chart.html"]'))
             # Other sports get a tab once their catalog has listings (sports.published_catalogs).
-            import sports
             live=sports.published_catalogs(SOURCE)
             for sport in config['sports'][1:]:self.assertEqual(sport['catalog'],live.get(sport['id']))
             for name in ('navigation.js','navigation.css','skate-bridge.js'):
@@ -58,7 +57,7 @@ class ProductionNavigationTests(unittest.TestCase):
                 self.assertEqual(soup.select_one(f'meta[property="og:{key}"]')['content'], value)
             self.assertIsNone(soup.select_one('meta[property="og:image"]'))
             links = soup.select(selector)
-            self.assertEqual([link.text for link in links], ['Skate', 'Ski', 'MTB', 'BMX'])
+            self.assertEqual([link.text for link in links], ['Skate', 'Ski', 'Snowboard', 'MTB', 'BMX'])
             # On the homepage, a sport with no catalog yet (Snowboard before its
             # first scrape) links to ?sport=; catalog pages link to its page.
             live = sports.published_catalogs()
@@ -66,7 +65,7 @@ class ProductionNavigationTests(unittest.TestCase):
             self.assertEqual([urljoin(url, link['href']) for link in links],
                              ['https://shreddeals.com/' + (sport.page_path if sport.is_default or sport.id in live
                                                            or not homepage else f'?sport={sport.id}')
-                              for sport in sports.SPORTS.values() if sport.listed])
+                              for sport in sports.SPORTS.values()])
             self.assertEqual([link.text for link in links if link.get('aria-current') == 'page'], [current])
             self.assertNotIn('Coming soon', html)
             return soup
@@ -74,10 +73,10 @@ class ProductionNavigationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             soup = check_page(publish(Path(directory)).read_text(), 'ShredDeals · Gear on sale', '',
                               '#sportTabs a', 'Skate')
-            self.assertEqual(len(soup.select('noscript a')), len([s for s in sports.SPORTS.values() if s.listed]))
+            self.assertEqual(len(soup.select('noscript a')), len(sports.SPORTS))
             self.assertEqual(soup.select_one('#myStuffStatus').text, '')
             self.assertEqual(soup.select_one('#catalogLoadingStatus').text, '')
-        for sport in (s for s in sports.SPORTS.values() if s.listed):
+        for sport in sports.SPORTS.values():
             with self.subTest(sport=sport.id):
                 html = build_report_html({}, {}, sport=sport, generated_at='2026-10-31T10:00:00+00:00')
                 check_page(html, f'ShredDeals · {sport.label} deals', sport.page_path,
@@ -127,7 +126,7 @@ class ProductionNavigationTests(unittest.TestCase):
             root=Path(directory);publish(root)
             for relative in ('index.html','navigation/navigation.js','navigation/navigation.css','navigation/skate-bridge.js',
                              'discover/view.js','discover/mtb-dirt-jump/index.html','.well-known/ucp-agent.json',
-                             *('navigation/'+sport+'-categories.json' for sport in ('skate','ski','mtb','bmx'))):
+                             *('navigation/'+sport+'-categories.json' for sport in ('skate', *sports.published_catalogs(SOURCE)))):
                 self.assertEqual((root/relative).read_bytes(),(SOURCE/relative).read_bytes())
         config=(SOURCE/'_config.yml').read_text()
         self.assertNotIn('  - "index.html"',config)

@@ -1,6 +1,6 @@
 // PR #199: header/search behavior uses the catalog's own filters and URL state.
 const {chromium} = require('playwright');
-const {serve} = require('./check_topbar.cjs');
+const {serve,catalogSports} = require('./check_topbar.cjs');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -29,7 +29,7 @@ async function main() {
                 await page.waitForFunction(({id,query}) => document.getElementById('skateFrame').contentDocument?.getElementById(id)?.value === query, {id,query});
             }
             async function headerValue(query) { await page.waitForFunction(query => document.getElementById('shellSearch').value === query, query); }
-            for (const sport of ['skate','ski','mtb','bmx']) {
+            for (const sport of catalogSports(site,['skate','ski','mtb','bmx'])) {
                 console.log('Checking header search',sport,width);
                 await page.goto(base + '/?sport=' + sport + '&q=initial-query');
                 let frame = await (await page.waitForSelector('#skateFrame')).contentFrame();

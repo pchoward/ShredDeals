@@ -22,6 +22,7 @@
         // Do not serialize field names into index.html: another sport can add
         // a facet without making the checked-in shell stale after a merge.
         const prefixes = config.sports.map(sport => sport.id + "_");
+        if (config.sports.some(sport => sport.id === "snowboard")) prefixes.push("snow_");
         Array.from(params.keys()).forEach(key => {
             if (key.startsWith("ex_") || keys.has(key) || prefixes.some(prefix => key.startsWith(prefix))) params.delete(key);
         });
@@ -483,9 +484,10 @@
             }
         }
         const region = doc.querySelector('.browse-nav');
+        const canHover = win.matchMedia('(any-hover: hover)');
         region.addEventListener('pointerenter',()=>win.clearTimeout(dismissTimer));
         doc.addEventListener('pointermove',event=>{
-            if (!hoverBlockPoint || event.pointerType === 'touch' || Math.hypot(event.clientX-hoverBlockPoint.x,event.clientY-hoverBlockPoint.y)<3) return;
+            if (!canHover.matches || !hoverBlockPoint || event.pointerType === 'touch' || Math.hypot(event.clientX-hoverBlockPoint.x,event.clientY-hoverBlockPoint.y)<3) return;
             hoverBlockPoint = null;
             const button = event.target.closest('#sportTabs a');
             if (button) openSportMenu(button.id.slice(6),button);
@@ -545,14 +547,20 @@
             link.setAttribute('aria-haspopup', 'true');
             link.setAttribute('aria-expanded', 'false');
             link.setAttribute('aria-controls', 'categoryPanel sportPanel');
-            link.addEventListener('pointerenter',event=>{if(event.pointerType !== 'touch' && !hoverBlockPoint)openSportMenu(item.id,link);});
+            link.addEventListener('pointerenter',event=>{if(canHover.matches && event.pointerType !== 'touch' && !hoverBlockPoint)openSportMenu(item.id,link);});
             link.addEventListener('focus',()=>{if(!suppressFocus)openSportMenu(item.id,link);});
             let touch = false;
             link.addEventListener('pointerdown',event=>{touch = event.pointerType === 'touch';});
             link.addEventListener("click", event => {
                 if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
                 event.preventDefault();
-                if(touch){touch=false;openSportMenu(item.id,link);return;}
+                if (touch) {
+                    touch = false;
+                    if (hasCatalog(item)) {
+                        openSportMenu(item.id, link);
+                        return;
+                    }
+                }
                 hoverBlockPoint = {x:event.clientX,y:event.clientY};
                 const next = navigate(win.location.href,config,item.id);
                 clearCatalogQuery(next.searchParams,config);
@@ -627,6 +635,10 @@
                 if (selected) link.setAttribute('aria-current', 'page');
                 else link.removeAttribute('aria-current');
                 link.tabIndex = selected ? 0 : -1;
+            }
+            if (sportTabs.scrollWidth > sportTabs.clientWidth) {
+                const selectedTab = doc.getElementById("sport-" + current.sport.id);
+                selectedTab.scrollIntoView({ block:"nearest", inline:"nearest" });
             }
             doc.getElementById("sportPanel").setAttribute("aria-labelledby", "sport-" + current.sport.id);
             if (!config.production) doc.title = config.brand.name + " · " + current.sport.label + " preview";

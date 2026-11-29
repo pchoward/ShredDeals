@@ -127,5 +127,10 @@ async function main() {
         console.log(JSON.stringify(results,null,2));
     } finally { await browser.close(); }
 }
-module.exports = { serve };
+// The Snowboard catalog may be absent before its first successful scrape.
+function catalogSports(site, existing) {
+    return fs.existsSync(path.join(site, 'snowboard', 'sale_items_chart.html'))
+        ? [...existing, 'snowboard'] : existing;
+}
+module.exports = { serve, catalogSports };
 if (require.main === module) main().catch(error => { console.error(error); process.exitCode = 1; });

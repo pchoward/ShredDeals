@@ -198,7 +198,6 @@ SNOWBOARD = Sport(
     aliases="sports/snowboard/aliases.json",
     scrapers="sports.snowboard.stores:scrapers",
     rules="sports.rules:snowboard",
-    listed=False,  # its tab: Codex task 32
 )
 
 SPORTS = {sport.id: sport for sport in (SKATE, SKI, SNOWBOARD, MTB, BMX)}  # the tabs' order

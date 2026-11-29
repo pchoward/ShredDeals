@@ -1,6 +1,6 @@
 // #212 sport hover/focus/touch menus. Uses saved catalogs, never retailers.
 const {chromium}=require('playwright');
-const {serve}=require('./check_topbar.cjs');
+const {serve,catalogSports}=require('./check_topbar.cjs');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
@@ -22,7 +22,8 @@ const path=require('node:path');
    await page.route('**/*',r=>new URL(r.request().url()).origin===base?r.continue():r.abort());
    await page.goto(base+'/?sport=skate');
    await page.waitForFunction(()=>!document.getElementById('categoryToggle').disabled);
-   for(const [sport,part] of [['skate','Wheels'],['ski','Skis'],['mtb','Suspension'],['bmx','Bikes']]){
+   for(const sport of catalogSports(site,['skate','ski','mtb','bmx'])){
+    const part={skate:'Wheels',ski:'Skis',snowboard:'Snowboards',mtb:'Suspension',bmx:'Bikes'}[sport];
     console.log('Sport menu',width,sport);
     const before=page.url(),loadedCatalogs=catalogRequests.length;
     if(touch) await page.locator('#sport-'+sport).tap();
