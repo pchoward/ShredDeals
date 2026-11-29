@@ -100,6 +100,7 @@ def build(out_dir, label="", data_root=None):
     ShredDeals preview workflow keeps them off main)."""
     import rebuild_page
     from report import build_report_html
+    from sports import SKATE, apparel_merge
 
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
@@ -107,15 +108,18 @@ def build(out_dir, label="", data_root=None):
     page.ALERTS_UI_CONFIG = {}
     page.LIVE_CATALOG_UI_CONFIG = {"enabled": False, "apiBase": ""}
     try:
-        html = build_report_html(**rebuild_page.load_report_inputs(
-            ROOT / rebuild_page.INPUTS_PATH, ROOT / rebuild_page.DATA_PATH, ROOT / rebuild_page.HISTORY_PATH))
+        inputs = rebuild_page.load_report_inputs(
+            ROOT / rebuild_page.INPUTS_PATH, ROOT / rebuild_page.DATA_PATH, ROOT / rebuild_page.HISTORY_PATH)
     except rebuild_page.RebuildError as exc:
         # The branch's data files and saved inputs disagree (or are missing):
         # build from the catalog alone. The change tabs are empty then.
         print(f"Saved report inputs unusable ({exc}); building from the catalog alone.", file=sys.stderr)
         data = json.loads((ROOT / rebuild_page.DATA_PATH).read_text(encoding="utf-8"))
         history = json.loads((ROOT / rebuild_page.HISTORY_PATH).read_text(encoding="utf-8"))
-        html = build_report_html(data, {}, history)
+        inputs = {"data": data, "changes": {}, "price_history": history}
+    inputs["data"], inputs["changes"], inputs["price_history"], inputs["failed_keys"] = apparel_merge.merged(
+        SKATE, inputs["data"], inputs["changes"], inputs["price_history"], inputs.get("failed_keys"), root=data_root)
+    html = build_report_html(**inputs)
     page.write_page(mark_preview(html, label), str(out / "sale_items_chart.html"))
     catalogs = build_sport_pages(out, label, data_root)
     from previews.publish import publish
