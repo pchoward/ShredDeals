@@ -299,13 +299,87 @@ def markdown(reports):
     return "\n".join(lines) + "\n"
 
 
+_PRICE = re.compile(r"\$\s?\d[\d,]*(?:\.\d{2})?")
+_PRICE_WORDS = re.compile(r"\b(?:was|reg(?:ular)?|msrp|retail|list|sale|now|save|you save|our price|price)\b", re.I)
+
+
+def sample_page(url, fetch=_get, sleep=time.sleep, around=900, snippets=2):
+    """How one listing page is built, for writing a scraper (2026-11-29,
+    Universal Cycles' non-Shopify "Specials"): the most repeated CSS classes,
+    the markup around the first prices, price wording and paging links.
+    Reads robots.txt first; two requests at most. Returns text for the log."""
+    parts = urlsplit(url)
+    base = f"{parts.scheme}://{parts.netloc}/"
+    status, text = fetch(urljoin(base, "/robots.txt"), "text/plain")
+    if status not in (200, 404):
+        return f"robots.txt unreadable ({status}); page not read."
+    robots = robotparser.RobotFileParser()
+    robots.parse(text.splitlines() if status == 200 else [])
+    if not robots.can_fetch(USER_AGENT, url):
+        return f"robots.txt disallows {url}; page not read."
+    sleep(DELAY)
+    status, html = fetch(url)
+    if status != 200 or not html:
+        return f"{url}: HTTP {status}"
+    body = re.sub(r"(?is)<(script|style|noscript|svg)[^>]*>.*?</\1>", " ", html)
+    lines = [f"Sample of {url} (HTTP {status}, {len(html):,} bytes)"]
+    prices = list(_PRICE.finditer(body))
+    visible = re.sub(r"<[^>]+>", " ", body)
+    lines.append(f"Prices on the page: {len(_PRICE.findall(visible))}")
+    words = collections.Counter(m.group(0).lower() for m in _PRICE_WORDS.finditer(visible))
+    lines.append("Price words: " + (", ".join(f"{w} x{n}" for w, n in words.most_common(10)) or "none"))
+    classes = collections.Counter()
+    for attr in re.findall(r'class="([^"]+)"', body):
+        classes.update(set(attr.split()))
+    lines.append("Most repeated classes: " + ", ".join(f"{c} x{n}" for c, n in classes.most_common(25)))
+    paging = []
+    for href, label in _link_pairs(body):
+        if re.search(r"page|pg=|start=|offset=|[?&]p=", href, re.I) and href not in paging:
+            paging.append(href)
+    lines.append("Paging links: " + (" ".join(paging[:12]) or "none"))
+    # The first product tile itself: the most repeated class naming a
+    # product, item or card (Universal Cycles: product-box).
+    tile = next((c for c, n in classes.most_common(60) if n >= 2 and re.search(r"product|item|card|tile|grid", c, re.I)
+                 and not re.search(r"list-group|nav|menu", c, re.I)), None)
+    if tile:
+        found = [m.start() for m in re.finditer(r'class="[^"]*\b' + re.escape(tile) + r'\b', body)]
+        for index, at in enumerate(found[:snippets]):
+            start = body.rfind("<", 0, at)
+            lines.append(f"--- product tile {index + 1} (class {tile}) ---")
+            lines.append(re.sub(r"\s+", " ", body[start:start + 2 * around]))
+        return "\n".join(lines)
+    for index, match in enumerate(prices[:snippets]):
+        start = max(0, match.start() - around)
+        chunk = re.sub(r"\s+", " ", body[start:match.end() + around // 2])
+        lines.append(f"--- markup around price {index + 1} ---")
+        lines.append(chunk[:2 * around])
+    return "\n".join(lines)
+
+
+def _link_pairs(html):
+    parser = _Links()
+    try:
+        parser.feed(html)
+    except Exception:
+        pass
+    return parser.links
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--sport", choices=("bmx", "mtb", "ski", "all"), default="bmx")
     parser.add_argument("--url", action="append", help="probe these URLs instead of the candidate list")
     parser.add_argument("--json", help="also write the full report as JSON here")
     parser.add_argument("--summary", help="append the markdown report here (e.g. $GITHUB_STEP_SUMMARY)")
+    parser.add_argument("--sample", help="instead: show how this one listing page is built (for a scraper)")
     args = parser.parse_args(argv)
+    if args.sample:
+        text = sample_page(args.sample)
+        print(text)
+        if args.summary:
+            with open(args.summary, "a", encoding="utf-8") as handle:
+                handle.write(f"## Page sample\n\n```\n{text}\n```\n")
+        return 0
     if args.url:
         stores = [{"name": url, "url": url} for url in args.url]
     else:

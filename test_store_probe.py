@@ -121,3 +121,37 @@ class ProbeTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class SamplePageTests(unittest.TestCase):
+    PAGE = ('<html><script>var x="$9.99";</script><div class="item"><a href="/p/1">Fox 36</a>'
+            '<span class="was">Reg $1,099.00</span><span class="price">Sale $799.00</span></div>'
+            '<div class="item"><a href="/p/2">Race Face Era</a><span class="was">Reg $1,500.00</span>'
+            '<span class="price">Sale $1,099.00</span></div><a href="/specials.php?page=2">2</a></html>')
+
+    def fetch(self, pages):
+        calls = []
+
+        def get(url, accept="text/html"):
+            calls.append(url)
+            return pages.get(url, (404, ""))
+        return get, calls
+
+    def test_describes_the_page(self):
+        from audit import store_probe
+        get, calls = self.fetch({"https://shop.example/robots.txt": (200, "User-agent: *\nDisallow: /cart"),
+                                 "https://shop.example/specials.php": (200, self.PAGE)})
+        text = store_probe.sample_page("https://shop.example/specials.php", fetch=get, sleep=lambda _: None)
+        self.assertEqual(len(calls), 2)
+        self.assertIn("Prices on the page: 4", text)  # the script's price isn't counted
+        self.assertIn("item x2", text)
+        self.assertIn("/specials.php?page=2", text)
+        self.assertIn("product tile 1 (class item)", text)
+        self.assertIn('class="was">Reg $1,099.00', text)
+
+    def test_robots_rules_are_respected(self):
+        from audit import store_probe
+        get, calls = self.fetch({"https://shop.example/robots.txt": (200, "User-agent: *\nDisallow: /specials")})
+        text = store_probe.sample_page("https://shop.example/specials.php", fetch=get, sleep=lambda _: None)
+        self.assertIn("disallows", text)
+        self.assertEqual(calls, ["https://shop.example/robots.txt"])
