@@ -106,7 +106,7 @@ def _skate_gear():
 GEAR_SHOPS = {
     "ski": ("Aspen Ski and Board", "Gear West", "Skipro", "The Pro Ski and Ride", "Utah Ski", "Willis Ski and Board"),
     "bmx": ("Albe's BMX", "Circuit BMX", "Empire BMX", "Kink", "Powers BMX", "Source BMX US", "Haro", "Sparky's Brands"),
-    "skate": ("SPoT", "Exodus", "Kinetic", "Sourceboards"),
+    "skate": ("SPoT", "Exodus", "Kinetic", "Sourceboards", "NHS"),  # NHS: Santa Cruz, Indy tees and hoodies
     "snowboard": ("Aspen Ski and Board", "Skipro", "The Pro Ski and Ride", "Utah Ski", "Willis Ski and Board", "Exodus"),
 }
 # Apparel-only collections on top of those.
