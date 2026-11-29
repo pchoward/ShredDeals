@@ -459,6 +459,12 @@ def _rule_reason(name, part, url="", price_new=None, price_old=None, description
     text = f"{name} {url} {product_type}"
     part_key = (part or "").strip().casefold()
 
+    if part_key == "apparel":
+        # Skate apparel (owner, 2026-11-29): its own section and rules
+        # (sports/apparel.py), 20% off or more.
+        from sports import apparel
+        return apparel.rule_reason("skate", name, product_type, price_new, price_old)
+
     if part_key == "packs":
         # Backpacks and hydration packs (sports/packs.py): a pack, and not one
         # of another sport's own brands. The apparel words don't apply.

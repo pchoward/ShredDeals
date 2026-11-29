@@ -90,7 +90,7 @@ _BRANDS = {
 }
 # Skate's menu, in shop order (Tactics' too): completes second, shoes last.
 PART_ORDER = ("Decks", "Completes", "Trucks", "Wheels", "Bearings", "Accessories", "Helmets", "Protection", "Packs",
-              "Sneakers")
+              "Sneakers", "Apparel")  # Apparel last (owner, 2026-11-29; sports/apparel.py)
 # Helmets are protective gear shown under their own heading; they share
 # Protection's type and size filters.
 PROTECTIVE_PARTS = ("Protection", "Helmets")

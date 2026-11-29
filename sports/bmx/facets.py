@@ -1,5 +1,5 @@
 """BMX UI configuration. Offer extraction is owned by the BMX adapter."""
-from sports import packs, protection
+from sports import apparel, packs, protection
 
 FIELDS = (
     # "Type" (owner, 2026-11-26: shops say Type, not "Product kind"). The key
@@ -29,4 +29,4 @@ FIELDS = (
     {"key": "axle", "label": "Axle", "param": "bmx_axle", "categories": ("Bikes", "Frames & Forks", "Wheels", "Wheel Parts", "Wheels & Hubs")},
     {"key": "material", "label": "Material", "param": "bmx_material", "categories": ()},
     {"key": "color", "label": "Color", "param": "bmx_color", "categories": ()},
-) + protection.facet_fields("bmx", ("Protection", "Helmets", "Goggles", "Gloves")) + packs.facet_fields("bmx")
+) + protection.facet_fields("bmx", ("Protection", "Helmets", "Goggles", "Gloves")) + packs.facet_fields("bmx") + apparel.facet_fields("bmx")

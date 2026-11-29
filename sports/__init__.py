@@ -181,26 +181,33 @@ MTB = Sport(
 
 SPORTS = {sport.id: sport for sport in (SKATE, SKI, MTB, BMX)}
 
-# Apparel (owner, 2026-11-29; sports/apparel.py): its own stores, scrape and
-# data folder so a slow or failed apparel run never touches the gear runs.
-# Not a tab: the MTB page merges its listings in when it is built
-# (sports/apparel_merge.py).
-MTB_APPAREL = Sport(
-    id="mtb-apparel",
-    facets="sports.mtb.facets",
-    label="MTB Apparel",
-    brand="ShredDeals MTB",
-    parts=("Apparel",),
-    default_part="all",
-    data_dir="catalogs/mtb/apparel",
-    page_path="",
-    aliases="sports/mtb/aliases.json",
-    scrapers="sports.mtb.apparel:scrapers",
-    rules="sports.mtb.rules:filter_reason",
-    merge_into="mtb",
-)
+# Apparel (owner, 2026-11-29; sports/apparel.py): one section per sport,
+# each with its own stores, scrape and data folder, so a slow or failed
+# apparel run never touches the gear runs. Not tabs: each sport's page merges
+# its section's listings in when it is built (sports/apparel_merge.py).
+def _apparel(sport, facets):
+    return Sport(
+        id=f"{sport.id}-apparel",
+        facets=facets,
+        label=f"{sport.label} Apparel",
+        brand=sport.brand,
+        parts=("Apparel",),
+        default_part="all",
+        data_dir=f"catalogs/{sport.id}/apparel",
+        page_path="",
+        aliases=sport.aliases,
+        scrapers=f"sports.apparel_stores:{sport.id}",
+        rules=sport.rules,
+        merge_into=sport.id,
+    )
 
-SECTIONS = {section.id: section for section in (MTB_APPAREL,)}
+
+MTB_APPAREL = _apparel(MTB, "sports.mtb.facets")
+SKI_APPAREL = _apparel(SKI, "sports.ski.facets")
+BMX_APPAREL = _apparel(BMX, "sports.bmx.facets")
+SKATE_APPAREL = _apparel(SKATE, "")
+
+SECTIONS = {section.id: section for section in (MTB_APPAREL, SKI_APPAREL, BMX_APPAREL, SKATE_APPAREL)}
 
 
 def no_stores():

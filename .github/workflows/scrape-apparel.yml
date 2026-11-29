@@ -1,9 +1,10 @@
 name: Scraper - Apparel
 
 # Apparel (owner, 2026-11-29; sports/apparel.py): clothing at least 20% off,
-# starting with MTB. Its own run, at its own time, into its own folder
-# (catalogs/mtb/apparel), so it never slows or breaks the gear scrapes. The
-# MTB page is then rebuilt from saved data and shows it under Apparel.
+# on every sport. One run, at its own time, into each sport's own folder
+# (catalogs/<sport>/apparel), so it never slows or breaks the gear scrapes.
+# Each sport's page is then rebuilt from saved data and shows it under
+# Apparel. A sport whose apparel scrape fails keeps its previous apparel.
 # robots.txt is checked before every request, as in every scrape.
 on:
   schedule:
@@ -20,7 +21,7 @@ permissions:
 jobs:
   scrape:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 40
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -36,11 +37,20 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-      - name: Scrape MTB apparel
-        run: python scraper.py --sport mtb-apparel
+      - name: Scrape apparel
+        run: |
+          for SPORT in mtb ski bmx skate; do
+            echo "::group::Scrape $SPORT apparel"
+            python scraper.py --sport "$SPORT-apparel" || echo "::warning::$SPORT apparel scrape failed; keeping its previous data"
+            echo "::endgroup::"
+          done
 
-      - name: Rebuild the MTB page with it
-        run: python rebuild_page.py --sport mtb --skip-if-missing
+      - name: Rebuild each sport's page with it
+        run: |
+          python rebuild_page.py --skip-if-missing
+          for SPORT in mtb ski bmx; do
+            python rebuild_page.py --sport "$SPORT" --skip-if-missing
+          done
 
       - name: Update the homepage's sport tabs
         # The homepage links each sport page with a version stamp; a rebuilt
@@ -51,10 +61,15 @@ jobs:
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
-          if [ -e catalogs/mtb/apparel ]; then git add -A -- catalogs/mtb/apparel; fi
-          if [ -e mtb/sale_items_chart.html ]; then git add -A -- mtb; fi
-          git add index.html navigation discover
-          git diff --quiet --cached || git commit -m "Update MTB apparel $(date +'%Y-%m-%d %H:%M')"
+          for SPORT in mtb ski bmx skate; do
+            if [ -e "catalogs/$SPORT/apparel" ]; then git add -A -- "catalogs/$SPORT/apparel"; fi
+          done
+          for SPORT in mtb ski bmx; do
+            if [ -e "$SPORT/sale_items_chart.html" ]; then git add -A -- "$SPORT"; fi
+          done
+          git add sale_items_chart.html index.html navigation discover
+          if [ -e history.json ]; then git add history.json; fi
+          git diff --quiet --cached || git commit -m "Update apparel $(date +'%Y-%m-%d %H:%M')"
           for attempt in 1 2 3 4; do
             git pull --rebase origin main && git push && break
             git rebase --abort 2>/dev/null || true

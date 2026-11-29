@@ -27,7 +27,7 @@ ShredDeals (shreddeals.com) lists marked-down gear from many shops, on four spor
 - **Menus:** `docs/menu-wireframe.md` (rules, plus a link to the live wireframe page). Change the wireframe first, then `sports/headings.py`.
 - **Workflows:**
   - Scrapes: `scrape.yml` (Skate, 07:17 UTC plus backups) and `scrape-sports.yml` (BMX/Ski/MTB, 21:37 UTC plus backups).
-  - Apparel: `scrape-apparel.yml` (MTB Apparel, 13:11 UTC). Its own data in `catalogs/mtb/apparel`, merged into the MTB page at build (`sports/apparel.py`, `sports/apparel_merge.py`; 20% minimum, owner 2026-11-29).
+  - Apparel: `scrape-apparel.yml` (every sport's Apparel, 13:11 UTC). Each sport's own data in `catalogs/<sport>/apparel`, merged into that sport's page at build (`sports/apparel.py` rules, `sports/apparel_stores.py` stores, `sports/apparel_merge.py`; 20% minimum, owner 2026-11-29). Skate's apparel filters are Codex task 31.
   - Sale checker every 2 hours: `sale-sniffer.yml`.
   - Page rebuild after each merge: `rebuild-page.yml`.
   - Promo codes twice a day: `promo-check.yml` (store pages, plus store newsletters through a separate job).

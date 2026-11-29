@@ -14,6 +14,15 @@ from filters import normalize_product_name
 _APPAREL = ("t-shirt", " tee ", "hoodie", "sweatshirt", "socks", " hat ", "beanie", "sticker", "gift card")
 
 
+def _apparel(sport, name, part, product_type, price_new, price_old):
+    """Apparel (owner, 2026-11-29) has its own section and rules
+    (sports/apparel.py); not one of the gear scrapers' categories."""
+    if part != "Apparel":
+        return False
+    from sports import apparel
+    return apparel.rule_reason(sport.id, name, product_type, price_new, price_old)
+
+
 def _basic(sport, name, part):
     name = normalize_product_name(name)
     if not name:
@@ -59,6 +68,9 @@ def skate_only_pads(name):
 
 def bmx(name, part, url="", price_new=None, price_old=None, description="", product_type=""):
     import sports
+    apparel = _apparel(sports.BMX, name, part, product_type, price_new, price_old)
+    if apparel is not False:
+        return apparel
     if _EBIKE.search(f"{name} {product_type}"):
         return "electric bike"
     reason = _basic(sports.BMX, name, part)
@@ -80,6 +92,9 @@ _BIKE_WORDS = re.compile(r"\b(?:mtb|bike|cycling|mountain\s+bike)\b", re.I)
 
 def ski(name, part, url="", price_new=None, price_old=None, description="", product_type=""):
     import sports
+    apparel = _apparel(sports.SKI, name, part, product_type, price_new, price_old)
+    if apparel is not False:
+        return apparel
     if part != "Packs" and _BIKE_WORDS.search(name or ""):
         return "bike gear"
     return _basic(sports.SKI, name, part)
