@@ -139,7 +139,8 @@ def part_for(name):
     if packs.is_pack(name):
         return packs.PART
     from sports.mtb.rules import title_part
-    return title_part(name)
+    # "Wheels Mfg" is a brand: its bottom brackets aren't wheels.
+    return title_part(re.sub(r"(?i)\bwheels?\s*(?:mfg|manufacturing)\b", " ", str(name or "")))
 
 
 class UniversalCyclesScraper(Scraper):

@@ -144,13 +144,26 @@ def heading(sport_id, item):
     return _RENAMED.get(sport_id, {}).get(part, part)
 
 
+def _amount(value):
+    try:
+        return float(str(value).replace("$", "").replace(",", ""))
+    except (TypeError, ValueError):
+        return None
+
+
 def _with_kind(item, kind):
     """A copy of an MTB listing with its Type on every offer, so the
     sidebar's Type filter (``kind``) reads it like any other spec."""
     if not kind:
         return item
+    found = item.get("technical_offers") or []
+    if not found:
+        # A store with no variant offers (Universal Cycles) gets one from the
+        # listing itself; the sidebar reads Type only from offers.
+        found = [{"price": _amount(item.get("price_new")), "compare": _amount(item.get("price_old")),
+                  "available": None, "specs": {}}]
     offers = [dict(offer, specs=dict(offer.get("specs") or {}, kind=[kind])) if isinstance(offer, dict) else offer
-              for offer in item.get("technical_offers") or []]
+              for offer in found]
     specs = dict(item.get("technical_specs") or {}, kind=[kind])
     return dict(item, technical_offers=offers, technical_specs=specs)
 
