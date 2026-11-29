@@ -101,6 +101,10 @@ def filter_reason(name,part,url='',price_new=None,price_old=None,description='',
         return 'triple crankset or 3x part'
     if part!='Bikes' and re.search(_RIM_BRAKE,both,re.I) and not re.search(r'\bdisc\b',str(name),re.I):
         return 'V-brake or rim brake part'
+    # Track pedals and 1/2" pedals (owner, 2026-11-28): velodrome bikes and
+    # one-piece kids'/BMX cranks, not mountain bikes.
+    if part=='Pedals' and re.search(r'\btrack\b|(?<![\d/])1/2\s*(?:"|`|”|\'\'|inch\b|in\b)',str(name),re.I):
+        return 'track or 1/2-inch pedal'
     # Frame protection kits, number plates and other frame add-ons are filed
     # under Frames by some shops (Fanatik's "Frame Protection" type, RideWrap
     # kits; The Lost Co.'s ODI number plate). They aren't frames, and MTB has
