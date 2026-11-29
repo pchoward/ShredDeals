@@ -82,6 +82,28 @@ class ListingsWithoutOffersTests(unittest.TestCase):
         self.assertEqual(shown["technical_offers"][0]["price"], 39.99)
         self.assertIsNone(item["technical_offers"])  # stored data unchanged
 
+    def test_universal_cycles_tires_get_wheel_size_and_width(self):
+        from sports.headings import regroup
+        def specs(name):
+            item = {"name": name, "url": "u", "store": "Universal Cycles", "part": "Tires",
+                    "price_new": "$30", "price_old": "$60", "technical_offers": None}
+            return regroup({"Tires": [item]}, "mtb")["Tires"][0]["technical_offers"][0]["specs"]
+        found = specs('45NRTH Kahva TR Studded 29" Tires - Width: 2.25"')
+        self.assertEqual((found["wheel_size"], found["tire_width"]), (["29"], ["2.25"]))
+        found = specs('Maxxis Minion DHR II 3C MaxxTerra/EXO TR 27.5 Tire - Width: 2.3", 2.4", 2.6"')
+        self.assertEqual((found["wheel_size"], found["tire_width"]), (["27.5"], ["2.3", "2.4", "2.6"]))
+        self.assertEqual(specs('45NRTH Wrathchild TR Studded 27.5+ Tire - Width: 3.0"')["wheel_size"], ["27.5"])
+
+
+class RoadTiresTests(unittest.TestCase):
+    def test_road_and_gravel_tires_go(self):
+        from sports.mtb.rules import filter_reason
+        for name in ("Goodyear Eagle Dyn:HP TLR 700 Tire - Width: 28mm, 30mm, 32mm",
+                     'Continental Super Sport Plus 27" Tire - Width: 1 1/8", 1 1/4"',
+                     "Schwalbe G-One R RaceGuard ADX TLR OEM Tire - Width: 45mm"):
+            self.assertEqual(filter_reason(name, "Tires"), "explicit non-MTB equipment", name)
+        self.assertIsNone(filter_reason('Maxxis Minion DHF 3C MaxxTerra EXO TR 29" Tire - Width: 2.5"', "Tires"))
+
 
 if __name__ == "__main__":
     unittest.main()
