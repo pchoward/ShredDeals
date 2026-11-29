@@ -20,7 +20,7 @@ class ProductionNavigationTests(unittest.TestCase):
             self.assertEqual({str(p.relative_to(root)) for p in root.rglob('*') if p.is_file()},
                              {'index.html','navigation/navigation.js','navigation/navigation.css','navigation/skate-bridge.js',
                               'discover/view.js','discover/mtb-dirt-jump/index.html','.well-known/ucp-agent.json',
-                              *{'navigation/'+sport+'-categories.json' for sport in ('skate','ski','mtb','bmx')}})
+                              *{'navigation/'+sport+'-categories.json' for sport in ('skate', *sports.published_catalogs(SOURCE))}})
             html=path.read_text();soup=BeautifulSoup(html,'html.parser')
             config=json.loads(soup.select_one('#sportConfig').string)
             self.assertTrue(config['production'])
@@ -30,7 +30,6 @@ class ProductionNavigationTests(unittest.TestCase):
             self.assertNotIn('live delivery is disabled',html)
             self.assertTrue(soup.select_one('noscript a[href="sale_items_chart.html"]'))
             # Other sports get a tab once their catalog has listings (sports.published_catalogs).
-            import sports
             live=sports.published_catalogs(SOURCE)
             for sport in config['sports'][1:]:self.assertEqual(sport['catalog'],live.get(sport['id']))
             for name in ('navigation.js','navigation.css','skate-bridge.js'):
@@ -127,7 +126,7 @@ class ProductionNavigationTests(unittest.TestCase):
             root=Path(directory);publish(root)
             for relative in ('index.html','navigation/navigation.js','navigation/navigation.css','navigation/skate-bridge.js',
                              'discover/view.js','discover/mtb-dirt-jump/index.html','.well-known/ucp-agent.json',
-                             *('navigation/'+sport+'-categories.json' for sport in ('skate','ski','mtb','bmx'))):
+                             *('navigation/'+sport+'-categories.json' for sport in ('skate', *sports.published_catalogs(SOURCE)))):
                 self.assertEqual((root/relative).read_bytes(),(SOURCE/relative).read_bytes())
         config=(SOURCE/'_config.yml').read_text()
         self.assertNotIn('  - "index.html"',config)

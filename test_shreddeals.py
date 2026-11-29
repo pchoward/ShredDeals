@@ -13,9 +13,9 @@ from previews.shreddeals import SOURCE,HERE,build,load_config,skate_query_keys
 
 
 class ShredDealsTests(unittest.TestCase):
-    def test_navigation_config_covers_four_sports_without_segmentation(self):
+    def test_navigation_config_covers_five_sports_without_segmentation(self):
         config=load_config(HERE/'sports.json')
-        self.assertEqual([sport['label'] for sport in config['sports']],['Skate','Ski','Snowboard','MTB','BMX'])  # Snowboard: owner, 2026-11-29
+        self.assertEqual([sport['label'] for sport in config['sports']],['Skate','Ski','Snowboard','MTB','BMX'])
         for sport in config['sports']:
             self.assertNotIn('disciplines',sport)
             if sport['id']!='skate':
