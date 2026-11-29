@@ -68,7 +68,12 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
   await frame.evaluate(query=>applySnapshot(decodeQuery(query)),query);
   const sample=all.find(r=>chosen.includes(r.store)&&r.brand&&Number.isFinite(r.price));assert(sample);
   await frame.evaluate(sample=>{
-   filterByPart(sample.part);setSelect('brandSelect',sample.brand);
+   filterByPart(sample.part);
+   // Keep the price/store oracle on the full heading population.
+   if(typeof SportSpecFilters!=='undefined'&&SportSpecFilters.mainValues(sample.part).length){
+    SportSpecFilters.restore({kind:'all'});
+   }
+   setSelect('brandSelect',sample.brand);
    document.getElementById('priceMax').value=sample.price;
    document.getElementById('sortSelect').value='price';applySortChoice();applyFilters();
   },sample);
