@@ -115,8 +115,15 @@ async function main(){
       for(const row of baseRows)observed[row.store]=(observed[row.store]||0)+1;
       for(const [store,count] of Object.entries(observed))assert.equal(stores[store],count,store+' deck count');
       await frame.locator('#sortSelect').selectOption('discount');
-      const discounts=(await rows(frame)).filter(row=>row.discount!=='null').map(row=>Number(row.discount));
-      assert.deepEqual(discounts,[...discounts].sort((a,b)=>b-a));
+      // Sold-out listings sort after everything that can be bought (page.js
+      // compareSort), so check each group's order and that sold-out comes last.
+      const sorted=(await rows(frame)).filter(row=>row.discount!=='null');
+      const soldAt=sorted.findIndex(row=>row.soldout==='1');
+      if(soldAt>=0)assert(sorted.slice(soldAt).every(row=>row.soldout==='1'),'sold-out listings come after buyable ones');
+      for(const group of [sorted.filter(row=>row.soldout!=='1'),sorted.filter(row=>row.soldout==='1')]){
+       const discounts=group.map(row=>Number(row.discount));
+       assert.deepEqual(discounts,[...discounts].sort((a,b)=>b-a));
+      }
      }
      const sample=baseRows[0];
      await control(frame,'storeSelect',sample.store);await control(frame,'brandSelect',sample.brand);

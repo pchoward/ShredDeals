@@ -4881,38 +4881,38 @@
         "Bike Mart_Bikes": {
           "fields": {
             "brand": 1.0,
-            "frame_material": 0.55,
+            "frame_material": 0.524,
             "frame_size": 1.0,
             "image": 1.0,
-            "link": 0.15,
+            "link": 0.143,
             "power": 1.0,
-            "speed": 0.05,
-            "suspension": 0.9,
-            "travel_mm": 0.05,
-            "wheel_size": 0.1,
-            "width": 0.15
+            "speed": 0.048,
+            "suspension": 0.905,
+            "travel_mm": 0.048,
+            "wheel_size": 0.095,
+            "width": 0.143
           },
-          "items": 20
+          "items": 21
         },
         "Bike Mart_Brakes": {
           "fields": {
             "brand": 1.0,
             "image": 1.0,
             "link": 0.017,
-            "rotor_mm": 0.174,
+            "rotor_mm": 0.181,
             "width": 0.017
           },
-          "items": 115
+          "items": 116
         },
         "Bike Mart_Cockpit": {
           "fields": {
             "brand": 1.0,
             "image": 1.0,
-            "link": 0.027,
+            "link": 0.026,
             "versions": 0.038,
             "width": 0.019
           },
-          "items": 264
+          "items": 265
         },
         "Bike Mart_Drivetrain": {
           "fields": {
@@ -4936,41 +4936,42 @@
           "fields": {
             "brand": 1.0,
             "image": 1.0,
-            "pedal_material": 0.542,
-            "pedal_thread": 0.583,
-            "pedal_type": 0.938,
-            "width": 0.25
+            "link": 0.04,
+            "pedal_material": 0.54,
+            "pedal_thread": 0.56,
+            "pedal_type": 0.94,
+            "width": 0.24
           },
-          "items": 48
+          "items": 50
         },
         "Bike Mart_Tires": {
           "fields": {
             "brand": 1.0,
-            "casing": 0.425,
+            "casing": 0.423,
             "image": 1.0,
-            "link": 0.03,
-            "tire_width": 0.763,
-            "tubeless": 0.492,
-            "versions": 0.008,
-            "wheel_size": 0.771,
-            "width": 0.865
+            "link": 0.034,
+            "tire_width": 0.76,
+            "tubeless": 0.491,
+            "versions": 0.007,
+            "wheel_size": 0.768,
+            "width": 0.861
           },
-          "items": 266
+          "items": 267
         },
         "Bike Mart_Wheels": {
           "fields": {
             "axle": 0.028,
             "brand": 1.0,
-            "diameter_mm": 0.156,
-            "diameters_mm": 0.156,
+            "diameter_mm": 0.155,
+            "diameters_mm": 0.155,
             "durometers": 0.038,
             "image": 0.995,
             "link": 0.009,
             "versions": 0.061,
-            "wheel_size": 0.104,
+            "wheel_size": 0.103,
             "width": 0.005
           },
-          "items": 212
+          "items": 213
         },
         "Bikes Online_Bikes": {
           "fields": {
@@ -5744,6 +5745,8 @@
     "Bike Mart": [
       "(none)",
       "12-Inch Kids Bike",
+      "20-Inch Kids Bike",
+      "24-Inch Kids Bike",
       "Air Springs & Parts",
       "Axles & Axle Parts",
       "Bar Tape",

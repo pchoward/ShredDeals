@@ -50,7 +50,7 @@ against a strict pattern.
 5. **GitHub variables:** `NEWSLETTERS_ENABLED` = `1`, and `ALERTS_API_URL`
    = the Worker URL.
 6. **Sign `deals@shreddeals.com` up** for the newsletters of Jenson USA, Dan's
-   Comp and Competitive Cyclist. These are owner-approved subscriptions only
+   Comp, Competitive Cyclist and Universal Cycles (weekly Special Sheet, 2026-11-29). These are owner-approved subscriptions only
    (CLAUDE.md).
 
 ## Adding a store
