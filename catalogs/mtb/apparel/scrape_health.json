@@ -1,0 +1,98 @@
+{
+  "runs": [
+    {
+      "date": "2026-11-29",
+      "results": {
+        "Fanatik_Apparel": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": null,
+            "baseline_samples": 0,
+            "median_absolute_deviation": null,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "insufficient_history"
+          }
+        },
+        "Race Face_Apparel": {
+          "count": 35,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": null,
+            "baseline_samples": 0,
+            "median_absolute_deviation": null,
+            "actual_count": 35,
+            "percentage_change": null,
+            "reason": "insufficient_history"
+          }
+        },
+        "Troy Lee Designs_Apparel": {
+          "count": 203,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": null,
+            "baseline_samples": 0,
+            "median_absolute_deviation": null,
+            "actual_count": 203,
+            "percentage_change": null,
+            "reason": "insufficient_history"
+          }
+        },
+        "Worldwide Cyclery_Apparel": {
+          "count": 20,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": null,
+            "baseline_samples": 0,
+            "median_absolute_deviation": null,
+            "actual_count": 20,
+            "percentage_change": null,
+            "reason": "insufficient_history"
+          }
+        }
+      },
+      "scanned_at": "2026-11-29T11:19:25+00:00"
+    }
+  ],
+  "baseline": {
+    "Race Face_Apparel": {
+      "date": "2026-11-29",
+      "count": 35
+    },
+    "Troy Lee Designs_Apparel": {
+      "date": "2026-11-29",
+      "count": 203
+    },
+    "Worldwide Cyclery_Apparel": {
+      "date": "2026-11-29",
+      "count": 20
+    }
+  },
+  "completeness_baseline": {
+    "Fanatik_Apparel": [
+      {
+        "date": "2026-11-29",
+        "count": 0
+      }
+    ],
+    "Race Face_Apparel": [
+      {
+        "date": "2026-11-29",
+        "count": 35
+      }
+    ],
+    "Troy Lee Designs_Apparel": [
+      {
+        "date": "2026-11-29",
+        "count": 203
+      }
+    ],
+    "Worldwide Cyclery_Apparel": [
+      {
+        "date": "2026-11-29",
+        "count": 20
+      }
+    ]
+  }
+}
