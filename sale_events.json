@@ -10,10 +10,10 @@
           "cut_high": 17,
           "cut_low": 14,
           "deals": {
-            "deals": 375,
+            "deals": 371,
             "high": 30,
             "low": 12,
-            "max_off": 64,
+            "max_off": 61,
             "uniform": 12
           },
           "end": null,
@@ -24,17 +24,44 @@
             }
           ],
           "kind": "sale",
-          "listings": 32,
+          "listings": 31,
           "moment": "",
           "start": "2026-10-31",
           "steps": [],
-          "tracked": 133,
+          "tracked": 131,
           "uniform": false
         }
       ]
     },
     "Deathgear": {
-      "events": []
+      "events": [
+        {
+          "cut": 4,
+          "cut_high": 11,
+          "cut_low": 4,
+          "deals": {
+            "deals": 34,
+            "high": 30,
+            "low": 17,
+            "max_off": 57,
+            "uniform": null
+          },
+          "end": null,
+          "headlines": [
+            {
+              "from": "2026-11-29",
+              "text": "up to 57% off (most 17-30%)"
+            }
+          ],
+          "kind": "sale",
+          "listings": 16,
+          "moment": "Black Friday / Cyber Week",
+          "start": "2026-11-29",
+          "steps": [],
+          "tracked": 33,
+          "uniform": true
+        }
+      ]
     },
     "Demon": {
       "events": []
@@ -177,11 +204,11 @@
           "cut_low": 19,
           "end": "2026-09-11",
           "kind": "sale",
-          "listings": 28,
+          "listings": 23,
           "moment": "Labor Day",
           "start": "2026-09-03",
           "steps": [],
-          "tracked": 30,
+          "tracked": 25,
           "uniform": true
         },
         {
@@ -209,18 +236,14 @@
           "cut_high": 21,
           "cut_low": 17,
           "deals": {
-            "deals": 443,
-            "high": 33,
+            "deals": 436,
+            "high": 31,
             "low": 20,
             "max_off": 93,
             "uniform": null
           },
           "end": null,
           "headlines": [
-            {
-              "from": "2026-11-09",
-              "text": "up to 62% off (most 20-31%)"
-            },
             {
               "from": "2026-11-12",
               "text": "up to 70% off (most 20-33%)"
@@ -240,6 +263,10 @@
             {
               "from": "2026-11-28",
               "text": "up to 93% off (most 20-33%)"
+            },
+            {
+              "from": "2026-11-29",
+              "text": "up to 93% off (most 20-31%)"
             }
           ],
           "kind": "sale",
@@ -256,5 +283,5 @@
       "events": []
     }
   },
-  "updated": "2026-11-28"
+  "updated": "2026-11-29"
 }
