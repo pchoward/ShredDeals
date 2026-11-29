@@ -1,27 +1,27 @@
 {
-  "checked_at": "2026-11-28T17:56:27+00:00",
+  "checked_at": "2026-11-29T03:51:51+00:00",
   "counts": {
     "action": 1,
     "watch": 1
   },
-  "date": "2026-11-28",
+  "date": "2026-11-29",
   "findings": [
-    {
-      "key": "Tactics_Protection",
-      "kind": "held",
-      "level": "action",
-      "reason": "scrape_failed",
-      "runs": 2,
-      "store": "Tactics"
-    },
     {
       "change": "rise",
       "count": 189,
       "kind": "volume",
       "level": "watch",
-      "median": 90,
+      "median": 94,
       "store": "Albe's BMX"
+    },
+    {
+      "change": "drop",
+      "count": 0,
+      "kind": "volume",
+      "level": "action",
+      "median": 40,
+      "store": "Tactics"
     }
   ],
-  "last_scrape": "2026-11-28T17:14:16+00:00"
+  "last_scrape": "2026-11-29T03:21:03+00:00"
 }

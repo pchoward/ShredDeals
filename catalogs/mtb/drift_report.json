@@ -1,10 +1,45 @@
 {
-  "checked_at": "2026-11-28T17:56:27+00:00",
+  "checked_at": "2026-11-29T03:51:51+00:00",
   "counts": {
-    "action": 0,
+    "action": 1,
     "watch": 0
   },
-  "date": "2026-11-28",
-  "findings": [],
-  "last_scrape": "2026-11-28T17:43:05+00:00"
+  "date": "2026-11-29",
+  "findings": [
+    {
+      "count": 36,
+      "examples": [
+        {
+          "name": "45NRTH Heiruspecs Platform Pedals",
+          "part": "Pedals",
+          "store": "Universal Cycles"
+        },
+        {
+          "name": "45NRTH Helva Platform Pedals",
+          "part": "Pedals",
+          "store": "Universal Cycles"
+        },
+        {
+          "name": "Crank Brothers Candy 1 Pedals",
+          "part": "Pedals",
+          "store": "Universal Cycles"
+        },
+        {
+          "name": "Crank Brothers Candy 7 Pedals",
+          "part": "Pedals",
+          "store": "Universal Cycles"
+        },
+        {
+          "name": "Crank Brothers Doubleshot 2 Pedals",
+          "part": "Pedals",
+          "store": "Universal Cycles"
+        }
+      ],
+      "field": "pedal_type",
+      "kind": "new_unclassified",
+      "label": "pedal type",
+      "level": "action"
+    }
+  ],
+  "last_scrape": "2026-11-29T03:41:49+00:00"
 }
