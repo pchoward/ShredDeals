@@ -376,3 +376,10 @@ class MtbShopifyScraper(shopify.ShopifyScraper):
 
 def scrapers():
     return [MtbShopifyScraper(store,part) for store in STORES for part in PARTS]
+
+
+def all_scrapers():
+    """Every MTB scraper for a run: the Shopify stores above, plus Universal
+    Cycles (owner, 2026-11-29), whose "Specials" page isn't Shopify."""
+    from sports.mtb import universal_cycles
+    return scrapers()+universal_cycles.scrapers()

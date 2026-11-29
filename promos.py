@@ -508,6 +508,7 @@ NEWSLETTER_STORES = {
     "Jenson USA": ("https://www.jensonusa.com/", ["mtb"]),
     "Dan's Comp": ("https://www.danscomp.com/", ["bmx"]),
     "Competitive Cyclist": ("https://www.competitivecyclist.com/", ["mtb"]),
+    "Universal Cycles": ("https://www.universalcycles.com/", ["mtb"]),
 }
 NEWSLETTER_DAYS = 7  # a mailed code with no end date shows this long
 NEWSLETTER_LOOKBACK = 45  # days of mail read (the Worker keeps 45)
