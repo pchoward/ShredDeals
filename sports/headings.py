@@ -38,7 +38,7 @@ GEAR = ("Helmets", "Goggles", "Gloves", "Protection", "Packs")
 # & Hydration", evo's "Hydration Packs & Bags"). The store category stays
 # Packs. Skate's menu is built in page.py/page.js (Codex's task 25).
 PACKS = "Packs"
-PACKS_HEADING = {"ski": "Backpacks", "bmx": "Backpacks", "mtb": "Packs & Hydration"}
+PACKS_HEADING = {"ski": "Backpacks", "bmx": "Backpacks", "mtb": "Packs & Hydration", "snowboard": "Backpacks"}
 PACKS_HEADINGS = (PACKS,) + tuple(sorted(set(PACKS_HEADING.values())))
 
 
@@ -49,6 +49,8 @@ def _gear(sport_id):
 HEADINGS = {
     "skate": ("Decks", "Completes", "Trucks", "Wheels", "Bearings", "Accessories") + GEAR + ("Sneakers",),
     "ski": ("Skis", "Boots", "Bindings", "Poles") + _gear("ski") + ("Apparel",),
+    # Tactics' order: boards, bindings, boots (owner, 2026-11-29).
+    "snowboard": ("Snowboards", "Bindings", "Boots") + _gear("snowboard"),
     "mtb": ("Bikes", "Frames", "Suspension", "Wheels", "Tires", "Drivetrain", "Brakes", "Cockpit", "Pedals",
             "Tools & Care") + _gear("mtb") + ("Apparel",),  # owner, 2026-11-29: sports/apparel.py
     "bmx": ("Bikes", "Frames & Forks", "Bars & Steering", "Drivetrain", "Wheels & Hubs", "Tires & Tubes",
@@ -58,6 +60,7 @@ HEADINGS = {
 # Store category -> heading, where it is a plain rename or merge.
 _RENAMED = {
     "ski": {PACKS: PACKS_HEADING["ski"]},
+    "snowboard": {PACKS: PACKS_HEADING["snowboard"]},
     "mtb": {"Forks & Shocks": "Suspension", PACKS: PACKS_HEADING["mtb"]},
     "bmx": {"Steering": "Bars & Steering", "Wheels": "Wheels & Hubs", "Wheel Parts": "Wheels & Hubs",
             "Tires": "Tires & Tubes", "Seating": "Seats & Posts", "Braking": "Brakes", PACKS: PACKS_HEADING["bmx"]},
@@ -66,6 +69,7 @@ _RENAMED = {
 # Old ?type= links keep working: the old category's slug opens its heading.
 ALIASES = {
     "ski": {"body-armor": "Protection", "packs": PACKS_HEADING["ski"], "pack": PACKS_HEADING["ski"]},
+    "snowboard": {"packs": PACKS_HEADING["snowboard"], "pack": PACKS_HEADING["snowboard"]},
     "mtb": {"forks-shocks": "Suspension", "packs": PACKS_HEADING["mtb"], "pack": PACKS_HEADING["mtb"]},
     "bmx": {"steering": "Bars & Steering", "wheels": "Wheels & Hubs", "wheel-parts": "Wheels & Hubs",
             "tires": "Tires & Tubes", "seating": "Seats & Posts", "braking": "Brakes", "pads-gloves": "Protection",

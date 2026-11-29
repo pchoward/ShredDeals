@@ -1,0 +1,124 @@
+"""Snowboard stores (owner, 2026-11-29: "start with Tactics and add a few
+more stores").
+
+* Tactics: its own reader (sports/snowboard/tactics.py), with Tactics'
+  filters from each product page.
+* Ski and snow shops already read for Ski (Shopify): their general sale
+  collections also hold snowboards, bindings and boots, which the Ski rules
+  leave out. They are read again here, by this sport's own scrape. A ski
+  shop's "Boots" are usually ski boots, so a product counts as snowboard
+  gear only when its type or title says snowboard (or splitboard), or it is
+  a snowboard-only brand.
+* Exodus, a skate and snow shop read for Skate, the same way.
+
+robots.txt is checked before every request (stores/shopify.py).
+"""
+
+import re
+
+import sports
+from sports import brands
+from sports.snowboard import specs as snow_specs
+from sports.snowboard import tactics
+from stores import shopify
+
+PARTS = ("Snowboards", "Bindings", "Boots")
+
+# Brands that make only snowboard gear: their boots and bindings are snowboard ones.
+SNOWBOARD_BRANDS = re.compile(
+    r"\b(?:burton|union|flux|now\s+bindings|thirtytwo|32|lib\s*tech|gnu|jones|capita|never\s+summer|arbor"
+    r"|bataleon|nidecker|yes\.?|korua|endeavor|signal|dinosaurs\s+will\s+die|bent\s+metal|drake|spark\s*r&d"
+    r"|karakoram|weston|cardiff|rome\s+sds|rome|ride\s+snowboards|flow)\b", re.I)
+_SNOW = re.compile(r"snowboard|splitboard|split\s*board", re.I)
+_SKI = re.compile(r"\bskis?\b|\bski\s+(?:boots?|bindings?)\b|\balpine\b|\btelemark\b|\bnordic\b", re.I)
+
+
+def product_part(product_type, title, tags=None):
+    """Snowboards, Bindings or Boots, or None for anything else."""
+    kind, name = str(product_type or ""), str(title or "")
+    text = f"{kind} {name}"
+    if _SKI.search(text) and not _SNOW.search(text):
+        return None
+    snowy = bool(_SNOW.search(text)) or bool(SNOWBOARD_BRANDS.search(name))
+    if not snowy:
+        return None
+    if re.search(r"\bbindings?\b", text, re.I) and not re.search(r"\b(?:parts?|straps?|kit|hardware|discs?|screws?)\b", name, re.I):
+        return "Bindings"
+    if re.search(r"\bboots?\b", text, re.I) and not re.search(r"\b(?:liners?|laces?|dryer|heaters?|bags?)\b", name, re.I):
+        return "Boots"
+    if re.search(r"\b(?:snowboards?|splitboards?|split\s*boards?)\b", name, re.I) or re.search(r"^\s*snowboards?\s*$", kind, re.I):
+        if not re.search(r"\b(?:bags?|wax|leash|stomp|lock|tool|jackets?|pants|bibs|gloves|mitts?|helmets?|goggles?"
+                         r"|boots?|bindings?|socks?|hoodie|tee|shirt|beanie|hat|package|kit)\b", name, re.I):
+            return "Snowboards"
+    return None
+
+
+def details(item, product, type_key):
+    """Per-variant specs: board size and width, boot size or binding size,
+    plus what the title, type and tags state."""
+    tags = product.get("tags")
+    tag_text = " ".join(tags) if isinstance(tags, list) else str(tags or "")
+    common = snow_specs.from_text(item.get("part"), f"{item.get('name', '')} {product.get('product_type', '')} {tag_text}")
+    offers = []
+    for variant in shopify.sale_variants(product):
+        values = [variant.get(f"option{index}") for index in (1, 2, 3)] + [variant.get("title")]
+        specs = {key: list(found) for key, found in common.items()}
+        part = item.get("part")
+        if part == "Snowboards":
+            length = next((snow_specs.board_size(value) for value in values if snow_specs.board_size(value)), None)
+            if length:
+                specs["board_size"] = [length]
+            wide = next((snow_specs.width(value) for value in values if snow_specs.width(value)), None)
+            if wide:
+                specs["board_width"] = [wide]
+        elif part == "Boots":
+            size = next((snow_specs.boot_size(value) for value in values if snow_specs.boot_size(value)), None)
+            if size:
+                specs["boot_size"] = [size]
+        elif part == "Bindings":
+            size = next((snow_specs.binding_size(value) for value in values if snow_specs.binding_size(value)), None)
+            if size:
+                specs["binding_size"] = [size]
+        try:
+            price, compare = float(shopify._amount(variant["price"])), float(shopify._amount(variant["compare_at_price"]))
+        except (TypeError, ValueError, KeyError):
+            continue
+        offers.append({"variant_id": variant.get("id"), "price": price, "compare": compare,
+                       "available": variant.get("available") if isinstance(variant.get("available"), bool) else None,
+                       "specs": specs})
+    if offers:
+        item["technical_offers"] = offers
+        aggregate = {}
+        for offer in offers:
+            if offer["available"] is False:
+                continue
+            for key, found in offer["specs"].items():
+                aggregate.setdefault(key, set()).update(found)
+        item["technical_specs"] = {key: sorted(found) for key, found in aggregate.items()}
+
+
+# Each shop's general sale collections (the ones its Ski or Skate scrape reads).
+SHOPS = (
+    ("Aspen Ski and Board", "https://aspenskiandboard.com", ("sale", "outlet")),
+    ("Skipro", "https://skipro.com", ("sale",)),
+    ("The Pro Ski and Ride", "https://theproskiandride.com", ("clear-the-gear-sale", "clearance")),
+    ("Utah Ski", "https://www.utahskis.com", ("sale",)),
+    ("Willis Ski and Board", "https://www.willisskiandboard.com", ("sale", "clearance-sale")),
+    ("Exodus", "https://exodusrideshop.com", ("sale-1", "black-friday-specials")),
+)
+
+
+def store(name, base, handles):
+    shop = shopify.ShopifyStore(name, name, base, collection=handles[0], more_collections=tuple(handles[1:]),
+                                types={}, brand_of=brands.for_sport(sports.SNOWBOARD), details=details,
+                                track_exclusions=True)
+    shop.product_part = product_part
+    return shop
+
+
+STORES = tuple(store(*shop) for shop in SHOPS)
+
+
+def scrapers():
+    shopify_scrapers = [scraper for shop in STORES for scraper in shopify.scrapers_for(shop, PARTS)]
+    return tactics.scrapers() + shopify_scrapers

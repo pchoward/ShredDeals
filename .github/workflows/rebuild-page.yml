@@ -59,7 +59,7 @@ jobs:
       - name: Rebuild BMX, Ski and MTB pages from their saved data
         # Each sport's own catalogs/<sport>/ data; a sport not scraped yet is skipped.
         run: |
-          for sport in bmx ski mtb; do
+          for sport in bmx ski mtb snowboard; do
             python rebuild_page.py --sport "$sport" --skip-if-missing
           done
 
@@ -72,7 +72,7 @@ jobs:
           git config --local user.name "github-actions[bot]"
           git add sale_items_chart.html
           git add index.html navigation discover
-          for sport in bmx ski mtb; do
+          for sport in bmx ski mtb snowboard; do
             if [ -e "$sport/sale_items_chart.html" ]; then git add "$sport"; fi
           done
           if [ -e history.json ]; then git add history.json; fi

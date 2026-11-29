@@ -179,7 +179,24 @@ MTB = Sport(
     rules="sports.mtb.rules:filter_reason",
 )
 
-SPORTS = {sport.id: sport for sport in (SKATE, SKI, MTB, BMX)}
+# Snowboarding (owner, 2026-11-29: "add snowboarding gear ... start with
+# Tactics"). Its own scrape and workflow (scrape-snowboard.yml), since the
+# others are at their time limits. Filters follow Tactics' own.
+SNOWBOARD = Sport(
+    id="snowboard",
+    facets="sports.snowboard.facets",
+    label="Snowboard",
+    brand="ShredDeals Snowboard",
+    parts=("Snowboards", "Bindings", "Boots", "Helmets", "Protection", "Packs"),
+    default_part="all",
+    data_dir="catalogs/snowboard",
+    page_path="snowboard/sale_items_chart.html",
+    aliases="sports/snowboard/aliases.json",
+    scrapers="sports.snowboard.stores:scrapers",
+    rules="sports.rules:snowboard",
+)
+
+SPORTS = {sport.id: sport for sport in (SKATE, SKI, SNOWBOARD, MTB, BMX)}  # the tabs' order
 
 # Apparel (owner, 2026-11-29; sports/apparel.py): one section per sport,
 # each with its own stores, scrape and data folder, so a slow or failed

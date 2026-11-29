@@ -100,6 +100,25 @@ def ski(name, part, url="", price_new=None, price_old=None, description="", prod
     return _basic(sports.SKI, name, part)
 
 
+# Ski gear isn't snowboard gear: skis, ski boots and bindings, poles.
+_SKI_GEAR = re.compile(r"\bskis?\b(?!\s*(?:&|and|/)\s*snowboard)|\bski\s+(?:boots?|bindings?|poles?)\b|\bpoles?\b"
+                       r"|\balpine\b|\btelemark\b|\bnordic\b|\bcross[- ]country\b|\bgripwalk\b|\bdin\b", re.I)
+_SNOW_PARTS = ("Snowboards", "Bindings", "Boots")
+
+
+def snowboard(name, part, url="", price_new=None, price_old=None, description="", product_type=""):
+    """Snowboards, bindings and boots, and the shared gear headings (owner, 2026-11-29)."""
+    import sports
+    if part in _SNOW_PARTS and _SKI_GEAR.search(f"{name} {product_type}"):
+        return "ski gear"
+    if part != "Packs" and _BIKE_WORDS.search(name or ""):
+        return "bike gear"
+    # Snowskates, sleds and kids' toy boards aren't snowboards.
+    if part == "Snowboards" and re.search(r"\bsnow\s*skates?\b|\bsleds?\b|\bsnow\s*decks?\b|\btoy\b", name or "", re.I):
+        return "not a snowboard"
+    return _basic(sports.SNOWBOARD, name, part)
+
+
 def mtb(name, part, url="", price_new=None, price_old=None, description="", product_type=""):
     import sports
     return _basic(sports.MTB, name, part)

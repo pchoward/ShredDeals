@@ -1,0 +1,152 @@
+"""Snowboard, the fifth sport (owner, 2026-11-29): Tactics first, its filters, its own scrape."""
+
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+import sports
+from sports.snowboard import facets, specs, stores, tactics
+
+TILE = """<div class="browse-grid-item"><a href="/burton/custom-camber-snowboard"><span class="browse-grid-item-image-outer">
+<span class="browse-grid-item-image"><picture><img src="/a/x/o/custom.jpg" alt="Burton Custom Camber Snowboard 2026"></picture>
+</span></span><span class="browse-grid-item-brand">Burton</span> Custom Camber Snowboard 2026</a>
+<span class="browse-grid-item-sale-price">$299.95 <span class="browse-grid-item-discount">(50% off)</span></span></div>"""
+
+PRODUCT = """<div class="product-spec-icons">
+<div class="product-spec-icon-container"><span class="product-spec-icon-name">Ride Style</span>
+<img class="product-spec-icon-image" alt="All-Mountain"><span class="product-spec-icon-description">Anywhere</span></div>
+<div class="product-spec-icon-container"><span class="product-spec-icon-name">Profile</span>
+<img class="product-spec-icon-image" alt="Camber"></div>
+<div class="product-spec-icon-container"><span class="product-spec-icon-name">Shape</span>
+<img class="product-spec-icon-image" alt="Directional Twin"></div>
+<div class="product-spec-icon-container"><span class="product-spec-icon-name">Flex</span>
+<img class="product-spec-icon-image" alt="Medium"></div>
+<div class="product-spec-icon-container"><span class="product-spec-icon-name">Ability Level</span>
+<img class="product-spec-icon-image" alt="Intermediate - Expert"></div></div>
+<table><tr><th>Size:</th><td>154</td><td>158</td><td>158W</td></tr>
+<tr><th>Width:</th><td>Regular</td><td>Regular</td><td>Wide</td></tr>
+<tr><th>Suggested Binding Size:</th><td>M</td><td>L</td><td>L</td></tr></table>"""
+
+
+class SportTests(unittest.TestCase):
+    def test_registered_with_its_own_folder_page_and_menu(self):
+        from sports import headings
+        sport = sports.get("snowboard")
+        self.assertEqual((sport.data_dir, sport.page_path), ("catalogs/snowboard", "snowboard/sale_items_chart.html"))
+        self.assertEqual(headings.HEADINGS["snowboard"][:3], ("Snowboards", "Bindings", "Boots"))
+        tab = [entry for entry in json.loads(Path("previews/sports.json").read_text())["sports"] if entry["id"] == "snowboard"]
+        self.assertEqual(tab[0]["label"], "Snowboard")
+
+    def test_rules_keep_out_ski_gear(self):
+        from sports.rules import snowboard
+        self.assertIsNone(snowboard("Burton Custom Camber Snowboard 2026", "Snowboards"))
+        self.assertEqual(snowboard("Rossignol Experience 86 Skis", "Snowboards"), "ski gear")
+        self.assertEqual(snowboard("Salomon S/Pro Ski Boots", "Boots"), "ski gear")
+        self.assertEqual(snowboard("Burton Snowskate", "Snowboards"), "not a snowboard")
+
+    def test_filters_follow_tactics(self):
+        params = [field["param"] for field in facets.FIELDS]
+        for param in ("snow_size", "snow_width", "snow_gender", "snow_ride", "snow_ability", "snow_profile", "snow_shape",
+                      "snow_flex", "snow_bsize", "snow_btype", "snow_bootsize", "snow_lacing"):
+            self.assertIn(param, params)
+        self.assertEqual(len(params), len(set(params)))
+
+
+class SpecTests(unittest.TestCase):
+    def test_text(self):
+        found = specs.from_text("Snowboards", "Women's Lib Tech Orca C3 Directional Twin Snowboard Wide Powder")
+        self.assertEqual(found["profile"], ["Hybrid Camber"])
+        self.assertEqual(found["shape"], ["Directional Twin"])
+        self.assertEqual(found["board_width"], ["Wide"])
+        self.assertEqual(found["gender"], ["Women's"])
+        self.assertEqual(specs.from_text("Boots", "ThirtyTwo Lashed Double BOA Boots")["lacing"], ["Dual BOA"])
+        self.assertEqual(specs.from_text("Bindings", "Burton Step On Bindings")["binding_type"], ["Step On"])
+        self.assertEqual(specs.flex_value("Flex: 7/10"), "Medium-Stiff")
+
+    def test_sizes(self):
+        self.assertEqual(specs.board_size("158W"), "158")
+        self.assertEqual(specs.boot_size("US 10.5"), "10.5")
+        self.assertEqual(specs.binding_size("Medium"), "M")
+
+
+class TacticsTests(unittest.TestCase):
+    def test_product_page_specs_become_per_size_offers(self):
+        detail = tactics.parse_product(PRODUCT)
+        item = {"part": "Snowboards", "name": "Burton Custom Camber Snowboard 2026", "price_new": "299.95", "price_old": "599.9"}
+        offers = tactics.offers_for(item, detail)
+        self.assertEqual([offer["specs"]["board_size"] for offer in offers], [["154"], ["158"], ["158"]])
+        self.assertEqual(offers[2]["specs"]["board_width"], ["Wide"])
+        first = offers[0]["specs"]
+        self.assertEqual((first["ride_style"], first["profile"], first["shape"], first["flex"]),
+                         (["All-Mountain"], ["Camber"], ["Directional Twin"], ["Medium"]))
+        self.assertEqual(first["ability"], ["Intermediate", "Advanced", "Expert"])
+
+    def test_product_pages_are_read_once_and_capped(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = str(Path(folder) / tactics.SPECS_FILE)
+            calls = []
+
+            class Allow:
+                def can_fetch(self, agent, url):
+                    return True
+
+            def fetch(url):
+                calls.append(url)
+                return url, PRODUCT
+            details = tactics.Details(path, fetch=fetch, sleep=lambda s: None, today="2026-11-29", robots=Allow())
+            details.get("https://www.tactics.com/a")
+            details.save()
+            again = tactics.Details(path, fetch=fetch, sleep=lambda s: None, today="2026-12-01", robots=Allow())
+            self.assertEqual(again.get("https://www.tactics.com/a")["icons"][1], ["Profile", "Camber"])  # saved as JSON
+            self.assertEqual(calls, ["https://www.tactics.com/a"])  # not read again
+
+    def test_sale_and_deals_pages_are_merged(self):
+        scraper = [s for s in tactics.scrapers() if s.part == "Snowboards"][0]
+        self.assertEqual(scraper.url, "https://www.tactics.com/snowboards/sale")
+        self.assertEqual(scraper.deal_urls, ("https://www.tactics.com/limited-time-deals/snowboards",))
+        with sports.SNOWBOARD.active():
+            items = scraper.parse(TILE)
+        self.assertEqual(items[0]["name"], "Burton Custom Camber Snowboard 2026")
+        self.assertEqual(items[0]["part"], "Snowboards")
+
+
+class ShopifyTests(unittest.TestCase):
+    def test_ski_shops_snowboard_gear_only(self):
+        for kind, name, expected in (("Snowboards", "Burton Custom Camber Snowboard", "Snowboards"),
+                                     ("Mens Ski Boots", "Lange RX 120 Boots", None),
+                                     ("", "Union Force Bindings", "Bindings"),
+                                     ("Snowboard Boots", "ThirtyTwo Lashed BOA Boots", "Boots"),
+                                     ("", "Rossignol Experience 86 Skis", None),
+                                     ("", "Burton Snowboard Bag", None),
+                                     ("", "Jones Solution Splitboard 2026", "Snowboards")):
+            self.assertEqual(stores.product_part(kind, name), expected, name)
+
+    def test_variant_sizes(self):
+        product = {"product_type": "Snowboards", "tags": ["Camber"], "variants": [
+            {"id": 1, "option1": "158W", "price": "300.00", "compare_at_price": "500.00", "available": True},
+            {"id": 2, "option1": "154", "price": "300.00", "compare_at_price": "500.00", "available": False}]}
+        item = {"part": "Snowboards", "name": "Capita DOA Snowboard"}
+        stores.details(item, product, "snowboards")
+        self.assertEqual(item["technical_specs"]["board_size"], ["158"])  # 154 is sold out
+        self.assertEqual(item["technical_specs"]["board_width"], ["Wide"])
+        self.assertEqual(item["technical_specs"]["profile"], ["Camber"])
+
+
+class PageTests(unittest.TestCase):
+    def test_page_builds_with_headings_and_filters(self):
+        from report import build_report_html
+        detail = tactics.parse_product(PRODUCT)
+        item = {"name": "Burton Custom Camber Snowboard 2026", "url": "https://www.tactics.com/burton/custom",
+                "price_new": "299.95", "price_old": "599.90", "availability": "Check store", "part": "Snowboards",
+                "store": "Tactics", "brand": "Burton"}
+        item["technical_offers"] = tactics.offers_for(item, detail)
+        html = build_report_html({"Tactics_Snowboards": [item]}, {}, {}, [], generated_at="2026-11-29T00:00:00+00:00",
+                                 sport=sports.SNOWBOARD)
+        self.assertIn("Burton Custom Camber Snowboard 2026", html)
+        self.assertIn("snow_profile", html)
+        self.assertIn("Snowboards", html)
+
+
+if __name__ == "__main__":
+    unittest.main()

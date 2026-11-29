@@ -593,3 +593,16 @@ Brand stays first, as it is today. Open/closed state and counts are unchanged.
 - **Picking:** choosing Hoodies shows only hoodies, and the URL holds `skate_appareltype=Hoodies`.
 - **Size:** a sold-out size isn't counted.
 - **Phone:** works at 390 px.
+
+## 32. Five sport tabs: Snowboard (owner, 2026-11-29)
+**Why:** Snowboard is the fifth sport ("add snowboarding gear ... start with Tactics"). Its tab comes from `previews/sports.json`, placed after Ski: Skate · Ski · Snowboard · MTB · BMX. Its page (`snowboard/sale_items_chart.html`) uses the shared sidebar, so no new filter UI is needed. Its filters are in `sports/snowboard/facets.py`.
+
+**Wanted:**
+- **Phone fit:** check that the header's five tabs fit at 320–390 px. If they don't, scroll them sideways rather than wrapping or shrinking the text below a readable size. Desktop unchanged.
+- **Long label:** check that "Snowboard" (the longest label) doesn't push the header buttons (My stuff, Deals…) off screen.
+
+**Keep:** URL parameters, `localStorage` keys, the saved-view format. `?sport=snowboard` must open the Snowboard tab.
+
+**Tests:**
+- **Screenshots:** the header at 320, 390 and desktop widths, with five tabs.
+- **Tabs:** tapping each tab opens its sport.

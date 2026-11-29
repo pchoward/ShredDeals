@@ -20,7 +20,7 @@ from health import load_state
 EASTERN = ZoneInfo("America/New_York")
 BACKUP_CRON = "43 9 * * *"
 # Every cron that is not a workflow's main one (scrape.yml, scrape-sports.yml).
-MAIN_CRONS = {"17 7 * * *", "37 21 * * *"}
+MAIN_CRONS = {"17 7 * * *", "37 21 * * *", "29 5 * * *"}  # + Snowboard (scrape-snowboard.yml)
 
 
 def _eastern_date(value):

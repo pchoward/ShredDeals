@@ -24,7 +24,7 @@ class ProductionNavigationTests(unittest.TestCase):
             html=path.read_text();soup=BeautifulSoup(html,'html.parser')
             config=json.loads(soup.select_one('#sportConfig').string)
             self.assertTrue(config['production'])
-            self.assertEqual([s['id'] for s in config['sports']],['skate','ski','mtb','bmx'])
+            self.assertEqual([s['id'] for s in config['sports']],['skate','ski','snowboard','mtb','bmx'])
             self.assertEqual(config['sports'][0]['catalog'],'sale_items_chart.html')
             self.assertNotIn('Development prototype',html)
             self.assertNotIn('live delivery is disabled',html)
@@ -58,9 +58,15 @@ class ProductionNavigationTests(unittest.TestCase):
                 self.assertEqual(soup.select_one(f'meta[property="og:{key}"]')['content'], value)
             self.assertIsNone(soup.select_one('meta[property="og:image"]'))
             links = soup.select(selector)
-            self.assertEqual([link.text for link in links], ['Skate', 'Ski', 'MTB', 'BMX'])
+            self.assertEqual([link.text for link in links], ['Skate', 'Ski', 'Snowboard', 'MTB', 'BMX'])
+            # On the homepage, a sport with no catalog yet (Snowboard before its
+            # first scrape) links to ?sport=; catalog pages link to its page.
+            live = sports.published_catalogs()
+            homepage = selector == '#sportTabs a'
             self.assertEqual([urljoin(url, link['href']) for link in links],
-                             ['https://shreddeals.com/' + sport.page_path for sport in sports.SPORTS.values()])
+                             ['https://shreddeals.com/' + (sport.page_path if sport.is_default or sport.id in live
+                                                           or not homepage else f'?sport={sport.id}')
+                              for sport in sports.SPORTS.values()])
             self.assertEqual([link.text for link in links if link.get('aria-current') == 'page'], [current])
             self.assertNotIn('Coming soon', html)
             return soup
@@ -68,7 +74,7 @@ class ProductionNavigationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             soup = check_page(publish(Path(directory)).read_text(), 'ShredDeals · Gear on sale', '',
                               '#sportTabs a', 'Skate')
-            self.assertEqual(len(soup.select('noscript a')), 4)
+            self.assertEqual(len(soup.select('noscript a')), len(sports.SPORTS))
             self.assertEqual(soup.select_one('#myStuffStatus').text, '')
             self.assertEqual(soup.select_one('#catalogLoadingStatus').text, '')
         for sport in sports.SPORTS.values():
