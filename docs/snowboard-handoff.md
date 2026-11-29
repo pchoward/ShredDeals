@@ -23,6 +23,12 @@ PR #401 adds Snowboard as the fifth sport. This note is for whoever picks it up 
 - Only marked-down items, at least 5% off and $2 (CLAUDE.md).
 - Don't rename the `snow_*` / `snowboard_*` URL parameters once live.
 
+## First run (2026-11-29)
+- **Listings:** 655 from 7 stores. Tactics has 25 boards; its Limited Time Deals page currently shows the same boards as its sale page.
+- **Boards:** sizes filled for 165 of 177.
+- **Profiles:** Tactics' combined profiles ("Directional Camber with Rocker") now read as Hybrid Camber or Hybrid Rocker.
+- **Utah Ski profiles:** its tags call some hybrid boards "Rocker" (T.Rice Pro, Capita Paradise). To check: read the tag wording from a Shopify `products.json` sample and use only a "Profile:"-style tag if that's how it's written.
+
 ## Next, when there's time
 - **Codex task 32:** five tabs on a phone.
 - **Codex task 31:** Skate apparel filters.
