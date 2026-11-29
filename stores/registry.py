@@ -7,6 +7,7 @@ from stores.deathgear import scrapers as deathgear_scrapers
 from stores.evo_skate import scrapers as evo_skate_scrapers
 from stores.exodus import scrapers as exodus_scrapers
 from stores.kinetic import scrapers as kinetic_scrapers
+from stores.nhs import scrapers as nhs_scrapers
 from stores.muirskate import DISABLED_REASON as MUIR_REASON
 from stores.muirskate import ENABLED as MUIR_ENABLED
 from stores.muirskate import scrapers as muir_scrapers
@@ -34,6 +35,8 @@ def build_scrapers():
     scrapers.extend(tgm_scrapers())
     scrapers.extend(deathgear_scrapers())
     scrapers.extend(kinetic_scrapers())
+    # NHS Skate Direct: Santa Cruz, Independent, OJ, Creature (owner, 2026-11-29).
+    scrapers.extend(nhs_scrapers())
     scrapers.extend(spot_scrapers())
     scrapers.extend(exodus_scrapers())
     # evo's skate sale (owner, 2026-11-26); evo was on MTB and Ski only.
