@@ -59,8 +59,14 @@ class ProductionNavigationTests(unittest.TestCase):
             self.assertIsNone(soup.select_one('meta[property="og:image"]'))
             links = soup.select(selector)
             self.assertEqual([link.text for link in links], ['Skate', 'Ski', 'MTB', 'BMX'])
+            # On the homepage, a sport with no catalog yet (Snowboard before its
+            # first scrape) links to ?sport=; catalog pages link to its page.
+            live = sports.published_catalogs()
+            homepage = selector == '#sportTabs a'
             self.assertEqual([urljoin(url, link['href']) for link in links],
-                             ['https://shreddeals.com/' + sport.page_path for sport in sports.SPORTS.values()])
+                             ['https://shreddeals.com/' + (sport.page_path if sport.is_default or sport.id in live
+                                                           or not homepage else f'?sport={sport.id}')
+                              for sport in sports.SPORTS.values() if sport.listed])
             self.assertEqual([link.text for link in links if link.get('aria-current') == 'page'], [current])
             self.assertNotIn('Coming soon', html)
             return soup
@@ -68,10 +74,10 @@ class ProductionNavigationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             soup = check_page(publish(Path(directory)).read_text(), 'ShredDeals · Gear on sale', '',
                               '#sportTabs a', 'Skate')
-            self.assertEqual(len(soup.select('noscript a')), 4)
+            self.assertEqual(len(soup.select('noscript a')), len([s for s in sports.SPORTS.values() if s.listed]))
             self.assertEqual(soup.select_one('#myStuffStatus').text, '')
             self.assertEqual(soup.select_one('#catalogLoadingStatus').text, '')
-        for sport in sports.SPORTS.values():
+        for sport in (s for s in sports.SPORTS.values() if s.listed):
             with self.subTest(sport=sport.id):
                 html = build_report_html({}, {}, sport=sport, generated_at='2026-10-31T10:00:00+00:00')
                 check_page(html, f'ShredDeals · {sport.label} deals', sport.page_path,

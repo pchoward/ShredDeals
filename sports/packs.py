@@ -307,7 +307,7 @@ def home(name, brand="", product_type=""):
 # Tabs that share their everyday packs: the skate and BMX shops' streetwear
 # packs (Jansport, Vans, Herschel) go on Skate and BMX; the ski and bike
 # shops' outdoor packs (Arc'teryx, Topo, Dakine Campus) on Ski and MTB.
-FAMILY = {"skate": "street", "bmx": "street", "ski": "outdoor", "mtb": "outdoor"}
+FAMILY = {"skate": "street", "bmx": "street", "ski": "outdoor", "mtb": "outdoor", "snowboard": "outdoor"}
 
 
 def shown_on(item, sport_id, source=None):
@@ -323,7 +323,8 @@ def shown_on(item, sport_id, source=None):
         return False
     owner = home(name, item.get("brand"), kind)
     if owner:
-        return owner == sport_id
+        # Snow packs (ski, snowboard, avalanche) belong on Ski and Snowboard.
+        return owner == sport_id or (owner == "ski" and sport_id == "snowboard")
     return FAMILY.get(source or sport_id) == FAMILY.get(sport_id)
 
 

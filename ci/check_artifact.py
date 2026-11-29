@@ -22,11 +22,11 @@ SHOT = re.compile(r"^(desktop|mobile)-(home|search|quickview|shell|sport(?:-[a-z
 SITE_FILES = {"index.html", "sale_items_chart.html", "history.json", "_headers",
               "discover/view.js", "discover/mtb-dirt-jump/index.html",
               "navigation/navigation.js", "navigation/navigation.css", "navigation/skate-bridge.js"}
-SPORT_FILES = {f"{sport}/{name}" for sport in ('bmx', 'ski', 'mtb')
+SPORT_FILES = {f"{sport}/{name}" for sport in ('bmx', 'ski', 'mtb', 'snowboard')
                for name in ('sale_items_chart.html', 'history.json')}
 SITE_FILES |= SPORT_FILES
-SITE_FILES |= {f'navigation/{sport}-categories.json' for sport in ('skate','ski','mtb','bmx')}
-SITE_DIRS = {'navigation', 'discover', 'discover/mtb-dirt-jump', 'bmx', 'ski', 'mtb'}
+SITE_FILES |= {f'navigation/{sport}-categories.json' for sport in ('skate','ski','mtb','bmx','snowboard')}
+SITE_DIRS = {'navigation', 'discover', 'discover/mtb-dirt-jump', 'bmx', 'ski', 'mtb', 'snowboard'}
 PNG = b"\x89PNG\r\n\x1a\n"
 MAX_SHOT = 3 * 1024 * 1024
 # Expanded four-sport preview is ~113 MiB (2026-11-12). Keep a bounded

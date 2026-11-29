@@ -593,3 +593,24 @@ Brand stays first, as it is today. Open/closed state and counts are unchanged.
 - **Picking:** choosing Hoodies shows only hoodies, and the URL holds `skate_appareltype=Hoodies`.
 - **Size:** a sold-out size isn't counted.
 - **Phone:** works at 390 px.
+
+## 32. Five sport tabs: Snowboard (owner, 2026-11-29)
+**Why:** Snowboard is the fifth sport ("add snowboarding gear ... start with Tactics"). Its scrape, data and page are live from Claude's PR #401 at `snowboard/sale_items_chart.html`. The page uses the shared sidebar; its filters are in `sports/snowboard/facets.py`. Its **tab and sport links are off** (`listed=False` on `sports.SNOWBOARD`) because the browser checks in `ci/` assume four sports. Turning them on is this task.
+
+**Wanted:**
+1. **Add the tab:** in `previews/sports.json`, after Ski (`{"id": "snowboard", "label": "Snowboard", "catalog": null, "categories": [], "facets": {}}`). Set `listed=True` on `SNOWBOARD` in `sports/__init__.py` (or remove the flag). `sports.SPORTS` is already in tab order: Skate, Ski, Snowboard, MTB, BMX.
+2. **Update the browser checks that pin four sports:**
+   - `ci/check_category_navigation.cjs`: `sportPaths`, the link count 4, the per-sport loops and targets (Snowboard's first heading is Snowboards).
+   - The same in any other `ci/*.cjs` that loops over skate/ski/mtb/bmx.
+   - The Python tests that list four sports: `test_shreddeals.py`, `test_shreddeals_publish.py`, `test_sport_site.py`, `test_unified_header.py`. Claude's first version of #401 had them passing with five sports; see that PR's history.
+3. **Phone fit:**
+   - Check that five tabs fit at 320–390 px. If not, scroll them sideways rather than wrap them or shrink the text below a readable size. Desktop unchanged.
+   - "Snowboard" is the longest label; check it doesn't push the header buttons off screen.
+4. **Tagline:** may now name snowboard ("skate, ski, snowboard, bike and BMX", `sports/site.py` `TAGLINE`).
+
+**Keep:** URL parameters, `localStorage` keys, the saved-view format. `?sport=snowboard` must open the Snowboard tab.
+
+**Tests:**
+- **Screenshots:** the header at 320, 390 and desktop, with five tabs.
+- **Tabs:** each tab opens its sport.
+- **Checks:** all browser checks green.

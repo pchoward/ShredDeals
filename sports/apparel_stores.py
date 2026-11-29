@@ -107,12 +107,14 @@ GEAR_SHOPS = {
     "ski": ("Aspen Ski and Board", "Gear West", "Skipro", "The Pro Ski and Ride", "Utah Ski", "Willis Ski and Board"),
     "bmx": ("Albe's BMX", "Circuit BMX", "Empire BMX", "Kink", "Powers BMX", "Source BMX US", "Haro", "Sparky's Brands"),
     "skate": ("SPoT", "Exodus", "Kinetic", "Sourceboards"),
+    "snowboard": ("Aspen Ski and Board", "Skipro", "The Pro Ski and Ride", "Utah Ski", "Willis Ski and Board", "Exodus"),
 }
 # Apparel-only collections on top of those.
 EXTRA = {
     "ski": lambda: (store("Dakine", "https://www.dakine.com", ("sale-snow",), sport=sports.SKI),),
     "bmx": lambda: (),
     "skate": lambda: (),
+    "snowboard": lambda: (),
 }
 
 
@@ -161,7 +163,11 @@ def stores_for(sport_id):
 
 
 def scrapers_for(sport_id):
-    return [ApparelScraper(shop, PART) for shop in stores_for(sport_id)]
+    found = [ApparelScraper(shop, PART) for shop in stores_for(sport_id)]
+    if sport_id == "snowboard":  # Tactics' snowboard clothing deals (not Shopify)
+        from sports.snowboard import tactics
+        found += tactics.apparel_scrapers()
+    return found
 
 
 def mtb():
@@ -178,3 +184,7 @@ def bmx():
 
 def skate():
     return scrapers_for("skate")
+
+
+def snowboard():
+    return scrapers_for("snowboard")

@@ -72,7 +72,7 @@ class PackTests(unittest.TestCase):
             "mtb": {"EVOC_Packs": [item("EVOC RIDE 12", "https://evoc/ride", kind="Hydration Bags", brand="EVOC")]},
             "bmx": {"Source BMX US_Packs": [item("Shadow Conspiracy Session Backpack", "https://source/shadow")]},
         }
-        load = lambda sport: catalogs[sport.id]
+        load = lambda sport: catalogs.get(sport.id, {})
         def urls(sport_id):
             pooled = packs.pool(catalogs[sport_id], sport_id, load=load)
             return sorted(i["url"] for items in pooled.values() for i in items if i.get("part") == "Packs")

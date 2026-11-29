@@ -337,6 +337,33 @@ def sample_page(url, fetch=_get, sleep=time.sleep, around=900, snippets=2):
         if re.search(r"page|pg=|start=|offset=|[?&]p=", href, re.I) and href not in paging:
             paging.append(href)
     lines.append("Paging links: " + (" ".join(paging[:12]) or "none"))
+    # Filter links (2026-11-29, Tactics snowboards): links under this page's
+    # own path ("/snowboards/sale/camber") are usually its sidebar facets.
+    path = parts.path.rstrip("/")
+    facets = []
+    for href, label in _link_pairs(body):
+        target = urlsplit(urljoin(url, href))
+        if target.netloc == parts.netloc and target.path.rstrip("/").startswith(path + "/") and \
+                not re.search(r"page", target.path[len(path):], re.I):
+            entry = f"{target.path[len(path):]}{'?' + target.query if target.query else ''} = {label.strip()[:40]}"
+            if entry not in facets:
+                facets.append(entry)
+    lines.append(f"Filter links under {path or '/'} ({len(facets)}): " + (" | ".join(facets[:150]) or "none"))
+    # Checkbox filters (Tactics: groups headed by a js-expander-header) and a
+    # product page's spec blocks, for stores whose filters aren't links. Plain
+    # text around each, since the probe runs without third-party packages.
+    def text_at(at, length):
+        return " ".join(re.sub(r"<[^>]+>", " ", body[at:at + length * 6]).split())[:length]
+    groups = [text_at(m.start(), 260) for m in re.finditer(r'class="[^"]*\b(?:js-expander-header|facet-title|filter-title)\b', body)]
+    lines.append(f"Checkbox filters ({len(groups)}): " + (" || ".join(groups[:45]) or "none"))
+    blocks, seen_classes = [], set()
+    for m in re.finditer(r'class="([^"]*(?:spec|feature)[^"]*)"', body):
+        name = m.group(1).split()[0]
+        if name in seen_classes:
+            continue
+        seen_classes.add(name)
+        blocks.append(f"[{name}] " + text_at(m.start(), 900))
+    lines.append("Spec blocks: " + (" ## ".join(blocks[:8]) or "none"))
     # The first product tile itself: the most repeated class naming a
     # product, item or card (Universal Cycles: product-box).
     tile = next((c for c, n in classes.most_common(60) if n >= 2 and re.search(r"product|item|card|tile|grid", c, re.I)

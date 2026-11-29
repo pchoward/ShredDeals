@@ -8,6 +8,7 @@ TAGLINE = "Every shop's sale rack for skate, ski, bike and BMX, in one place."
 DESCRIPTIONS = {
     "skate": "Skate decks, wheels, trucks, shoes and more on sale at skate shops, updated daily.",
     "ski": "Skis, boots, bindings and more on sale at ski shops, updated daily.",
+    "snowboard": "Snowboards, bindings, boots and more on sale at snowboard shops, updated daily.",
     "mtb": "Mountain bikes, suspension, drivetrain parts and more on sale at bike shops, updated daily.",
     "bmx": "BMX bikes, frames, wheels and more on sale at BMX shops, updated daily.",
 }
@@ -37,6 +38,6 @@ def sport_link(sport_id, label, href, current, *, tab=False):
 def catalog_sport_nav(sport, asset_prefix):
     links = "".join(
         sport_link(other.id, other.label, asset_prefix + other.page_path, sport.id)
-        for other in SPORTS.values()
+        for other in SPORTS.values() if other.listed or other.id == sport.id
     )
     return f'<nav class="catalog-sport-links" aria-label="Sports">{links}</nav>'

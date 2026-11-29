@@ -185,7 +185,7 @@ class RunTests(unittest.TestCase):
         self.assertEqual(scraper.parse_args([]).sport, "skate")
         args = scraper.parse_args(["--sport", "bmx", "--email-dry-run"])
         self.assertEqual((args.sport, args.email_dry_run), ("bmx", True))
-        self.assertEqual(set(sports.SPORTS), {"skate", "ski", "mtb", "bmx"})
+        self.assertEqual(set(sports.SPORTS), {"skate", "ski", "mtb", "bmx", "snowboard"})
 
 
 class AlbesTests(unittest.TestCase):

@@ -1,0 +1,76 @@
+name: Scraper - Snowboard
+
+# Snowboard (owner, 2026-11-29): its own scrape, since the Skate and
+# BMX/Ski/MTB runs are near their time limits. Tactics (sale and Limited Time
+# Deals pages, plus each new product page once for its specs) and the snow
+# shops' Shopify sale collections. robots.txt is checked before every
+# request. A backup run exits without scraping when today's already worked.
+on:
+  schedule:
+    - cron: '29 5 * * *'
+    - cron: '51 10 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: scrape-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  scrape:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+
+      - name: Skip a backup run when today's scrape already succeeded
+        id: gate
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          EVENT_SCHEDULE: ${{ github.event.schedule }}
+          HEALTH_PATHS: catalogs/snowboard/scrape_health.json
+        run: python3 schedule.py
+
+      - name: Set up Python
+        if: steps.gate.outputs.scrape == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+
+      - name: Install dependencies
+        if: steps.gate.outputs.scrape == 'true'
+        run: pip install -r requirements.txt
+
+      - name: Scrape
+        if: steps.gate.outputs.scrape == 'true'
+        run: python scraper.py --sport snowboard
+
+      - name: Drift check
+        if: steps.gate.outputs.scrape == 'true'
+        run: python drift.py snowboard || true
+
+      - name: Update the homepage's sport tabs
+        if: steps.gate.outputs.scrape == 'true'
+        run: python -m previews.publish
+
+      - name: Commit and push
+        if: steps.gate.outputs.scrape == 'true'
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add index.html navigation discover
+          if [ -e catalogs/snowboard ]; then git add -A -- catalogs/snowboard; fi
+          if [ -e snowboard/sale_items_chart.html ]; then git add -A -- snowboard; fi
+          git diff --quiet --cached || git commit -m "Update Snowboard deals $(date +'%Y-%m-%d %H:%M')"
+          for attempt in 1 2 3 4; do
+            git pull --rebase origin main && git push && break
+            git rebase --abort 2>/dev/null || true
+            if [ "$attempt" = 4 ]; then exit 1; fi
+            sleep $((attempt * 5))
+          done

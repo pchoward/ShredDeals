@@ -15,7 +15,7 @@ from previews.shreddeals import SOURCE,HERE,build,load_config,skate_query_keys
 class ShredDealsTests(unittest.TestCase):
     def test_navigation_config_covers_four_sports_without_segmentation(self):
         config=load_config(HERE/'sports.json')
-        self.assertEqual([sport['label'] for sport in config['sports']],['Skate','Ski','MTB','BMX'])
+        self.assertEqual([sport['label'] for sport in config['sports']],['Skate','Ski','MTB','BMX'])  # Snowboard's tab: Codex task 32
         for sport in config['sports']:
             self.assertNotIn('disciplines',sport)
             if sport['id']!='skate':

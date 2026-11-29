@@ -1,6 +1,6 @@
 # ShredDeals: working notes for Claude
 
-ShredDeals (shreddeals.com) lists marked-down gear from many shops, on four sport tabs: Skate, Ski, MTB and BMX. The owner works mostly from a phone, merges PRs themselves and sometimes runs the scrapers by hand.
+ShredDeals (shreddeals.com) lists marked-down gear from many shops, on sport tabs: Skate, Ski, MTB and BMX, plus Snowboard (data and page live; its tab waits on Codex task 32). The owner works mostly from a phone, merges PRs themselves and sometimes runs the scrapers by hand.
 
 ## Who does what
 - **Claude:** scraping, stores, data, specs and matching (`stores/`, `sports/`, `product_specs.py`, `matching.py`, `sale_*.py`), plus menu headings (`sports/headings.py`).
@@ -27,6 +27,7 @@ ShredDeals (shreddeals.com) lists marked-down gear from many shops, on four spor
 - **Menus:** `docs/menu-wireframe.md` (rules, plus a link to the live wireframe page). Change the wireframe first, then `sports/headings.py`.
 - **Workflows:**
   - Scrapes: `scrape.yml` (Skate, 07:17 UTC plus backups) and `scrape-sports.yml` (BMX/Ski/MTB, 21:37 UTC plus backups).
+  - Snowboard: `scrape-snowboard.yml` (05:29 UTC plus a 10:51 backup; owner 2026-11-29). Its own run: Tactics (`sports/snowboard/tactics.py`, sale plus Limited Time Deals pages; each product page read once for Tactics' filters, cached in `catalogs/snowboard/tactics_specs.json`) and the snow shops' Shopify sale collections (`sports/snowboard/stores.py`).
   - Apparel: `scrape-apparel.yml` (every sport's Apparel, 13:11 UTC). Each sport's own data in `catalogs/<sport>/apparel`, merged into that sport's page at build (`sports/apparel.py` rules, `sports/apparel_stores.py` stores, `sports/apparel_merge.py`; 20% minimum, owner 2026-11-29). Skate's apparel filters are Codex task 31.
   - Sale checker every 2 hours: `sale-sniffer.yml`.
   - Page rebuild after each merge: `rebuild-page.yml`.

@@ -74,6 +74,7 @@ _OTHER_SPORTS = {
     "mtb": re.compile(rf"\b(?:{_EVERYWHERE}|{_SNOW}|{_ROAD})\b", re.I),
     "bmx": re.compile(rf"\b(?:{_EVERYWHERE}|{_SNOW}|{_ROAD})\b", re.I),
     "ski": re.compile(rf"\b(?:{_EVERYWHERE}|{_BIKE})\b", re.I),
+    "snowboard": re.compile(rf"\b(?:{_EVERYWHERE}|{_BIKE})\b", re.I),  # snow clothing is shared with Ski
     "skate": re.compile(rf"\b(?:{_EVERYWHERE}|{_SNOW}|{_BIKE})\b", re.I),
 }
 
