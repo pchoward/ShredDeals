@@ -64,23 +64,6 @@ jobs:
         if: steps.gate.outputs.scrape == 'true'
         run: pip install -r requirements.txt
 
-      - name: Carry over the preview's history (first live run only)
-        if: steps.gate.outputs.scrape == 'true'
-        # Before going live, BMX and Ski were scraped into the
-        # shreddeals-preview branch. A sport with no data on main yet starts
-        # from there, so its first-seen dates and prices carry over.
-        run: |
-          set -euo pipefail
-          if git fetch -q --depth 1 origin shreddeals-preview 2>/dev/null; then
-            for sport in bmx ski mtb; do
-              if [ ! -e "catalogs/$sport/previous_data.json" ] && git cat-file -e "FETCH_HEAD:_data/catalogs/$sport/previous_data.json" 2>/dev/null; then
-                mkdir -p "catalogs/$sport"
-                git archive FETCH_HEAD "_data/catalogs/$sport" | tar -x --strip-components=3 -C "catalogs/$sport"
-                echo "Started $sport from the preview's data."
-              fi
-            done
-          fi
-
       - name: Scrape
         if: steps.gate.outputs.scrape == 'true'
         env:

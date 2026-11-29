@@ -3,8 +3,22 @@ name: CI - Pull Request Tests
 on:
   # Also test stacked PRs whose base is another feature branch.
   pull_request:
+  # On main, only when code changes (2026-11-29): the scrapes, rebuilds and
+  # promo checks commit data and built pages many times a day, and testing
+  # each of those commits found nothing new. A push that touches code as
+  # well as data still runs.
   push:
     branches: [main]
+    paths-ignore:
+      - 'catalogs/**'
+      - 'bmx/**'
+      - 'ski/**'
+      - 'mtb/**'
+      - 'navigation/**'
+      - 'discover/**'
+      - 'index.html'
+      - 'sale_items_chart.html'
+      - '*.json'
   workflow_dispatch:
 
 # Stop obsolete PR runs competing with the current commit. Main runs finish.
