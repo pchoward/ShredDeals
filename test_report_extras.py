@@ -877,7 +877,7 @@ if (visible.join(",") !== "20.0,12.5,") throw new Error("visible discounts " + v
         self.assertIn(".diagnostics thead th", style)
         self.assertIn("position: static;", style.split(".diagnostics thead th", 1)[1].split("}", 1)[0])
 
-    def test_logo_and_clear_all_return_to_the_default_view(self):
+    def test_logo_and_clear_all_reset_to_the_applicable_default(self):
         html = build_report_html(
             {"Zumiez_Decks": [_deck("40.00", "https://example.com/d", "Zumiez", "Baker Team Deck 8.0")]},
             {},
@@ -894,7 +894,8 @@ if (visible.join(",") !== "20.0,12.5,") throw new Error("visible discounts " + v
         reset = source[source.find("function clearFilters("):source.find("function scrollResultsToTop(")]
         self.assertNotIn("visitMode", reset)
         self.assertIn("grouped: false", reset)
-        self.assertIn("part: DEFAULT_PART", reset)
+        self.assertIn("? state.part : DEFAULT_PART", reset)
+        self.assertIn('home.addEventListener("click", () => clearFilters(false))', source)
         # Skate's page has no SPORT_SETTINGS, so the default stays Decks.
         self.assertIn('const DEFAULT_PART = (typeof SPORT_SETTINGS !== "undefined" && SPORT_SETTINGS.defaultPart) || "Decks";', source)
         self.assertIn("sortKey: DEFAULT_SORT", reset)

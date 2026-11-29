@@ -202,8 +202,16 @@ function overlaps(a,b){return a.x<b.x+b.width&&b.x<a.x+a.width&&a.y<b.y+b.height
   await frame.locator('#clearAll').click();await countMatches();assert(!await sheetButton.isDisabled());
   const targets=await frame.locator('#filterDrawer .spec-chip:visible,#filterDrawer .width-chip:visible').evaluateAll(nodes=>nodes.map(n=>n.getBoundingClientRect().height));assert(targets.every(h=>h>=44));
   await sheetButton.click();await frame.waitForFunction(()=>!phoneFilterSheet.isOpen());
-  assert.equal(await filterBadge.getAttribute('data-count'),null);
-  assert.equal(await frame.locator('#activeFilters').isVisible(),false);
+  if(sport==='mtb'){
+   assert.equal(await filterBadge.getAttribute('data-count'),'1','only the heading stays selected');
+   assert.equal(await chips.count(),1);
+   assert.match(await chips.first().textContent(),/Suspension/);
+   assert.equal(await frame.locator('#kindChips [data-main-items]').getAttribute('aria-pressed'),'true');
+   assert.equal(new URL(page.url()).searchParams.has('mtb_type'),false);
+  }else{
+   assert.equal(await filterBadge.getAttribute('data-count'),null);
+   assert.equal(await frame.locator('#activeFilters').isVisible(),false);
+  }
   assert(await frame.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   // Standalone pages use the same sheet without the shell history owner.
   if(sport==='skate'){

@@ -156,7 +156,10 @@ async function main(){
      await technical(frame,field.key,preferred[1],mobile);
      let selection=await frame.evaluate(()=>SportSpecFilters.capture());
      const original=await frame.evaluate(()=>[...document.querySelectorAll('.deal-row')].filter(r=>r.dataset.part===document.getElementById('partSelect').value&&r.dataset.removed!=='1').map(r=>({...r.dataset})));
-     function oracle(selected){return original.flatMap(row=>{
+     function oracle(picked){
+      const main=config.fields.find(f=>f.key==='kind'&&f.categories?.includes(category))?.main;
+      const selected=main&&!picked.kind?{...picked,kind:main}:picked;
+      return original.flatMap(row=>{
       const item=config.items[row.url];const fields=config.fields.filter(f=>selected[f.key]&&(!f.categories?.length||f.categories.includes(row.part)));
       const offers=(item?.offers||[]).filter(o=>o.available!==false&&fields.every(f=>(o.specs?.[f.key]||[]).some(v=>(Array.isArray(selected[f.key])?selected[f.key]:[selected[f.key]]).includes(v))));
       if(!offers.length)return [];const best=offers.reduce((a,b)=>Number(a.price)<=Number(b.price)?a:b);return [{id:row.id,price:Number(best.price)}];});}
@@ -194,7 +197,7 @@ async function main(){
       for(const section of document.querySelectorAll('[data-technical-field]')){
        const key=section.dataset.technicalField;
        if(key===first||section.hidden||section.style.display==='none')continue;
-       const chip=[...section.querySelectorAll('.tech-chip')].find(c=>c.dataset.value&&!c.hidden&&Number(c.dataset.count)>0);
+       const chip=[...section.querySelectorAll('.tech-chip')].find(c=>c.dataset.value&&c.dataset.value!=='all'&&!c.hidden&&Number(c.dataset.count)>0);
        if(chip)return {key,value:chip.dataset.value};
       }
       return null;
@@ -442,10 +445,13 @@ async function main(){
       await page.goto(base+'/'+report+'?type='+slug);
       const bar=page.locator('#kindChips');
       await bar.waitFor({state:'visible'});
+      const mtb=sport==='mtb';
+      const main=mtb?['Forks','Rear Shocks']:[];
+      const all=mtb?'all':'';
       assert.deepEqual(await bar.locator('.tech-chip:visible').evaluateAll(chips=>
        chips.map(chip=>[chip.dataset.value,Number(chip.dataset.count)])),
-       [['',values.length],...values.map(value=>[value,1])]);
-      for(const value of ['',...values]){
+       [...(mtb?[['',main.length]]:[]),[all,values.length],...values.map(value=>[value,1])]);
+      for(const value of [all,...values]){
        const count=await bar.locator(`[data-value="${value}"]`).getAttribute('data-count');
        assert.equal(await page.locator(`#tech-kind [data-value="${value}"]`).getAttribute('data-count'),count);
       }
@@ -457,10 +463,50 @@ async function main(){
       assert.equal(await page.locator(`#tech-kind [data-value="${values[0]}"]`).getAttribute('aria-pressed'),'true');
       await page.goBack();
       await page.waitForFunction(()=>document.querySelector('#kindChips [data-value=""]').getAttribute('aria-pressed')==='true');
-      assert.equal((await rows(page)).length,values.length);
+      assert.equal((await rows(page)).length,mtb?main.length:values.length);
       await control(page,'partSelect','Helmets');
       assert.equal(await bar.isVisible(),false);
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+     }finally{await page.close();}
+    });
+    if(fixture.tires) await check(sport,width,'Tires default to Main items and retain explicit All',async()=>{
+     const page=await browser.newPage({viewport:{width,height:900},isMobile:width===390,hasTouch:width===390});
+     try{
+      await page.route('**/*',r=>new URL(r.request().url()).origin===base?r.continue():r.abort());
+      const url=base+'/'+fixture.tires+'?type=tires';
+      const bar=page.locator('#kindChips');
+      const main=bar.getByRole('button',{name:/Main items/});
+      const shown=async()=>(await rows(page)).map(row=>row.url.split('/').pop());
+      await page.goto(url);
+      await main.waitFor();
+      assert.equal(await main.getAttribute('aria-pressed'),'true');
+      assert.equal(Number(await main.getAttribute('data-count')),Number(await bar.locator('[data-value="Tires"]').getAttribute('data-count')));
+      assert.deepEqual(await shown(),['tire']);
+      await page.locator('#sortSelect').selectOption('price');
+      assert.match(await page.locator('#cardGrid .deal-card:not(.filtered-out)').first().getAttribute('data-url'),/\/tire$/);
+      await bar.locator('[data-value="all"]').click();
+      await page.waitForURL(value=>value.searchParams.get('mtb_type')==='all');
+      assert.deepEqual(await shown(),['tube','sealant','tire']);
+      await page.reload();
+      await bar.locator('[data-value="all"][aria-pressed="true"]').waitFor();
+      assert.deepEqual(await shown(),['tube','sealant','tire']);
+      if(width<=640)await page.locator('#filtersOpen').click();
+      await page.locator('#clearAll').click();
+      await page.waitForURL(value=>!value.searchParams.has('mtb_type'));
+      assert.equal(await main.getAttribute('aria-pressed'),'true');
+      assert.deepEqual(await shown(),['tire']);
+      await page.goto(url+'&mtb_type=Tubes');
+      await bar.locator('[data-value="Tubes"][aria-pressed="true"]').waitFor();
+      assert.deepEqual(await shown(),['tube']);
+      await page.goto(url.replace('type=tires','type=all'));
+      await page.waitForFunction(()=>document.shredCatalogReady);
+      assert.deepEqual((await shown()).sort(),['sealant','tire','tube']);
+      await page.goto(url+'&q=maxxis');
+      await page.locator('#kindChips [data-value="all"][aria-pressed="true"]').waitFor();
+      assert.deepEqual((await shown()).sort(),['sealant','tire','tube']);
+      await page.evaluate(()=>applySnapshot(decodeQuery('type=tires')));
+      assert.equal(await main.getAttribute('aria-pressed'),'true');
+      assert.deepEqual(await shown(),['tire']);
      }finally{await page.close();}
     });
     await check(sport,width,'Synthetic same-variant, missing-spec, sold-out and price boundaries',async()=>{

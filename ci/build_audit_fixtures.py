@@ -135,6 +135,23 @@ def build(output):
             'values': [value for _, value in typed],
         }
 
+    tires = [
+        {'name': name, 'part': 'Tires', 'store': 'AuditFixture', 'brand': 'Audit',
+         'url': f'https://example.test/mtb/{slug}', 'price_new': str(price),
+         'price_old': '100', 'availability': 'In stock',
+         'technical_offers': [dict(offer(slug, {'kind': [kind]}), price=price, compare=100)]}
+        for slug, name, price, kind in (
+            ('tire', 'Maxxis Minion MTB Tire', 60, 'Tires'),
+            ('tube', 'Maxxis 29 inch Inner Tube', 10, 'Tubes'),
+            ('sealant', 'Maxxis Tubeless Tire Sealant', 20, 'Tubeless & Repair'),
+        )
+    ]
+    tire_path = output / 'audit-fixtures' / 'mtb' / 'tires.html'
+    tire_path.write_text(mark_preview(build_report_html(
+        {'AuditFixture': tires}, {}, {}, sport=sports.MTB,
+        generated_at='2026-11-02T00:00:00+00:00'), 'SYNTHETIC UI QA — NOT LIVE INVENTORY'))
+    manifest['mtb']['tires'] = str(tire_path.relative_to(output))
+
     (output / 'audit-fixtures' / 'manifest.json').write_text(json.dumps(manifest, indent=2)+'\n')
     return manifest
 
