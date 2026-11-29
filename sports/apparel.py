@@ -1,7 +1,9 @@
 """Apparel: clothing on sale, under its own heading in each sport (owner, 2026-11-29).
 
 "Always looking for skate, bike and ski gear": bike shorts first, then
-jerseys, pants, jackets, tees and hoodies. MTB is the first sport. Apparel
+jerseys, pants, jackets, tees and hoodies. MTB came first; Ski, BMX and
+Skate followed the same day ("more of the same"), each with its own section
+(``sports.SECTIONS``) and stores (``sports/apparel_stores.py``). Apparel
 has its own scrape (``python scraper.py --sport mtb-apparel``, the
 "Scraper - Apparel" workflow) and its own data folder
 (``catalogs/mtb/apparel``), so a slow or failed apparel run never touches
@@ -58,10 +60,22 @@ _NOT_APPAREL = re.compile(
     # Bike parts named "cap" (Worldwide's "Stemcap - Headset Top Cap").
     r"|\b(?:top|stem|end|valve|bar|headset|dust|bolt|axle|hub)\s*caps?\b|\bstemcaps?\b|\bheadsets?\b",
     re.I)
-# Another sport's clothing (the MTB brand stores sell moto, snow and team-sport lines).
-_OTHER_SPORTS = re.compile(r"\b(?:moto|mx|motocross|motorcycle|enduro\s*moto|offroad\s*moto|snow|ski|snowboard"
-                           r"|baseball|softball|soccer|football|lacrosse|hockey|golf|swim(?:wear)?|surf|wetsuit"
-                           r"|running|run|yoga|hunting|fishing|wading)\b", re.I)
+# Another sport's clothing, per sport. Every sport leaves out moto, team
+# sports and the rest; snow clothing belongs on Ski only, and bike-only
+# clothing (jerseys, chamois, bibs) on MTB and BMX.
+_EVERYWHERE = (r"moto|mx|motocross|motorcycle|offroad\s*moto|baseball|softball|soccer|football|lacrosse|hockey|golf"
+               r"|swim(?:wear)?|surf|wetsuit|running|run|yoga|hunting|fishing|wading|equestrian|tennis|pickleball")
+_SNOW = r"snow|ski|skiing|snowboard(?:ing)?|insulated|gore-?tex\s+(?:jacket|pants?|bibs?)"
+_BIKE = r"cycling|chamois|bike\s+(?:shorts?|bibs?|jerseys?)|mtb|mountain\s+bike|road\s+bike|bib\s+shorts?"
+# Road, gravel and track clothing isn't mountain or BMX clothing (the bike
+# shops' apparel sales mix them: Colorado Cyclist, Mike's Bikes, 7mesh).
+_ROAD = r"road|gravel|aero|triathlon|tri\s*suit|cyclocross|velodrome|time\s*trial|skinsuit"
+_OTHER_SPORTS = {
+    "mtb": re.compile(rf"\b(?:{_EVERYWHERE}|{_SNOW}|{_ROAD})\b", re.I),
+    "bmx": re.compile(rf"\b(?:{_EVERYWHERE}|{_SNOW}|{_ROAD})\b", re.I),
+    "ski": re.compile(rf"\b(?:{_EVERYWHERE}|{_BIKE})\b", re.I),
+    "skate": re.compile(rf"\b(?:{_EVERYWHERE}|{_SNOW}|{_BIKE})\b", re.I),
+}
 
 
 def kind(title, product_type=""):
@@ -83,6 +97,8 @@ def kind(title, product_type=""):
 
 
 GENDERS = ("Men's", "Women's", "Youth", "Unisex")
+# The same, in the words of Ski's own Gender filter (sports/ski/facets.py).
+SPORT_GENDER = {"Men's": "Men", "Women's": "Women", "Youth": "Kids", "Unisex": "Unisex"}
 
 
 def gender(title, product_type="", tags=None):
@@ -145,7 +161,8 @@ def variant_size(product, variant):
 
 def rule_reason(sport_id, name, product_type="", price_new=None, price_old=None):
     """None when an apparel listing belongs on ``sport_id``'s Apparel heading, else why not."""
-    if _OTHER_SPORTS.search(f"{name or ''} {product_type or ''}"):
+    other = _OTHER_SPORTS.get(sport_id, _OTHER_SPORTS["mtb"])
+    if other.search(f"{name or ''} {product_type or ''}"):
         return "another sport's clothing"
     if kind(name, product_type) is None:
         return "not clothing we list"
@@ -170,19 +187,24 @@ def specs(product, variant, title=""):
     who = gender(title or product.get("title"), product.get("product_type"), product.get("tags"))
     if who:
         found["apparel_gender"] = [who]
+        found["gender"] = [SPORT_GENDER[who]]  # Ski's own Gender filter
     fit = variant_size(product, variant)
     if fit:
         found["apparel_size"] = [fit]
     return found
 
 
-def facet_fields(prefix):
-    """Sidebar filters for a sport's Apparel heading."""
+def facet_fields(prefix, gender=True):
+    """Sidebar filters for a sport's Apparel heading. ``gender=False`` for a
+    sport whose own Gender filter already covers every heading (Ski's
+    ``ski_gender``, filled from ``sport_gender``)."""
     return (
         {"key": "apparel_type", "label": "Type", "param": f"{prefix}_appareltype", "categories": (PART,),
          "order": list(TYPES)},
+    ) + ((
         {"key": "apparel_gender", "label": "Gender", "param": f"{prefix}_gender", "categories": (PART,),
          "order": list(GENDERS)},
+    ) if gender else ()) + (
         {"key": "apparel_size", "label": "Size", "param": f"{prefix}_appsize", "categories": (PART,),
          "order": list(SIZES)},
     )

@@ -567,3 +567,29 @@ Brand stays first, as it is today. Open/closed state and counts are unchanged.
 - **Old links:** `mtb_type=Tubes` still opens tubes.
 - **Counts:** Main items' count equals the sum of the main types' counts.
 - **Phone:** works at 390 px.
+
+## 31. Skate › Apparel: Type, Gender and Size filters (owner, 2026-11-29)
+**Why:** Apparel is now a heading on every sport ("expand to all the other sports too"). MTB, Ski and BMX get its filters from the shared technical-offer sidebar with no UI work. Skate's sidebar is built separately in `page.py`/`page.js`, so Skate › Apparel shows its listings but no filters yet. Filters are the site's key differentiator and stay fully visible (owner, 2026-11-29).
+
+**Data (Claude's PR "Apparel on every sport"):**
+- Skate apparel listings have `part: "Apparel"` and per-variant `technical_offers[].specs` with:
+  - `apparel_type`: Shorts, Liner Shorts, Bibs, Jerseys, Pants, Jackets, Vests, Tees, Hoodies, Shirts, Base Layers, Socks, Hats;
+  - `apparel_gender`: Men's, Women's, Youth, Unisex;
+  - `apparel_size`: XXS–XXXL, waist sizes 28–42, One size.
+- The listing's `technical_specs` holds the same keys, counting only in-stock sizes.
+- The field definitions to mirror are `sports/apparel.py` `facet_fields(prefix)`. Other sports use the params `<sport>_appareltype`, `<sport>_gender` and `<sport>_appsize`.
+- **Skate uses new params** `skate_appareltype`, `skate_gender`, `skate_appsize`. No existing parameter is renamed.
+- The heading is `Apparel`, last in Skate's `PART_ORDER` (after Sneakers).
+
+**Wanted:**
+- **Filters:** on Skate › Apparel, the same three filters as the other sports. Type, Gender and Size, in the order of `sports/apparel.py` `TYPES`, `GENDERS` and `SIZES`, each value with its count.
+- **Size:** counts only offers that are `available`.
+- **Placement:** filters show only on the Apparel heading.
+
+**Keep:** URL parameters, `localStorage` keys and the saved-view format.
+
+**Tests** (in the `ci/` pattern, with a fixture of a few skate tees, hoodies and pants):
+- **Counts:** each filter's counts.
+- **Picking:** choosing Hoodies shows only hoodies, and the URL holds `skate_appareltype=Hoodies`.
+- **Size:** a sold-out size isn't counted.
+- **Phone:** works at 390 px.

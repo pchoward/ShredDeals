@@ -47,11 +47,15 @@ filters. **Change the wireframe first, then the code.**
 7. **Tools & Care** (owner, 2026-11-26) holds tools, pumps, bleed kits, lubes and
    cleaners from any heading, after the parts headings and before the gear, on
    MTB and BMX.
-8. **Apparel** (owner, 2026-11-29) is the last heading: clothing at least 20% off
-   the store's own price, starting with MTB (bike shorts started it). Its
+8. **Apparel** (owner, 2026-11-29) is the last heading on every sport: clothing
+   at least 20% off the store's own price. MTB came first (bike shorts started
+   it), then Ski, BMX and Skate the same day. Each sport keeps out the others'
+   clothing: snow clothing only on Ski; road and gravel clothing on none. Its
    filters: **Type** (Shorts, Liner shorts, Bibs, Jerseys, Pants, Jackets,
    Vests, Tees, Hoodies, Shirts, Base layers, Socks, Hats), **Gender** and
    **Size**, counting only sizes still in stock. Gloves stay under Gloves, shoes
    and boots with gear, and other sports' clothing (moto, snow) stays out.
-   Apparel has its own scrape (`catalogs/mtb/apparel`), merged into the sport's
-   page when it is built. Rules: `sports/apparel.py`.
+   Apparel has its own scrape (`catalogs/<sport>/apparel`), merged into the sport's
+   page when it is built. Rules: `sports/apparel.py`; stores:
+   `sports/apparel_stores.py`. Skate's Type/Gender/Size filters need Codex
+   (task 31): Skate's sidebar is built in `page.py`/`page.js`.

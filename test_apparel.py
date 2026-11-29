@@ -7,7 +7,7 @@ from pathlib import Path
 
 import sports
 from sports import apparel, apparel_merge
-from sports.mtb import apparel as mtb_apparel
+from sports import apparel_stores as mtb_apparel
 
 
 def product(title, variants, product_type="", tags=(), options=("Size",)):
@@ -57,7 +57,7 @@ class RulesTests(unittest.TestCase):
 
 class ScraperTests(unittest.TestCase):
     def test_keeps_clothing_with_sizes_in_stock(self):
-        scraper = mtb_apparel.scrapers()[0]  # Troy Lee Designs
+        scraper = mtb_apparel.mtb()[0]  # Troy Lee Designs
         with sports.MTB_APPAREL.active():
             items = scraper.parse(json.dumps({"products": [SHORT, SMALL_CUT, GLOVES, MOTO]}))
         self.assertEqual(len(items), 1)  # the jersey is 9% off; gloves and the MX pant aren't apparel we list
@@ -87,8 +87,8 @@ class MergeTests(unittest.TestCase):
             self.assertIn("Troy Lee Designs_Apparel", changes)
             self.assertIn("https://x.test/p/short", history)
             self.assertEqual(gear, {"Fanatik_Tires": [{"name": "Tire"}]})  # inputs unchanged
-            # Other sports have no sections.
-            self.assertIs(apparel_merge.merged(sports.SKI, gear, {}, {}, [], root=root)[0], gear)
+            # Ski's section has no data in this folder: Ski's page is unchanged.
+            self.assertEqual(apparel_merge.merged(sports.SKI, gear, {}, {}, [], root=root)[0], gear)
 
     def test_missing_section_is_left_out(self):
         with tempfile.TemporaryDirectory() as root:
@@ -104,6 +104,63 @@ class MergeTests(unittest.TestCase):
         self.assertTrue({"mtb_appareltype", "mtb_gender", "mtb_appsize"} <= params)
         self.assertNotIn("mtb-apparel", sports.SPORTS)  # not a tab
         self.assertIs(sports.get("mtb-apparel"), sports.MTB_APPAREL)
+
+
+class EverySportTests(unittest.TestCase):
+    """Owner, 2026-11-29: "expand to all the other sports too"."""
+
+    def test_each_sport_keeps_out_the_others_clothing(self):
+        jacket = "Insulated Snow Jacket"
+        self.assertEqual(apparel.rule_reason("mtb", jacket, "", 100, 200), "another sport's clothing")
+        self.assertIsNone(apparel.rule_reason("ski", jacket, "", 100, 200))
+        self.assertEqual(apparel.rule_reason("ski", "Bike Jersey", "", 30, 60), "another sport's clothing")
+        self.assertEqual(apparel.rule_reason("skate", "Snowboard Jacket", "", 100, 200), "another sport's clothing")
+        self.assertIsNone(apparel.rule_reason("skate", "Thrasher Flame Hoodie", "", 40, 70))
+        self.assertIsNone(apparel.rule_reason("bmx", "Cult Logo Tee", "", 15, 30))
+        # Road and gravel clothing isn't mountain or BMX clothing.
+        self.assertEqual(apparel.rule_reason("mtb", "Road Short Sleeve Jersey", "", 30, 60), "another sport's clothing")
+
+    def test_every_sport_routes_apparel_to_its_rules(self):
+        import filters
+        from sports.rules import bmx, ski
+        self.assertIsNone(ski("Insulated Ski Jacket", "Apparel", price_new="100", price_old="200"))
+        self.assertIsNone(bmx("Cult Logo Tee", "Apparel", price_new="15", price_old="30"))
+        self.assertEqual(bmx("Cult Logo Tee", "Frames & Forks"), "apparel")  # gear rules unchanged
+        self.assertIsNone(filters.filter_reason("Thrasher Flame Hoodie", "Apparel", price_new="40", price_old="70"))
+        self.assertIn("20%", filters.filter_reason("Thrasher Flame Hoodie", "Apparel", price_new="65", price_old="70"))
+
+    def test_sections_and_headings(self):
+        from sports import headings
+        import page
+        for sport_id in ("mtb", "ski", "bmx", "skate"):
+            section = sports.get(f"{sport_id}-apparel")
+            self.assertEqual((section.merge_into, section.data_dir), (sport_id, f"catalogs/{sport_id}/apparel"))
+            self.assertNotIn(section.id, sports.SPORTS)
+        for sport_id in ("mtb", "ski", "bmx"):
+            self.assertEqual(headings.HEADINGS[sport_id][-1], "Apparel")
+        self.assertEqual(page.PART_ORDER[-1], "Apparel")
+        # The gear scrapers never build an Apparel reader.
+        self.assertNotIn("Apparel", sports.SKI.parts)
+        self.assertNotIn("Apparel", sports.BMX.parts)
+
+    def test_gear_only_collections_are_not_reread(self):
+        from sports import apparel_stores
+        for handle in ("closeout-alpine-skis", "bmx-helmets", "skate-decks-sale", "bmx-safety-gear"):
+            self.assertTrue(apparel_stores._GEAR_ONLY.search(handle), handle)
+        for handle in ("sale", "clearance", "outlet", "sale-1", "black-friday-specials"):
+            self.assertFalse(apparel_stores._GEAR_ONLY.search(handle), handle)
+
+    def test_a_required_tag_keeps_only_that_line(self):
+        from sports import apparel_stores
+        shop = apparel_stores.store("Endura", "https://endura.test", ("sale",), require_tag="discipline_Mountain Bike")
+        scraper = apparel_stores.ApparelScraper(shop, "Apparel")
+        mountain = product("SingleTrack Short", [{"option1": "M", "price": "50", "compare_at_price": "100"}],
+                           tags=("discipline_Mountain Bike",))
+        road = product("FS260 Short", [{"option1": "M", "price": "50", "compare_at_price": "100"}], tags=("discipline_Road",))
+        road["handle"] = "fs260"
+        with sports.MTB_APPAREL.active():
+            items = scraper.products_from([mountain, road])
+        self.assertEqual([item["name"].endswith("SingleTrack Short") for item in items], [True])  # FS260 (road) left out
 
 
 if __name__ == "__main__":

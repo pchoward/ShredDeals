@@ -48,11 +48,11 @@ def _gear(sport_id):
 
 HEADINGS = {
     "skate": ("Decks", "Completes", "Trucks", "Wheels", "Bearings", "Accessories") + GEAR + ("Sneakers",),
-    "ski": ("Skis", "Boots", "Bindings", "Poles") + _gear("ski"),
+    "ski": ("Skis", "Boots", "Bindings", "Poles") + _gear("ski") + ("Apparel",),
     "mtb": ("Bikes", "Frames", "Suspension", "Wheels", "Tires", "Drivetrain", "Brakes", "Cockpit", "Pedals",
             "Tools & Care") + _gear("mtb") + ("Apparel",),  # owner, 2026-11-29: sports/apparel.py
     "bmx": ("Bikes", "Frames & Forks", "Bars & Steering", "Drivetrain", "Wheels & Hubs", "Tires & Tubes",
-            "Seats & Posts", "Brakes", "Tools & Care") + _gear("bmx"),
+            "Seats & Posts", "Brakes", "Tools & Care") + _gear("bmx") + ("Apparel",),
 }
 
 # Store category -> heading, where it is a plain rename or merge.

@@ -47,7 +47,7 @@ def section_inputs(section, root=None):
 def merged(sport, data, changes, history, failed_keys, root=None):
     """``sport``'s page inputs with its sections' added. Returns new objects;
     the arguments are unchanged. A sport without sections gets them back as is."""
-    if sport is None or getattr(sport, "is_default", True):
+    if sport is None:
         return data, changes, history, failed_keys
     sections = sports.sections_of(sport)
     if not sections:

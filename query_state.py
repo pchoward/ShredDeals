@@ -139,6 +139,7 @@ TYPE_SLUGS = {
     "backpacks": "Packs",
     "helmet": "Helmets",
     "helmets": "Helmets",
+    "apparel": "Apparel",  # owner, 2026-11-29
 }
 TYPE_TO_SLUG = {
     "Decks": "deck",
@@ -151,6 +152,7 @@ TYPE_TO_SLUG = {
     "Protection": "protection",
     "Packs": "packs",
     "Helmets": "helmets",
+    "Apparel": "apparel",
 }
 
 # The sort a fresh visit opens on, and the one a link without ``sort=`` means.
