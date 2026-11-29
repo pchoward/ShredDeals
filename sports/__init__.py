@@ -124,6 +124,7 @@ SKATE = Sport(
     page_path="sale_items_chart.html",
     aliases="search/aliases.json",
     scrapers="stores.registry:build_scrapers",
+    facets="sports.skate.facets",
     delivery=True,
     product_details=True,
 )

@@ -2697,6 +2697,15 @@ def render_page(data, changes, price_history=None, failed_keys=None, generated_a
         "Only a shape word in the name. Popsicle is not assumed.",
         sum(deck_shape_counts.values()),
     )
+    skate_apparel_specs = ""
+    if sport.is_default and sport.facets:
+        from sports.apparel import PART as apparel_part
+        from sports.facets import sidebar
+
+        def _apparel_section(section_id, label, body, open_default=False):
+            return _section(section_id, label, body, open_default=open_default, for_part=apparel_part)
+
+        skate_apparel_specs = sidebar(data, _apparel_section, sport, wrap=False)
     context_specs = (
         '<div id="contextSpecs">'
         + _section(
@@ -2737,9 +2746,10 @@ def render_page(data, changes, price_history=None, failed_keys=None, generated_a
         + truck_height_section
         + construction_section
         + prot_type_section
+        + skate_apparel_specs
         + "</div>"
     )
-    if sport.facets:
+    if sport.facets and not sport.is_default:
         from sports.facets import sidebar
 
         def _sidebar_section(section_id, label, body, open_default=False, for_part="", tip=""):
@@ -3202,7 +3212,7 @@ def render_page(data, changes, price_history=None, failed_keys=None, generated_a
         f"<script>{_read_asset('truck-fit.js')}\n{_read_asset('search/vendor/minisearch.js')}\n{_read_asset('search/search.js')}\n"
         f"SkateSearch.configure({_search_aliases(sport.aliases_file())});</script>"
     )
-    if sport.facets:
+    if sport.facets and (not sport.is_default or skate_apparel_specs):
         from sports.facets import script
         chunks.append(script(data, sport))
     chunks.append(

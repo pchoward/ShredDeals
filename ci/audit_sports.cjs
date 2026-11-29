@@ -371,6 +371,44 @@ async function main(){
   if(process.env.AUDIT_FIXTURES!=='off'&&fs.existsSync(fixturePath)) {
    const fixtures=JSON.parse(fs.readFileSync(fixturePath));
    for(const width of [1440,390]) for(const [sport,fixture] of Object.entries(fixtures)) {
+    if(fixture.apparel){
+     await check(sport,width,'Skate Apparel facets count available offers and round-trip filters',async()=>{
+      const phone=width===390;
+      const page=await browser.newPage({viewport:{width,height:900},isMobile:phone,hasTouch:phone});
+      try{
+       await page.route('**/*',r=>new URL(r.request().url()).origin===base?r.continue():r.abort());
+       const url=base+'/'+fixture.apparel;
+       const fields=page.locator('#contextSpecs [data-technical-field^="apparel_"]');
+       await page.goto(url+'?type=apparel');
+       if(phone)await page.locator('#filtersOpen').click();
+       const sections=await fields.evaluateAll(nodes=>nodes.map(node=>({
+        label:node.querySelector('.section-toggle').textContent,
+        chips:[...node.querySelectorAll('.tech-chip')].map(chip=>[chip.dataset.value,Number(chip.dataset.count)]),
+       })));
+       assert.deepEqual(sections,[
+        {label:'Type',chips:[['',4],['Pants',1],['Tees',2],['Hoodies',1]]},
+        {label:'Gender',chips:[['',4],["Men's",1],["Women's",1],['Unisex',2]]},
+        {label:'Size',chips:[['',4],['S',1],['L',2],['30',1]]},
+       ]);
+       assert.equal(await fields.locator('[data-value="XL"]').count(),0);
+       const hoodies=page.locator('#tech-apparel_type [data-value="Hoodies"]');
+       await hoodies.click();
+       if(phone)await page.locator('#filtersClose').click();
+       await page.waitForURL(value=>value.searchParams.get('skate_appareltype')==='Hoodies');
+       assert.deepEqual((await rows(page)).map(row=>row.url),['https://example.test/skate/hoodie']);
+       await page.reload();
+       assert.equal(await hoodies.getAttribute('aria-pressed'),'true');
+       assert.deepEqual((await rows(page)).map(row=>row.url),['https://example.test/skate/hoodie']);
+       for (const heading of ['deck','all']){
+        await page.goto(url+'?type='+heading);
+        if(phone)await page.locator('#filtersOpen').click();
+        assert.equal(await page.locator('#contextSpecs [data-technical-field^="apparel_"]:visible').count(),0);
+        if(heading==='deck')assert(await page.locator('#sizeFilters').isVisible());
+       }
+      }finally{await page.close();}
+     });
+     continue;
+    }
     await check(sport,width,'Technical sidebar order follows heading ranks when present',async()=>{
      const phone=width===390;
      const page=await browser.newPage({viewport:{width,height:900},isMobile:phone,hasTouch:phone});

@@ -38,6 +38,16 @@ class PreviewBuildTests(unittest.TestCase):
 
     def test_the_built_preview_has_no_live_alerts_or_analytics(self):
         with tempfile.TemporaryDirectory() as directory, tempfile.TemporaryDirectory() as data_root:
+            apparel = Path(data_root) / "catalogs/skate/apparel"
+            apparel.mkdir(parents=True)
+            (apparel / "previous_data.json").write_text(json.dumps({"Preview_Apparel": [{
+                "name": "Preview Only Hoodie", "url": "https://example.test/preview-hoodie",
+                "part": "Apparel", "store": "Preview", "price_new": "40", "price_old": "80",
+                "availability": "In stock", "technical_offers": [{
+                    "available": True, "price": 40, "compare": 80,
+                    "specs": {"apparel_type": ["Hoodies"], "apparel_gender": ["Unisex"], "apparel_size": ["M"]},
+                }],
+            }]}))
             files = build_preview.build(directory, "PR #1 test", data_root=data_root)
             self.assertEqual(files, [".well-known", "_headers", "history.json", "index.html", "navigation", "sale_items_chart.html"])
             home = (Path(directory) / "index.html").read_text(encoding="utf-8")
@@ -46,6 +56,8 @@ class PreviewBuildTests(unittest.TestCase):
             self.assertIn('id="previewBanner"', home)
             self.assertTrue((Path(directory) / "navigation/navigation.js").is_file())
             html = (Path(directory) / "sale_items_chart.html").read_text(encoding="utf-8")
+            self.assertIn("Preview Only Hoodie", html)
+            self.assertIn('id="tech-apparel_type"', html)
             self.assertNotIn("window.SKATEDEALS_ALERTS = ", html, "no alerts config: page.js keeps alerts off")
             self.assertNotIn("skatedeals-alerts.pchoward.workers.dev", html)
             self.assertNotIn("0x4AAAAAAFjwOIPFNNUHi29X", html, "no Turnstile site key")
