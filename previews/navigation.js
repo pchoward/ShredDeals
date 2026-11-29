@@ -484,9 +484,10 @@
             }
         }
         const region = doc.querySelector('.browse-nav');
+        const canHover = win.matchMedia('(any-hover: hover)');
         region.addEventListener('pointerenter',()=>win.clearTimeout(dismissTimer));
         doc.addEventListener('pointermove',event=>{
-            if (!hoverBlockPoint || event.pointerType === 'touch' || Math.hypot(event.clientX-hoverBlockPoint.x,event.clientY-hoverBlockPoint.y)<3) return;
+            if (!canHover.matches || !hoverBlockPoint || event.pointerType === 'touch' || Math.hypot(event.clientX-hoverBlockPoint.x,event.clientY-hoverBlockPoint.y)<3) return;
             hoverBlockPoint = null;
             const button = event.target.closest('#sportTabs a');
             if (button) openSportMenu(button.id.slice(6),button);
@@ -546,7 +547,7 @@
             link.setAttribute('aria-haspopup', 'true');
             link.setAttribute('aria-expanded', 'false');
             link.setAttribute('aria-controls', 'categoryPanel sportPanel');
-            link.addEventListener('pointerenter',event=>{if(event.pointerType !== 'touch' && !hoverBlockPoint)openSportMenu(item.id,link);});
+            link.addEventListener('pointerenter',event=>{if(canHover.matches && event.pointerType !== 'touch' && !hoverBlockPoint)openSportMenu(item.id,link);});
             link.addEventListener('focus',()=>{if(!suppressFocus)openSportMenu(item.id,link);});
             let touch = false;
             link.addEventListener('pointerdown',event=>{touch = event.pointerType === 'touch';});
