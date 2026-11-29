@@ -172,7 +172,7 @@ MTB = Sport(
     data_dir="catalogs/mtb",
     page_path="mtb/sale_items_chart.html",
     aliases="sports/mtb/aliases.json",
-    scrapers="sports.mtb.stores:scrapers",
+    scrapers="sports.mtb.stores:all_scrapers",
     rules="sports.mtb.rules:filter_reason",
 )
 
