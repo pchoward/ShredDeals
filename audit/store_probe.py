@@ -349,6 +349,28 @@ def sample_page(url, fetch=_get, sleep=time.sleep, around=900, snippets=2):
             if entry not in facets:
                 facets.append(entry)
     lines.append(f"Filter links under {path or '/'} ({len(facets)}): " + (" | ".join(facets[:150]) or "none"))
+    # Checkbox filters (Tactics: groups headed by a js-expander-header) and a
+    # product page's spec block, for stores whose filters aren't links.
+    try:
+        from bs4 import BeautifulSoup
+        soup = BeautifulSoup(html, "html.parser")
+        groups = []
+        for header in soup.select("[class*=expander-header], [class*=facet-title], [class*=filter-title]"):
+            title = " ".join(header.get_text(" ", strip=True).split())[:40]
+            box = header.find_next_sibling() or header.parent
+            values = [" ".join(label.get_text(" ", strip=True).split())[:30]
+                      for label in (box.select("label") if box else [])][:25]
+            if title and values:
+                groups.append(f"{title}: " + ", ".join(values))
+        lines.append(f"Checkbox filters ({len(groups)}): " + (" || ".join(groups[:40]) or "none"))
+        specs = []
+        for node in soup.select("[class*=spec], [class*=feature], dl, table"):
+            text = " ".join(node.get_text(" ", strip=True).split())
+            if 20 < len(text) < 2500 and text not in specs:
+                specs.append(text)
+        lines.append("Spec blocks: " + (" ## ".join(specs[:8])[:5000] or "none"))
+    except Exception as exc:  # the probe never fails on a page it can't parse
+        lines.append(f"Checkbox filters: unreadable ({type(exc).__name__})")
     # The first product tile itself: the most repeated class naming a
     # product, item or card (Universal Cycles: product-box).
     tile = next((c for c, n in classes.most_common(60) if n >= 2 and re.search(r"product|item|card|tile|grid", c, re.I)
