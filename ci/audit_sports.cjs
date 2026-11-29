@@ -499,7 +499,7 @@ async function main(){
       await bar.locator('[data-value="Tubes"][aria-pressed="true"]').waitFor();
       assert.deepEqual(await shown(),['tube']);
       await page.goto(url.replace('type=tires','type=all'));
-      await page.waitForFunction(()=>window.shredCatalogReady);
+      await page.waitForFunction(()=>document.shredCatalogReady);
       assert.deepEqual((await shown()).sort(),['sealant','tire','tube']);
       await page.goto(url+'&q=maxxis');
       await page.locator('#kindChips [data-value="all"][aria-pressed="true"]').waitFor();
