@@ -337,6 +337,17 @@ def sample_page(url, fetch=_get, sleep=time.sleep, around=900, snippets=2):
         if re.search(r"page|pg=|start=|offset=|[?&]p=", href, re.I) and href not in paging:
             paging.append(href)
     lines.append("Paging links: " + (" ".join(paging[:12]) or "none"))
+    # The first product tile itself: the most repeated class naming a
+    # product, item or card (Universal Cycles: product-box).
+    tile = next((c for c, n in classes.most_common(60) if n >= 5 and re.search(r"product|item|card|tile|grid", c, re.I)
+                 and not re.search(r"list-group|nav|menu", c, re.I)), None)
+    if tile:
+        found = [m.start() for m in re.finditer(r'class="[^"]*\b' + re.escape(tile) + r'\b', body)]
+        for index, at in enumerate(found[:snippets]):
+            start = body.rfind("<", 0, at)
+            lines.append(f"--- product tile {index + 1} (class {tile}) ---")
+            lines.append(re.sub(r"\s+", " ", body[start:start + 2 * around]))
+        return "\n".join(lines)
     for index, match in enumerate(prices[:snippets]):
         start = max(0, match.start() - around)
         chunk = re.sub(r"\s+", " ", body[start:match.end() + around // 2])

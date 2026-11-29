@@ -146,6 +146,7 @@ class SamplePageTests(unittest.TestCase):
         self.assertIn("Prices on the page: 4", text)  # the script's price isn't counted
         self.assertIn("item x2", text)
         self.assertIn("/specials.php?page=2", text)
+        self.assertIn("product tile 1 (class item)", text)
         self.assertIn('class="was">Reg $1,099.00', text)
 
     def test_robots_rules_are_respected(self):
