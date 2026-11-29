@@ -96,7 +96,12 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
   await frame.locator(selector('all')).click();assert.equal(await frame.evaluate(()=>state.store),'all');
   await frame.locator('#clearAll').click();
   const resetPart=await frame.evaluate(()=>state.part);
-  assert.equal(await frame.locator('.deal-row:not(.filtered-out)').count(),all.filter(r=>resetPart==='all'||r.part===resetPart).length);
+  const main=frame.locator('#kindChips [data-main-items][aria-pressed="true"]');
+  const resetCount=await main.count()
+   ? Number(await main.getAttribute('data-count'))
+   : all.filter(r=>resetPart==='all'||r.part===resetPart).length;
+  assert.equal(await frame.locator('.deal-row:not(.filtered-out)').count(),resetCount);
+  if(await main.count())assert.equal(await frame.evaluate(()=>SportSpecFilters.capture().kind),undefined);
   if(width<641){await frame.locator('#filtersClose').click();await frame.waitForFunction(()=>!phoneFilterSheet.isOpen());}
   // A legacy single-store bookmark still selects exactly one retailer.
   const legacy=new URL(base+url);legacy.searchParams.set('store',await frame.evaluate(name=>storeSlug(name),chosen[0]));
