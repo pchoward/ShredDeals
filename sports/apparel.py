@@ -54,7 +54,9 @@ _NOT_APPAREL = re.compile(
     r"|\bpads?\b(?!ded)|\bbackpacks?\b|\bpacks?\b|\bbags?\b|\bgift\s*cards?\b|\bstickers?\b|\bdecals?\b|\bbottles?\b"
     r"|\bkeychains?\b|\bmugs?\b|\bposters?\b|\bbanners?\b|\bflags?\b|\btowels?\b|\bblankets?\b|\bmasks?\b|\bneck\s*(?:gaiters?|warmers?)\b"
     r"|\bheadbands?\b|\bwristbands?\b|\bbelts?\b|\bsuspenders?\b|\bchamois\s*cream\b|\bcreams?\b|\bpatch(?:es)?\b|\bpins?\b"
-    r"|\bsamples?\b|\bbundle\b|\bkits?\b|\bwraps?\b|\bframe\s*protect",
+    r"|\bsamples?\b|\bbundle\b|\bkits?\b|\bwraps?\b|\bframe\s*protect"
+    # Bike parts named "cap" (Worldwide's "Stemcap - Headset Top Cap").
+    r"|\b(?:top|stem|end|valve|bar|headset|dust|bolt|axle|hub)\s*caps?\b|\bstemcaps?\b|\bheadsets?\b",
     re.I)
 # Another sport's clothing (the MTB brand stores sell moto, snow and team-sport lines).
 _OTHER_SPORTS = re.compile(r"\b(?:moto|mx|motocross|motorcycle|enduro\s*moto|offroad\s*moto|snow|ski|snowboard"
@@ -64,12 +66,19 @@ _OTHER_SPORTS = re.compile(r"\b(?:moto|mx|motocross|motorcycle|enduro\s*moto|off
 
 def kind(title, product_type=""):
     """The clothing type ("Shorts", "Jerseys"), or None when it isn't clothing we list."""
-    text = f"{title or ''} {product_type or ''}"
     if _NOT_APPAREL.search(str(title or "")):
         return None
-    for label, words in _TYPE_WORDS:
-        if re.search(words, text, re.I):
-            return label
+    # "Skyline Short W/Liner" is a short that comes with a liner; "Short
+    # Sleeve Tee" is a tee (first apparel scrape, 2026-11-29).
+    def tidy(value):
+        value = re.sub(r"(?i)\b(?:w/|with|includes?|incl\.?)\s*(?:a\s+)?(?:chamois\s+)?liners?\b", " ", str(value or ""))
+        return re.sub(r"(?i)\bshort[- ]sleeved?\b|\bs/s\b|\bss\b(?=\s*(?:tee|jersey|shirt))", " sleeve ", value)
+    # The title decides; the store's type ("JERSEYS" on Troy Lee's tees) only
+    # when the title names no type.
+    for text in (tidy(title), f"{tidy(title)} {tidy(product_type)}"):
+        for label, words in _TYPE_WORDS:
+            if re.search(words, text, re.I):
+                return label
     return None
 
 

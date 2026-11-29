@@ -31,8 +31,13 @@ class RulesTests(unittest.TestCase):
         for name, expected in (("Fox Ranger Liner Short", "Liner Shorts"), ("Race Face Indy Short", "Shorts"),
                                ("Dakine Thrillium Bib", "Bibs"), ("Flexair Jersey LS", "Jerseys"),
                                ("Ranger Wind Vest", "Vests"), ("Classic Logo Tee", "Tees"), ("Trucker Hat", "Hats"),
-                               ("Commit Gloves", None), ("Defend Shoe", None), ("Gift Card", None)):
-            self.assertEqual(apparel.kind(name), expected, name)
+                               ("Commit Gloves", None), ("Defend Shoe", None), ("Gift Card", None),
+                               # First scrape (2026-11-29): a short sold with a liner, a short-sleeve tee
+                               # filed as JERSEYS, and a headset top cap.
+                               ("Skyline Short W/Liner Solid Black", "Shorts"),
+                               ("Youth Skyline Ride Short Sleeve Tee Washed", "Tees"),
+                               ("Stemcap - Best Headset Top Cap On Planet Earth", None)):
+            self.assertEqual(apparel.kind(name, "JERSEYS" if "Tee" in name else ""), expected, name)
 
     def test_gender_and_size(self):
         self.assertEqual(apparel.gender("Women's Skyline Short"), "Women's")
