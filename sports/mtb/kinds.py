@@ -90,16 +90,21 @@ def _suspension(title, product_type):
 
 # ---- Wheels --------------------------------------------------------------
 
+# Brands with "Wheel" in their name ("Wheels Mfg Bearings", "Origin8 Wheel
+# Master Cassette Bodies") say nothing about the item.
+_WHEEL_BRANDS = re.compile(r"\bwheels?\s*(?:mfg|manufacturing|master)\b", re.I)
+
+
 def _wheels(title, product_type):
-    kind, name = str(product_type or "").lower(), str(title or "")
+    kind, name = str(product_type or "").lower(), _WHEEL_BRANDS.sub(" ", str(title or ""))
     text = kind + " " + name
     if _has(r"\btubeless\s*(?:tape|valves?)|\brim\s*(?:tape|strips?)\b|\bvalves?\b|\bvalve\s*cores?\b", text):
         return "Rim Tape & Valves"
     if _has(r"\bspokes?\b|\bnipples?\b", text) and not _has(r"\bwheels?\b|\bwheelsets?\b", name):
         return "Spokes"
     if _has(r"\bdrivers?\b|\bfreehub\b|\bcassette\s*bod(?:y|ies)\b|\bhub\s*parts?\b|\baxles?\b|\bend\s*caps?\b|\bpawls?\b|\bbearings?\b|\bratchet\b"
-            r"|\bskewers?\b|\bthru[-\s]?axles?\b|\bdecals?\b|\bconversion\b|\bhub\s*(?:spares?|kit)\b", text) \
-            and not _has(r"\bwheelsets?\b|\bwheels?\b(?!\s*(?:bearing|axle))", name):
+            r"|\bfreebody\b|\bskewers?\b|\bthru[-\s]?axles?\b|\bdecals?\b|\bconversion\b|\bhub\s*(?:spares?|kit)\b", text) \
+            and not _has(r"\bwheelsets?\b|\bwheels?\b(?!\s*(?:/\s*hub\s*)?(?:bearing|axle))", name):
         return "Hub Parts"
     if _has(r"\bwheelsets?\b|\bwheels?\b", text) and not _has(r"\bpulley\s*wheel", name):
         return "Wheels"
@@ -146,7 +151,7 @@ _DRIVE_PART_TYPE = r"\b(?:derailleur|crank|shifter|chain|cassette|bottom\s*brack
 _DRIVE_STRONG = (r"\bkits?\b|(?<!\d-)(?<!\d\s)(?<!\d)\bbolts?\b|\bscrews?\b|\bboots?\b|\bpulleys?\b|\bjockey\b"
                  r"|\binner\s*cage\b|\bcage\s*(?:kit|assembly|plate)\b|\bhangers?\b|\bcovers?\b|\bspacers?\b|\blockrings?\b"
                  r"|\bquick-?\s*links?\b|\bmissing\s*links?\b|\bchain\s*links?\b|\bpower\s*lock\s*link\b|\blink\b(?!s)"
-                 r"|\b(?:chain|connecting|joining)\s*pins?\b|\badapters?\b|\bconnectors?\b|\bbatter(?:y|ies)\b|\bchargers?\b"
+                 r"|\b(?:chain|connecting|joining)\s*pins?\b|\badapt(?:er|or)s?\b|\bconverters?\b|\bo-?rings?\b|\badjust(?:ing|er)\s*barrels?\b|\bconnectors?\b|\bbatter(?:y|ies)\b|\bchargers?\b"
                  r"|\bferrules?\b|\bcables?\b|\bhousing\b|\bpreload\b|\bguards?\b(?=.*\bcrank)|\breplacement\b|\bparts?\b"
                  r"|\bbearings?\b(?!.*\bbottom\s*bracket)|\bdecals?\b|\bmatchmaker\b")
 _DRIVE_SOFT = r"\bclamps?\b|\bbands?\b|\bspindles?\b|\bi-?spec\b|\bcage\b|\bmounts?\b"
@@ -159,7 +164,8 @@ def _drivetrain(title, product_type):
     if _has(r"\bchain\b.*\bw/|\b\d+\s*links\b|\bhollow\s*pin\b|\bhollowpin\b", name) and _has(r"\bchains?\b", name) \
             and not _has(r"^(?:(?!\bchain\b).)*\blink\b.*\bchain\b", name):
         return "Chains"
-    if _has(_DRIVE_STRONG, name):
+    # "Bottom Bracket with 24mm Adaptor" is the whole bracket.
+    if _has(_DRIVE_STRONG, re.sub(r"(?i)\b(?:with|w/|incl(?:udes|\.)?)\b.*$", "", name)):
         return "Drivetrain Parts"
     # A part bin type ("Crank Parts") with a name that names a whole item
     # ("X1 1400 Crankset") is the store's filing slip; the name wins.
@@ -184,7 +190,7 @@ def _brakes(title, product_type):
     kind, name = str(product_type or "").lower(), str(title or "")
     text = kind + " " + name
     whole_brake = _has(r"\bdisc\s*brakes?\b(?!\s*(?:pads?|rotors?|adapt|levers?\s*(?:blade|clamp|parts?)|parts?|hose))"
-                       r"|\bbrake\s*(?:set|kit)\b|\bv-?brakes?\b|\bcalipers?\b(?!\s*(?:pistons?|bolts?|parts?))", name)
+                       r"|\bbrake\s*(?:set|kit)\b|\bv-?brakes?\b|\bcalipers?\b(?!\s*(?:pistons?|bolts?|parts?|mounting|adapt))", name)
     if _has(r"\bpads?\b|\bbrake\s*shoes?\b", name) and not _has(r"\bwith\b.*\bpads?\b|\bpad\s*(?:spring|pins?|retainer|bolts?)\b", name):
         return "Pads"
     if _has(r"\bpads?\b", kind) and not whole_brake:
@@ -195,7 +201,7 @@ def _brakes(title, product_type):
     part_words = (r"\badapt(?:er|or)s?\b|\bhoses?\b|\bbarbs?\b|\bolives?\b|(?<!\d-)(?<!\d)\bbolts?\b|\blockrings?\b|\bblades?\b"
                   r"|\binternals\b|(?<!brake\s)\bkits?\b|\bpistons?\b|\breservoir\b|\bbladder\b|\bclamps?\b|\bcables?\b|\bhousing\b"
                   r"|\bspacers?\b|\bpins?\b|\bsprings?\b|\breplacement\b|\bparts?\b|\bcovers?\b|\bmounts?\b(?!\s*disc)|\bassembly\b|\bferrules?\b|\bmagnets?\b|\bsensors?\b")
-    if _has(part_words, name) and not (whole_brake and not _has(r"\bparts?\b|\breplacement\b|\binternals\b|\bblades?\b|\bassembly\b|\bhoses?\b", name)):
+    if _has(part_words + r"|\bbearings?\b", name) and (_has(r"\bparts?\b", kind) or not whole_brake or _has(r"\bparts?\b|\breplacement\b|\binternals\b|\bblades?\b|\bassembly\b|\bhoses?\b", name)):
         return "Brake Parts"
     if _has(r"\bparts?\b|\badapt|\bhoses?\b|\bcables?\b|\bhousing\b|\bsmall\b", kind) and not whole_brake:
         return "Brake Parts"
@@ -212,7 +218,7 @@ def _cockpit(title, product_type):
     parts = (r"\bparts?\b|\bsmall\b|\baccessor(?:y|ies)\b|\btop\s*caps?\b|\bstem\s*caps?\b|\bspacers?\b|\bstar\s*nut\b|\bcompression\s*plug\b"
              r"|\bcups?\b|\bcrown\s*races?\b|\bbearings?\b|\bremotes?\b|\blevers?\b|\bhoses?\b|\bbarbs?\b|\bcartridge\b|\bservice\b"
              r"|\bkits?\b|\bclamps?\b|\bcollars?\b|\bbolts?\b|\bplugs?\b|\bend\s*caps?\b|\bbar\s*ends?\b|\bshims?\b|\bheads?\b(?=.*\bseatpost)"
-             r"|\blights?\b|\bmounts?\b(?!.*\bstem\b)|\bcovers?\b|\bbags?\b|\bbells?\b|\block\s*nuts?\b|\bnuts?\b|\bbinder\b|\bstorage\b")
+             r"|\blights?\b|\bmounts?\b(?!.*\bstem\b)|\bcovers?\b|\bbags?\b|\bbells?\b|\block\s*nuts?\b|\bnuts?\b|\bbinder\b|\bstorage\b|\bdecals?\b|\bstickers?\b")
     if _has(r"\bgrips?\b", text) and not _has(r"\bparts?\b|\bclamps?\b|\bcollars?\b|\bend\s*caps?\b", name):
         return "Grips"
     if _has(r"\bsaddles?\b|\bseats?\b(?!\s*(?:post|clamp|collar|binder))", text) \
@@ -260,14 +266,27 @@ _BY_PART = {
 # Type values per store category, in the order the filter lists them.
 ORDER = {
     "Forks & Shocks": ("Forks", "Rear Shocks", "Coil Springs", "Fork Parts", "Shock Parts"),
-    "Wheels": ("Wheels", "Hubs", "Rims", "Spokes", "Hub Parts", "Rim Tape & Valves"),
+    "Wheels": ("Wheels", "Hubs", "Rims", "Hub Parts", "Rim Tape & Valves", "Spokes"),
     "Tires": ("Tires", "Tubes", "Tubeless & Repair"),
     "Drivetrain": ("Groupsets", "Cranks", "Chainrings", "Chains", "Cassettes", "Derailleurs", "Shifters",
                    "Bottom Brackets", "Chain Guides", "Drivetrain Parts"),
-    "Brakes": ("Brakes", "Levers", "Pads", "Rotors", "Brake Parts"),
+    "Brakes": ("Brakes", "Levers", "Rotors", "Pads", "Brake Parts"),
     "Cockpit": ("Handlebars", "Stems", "Grips", "Saddles", "Seatposts", "Dropper Posts", "Headsets", "Cockpit Parts"),
 }
 VALUES = tuple(dict.fromkeys(value for values in ORDER.values() for value in values))
+
+# Parts and spares (owner, 2026-11-29). Sorted by lowest price, a heading
+# was all tubes, sealant, pads and bolts, so each heading opens on its main
+# types; these stay one tap away. Brake pads count as parts; grips are main.
+PARTS = frozenset(("Tubes", "Tubeless & Repair", "Hub Parts", "Rim Tape & Valves", "Spokes", "Coil Springs",
+                   "Fork Parts", "Shock Parts", "Drivetrain Parts", "Pads", "Brake Parts", "Cockpit Parts"))
+MAIN = {part: tuple(value for value in values if value not in PARTS) for part, values in ORDER.items()}
+MAIN_VALUES = tuple(value for value in VALUES if value not in PARTS)
+
+
+def is_main(value):
+    """True for a main type (Tires, Forks, Cranks), False for parts and spares."""
+    return value in VALUES and value not in PARTS
 
 
 # Brake pads and calipers some stores file under Wheels ("Rim Brake Parts",

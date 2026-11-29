@@ -144,19 +144,62 @@ def heading(sport_id, item):
     return _RENAMED.get(sport_id, {}).get(part, part)
 
 
+def _amount(value):
+    try:
+        return float(str(value).replace("$", "").replace(",", ""))
+    except (TypeError, ValueError):
+        return None
+
+
 def _with_kind(item, kind):
     """A copy of an MTB listing with its Type on every offer, so the
     sidebar's Type filter (``kind``) reads it like any other spec."""
     if not kind:
         return item
+    found = item.get("technical_offers") or []
     offers = [dict(offer, specs=dict(offer.get("specs") or {}, kind=[kind])) if isinstance(offer, dict) else offer
-              for offer in item.get("technical_offers") or []]
+              for offer in found]
     specs = dict(item.get("technical_specs") or {}, kind=[kind])
     return dict(item, technical_offers=offers, technical_specs=specs)
 
 
+def _sized_by_title(name, part, specs, number):
+    """Universal Cycles' wording: "Minion DHR II 27.5 Tire - Width: 2.3", 2.4"",
+    "Wrathchild 27.5+ Tire"."""
+    specs = dict(specs)
+    if not specs.get("wheel_size"):
+        found = re.search(r'(?<![\d.])(26|27\.5|29)\+?\s*["″]?\s*(?:fat\s*bike\s*)?(?:tires?|tubes?|wheels?|wheelsets?|rims?)\b', name, re.I)
+        if found:
+            specs["wheel_size"] = [number(found[1])]
+    width = re.search(r"\bwidth:\s*([^;]*)", name, re.I)
+    if part == "Tires" and width and not specs.get("tire_width"):
+        sizes = sorted({number(value) for value in re.findall(r'(?<![\d./])(\d(?:\.\d+)?)\s*["″]', width[1]) if 1.5 <= float(value) <= 5})
+        if sizes:
+            specs["tire_width"] = sizes
+    return specs
+
+
+def _title_offers(item):
+    """One offer for an MTB listing from a store with no variant offers
+    (Universal Cycles), with its specs read from the title: the sidebar
+    reads Type, wheel size, tire width and the rest only from offers."""
+    from sports.mtb import specs as mtb_specs
+    try:
+        specs, _ = mtb_specs.extract({"title": item.get("name") or "", "product_type": item.get("product_type") or ""},
+                                     {}, item.get("part") or "")
+    except Exception:  # a spec reader slip must not break the page
+        specs = {}
+    if (item.get("part") or "") in ("Tires", "Wheels"):
+        specs = _sized_by_title(item.get("name") or "", item.get("part"), specs, mtb_specs.number)
+    return [{"price": _amount(item.get("price_new")), "compare": _amount(item.get("price_old")),
+             "available": None, "specs": specs}]
+
+
 def _regrouped(item, sport_id):
     shown = dict(item, part=heading(sport_id, item), store_part=item.get("part"))
+    if sport_id == "mtb" and not item.get("technical_offers"):
+        offers = _title_offers(item)
+        shown = dict(shown, technical_offers=offers, technical_specs=dict(item.get("technical_specs") or {}, **offers[0]["specs"]))
     if sport_id == "mtb":
         shown = _with_kind(shown, _mtb_place(item)[1])
     elif sport_id == "bmx" and shown["part"] != TOOLS_AND_CARE:

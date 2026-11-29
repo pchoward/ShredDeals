@@ -28,7 +28,7 @@ _NOT_MTB=(r'\b(?:campagnolo|campy|super\s+record|chorus|centaur|ekar|shimano\s+1
           r'\bzipp\b[^;]*\b(?:202|303|353|404|454|808|858)\b|\bnsw\b|\bturbulent\b|\b\d{2}\|\d{2}\s+gr\b|'
           r'\bblips?\b|\bsprinter\b|(?<!alfine )\bR[S]?\d{3,4}\b|'
           r'\b(?:road|gravel|cyclocross|triathlon|bmx|commuter|ultegra|dura[- ]?ace|tiagra|sora|claris|grx|'
-          r'rival|(?:force|red)\s+(?:axs|etap|22)|xplr|sram\s+red)\b|\b700\s*(?:c\b|x\s*\d)|(?<![\d.])\d{2}(?:-\d{2})?c\b|\bdrop[- ]bars?\b|\b(?:bar|handlebar)\s+tape\b')
+          r'rival|(?:force|red)\s+(?:axs|etap|22)|xplr|sram\s+red)\b|\b700\s*(?:c\b|x\s*\d)|\b700\s+(?:\w+\s+)?(?:tires?|tubes?)\b|\b27["″]\s*(?:tires?|tubes?)\b|\btires?\b.*\bwidth:\s*\d{2}\s*mm\b|(?<![\d.])\d{2}(?:-\d{2})?c\b|\bdrop[- ]bars?\b|\b(?:bar|handlebar)\s+tape\b')
 
 
 _TRIPLE=r'\btriple\b|\bmiddle\s+chainring\b|\b3\s*x\s*\d{1,2}\b|\b(?:22|24)/(?:32|34)/(?:42|44)\b'

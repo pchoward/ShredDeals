@@ -7,7 +7,9 @@ FIELDS = (
     # Type inside each parts heading: the thing itself, then its parts
     # (owner, 2026-11-26: how Powers, Source and Circuit file spares).
     {"key": "kind", "label": "Type", "param": "mtb_type",
-     "categories": ("Suspension", "Wheels", "Tires", "Drivetrain", "Brakes", "Cockpit"), "order": list(kinds.VALUES)},
+     "categories": ("Suspension", "Wheels", "Tires", "Drivetrain", "Brakes", "Cockpit"), "order": list(kinds.VALUES),
+     # Each heading opens on these; parts and spares are one tap away (owner, 2026-11-29).
+     "main": list(kinds.MAIN_VALUES)},
     {"key": "condition", "label": "Condition", "param": "mtb_condition", "categories": ()},  # Demo (2026-11-12)
     # E-MTB or Regular (owner, 2026-11-21), first among the bike filters.
     {"key": "power", "label": "Motor", "param": "mtb_motor", "categories": ("Bikes", "Frames")},

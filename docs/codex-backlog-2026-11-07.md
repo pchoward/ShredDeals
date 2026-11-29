@@ -528,3 +528,42 @@ Brand stays first, as it is today. Open/closed state and counts are unchanged.
 **Tests:**
 - **Python:** each built page has exactly one `<h1>`; in `index.html` the sport links come before "Save current view".
 - **Browser checks:** My stuff and Categories open and close as before at desktop and 390 px; keyboard focus moves into the drawer and back to its button.
+
+## 30. MTB parts headings open on their main types (owner, 2026-11-29)
+**Why:** the owner sorted Tires by "Sale price, low to high", which is what anyone after the cheapest tire does. The whole first screen was tubes and sealant; Wheels, Suspension, Drivetrain and Brakes were the same (0 of the first 16 were wheels, forks or shocks). Task 24's optional default is now approved: **each heading opens on its main items, with All and the parts one tap away.**
+
+**Data (Claude's PR "MTB: headings open on their main types"):**
+- The MTB Type facet (`mtb_type`, in `sports/mtb/facets.py`) gains a `main` list next to `order`: `sports/mtb/kinds.MAIN_VALUES`.
+- Per heading (`kinds.MAIN`, keyed by store category):
+
+  | Heading | Main (default) | Parts (one tap away) |
+  |---|---|---|
+  | Tires | Tires | Tubes, Tubeless & Repair |
+  | Wheels | Wheels, Hubs, Rims | Hub Parts, Rim Tape & Valves, Spokes |
+  | Suspension | Forks, Rear Shocks | Coil Springs, Fork Parts, Shock Parts |
+  | Drivetrain | Groupsets, Cranks, Chainrings, Chains, Cassettes, Derailleurs, Shifters, Bottom Brackets, Chain Guides | Drivetrain Parts |
+  | Brakes | Brakes, Levers, Rotors | Pads, Brake Parts |
+  | Cockpit | Handlebars, Stems, Grips, Saddles, Seatposts, Dropper Posts, Headsets | Cockpit Parts |
+
+- `order` now lists main types first, then parts, so task 24's divider can sit at the first value not in `main`. Use the `main` list, not the "ends in Parts" rule.
+- Every MTB listing under these headings now has a Type, including stores with no variant offers (Universal Cycles had none, so its 162 tires were missing from the Type chips' counts).
+
+**Wanted:**
+- **Default:** opening an MTB parts heading with no `mtb_type` in the URL shows only its main types. The chip row reads **Main items** (selected, with its count) · All · each type. Picking All shows everything, including parts.
+- **Sort and counts follow the selection,** so "low to high" on Tires starts with tires.
+- **Links:**
+  - A link with `mtb_type=…` opens exactly that, as today.
+  - A link with no `mtb_type` opens on Main items.
+  - Choosing All must survive a reload and a shared link. Use a value of the existing parameter (`mtb_type=all`), not a new parameter.
+  - Saved views keep working. An old saved view with no Type opens on Main items.
+- **Where it applies:** only headings whose Type field has a `main` list (MTB Suspension, Wheels, Tires, Drivetrain, Brakes, Cockpit). Search results, the All headings view, and other sports are unchanged.
+- **Clear all** returns to Main items, the heading's default.
+
+**Keep:** URL parameters, `localStorage` keys and the saved-view format, apart from the added `all` value. Filters stay fully visible (owner, 2026-11-29).
+
+**Tests:** in the `ci/` pattern, with an MTB Tires fixture (tires, tubes, sealant):
+- **Opening and sorting:** opening Tires shows only tires, and its first card sorted low to high is a tire.
+- **All:** picking All shows the tubes, the URL holds `mtb_type=all`, and a reload keeps All.
+- **Old links:** `mtb_type=Tubes` still opens tubes.
+- **Counts:** Main items' count equals the sum of the main types' counts.
+- **Phone:** works at 390 px.
