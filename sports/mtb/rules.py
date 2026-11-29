@@ -34,7 +34,10 @@ _NOT_MTB=(r'\b(?:campagnolo|campy|super\s+record|chorus|centaur|ekar|shimano\s+1
 _TRIPLE=r'\btriple\b|\bmiddle\s+chainring\b|\b3\s*x\s*\d{1,2}\b|\b(?:22|24)/(?:32|34)/(?:42|44)\b'
 _RIM_BRAKE=(r'\bv-?\s?brakes?\b|\blinear[\s-]+pull\b|\bcantilevers?\b|\brim\s+(?:brakes?|pads?)\b|\brim\s+brake\s+parts\b|'
             r'\bBR-?T\d{3}\b|\btangente\b')
-_FRONT_SHIFTING=r'\bfront\s+derail+eurs?\b|\bfront\s+shifters?\b|\bE-?type\b.*\bderail+eur|\bderail+eur\b.*\bE-?type\b'
+# Shimano names some front derailleurs only by code, mount or ring count
+# ("FD-M8025 E2 Type XT Double Derailleur", Universal Cycles, 2026-11-29).
+_FRONT_SHIFTING=(r'\bfront\s+derail+eurs?\b|\bfront\s+shifters?\b|\bE\d?[-\s]?type\b.*\bderail+eur|\bderail+eur\b.*\bE\d?[-\s]?type\b|'
+                 r'\b(?:double|triple|2x|3x)\s+derail+eurs?\b|\bFD-[A-Z]{0,2}\d{3,4}')
 _SHIFT=re.compile(r'\bshift(?:er|ers|ing)?\b|\bshift\s*/\s*brake\b|\bdual\s+control\b|\btriggers?\b|\btwist\b',re.I)
 # Mounts, AXS pods (dropper or shifting on 1x bikes) and e-bike switches
 # aren't front shifters, and a set or pair holds the rear one too.
