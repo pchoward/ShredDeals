@@ -339,7 +339,7 @@ def sample_page(url, fetch=_get, sleep=time.sleep, around=900, snippets=2):
     lines.append("Paging links: " + (" ".join(paging[:12]) or "none"))
     # The first product tile itself: the most repeated class naming a
     # product, item or card (Universal Cycles: product-box).
-    tile = next((c for c, n in classes.most_common(60) if n >= 5 and re.search(r"product|item|card|tile|grid", c, re.I)
+    tile = next((c for c, n in classes.most_common(60) if n >= 2 and re.search(r"product|item|card|tile|grid", c, re.I)
                  and not re.search(r"list-group|nav|menu", c, re.I)), None)
     if tile:
         found = [m.start() for m in re.finditer(r'class="[^"]*\b' + re.escape(tile) + r'\b', body)]
