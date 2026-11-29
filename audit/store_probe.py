@@ -337,6 +337,18 @@ def sample_page(url, fetch=_get, sleep=time.sleep, around=900, snippets=2):
         if re.search(r"page|pg=|start=|offset=|[?&]p=", href, re.I) and href not in paging:
             paging.append(href)
     lines.append("Paging links: " + (" ".join(paging[:12]) or "none"))
+    # Filter links (2026-11-29, Tactics snowboards): links under this page's
+    # own path ("/snowboards/sale/camber") are usually its sidebar facets.
+    path = parts.path.rstrip("/")
+    facets = []
+    for href, label in _link_pairs(body):
+        target = urlsplit(urljoin(url, href))
+        if target.netloc == parts.netloc and target.path.rstrip("/").startswith(path + "/") and \
+                not re.search(r"page", target.path[len(path):], re.I):
+            entry = f"{target.path[len(path):]}{'?' + target.query if target.query else ''} = {label.strip()[:40]}"
+            if entry not in facets:
+                facets.append(entry)
+    lines.append(f"Filter links under {path or '/'} ({len(facets)}): " + (" | ".join(facets[:150]) or "none"))
     # The first product tile itself: the most repeated class naming a
     # product, item or card (Universal Cycles: product-box).
     tile = next((c for c, n in classes.most_common(60) if n >= 2 and re.search(r"product|item|card|tile|grid", c, re.I)
