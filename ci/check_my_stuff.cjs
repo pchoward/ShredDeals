@@ -1,7 +1,7 @@
 // Part B: catalog-owned personal tools, unchanged persistence, no hidden sidebar.
-const{chromium}=require('playwright'),{serve}=require('./check_topbar.cjs');const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const{chromium}=require('playwright'),{serve,catalogSports}=require('./check_topbar.cjs');const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 (async()=>{const[site,out]=process.argv.slice(2);fs.mkdirSync(out,{recursive:true});const{server,base}=await serve(site);const browser=await chromium.launch({executablePath:process.env.BROWSER_BINARY,args:['--no-sandbox','--disable-dev-shm-usage']});const results=[];
-try{for(const width of[1440,390])for(const sport of['skate','ski','mtb','bmx']){
+try{for(const width of[1440,390])for(const sport of catalogSports(site,['skate','ski','mtb','bmx'])){
  console.log('My stuff',sport,width);const page=await browser.newPage({viewport:{width,height:950},isMobile:width===390,hasTouch:width===390,permissions:['clipboard-read','clipboard-write']});const errors=[];page.on('pageerror',e=>errors.push(String(e)));await page.route('**/*',r=>new URL(r.request().url()).origin===base?r.continue():r.abort());
  async function openStuff(){
   if(width<=640)await page.getByRole('button',{name:'Site navigation'}).click();
@@ -18,7 +18,7 @@ try{for(const width of[1440,390])for(const sport of['skate','ski','mtb','bmx']){
  const views=await page.evaluate(()=>JSON.parse(localStorage.getItem('salesscraper2.views')));assert.equal(views.length,1);assert.deepEqual(Object.keys(views[0]).sort(),['id','name','query']);
  assert.equal(views[0].name,name);assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('salesscraper2.stars')).length),1);
  await page.evaluate(sport=>{const views=JSON.parse(localStorage.getItem('salesscraper2.views'));views.push({id:'current-sport',name:'This sport only',query:'sport='+sport+'&type=all'});views.push({id:'foreign-sport',name:'Other sport only',query:'sport='+(sport==='ski'?'bmx':'ski')+'&q=foreign'});localStorage.setItem('salesscraper2.views',JSON.stringify(views));},sport);
- await page.reload();frame=await ready();await openStuff();await page.getByRole('button',{name:name+' · Shared',exact:true}).waitFor();assert.equal(await page.getByRole('button',{name:/Other sport only/}).count(),0);await page.getByRole('button',{name:'This sport only · '+({skate:'Skate',ski:'Ski',mtb:'MTB',bmx:'BMX'})[sport],exact:true}).waitFor();if(sport!=='skate')assert.equal(await page.getByRole('button',{name:/Decks 8.25/}).count(),0);
+ await page.reload();frame=await ready();await openStuff();await page.getByRole('button',{name:name+' · Shared',exact:true}).waitFor();assert.equal(await page.getByRole('button',{name:/Other sport only/}).count(),0);await page.getByRole('button',{name:'This sport only · '+({skate:'Skate',ski:'Ski',snowboard:'Snowboard',mtb:'MTB',bmx:'BMX'})[sport],exact:true}).waitFor();if(sport!=='skate')assert.equal(await page.getByRole('button',{name:/Decks 8.25/}).count(),0);
  // Close/focus then change search; applying the saved snapshot restores it.
  await page.keyboard.press('Escape');assert(await page.locator(width<=640?'#headerMenuToggle':'#myStuffToggle').evaluate(n=>n===document.activeElement));assert.equal(await page.locator('#skateFrame').evaluate(n=>n.inert),false);
  await page.locator('#shellSearch').fill('zzzz-my-stuff-no-result');await frame.waitForFunction(()=>document.querySelectorAll('.deal-row:not(.filtered-out)').length===0);

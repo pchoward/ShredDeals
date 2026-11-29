@@ -1,14 +1,15 @@
 // Task 12: reuse saved catalogs + the existing Playwright/local-server setup.
-const {chromium}=require('playwright'),{serve}=require('./check_topbar.cjs');
+const {chromium}=require('playwright'),{serve,catalogSports}=require('./check_topbar.cjs');
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const args=process.argv.slice(2),[site,out,before]=args;const capture=args.includes('--capture-before');
-const sports={skate:'wheel',bmx:'bikes',ski:'skis',mtb:'suspension'};
+const sports={skate:'wheel',bmx:'bikes',ski:'skis',mtb:'suspension',snowboard:'snowboards'};
 function overlaps(a,b){return a.x<b.x+b.width&&b.x<a.x+a.width&&a.y<b.y+b.height&&b.y<a.y+a.height;}
 (async()=>{
  fs.mkdirSync(out,{recursive:true});const{server,base}=await serve(site);
  const browser=await chromium.launch({executablePath:process.env.BROWSER_BINARY,args:['--no-sandbox','--disable-dev-shm-usage']});const results=[];
  try{
- for(const [width,height] of [[430,932],[390,844],[375,812],[320,640],[1440,950]])for(const [sport,category] of Object.entries(sports)){
+ for(const [width,height] of [[430,932],[390,844],[375,812],[320,640],[1440,950]])for(const sport of catalogSports(site,['skate','bmx','ski','mtb'])){
+  const category=sports[sport];
   if([375,430].includes(width)&&sport!=='skate')continue;
   console.log(capture?'Before phone filters':'Phone filters',sport,width);
   const page=await browser.newPage({viewport:{width,height},hasTouch:width<640,isMobile:width<640});

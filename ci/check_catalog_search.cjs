@@ -1,5 +1,5 @@
 // No live Shopify calls: feature gate and route are mocked in this preview only.
-const {chromium}=require('playwright'),{serve}=require('./check_topbar.cjs');
+const {chromium}=require('playwright'),{serve,catalogSports}=require('./check_topbar.cjs');
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 (async()=>{
  const [site,out]=process.argv.slice(2);fs.mkdirSync(out,{recursive:true});
@@ -8,7 +8,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
  const price=amount=>({amount,currency:'USD'});
  const rawURL='https://sample-shop.example/products/mock-bike?variant=123&shcgid=retain%2Fexact&shclid=keep-this#large';
  const item=(title='MOCK / SAMPLE catalog bike')=>({title,url:rawURL,image:'https://sample-images.example/bike.svg',seller:{name:'Sample Shop',domain:'sample-shop.example'},price:price(7500),list_price:price(10000),discount:25});
- try{for(const width of (process.env.CATALOG_WIDTHS||'1440,390,320').split(',').map(Number))for(const sport of ['skate','bmx','ski','mtb']){
+ try{for(const width of (process.env.CATALOG_WIDTHS||'1440,390,320').split(',').map(Number))for(const sport of catalogSports(site,['skate','bmx','ski','mtb'])){
   console.log('Catalog search',sport,width);
   const page=await browser.newPage({viewport:{width,height:844},isMobile:width<641,hasTouch:width<641});
   const errors=[],requests=[];let enabled=true,mode='ok';

@@ -3566,5 +3566,9 @@ mark.search-hit { background: #fef08a; color: inherit; border-radius: 2px; paddi
 /* Standalone catalogs link to their peers. The shell owns this navigation in embeds. */
 .catalog-sport-links { display:flex; justify-content:center; background:#f1f5f9; }
 .catalog-sport-links a { display:inline-flex; align-items:center; min-height:44px; padding:0 14px; color:#334155; font-weight:600; text-decoration:none; }
+@media (max-width:640px) {
+    .catalog-sport-links { justify-content:safe center; overflow-x:auto; scrollbar-width:none; }
+    .catalog-sport-links a { flex:none; padding-inline:10px; }
+}
 .catalog-sport-links a:hover, .catalog-sport-links a[aria-current="page"] { color:#1e3a5f; box-shadow:inset 0 -2px #537b9f; }
 .shred-embedded .catalog-sport-links { display:none; }

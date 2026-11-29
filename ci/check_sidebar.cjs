@@ -1,9 +1,9 @@
 // Part A: disclosure and legacy state contract, using saved catalogs only.
-const {chromium}=require('playwright');const{serve}=require('./check_topbar.cjs');
+const {chromium}=require('playwright');const{serve,catalogSports}=require('./check_topbar.cjs');
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 (async()=>{const[site,out]=process.argv.slice(2);fs.mkdirSync(out,{recursive:true});const{server,base}=await serve(site);
 const browser=await chromium.launch({executablePath:process.env.BROWSER_BINARY,args:['--no-sandbox','--disable-dev-shm-usage']});const results=[];
-try{for(const width of[1440,390])for(const sport of['skate','ski','mtb','bmx']){
+try{for(const width of[1440,390])for(const sport of catalogSports(site,['skate','ski','mtb','bmx'])){
  console.log('Sidebar',sport,width);const page=await browser.newPage({viewport:{width,height:950},hasTouch:width===390,isMobile:width===390});const errors=[];page.on('pageerror',e=>errors.push(String(e)));
  await page.route('**/*',r=>new URL(r.request().url()).origin===base?r.continue():r.abort());
  async function visit(query=''){await page.goto(base+'/?sport='+sport+query);const frame=await(await page.waitForSelector('#skateFrame')).contentFrame();await frame.waitForSelector('#discountMin',{state:'attached'});await frame.waitForFunction(()=>document.readyState==='complete');await frame.waitForFunction(()=>document.getElementById('moreCount')!==null);return frame;}

@@ -233,7 +233,7 @@ main { flex:1; min-height:0; overflow:auto; }
   background:#293442; border-bottom-color:transparent; box-shadow:inset 3px 0 #6ca3db;
  }
  .top-row #headerMenu button[data-catalog-control] { border-radius:4px; }
- .browse-nav #sportTabs { min-width:0; flex:0 1 auto; overflow-x:auto; }
+ .browse-nav #sportTabs { min-width:0; flex:0 1 auto; overflow-x:auto; scrollbar-width:none; }
  .browse-nav #sportTabs a { flex:none; }
  #categoryNavigation { flex:1 0 95px; }
 }

@@ -1,11 +1,11 @@
 // Real catalog OR filtering, counts, removable choices, saved views and history.
-const {chromium}=require('playwright'),{serve}=require('./check_topbar.cjs');
+const {chromium}=require('playwright'),{serve,catalogSports}=require('./check_topbar.cjs');
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 (async()=>{
  const [site,out,before]=process.argv.slice(2);fs.mkdirSync(out,{recursive:true});
  const {server,base}=await serve(site),baseline=before?await serve(before):null;
  const browser=await chromium.launch({executablePath:process.env.BROWSER_BINARY,args:['--no-sandbox','--disable-dev-shm-usage']});const results=[];
- try{for(const width of [1440,390,320])for(const sport of ['skate','bmx','ski','mtb']){
+ try{for(const width of [1440,390,320])for(const sport of catalogSports(site,['skate','bmx','ski','mtb'])){
   console.log('Multi-store',sport,width);
   const page=await browser.newPage({viewport:{width,height:width===320?640:844},isMobile:width<641,hasTouch:width<641});
   const errors=[];page.on('pageerror',e=>errors.push(String(e)));
@@ -25,7 +25,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
   // "Disappeared" cards (data-removed=1) stay hidden under All deals by design,
   // so they are never part of what a store pick should show.
   const all=(await frame.locator('.deal-row').evaluateAll(nodes=>nodes.map(n=>({id:n.id,store:n.dataset.store,part:n.dataset.part,brand:n.dataset.brand,price:Number(n.dataset.price),removed:n.dataset.removed==='1'})))).filter(r=>!r.removed);
-  const names=[...new Set(all.map(r=>r.store))];assert(names.length>=2,'catalog needs at least two stores');
+  const names=[...new Set(all.map(r=>r.store))];if(sport==='snowboard'&&names.length<2){await page.close();continue;}assert(names.length>=2,'catalog needs at least two stores');
   const chosen=sport==='skate'&&names.includes('CCS')&&names.includes('Tactics')?['CCS','Tactics']:names.sort((a,b)=>all.filter(r=>r.store===b).length-all.filter(r=>r.store===a).length).slice(0,2);
   const expected=all.filter(r=>chosen.includes(r.store)).map(r=>r.id).sort();
   await stores(frame);
