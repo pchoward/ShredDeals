@@ -156,7 +156,10 @@ async function main(){
      await technical(frame,field.key,preferred[1],mobile);
      let selection=await frame.evaluate(()=>SportSpecFilters.capture());
      const original=await frame.evaluate(()=>[...document.querySelectorAll('.deal-row')].filter(r=>r.dataset.part===document.getElementById('partSelect').value&&r.dataset.removed!=='1').map(r=>({...r.dataset})));
-     function oracle(selected){return original.flatMap(row=>{
+     function oracle(picked){
+      const main=config.fields.find(f=>f.key==='kind'&&f.categories?.includes(category))?.main;
+      const selected=main&&!picked.kind?{...picked,kind:main}:picked;
+      return original.flatMap(row=>{
       const item=config.items[row.url];const fields=config.fields.filter(f=>selected[f.key]&&(!f.categories?.length||f.categories.includes(row.part)));
       const offers=(item?.offers||[]).filter(o=>o.available!==false&&fields.every(f=>(o.specs?.[f.key]||[]).some(v=>(Array.isArray(selected[f.key])?selected[f.key]:[selected[f.key]]).includes(v))));
       if(!offers.length)return [];const best=offers.reduce((a,b)=>Number(a.price)<=Number(b.price)?a:b);return [{id:row.id,price:Number(best.price)}];});}
@@ -194,7 +197,7 @@ async function main(){
       for(const section of document.querySelectorAll('[data-technical-field]')){
        const key=section.dataset.technicalField;
        if(key===first||section.hidden||section.style.display==='none')continue;
-       const chip=[...section.querySelectorAll('.tech-chip')].find(c=>c.dataset.value&&!c.hidden&&Number(c.dataset.count)>0);
+       const chip=[...section.querySelectorAll('.tech-chip')].find(c=>c.dataset.value&&c.dataset.value!=='all'&&!c.hidden&&Number(c.dataset.count)>0);
        if(chip)return {key,value:chip.dataset.value};
       }
       return null;
