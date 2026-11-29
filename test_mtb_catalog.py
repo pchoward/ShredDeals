@@ -64,7 +64,7 @@ class MtbCatalogTests(unittest.TestCase):
         self.assertIsNotNone(filter_reason('Road Cycling Helmet','Protection'))
 
     def test_failure_remains_none_and_sport_state_defaults_stay_separate(self):
-        self.assertEqual(sports.MTB.scrapers,'sports.mtb.stores:scrapers')
+        self.assertEqual(sports.MTB.scrapers,'sports.mtb.stores:all_scrapers')  # + Universal Cycles (2026-11-29)
         self.assertEqual(sports.MTB.page_path,'mtb/sale_items_chart.html')
         self.assertEqual(sports.MTB.data_dir,'catalogs/mtb')
         self.assertFalse(sports.MTB.delivery)
