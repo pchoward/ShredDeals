@@ -3594,6 +3594,7 @@ mark.search-hit { background: #fef08a; color: inherit; border-radius: 2px; paddi
     background: transparent;
     color: var(--grey-600);
 }
+#kindChips .kind-divider { margin-inline-start:0.25rem; border-inline-start-width:2px; }
 @media (max-width:640px) {
     #kindChips button { min-height:36px; }
 }
@@ -12527,13 +12528,20 @@ function truckSelection(overrides) {
     };
 }
 
+function technicalSelection(overrides, selected) {
+    const over = overrides || {};
+    const search = Object.prototype.hasOwnProperty.call(over, "search") ? over.search : state.search;
+    return SportSpecFilters.resolve(over.part ?? state.part, search, selected);
+}
+
 function selectedShoePrice(row, technical, ranges, overrides) {
     if (typeof TruckFit !== "undefined" && row.dataset.part === "Trucks") {
         const truck = truckSelection(overrides);
         if (truck.fits.length || truck.native.length || overrides?._truckOffers) return TruckFit.cheapest(row, truck, ranges || technicalPriceConstraints(overrides));
     }
     if (typeof SportSpecFilters !== "undefined") {
-        const offer = SportSpecFilters.price(row.dataset.url, technical, ranges || technicalPriceConstraints());
+        const offer = SportSpecFilters.price(row.dataset.url, technicalSelection(overrides, technical),
+            ranges || technicalPriceConstraints());
         if (offer) return offer;
     }
     const selected = state.shoeSizes || [];
@@ -12996,20 +13004,36 @@ function paintFacetCounts() {
 
 function syncKindChips() {
     const bar = document.getElementById("kindChips");
-    if (!bar || bar.dataset.part === state.part) return;
-    bar.dataset.part = state.part;
+    if (!bar) return;
+    const main = SportSpecFilters.mainValues(state.part);
+    const showMain = main.length > 0 && !state.search;
+    const context = state.part + ":" + showMain;
+    if (bar.dataset.part === context) return;
+    bar.dataset.part = context;
     const values = SportSpecFilters.kindValues(state.part);
     bar.replaceChildren();
-    bar.hidden = values.length < 2;
-    if (bar.hidden) return;
+    bar.hidden = !showMain && values.length < 2;
     const sidebar = document.getElementById("tech-kind");
-    const secondary = value => value.endsWith(" Parts") || ["Rim Tape & Valves", "Tubeless & Repair"].includes(value);
-    const ordered = ["", ...values.filter(value => !secondary(value)), ...values.filter(secondary)];
+    if (bar.hidden || !sidebar) return;
+    const all = sidebar.querySelector('.tech-chip[data-value="all"]') ? "all" : "";
+    const secondary = value => values.includes(value) && (main.length ? !main.includes(value)
+        : value.endsWith(" Parts") || ["Rim Tape & Valves", "Tubeless & Repair"].includes(value));
+    const ordered = [all, ...values.filter(value => !secondary(value)), ...values.filter(secondary)];
     const source = new Map(Array.from(sidebar.querySelectorAll(".tech-chip"), chip => [chip.dataset.value, chip]));
+    if (showMain) {
+        const chip = source.get(all).cloneNode(true);
+        chip.classList.remove("spec-chip");
+        chip.dataset.value = "";
+        chip.dataset.mainItems = "";
+        chip.querySelector(".spec-label").textContent = "Main items";
+        bar.appendChild(chip);
+    }
+    const firstPart = main.length ? ordered.find(secondary) : undefined;
     ordered.forEach(value => {
         const chip = source.get(value).cloneNode(true);
         chip.classList.remove("spec-chip");
         chip.classList.toggle("kind-secondary", secondary(value));
+        chip.classList.toggle("kind-divider", value === firstPart);
         chip.setAttribute("data-exclusive", "");
         bar.appendChild(chip);
     });
@@ -13020,17 +13044,19 @@ function syncKindChips() {
 function paintTechnicalCounts() {
     if (typeof SportSpecFilters === "undefined" || !SportSpecFilters.counts) return;
     const rows = dealRows().map(node => ({ node, url: node.dataset.url, part: node.dataset.part || "" }));
-    const tally = SportSpecFilters.counts(rows, (row, technical) => rowMatches(row.node, { technical }), technicalPriceConstraints());
+    const tally = SportSpecFilters.counts(rows, (row, technical) => rowMatches(row.node, { technical }), technicalPriceConstraints(), state.part, state.search);
     syncKindChips();
+    SportSpecFilters.paintSelection(state.part, state.search);
     document.querySelectorAll(".tech-chip").forEach(node => {
         const counts = tally[node.dataset.techKey];
         if (!counts) return;
         const value = node.dataset.value || "";
-        const count = counts[value] || 0;
+        const tallyKey = node.hasAttribute("data-main-items") ? "main" : value === "all" ? "" : value;
+        const count = counts[tallyKey] || 0;
         const slot = node.querySelector(".spec-count");
         if (slot) slot.textContent = String(count);
         node.setAttribute("data-count", String(count));
-        markFacetOption(node, count, value === "" || node.getAttribute("aria-pressed") === "true");
+        markFacetOption(node, count, (value === "" || value === "all") || node.getAttribute("aria-pressed") === "true");
     });
     const powerChips = document.getElementById("mtbPowerChips");
     if (powerChips) {
@@ -13047,7 +13073,7 @@ function paintTechnicalCounts() {
         const key = section.dataset.technicalField;
         const counts = tally[key];
         if (!counts) return;
-        const picked = !!section.querySelector(".tech-chip[aria-pressed='true']:not([data-value=''])");
+        const picked = !!section.querySelector(".tech-chip[aria-pressed='true']:not([data-value='']):not([data-value='all'])");
         const empty = !counts[""] && !picked;
         if (empty) {
             section.dataset.techEmpty = "1";
@@ -13449,7 +13475,7 @@ function typedOr(over, typed, key, fallback) {
 
 function rowMatchesNow(row, overrides) {
     const over = overrides || {};
-    if (typeof SportSpecFilters !== "undefined" && !SportSpecFilters.allows(row.dataset.url, row.dataset.part, over.technical, technicalPriceConstraints(over))) return false;
+    if (typeof SportSpecFilters !== "undefined" && !SportSpecFilters.allows(row.dataset.url, row.dataset.part, technicalSelection(over, over.technical), technicalPriceConstraints(over))) return false;
     const store = over.store != null ? over.store : state.store;
     const part = over.part != null ? over.part : state.part;
     const brand = over.brand != null ? over.brand : state.brand;
@@ -15034,12 +15060,14 @@ function toggleStats() {
     if (!panel.hidden) panel.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
-function clearFilters() {
+function clearFilters(keepHeading = true) {
+    const part = keepHeading !== false && typeof SportSpecFilters !== "undefined" &&
+        SportSpecFilters.mainValues(state.part).length ? state.part : DEFAULT_PART;
     if (typeof SportSpecFilters !== "undefined") SportSpecFilters.clear();
     cardShown = cardPageSize();
     state = {
         store: "all",
-        part: DEFAULT_PART,
+        part,
         brand: "all",
         length: "all",
         wheelbase: "all",
@@ -15085,7 +15113,7 @@ function clearFilters() {
         if (node) node.value = "all";
     });
     const partSelect = document.getElementById("partSelect");
-    if (partSelect) partSelect.value = DEFAULT_PART;
+    if (partSelect) partSelect.value = part;
     const sort = document.getElementById("sortSelect");
     if (sort) sort.value = DEFAULT_SORT;
     const watching = document.getElementById("watchingToggle");
@@ -15100,7 +15128,7 @@ function clearFilters() {
     if (brandSearch) brandSearch.value = "";
     filterBrandList("");
     setPressed("#storeFilters [data-store]", "data-store", "all");
-    setPressed("#partFilters [data-part]", "data-part", DEFAULT_PART);
+    setPressed("#partFilters [data-part]", "data-part", part);
     paintWidthChips();
     syncTypeSections(false);
     sortBy(DEFAULT_SORT, "desc");
@@ -16516,7 +16544,7 @@ function paintBreadcrumbs() {
         }
         list.appendChild(item);
     };
-    crumb(sport, () => clearFilters(), !trail.length);
+    crumb(sport, () => clearFilters(false), !trail.length);
     trail.forEach((entry, index) => crumb(crumbLabel(entry), () => backOutTo(trail, index), index === trail.length - 1));
     host.hidden = !trail.length;
 }
@@ -19155,7 +19183,7 @@ function init() {
     updateChangeLine();
     paintViews();
     const home = document.getElementById("homeReset");
-    if (home) home.addEventListener("click", clearFilters);
+    if (home) home.addEventListener("click", () => clearFilters(false));
     window.addEventListener("popstate", onPagePopState);
     if (location.search && location.search.length > 1) loadFromUrl();
     else {
