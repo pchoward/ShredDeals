@@ -442,10 +442,13 @@ async function main(){
       await page.goto(base+'/'+report+'?type='+slug);
       const bar=page.locator('#kindChips');
       await bar.waitFor({state:'visible'});
+      const mtb=sport==='mtb';
+      const main=mtb?['Forks','Rear Shocks']:[];
+      const all=mtb?'all':'';
       assert.deepEqual(await bar.locator('.tech-chip:visible').evaluateAll(chips=>
        chips.map(chip=>[chip.dataset.value,Number(chip.dataset.count)])),
-       [['',values.length],...values.map(value=>[value,1])]);
-      for(const value of ['',...values]){
+       [...(mtb?[['',main.length]]:[]),[all,values.length],...values.map(value=>[value,1])]);
+      for(const value of [all,...values]){
        const count=await bar.locator(`[data-value="${value}"]`).getAttribute('data-count');
        assert.equal(await page.locator(`#tech-kind [data-value="${value}"]`).getAttribute('data-count'),count);
       }
@@ -457,10 +460,50 @@ async function main(){
       assert.equal(await page.locator(`#tech-kind [data-value="${values[0]}"]`).getAttribute('aria-pressed'),'true');
       await page.goBack();
       await page.waitForFunction(()=>document.querySelector('#kindChips [data-value=""]').getAttribute('aria-pressed')==='true');
-      assert.equal((await rows(page)).length,values.length);
+      assert.equal((await rows(page)).length,mtb?main.length:values.length);
       await control(page,'partSelect','Helmets');
       assert.equal(await bar.isVisible(),false);
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+     }finally{await page.close();}
+    });
+    if(fixture.tires) await check(sport,width,'Tires default to Main items and retain explicit All',async()=>{
+     const page=await browser.newPage({viewport:{width,height:900},isMobile:width===390,hasTouch:width===390});
+     try{
+      await page.route('**/*',r=>new URL(r.request().url()).origin===base?r.continue():r.abort());
+      const url=base+'/'+fixture.tires+'?type=tires';
+      const bar=page.locator('#kindChips');
+      const main=bar.getByRole('button',{name:/Main items/});
+      const shown=async()=>(await rows(page)).map(row=>row.url.split('/').pop());
+      await page.goto(url);
+      await main.waitFor();
+      assert.equal(await main.getAttribute('aria-pressed'),'true');
+      assert.equal(Number(await main.getAttribute('data-count')),Number(await bar.locator('[data-value="Tires"]').getAttribute('data-count')));
+      assert.deepEqual(await shown(),['tire']);
+      await page.locator('#sortSelect').selectOption('price');
+      assert.match(await page.locator('#cardGrid .deal-card:not(.filtered-out)').first().getAttribute('data-url'),/\/tire$/);
+      await bar.locator('[data-value="all"]').click();
+      await page.waitForURL(value=>value.searchParams.get('mtb_type')==='all');
+      assert.deepEqual(await shown(),['tube','sealant','tire']);
+      await page.reload();
+      await bar.locator('[data-value="all"][aria-pressed="true"]').waitFor();
+      assert.deepEqual(await shown(),['tube','sealant','tire']);
+      if(width<=640)await page.locator('#filtersOpen').click();
+      await page.locator('#clearAll').click();
+      await page.waitForURL(value=>!value.searchParams.has('mtb_type'));
+      assert.equal(await main.getAttribute('aria-pressed'),'true');
+      assert.deepEqual(await shown(),['tire']);
+      await page.goto(url+'&mtb_type=Tubes');
+      await bar.locator('[data-value="Tubes"][aria-pressed="true"]').waitFor();
+      assert.deepEqual(await shown(),['tube']);
+      await page.goto(url.replace('type=tires','type=all'));
+      await page.waitForFunction(()=>window.shredCatalogReady);
+      assert.deepEqual((await shown()).sort(),['sealant','tire','tube']);
+      await page.goto(url+'&q=maxxis');
+      await page.locator('#kindChips [data-value="all"][aria-pressed="true"]').waitFor();
+      assert.deepEqual((await shown()).sort(),['sealant','tire','tube']);
+      await page.evaluate(()=>applySnapshot(decodeQuery('type=tires')));
+      assert.equal(await main.getAttribute('aria-pressed'),'true');
+      assert.deepEqual(await shown(),['tire']);
      }finally{await page.close();}
     });
     await check(sport,width,'Synthetic same-variant, missing-spec, sold-out and price boundaries',async()=>{

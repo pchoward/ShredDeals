@@ -72,7 +72,8 @@ def sidebar(data, section, sport):
         label = escape(field['label'], quote=True)
         total = sum(1 for item in config['items'].values()
                     if applies(field, item['part']) and any(offer.get('specs', {}).get(field['key']) for offer in item['offers']))
-        chips = ['<button type="button" class="chip spec-chip tech-chip active" data-tech-key="' + key + '" data-value="" '
+        all_value = 'all' if field.get('main') else ''
+        chips = ['<button type="button" class="chip spec-chip tech-chip active" data-tech-key="' + key + '" data-value="' + all_value + '" '
                  f'data-count="{total}" aria-pressed="true"><span class="spec-label">All</span>'
                  f'<span class="spec-count">{total}</span></button>']
         for value in field['values']:

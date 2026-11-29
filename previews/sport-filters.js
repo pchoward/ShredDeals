@@ -14,9 +14,11 @@
     'use strict';
     return function(config){
         const fields=config.fields||[];
+        const kind=fields.find(field=>field.key==='kind');
         const kindByPart=new Map();
         let selected={};
         let doc=null;
+        let showingMain=false;
         function list(value){
             if(Array.isArray(value))return value.map(String);
             if(value===undefined||value===null||value==='')return [];
@@ -25,23 +27,36 @@
         function clean(value){
             const result={};
             fields.forEach(f=>{
-                const picked=list(value&&value[f.key]).filter(v=>f.values.includes(v));
-                if(picked.length)result[f.key]=Array.from(new Set(picked));
+                const requested=list(value&&value[f.key]);
+                const picked=requested.filter(v=>f.values.includes(v));
+                if(f.main&&requested.includes('all'))result[f.key]=['all'];
+                else if(picked.length)result[f.key]=Array.from(new Set(picked));
             });
             return result;
+        }
+        function mainValues(part,search){
+            return kind?.main&&part!=='all'&&!search&&applies(kind,part)?kind.main:[];
+        }
+        function resolve(part,search,value=selected){
+            const main=mainValues(part,search);
+            return main.length&&!value.kind?{...value,kind:main}:value;
         }
         function paint(){
             if(!doc||typeof doc.querySelectorAll!=='function')return;
             doc.querySelectorAll('.tech-chip').forEach(chip=>{
                 const picked=selected[chip.dataset.techKey]||[];
-                const on=chip.dataset.value===''?!picked.length:picked.includes(chip.dataset.value);
+                const value=chip.dataset.value;
+                const allChip=chip.dataset.techKey==='kind'&&value==='all'&&kind?.main;
+                const on=allChip ? picked.includes('all')||(!showingMain&&!picked.length)
+                    : value===''?!picked.length:picked.includes(value);
                 chip.classList.toggle('active',on);
                 chip.setAttribute('aria-pressed',String(on));
             });
         }
         function restore(value){selected=clean(value);paint();}
         function applies(field,part){return !(field.categories||[]).length||field.categories.includes(part);}
-        function active(url,picked=selected){const item=(config.items||{})[url];return fields.filter(f=>picked[f.key]&&(!item||applies(f,item.part)));}
+        function narrowed(field,picked){return picked[field.key]&&!(field.main&&picked[field.key].includes('all'));}
+        function active(url,picked=selected){const item=(config.items||{})[url];return fields.filter(f=>narrowed(f,picked)&&(!item||applies(f,item.part)));}
         function inRange(offer,ranges={}){
             const price=Number(offer.price),compare=Number(offer.compare);
             const discount=compare>0&&price>0?((compare-price)/compare)*100:null;
@@ -63,7 +78,7 @@
             encode(params,value){const result=clean(value);fields.forEach(f=>{if(result[f.key])params.set(f.param,result[f.key].join(','));});},
             allows(url,part,value,ranges){
                 const picked=value===undefined?selected:clean(value);
-                const applicable=fields.some(f=>picked[f.key]&&applies(f,part===undefined?((config.items||{})[url]||{}).part:part));
+                const applicable=fields.some(f=>narrowed(f,picked)&&applies(f,part===undefined?((config.items||{})[url]||{}).part:part));
                 return !applicable||options(url,picked,ranges).length>0;
             },
             // Metadata for the existing active-filter/zero-result UI. Facet
@@ -71,11 +86,13 @@
             actions(part){return fields.filter(f=>part===undefined||part==='all'||applies(f,part)).flatMap(f=>(selected[f.key]||[]).map(value=>{
                 const remaining={...selected,[f.key]:selected[f.key].filter(v=>v!==value)};
                 if(!remaining[f.key].length)delete remaining[f.key];
-                return {key:'technical:'+f.key+':'+value,label:f.label+': '+value,remaining};
+                return {key:'technical:'+f.key+':'+value,label:f.label+': '+(value==='all'?'All':value),remaining};
             }));},
             sync,
+            mainValues,
+            resolve,
+            paintSelection(part,search){showingMain=mainValues(part,search).length>0;paint();},
             kindValues(part){
-                const kind=fields.find(field=>field.key==='kind');
                 if(!kind||part==='all'||!applies(kind,part))return [];
                 if(!kindByPart.has(part)){
                     const values=new Set();
@@ -92,19 +109,22 @@
             // that pass every other filter (brand, store, type, price and the
             // other spec picks), by the values of their matching offers.
             // ``matches(row, technical)`` is the page's own filter test.
-            counts(rows,matches,ranges){
+            counts(rows,matches,ranges,part,search){
                 const out={},cache={};
                 fields.forEach(f=>{
                     const rest={...selected};delete rest[f.key];
+                    if(f.main)rest[f.key]=['all']; // Count this field without its implicit Main selection.
+                    const effective=resolve(part,search,rest);
                     const cacheKey=JSON.stringify(rest);
                     const passing=cache[cacheKey]||(cache[cacheKey]=rows.filter(row=>matches(row,rest)));
                     const tally={'':0};
                     passing.forEach(row=>{
                         if(!applies(f,row.part))return;
                         const values=new Set();
-                        options(row.url,rest,ranges).forEach(offer=>((offer.specs||{})[f.key]||[]).forEach(v=>values.add(String(v))));
+                        options(row.url,effective,ranges).forEach(offer=>((offer.specs||{})[f.key]||[]).forEach(v=>values.add(String(v))));
                         if(!values.size)return;
                         tally['']+=1;
+                        if(f.main&&[...values].some(v=>f.main.includes(v)))tally.main=(tally.main||0)+1;
                         values.forEach(v=>{tally[v]=(tally[v]||0)+1;});
                     });
                     out[f.key]=tally;
@@ -135,8 +155,12 @@
                     if(!chip)return;
                     const key=chip.dataset.techKey;
                     const picked=new Set(selected[key]||[]);
-                    if(chip.dataset.value==='')picked.clear();
+                    if(chip.dataset.value==='all'&&key==='kind'&&kind?.main){
+                        picked.clear();if(showingMain)picked.add('all');
+                    }
+                    else if(chip.dataset.value==='')picked.clear();
                     else if(chip.hasAttribute('data-exclusive')){picked.clear();picked.add(chip.dataset.value);}
+                    else if(picked.delete('all'))picked.add(chip.dataset.value);
                     else if(picked.has(chip.dataset.value))picked.delete(chip.dataset.value);
                     else picked.add(chip.dataset.value);
                     const next={...selected};

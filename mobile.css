@@ -11,6 +11,7 @@
     background: transparent;
     color: var(--grey-600);
 }
+#kindChips .kind-divider { margin-inline-start:0.25rem; border-inline-start-width:2px; }
 @media (max-width:640px) {
     #kindChips button { min-height:36px; }
 }
