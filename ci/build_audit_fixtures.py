@@ -152,6 +152,31 @@ def build(output):
         generated_at='2026-11-02T00:00:00+00:00'), 'SYNTHETIC UI QA — NOT LIVE INVENTORY'))
     manifest['mtb']['tires'] = str(tire_path.relative_to(output))
 
+    skate_path = output / 'audit-fixtures' / 'skate' / 'apparel.html'
+    skate_path.parent.mkdir(parents=True, exist_ok=True)
+    apparel = []
+    for slug, name, kind, gender, size in (
+        ('tee', 'Logo Tee', 'Tees', 'Unisex', 'S'),
+        ('hoodie', 'Logo Hoodie', 'Hoodies', "Men's", 'L'),
+        ('pants', 'Skate Pants', 'Pants', "Women's", '30'),
+        ('second-tee', 'Pocket Tee', 'Tees', 'Unisex', 'L'),
+    ):
+        specs = {'apparel_type': [kind], 'apparel_gender': [gender], 'apparel_size': [size]}
+        apparel.append({
+            'name': name, 'part': 'Apparel', 'store': 'AuditFixture', 'brand': 'Audit',
+            'url': f'https://example.test/skate/{slug}', 'price_new': '50', 'price_old': '100',
+            'availability': 'In stock', 'technical_offers': [
+                offer('available', specs, 50),
+                offer('sold-out', dict(specs, apparel_size=['XL']), 45, available=False),
+            ],
+        })
+    deck = dict(apparel[0], name='Audit Skateboard Deck 8.25', part='Decks',
+                url='https://example.test/skate/deck', technical_offers=[])
+    skate_path.write_text(mark_preview(build_report_html(
+        {'AuditFixture': [*apparel, deck]}, {}, {}, sport=sports.SKATE,
+        generated_at='2026-11-02T00:00:00+00:00'), 'SYNTHETIC UI QA — NOT LIVE INVENTORY'))
+    manifest['skate'] = {'apparel': str(skate_path.relative_to(output))}
+
     (output / 'audit-fixtures' / 'manifest.json').write_text(json.dumps(manifest, indent=2)+'\n')
     return manifest
 

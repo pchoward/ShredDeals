@@ -21,6 +21,9 @@ def payload(data, sport):
             if not item_passes_filters(item):
                 continue
             part = item.get('part', '')
+            applicable = [field for field in definitions if applies(field, part)]
+            if not applicable and sport.is_default:
+                continue
             raw = item.get('technical_offers', [])
             if packs.PART in (part, item.get('store_part')):
                 raw = packs.technical_offers(item)  # pack size from the title (owner, 2026-11-25)
@@ -28,9 +31,7 @@ def payload(data, sport):
             if not offers:
                 continue
             items[item['url']] = {'part': part, 'offers': offers}
-            for field in definitions:
-                if not applies(field, part):
-                    continue
+            for field in applicable:
                 for offer in offers:
                     values[field['key']].update(str(v) for v in offer.get('specs', {}).get(field['key'], []))
     def ordered(field, found):
@@ -57,7 +58,7 @@ def counts(config):
     return found
 
 
-def sidebar(data, section, sport):
+def sidebar(data, section, sport, *, wrap=True):
     """One collapsible section per field with count chips, like Skate's
     Deck Width / Deck Length sections; several values can be picked."""
     config = payload(data, sport)
@@ -86,9 +87,8 @@ def sidebar(data, section, sport):
         rank_attr = f' data-rank="{escape(rank(field["key"]), quote=True)}"' if rank and rank(field['key']) else ''
         sections.append(f'<div data-technical-field="{key}"{rank_attr}>'
                         + section('tech-' + field['key'], field['label'], body, open_default=True) + '</div>')
-    if not sections:
-        return '<div id="contextSpecs"></div>'
-    return '<div id="contextSpecs">' + ''.join(sections) + '</div>'
+    body = ''.join(sections)
+    return f'<div id="contextSpecs">{body}</div>' if wrap else body
 
 
 def script(data, sport):
