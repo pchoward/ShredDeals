@@ -19,6 +19,19 @@ class FrontShiftingTests(unittest.TestCase):
         ):
             self.assertEqual(filter_reason(name, "Drivetrain", product_type=kind), DROPPED, name)
 
+    def test_front_derailleurs_named_by_code_go(self):
+        # Universal Cycles names them by Shimano code, mount and ring count only.
+        for name in (
+            "Shimano FD-M9025 E2 Type XTR Double Derailleur - 2 x 11 Speed",
+            "Shimano FD-M8025 XT Double Direct Mount Derailleur - 2 x 11 Speed",
+            "Shimano FD-M7020 E2 Type SLX Double Derailleur - 2 x 11 Speed Side Swing",
+        ):
+            self.assertEqual(filter_reason(name, "Drivetrain"), DROPPED, name)
+
+    def test_rear_derailleurs_stay(self):
+        for name in ("Shimano RD-M8100 XT 12-Speed Rear Derailleur", "SRAM GX Eagle Type 3 Rear Derailleur"):
+            self.assertNotEqual(filter_reason(name, "Drivetrain"), DROPPED, name)
+
     def test_left_only_shifters_go(self):
         for name, kind in (
             ("Shimano Saint M800 Shift/Brake Dual Control - Left Hand - Gray - OE", "MTB Gear Shifters"),
