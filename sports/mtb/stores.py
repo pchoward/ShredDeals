@@ -204,7 +204,15 @@ def _newmen_part(product_type,title):
 ZEITBIKE=zeitbike.store(sports.MTB,('tsg','newmen-components'),fallback=_newmen_part)
 from sports import evoc
 EVOC=evoc.store(sports.MTB,evoc.MTB_TYPES)  # owner, 2026-11-14: packs and armor
-BRAND_STORES=(TROY_LEE,ALPINESTARS,DEMON,SEVEN_IDP,G_FORM,RACE_FACE,KALI,BERN,SMITH,ZEITBIKE,EVOC)
+# 45NRTH (owner, 2026-11-29): winter and fat-bike tires. Its sale sections
+# are renamed each season ("cyber-sale-2026"), so the whole catalog is read;
+# only marked-down tires are kept, not its gloves, boots, caps or pogies.
+def nrth_title(title):
+    return 'Tires' if title_part(title)=='Tires' else None
+NRTH=shopify.ShopifyStore('45NRTH','45NRTH','https://www.45nrth.com',collection='all',
+    types={},brand_of=brands.for_sport(sports.MTB),title_part=nrth_title,type_part=nrth_title,
+    unknown_by_title=True,track_exclusions=True)
+BRAND_STORES=(TROY_LEE,ALPINESTARS,DEMON,SEVEN_IDP,G_FORM,RACE_FACE,KALI,BERN,SMITH,ZEITBIKE,EVOC,NRTH)
 # The Lost Co. (owner, 2026-11-03): an MTB parts shop with ~650 marked-down
 # parts. Its types are clean ("Fork Parts", "Rear Shocks", "Chainrings");
 # tools, lubes, fluids, cleaners, sealant and fenders are left out.
