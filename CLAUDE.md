@@ -1,6 +1,6 @@
 # ShredDeals: working notes for Claude
 
-ShredDeals (shreddeals.com) lists marked-down gear from many shops, on five sport tabs: Skate, Ski, Snowboard, MTB and BMX. The owner works mostly from a phone, merges PRs themselves and sometimes runs the scrapers by hand.
+ShredDeals (shreddeals.com) lists marked-down gear from many shops, on sport tabs: Skate, Ski, MTB and BMX, plus Snowboard (data and page live; its tab waits on Codex task 32). The owner works mostly from a phone, merges PRs themselves and sometimes runs the scrapers by hand.
 
 ## Who does what
 - **Claude:** scraping, stores, data, specs and matching (`stores/`, `sports/`, `product_specs.py`, `matching.py`, `sale_*.py`), plus menu headings (`sports/headings.py`).

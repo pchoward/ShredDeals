@@ -15,7 +15,7 @@ from previews.shreddeals import SOURCE,HERE,build,load_config,skate_query_keys
 class ShredDealsTests(unittest.TestCase):
     def test_navigation_config_covers_four_sports_without_segmentation(self):
         config=load_config(HERE/'sports.json')
-        self.assertEqual([sport['label'] for sport in config['sports']],['Skate','Ski','Snowboard','MTB','BMX'])  # Snowboard: owner, 2026-11-29
+        self.assertEqual([sport['label'] for sport in config['sports']],['Skate','Ski','MTB','BMX'])  # Snowboard's tab: Codex task 32
         for sport in config['sports']:
             self.assertNotIn('disciplines',sport)
             if sport['id']!='skate':
@@ -136,7 +136,7 @@ assert.deepEqual(N.baseCategoryCounts([{part:'Protection'},{dataset:{part:'Seats
             soup=BeautifulSoup(path.read_text(),'html.parser')
             payload=json.loads(soup.select_one('#sportConfig').string)
             self.assertEqual(payload['brand'],config['brand'])
-            self.assertEqual(len(soup.select('#sportTabs a')),5)
+            self.assertEqual(len(soup.select('#sportTabs a')),4)
             self.assertTrue(soup.select_one('#skateFrame').has_attr('hidden'))
             self.assertNotIn('Coming soon / no catalog yet',soup.get_text())
             self.assertTrue(soup.select_one('a.skip'))

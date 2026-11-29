@@ -35,8 +35,10 @@ class SportTests(unittest.TestCase):
         sport = sports.get("snowboard")
         self.assertEqual((sport.data_dir, sport.page_path), ("catalogs/snowboard", "snowboard/sale_items_chart.html"))
         self.assertEqual(headings.HEADINGS["snowboard"][:3], ("Snowboards", "Bindings", "Boots"))
-        tab = [entry for entry in json.loads(Path("previews/sports.json").read_text())["sports"] if entry["id"] == "snowboard"]
-        self.assertEqual(tab[0]["label"], "Snowboard")
+        # Its tab and sport links wait for Codex task 32 (page work and browser checks).
+        self.assertFalse(sport.listed)
+        tabs = [entry["id"] for entry in json.loads(Path("previews/sports.json").read_text())["sports"]]
+        self.assertNotIn("snowboard", tabs)
 
     def test_rules_keep_out_ski_gear(self):
         from sports.rules import snowboard

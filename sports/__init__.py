@@ -55,6 +55,9 @@ class Sport:
     # A section with its own scrape but no page of its own (Apparel, owner
     # 2026-11-29): the id of the sport whose page shows its listings.
     merge_into: str = ""
+    # In the homepage tabs and catalog sport links. A new sport's tab waits for
+    # the page work and browser checks (Snowboard: Codex task 32).
+    listed: bool = True
 
     @property
     def is_default(self):
@@ -194,6 +197,7 @@ SNOWBOARD = Sport(
     aliases="sports/snowboard/aliases.json",
     scrapers="sports.snowboard.stores:scrapers",
     rules="sports.rules:snowboard",
+    listed=False,  # its tab: Codex task 32
 )
 
 SPORTS = {sport.id: sport for sport in (SKATE, SKI, SNOWBOARD, MTB, BMX)}  # the tabs' order

@@ -66,7 +66,7 @@ assert.equal(H.nextIndex(0,'Tab',4),null);
             import sports as engine
             live = engine.published_catalogs(SOURCE)
             pages = {'index.html', 'sale_items_chart.html'}
-            for sport in ('ski', 'snowboard', 'mtb', 'bmx'):
+            for sport in ('ski', 'mtb', 'bmx'):
                 name = live.get(sport) or sport + '.html'
                 pages.add(name)
                 page = BeautifulSoup((root/name).read_text(), 'html.parser')
