@@ -2250,6 +2250,29 @@
           },
           "items": 18
         },
+        "NHS_Accessories": {
+          "fields": {
+            "image": 1.0
+          },
+          "items": 10
+        },
+        "NHS_Trucks": {
+          "fields": {
+            "image": 1.0,
+            "truck_sizes": 1.0
+          },
+          "items": 12
+        },
+        "NHS_Wheels": {
+          "fields": {
+            "diameter_mm": 1.0,
+            "diameters_mm": 1.0,
+            "durometers": 1.0,
+            "image": 1.0,
+            "spec_conflicts": 0.071
+          },
+          "items": 14
+        },
         "SPoT_Sneakers": {
           "fields": {
             "image": 1.0,
@@ -2305,15 +2328,15 @@
         "Sourceboards_Decks": {
           "fields": {
             "image": 1.0,
-            "size": 0.163,
-            "spec_conflicts": 0.042,
+            "size": 0.162,
+            "spec_conflicts": 0.041,
             "versions": 0.003,
-            "wheelbase": 0.879,
+            "wheelbase": 0.876,
             "wheelbases": 0.031,
             "width": 0.993,
             "widths": 0.993
           },
-          "items": 289
+          "items": 290
         },
         "TGM_Accessories": {
           "fields": {
@@ -2605,6 +2628,18 @@
       "shorts",
       "snow gloves",
       "trousers"
+    ],
+    "NHS": [
+      "Apparel Accessory",
+      "Beanie",
+      "Bottom",
+      "Cruzer",
+      "General Accessories",
+      "Hat",
+      "Jacket",
+      "Sweatshirt",
+      "T-Shirt",
+      "Top"
     ],
     "SPoT": [
       "Bags",

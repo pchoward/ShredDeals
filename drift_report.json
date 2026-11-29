@@ -1,19 +1,82 @@
 {
-  "checked_at": "2026-11-29T17:33:41+00:00",
+  "checked_at": "2026-11-29T23:56:00+00:00",
   "counts": {
-    "action": 0,
-    "watch": 1
+    "action": 7,
+    "watch": 3
   },
   "date": "2026-11-29",
   "findings": [
     {
       "change": "rise",
-      "count": 286,
+      "count": 284,
       "kind": "volume",
       "level": "watch",
       "median": 60,
       "store": "Sourceboards"
+    },
+    {
+      "count": 130,
+      "kind": "new_unmapped",
+      "level": "action",
+      "product_type": "T-Shirt",
+      "store": "NHS"
+    },
+    {
+      "count": 75,
+      "kind": "new_unmapped",
+      "level": "action",
+      "product_type": "Sweatshirt",
+      "store": "NHS"
+    },
+    {
+      "count": 23,
+      "kind": "new_unmapped",
+      "level": "action",
+      "product_type": "General Accessories",
+      "store": "NHS"
+    },
+    {
+      "count": 22,
+      "kind": "new_unmapped",
+      "level": "action",
+      "product_type": "Hat",
+      "store": "NHS"
+    },
+    {
+      "count": 20,
+      "kind": "new_unmapped",
+      "level": "action",
+      "product_type": "Jacket",
+      "store": "NHS"
+    },
+    {
+      "count": 15,
+      "kind": "new_unmapped",
+      "level": "action",
+      "product_type": "Top",
+      "store": "NHS"
+    },
+    {
+      "count": 12,
+      "kind": "new_unmapped",
+      "level": "action",
+      "product_type": "Apparel Accessory",
+      "store": "NHS"
+    },
+    {
+      "count": 4,
+      "kind": "new_unmapped",
+      "level": "watch",
+      "product_type": "Bottom",
+      "store": "NHS"
+    },
+    {
+      "count": 3,
+      "kind": "new_unmapped",
+      "level": "watch",
+      "product_type": "Cruzer",
+      "store": "NHS"
     }
   ],
-  "last_scrape": "2026-11-29T17:01:26+00:00"
+  "last_scrape": "2026-11-29T23:24:41+00:00"
 }
