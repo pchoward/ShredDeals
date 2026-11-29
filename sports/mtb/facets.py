@@ -1,5 +1,5 @@
 """MTB-owned specification field definitions; rendering is shared."""
-from sports import packs, protection
+from sports import apparel, packs, protection
 
 from sports.mtb import kinds
 
@@ -34,7 +34,8 @@ FIELDS = (
     {"key": "pedal_thread", "label": "Thread", "param": "mtb_pedalthread", "categories": ("Pedals",),
      "order": ['9/16"', '1/2"']},
     {"key": "riding_type", "label": "Riding type", "param": "mtb_ride", "categories": ()},
-) + protection.facet_fields("mtb", ("Protection", "Helmets", "Goggles", "Gloves")) + packs.facet_fields("mtb")
+) + protection.facet_fields("mtb", ("Protection", "Helmets", "Goggles", "Gloves")) + packs.facet_fields("mtb") \
+  + apparel.facet_fields("mtb")  # owner, 2026-11-29
 
 # Compatibility for callers on the original MTB branch.
 def payload(data):

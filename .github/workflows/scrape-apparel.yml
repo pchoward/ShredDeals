@@ -1,0 +1,57 @@
+name: Scraper - Apparel
+
+# Apparel (owner, 2026-11-29; sports/apparel.py): clothing at least 20% off,
+# starting with MTB. Its own run, at its own time, into its own folder
+# (catalogs/mtb/apparel), so it never slows or breaks the gear scrapes. The
+# MTB page is then rebuilt from saved data and shows it under Apparel.
+# robots.txt is checked before every request, as in every scrape.
+on:
+  schedule:
+    - cron: '43 15 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: scrape-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  scrape:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Scrape MTB apparel
+        run: python scraper.py --sport mtb-apparel
+
+      - name: Rebuild the MTB page with it
+        run: python rebuild_page.py --sport mtb --skip-if-missing
+
+      - name: Commit and push
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          if [ -e catalogs/mtb/apparel ]; then git add -A -- catalogs/mtb/apparel; fi
+          if [ -e mtb/sale_items_chart.html ]; then git add -A -- mtb; fi
+          git diff --quiet --cached || git commit -m "Update MTB apparel $(date +'%Y-%m-%d %H:%M')"
+          for attempt in 1 2 3 4; do
+            git pull --rebase origin main && git push && break
+            git rebase --abort 2>/dev/null || true
+            if [ "$attempt" = 4 ]; then exit 1; fi
+            sleep $((attempt * 5))
+          done

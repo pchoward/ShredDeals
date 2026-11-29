@@ -68,6 +68,10 @@ def title_part(title):
 
 def filter_reason(name,part,url='',price_new=None,price_old=None,description='',product_type=''):
     if not normalize_product_name(name):return 'missing name'
+    # Apparel (owner, 2026-11-29): its own scrape and rules (sports/apparel.py).
+    if part=='Apparel':
+        from sports import apparel
+        return apparel.rule_reason('mtb',name,product_type,price_new,price_old)
     if part not in PARTS:return 'not an MTB equipment category'
     # Backpacks and hydration packs (sports/packs.py): another sport's own
     # brands stay on that sport; apparel and road words don't apply.

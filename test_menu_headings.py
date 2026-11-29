@@ -35,6 +35,7 @@ class HeadingTest(unittest.TestCase):
         self.assertEqual(headings.heading("mtb", _item("100% Strata 2 Goggles", "Protection")), "Goggles")
         self.assertEqual(headings.heading("skate", _item("187 Pro Knee Pads", "Protection")), "Protection")
         for sport_id, menu in headings.HEADINGS.items():
+            menu = tuple(name for name in menu if name != "Apparel")  # Apparel comes last (owner, 2026-11-29)
             size = len(headings.GEAR)
             self.assertEqual(menu[-size:] if sport_id != "skate" else menu[-size - 1:-1], headings._gear(sport_id), sport_id)
 
