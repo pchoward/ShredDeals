@@ -1,0 +1,179 @@
+"""Apparel: clothing on sale, under its own heading in each sport (owner, 2026-11-29).
+
+"Always looking for skate, bike and ski gear": bike shorts first, then
+jerseys, pants, jackets, tees and hoodies. MTB is the first sport. Apparel
+has its own scrape (``python scraper.py --sport mtb-apparel``, the
+"Scraper - Apparel" workflow) and its own data folder
+(``catalogs/mtb/apparel``), so a slow or failed apparel run never touches
+the gear runs; the MTB page merges its listings in when it is built
+(``sports/apparel_merge.py``).
+
+Rules:
+
+* Only real deals: at least 20% off the store's own regular price (owner,
+  2026-11-29; gear's floor is 5%). Clothing sales are deep and wide, so a
+  lower floor would bury the page.
+* Clothing only. Gloves stay under Protection, shoes and boots with gear,
+  and helmets, pads and packs where they are. Other sports' clothing
+  (moto, snow, baseball) stays out.
+* Filters (they're the site's key differentiator): Type, Gender, and Size,
+  counting only sizes still in stock.
+"""
+
+import re
+
+PART = "Apparel"
+MIN_PERCENT_OFF = 20.0
+
+# Type values, in the order the filter lists them. Bike shorts first: they
+# started this (owner, 2026-11-29).
+TYPES = ("Shorts", "Liner Shorts", "Bibs", "Jerseys", "Pants", "Jackets", "Vests", "Tees", "Hoodies",
+         "Shirts", "Base Layers", "Socks", "Hats")
+_TYPE_WORDS = (
+    ("Liner Shorts", r"\bliner\s*shorts?\b|\b(?:chamois|padded)\s*(?:liner|shorts?|undershorts?)\b|\bliners?\b(?=.*\bshorts?\b)"
+                     r"|\bundershorts?\b|\bshorts?\s*liners?\b|\bundergarments?\b|\bunderwear\b|\bboxers?\b|\bbriefs?\b"),
+    ("Bibs", r"\bbibs?\b(?!\s*number)"),
+    ("Shorts", r"\bshorts?\b|\bboardshorts?\b"),
+    ("Jerseys", r"\bjerseys?\b"),
+    ("Pants", r"\bpants?\b|\btrousers?\b|\bjoggers?\b|\btights?\b"),
+    ("Vests", r"\bvests?\b|\bgilets?\b"),
+    ("Jackets", r"\bjackets?\b|\banoraks?\b|\bwindbreakers?\b|\bshells?\b|\bparkas?\b|\bponchos?\b"),
+    ("Hoodies", r"\bhood(?:ie|y|ies)\b|\bhooded\b|\bsweatshirts?\b|\bcrew\s*necks?\b|\bpullovers?\b|\bfleece\b|\bzip[- ]?ups?\b"),
+    ("Base Layers", r"\bbase\s*layers?\b|\bbaselayers?\b|\bundershirts?\b"),
+    ("Tees", r"\bt[- ]?shirts?\b|\btees?\b|\btanks?\b|\bpocket\s*tee\b"),
+    ("Shirts", r"\bshirts?\b|\bflannels?\b|\bpolos?\b|\bbutton[- ]?(?:up|down)\b"),
+    ("Socks", r"\bsocks?\b"),
+    ("Hats", r"\bhats?\b|\bcaps?\b(?!\s*(?:sleeve|screw|bolt))|\bbeanies?\b|\btruckers?\b|\bsnapbacks?\b|\bvisors?\b(?=.*\bcap\b)"),
+)
+
+# Not clothing, or clothing that lives elsewhere: gloves (Protection),
+# shoes and boots (gear), armor, helmets, packs, gift cards and stickers.
+_NOT_APPAREL = re.compile(
+    r"\bgloves?\b|\bmitts?\b|\bmittens?\b|\bshoes?\b|\bboots?\b|\bsneakers?\b|\bslides?\b|\bsandals?\b|\bhelmets?\b"
+    r"|\bgoggles?\b|\bsunglasses\b|\bglasses\b|\bknee\b|\belbow\b|\bshin\b|\bguards?\b|\barmou?r\b|\bprotect(?:or|ion)\b"
+    r"|\bpads?\b(?!ded)|\bbackpacks?\b|\bpacks?\b|\bbags?\b|\bgift\s*cards?\b|\bstickers?\b|\bdecals?\b|\bbottles?\b"
+    r"|\bkeychains?\b|\bmugs?\b|\bposters?\b|\bbanners?\b|\bflags?\b|\btowels?\b|\bblankets?\b|\bmasks?\b|\bneck\s*(?:gaiters?|warmers?)\b"
+    r"|\bheadbands?\b|\bwristbands?\b|\bbelts?\b|\bsuspenders?\b|\bchamois\s*cream\b|\bcreams?\b|\bpatch(?:es)?\b|\bpins?\b"
+    r"|\bsamples?\b|\bbundle\b|\bkits?\b|\bwraps?\b|\bframe\s*protect",
+    re.I)
+# Another sport's clothing (the MTB brand stores sell moto, snow and team-sport lines).
+_OTHER_SPORTS = re.compile(r"\b(?:moto|mx|motocross|motorcycle|enduro\s*moto|offroad\s*moto|snow|ski|snowboard"
+                           r"|baseball|softball|soccer|football|lacrosse|hockey|golf|swim(?:wear)?|surf|wetsuit"
+                           r"|running|run|yoga|hunting|fishing|wading)\b", re.I)
+
+
+def kind(title, product_type=""):
+    """The clothing type ("Shorts", "Jerseys"), or None when it isn't clothing we list."""
+    text = f"{title or ''} {product_type or ''}"
+    if _NOT_APPAREL.search(str(title or "")):
+        return None
+    for label, words in _TYPE_WORDS:
+        if re.search(words, text, re.I):
+            return label
+    return None
+
+
+GENDERS = ("Men's", "Women's", "Youth", "Unisex")
+
+
+def gender(title, product_type="", tags=None):
+    """Men's, Women's, Youth or Unisex from the title, type and tags; None when unstated."""
+    tag_text = " ".join(tags) if isinstance(tags, (list, tuple)) else str(tags or "")
+    text = f"{title or ''} {product_type or ''} {tag_text}"
+    if re.search(r"\b(?:youth|kids?|boys?|girls?|junior|jr\.?|children'?s?|toddler)\b", text, re.I):
+        return "Youth"
+    women = re.search(r"\b(?:women'?s?|womens|wmns?|ladies|lady|female)\b|\bw'?s\b", text, re.I)
+    men = re.search(r"(?<!wo)\b(?:men'?s?|mens|male)\b", text, re.I)
+    if re.search(r"\bunisex\b", text, re.I) or (women and men):
+        return "Unisex"
+    if women:
+        return "Women's"
+    if men:
+        return "Men's"
+    return None
+
+
+SIZES = ("XXS", "XS", "S", "M", "L", "XL", "XXL", "XXXL", "28", "29", "30", "31", "32", "33", "34", "35", "36", "38",
+         "40", "42", "One size")
+_LETTER = {"xxs": "XXS", "2xs": "XXS", "xs": "XS", "x-small": "XS", "extra small": "XS", "s": "S", "sm": "S",
+           "small": "S", "m": "M", "md": "M", "med": "M", "medium": "M", "l": "L", "lg": "L", "large": "L",
+           "xl": "XL", "x-large": "XL", "extra large": "XL", "xxl": "XXL", "2xl": "XXL", "xx-large": "XXL",
+           "xxxl": "XXXL", "3xl": "XXXL", "xxx-large": "XXXL", "os": "One size", "o/s": "One size",
+           "one size": "One size", "onesize": "One size", "one size fits all": "One size", "osfa": "One size"}
+
+
+def size(value):
+    """One size label from a variant's option ("Medium", "M / Black", "32"), or None."""
+    text = str(value or "").strip().lower()
+    if not text:
+        return None
+    for part in re.split(r"\s*[/|,]\s*", text):
+        part = part.strip()
+        if part in _LETTER:
+            return _LETTER[part]
+        match = re.fullmatch(r"(?:waist\s*)?(\d{2})(?:\s*(?:\"|in|w))?", part)
+        if match and 26 <= int(match[1]) <= 44:
+            return match[1]
+    return None
+
+
+def variant_size(product, variant):
+    """The size a Shopify variant sells: its "Size" option, else any option that reads as one."""
+    options = product.get("options") or []
+    names = [str(option.get("name") if isinstance(option, dict) else option or "").lower() for option in options]
+    values = [variant.get(f"option{index}") for index in (1, 2, 3)]
+    for name, value in zip(names, values):
+        if "size" in name or "waist" in name:
+            found = size(value)
+            if found:
+                return found
+    for value in values + [variant.get("title")]:
+        found = size(value)
+        if found:
+            return found
+    return None
+
+
+def rule_reason(sport_id, name, product_type="", price_new=None, price_old=None):
+    """None when an apparel listing belongs on ``sport_id``'s Apparel heading, else why not."""
+    if _OTHER_SPORTS.search(f"{name or ''} {product_type or ''}"):
+        return "another sport's clothing"
+    if kind(name, product_type) is None:
+        return "not clothing we list"
+    try:
+        new, old = (float(str(value).replace("$", "").replace(",", "")) for value in (price_new, price_old))
+    except (TypeError, ValueError):
+        return "no regular price"
+    if old <= 0 or new <= 0 or new >= old:
+        return "not marked down"
+    percent = (old - new) / old * 100
+    if percent < MIN_PERCENT_OFF:
+        return f"{percent:.0f}% off (< {MIN_PERCENT_OFF:.0f}% for apparel)"
+    return None
+
+
+def specs(product, variant, title=""):
+    """A variant's apparel specs for the sidebar: type, gender and size."""
+    found = {}
+    label = kind(title or product.get("title"), product.get("product_type"))
+    if label:
+        found["apparel_type"] = [label]
+    who = gender(title or product.get("title"), product.get("product_type"), product.get("tags"))
+    if who:
+        found["apparel_gender"] = [who]
+    fit = variant_size(product, variant)
+    if fit:
+        found["apparel_size"] = [fit]
+    return found
+
+
+def facet_fields(prefix):
+    """Sidebar filters for a sport's Apparel heading."""
+    return (
+        {"key": "apparel_type", "label": "Type", "param": f"{prefix}_appareltype", "categories": (PART,),
+         "order": list(TYPES)},
+        {"key": "apparel_gender", "label": "Gender", "param": f"{prefix}_gender", "categories": (PART,),
+         "order": list(GENDERS)},
+        {"key": "apparel_size", "label": "Size", "param": f"{prefix}_appsize", "categories": (PART,),
+         "order": list(SIZES)},
+    )

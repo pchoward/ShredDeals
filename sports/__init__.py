@@ -52,6 +52,9 @@ class Sport:
     product_details: bool = False
     # Optional module exposing FIELDS for the shared technical-offer sidebar.
     facets: str = ""
+    # A section with its own scrape but no page of its own (Apparel, owner
+    # 2026-11-29): the id of the sport whose page shows its listings.
+    merge_into: str = ""
 
     @property
     def is_default(self):
@@ -167,7 +170,7 @@ MTB = Sport(
     brand="ShredDeals MTB",
     # Tools & Care (owner, 2026-11-26): tools, pumps, lubes and cleaners.
     parts=("Bikes", "Frames", "Forks & Shocks", "Wheels", "Tires", "Drivetrain", "Brakes", "Cockpit", "Pedals",
-           "Tools & Care", "Protection", "Packs"),
+           "Tools & Care", "Protection", "Packs", "Apparel"),
     default_part="all",
     data_dir="catalogs/mtb",
     page_path="mtb/sale_items_chart.html",
@@ -178,14 +181,42 @@ MTB = Sport(
 
 SPORTS = {sport.id: sport for sport in (SKATE, SKI, MTB, BMX)}
 
+# Apparel (owner, 2026-11-29; sports/apparel.py): its own stores, scrape and
+# data folder so a slow or failed apparel run never touches the gear runs.
+# Not a tab: the MTB page merges its listings in when it is built
+# (sports/apparel_merge.py).
+MTB_APPAREL = Sport(
+    id="mtb-apparel",
+    facets="sports.mtb.facets",
+    label="MTB Apparel",
+    brand="ShredDeals MTB",
+    parts=("Apparel",),
+    default_part="all",
+    data_dir="catalogs/mtb/apparel",
+    page_path="",
+    aliases="sports/mtb/aliases.json",
+    scrapers="sports.mtb.apparel:scrapers",
+    rules="sports.mtb.rules:filter_reason",
+    merge_into="mtb",
+)
+
+SECTIONS = {section.id: section for section in (MTB_APPAREL,)}
+
 
 def no_stores():
     return []
 
 
 def get(sport_id=None):
-    """The sport by id; Skate when none is given. Unknown ids raise KeyError."""
-    return SPORTS[sport_id or "skate"]
+    """The sport (or section, like mtb-apparel) by id; Skate when none is
+    given. Unknown ids raise KeyError."""
+    sport_id = sport_id or "skate"
+    return SPORTS[sport_id] if sport_id in SPORTS else SECTIONS[sport_id]
+
+
+def sections_of(sport):
+    """The sections whose listings ``sport``'s page shows (its Apparel)."""
+    return tuple(section for section in SECTIONS.values() if section.merge_into == sport.id)
 
 
 def published_catalogs(root=None):

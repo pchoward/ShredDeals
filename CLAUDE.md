@@ -27,6 +27,7 @@ ShredDeals (shreddeals.com) lists marked-down gear from many shops, on four spor
 - **Menus:** `docs/menu-wireframe.md` (rules, plus a link to the live wireframe page). Change the wireframe first, then `sports/headings.py`.
 - **Workflows:**
   - Scrapes: `scrape.yml` (Skate, 07:17 UTC plus backups) and `scrape-sports.yml` (BMX/Ski/MTB, 21:37 UTC plus backups).
+  - Apparel: `scrape-apparel.yml` (MTB Apparel, 13:11 UTC). Its own data in `catalogs/mtb/apparel`, merged into the MTB page at build (`sports/apparel.py`, `sports/apparel_merge.py`; 20% minimum, owner 2026-11-29).
   - Sale checker every 2 hours: `sale-sniffer.yml`.
   - Page rebuild after each merge: `rebuild-page.yml`.
   - Promo codes twice a day: `promo-check.yml` (store pages, plus store newsletters through a separate job).
@@ -45,7 +46,7 @@ ShredDeals (shreddeals.com) lists marked-down gear from many shops, on four spor
 - **Store newsletters are live (2026-11-28):** `docs/newsletter-inbox.md`.
   - **Routing:** Cloudflare Email Routing is on for shreddeals.com. The catch-all forwards to the owner's Gmail, and `deals@shreddeals.com` goes to the Worker.
   - **Resend:** its receiving MX was removed; nothing used it. Sending is unchanged.
-  - **Subscriptions:** the inbox is subscribed to Jenson USA (`hello@jensonusa.com`), Dan's Comp and Competitive Cyclist (`orders.competitivecyclist.com`).
+  - **Subscriptions:** the inbox is subscribed to Jenson USA (`hello@jensonusa.com`), Dan's Comp, Competitive Cyclist (`orders.competitivecyclist.com`), Universal Cycles and 45NRTH (2026-11-29).
   - **Monitor:** watch per-store mail counts and new `"source": "email"` offers for the first weeks.
 - **Worker `skatedeals-alerts`:** deployed from main via the deploy workflow on 2026-11-28.
   - **Settings:** staging; `PUBLIC_ORIGIN`/`MANAGE_PAGE_URL` on shreddeals.com; `EMAIL_FROM` `ShredDeals <alerts@shreddeals.com>`; `NEWSLETTER_INBOX`. They come from `worker/write_wrangler_toml.py`, and are overridden with `WORKER_<NAME>` repository variables.

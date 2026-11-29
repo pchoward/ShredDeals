@@ -159,7 +159,7 @@ class PackTypeTests(unittest.TestCase):
     def test_type_then_size_on_every_sport_but_skate(self):
         for sport_id in ("bmx", "ski", "mtb"):
             module = __import__(f"sports.{sport_id}.facets", fromlist=["FIELDS"])
-            keys = [f["key"] for f in module.FIELDS]
+            keys = [f["key"] for f in module.FIELDS if not f["key"].startswith("apparel_")]
             self.assertEqual(keys[-3:], ["pack_type", "pack_volume", "pack_features"], sport_id)
             field = next(f for f in module.FIELDS if f["key"] == "pack_type")
             self.assertEqual(field["param"], f"{sport_id}_packtype")

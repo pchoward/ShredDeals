@@ -1,0 +1,76 @@
+"""A sport's page shows its sections' listings too (Apparel, owner 2026-11-29).
+
+A section (``sports.SECTIONS``, like ``mtb-apparel``) is scraped on its own
+into its own folder, so its run never touches the sport's data. When the
+sport's page is built (by its scrape or ``rebuild_page.py``), the section's
+last saved catalog, price history and changes are added to the sport's.
+Store keys don't collide: a section's are "<store>_Apparel".
+
+Nothing here writes a file. An unreadable section is left out of the page
+(logged), never a failed build.
+"""
+
+import json
+import logging
+from pathlib import Path
+
+import sports
+
+logger = logging.getLogger("apparel_merge")
+
+DATA = "previous_data.json"
+HISTORY = "price_history.json"
+INPUTS = "report_inputs.json"
+
+
+def _read(path, default):
+    try:
+        return json.loads(Path(path).read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        return default
+    except (OSError, ValueError) as exc:
+        logger.error("%s could not be read (%s); its section is left out", path, type(exc).__name__)
+        return None
+
+
+def section_inputs(section, root=None):
+    """(data, changes, history, failed_keys) from a section's last scrape, or None."""
+    folder = Path(root or sports.ROOT) / section.data_dir
+    data = _read(folder / DATA, {})
+    history = _read(folder / HISTORY, {})
+    inputs = _read(folder / INPUTS, {})
+    if not isinstance(data, dict) or not isinstance(history, dict) or not isinstance(inputs, dict):
+        return None
+    return data, inputs.get("changes") or {}, history, list(inputs.get("failed_keys") or [])
+
+
+def merged(sport, data, changes, history, failed_keys, root=None):
+    """``sport``'s page inputs with its sections' added. Returns new objects;
+    the arguments are unchanged. A sport without sections gets them back as is."""
+    if sport is None or getattr(sport, "is_default", True):
+        return data, changes, history, failed_keys
+    sections = sports.sections_of(sport)
+    if not sections:
+        return data, changes, history, failed_keys
+    data, changes = dict(data or {}), dict(changes or {})
+    history = dict(history or {}) if isinstance(history, dict) else history
+    failed = list(failed_keys or [])
+    for section in sections:
+        found = section_inputs(section, root)
+        if found is None:
+            continue
+        section_data, section_changes, section_history, section_failed = found
+        for key, items in section_data.items():
+            if key in data:
+                logger.warning("%s: %s is in both %s and %s; the sport's own is kept", section.id, key, sport.id, section.id)
+                continue
+            data[key] = items
+        for key, value in section_changes.items():
+            changes.setdefault(key, value)
+        if isinstance(history, dict):
+            for url, entry in section_history.items():
+                history.setdefault(url, entry)
+        failed.extend(key for key in section_failed if key not in failed)
+        logger.info("%s: %s listings added to %s's page", section.id,
+                    sum(len(items or []) for items in section_data.values()), sport.id)
+    return data, changes, history, failed

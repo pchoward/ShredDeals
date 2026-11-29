@@ -147,6 +147,10 @@ def rebuild(path=INPUTS_PATH, data_path=DATA_PATH, history_path=HISTORY_PATH, pa
     inputs = load_report_inputs(path, data_path, history_path)
     if sport is not None and not sport.is_default:
         inputs["sport"] = sport
+        # Its sections' listings (Apparel), from their own last scrape.
+        from sports import apparel_merge
+        inputs["data"], inputs["changes"], inputs["price_history"], inputs["failed_keys"] = apparel_merge.merged(
+            sport, inputs["data"], inputs["changes"], inputs["price_history"], inputs["failed_keys"])
     return write_page(build_report_html(**inputs, pool_packs=True), page_path)
 
 

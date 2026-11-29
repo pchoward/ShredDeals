@@ -126,7 +126,7 @@ def _log_filter_counts(scrapers, results):
 
 def parse_args(argv=None):
     parser = argparse.ArgumentParser(description="Scrape one sport's stores and publish its page.")
-    parser.add_argument("--sport", default="skate", choices=sorted(sports.SPORTS),
+    parser.add_argument("--sport", default="skate", choices=sorted(sports.SPORTS) + sorted(sports.SECTIONS),
                         help="Skate (the default) is SkateDeals at the repository root; others use catalogs/<sport>/")
     parser.add_argument("--email-dry-run", action="store_true", help="render email without sending it")
     args, _unknown = parser.parse_known_args(sys.argv[1:] if argv is None else argv)
@@ -299,17 +299,25 @@ def _run(args, sport):
     except Exception as exc:
         logging.error("Digest extras failed (continuing): %s", exc)
     try:
-        html = build_report_html(
-            curr_data,
-            changes,
-            updates["history"],
-            failed_keys,
-            generated_at=scanned_at,
-            digest=digest,
-            pool_packs=True,
-            **({} if sport.is_default else {"sport": sport}),
-        )
-        write_page(html, "sale_items_chart.html" if sport.is_default else str(sport.page_file()))
+        if sport.merge_into:
+            # A section (Apparel) has no page of its own; the workflow
+            # rebuilds its sport's page, which merges it in.
+            logging.info("Section %s: no page of its own; %s's page shows it", sport.id, sport.merge_into)
+        else:
+            from sports import apparel_merge
+            page_data, page_changes, page_history, page_failed = apparel_merge.merged(
+                sport, curr_data, changes, updates["history"], failed_keys)
+            html = build_report_html(
+                page_data,
+                page_changes,
+                page_history,
+                page_failed,
+                generated_at=scanned_at,
+                digest=digest,
+                pool_packs=True,
+                **({} if sport.is_default else {"sport": sport}),
+            )
+            write_page(html, "sale_items_chart.html" if sport.is_default else str(sport.page_file()))
     except Exception as exc:
         logging.error("Report build failed (continuing): %s", exc)
     # What rebuild_page.py needs to rebuild this exact page later, after a
