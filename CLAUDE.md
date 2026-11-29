@@ -37,7 +37,9 @@ ShredDeals (shreddeals.com) lists marked-down gear from many shops, on four spor
 - **Sale history:** `sale_events.py` finds a sale as many listings cut by the same percent on one day, until the prices go back up.
 
 ## Open work as of 2026-11-28
-- Codex's queue is `docs/codex-backlog-2026-11-07.md`. Tasks 23, 25, 26, 27 and 28 are done. Task 29 (one `<h1>` per page, closed drawers after the content) is written (PR 381).
+- Codex's queue is `docs/codex-backlog-2026-11-07.md`. Tasks 23 and 25–29 are done.
+- **Filters stay fully visible** (owner, 2026-11-29): they're the site's key differentiator. Don't tuck them under "More filters" or hide them by default, even if visitors call them overwhelming; a later revamp must keep them prominent.
+- **Parked: "Ships to" by country** (owner, 2026-11-29, from user feedback: "which stores ship to my country?"). Almost every store is a US shop pricing in USD. For later: a per-store shipping table (US only / US + Canada / worldwide, from each store's shipping page, "unclear" when it doesn't say), a "Ships to" filter and a card badge. Don't start it until the owner asks.
 - **Search traffic is parked** (owner, 2026-11-28: stay low-key for now). Don't add a sitemap or structured data, and don't render the catalog on the homepage instead of in the frame, until the owner asks. No `noindex` either (owner's choice).
 - Task 10, trucks "Fits deck": data side in PR 238 (truck `spec_offers`); Codex builds the UI.
 - **Store newsletters are live (2026-11-28):** `docs/newsletter-inbox.md`.
