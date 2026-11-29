@@ -175,7 +175,14 @@ def technical(item, fields):
     """One offer with the listing's filter fields (BMX, Ski sidebars)."""
     if not fields:
         return
-    price, old = float(item["price_new"]), float(item["price_old"])
+    def amount(value):
+        try:
+            return float(value)
+        except (TypeError, ValueError):
+            return None
+    # A listing without a "was" price has no compare; it never crashes the
+    # store (2026-11-28: one such Tactics tile failed BMX's whole Tactics part).
+    price, old = amount(item.get("price_new")), amount(item.get("price_old"))
     item["technical_offers"] = [{"variant_id": item["url"], "price": price, "compare": old, "available": True,
                                  "specs": fields}]
     item["technical_specs"] = fields
