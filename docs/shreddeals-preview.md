@@ -1,5 +1,10 @@
 # Seeing ShredDeals on your phone
 
+> **Retired 2026-11-29.** The "ShredDeals - Preview Site" workflow and its
+> `shreddeals-preview` branch were for trying sports before they went live
+> (2026-11-02). Every sport now publishes to `main`, and each PR gets its own
+> preview from "CI - Publish PR Preview". Kept for history.
+
 The simplest path, all from the GitHub app. No Codespaces, no commands.
 
 ## Once, after this PR is merged

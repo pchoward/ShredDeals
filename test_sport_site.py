@@ -108,31 +108,6 @@ assert.equal(N.navigate('https://site.example/?type=decks', config, 'skate').sea
         self.assertEqual((ROOT / "navigation/navigation.js").read_bytes(), (ROOT / "previews/navigation.js").read_bytes())
 
 
-class PreviewWorkflowTests(unittest.TestCase):
-    def setUp(self):
-        self.text = (ROOT / ".github/workflows/shreddeals-preview.yml").read_text(encoding="utf-8")
-        self.workflow = yaml.safe_load(self.text)
-        self.workflow["on"] = self.workflow.pop(True, self.workflow.get("on"))
-
-    def test_runs_by_hand_and_never_scrapes_skate(self):
-        self.assertEqual(list(self.workflow["on"]), ["workflow_dispatch"], "the daily scrape is the live one now")
-        self.assertIn("set -- bmx ski mtb", self.text)
-        options = self.workflow["on"]["workflow_dispatch"]["inputs"]["scrape"]["options"]
-        self.assertEqual(options, ["all", "none", "bmx", "ski", "mtb"], "Skate is never scraped here")
-        for option in ("bmx", "ski", "mtb"):
-            self.assertFalse(sports.get(option).delivery, f"{option} would send email")
-        self.assertIn('python scraper.py --sport "$SPORT"', self.text)
-
-    def test_never_touches_production(self):
-        self.assertEqual(self.workflow["permissions"], {"contents": "write"})
-        self.assertNotIn("${{ secrets.", self.text, "no SMTP or alert credentials")
-        self.assertNotIn("vars.", self.text)
-        pushes = [line.strip() for line in self.text.splitlines() if "git push" in line]
-        self.assertEqual(pushes, ['git push -q --force "$(git -C .. remote get-url origin)" "HEAD:$PREVIEW_BRANCH"'])
-        self.assertEqual(self.workflow["jobs"]["preview"]["env"]["PREVIEW_BRANCH"], "shreddeals-preview")
-        self.assertNotIn("main", self.workflow["jobs"]["preview"]["env"]["PREVIEW_BRANCH"])
-
-
 if __name__ == "__main__":
     unittest.main()
 
