@@ -63,6 +63,12 @@ class SpecTests(unittest.TestCase):
         self.assertEqual(specs.from_text("Boots", "ThirtyTwo Lashed Double BOA Boots")["lacing"], ["Dual BOA"])
         self.assertEqual(specs.from_text("Bindings", "Burton Step On Bindings")["binding_type"], ["Step On"])
         self.assertEqual(specs.flex_value("Flex: 7/10"), "Medium-Stiff")
+        # Tactics' combined profiles and lacing words (first run, 2026-11-29).
+        icons = specs.from_icons([("Profile", "Directional Camber with Rocker"), ("Lacing System", "Standard Lace")])
+        self.assertEqual((icons["profile"], icons["lacing"]), (["Hybrid Camber"], ["Traditional"]))
+        self.assertEqual(specs.from_icons([("Profile", "Rocker with Camber")])["profile"], ["Hybrid Rocker"])
+        self.assertEqual(specs.from_icons([("Profile", "Flat with Camber")])["profile"], ["Hybrid Rocker"])
+        self.assertEqual(specs.from_icons([("Lacing System", "Boa Cable")])["lacing"], ["BOA"])
 
     def test_sizes(self):
         self.assertEqual(specs.board_size("158W"), "158")

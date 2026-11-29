@@ -33,6 +33,10 @@ def _one(text, table):
 
 
 _PROFILE = (
+    # Tactics' combined profiles name the dominant one first (first run,
+    # 2026-11-29): "Directional Camber with Rocker", "Rocker with Camber".
+    ("Hybrid Camber", r"camber\s+(?:with|and|&|/)\s+(?:rocker|flat)"),
+    ("Hybrid Rocker", r"(?:rocker|flat)\s+(?:with|and|&|/)\s+(?:camber|rocker|flat)"),
     ("Hybrid Camber", r"hybrid\s*camber|camrock|cam[- ]?rock|c2\b|c3\b|camber\s*/\s*rocker|rocker\s*/\s*camber\s*/\s*rocker|flying\s*v|purepop|pure\s*pop|camber\s*rocker"),
     ("Hybrid Rocker", r"hybrid\s*rocker|rocker\s*/\s*camber|btx|banana|rocker\s*camber"),
     ("Flat", r"\bflat(?:\s*top|\s*profile)?\b(?!\s*(?:pedal|light))"),
@@ -70,7 +74,7 @@ _LACING = (
     ("Dual BOA", r"dual\s*boa|double\s*boa|boa\s*/\s*boa|twin\s*boa"),
     ("BOA", r"\bboa\b"),
     ("Speed Lace", r"speed\s*(?:lace|zone)|quick\s*lace|zonal|\blace\s*lock|h-?lock|lock\s*lace|tgf"),
-    ("Traditional", r"traditional\s*lac|\blace[- ]?up\b|\blaced\b"),
+    ("Traditional", r"traditional\s*lac|standard\s*lac|\blace[- ]?up\b|\blaced\b"),
 )
 
 
