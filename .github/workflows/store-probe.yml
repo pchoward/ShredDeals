@@ -17,6 +17,10 @@ on:
         description: Optional, space-separated store URLs to probe instead
         required: false
         type: string
+      sample:
+        description: Optional, one listing page URL to describe for a scraper (classes, prices, paging)
+        required: false
+        type: string
 
 permissions:
   contents: read
@@ -40,8 +44,14 @@ jobs:
         env:
           SPORT: ${{ inputs.sport }}
           URLS: ${{ inputs.urls }}
+          SAMPLE: ${{ inputs.sample }}
         run: |
           set -euo pipefail
+          if [ -n "$SAMPLE" ]; then
+            python -m audit.store_probe --sample "$SAMPLE" --summary "$GITHUB_STEP_SUMMARY"
+            echo '[]' > probe.json
+            exit 0
+          fi
           args=(--sport "$SPORT" --json probe.json --summary "$GITHUB_STEP_SUMMARY")
           for url in $URLS; do args+=(--url "$url"); done
           python -m audit.store_probe "${args[@]}"
