@@ -52,6 +52,11 @@ class NewsletterPromoTests(unittest.TestCase):
         self.assertEqual(len(promos.newsletter_promos([
             mail("Jenson USA", "25% off sitewide with code CYBER25. Ends 12/2.", subject="Cyber Monday is here")], TODAY)), 1)
 
+    def test_universal_cycles_special_sheet(self):
+        found = promos.newsletter_promos([mail("Universal Cycles", "This week: 15% off all tires with code TIRE15. Ends 12/6.",
+                                               subject="Weekly Special Sheet")], TODAY)
+        self.assertEqual([(p["store"], p["code"], p["sports"]) for p in found], [("Universal Cycles", "TIRE15", ["mtb"])])
+
     def test_lifetime(self):
         old = SENT - 9 * 86400
         found = promos.newsletter_promos([
