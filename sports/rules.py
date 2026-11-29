@@ -109,6 +109,9 @@ _SNOW_PARTS = ("Snowboards", "Bindings", "Boots")
 def snowboard(name, part, url="", price_new=None, price_old=None, description="", product_type=""):
     """Snowboards, bindings and boots, and the shared gear headings (owner, 2026-11-29)."""
     import sports
+    apparel = _apparel(sports.SNOWBOARD, name, part, product_type, price_new, price_old)
+    if apparel is not False:
+        return apparel
     if part in _SNOW_PARTS and _SKI_GEAR.search(f"{name} {product_type}"):
         return "ski gear"
     if part != "Packs" and _BIKE_WORDS.search(name or ""):

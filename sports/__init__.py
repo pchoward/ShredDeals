@@ -223,8 +223,10 @@ MTB_APPAREL = _apparel(MTB, "sports.mtb.facets")
 SKI_APPAREL = _apparel(SKI, "sports.ski.facets")
 BMX_APPAREL = _apparel(BMX, "sports.bmx.facets")
 SKATE_APPAREL = _apparel(SKATE, "")
+SNOWBOARD_APPAREL = _apparel(SNOWBOARD, "sports.snowboard.facets")  # jackets, pants, bibs
 
-SECTIONS = {section.id: section for section in (MTB_APPAREL, SKI_APPAREL, BMX_APPAREL, SKATE_APPAREL)}
+SECTIONS = {section.id: section for section in (MTB_APPAREL, SKI_APPAREL, BMX_APPAREL, SKATE_APPAREL,
+                                                       SNOWBOARD_APPAREL)}
 
 
 def no_stores():

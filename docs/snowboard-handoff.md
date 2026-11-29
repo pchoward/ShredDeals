@@ -26,8 +26,7 @@ PR #401 adds Snowboard as the fifth sport. This note is for whoever picks it up 
 ## Next, when there's time
 - **Codex task 32:** five tabs on a phone.
 - **Codex task 31:** Skate apparel filters.
-- **Snowboard apparel** (jackets, pants, bibs):
-  1. Add a `snowboard-apparel` section in `sports/__init__.py`, like Ski's.
-  2. Add a Snowboard entry to `GEAR_SHOPS` and `_OTHER_SPORTS` in `sports/apparel_stores.py` and `sports/apparel.py`. Snow clothing belongs on Ski and Snowboard.
-  3. Add Apparel to Snowboard's headings.
+- **Snowboard apparel:** done in #401. It runs in "Scraper - Apparel".
+  - **Stores:** Tactics' snowboard clothing deals, with types and gender from names and no product pages; the snow shops' general sale sections.
+  - **Missing sizes:** Tactics apparel has no sizes yet.
 - **Tactics boot and binding sizes:** not read yet. Find them on the product page's size picker.

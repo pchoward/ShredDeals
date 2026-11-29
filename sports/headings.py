@@ -50,7 +50,7 @@ HEADINGS = {
     "skate": ("Decks", "Completes", "Trucks", "Wheels", "Bearings", "Accessories") + GEAR + ("Sneakers",),
     "ski": ("Skis", "Boots", "Bindings", "Poles") + _gear("ski") + ("Apparel",),
     # Tactics' order: boards, bindings, boots (owner, 2026-11-29).
-    "snowboard": ("Snowboards", "Bindings", "Boots") + _gear("snowboard"),
+    "snowboard": ("Snowboards", "Bindings", "Boots") + _gear("snowboard") + ("Apparel",),
     "mtb": ("Bikes", "Frames", "Suspension", "Wheels", "Tires", "Drivetrain", "Brakes", "Cockpit", "Pedals",
             "Tools & Care") + _gear("mtb") + ("Apparel",),  # owner, 2026-11-29: sports/apparel.py
     "bmx": ("Bikes", "Frames & Forks", "Bars & Steering", "Drivetrain", "Wheels & Hubs", "Tires & Tubes",

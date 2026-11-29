@@ -39,7 +39,7 @@ jobs:
 
       - name: Scrape apparel
         run: |
-          for SPORT in mtb ski bmx skate; do
+          for SPORT in mtb ski bmx skate snowboard; do
             echo "::group::Scrape $SPORT apparel"
             python scraper.py --sport "$SPORT-apparel" || echo "::warning::$SPORT apparel scrape failed; keeping its previous data"
             echo "::endgroup::"
@@ -48,7 +48,7 @@ jobs:
       - name: Rebuild each sport's page with it
         run: |
           python rebuild_page.py --skip-if-missing
-          for SPORT in mtb ski bmx; do
+          for SPORT in mtb ski bmx snowboard; do
             python rebuild_page.py --sport "$SPORT" --skip-if-missing
           done
 
@@ -61,10 +61,10 @@ jobs:
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
-          for SPORT in mtb ski bmx skate; do
+          for SPORT in mtb ski bmx skate snowboard; do
             if [ -e "catalogs/$SPORT/apparel" ]; then git add -A -- "catalogs/$SPORT/apparel"; fi
           done
-          for SPORT in mtb ski bmx; do
+          for SPORT in mtb ski bmx snowboard; do
             if [ -e "$SPORT/sale_items_chart.html" ]; then git add -A -- "$SPORT"; fi
           done
           git add sale_items_chart.html index.html navigation discover

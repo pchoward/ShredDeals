@@ -65,5 +65,7 @@ filters. **Change the wireframe first, then the code.**
    (Regular / Mid-Wide / Wide), Gender, Ride style, Ability level, Profile,
    Shape, Flex. Bindings: Binding size, Binding type (Strap / Step On / Rear
    Entry), Gender, Ride style, Flex. Boots: Boot size (US), Lacing (BOA / Dual
-   BOA / Speed Lace / Traditional / Step On), Gender, Flex. Rules and values:
+   BOA / Speed Lace / Traditional / Step On), Gender, Flex. Apparel comes last,
+   as on every sport (jackets, pants, bibs; Tactics' snowboard clothing deals
+   and the snow shops'). Rules and values:
    `sports/snowboard/`. Its own scrape: `scrape-snowboard.yml`.

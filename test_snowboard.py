@@ -148,5 +148,24 @@ class PageTests(unittest.TestCase):
         self.assertIn("Snowboards", html)
 
 
+class ApparelTests(unittest.TestCase):
+    def test_snowboard_apparel_section(self):
+        from sports import headings
+        section = sports.get("snowboard-apparel")
+        self.assertEqual((section.merge_into, section.data_dir), ("snowboard", "catalogs/snowboard/apparel"))
+        self.assertEqual(headings.HEADINGS["snowboard"][-1], "Apparel")
+        names = [scraper.name for scraper in section.build_scrapers()]
+        self.assertIn("Tactics", names)
+        from sports.rules import snowboard
+        self.assertIsNone(snowboard("Burton Covert 2L Snowboard Jacket", "Apparel", price_new="150", price_old="250"))
+        self.assertEqual(snowboard("Fox Ranger Bike Jersey", "Apparel", price_new="20", price_old="60"),
+                         "another sport's clothing")
+
+    def test_tactics_clothing_reads_no_product_pages(self):
+        scraper = tactics.apparel_scrapers()[0]
+        self.assertFalse(scraper.product_pages)
+        self.assertIn("https://www.tactics.com/limited-time-deals/snowboard-clothing", scraper.deal_urls)
+
+
 if __name__ == "__main__":
     unittest.main()

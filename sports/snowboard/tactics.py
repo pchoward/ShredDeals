@@ -188,9 +188,10 @@ def details():
 class TacticsSnowScraper(tactics.TacticsScraper):
     """One category: its sale page and its Limited Time Deals page, merged."""
 
-    def __init__(self, part, sale_path, deals_paths):
+    def __init__(self, part, sale_path, deals_paths, product_pages=True):
         super().__init__("Tactics", BASE + sale_path, part)
         self.deal_urls = tuple(DEALS + path for path in deals_paths)
+        self.product_pages = product_pages  # Apparel reads its specs from the names
 
     def scrape(self):
         products, seen, read = [], set(), 0
@@ -209,6 +210,18 @@ class TacticsSnowScraper(tactics.TacticsScraper):
             return None  # nothing read: keep the previous data, as a failed store does
         store = details()
         for item in products:
+            if not self.product_pages:
+                from sports import apparel
+                specs = {}
+                kind, who = apparel.kind(item.get("name")), apparel.gender(item.get("name"))
+                if kind:
+                    specs["apparel_type"] = [kind]
+                if who:
+                    specs["apparel_gender"] = [who]
+                item["technical_offers"] = [{"price": _price(item.get("price_new")), "compare": _price(item.get("price_old")),
+                                             "available": None, "specs": specs}]
+                item["technical_specs"] = {key: list(values) for key, values in specs.items()}
+                continue
             try:
                 offers = offers_for(item, store.get(item["url"]))
             except Exception as exc:  # a product page never drops a listing
@@ -224,6 +237,13 @@ class TacticsSnowScraper(tactics.TacticsScraper):
         logging.info("Tactics %s: %s items from %s pages read; %s product pages read this run",
                      self.part, len(products), read, store.read)
         return products
+
+
+def apparel_scrapers():
+    """Tactics' snowboard clothing (jackets, pants, bibs...), for the Snowboard
+    Apparel section: its Limited Time Deals clothing pages; specs from names."""
+    return [TacticsSnowScraper("Apparel", "/snowboard-jackets/sale",
+                               ("/snowboard-clothing", "/womens-snowboard-clothing"), product_pages=False)]
 
 
 def scrapers():

@@ -1,6 +1,6 @@
 """Snowboard filters, modelled on Tactics' (owner, 2026-11-29: "use all the
 filters Tactics does"). Values come from sports/snowboard/specs.py."""
-from sports import packs, protection
+from sports import apparel, packs, protection
 from sports.snowboard import specs
 
 BOARD = ("Snowboards",)
@@ -23,4 +23,5 @@ FIELDS = (
      "order": list(specs.BINDING_TYPES)},
     {"key": "boot_size", "label": "Boot size (US)", "param": "snow_bootsize", "categories": ("Boots",)},
     {"key": "lacing", "label": "Lacing", "param": "snow_lacing", "categories": ("Boots",), "order": list(specs.LACING)},
-) + protection.facet_fields("snowboard", ("Helmets", "Protection", "Gloves")) + packs.facet_fields("snowboard")
+) + protection.facet_fields("snowboard", ("Helmets", "Protection", "Gloves")) + packs.facet_fields("snowboard") \
+  + apparel.facet_fields("snowboard")
