@@ -609,13 +609,11 @@
     "store": "Bicycle Warehouse",
     "part": "Bikes",
     "first_seen": "2026-11-11",
-    "last_seen": "2026-11-29",
-    "observation_count": 16,
+    "last_seen": "2026-11-30",
+    "observation_count": 17,
     "all_time_low": 4299.0,
     "all_time_low_date": "2026-11-11",
     "stage": "all_time_low",
-    "miss_streak": 1,
-    "miss_day": "2026-11-30",
     "image": "https://cdn.shopify.com/s/files/1/0286/1214/files/66a7f54b5c642f7c3621a6a323916ae3a81aa629.jpg?v=1787783633",
     "prices": {
       "2026-11-11": 4299.0,
@@ -633,7 +631,8 @@
       "2026-11-26": 4299.0,
       "2026-11-27": 4299.0,
       "2026-11-28": 4299.0,
-      "2026-11-29": 4299.0
+      "2026-11-29": 4299.0,
+      "2026-11-30": 4299.0
     }
   },
   "https://bicyclewarehouse.com/products/2025-levo-expert-carbon-g4-bike-gloss-and-satin-metallic-finish": {
@@ -1185,13 +1184,11 @@
     "store": "Bicycle Warehouse",
     "part": "Protection",
     "first_seen": "2026-11-11",
-    "last_seen": "2026-11-29",
-    "observation_count": 17,
+    "last_seen": "2026-11-30",
+    "observation_count": 18,
     "all_time_low": 79.99,
     "all_time_low_date": "2026-11-11",
     "stage": "all_time_low",
-    "miss_streak": 1,
-    "miss_day": "2026-11-30",
     "image": "https://cdn.shopify.com/s/files/1/0286/1214/files/E_31174_001_1.jpg?v=1772088450",
     "prices": {
       "2026-11-11": 79.99,
@@ -1210,7 +1207,8 @@
       "2026-11-26": 79.99,
       "2026-11-27": 79.99,
       "2026-11-28": 79.99,
-      "2026-11-29": 79.99
+      "2026-11-29": 79.99,
+      "2026-11-30": 79.99
     }
   },
   "https://bicyclewarehouse.com/products/fox-launch-elbow-pads": {
@@ -19590,6 +19588,8 @@
     "all_time_low": 28.8,
     "all_time_low_date": "2026-11-02",
     "stage": "all_time_low",
+    "miss_streak": 1,
+    "miss_day": "2026-11-30",
     "image": "https://cdn.shopify.com/s/files/1/0032/9023/4992/products/279585.jpg?v=1677848691",
     "prices": {
       "2026-11-02": 28.8,
@@ -20048,6 +20048,8 @@
     "all_time_low": 119.99,
     "all_time_low_date": "2026-11-13",
     "stage": "all_time_low",
+    "miss_streak": 1,
+    "miss_day": "2026-11-30",
     "image": "https://cdn.shopify.com/s/files/1/0032/9023/4992/files/OneUp-Components_ClipPedal_BLACK_Platform-SideA_1400x_834ff8df-7393-4a48-9ce1-447b68009ca0.webp?v=1742289236",
     "prices": {
       "2026-11-13": 119.99,
@@ -32264,6 +32266,8 @@
     "all_time_low": 799.99,
     "all_time_low_date": "2026-11-17",
     "stage": "all_time_low",
+    "miss_streak": 1,
+    "miss_day": "2026-11-30",
     "image": "https://cdn.shopify.com/s/files/1/0032/9023/4992/files/ShimanoXTRDi2DrivetrainUpgradeKit-M9250-GS_1.jpg?v=1749201069",
     "prices": {
       "2026-11-17": 799.99,
@@ -58049,11 +58053,11 @@
     "observation_count": 1,
     "all_time_low": 38.0,
     "all_time_low_date": "2026-11-30",
+    "stage": "new",
     "image": "https://cdn.shopify.com/s/files/1/0685/2558/8671/files/45nrth-gravdal-studded-tire-so-lp-TR1349-06-2000px.jpg?v=1744652898",
     "prices": {
       "2026-11-30": 38.0
-    },
-    "stage": "new"
+    }
   },
   "https://www.45nrth.com/products/kahva-tire": {
     "name": "45nrth Kahva Tire",
@@ -58064,11 +58068,11 @@
     "observation_count": 1,
     "all_time_low": 38.0,
     "all_time_low_date": "2026-11-30",
+    "stage": "new",
     "image": "https://cdn.shopify.com/s/files/1/0685/2558/8671/files/45nrth-kahva-studded-tire-so-lp-TR0033-2000px.jpg?v=1744650909",
     "prices": {
       "2026-11-30": 38.0
-    },
-    "stage": "new"
+    }
   },
   "https://www.45nrth.com/products/wrathchild-trail-tire": {
     "name": "45nrth Wrathchild Trail Tire",
@@ -58079,11 +58083,11 @@
     "observation_count": 1,
     "all_time_low": 45.0,
     "all_time_low_date": "2026-11-30",
+    "stage": "new",
     "image": "https://cdn.shopify.com/s/files/1/0685/2558/8671/files/45nrth-wrathchild-trail-tire-studded-so-lp-TR4662-05-2000px-sq.jpg?v=1744299324",
     "prices": {
       "2026-11-30": 45.0
-    },
-    "stage": "new"
+    }
   },
   "https://www.alpinestars.com/products/2020-techstar-gloves-1": {
     "name": "Alpinestars Techstar Gloves",
@@ -59998,18 +60002,17 @@
     "store": "Bike Mart",
     "part": "Tires",
     "first_seen": "2026-11-19",
-    "last_seen": "2026-11-23",
-    "observation_count": 3,
+    "last_seen": "2026-11-30",
+    "observation_count": 4,
     "all_time_low": 44.99,
     "all_time_low_date": "2026-11-19",
-    "stage": "unlisted",
-    "miss_streak": 2,
-    "miss_day": "2026-11-25",
+    "stage": "all_time_low",
     "image": "https://cdn.shopify.com/s/files/1/0705/8928/4605/files/00319-511_TIRE_NIMBUS-2-ARMADILLO-REFLECT_HERO.jpg?v=1762322337",
     "prices": {
       "2026-11-19": 44.99,
       "2026-11-22": 44.99,
-      "2026-11-23": 44.99
+      "2026-11-23": 44.99,
+      "2026-11-30": 44.99
     }
   },
   "https://www.bikemart.com/products/2026-procaliber-gen-2-hardtail-mountain-frameset": {
@@ -60180,13 +60183,11 @@
     "store": "Bike Mart",
     "part": "Wheels",
     "first_seen": "2026-11-19",
-    "last_seen": "2026-11-21",
-    "observation_count": 3,
+    "last_seen": "2026-11-30",
+    "observation_count": 4,
     "all_time_low": 489.99,
     "all_time_low_date": "2026-11-19",
-    "stage": "gone",
-    "miss_streak": 2,
-    "miss_day": "2026-11-23",
+    "stage": "all_time_low",
     "image": "https://cdn.shopify.com/s/files/1/0705/8928/4605/files/30124-950_WHL_TRAVERSE-HD-1-1-275-6B-REAR-XD-32H_HERO-PDP.jpg?v=1762283303",
     "diameter_mm": 40.0,
     "diameters_mm": [
@@ -60213,7 +60214,8 @@
     "prices": {
       "2026-11-19": 489.99,
       "2026-11-20": 489.99,
-      "2026-11-21": 489.99
+      "2026-11-21": 489.99,
+      "2026-11-30": 489.99
     }
   },
   "https://www.bikemart.com/products/2026-turbo-levo-sl-2-comp-alloy-full-suspension-electric-mountain-bike": {
@@ -61918,13 +61920,11 @@
     "store": "Bike Mart",
     "part": "Cockpit",
     "first_seen": "2026-11-12",
-    "last_seen": "2026-11-25",
-    "observation_count": 6,
+    "last_seen": "2026-11-30",
+    "observation_count": 7,
     "all_time_low": 30.8,
     "all_time_low_date": "2026-11-12",
-    "stage": "unlisted",
-    "miss_streak": 2,
-    "miss_day": "2026-11-27",
+    "stage": "all_time_low",
     "image": "https://cdn.shopify.com/s/files/1/0705/8928/4605/files/HT0575.jpg?v=1762276454",
     "prices": {
       "2026-11-12": 30.8,
@@ -61932,7 +61932,8 @@
       "2026-11-18": 30.8,
       "2026-11-20": 30.8,
       "2026-11-23": 30.8,
-      "2026-11-25": 30.8
+      "2026-11-25": 30.8,
+      "2026-11-30": 30.8
     }
   },
   "https://www.bikemart.com/products/kenda-k1247-amrak-tire": {
@@ -61940,13 +61941,11 @@
     "store": "Bike Mart",
     "part": "Tires",
     "first_seen": "2026-11-12",
-    "last_seen": "2026-11-29",
-    "observation_count": 14,
+    "last_seen": "2026-11-30",
+    "observation_count": 15,
     "all_time_low": 39.95,
     "all_time_low_date": "2026-11-12",
     "stage": "all_time_low",
-    "miss_streak": 1,
-    "miss_day": "2026-11-30",
     "image": "https://cdn.shopify.com/s/files/1/0705/8928/4605/files/TR4038.jpg?v=1762254189",
     "prices": {
       "2026-11-12": 39.95,
@@ -61962,7 +61961,8 @@
       "2026-11-25": 39.95,
       "2026-11-26": 39.95,
       "2026-11-28": 39.95,
-      "2026-11-29": 39.95
+      "2026-11-29": 39.95,
+      "2026-11-30": 39.95
     }
   },
   "https://www.bikemart.com/products/kenda-koncept-24x1-tire": {
@@ -95339,11 +95339,11 @@
     "observation_count": 1,
     "all_time_low": 29.99,
     "all_time_low_date": "2026-11-30",
+    "stage": "new",
     "image": "https://cdn.shopify.com/s/files/1/0705/8928/4605/files/BR1628_9e378468-eea1-44d2-b442-7f2ddbb77f53.jpg?v=1762275618",
     "prices": {
       "2026-11-30": 29.99
-    },
-    "stage": "new"
+    }
   },
   "https://www.bikemart.com/products/tektro-tr180-53-disc-rotor-180mm-6-bolt-1-8mm-thickness-for-4-piston-calipers": {
     "name": "Tektro TR180-53 Disc Rotor - 180mm 6-Bolt 1.8mm Thickness For 4-Piston Calipers",
@@ -95354,11 +95354,11 @@
     "observation_count": 1,
     "all_time_low": 31.99,
     "all_time_low_date": "2026-11-30",
+    "stage": "new",
     "image": "https://cdn.shopify.com/s/files/1/0705/8928/4605/files/BR1632.jpg?v=1762299658",
     "prices": {
       "2026-11-30": 31.99
-    },
-    "stage": "new"
+    }
   },
   "https://www.bikemart.com/products/tektro-tr203-52-disc-rotor-203mm-6-bolt-1-8mm-thickness-for-2-piston-calipers-silver": {
     "name": "Tektro TR203-52 Disc Rotor - 203mm 6-Bolt 1.8mm Thickness For 2-Piston Calipers Silver",
@@ -99806,6 +99806,8 @@
     "all_time_low": 999.99,
     "all_time_low_date": "2026-11-26",
     "stage": "all_time_low",
+    "miss_streak": 1,
+    "miss_day": "2026-11-30",
     "image": "https://cdn.shopify.com/s/files/1/0847/4066/9732/files/Polygon_Trid_ZZ_-_Frame_only.jpg?v=1770413868",
     "prices": {
       "2026-11-02": 1299.99,
@@ -129551,6 +129553,8 @@
     "all_time_low": 54.87,
     "all_time_low_date": "2026-11-22",
     "stage": "all_time_low",
+    "miss_streak": 1,
+    "miss_day": "2026-11-30",
     "image": "https://cdn.shopify.com/s/files/1/0761/3592/3952/files/J3250_TR00532_9c7b99b9-0f39-4e55-bccb-70a16330df03.jpg?v=1795936898",
     "width": 27.5,
     "length": 2.35,
@@ -138664,7 +138668,7 @@
     "observation_count": 9,
     "all_time_low": 70.39,
     "all_time_low_date": "2026-11-29",
-    "stage": "all_time_low",
+    "stage": "price_drop",
     "image": "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1166882.jpg?v=1767735924",
     "prices": {
       "2026-11-22": 87.99,
@@ -138675,7 +138679,7 @@
       "2026-11-27": 87.99,
       "2026-11-28": 87.99,
       "2026-11-29": 70.39,
-      "2026-11-30": 70.39
+      "2026-11-30": 87.98
     }
   },
   "https://www.evo.com/products/193506-bell-sidetrack-ii-mips-bike-helmet-kids": {
@@ -139751,7 +139755,7 @@
         "durometers": [],
         "variant_id": "46121192325270",
         "available": true,
-        "price": 244.95,
+        "price": 213.74,
         "compare_at_price": 460.0
       }
     ],
@@ -142542,11 +142546,11 @@
     "observation_count": 1,
     "all_time_low": 17.99,
     "all_time_low_date": "2026-11-30",
+    "stage": "new",
     "image": "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1028232.jpg?v=1767730332",
     "prices": {
       "2026-11-30": 17.99
-    },
-    "stage": "new"
+    }
   },
   "https://www.evo.com/products/246344-sram-apex-1x-dub-crankset": {
     "name": "SRAM Apex 1x DUB Crankset",
@@ -195330,6 +195334,8 @@
     "all_time_low": 143.19,
     "all_time_low_date": "2026-11-19",
     "stage": "all_time_low",
+    "miss_streak": 1,
+    "miss_day": "2026-11-30",
     "image": "https://cdn.shopify.com/s/files/1/0018/1374/1668/files/raceface-era-carbon-mtb-handlebar-35mm-clamp-760mm-width-10mm-rise-black-race-face-the-lost-co-946-00-007-01-0821973481449-162834.jpg?v=1730509646",
     "prices": {
       "2026-11-19": 143.19,
@@ -195645,6 +195651,8 @@
     "all_time_low": 439.99,
     "all_time_low_date": "2026-11-19",
     "stage": "all_time_low",
+    "miss_streak": 1,
+    "miss_day": "2026-11-30",
     "image": "https://cdn.shopify.com/s/files/1/0018/1374/1668/files/a0e690cecb7696d63cdfb4cb19955b523d8843f6.jpg?v=1786751490",
     "prices": {
       "2026-11-03": 523.99,
