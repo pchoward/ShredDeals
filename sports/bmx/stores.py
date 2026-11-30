@@ -367,6 +367,25 @@ EMPIRE = shopify.ShopifyStore(
 )
 
 
+# Meseroll (owner, 2026-11-29: "having some killer BMX sales this weekend"):
+# Cult, Odyssey, S&M, Shadow, Profile... Its "Sale Items" and Black Friday
+# collections (store probe, 2026-11-29); the Black Friday one is skipped
+# once it ends (a missing extra collection doesn't fail the store).
+MESEROLL = shopify.ShopifyStore(
+    "Meseroll",
+    "Meseroll",
+    "https://meserollshop.com",
+    collection="sale-items",
+    more_collections=("black-friday-2026",),
+    types=TYPES,
+    brand_of=brands.for_sport(sports.BMX),
+    title_part=title_part,
+    unknown_by_title=True,
+    details=details,
+    track_exclusions=True,
+)
+
+
 # Fiend (added 2026-11-04) was removed 2026-11-28 (owner): its robots.txt
 # couldn't be read for several runs, so it wasn't scraped, and it rarely had
 # more than 2 listings. Re-add only if its robots.txt reads cleanly again.
@@ -386,7 +405,7 @@ BMX_BRANDS = (
     bmx_brand("Sparky's Brands", "https://www.sparkysbrands.com", "sales", whole_site=True),
 )
 
-STORES = (ALBES, CIRCUIT, POWERS, SOURCE_US, EMPIRE) + BRAND_STORES + BIKE_SHOPS + BMX_BRANDS
+STORES = (ALBES, CIRCUIT, POWERS, SOURCE_US, EMPIRE, MESEROLL) + BRAND_STORES + BIKE_SHOPS + BMX_BRANDS
 # Tools & Care (owner, 2026-11-26): tools, wax, lubes and cleaners
 # (stores/shopify.py part_for).
 for _store in STORES:
