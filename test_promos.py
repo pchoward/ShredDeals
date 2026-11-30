@@ -290,7 +290,13 @@ class WorkflowTests(unittest.TestCase):
         self.assertIn("python promos.py", text)
         self.assertIn("group: scrape-${{ github.ref }}", text)
         adds = [line.strip() for line in text.splitlines() if "git add" in line]
-        self.assertEqual(adds, ["git add promos.json"])
+        # promos.json, plus the pages rebuilt with it (owner, 2026-11-30: a
+        # push from this workflow doesn't start the page rebuild workflow).
+        # Never scraped data: catalogs/ and the root data files stay as they are.
+        self.assertEqual(adds[0], "git add promos.json")
+        self.assertFalse([line for line in adds if "catalogs" in line or "data.json" in line])
+        self.assertIn("rebuild_page.py --skip-if-missing", text)
+        self.assertIn("steps.check.outputs.changed == 'true'", text)
         # Store pages are untrusted: the job that reads them holds no secret.
         # Only the newsletter job has one, and it reads no store pages.
         import yaml

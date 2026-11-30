@@ -4,8 +4,10 @@ name: Promo codes
 # change no listed price (promos.py, owner 2026-11-19). Twice a day, shortly
 # before the Skate (07:17 UTC) and BMX/Ski/MTB (21:37 UTC) scrapes, every
 # store any sport reads is checked once: its homepage and up to three sale
-# pages it links to, robots.txt respected. Only promos.json is committed; the
-# emails and pages read it. Nothing is emailed from here.
+# pages it links to, robots.txt respected. When promos.json changes, every
+# sport's page is rebuilt from its saved data (no store requests), so new codes
+# show at once: a push by this workflow doesn't start "Pages - Rebuild Without
+# Scraping" (owner, 2026-11-30). Nothing is emailed from here.
 on:
   schedule:
     - cron: '47 6 * * *'
@@ -86,7 +88,19 @@ jobs:
           name: newsletter-mail
 
       - name: Check stores for promo codes
-        run: python promos.py
+        id: check
+        run: |
+          python promos.py
+          if git diff --quiet -- promos.json; then echo "changed=false" >> "$GITHUB_OUTPUT"; else echo "changed=true" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Rebuild each sport's page with the new codes
+        if: steps.check.outputs.changed == 'true'
+        run: |
+          python rebuild_page.py --skip-if-missing
+          for SPORT in mtb ski bmx snowboard; do
+            python rebuild_page.py --sport "$SPORT" --skip-if-missing
+          done
+          python -m previews.publish
 
       - name: Commit and push
         run: |
@@ -94,6 +108,11 @@ jobs:
           git config --local user.name "github-actions[bot]"
           git add promos.json
           git diff --quiet --cached && exit 0
+          for SPORT in mtb ski bmx snowboard; do
+            if [ -e "$SPORT/sale_items_chart.html" ]; then git add -A -- "$SPORT"; fi
+          done
+          git add sale_items_chart.html index.html navigation discover
+          if [ -e history.json ]; then git add history.json; fi
           git commit -m "Update promo codes $(date +'%Y-%m-%d %H:%M')"
           for attempt in 1 2 3 4; do
             git pull --rebase origin main && git push && break
