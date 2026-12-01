@@ -558,11 +558,15 @@ def newsletter_promos(mail, today=None):
             received = datetime.datetime.fromtimestamp(int(entry.get("received_at")), datetime.timezone.utc).date()
         except (TypeError, ValueError, OverflowError, OSError):
             continue
-        if _WELCOME_MAIL.search(str(entry.get("subject") or "")):
+        subject = " ".join(str(entry.get("subject") or "").split())[:90]
+        if _WELCOME_MAIL.search(subject):
+            _log_mail(received, store, subject, "welcome mail, skipped")
             continue
         home, sport_ids = NEWSLETTER_STORES[store]
         text = html_lib.escape(f"{entry.get('subject') or ''}\n{entry.get('text') or ''}", quote=False)
-        for promo in find(text, received, sentences=True):
+        found = find(text, received, sentences=True)
+        _log_mail(received, store, subject, ", ".join(promo["code"] for promo in found) or "no code")
+        for promo in found:
             ends = promo.get("ends") or ""
             if ends and ends < today.isoformat():
                 continue
@@ -570,6 +574,14 @@ def newsletter_promos(mail, today=None):
                 continue
             current[(store, promo["code"])] = dict(promo, store=store, url=home, sports=list(sport_ids), source="email")
     return list(current.values())
+
+
+def _log_mail(received, store, subject, outcome):
+    """One log line per store mail (owner, 2026-12-01: "how has the email promo
+    reader been working out?"), so the Actions log shows what each store sent
+    and what was read from it. Printable characters only: store mail is untrusted."""
+    subject = "".join(ch for ch in subject if ch.isprintable())
+    logger.info("Newsletter %s %s: %r -> %s", received.isoformat(), store, subject, outcome)
 
 
 def load(path=PATH):
