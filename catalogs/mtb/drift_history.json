@@ -7535,6 +7535,937 @@
           "items": 23
         }
       }
+    },
+    "2026-12-01": {
+      "fill": {
+        "7iDP_Protection": {
+          "fields": {
+            "age": 1.0,
+            "brand": 1.0,
+            "certification": 0.714,
+            "helmet_style": 0.286,
+            "image": 1.0,
+            "prot_size": 0.857,
+            "protection_sizes": 0.857,
+            "protection_type": 0.643,
+            "protects": 1.0
+          },
+          "items": 14
+        },
+        "Alpinestars_Protection": {
+          "fields": {
+            "age": 1.0,
+            "brand": 1.0,
+            "certification": 0.062,
+            "helmet_style": 0.062,
+            "image": 1.0,
+            "prot_size": 1.0,
+            "protection_sizes": 1.0,
+            "protection_type": 0.156,
+            "protects": 1.0,
+            "rotational": 0.062,
+            "versions": 0.719,
+            "width": 0.062
+          },
+          "items": 32
+        },
+        "Bicycle Warehouse_Bikes": {
+          "fields": {
+            "brand": 1.0,
+            "frame_material": 0.444,
+            "frame_size": 0.926,
+            "image": 1.0,
+            "power": 0.963,
+            "riding_type": 0.037,
+            "suspension": 0.963,
+            "travel_mm": 0.074,
+            "wheel_size": 0.963,
+            "width": 0.037
+          },
+          "items": 27
+        },
+        "Bicycle Warehouse_Protection": {
+          "fields": {
+            "age": 1.0,
+            "brand": 1.0,
+            "certification": 0.933,
+            "helmet_style": 0.267,
+            "image": 1.0,
+            "link": 0.133,
+            "prot_size": 0.867,
+            "protection_sizes": 0.867,
+            "protection_type": 1.0,
+            "protects": 1.0,
+            "rotational": 0.267,
+            "versions": 0.067
+          },
+          "items": 15
+        },
+        "Bicycle Warehouse_Tires": {
+          "fields": {
+            "brand": 1.0,
+            "casing": 0.421,
+            "image": 1.0,
+            "tire_width": 0.789,
+            "tubeless": 0.474,
+            "wheel_size": 0.842,
+            "width": 0.526
+          },
+          "items": 19
+        },
+        "Bike Mart_Bikes": {
+          "fields": {
+            "brand": 1.0,
+            "frame_material": 0.579,
+            "frame_size": 1.0,
+            "image": 1.0,
+            "link": 0.158,
+            "power": 1.0,
+            "speed": 0.053,
+            "suspension": 0.947,
+            "travel_mm": 0.053,
+            "wheel_size": 0.105,
+            "width": 0.105
+          },
+          "items": 19
+        },
+        "Bike Mart_Brakes": {
+          "fields": {
+            "brand": 1.0,
+            "image": 1.0,
+            "link": 0.017,
+            "rotor_mm": 0.192,
+            "width": 0.017
+          },
+          "items": 120
+        },
+        "Bike Mart_Cockpit": {
+          "fields": {
+            "brand": 1.0,
+            "image": 1.0,
+            "link": 0.033,
+            "versions": 0.037,
+            "width": 0.019
+          },
+          "items": 270
+        },
+        "Bike Mart_Drivetrain": {
+          "fields": {
+            "brand": 1.0,
+            "image": 1.0,
+            "speed": 0.042,
+            "versions": 0.127,
+            "width": 0.014
+          },
+          "items": 142
+        },
+        "Bike Mart_Forks & Shocks": {
+          "fields": {
+            "brand": 1.0,
+            "image": 1.0,
+            "width": 0.25
+          },
+          "items": 16
+        },
+        "Bike Mart_Pedals": {
+          "fields": {
+            "brand": 1.0,
+            "image": 1.0,
+            "link": 0.041,
+            "pedal_material": 0.551,
+            "pedal_thread": 0.571,
+            "pedal_type": 0.959,
+            "width": 0.245
+          },
+          "items": 49
+        },
+        "Bike Mart_Tires": {
+          "fields": {
+            "brand": 1.0,
+            "casing": 0.413,
+            "image": 1.0,
+            "link": 0.037,
+            "tire_width": 0.764,
+            "tubeless": 0.487,
+            "versions": 0.007,
+            "wheel_size": 0.768,
+            "width": 0.863
+          },
+          "items": 271
+        },
+        "Bike Mart_Wheels": {
+          "fields": {
+            "axle": 0.028,
+            "brand": 1.0,
+            "diameter_mm": 0.16,
+            "diameters_mm": 0.16,
+            "durometers": 0.038,
+            "image": 0.995,
+            "link": 0.009,
+            "versions": 0.061,
+            "wheel_size": 0.103,
+            "width": 0.005
+          },
+          "items": 213
+        },
+        "Bikes Online_Bikes": {
+          "fields": {
+            "brand": 1.0,
+            "condition": 0.125,
+            "frame_material": 0.339,
+            "frame_size": 0.946,
+            "image": 1.0,
+            "link": 0.018,
+            "power": 1.0,
+            "suspension": 0.036,
+            "versions": 0.018,
+            "wheel_size": 0.161,
+            "width": 0.143
+          },
+          "items": 56
+        },
+        "Bikes Online_Brakes": {
+          "fields": {
+            "brand": 1.0,
+            "image": 1.0,
+            "rotor_mm": 0.083
+          },
+          "items": 12
+        },
+        "Bikes Online_Cockpit": {
+          "fields": {
+            "brand": 1.0,
+            "image": 1.0
+          },
+          "items": 16
+        },
+        "Bikes Online_Drivetrain": {
+          "fields": {
+            "brand": 1.0,
+            "image": 1.0,
+            "speed": 0.357
+          },
+          "items": 14
+        },
+        "Bikes Online_Forks & Shocks": {
+          "fields": {
+            "brand": 1.0,
+            "image": 1.0,
+            "travel_mm": 0.3,
+            "wheel_size": 0.3
+          },
+          "items": 10
+        },
+        "Bikes Online_Frames": {
+          "fields": {
+            "brand": 1.0,
+            "frame_material": 0.562,
+            "frame_size": 0.875,
+            "image": 1.0,
+            "power": 1.0,
+            "suspension": 0.312,
+            "travel_mm": 0.25,
+            "wheel_size": 0.125
+          },
+          "items": 16
+        },
+        "Bikes Online_Protection": {
+          "fields": {
+            "age": 1.0,
+            "brand": 1.0,
+            "certification": 0.55,
+            "helmet_style": 0.4,
+            "image": 1.0,
+            "link": 0.175,
+            "prot_size": 0.9,
+            "protection_sizes": 0.9,
+            "protection_type": 0.85,
+            "protects": 1.0,
+            "rotational": 0.55,
+            "width": 0.05
+          },
+          "items": 40
+        },
+        "Bikes Online_Tires": {
+          "fields": {
+            "brand": 1.0,
+            "image": 1.0,
+            "tire_width": 1.0,
+            "wheel_size": 1.0,
+            "width": 0.583
+          },
+          "items": 12
+        },
+        "Bikes Online_Tools & Care": {
+          "fields": {
+            "brand": 1.0,
+            "image": 1.0
+          },
+          "items": 11
+        },
+        "Bikes Online_Wheels": {
+          "fields": {
+            "axle": 0.167,
+            "brand": 1.0,
+            "image": 1.0,
+            "link": 0.083,
+            "wheel_size": 0.333
+          },
+          "items": 12
+        },
+        "Cambria_Bikes": {
+          "fields": {
+            "brand": 1.0,
+            "condition": 0.034,
+            "frame_material": 0.966,
+            "frame_size": 0.966,
+            "image": 1.0,
+            "link": 0.069,
+            "power": 1.0,
+            "rotor_mm": 0.345,
+            "speed": 0.069,
+            "suspension": 0.828,
+            "travel_mm": 0.966,
+            "wheel_size": 0.759,
+            "width": 0.034
+          },
+          "items": 29
+        },
+        "Cambria_Brakes": {
+          "fields": {
+            "brand": 1.0,
+            "image": 0.98
+          },
+          "items": 51
+        },
+        "Cambria_Cockpit": {
+          "fields": {
+            "brand": 1.0,
+            "image": 0.988,
+            "link": 0.036,
+            "width": 0.04
+          },
+          "items": 247
+        },
+        "Cambria_Drivetrain": {
+          "fields": {
+            "brand": 1.0,
+            "image": 1.0,
+            "link": 0.104,
+            "speed": 0.567,
+            "width": 0.089
+          },
+          "items": 270
+        },
+        "Cambria_Pedals": {
+          "fields": {
+            "brand": 1.0,
+            "image": 1.0,
+            "pedal_material": 0.643,
+            "pedal_type": 1.0
+          },
+          "items": 70
+        },
+        "Cambria_Protection": {
+          "fields": {
+            "age": 0.979,
+            "brand": 1.0,
+            "certification": 0.562,
+            "image": 1.0,
+            "link": 0.01,
+            "prot_size": 0.823,
+            "protection_sizes": 0.823,
+            "protection_type": 0.781,
+            "protects": 1.0,
+            "width": 0.198
+          },
+          "items": 96
+        },
+        "Cambria_Tires": {
+          "fields": {
+            "brand": 1.0,
+            "casing": 0.59,
+            "image": 1.0,
+            "link": 0.15,
+            "tire_width": 0.01,
+            "tubeless": 0.06,
+            "wheel_size": 0.95
+          },
+          "items": 100
+        },
+        "Cambria_Wheels": {
+          "fields": {
+            "brand": 1.0,
+            "diameter_mm": 0.069,
+            "diameters_mm": 0.069,
+            "durometers": 0.172,
+            "image": 0.966,
+            "spec_conflicts": 0.034,
+            "wheel_size": 0.966
+          },
+          "items": 29
+        },
+        "Colorado Cyclist_Protection": {
+          "fields": {
+            "age": 0.991,
+            "brand": 1.0,
+            "certification": 0.547,
+            "helmet_style": 0.71,
+            "image": 1.0,
+            "link": 0.005,
+            "prot_size": 0.972,
+            "protection_sizes": 0.972,
+            "protection_type": 0.958,
+            "protects": 1.0,
+            "rotational": 0.477
+          },
+          "items": 214
+        },
+        "Colorado Cyclist_Tires": {
+          "fields": {
+            "brand": 1.0,
+            "casing": 0.673,
+            "image": 1.0,
+            "tire_width": 1.0,
+            "tubeless": 0.864,
+            "versions": 0.025,
+            "wheel_size": 1.0,
+            "width": 1.0
+          },
+          "items": 404
+        },
+        "Demon_Protection": {
+          "fields": {
+            "age": 1.0,
+            "brand": 1.0,
+            "certification": 0.85,
+            "helmet_style": 0.1,
+            "image": 1.0,
+            "prot_size": 0.75,
+            "protection_sizes": 0.75,
+            "protection_type": 0.8,
+            "protects": 1.0,
+            "rotational": 0.15
+          },
+          "items": 20
+        },
+        "EVOC_Packs": {
+          "fields": {
+            "brand": 1.0,
+            "image": 1.0,
+            "link": 0.235,
+            "pack_features": 0.882
+          },
+          "items": 17
+        },
+        "Fanatik_Brakes": {
+          "fields": {
+            "brand": 1.0,
+            "image": 1.0,
+            "link": 0.135,
+            "width": 0.019
+          },
+          "items": 52
+        },
+        "Fanatik_Cockpit": {
+          "fields": {
+            "brand": 1.0,
+            "image": 1.0,
+            "link": 0.148,
+            "versions": 0.019,
+            "width": 0.074
+          },
+          "items": 54
+        },
+        "Fanatik_Drivetrain": {
+          "fields": {
+            "brand": 1.0,
+            "image": 1.0,
+            "link": 0.176,
+            "speed": 0.717,
+            "width": 0.031
+          },
+          "items": 159
+        },
+        "Fanatik_Forks & Shocks": {
+          "fields": {
+            "brand": 1.0,
+            "image": 0.988,
+            "link": 0.07,
+            "travel_mm": 0.058,
+            "wheel_size": 0.07,
+            "width": 0.116
+          },
+          "items": 86
+        },
+        "Fanatik_Frames": {
+          "fields": {
+            "axle": 0.278,
+            "brand": 1.0,
+            "frame_material": 0.306,
+            "frame_size": 0.75,
+            "image": 1.0,
+            "link": 0.056,
+            "power": 0.306,
+            "suspension": 0.306,
+            "travel_mm": 0.306,
+            "wheel_size": 0.222
+          },
+          "items": 36
+        },
+        "Fanatik_Pedals": {
+          "fields": {
+            "brand": 1.0,
+            "image": 1.0,
+            "pedal_material": 0.231,
+            "pedal_type": 1.0
+          },
+          "items": 13
+        },
+        "Fanatik_Protection": {
+          "fields": {
+            "age": 0.938,
+            "brand": 1.0,
+            "certification": 0.062,
+            "helmet_style": 0.438,
+            "image": 1.0,
+            "link": 0.125,
+            "prot_size": 0.625,
+            "protection_sizes": 0.75,
+            "protection_type": 0.562,
+            "protects": 0.938,
+            "rotational": 0.25
+          },
+          "items": 16
+        },
+        "Fanatik_Tires": {
+          "fields": {
+            "brand": 1.0,
+            "casing": 0.243,
+            "image": 1.0,
+            "link": 0.257,
+            "tire_width": 0.843,
+            "tubeless": 0.014,
+            "wheel_size": 0.9,
+            "width": 0.957
+          },
+          "items": 70
+        },
+        "Fanatik_Tools & Care": {
+          "fields": {
+            "brand": 1.0,
+            "image": 1.0,
+            "width": 0.042
+          },
+          "items": 24
+        },
+        "Fanatik_Wheels": {
+          "fields": {
+            "brand": 1.0,
+            "durometers": 0.059,
+            "image": 1.0,
+            "link": 0.147,
+            "wheel_size": 0.118,
+            "width": 0.029
+          },
+          "items": 34
+        },
+        "Mike's Bikes_Bikes": {
+          "fields": {
+            "brand": 1.0,
+            "condition": 0.132,
+            "frame_material": 0.868,
+            "frame_size": 0.849,
+            "image": 1.0,
+            "power": 1.0,
+            "speed": 0.17,
+            "suspension": 1.0,
+            "travel_mm": 0.208,
+            "versions": 0.038,
+            "wheel_size": 0.887
+          },
+          "items": 53
+        },
+        "Mike's Bikes_Brakes": {
+          "fields": {
+            "brand": 1.0,
+            "image": 1.0,
+            "link": 0.091,
+            "rotor_mm": 0.076
+          },
+          "items": 66
+        },
+        "Mike's Bikes_Cockpit": {
+          "fields": {
+            "brand": 1.0,
+            "image": 1.0,
+            "link": 0.104
+          },
+          "items": 48
+        },
+        "Mike's Bikes_Drivetrain": {
+          "fields": {
+            "brand": 1.0,
+            "image": 1.0,
+            "link": 0.03,
+            "speed": 0.707,
+            "width": 0.02
+          },
+          "items": 99
+        },
+        "Mike's Bikes_Pedals": {
+          "fields": {
+            "brand": 1.0,
+            "image": 1.0,
+            "pedal_material": 0.273,
+            "pedal_type": 1.0
+          },
+          "items": 33
+        },
+        "Mike's Bikes_Protection": {
+          "fields": {
+            "age": 1.0,
+            "brand": 1.0,
+            "certification": 0.417,
+            "helmet_style": 0.431,
+            "image": 1.0,
+            "link": 0.181,
+            "prot_size": 0.958,
+            "protection_sizes": 0.958,
+            "protection_type": 0.639,
+            "protects": 1.0,
+            "rotational": 0.444,
+            "versions": 0.069,
+            "width": 0.014
+          },
+          "items": 72
+        },
+        "Mike's Bikes_Tires": {
+          "fields": {
+            "brand": 1.0,
+            "casing": 0.15,
+            "image": 1.0,
+            "tire_width": 0.65,
+            "tubeless": 0.1,
+            "wheel_size": 0.65,
+            "width": 0.05
+          },
+          "items": 20
+        },
+        "Mike's Bikes_Tools & Care": {
+          "fields": {
+            "brand": 1.0,
+            "image": 1.0
+          },
+          "items": 53
+        },
+        "Mike's Bikes_Wheels": {
+          "fields": {
+            "brand": 1.0,
+            "diameter_mm": 0.077,
+            "diameters_mm": 0.077,
+            "image": 1.0,
+            "link": 0.154,
+            "spec_conflicts": 0.077,
+            "wheel_size": 0.308
+          },
+          "items": 13
+        },
+        "Race Face_Cockpit": {
+          "fields": {
+            "brand": 1.0,
+            "image": 1.0,
+            "link": 0.1
+          },
+          "items": 10
+        },
+        "Race Face_Protection": {
+          "fields": {
+            "age": 1.0,
+            "brand": 1.0,
+            "certification": 0.333,
+            "image": 1.0,
+            "prot_size": 1.0,
+            "protection_sizes": 1.0,
+            "protection_type": 0.722,
+            "protects": 1.0
+          },
+          "items": 18
+        },
+        "Smith_Protection": {
+          "fields": {
+            "age": 1.0,
+            "brand": 1.0,
+            "certification": 0.867,
+            "helmet_style": 0.6,
+            "image": 1.0,
+            "link": 0.067,
+            "prot_size": 0.867,
+            "protection_sizes": 0.867,
+            "protection_type": 0.867,
+            "protects": 1.0,
+            "rotational": 0.8
+          },
+          "items": 15
+        },
+        "The Lost Co._Brakes": {
+          "fields": {
+            "brand": 1.0,
+            "image": 1.0,
+            "rotor_mm": 0.075
+          },
+          "items": 40
+        },
+        "The Lost Co._Cockpit": {
+          "fields": {
+            "brand": 1.0,
+            "image": 1.0,
+            "link": 0.004
+          },
+          "items": 249
+        },
+        "The Lost Co._Drivetrain": {
+          "fields": {
+            "brand": 1.0,
+            "image": 0.988,
+            "speed": 0.359,
+            "versions": 0.006
+          },
+          "items": 167
+        },
+        "The Lost Co._Forks & Shocks": {
+          "fields": {
+            "brand": 1.0,
+            "image": 1.0,
+            "link": 0.014,
+            "travel_mm": 0.085,
+            "wheel_size": 0.042,
+            "width": 0.127
+          },
+          "items": 71
+        },
+        "The Lost Co._Pedals": {
+          "fields": {
+            "brand": 1.0,
+            "image": 1.0,
+            "pedal_material": 0.053,
+            "pedal_type": 1.0
+          },
+          "items": 38
+        },
+        "The Lost Co._Tires": {
+          "fields": {
+            "brand": 1.0,
+            "casing": 0.753,
+            "image": 1.0,
+            "link": 0.009,
+            "tire_width": 0.932,
+            "tubeless": 0.032,
+            "versions": 0.009,
+            "wheel_size": 0.927,
+            "width": 0.932
+          },
+          "items": 219
+        },
+        "The Lost Co._Tools & Care": {
+          "fields": {
+            "brand": 1.0,
+            "image": 1.0,
+            "link": 0.07,
+            "width": 0.174
+          },
+          "items": 86
+        },
+        "The Lost Co._Wheels": {
+          "fields": {
+            "axle": 0.442,
+            "brand": 1.0,
+            "durometers": 0.163,
+            "image": 1.0,
+            "wheel_size": 0.977
+          },
+          "items": 43
+        },
+        "Troy Lee Designs_Protection": {
+          "fields": {
+            "age": 1.0,
+            "brand": 1.0,
+            "helmet_style": 0.034,
+            "image": 1.0,
+            "prot_size": 1.0,
+            "protection_sizes": 1.0,
+            "protection_type": 0.069,
+            "protects": 1.0,
+            "riding_type": 0.138,
+            "rotational": 0.034,
+            "versions": 0.034,
+            "width": 0.241
+          },
+          "items": 29
+        },
+        "Universal Cycles_Brakes": {
+          "fields": {
+            "brand": 0.806,
+            "image": 1.0
+          },
+          "items": 67
+        },
+        "Universal Cycles_Cockpit": {
+          "fields": {
+            "brand": 0.253,
+            "image": 1.0,
+            "versions": 0.011
+          },
+          "items": 87
+        },
+        "Universal Cycles_Drivetrain": {
+          "fields": {
+            "brand": 0.793,
+            "image": 1.0
+          },
+          "items": 217
+        },
+        "Universal Cycles_Forks & Shocks": {
+          "fields": {
+            "brand": 0.55,
+            "image": 1.0
+          },
+          "items": 60
+        },
+        "Universal Cycles_Pedals": {
+          "fields": {
+            "brand": 0.417,
+            "image": 1.0
+          },
+          "items": 36
+        },
+        "Universal Cycles_Protection": {
+          "fields": {
+            "brand": 0.568,
+            "image": 1.0
+          },
+          "items": 44
+        },
+        "Universal Cycles_Tires": {
+          "fields": {
+            "brand": 0.503,
+            "image": 1.0
+          },
+          "items": 163
+        },
+        "Universal Cycles_Wheels": {
+          "fields": {
+            "brand": 0.75,
+            "image": 1.0
+          },
+          "items": 68
+        },
+        "Zeitbike_Wheels": {
+          "fields": {
+            "axle": 0.077,
+            "brand": 1.0,
+            "image": 1.0,
+            "link": 0.038,
+            "wheel_size": 1.0
+          },
+          "items": 26
+        },
+        "evo_Bikes": {
+          "fields": {
+            "brand": 1.0,
+            "frame_material": 0.635,
+            "frame_size": 0.905,
+            "image": 1.0,
+            "link": 0.027,
+            "power": 1.0,
+            "speed": 0.23,
+            "suspension": 0.203,
+            "travel_mm": 0.203,
+            "wheel_size": 0.041,
+            "width": 0.027
+          },
+          "items": 74
+        },
+        "evo_Brakes": {
+          "fields": {
+            "brand": 1.0,
+            "image": 1.0,
+            "link": 0.048
+          },
+          "items": 62
+        },
+        "evo_Cockpit": {
+          "fields": {
+            "brand": 1.0,
+            "image": 1.0,
+            "link": 0.053,
+            "width": 0.105
+          },
+          "items": 57
+        },
+        "evo_Drivetrain": {
+          "fields": {
+            "brand": 1.0,
+            "image": 1.0,
+            "link": 0.03,
+            "speed": 0.78,
+            "versions": 0.01
+          },
+          "items": 100
+        },
+        "evo_Pedals": {
+          "fields": {
+            "brand": 1.0,
+            "image": 1.0,
+            "link": 0.113,
+            "pedal_material": 0.151,
+            "pedal_type": 1.0,
+            "versions": 0.019
+          },
+          "items": 53
+        },
+        "evo_Protection": {
+          "fields": {
+            "age": 1.0,
+            "brand": 0.979,
+            "certification": 0.054,
+            "helmet_style": 0.281,
+            "image": 1.0,
+            "link": 0.227,
+            "prot_size": 0.773,
+            "protection_sizes": 0.777,
+            "protection_type": 0.521,
+            "protects": 1.0,
+            "rotational": 0.343,
+            "versions": 0.033,
+            "width": 0.112
+          },
+          "items": 242
+        },
+        "evo_Tires": {
+          "fields": {
+            "brand": 1.0,
+            "casing": 0.16,
+            "image": 1.0,
+            "link": 0.36,
+            "tire_width": 0.7,
+            "tubeless": 0.18,
+            "versions": 0.04,
+            "wheel_size": 0.9
+          },
+          "items": 50
+        },
+        "evo_Wheels": {
+          "fields": {
+            "brand": 1.0,
+            "durometers": 0.227,
+            "image": 1.0,
+            "link": 0.136,
+            "wheel_size": 0.545
+          },
+          "items": 22
+        }
+      }
     }
   },
   "unclassified_seen": {
@@ -7668,6 +8599,7 @@
       "Endurance Road Bike",
       "Endurance Road Frameset",
       "Eyelet Bushings",
+      "Fat Bike",
       "Finishing Tape",
       "Freehubs",
       "Freewheels",
