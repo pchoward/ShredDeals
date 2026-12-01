@@ -33,6 +33,18 @@ class NewsletterPromoTests(unittest.TestCase):
                          ("https://www.jensonusa.com/", ["mtb"], "email"))
         self.assertEqual((by_store["Dan's Comp"]["sports"], by_store["Dan's Comp"]["reach"]), (["bmx"], "sale items"))
 
+    def test_each_mail_is_logged_with_what_was_read(self):
+        with self.assertLogs("promos", level="INFO") as logs:
+            promos.newsletter_promos([
+                mail("Jenson USA", "Cyber Monday: up to 40% off, no code needed.", subject="Cyber\x1b Monday is ON"),
+                mail("Dan's Comp", "Extra 15% off sale items with code CYBER15.", subject="Cyber Monday"),
+                mail("Jenson USA", "Here's 15% off.", subject="Welcome to Jenson USA"),
+            ], TODAY)
+        text = "\n".join(logs.output)
+        self.assertIn("Jenson USA: 'Cyber Monday is ON' -> no code", text)
+        self.assertIn("Dan's Comp: 'Cyber Monday' -> CYBER15", text)
+        self.assertIn("welcome mail, skipped", text)
+
     def test_sign_up_codes_and_unknown_stores_are_left_out(self):
         self.assertEqual(promos.newsletter_promos([
             mail("Jenson USA", "Join our newsletter. Get 10% off with code WELCOME10 on your first order."),
