@@ -1,19 +1,19 @@
 {
-  "checked_at": "2026-11-30T20:44:40+00:00",
+  "checked_at": "2026-12-01T06:39:44+00:00",
   "counts": {
-    "action": 0,
-    "watch": 1
+    "action": 1,
+    "watch": 0
   },
-  "date": "2026-11-30",
+  "date": "2026-12-01",
   "findings": [
     {
-      "change": "rise",
-      "count": 285,
+      "change": "drop",
+      "count": 59,
       "kind": "volume",
-      "level": "watch",
-      "median": 60,
+      "level": "action",
+      "median": 284,
       "store": "Sourceboards"
     }
   ],
-  "last_scrape": "2026-11-30T20:12:08+00:00"
+  "last_scrape": "2026-12-01T06:08:44+00:00"
 }
