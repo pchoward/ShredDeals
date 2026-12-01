@@ -75207,25 +75207,25 @@
           }
         },
         "Albe's BMX_Bikes": {
-          "count": 41,
+          "count": 39,
           "failed": false,
           "diagnostics": {
             "expected_count": 6.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 0.0,
-            "actual_count": 41,
-            "percentage_change": 583.3,
+            "actual_count": 39,
+            "percentage_change": 550.0,
             "reason": "normal_variation"
           }
         },
         "Albe's BMX_Braking": {
-          "count": 1,
+          "count": 0,
           "failed": false,
           "diagnostics": {
             "expected_count": 0.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 0.0,
-            "actual_count": 1,
+            "actual_count": 0,
             "percentage_change": null,
             "reason": "normal_variation"
           }
@@ -77068,14 +77068,14 @@
           }
         },
         "Powers BMX_Steering": {
-          "count": 11,
+          "count": 12,
           "failed": false,
           "diagnostics": {
             "expected_count": 11.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 0.0,
-            "actual_count": 11,
-            "percentage_change": 0.0,
+            "actual_count": 12,
+            "percentage_change": 9.1,
             "reason": "normal_variation"
           }
         },
@@ -77237,14 +77237,14 @@
           }
         },
         "Source BMX US_Steering": {
-          "count": 163,
+          "count": 162,
           "failed": false,
           "diagnostics": {
             "expected_count": 166.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 1.0,
-            "actual_count": 163,
-            "percentage_change": -1.8,
+            "actual_count": 162,
+            "percentage_change": -2.4,
             "reason": "normal_variation"
           }
         },
@@ -77273,14 +77273,14 @@
           }
         },
         "Source BMX US_Wheel Parts": {
-          "count": 287,
+          "count": 288,
           "failed": false,
           "diagnostics": {
             "expected_count": 288.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 0.5,
-            "actual_count": 287,
-            "percentage_change": -0.3,
+            "actual_count": 288,
+            "percentage_change": 0.0,
             "reason": "normal_variation"
           }
         },
@@ -77298,146 +77298,158 @@
         },
         "Sparky's Brands_Bikes": {
           "count": 0,
-          "failed": false,
+          "failed": true,
+          "suspect": true,
           "diagnostics": {
             "expected_count": 0.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 0.0,
             "actual_count": 0,
             "percentage_change": null,
-            "reason": "normal_variation"
+            "reason": "whole_store_empty"
           }
         },
         "Sparky's Brands_Braking": {
-          "count": 4,
-          "failed": false,
+          "count": 0,
+          "failed": true,
+          "suspect": true,
           "diagnostics": {
             "expected_count": 4.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 0.0,
-            "actual_count": 4,
-            "percentage_change": 0.0,
-            "reason": "normal_variation"
+            "actual_count": 0,
+            "percentage_change": -100.0,
+            "reason": "whole_store_empty"
           }
         },
         "Sparky's Brands_Drivetrain": {
-          "count": 15,
-          "failed": false,
+          "count": 0,
+          "failed": true,
+          "suspect": true,
           "diagnostics": {
             "expected_count": 16.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 1.0,
-            "actual_count": 15,
-            "percentage_change": -6.2,
-            "reason": "normal_variation"
+            "actual_count": 0,
+            "percentage_change": -100.0,
+            "reason": "whole_store_empty"
           }
         },
         "Sparky's Brands_Frames & Forks": {
-          "count": 9,
-          "failed": false,
+          "count": 0,
+          "failed": true,
+          "suspect": true,
           "diagnostics": {
             "expected_count": 9.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 0.0,
-            "actual_count": 9,
-            "percentage_change": 0.0,
-            "reason": "normal_variation"
+            "actual_count": 0,
+            "percentage_change": -100.0,
+            "reason": "whole_store_empty"
           }
         },
         "Sparky's Brands_Packs": {
-          "count": 2,
-          "failed": false,
+          "count": 0,
+          "failed": true,
+          "suspect": true,
           "diagnostics": {
             "expected_count": 2.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 0.0,
-            "actual_count": 2,
-            "percentage_change": 0.0,
-            "reason": "normal_variation"
+            "actual_count": 0,
+            "percentage_change": -100.0,
+            "reason": "whole_store_empty"
           }
         },
         "Sparky's Brands_Protection": {
-          "count": 31,
-          "failed": false,
+          "count": 0,
+          "failed": true,
+          "suspect": true,
           "diagnostics": {
             "expected_count": 31.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 0.0,
-            "actual_count": 31,
-            "percentage_change": 0.0,
-            "reason": "normal_variation"
+            "actual_count": 0,
+            "percentage_change": -100.0,
+            "reason": "whole_store_empty"
           }
         },
         "Sparky's Brands_Seating": {
-          "count": 9,
-          "failed": false,
+          "count": 0,
+          "failed": true,
+          "suspect": true,
           "diagnostics": {
             "expected_count": 9.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 0.0,
-            "actual_count": 9,
-            "percentage_change": 0.0,
-            "reason": "normal_variation"
+            "actual_count": 0,
+            "percentage_change": -100.0,
+            "reason": "whole_store_empty"
           }
         },
         "Sparky's Brands_Steering": {
-          "count": 20,
-          "failed": false,
+          "count": 0,
+          "failed": true,
+          "suspect": true,
           "diagnostics": {
             "expected_count": 20.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 0.0,
-            "actual_count": 20,
-            "percentage_change": 0.0,
-            "reason": "normal_variation"
+            "actual_count": 0,
+            "percentage_change": -100.0,
+            "reason": "whole_store_empty"
           }
         },
         "Sparky's Brands_Tires": {
-          "count": 11,
-          "failed": false,
+          "count": 0,
+          "failed": true,
+          "suspect": true,
           "diagnostics": {
             "expected_count": 11.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 0.0,
-            "actual_count": 11,
-            "percentage_change": 0.0,
-            "reason": "normal_variation"
+            "actual_count": 0,
+            "percentage_change": -100.0,
+            "reason": "whole_store_empty"
           }
         },
         "Sparky's Brands_Tools & Care": {
-          "count": 3,
-          "failed": false,
+          "count": 0,
+          "failed": true,
+          "suspect": true,
           "diagnostics": {
             "expected_count": 3,
             "baseline_samples": 5,
             "median_absolute_deviation": 0,
-            "actual_count": 3,
-            "percentage_change": 0.0,
-            "reason": "normal_variation"
+            "actual_count": 0,
+            "percentage_change": -100.0,
+            "reason": "whole_store_empty"
           }
         },
         "Sparky's Brands_Wheel Parts": {
-          "count": 9,
-          "failed": false,
+          "count": 0,
+          "failed": true,
+          "suspect": true,
           "diagnostics": {
             "expected_count": 10.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 0.0,
-            "actual_count": 9,
-            "percentage_change": -10.0,
-            "reason": "normal_variation"
+            "actual_count": 0,
+            "percentage_change": -100.0,
+            "reason": "whole_store_empty"
           }
         },
         "Sparky's Brands_Wheels": {
-          "count": 9,
-          "failed": false,
+          "count": 0,
+          "failed": true,
+          "suspect": true,
           "diagnostics": {
             "expected_count": 9.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 0.0,
-            "actual_count": 9,
-            "percentage_change": 0.0,
-            "reason": "normal_variation"
+            "actual_count": 0,
+            "percentage_change": -100.0,
+            "reason": "whole_store_empty"
           }
         },
         "TGM_Protection": {
@@ -77898,13 +77910,13 @@
           }
         }
       },
-      "scanned_at": "2026-12-01T10:08:49+00:00"
+      "scanned_at": "2026-12-01T23:08:53+00:00"
     }
   ],
   "baseline": {
     "Albe's BMX_Bikes": {
       "date": "2026-12-01",
-      "count": 41
+      "count": 39
     },
     "Albe's BMX_Drivetrain": {
       "date": "2026-12-01",
@@ -77960,7 +77972,7 @@
     },
     "Powers BMX_Steering": {
       "date": "2026-12-01",
-      "count": 11
+      "count": 12
     },
     "Powers BMX_Tires": {
       "date": "2026-12-01",
@@ -77992,7 +78004,7 @@
     },
     "Source BMX US_Steering": {
       "date": "2026-12-01",
-      "count": 163
+      "count": 162
     },
     "Source BMX US_Tires": {
       "date": "2026-12-01",
@@ -78000,7 +78012,7 @@
     },
     "Source BMX US_Wheel Parts": {
       "date": "2026-12-01",
-      "count": 287
+      "count": 288
     },
     "Source BMX US_Wheels": {
       "date": "2026-12-01",
@@ -78122,46 +78134,6 @@
       "date": "2026-12-01",
       "count": 16
     },
-    "Sparky's Brands_Braking": {
-      "date": "2026-12-01",
-      "count": 4
-    },
-    "Sparky's Brands_Drivetrain": {
-      "date": "2026-12-01",
-      "count": 15
-    },
-    "Sparky's Brands_Frames & Forks": {
-      "date": "2026-12-01",
-      "count": 9
-    },
-    "Sparky's Brands_Packs": {
-      "date": "2026-12-01",
-      "count": 2
-    },
-    "Sparky's Brands_Protection": {
-      "date": "2026-12-01",
-      "count": 31
-    },
-    "Sparky's Brands_Seating": {
-      "date": "2026-12-01",
-      "count": 9
-    },
-    "Sparky's Brands_Steering": {
-      "date": "2026-12-01",
-      "count": 20
-    },
-    "Sparky's Brands_Tires": {
-      "date": "2026-12-01",
-      "count": 11
-    },
-    "Sparky's Brands_Wheel Parts": {
-      "date": "2026-12-01",
-      "count": 9
-    },
-    "Sparky's Brands_Wheels": {
-      "date": "2026-12-01",
-      "count": 9
-    },
     "Kink_Drivetrain": {
       "date": "2026-12-01",
       "count": 2
@@ -78189,14 +78161,6 @@
     "Source BMX US_Tools & Care": {
       "date": "2026-12-01",
       "count": 53
-    },
-    "Sparky's Brands_Tools & Care": {
-      "date": "2026-12-01",
-      "count": 3
-    },
-    "Albe's BMX_Braking": {
-      "date": "2026-12-01",
-      "count": 1
     },
     "Albe's BMX_Frames & Forks": {
       "date": "2026-12-01",
@@ -79643,7 +79607,7 @@
       },
       {
         "date": "2026-12-01",
-        "count": 41
+        "count": 39
       }
     ],
     "Albe's BMX_Braking": [
@@ -79701,7 +79665,7 @@
       },
       {
         "date": "2026-12-01",
-        "count": 1
+        "count": 0
       }
     ],
     "Albe's BMX_Drivetrain": [
@@ -88377,7 +88341,7 @@
       },
       {
         "date": "2026-12-01",
-        "count": 11
+        "count": 12
       }
     ],
     "Powers BMX_Tires": [
@@ -89215,7 +89179,7 @@
       },
       {
         "date": "2026-12-01",
-        "count": 163
+        "count": 162
       }
     ],
     "Source BMX US_Tires": [
@@ -89357,7 +89321,7 @@
       },
       {
         "date": "2026-12-01",
-        "count": 287
+        "count": 288
       }
     ],
     "Source BMX US_Wheels": [
@@ -89420,6 +89384,10 @@
     ],
     "Sparky's Brands_Bikes": [
       {
+        "date": "2026-11-17",
+        "count": 0
+      },
+      {
         "date": "2026-11-18",
         "count": 0
       },
@@ -89469,15 +89437,15 @@
       },
       {
         "date": "2026-11-30",
-        "count": 0
-      },
-      {
-        "date": "2026-12-01",
         "count": 0
       }
     ],
     "Sparky's Brands_Braking": [
       {
+        "date": "2026-11-17",
+        "count": 4
+      },
+      {
         "date": "2026-11-18",
         "count": 4
       },
@@ -89527,15 +89495,15 @@
       },
       {
         "date": "2026-11-30",
-        "count": 4
-      },
-      {
-        "date": "2026-12-01",
         "count": 4
       }
     ],
     "Sparky's Brands_Drivetrain": [
       {
+        "date": "2026-11-17",
+        "count": 17
+      },
+      {
         "date": "2026-11-18",
         "count": 17
       },
@@ -89585,15 +89553,15 @@
       },
       {
         "date": "2026-11-30",
-        "count": 15
-      },
-      {
-        "date": "2026-12-01",
         "count": 15
       }
     ],
     "Sparky's Brands_Frames & Forks": [
       {
+        "date": "2026-11-17",
+        "count": 10
+      },
+      {
         "date": "2026-11-18",
         "count": 10
       },
@@ -89643,15 +89611,15 @@
       },
       {
         "date": "2026-11-30",
-        "count": 9
-      },
-      {
-        "date": "2026-12-01",
         "count": 9
       }
     ],
     "Sparky's Brands_Packs": [
       {
+        "date": "2026-11-17",
+        "count": 2
+      },
+      {
         "date": "2026-11-18",
         "count": 2
       },
@@ -89701,15 +89669,15 @@
       },
       {
         "date": "2026-11-30",
-        "count": 2
-      },
-      {
-        "date": "2026-12-01",
         "count": 2
       }
     ],
     "Sparky's Brands_Protection": [
       {
+        "date": "2026-11-17",
+        "count": 31
+      },
+      {
         "date": "2026-11-18",
         "count": 31
       },
@@ -89759,15 +89727,15 @@
       },
       {
         "date": "2026-11-30",
-        "count": 31
-      },
-      {
-        "date": "2026-12-01",
         "count": 31
       }
     ],
     "Sparky's Brands_Seating": [
       {
+        "date": "2026-11-17",
+        "count": 10
+      },
+      {
         "date": "2026-11-18",
         "count": 10
       },
@@ -89817,15 +89785,15 @@
       },
       {
         "date": "2026-11-30",
-        "count": 9
-      },
-      {
-        "date": "2026-12-01",
         "count": 9
       }
     ],
     "Sparky's Brands_Steering": [
       {
+        "date": "2026-11-17",
+        "count": 21
+      },
+      {
         "date": "2026-11-18",
         "count": 21
       },
@@ -89875,15 +89843,15 @@
       },
       {
         "date": "2026-11-30",
-        "count": 20
-      },
-      {
-        "date": "2026-12-01",
         "count": 20
       }
     ],
     "Sparky's Brands_Tires": [
       {
+        "date": "2026-11-17",
+        "count": 11
+      },
+      {
         "date": "2026-11-18",
         "count": 11
       },
@@ -89933,10 +89901,6 @@
       },
       {
         "date": "2026-11-30",
-        "count": 11
-      },
-      {
-        "date": "2026-12-01",
         "count": 11
       }
     ],
@@ -89960,13 +89924,13 @@
       {
         "date": "2026-11-30",
         "count": 3
-      },
-      {
-        "date": "2026-12-01",
-        "count": 3
       }
     ],
     "Sparky's Brands_Wheel Parts": [
+      {
+        "date": "2026-11-17",
+        "count": 10
+      },
       {
         "date": "2026-11-18",
         "count": 10
@@ -90017,15 +89981,15 @@
       },
       {
         "date": "2026-11-30",
-        "count": 9
-      },
-      {
-        "date": "2026-12-01",
         "count": 9
       }
     ],
     "Sparky's Brands_Wheels": [
       {
+        "date": "2026-11-17",
+        "count": 9
+      },
+      {
         "date": "2026-11-18",
         "count": 9
       },
@@ -90075,10 +90039,6 @@
       },
       {
         "date": "2026-11-30",
-        "count": 9
-      },
-      {
-        "date": "2026-12-01",
         "count": 9
       }
     ],

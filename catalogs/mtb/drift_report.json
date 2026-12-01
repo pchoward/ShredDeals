@@ -1,10 +1,27 @@
 {
-  "checked_at": "2026-12-01T10:41:21+00:00",
+  "checked_at": "2026-12-01T23:40:36+00:00",
   "counts": {
     "action": 0,
-    "watch": 0
+    "watch": 2
   },
   "date": "2026-12-01",
-  "findings": [],
-  "last_scrape": "2026-12-01T10:30:31+00:00"
+  "findings": [
+    {
+      "key": "Mike's Bikes_Brakes",
+      "kind": "held",
+      "level": "watch",
+      "reason": "partial_catalog_drop",
+      "runs": 1,
+      "store": "Mike's Bikes"
+    },
+    {
+      "key": "Mike's Bikes_Drivetrain",
+      "kind": "held",
+      "level": "watch",
+      "reason": "partial_catalog_drop",
+      "runs": 1,
+      "store": "Mike's Bikes"
+    }
+  ],
+  "last_scrape": "2026-12-01T23:29:56+00:00"
 }
