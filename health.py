@@ -64,6 +64,10 @@ ACCEPTED_DROPS = {
     # longer read; the counts fall back, so the baselines restart cleanly.
     **{f"Tactics_{part}": "2026-11-28"
        for part in ("Decks", "Wheels", "Trucks", "Bearings", "Completes", "Protection")},
+    # Owner, 2026-12-02: evo's Cyber Monday markdowns ended. Its sale feed was
+    # read in full (4,239 products both days); in-stock markdowns fell from
+    # 169 to 46, so the guard was holding ~145 ended Skate deals.
+    **{f"evo_{part}": "2026-12-02" for part in ("Decks", "Wheels", "Trucks", "Accessories", "Protection")},
 }
 # The morning scrape is daily. A page older than a day and a half is stale.
 STALE_AFTER_HOURS = 36
