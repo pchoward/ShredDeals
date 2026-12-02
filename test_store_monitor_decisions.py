@@ -131,3 +131,18 @@ class Decisions20261128Tests(unittest.TestCase):
         import sports.bmx.stores as bmx
         self.assertNotIn("Fiend", {s.store for s in bmx.BMX_BRANDS})
         self.assertNotIn("Fiend", _names(bmx.scrapers()))
+
+
+class Decisions20261202Tests(unittest.TestCase):
+    """Owner, 2026-12-02: evo's Cyber Monday markdowns ended."""
+
+    def test_evo_skate_drops_go_through(self):
+        for part, usual, now in (("Decks", 42, 5), ("Trucks", 52, 13), ("Wheels", 22, 4),
+                                 ("Accessories", 19, 4), ("Protection", 15, 6)):
+            key = f"evo_{part}"
+            self.assertEqual(health.ACCEPTED_DROPS[key], "2026-12-02")
+            runs = [{"date": f"2026-11-{day:02d}", "results": {key: {"count": usual}}} for day in range(15, 31)]
+            runs.append({"date": "2026-12-02", "results": {key: {"count": 0, "failed": True, "suspect": True}}})
+            result = health.assess_run({key: [{}] * now}, [], {"runs": runs}, "2026-12-03")[key]
+            self.assertFalse(result["failed"], key)
+            self.assertEqual(result["count"], now)
