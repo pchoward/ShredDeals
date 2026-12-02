@@ -80034,15 +80034,16 @@
           }
         },
         "Tactics_Protection": {
-          "count": 31,
-          "failed": false,
+          "count": 0,
+          "failed": true,
+          "suspect": true,
           "diagnostics": {
             "expected_count": 31,
             "baseline_samples": 3,
             "median_absolute_deviation": 0,
-            "actual_count": 31,
-            "percentage_change": 0.0,
-            "reason": "normal_variation"
+            "actual_count": 6,
+            "percentage_change": -80.6,
+            "reason": "partial_catalog_drop"
           }
         },
         "Triple 8_Bikes": {
@@ -80478,7 +80479,7 @@
           }
         }
       },
-      "scanned_at": "2026-12-02T16:59:46+00:00"
+      "scanned_at": "2026-12-02T22:17:58+00:00"
     }
   ],
   "baseline": {
@@ -80753,10 +80754,6 @@
     "Fiend_Wheel Parts": {
       "date": "2026-11-28",
       "count": 1
-    },
-    "Tactics_Protection": {
-      "date": "2026-12-02",
-      "count": 31
     },
     "Meseroll_Bikes": {
       "date": "2026-12-02",
@@ -92791,10 +92788,6 @@
       },
       {
         "date": "2026-12-01",
-        "count": 31
-      },
-      {
-        "date": "2026-12-02",
         "count": 31
       }
     ],

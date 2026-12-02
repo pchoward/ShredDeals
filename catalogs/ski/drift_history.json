@@ -7303,11 +7303,11 @@
         "Christy Sports_Skis": {
           "fields": {
             "brand": 1.0,
-            "gender": 0.523,
+            "gender": 0.53,
             "image": 1.0,
-            "waist": 0.831
+            "waist": 0.833
           },
-          "items": 65
+          "items": 66
         },
         "Gear West_Bindings": {
           "fields": {
@@ -7462,19 +7462,20 @@
         },
         "Ski Essentials_Skis": {
           "fields": {
-            "ability": 0.866,
-            "bindings": 0.654,
+            "ability": 0.859,
+            "bindings": 0.648,
             "brand": 1.0,
             "gender": 1.0,
             "image": 1.0,
             "kind": 0.906,
             "link": 0.008,
-            "rocker": 0.252,
+            "radius": 0.008,
+            "rocker": 0.258,
             "ski_type": 1.0,
             "versions": 0.008,
             "waist": 0.992
           },
-          "items": 127
+          "items": 128
         },
         "Skipro_Bindings": {
           "fields": {
@@ -7861,24 +7862,24 @@
         },
         "evo_Boots": {
           "fields": {
-            "ability": 0.088,
+            "ability": 0.087,
             "brand": 1.0,
-            "closure": 0.254,
-            "flex": 0.854,
-            "gender": 0.61,
+            "closure": 0.256,
+            "flex": 0.855,
+            "gender": 0.609,
             "image": 1.0,
-            "kind": 0.22,
-            "last": 0.4,
-            "link": 0.054,
+            "kind": 0.217,
+            "last": 0.396,
+            "link": 0.053,
             "mondo": 1.0,
             "sizes": 1.0,
-            "ski_type": 0.22,
-            "sole": 0.405,
-            "versions": 0.015,
-            "walk": 0.244,
+            "ski_type": 0.217,
+            "sole": 0.401,
+            "versions": 0.014,
+            "walk": 0.242,
             "width": 0.005
           },
-          "items": 205
+          "items": 207
         },
         "evo_Helmets": {
           "fields": {
@@ -7942,19 +7943,19 @@
         },
         "evo_Skis": {
           "fields": {
-            "ability": 0.006,
-            "bindings": 0.024,
+            "ability": 0.012,
+            "bindings": 0.023,
             "brand": 1.0,
-            "gender": 0.25,
+            "gender": 0.256,
             "image": 1.0,
             "length": 1.0,
             "lengths": 1.0,
-            "link": 0.048,
-            "rocker": 0.119,
-            "ski_type": 0.042,
-            "waist": 0.768
+            "link": 0.047,
+            "rocker": 0.116,
+            "ski_type": 0.047,
+            "waist": 0.773
           },
-          "items": 168
+          "items": 172
         }
       }
     }

@@ -1,11 +1,19 @@
 {
-  "checked_at": "2026-12-02T17:33:19+00:00",
+  "checked_at": "2026-12-02T22:50:43+00:00",
   "counts": {
     "action": 2,
-    "watch": 2
+    "watch": 4
   },
   "date": "2026-12-02",
   "findings": [
+    {
+      "key": "Fanatik_Pedals",
+      "kind": "held",
+      "level": "watch",
+      "reason": "partial_catalog_drop",
+      "runs": 1,
+      "store": "Fanatik"
+    },
     {
       "key": "Mike's Bikes_Brakes",
       "kind": "held",
@@ -20,6 +28,14 @@
       "level": "action",
       "reason": "partial_catalog_drop",
       "runs": 2,
+      "store": "Mike's Bikes"
+    },
+    {
+      "key": "Mike's Bikes_Tools & Care",
+      "kind": "held",
+      "level": "watch",
+      "reason": "partial_catalog_drop",
+      "runs": 1,
       "store": "Mike's Bikes"
     },
     {
@@ -39,5 +55,5 @@
       "store": "The Lost Co."
     }
   ],
-  "last_scrape": "2026-12-02T17:22:13+00:00"
+  "last_scrape": "2026-12-02T22:40:06+00:00"
 }

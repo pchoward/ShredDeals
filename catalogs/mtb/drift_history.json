@@ -8564,11 +8564,11 @@
           "fields": {
             "brand": 1.0,
             "image": 1.0,
-            "link": 0.033,
-            "rotor_mm": 0.187,
+            "link": 0.032,
+            "rotor_mm": 0.192,
             "width": 0.016
           },
-          "items": 123
+          "items": 125
         },
         "Bike Mart_Cockpit": {
           "fields": {
@@ -8578,7 +8578,7 @@
             "versions": 0.033,
             "width": 0.018
           },
-          "items": 275
+          "items": 276
         },
         "Bike Mart_Drivetrain": {
           "fields": {
@@ -8613,16 +8613,16 @@
         "Bike Mart_Tires": {
           "fields": {
             "brand": 1.0,
-            "casing": 0.408,
+            "casing": 0.405,
             "image": 1.0,
-            "link": 0.036,
-            "tire_width": 0.762,
-            "tubeless": 0.477,
-            "versions": 0.007,
-            "wheel_size": 0.765,
-            "width": 0.852
+            "link": 0.039,
+            "tire_width": 0.76,
+            "tubeless": 0.473,
+            "versions": 0.004,
+            "wheel_size": 0.763,
+            "width": 0.846
           },
-          "items": 277
+          "items": 279
         },
         "Bike Mart_Wheels": {
           "fields": {
@@ -8642,18 +8642,18 @@
         "Bikes Online_Bikes": {
           "fields": {
             "brand": 1.0,
-            "condition": 0.127,
-            "frame_material": 0.345,
-            "frame_size": 0.945,
+            "condition": 0.169,
+            "frame_material": 0.356,
+            "frame_size": 0.949,
             "image": 1.0,
-            "link": 0.018,
+            "link": 0.017,
             "power": 1.0,
-            "suspension": 0.018,
-            "versions": 0.018,
-            "wheel_size": 0.164,
-            "width": 0.145
+            "suspension": 0.017,
+            "versions": 0.017,
+            "wheel_size": 0.169,
+            "width": 0.153
           },
-          "items": 55
+          "items": 59
         },
         "Bikes Online_Brakes": {
           "fields": {
@@ -8782,7 +8782,7 @@
           "fields": {
             "brand": 1.0,
             "image": 1.0,
-            "link": 0.105,
+            "link": 0.098,
             "speed": 0.564,
             "width": 0.09
           },
@@ -8792,10 +8792,10 @@
           "fields": {
             "brand": 1.0,
             "image": 1.0,
-            "pedal_material": 0.564,
+            "pedal_material": 0.571,
             "pedal_type": 1.0
           },
-          "items": 55
+          "items": 56
         },
         "Cambria_Protection": {
           "fields": {
@@ -8954,18 +8954,19 @@
         },
         "Fanatik_Protection": {
           "fields": {
-            "age": 0.923,
+            "age": 0.929,
             "brand": 1.0,
-            "helmet_style": 0.308,
+            "certification": 0.071,
+            "helmet_style": 0.357,
             "image": 1.0,
-            "link": 0.154,
-            "prot_size": 0.692,
-            "protection_sizes": 0.846,
-            "protection_type": 0.462,
-            "protects": 0.923,
-            "rotational": 0.308
+            "link": 0.143,
+            "prot_size": 0.714,
+            "protection_sizes": 0.857,
+            "protection_type": 0.5,
+            "protects": 0.929,
+            "rotational": 0.286
           },
-          "items": 13
+          "items": 14
         },
         "Fanatik_Tires": {
           "fields": {
@@ -9054,18 +9055,18 @@
           "fields": {
             "age": 1.0,
             "brand": 1.0,
-            "certification": 0.406,
-            "helmet_style": 0.406,
+            "certification": 0.4,
+            "helmet_style": 0.4,
             "image": 1.0,
-            "link": 0.188,
+            "link": 0.186,
             "prot_size": 0.957,
             "protection_sizes": 0.957,
-            "protection_type": 0.623,
+            "protection_type": 0.614,
             "protects": 1.0,
-            "rotational": 0.435,
-            "versions": 0.072
+            "rotational": 0.429,
+            "versions": 0.071
           },
-          "items": 69
+          "items": 70
         },
         "Mike's Bikes_Tools & Care": {
           "fields": {
@@ -9197,18 +9198,18 @@
           "fields": {
             "age": 1.0,
             "brand": 1.0,
-            "helmet_style": 0.034,
+            "helmet_style": 0.033,
             "image": 1.0,
             "prot_size": 1.0,
             "protection_sizes": 1.0,
-            "protection_type": 0.069,
+            "protection_type": 0.1,
             "protects": 1.0,
-            "riding_type": 0.138,
-            "rotational": 0.034,
-            "versions": 0.034,
-            "width": 0.241
+            "riding_type": 0.133,
+            "rotational": 0.067,
+            "versions": 0.033,
+            "width": 0.233
           },
-          "items": 29
+          "items": 30
         },
         "Universal Cycles_Brakes": {
           "fields": {
@@ -9749,6 +9750,7 @@
       "BIKES AND FRAMES/BIKES - ELECTRIC/ELECTRIC ACTIVE/MAVARO NEO",
       "BIKES AND FRAMES/BIKES - ELECTRIC/ELECTRIC ACTIVE/MEDEO",
       "BIKES AND FRAMES/BIKES - ELECTRIC/ELECTRIC ACTIVE/TESORO E",
+      "BIKES AND FRAMES/BIKES - ELECTRIC/ELECTRIC ACTIVE/TRANSEND E",
       "BIKES AND FRAMES/BIKES - ELECTRIC/ELECTRIC ACTIVE/ULTIMATE",
       "BIKES AND FRAMES/BIKES - ELECTRIC/ELECTRIC CARGO/ABOUND LR",
       "BIKES AND FRAMES/BIKES - ELECTRIC/ELECTRIC CARGO/ABOUND SR",
@@ -9783,6 +9785,7 @@
       "BIKES AND FRAMES/BIKES - KIDS/KIDS/OFF AIR 6",
       "BIKES AND FRAMES/BIKES - KIDS/KIDS/SPROUT 16",
       "BIKES AND FRAMES/BIKES - KIDS/KIDS/SPROUT 20",
+      "BIKES AND FRAMES/BIKES - KIDS/KIDS/TALON 20",
       "BIKES AND FRAMES/BIKES - KIDS/KIDS/TRAIL 20",
       "BIKES AND FRAMES/BIKES - KIDS/KIDS/TRAIL 24",
       "BIKES AND FRAMES/BIKES - ROAD/ENDURANCE ROAD/CALEDONIA",

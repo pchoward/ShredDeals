@@ -75356,15 +75356,15 @@
           }
         },
         "Bike Mart_Brakes": {
-          "count": 113,
+          "count": 114,
           "failed": false,
           "diagnostics": {
             "expected_count": 105.5,
             "baseline_samples": 14,
             "median_absolute_deviation": 2.5,
             "rule_excluded": 6,
-            "actual_count": 113,
-            "percentage_change": 7.1,
+            "actual_count": 114,
+            "percentage_change": 8.1,
             "reason": "normal_variation"
           }
         },
@@ -75382,15 +75382,15 @@
           }
         },
         "Bike Mart_Drivetrain": {
-          "count": 166,
+          "count": 167,
           "failed": false,
           "diagnostics": {
             "expected_count": 149.5,
             "baseline_samples": 14,
             "median_absolute_deviation": 2.5,
             "rule_excluded": 4,
-            "actual_count": 166,
-            "percentage_change": 11.0,
+            "actual_count": 167,
+            "percentage_change": 11.7,
             "reason": "normal_variation"
           }
         },
@@ -75458,14 +75458,14 @@
           }
         },
         "Bike Mart_Tires": {
-          "count": 269,
+          "count": 272,
           "failed": false,
           "diagnostics": {
             "expected_count": 264.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 3.5,
-            "actual_count": 269,
-            "percentage_change": 1.9,
+            "actual_count": 272,
+            "percentage_change": 3.0,
             "reason": "normal_variation"
           }
         },
@@ -75482,27 +75482,27 @@
           }
         },
         "Bike Mart_Wheels": {
-          "count": 224,
+          "count": 223,
           "failed": false,
           "diagnostics": {
             "expected_count": 222.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 5.0,
             "rule_excluded": 1,
-            "actual_count": 224,
-            "percentage_change": 0.9,
+            "actual_count": 223,
+            "percentage_change": 0.5,
             "reason": "normal_variation"
           }
         },
         "Bikes Online_Bikes": {
-          "count": 56,
+          "count": 60,
           "failed": false,
           "diagnostics": {
             "expected_count": 59.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 2.0,
-            "actual_count": 56,
-            "percentage_change": -5.1,
+            "actual_count": 60,
+            "percentage_change": 1.7,
             "reason": "normal_variation"
           }
         },
@@ -75652,41 +75652,41 @@
           }
         },
         "Cambria_Brakes": {
-          "count": 48,
+          "count": 46,
           "failed": false,
           "diagnostics": {
             "expected_count": 54.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 2.5,
             "rule_excluded": 2,
-            "actual_count": 48,
-            "percentage_change": -11.1,
+            "actual_count": 46,
+            "percentage_change": -14.8,
             "reason": "normal_variation"
           }
         },
         "Cambria_Cockpit": {
-          "count": 181,
+          "count": 182,
           "failed": false,
           "diagnostics": {
             "expected_count": 185.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 4.5,
             "rule_excluded": 7,
-            "actual_count": 181,
-            "percentage_change": -2.2,
+            "actual_count": 182,
+            "percentage_change": -1.6,
             "reason": "normal_variation"
           }
         },
         "Cambria_Drivetrain": {
-          "count": 225,
+          "count": 224,
           "failed": false,
           "diagnostics": {
             "expected_count": 248.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 4.5,
             "rule_excluded": 40,
-            "actual_count": 225,
-            "percentage_change": -9.3,
+            "actual_count": 224,
+            "percentage_change": -9.7,
             "reason": "normal_variation"
           }
         },
@@ -75727,14 +75727,14 @@
           }
         },
         "Cambria_Pedals": {
-          "count": 53,
+          "count": 54,
           "failed": false,
           "diagnostics": {
             "expected_count": 73.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 4.0,
-            "actual_count": 53,
-            "percentage_change": -27.4,
+            "actual_count": 54,
+            "percentage_change": -26.0,
             "reason": "normal_variation"
           }
         },
@@ -75897,14 +75897,14 @@
           }
         },
         "Colorado Cyclist_Tires": {
-          "count": 525,
+          "count": 521,
           "failed": false,
           "diagnostics": {
             "expected_count": 409.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 9.5,
-            "actual_count": 525,
-            "percentage_change": 28.4,
+            "actual_count": 521,
+            "percentage_change": 27.4,
             "reason": "normal_variation"
           }
         },
@@ -76245,14 +76245,14 @@
           }
         },
         "Fanatik_Cockpit": {
-          "count": 47,
+          "count": 36,
           "failed": false,
           "diagnostics": {
             "expected_count": 53.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 0.0,
-            "actual_count": 47,
-            "percentage_change": -11.3,
+            "actual_count": 36,
+            "percentage_change": -32.1,
             "reason": "normal_variation"
           }
         },
@@ -76308,27 +76308,28 @@
           }
         },
         "Fanatik_Pedals": {
-          "count": 12,
-          "failed": false,
+          "count": 0,
+          "failed": true,
+          "suspect": true,
           "diagnostics": {
             "expected_count": 13.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 0.0,
-            "actual_count": 12,
-            "percentage_change": -7.7,
-            "reason": "normal_variation"
+            "actual_count": 6,
+            "percentage_change": -53.8,
+            "reason": "partial_catalog_drop"
           }
         },
         "Fanatik_Protection": {
-          "count": 11,
+          "count": 12,
           "failed": false,
           "diagnostics": {
             "expected_count": 12.5,
             "baseline_samples": 14,
             "median_absolute_deviation": 0.5,
             "rule_excluded": 2,
-            "actual_count": 11,
-            "percentage_change": -12.0,
+            "actual_count": 12,
+            "percentage_change": -4.0,
             "reason": "normal_variation"
           }
         },
@@ -76345,27 +76346,27 @@
           }
         },
         "Fanatik_Tools & Care": {
-          "count": 23,
+          "count": 16,
           "failed": false,
           "diagnostics": {
             "expected_count": 24.0,
             "baseline_samples": 6,
             "median_absolute_deviation": 0.0,
-            "actual_count": 23,
-            "percentage_change": -4.2,
+            "actual_count": 16,
+            "percentage_change": -33.3,
             "reason": "normal_variation"
           }
         },
         "Fanatik_Wheels": {
-          "count": 31,
+          "count": 24,
           "failed": false,
           "diagnostics": {
             "expected_count": 32.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 1.0,
             "rule_excluded": 1,
-            "actual_count": 31,
-            "percentage_change": -3.1,
+            "actual_count": 24,
+            "percentage_change": -25.0,
             "reason": "normal_variation"
           }
         },
@@ -76683,14 +76684,14 @@
           }
         },
         "Mike's Bikes_Cockpit": {
-          "count": 43,
+          "count": 36,
           "failed": false,
           "diagnostics": {
             "expected_count": 48.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 0.0,
-            "actual_count": 43,
-            "percentage_change": -10.4,
+            "actual_count": 36,
+            "percentage_change": -25.0,
             "reason": "normal_variation"
           }
         },
@@ -76745,26 +76746,26 @@
           }
         },
         "Mike's Bikes_Pedals": {
-          "count": 33,
+          "count": 28,
           "failed": false,
           "diagnostics": {
             "expected_count": 33.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 0.0,
-            "actual_count": 33,
-            "percentage_change": 0.0,
+            "actual_count": 28,
+            "percentage_change": -15.2,
             "reason": "normal_variation"
           }
         },
         "Mike's Bikes_Protection": {
-          "count": 75,
+          "count": 57,
           "failed": false,
           "diagnostics": {
             "expected_count": 62.5,
             "baseline_samples": 14,
             "median_absolute_deviation": 3.0,
-            "actual_count": 75,
-            "percentage_change": 20.0,
+            "actual_count": 57,
+            "percentage_change": -8.8,
             "reason": "normal_variation"
           }
         },
@@ -76781,15 +76782,16 @@
           }
         },
         "Mike's Bikes_Tools & Care": {
-          "count": 28,
-          "failed": false,
+          "count": 0,
+          "failed": true,
+          "suspect": true,
           "diagnostics": {
             "expected_count": 53.0,
             "baseline_samples": 6,
             "median_absolute_deviation": 0.0,
-            "actual_count": 28,
-            "percentage_change": -47.2,
-            "reason": "normal_variation"
+            "actual_count": 22,
+            "percentage_change": -58.5,
+            "reason": "partial_catalog_drop"
           }
         },
         "Mike's Bikes_Wheels": {
@@ -77186,8 +77188,8 @@
             "expected_count": 36.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 0.5,
-            "actual_count": 15,
-            "percentage_change": -58.3,
+            "actual_count": 11,
+            "percentage_change": -69.4,
             "reason": "partial_catalog_drop"
           }
         },
@@ -77204,14 +77206,14 @@
           }
         },
         "The Lost Co._Tires": {
-          "count": 214,
+          "count": 143,
           "failed": false,
           "diagnostics": {
             "expected_count": 177.5,
             "baseline_samples": 14,
             "median_absolute_deviation": 39.0,
-            "actual_count": 214,
-            "percentage_change": 20.6,
+            "actual_count": 143,
+            "percentage_change": -19.4,
             "reason": "normal_variation"
           }
         },
@@ -77337,14 +77339,14 @@
           }
         },
         "Troy Lee Designs_Protection": {
-          "count": 30,
+          "count": 31,
           "failed": false,
           "diagnostics": {
             "expected_count": 28.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 1.0,
-            "actual_count": 30,
-            "percentage_change": 7.1,
+            "actual_count": 31,
+            "percentage_change": 10.7,
             "reason": "normal_variation"
           }
         },
@@ -77966,7 +77968,7 @@
           }
         }
       },
-      "scanned_at": "2026-12-02T17:22:13+00:00"
+      "scanned_at": "2026-12-02T22:40:06+00:00"
     }
   ],
   "baseline": {
@@ -77976,7 +77978,7 @@
     },
     "Fanatik_Cockpit": {
       "date": "2026-12-02",
-      "count": 47
+      "count": 36
     },
     "Fanatik_Drivetrain": {
       "date": "2026-12-02",
@@ -77988,11 +77990,11 @@
     },
     "Fanatik_Protection": {
       "date": "2026-12-02",
-      "count": 11
+      "count": 12
     },
     "Fanatik_Wheels": {
       "date": "2026-12-02",
-      "count": 31
+      "count": 24
     },
     "Worldwide Cyclery_Bikes": {
       "date": "2026-12-02",
@@ -78012,15 +78014,15 @@
     },
     "Mike's Bikes_Cockpit": {
       "date": "2026-12-02",
-      "count": 43
+      "count": 36
     },
     "Mike's Bikes_Pedals": {
       "date": "2026-12-02",
-      "count": 33
+      "count": 28
     },
     "Mike's Bikes_Protection": {
       "date": "2026-12-02",
-      "count": 75
+      "count": 57
     },
     "Mike's Bikes_Tires": {
       "date": "2026-12-02",
@@ -78032,7 +78034,7 @@
     },
     "Bikes Online_Bikes": {
       "date": "2026-12-02",
-      "count": 56
+      "count": 60
     },
     "Bikes Online_Brakes": {
       "date": "2026-12-02",
@@ -78076,7 +78078,7 @@
     },
     "Colorado Cyclist_Tires": {
       "date": "2026-12-02",
-      "count": 525
+      "count": 521
     },
     "Cambria_Protection": {
       "date": "2026-12-02",
@@ -78140,19 +78142,19 @@
     },
     "Troy Lee Designs_Protection": {
       "date": "2026-12-02",
-      "count": 30
+      "count": 31
     },
     "Cambria_Brakes": {
       "date": "2026-12-02",
-      "count": 48
+      "count": 46
     },
     "Cambria_Cockpit": {
       "date": "2026-12-02",
-      "count": 181
+      "count": 182
     },
     "Cambria_Drivetrain": {
       "date": "2026-12-02",
-      "count": 225
+      "count": 224
     },
     "Cambria_Forks & Shocks": {
       "date": "2026-12-02",
@@ -78164,7 +78166,7 @@
     },
     "Cambria_Pedals": {
       "date": "2026-12-02",
-      "count": 53
+      "count": 54
     },
     "Cambria_Wheels": {
       "date": "2026-12-02",
@@ -78173,10 +78175,6 @@
     "Fanatik_Bikes": {
       "date": "2026-12-02",
       "count": 9
-    },
-    "Fanatik_Pedals": {
-      "date": "2026-12-02",
-      "count": 12
     },
     "Fanatik_Tires": {
       "date": "2026-12-02",
@@ -78224,11 +78222,7 @@
     },
     "Fanatik_Tools & Care": {
       "date": "2026-12-02",
-      "count": 23
-    },
-    "Mike's Bikes_Tools & Care": {
-      "date": "2026-12-02",
-      "count": 28
+      "count": 16
     },
     "Race Face_Tools & Care": {
       "date": "2026-12-02",
@@ -78320,7 +78314,7 @@
     },
     "Bike Mart_Brakes": {
       "date": "2026-12-02",
-      "count": 113
+      "count": 114
     },
     "Bike Mart_Cockpit": {
       "date": "2026-12-02",
@@ -78328,7 +78322,7 @@
     },
     "Bike Mart_Drivetrain": {
       "date": "2026-12-02",
-      "count": 166
+      "count": 167
     },
     "Bike Mart_Forks & Shocks": {
       "date": "2026-12-02",
@@ -78344,7 +78338,7 @@
     },
     "Bike Mart_Tires": {
       "date": "2026-12-02",
-      "count": 269
+      "count": 272
     },
     "Bike Mart_Tools & Care": {
       "date": "2026-12-02",
@@ -78352,7 +78346,7 @@
     },
     "Bike Mart_Wheels": {
       "date": "2026-12-02",
-      "count": 224
+      "count": 223
     },
     "EVOC_Packs": {
       "date": "2026-12-02",
@@ -78388,7 +78382,7 @@
     },
     "The Lost Co._Tires": {
       "date": "2026-12-02",
-      "count": 214
+      "count": 143
     },
     "The Lost Co._Tools & Care": {
       "date": "2026-12-02",
@@ -81397,7 +81391,7 @@
       },
       {
         "date": "2026-12-02",
-        "count": 113
+        "count": 114
       }
     ],
     "Bike Mart_Cockpit": [
@@ -81513,7 +81507,7 @@
       },
       {
         "date": "2026-12-02",
-        "count": 166
+        "count": 167
       }
     ],
     "Bike Mart_Forks & Shocks": [
@@ -81861,7 +81855,7 @@
       },
       {
         "date": "2026-12-02",
-        "count": 269
+        "count": 272
       }
     ],
     "Bike Mart_Tools & Care": [
@@ -81945,7 +81939,7 @@
       },
       {
         "date": "2026-12-02",
-        "count": 224
+        "count": 223
       }
     ],
     "Bikes Online_Bikes": [
@@ -82003,7 +81997,7 @@
       },
       {
         "date": "2026-12-02",
-        "count": 56
+        "count": 60
       }
     ],
     "Bikes Online_Brakes": [
@@ -82729,7 +82723,7 @@
       },
       {
         "date": "2026-12-02",
-        "count": 48
+        "count": 46
       }
     ],
     "Cambria_Cockpit": [
@@ -82787,7 +82781,7 @@
       },
       {
         "date": "2026-12-02",
-        "count": 181
+        "count": 182
       }
     ],
     "Cambria_Drivetrain": [
@@ -82845,7 +82839,7 @@
       },
       {
         "date": "2026-12-02",
-        "count": 225
+        "count": 224
       }
     ],
     "Cambria_Forks & Shocks": [
@@ -83077,7 +83071,7 @@
       },
       {
         "date": "2026-12-02",
-        "count": 53
+        "count": 54
       }
     ],
     "Cambria_Protection": [
@@ -83861,7 +83855,7 @@
       },
       {
         "date": "2026-12-02",
-        "count": 525
+        "count": 521
       }
     ],
     "Colorado Cyclist_Tools & Care": [
@@ -85455,7 +85449,7 @@
       },
       {
         "date": "2026-12-02",
-        "count": 47
+        "count": 36
       }
     ],
     "Fanatik_Drivetrain": [
@@ -85692,6 +85686,10 @@
     ],
     "Fanatik_Pedals": [
       {
+        "date": "2026-11-18",
+        "count": 13
+      },
+      {
         "date": "2026-11-19",
         "count": 13
       },
@@ -85741,10 +85739,6 @@
       },
       {
         "date": "2026-12-01",
-        "count": 12
-      },
-      {
-        "date": "2026-12-02",
         "count": 12
       }
     ],
@@ -85803,7 +85797,7 @@
       },
       {
         "date": "2026-12-02",
-        "count": 11
+        "count": 12
       }
     ],
     "Fanatik_Tires": [
@@ -85891,7 +85885,7 @@
       },
       {
         "date": "2026-12-02",
-        "count": 23
+        "count": 16
       }
     ],
     "Fanatik_Wheels": [
@@ -85949,7 +85943,7 @@
       },
       {
         "date": "2026-12-02",
-        "count": 31
+        "count": 24
       }
     ],
     "G-Form_Bikes": [
@@ -87459,7 +87453,7 @@
       },
       {
         "date": "2026-12-02",
-        "count": 43
+        "count": 36
       }
     ],
     "Mike's Bikes_Drivetrain": [
@@ -87749,7 +87743,7 @@
       },
       {
         "date": "2026-12-02",
-        "count": 33
+        "count": 28
       }
     ],
     "Mike's Bikes_Protection": [
@@ -87807,7 +87801,7 @@
       },
       {
         "date": "2026-12-02",
-        "count": 75
+        "count": 57
       }
     ],
     "Mike's Bikes_Tires": [
@@ -87891,10 +87885,6 @@
       },
       {
         "date": "2026-12-01",
-        "count": 28
-      },
-      {
-        "date": "2026-12-02",
         "count": 28
       }
     ],
@@ -89869,7 +89859,7 @@
       },
       {
         "date": "2026-12-02",
-        "count": 214
+        "count": 143
       }
     ],
     "The Lost Co._Tools & Care": [
@@ -90475,7 +90465,7 @@
       },
       {
         "date": "2026-12-02",
-        "count": 30
+        "count": 31
       }
     ],
     "Troy Lee Designs_Tires": [

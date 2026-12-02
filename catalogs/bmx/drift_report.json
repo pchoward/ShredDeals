@@ -1,8 +1,8 @@
 {
-  "checked_at": "2026-12-02T17:33:18+00:00",
+  "checked_at": "2026-12-02T22:50:43+00:00",
   "counts": {
     "action": 8,
-    "watch": 12
+    "watch": 13
   },
   "date": "2026-12-02",
   "findings": [
@@ -165,7 +165,15 @@
       "reason": "empty_catalog_drop",
       "runs": 2,
       "store": "Sparky's Brands"
+    },
+    {
+      "key": "Tactics_Protection",
+      "kind": "held",
+      "level": "watch",
+      "reason": "partial_catalog_drop",
+      "runs": 1,
+      "store": "Tactics"
     }
   ],
-  "last_scrape": "2026-12-02T16:59:46+00:00"
+  "last_scrape": "2026-12-02T22:17:58+00:00"
 }
