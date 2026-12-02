@@ -1,10 +1,39 @@
 {
-  "checked_at": "2026-12-01T23:40:36+00:00",
+  "checked_at": "2026-12-02T17:33:18+00:00",
   "counts": {
-    "action": 0,
-    "watch": 0
+    "action": 2,
+    "watch": 1
   },
-  "date": "2026-12-01",
-  "findings": [],
-  "last_scrape": "2026-12-01T23:20:20+00:00"
+  "date": "2026-12-02",
+  "findings": [
+    {
+      "key": "evo_Poles",
+      "kind": "held",
+      "level": "watch",
+      "reason": "partial_catalog_drop",
+      "runs": 1,
+      "store": "evo"
+    },
+    {
+      "field": "kind",
+      "items": 20,
+      "key": "evo_Bindings",
+      "kind": "fill",
+      "level": "action",
+      "median": 0.345,
+      "share": 0,
+      "store": "evo"
+    },
+    {
+      "field": "ski_type",
+      "items": 20,
+      "key": "evo_Bindings",
+      "kind": "fill",
+      "level": "action",
+      "median": 0.345,
+      "share": 0,
+      "store": "evo"
+    }
+  ],
+  "last_scrape": "2026-12-02T17:11:13+00:00"
 }

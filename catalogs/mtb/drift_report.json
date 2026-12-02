@@ -1,27 +1,43 @@
 {
-  "checked_at": "2026-12-01T23:40:36+00:00",
+  "checked_at": "2026-12-02T17:33:19+00:00",
   "counts": {
-    "action": 0,
+    "action": 2,
     "watch": 2
   },
-  "date": "2026-12-01",
+  "date": "2026-12-02",
   "findings": [
     {
       "key": "Mike's Bikes_Brakes",
       "kind": "held",
-      "level": "watch",
+      "level": "action",
       "reason": "partial_catalog_drop",
-      "runs": 1,
+      "runs": 2,
       "store": "Mike's Bikes"
     },
     {
       "key": "Mike's Bikes_Drivetrain",
       "kind": "held",
+      "level": "action",
+      "reason": "partial_catalog_drop",
+      "runs": 2,
+      "store": "Mike's Bikes"
+    },
+    {
+      "key": "The Lost Co._Pedals",
+      "kind": "held",
       "level": "watch",
       "reason": "partial_catalog_drop",
       "runs": 1,
-      "store": "Mike's Bikes"
+      "store": "The Lost Co."
+    },
+    {
+      "key": "The Lost Co._Wheels",
+      "kind": "held",
+      "level": "watch",
+      "reason": "partial_catalog_drop",
+      "runs": 1,
+      "store": "The Lost Co."
     }
   ],
-  "last_scrape": "2026-12-01T23:29:56+00:00"
+  "last_scrape": "2026-12-02T17:22:13+00:00"
 }
