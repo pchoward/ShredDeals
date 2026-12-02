@@ -34061,14 +34061,14 @@
           }
         },
         "Kinetic_Decks": {
-          "count": 4,
+          "count": 2,
           "failed": false,
           "diagnostics": {
             "expected_count": 4.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 0.0,
-            "actual_count": 4,
-            "percentage_change": 0.0,
+            "actual_count": 2,
+            "percentage_change": -50.0,
             "reason": "normal_variation"
           }
         },
@@ -34387,14 +34387,14 @@
           }
         },
         "SkateWarehouse_Decks": {
-          "count": 46,
+          "count": 45,
           "failed": false,
           "diagnostics": {
             "expected_count": 56.5,
             "baseline_samples": 14,
             "median_absolute_deviation": 8.5,
-            "actual_count": 46,
-            "percentage_change": -18.6,
+            "actual_count": 45,
+            "percentage_change": -20.4,
             "reason": "normal_variation"
           }
         },
@@ -34916,14 +34916,14 @@
           }
         },
         "Zumiez_Decks": {
-          "count": 206,
+          "count": 255,
           "failed": false,
           "diagnostics": {
             "expected_count": 308.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 19.0,
-            "actual_count": 206,
-            "percentage_change": -33.1,
+            "actual_count": 255,
+            "percentage_change": -17.2,
             "reason": "normal_variation"
           }
         },
@@ -35038,14 +35038,14 @@
           }
         },
         "evo_Packs": {
-          "count": 1,
+          "count": 0,
           "failed": false,
           "diagnostics": {
             "expected_count": 1.5,
             "baseline_samples": 6,
             "median_absolute_deviation": 0.5,
-            "actual_count": 1,
-            "percentage_change": -33.3,
+            "actual_count": 0,
+            "percentage_change": -100.0,
             "reason": "normal_variation"
           }
         },
@@ -35101,13 +35101,13 @@
           }
         }
       },
-      "scanned_at": "2026-12-02T04:23:29+00:00"
+      "scanned_at": "2026-12-02T07:13:59+00:00"
     }
   ],
   "baseline": {
     "SkateWarehouse_Decks": {
       "date": "2026-12-02",
-      "count": 46
+      "count": 45
     },
     "SkateWarehouse_Wheels": {
       "date": "2026-12-02",
@@ -35279,7 +35279,7 @@
     },
     "Zumiez_Decks": {
       "date": "2026-12-02",
-      "count": 206
+      "count": 255
     },
     "Exodus_Bearings": {
       "date": "2026-11-27",
@@ -35315,7 +35315,7 @@
     },
     "Kinetic_Decks": {
       "date": "2026-12-02",
-      "count": 4
+      "count": 2
     },
     "CCS_Decks": {
       "date": "2026-12-02",
@@ -35352,10 +35352,6 @@
     "evo_Decks": {
       "date": "2026-12-01",
       "count": 35
-    },
-    "evo_Packs": {
-      "date": "2026-12-02",
-      "count": 1
     },
     "evo_Protection": {
       "date": "2026-12-01",
@@ -37206,7 +37202,7 @@
       },
       {
         "date": "2026-12-02",
-        "count": 4
+        "count": 2
       }
     ],
     "Kinetic_Packs": [
@@ -38430,7 +38426,7 @@
       },
       {
         "date": "2026-12-02",
-        "count": 46
+        "count": 45
       }
     ],
     "SkateWarehouse_Packs": [
@@ -40766,7 +40762,7 @@
       },
       {
         "date": "2026-12-02",
-        "count": 206
+        "count": 255
       }
     ],
     "Zumiez_Packs": [
@@ -41198,7 +41194,7 @@
       },
       {
         "date": "2026-12-02",
-        "count": 1
+        "count": 0
       }
     ],
     "evo_Protection": [
