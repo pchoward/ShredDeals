@@ -1072,6 +1072,56 @@ def _send_digest(digest, env, dry_run, preview_path, when, banner):
     return True
 
 
+def _short_date(value):
+    try:
+        day = datetime.date.fromisoformat(str(value))
+    except ValueError:
+        return str(value)
+    return f"{day:%b} {day.day}"
+
+
+def admin_email(warnings):
+    """(subject, plain text) for the admin email, grouped by store, one short
+    line per category (owner, 2026-12-02: "clean them up to make more readable")."""
+    stores, other = {}, []
+    for warning in warnings:
+        if isinstance(warning, dict) and warning.get("kind") in {"incomplete", "scan_failed"}:
+            stores.setdefault(warning.get("store") or "Unknown", []).append(warning)
+        else:
+            other.append(warning)
+    names = list(stores) + [w.get("store") for w in other if isinstance(w, dict) and w.get("store")]
+    names = list(dict.fromkeys(name for name in names if name))
+    subject = "[ShredDeals ADMIN] Scraper check: " + (", ".join(names[:3]) or f"{len(warnings)} warning(s)")
+    if len(names) > 3:
+        subject += f" +{len(names) - 3} more"
+    count = len(names) or len(warnings)
+    lines = [f"ShredDeals scraper check: {count} store{'s' if count != 1 else ''} to look at", ""]
+    for store, items in stores.items():
+        failed = all(w.get("kind") == "scan_failed" for w in items)
+        days = sorted({d for w in items for d in (w.get("dates") or [])})
+        when = f" ({', '.join(_short_date(d) for d in days)})" if days else ""
+        what = "failed" if failed else "came back short"
+        noun = "category" if len(items) == 1 else "categories"
+        lines.append(f"{store}: {len(items)} {noun} {what}{when}")
+        items = sorted(items, key=lambda w: (w.get("percentage_change") or 0, w.get("part") or ""))
+        for w in items:
+            line = f"  - {w.get('part') or 'items'}: {w.get('actual_count', 0)} items"
+            if w.get("expected_count") is not None:
+                line += f", usually about {round(w['expected_count'])}"
+            if w.get("percentage_change") is not None:
+                line += f" ({w['percentage_change']:+.0f}%)"
+            if w.get("kind") == "scan_failed":
+                line += ", scrape failed"
+            lines.append(line)
+        lines.append("")
+    for warning in other:
+        lines.append(warning_text(warning) if isinstance(warning, dict) else str(warning))
+        lines.append("")
+    lines += ["The old listings stay on the site until a good scrape, so nothing is lost.",
+              "Next: open the Skate scrape log in Actions to see why, then retry the scrape if it was a one-off."]
+    return subject, "\n".join(lines)
+
+
 def send_admin_warnings(warnings, env=None, dry_run=None):
     """Deliver operations only to ADMIN_EMAIL_TO; never fall back to subscribers.
 
@@ -1097,14 +1147,11 @@ def send_admin_warnings(warnings, env=None, dry_run=None):
             logger.warning("Administrator email skipped: missing %s", ", ".join(config.missing))
             return False
         message = EmailMessage()
-        message["Subject"] = f"[ShredDeals ADMIN] {len(warnings)} scraper warning(s)"
+        subject, body = admin_email(warnings)
+        message["Subject"] = subject
         message["From"] = config.sender
         message["To"] = ", ".join(config.recipients)
-        lines = ["ShredDeals administrator scraper report", ""]
-        for warning in warnings:
-            lines.append(warning_text(warning) if isinstance(warning, dict) else str(warning))
-        lines.append("Inspect the scrape workflow logs and scrape_health.json; retry affected categories.")
-        message.set_content("\n".join(lines))
+        message.set_content(body)
         refused = _smtp_send(config, message)
         if refused:
             logger.warning("Administrator email rejected for one or more recipients")
