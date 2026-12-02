@@ -68,6 +68,14 @@ ACCEPTED_DROPS = {
     # read in full (4,239 products both days); in-stock markdowns fell from
     # 169 to 46, so the guard was holding ~145 ended Skate deals.
     **{f"evo_{part}": "2026-12-02" for part in ("Decks", "Wheels", "Trucks", "Accessories", "Protection")},
+    # Store monitor, 2026-12-02: Black Friday sales ended. Sparky's Brands'
+    # feed was read in full (346 products) with 0 markdowns left (136 the day
+    # before); Mike's Bikes' markdowns fell from ~1,150 to 783.
+    **{f"Sparky's Brands_{part}": "2026-12-03"
+       for part in ("Bikes", "Frames & Forks", "Steering", "Drivetrain", "Wheels", "Wheel Parts", "Tires",
+                    "Seating", "Braking", "Tools & Care", "Protection", "Packs")},
+    "Mike's Bikes_Brakes": "2026-12-03",
+    "Mike's Bikes_Drivetrain": "2026-12-03",
 }
 # The morning scrape is daily. A page older than a day and a half is stale.
 STALE_AFTER_HOURS = 36
@@ -566,6 +574,10 @@ def empty_store_keys(current_data, failed_keys, health):
                 got_items = True
                 break
         if got_items:
+            continue
+        # A store whose every category is a confirmed drop really has nothing
+        # on sale (Sparky's Brands after Black Friday, 2026-12-02).
+        if all(key in ACCEPTED_DROPS for key, _ in parts):
             continue
         normal = 0
         for bkey, info in baseline.items():

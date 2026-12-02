@@ -146,3 +146,30 @@ class Decisions20261202Tests(unittest.TestCase):
             result = health.assess_run({key: [{}] * now}, [], {"runs": runs}, "2026-12-03")[key]
             self.assertFalse(result["failed"], key)
             self.assertEqual(result["count"], now)
+
+
+class Decisions20261203Tests(unittest.TestCase):
+    """Store monitor, 2026-12-02: Black Friday sales ended at Sparky's Brands and Mike's Bikes."""
+
+    def test_an_emptied_store_whose_drops_are_confirmed_is_not_held(self):
+        parts = ("Bikes", "Frames & Forks", "Steering", "Drivetrain", "Wheels", "Wheel Parts", "Tires",
+                 "Seating", "Braking", "Tools & Care", "Protection", "Packs")
+        keys = [f"Sparky's Brands_{part}" for part in parts]
+        for key in keys:
+            self.assertEqual(health.ACCEPTED_DROPS[key], "2026-12-03")
+        baseline = {key: {"date": "2026-11-30", "count": 12} for key in keys}
+        empty = {key: [] for key in keys}
+        self.assertEqual(health.empty_store_keys(empty, [], {"baseline": baseline}), [])
+        # A store with an unconfirmed category is still held when it empties.
+        other = {"Other_Wheels": [], "Other_Tires": []}
+        held = {"Other_Wheels": {"date": "2026-11-30", "count": 12}}
+        self.assertEqual(sorted(health.empty_store_keys(other, [], {"baseline": held})), ["Other_Tires", "Other_Wheels"])
+
+    def test_mike_s_bikes_drops_go_through(self):
+        for key, usual, now in (("Mike's Bikes_Brakes", 67, 32), ("Mike's Bikes_Drivetrain", 86, 14)):
+            self.assertEqual(health.ACCEPTED_DROPS[key], "2026-12-03")
+            runs = [{"date": f"2026-11-{day:02d}", "results": {key: {"count": usual}}} for day in range(15, 31)]
+            runs += [{"date": f"2026-12-0{day}", "results": {key: {"count": 0, "failed": True, "suspect": True}}}
+                     for day in (1, 2)]
+            result = health.assess_run({key: [{}] * now}, [], {"runs": runs}, "2026-12-03")[key]
+            self.assertFalse(result["failed"], key)
