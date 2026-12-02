@@ -41,12 +41,12 @@ class AudienceTests(unittest.TestCase):
         for text in ('scraper warning', 'expected about', 'catalog_drop'):
             self.assertNotIn(text, deal.as_string())
         plain = admin.get_content()
-        self.assertIn('Zumiez Decks', plain)
-        self.assertIn('100', plain)
-        self.assertIn('20', plain)
-        self.assertIn('-80', plain)
+        # Grouped by store, one short line per category (owner, 2026-12-02).
+        self.assertIn('Zumiez: 1 category came back short (Oct 22)', plain)
+        self.assertIn('  - Decks: 20 items, usually about 100 (-80%)', plain)
         self.assertIn('retry', plain)
-        self.assertIn('[ShredDeals ADMIN]', admin['Subject'])
+        self.assertNotIn('missing-product tracking', plain)
+        self.assertEqual(admin['Subject'], '[ShredDeals ADMIN] Scraper check: Zumiez')
 
     def test_admin_never_falls_back_to_subscribers(self):
         with patch('notify._smtp_send') as send:

@@ -318,6 +318,15 @@ class CompletenessTests(unittest.TestCase):
                     self.assertIn(expected, text)
                 self.assertEqual(saved["baseline"][DECK]["count"], 100)
 
+    def test_a_category_no_longer_scraped_stops_warning(self):
+        # SkatePro Protection failed on 2026-11-25 and was then dropped from
+        # the scrape; its last failure kept coming back in every admin email.
+        state = self.history([100, 98, 102, 100])
+        saved = record_run(state, "2026-10-01", {DECK: self.assess(state, 20)})
+        self.assertEqual(len(broken_store_warnings(saved)), 1)
+        later = record_run(saved, "2026-10-02", {"Zumiez_Wheels": {"count": 30, "failed": False}})
+        self.assertEqual(broken_store_warnings(later), [])
+
     def walk(self, state, actuals, start=10):
         """Assess and record one run per day; return the results in order."""
         results = []
