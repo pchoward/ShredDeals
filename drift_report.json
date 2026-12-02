@@ -1,11 +1,51 @@
 {
-  "checked_at": "2026-12-01T06:39:44+00:00",
+  "checked_at": "2026-12-02T04:52:45+00:00",
   "counts": {
     "action": 1,
-    "watch": 0
+    "watch": 5
   },
-  "date": "2026-12-01",
+  "date": "2026-12-02",
   "findings": [
+    {
+      "key": "evo_Accessories",
+      "kind": "held",
+      "level": "watch",
+      "reason": "partial_catalog_drop",
+      "runs": 1,
+      "store": "evo"
+    },
+    {
+      "key": "evo_Decks",
+      "kind": "held",
+      "level": "watch",
+      "reason": "partial_catalog_drop",
+      "runs": 1,
+      "store": "evo"
+    },
+    {
+      "key": "evo_Protection",
+      "kind": "held",
+      "level": "watch",
+      "reason": "partial_catalog_drop",
+      "runs": 1,
+      "store": "evo"
+    },
+    {
+      "key": "evo_Trucks",
+      "kind": "held",
+      "level": "watch",
+      "reason": "partial_catalog_drop",
+      "runs": 1,
+      "store": "evo"
+    },
+    {
+      "key": "evo_Wheels",
+      "kind": "held",
+      "level": "watch",
+      "reason": "partial_catalog_drop",
+      "runs": 1,
+      "store": "evo"
+    },
     {
       "change": "drop",
       "count": 59,
@@ -15,5 +55,5 @@
       "store": "Sourceboards"
     }
   ],
-  "last_scrape": "2026-12-01T06:08:44+00:00"
+  "last_scrape": "2026-12-02T04:23:29+00:00"
 }
