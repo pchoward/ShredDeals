@@ -132,5 +132,46 @@ class FetchTests(unittest.TestCase):
         self.assertIsNone(promos.fetch_newsletters(self.ENV, transport=lambda *a: (500, b"{}"), now=SENT))
 
 
+
+class PromoReportTests(unittest.TestCase):
+    """"Didn't work" reports from the promo strip (owner, 2026-12-02)."""
+    ENV = FetchTests.ENV
+
+    def test_reports_are_read_with_a_signed_request(self):
+        seen = {}
+
+        def transport(method, url, headers, body):
+            seen.update(url=url)
+            return 200, json.dumps({"reports": [{"store": "NHS", "code": "SKATE20", "reporters": 1}]}).encode()
+
+        reports = promos.fetch_promo_reports(self.ENV, transport=transport, now=SENT)
+        self.assertEqual(reports[0]["code"], "SKATE20")
+        self.assertEqual(seen["url"], "https://alerts.example.test/v1/internal/promo-reports?since="
+                         f"{SENT - promos.REPORT_LOOKBACK * 86400}")
+        self.assertIsNone(promos.fetch_promo_reports({}))
+        self.assertIsNone(promos.fetch_promo_reports(self.ENV, transport=lambda *a: (500, b"{}"), now=SENT))
+
+    def test_a_reported_code_is_not_listed(self):
+        import os
+        import tempfile
+        folder = tempfile.mkdtemp()
+        mail_path = os.path.join(folder, "mail.json")
+        reports = [{"store": "NHS", "code": "take20", "reporters": 1}]
+        with unittest.mock.patch.object(promos, "fetch_newsletters", return_value=None), \
+                unittest.mock.patch.object(promos, "fetch_promo_reports", return_value=reports):
+            self.assertTrue(promos.save_newsletters(mail_path))
+        self.assertIsNone(promos.saved_newsletters(mail_path))
+        self.assertEqual(promos.saved_reports(mail_path), reports)
+        saved = promos.saved_reports
+        page = "Take 20% off sitewide with code TAKE20. Extra 15% off sale items with code OUT15."
+        with unittest.mock.patch.object(promos, "saved_reports", lambda: saved(mail_path)), \
+                unittest.mock.patch.object(promos, "saved_newsletters", lambda: None), \
+                self.assertLogs("promos", level="INFO") as logs:
+            current = promos.run({"https://nhsskatedirect.com": ("NHS", ["skate"])}, today=TODAY,
+                                 path=os.path.join(folder, "promos.json"),
+                                 fetch=lambda url: page if url.endswith("/") else "", sleep=lambda s: None)
+        self.assertEqual([p["code"] for p in current], ["OUT15"])
+        self.assertIn("NHS TAKE20 reported as not working", "\n".join(logs.output))
+
 if __name__ == "__main__":
     unittest.main()

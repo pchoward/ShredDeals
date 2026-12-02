@@ -614,3 +614,33 @@ Brand stays first, as it is today. Open/closed state and counts are unchanged.
 - **Screenshots:** the header at 320, 390 and desktop, with five tabs.
 - **Tabs:** each tab opens its sport.
 - **Checks:** all browser checks green.
+
+## 33. "Didn't work?" on promo codes (owner, 2026-12-02)
+**Why:** the owner tried two NHS codes on the strip and both were refused at checkout ("we dont want to keep sending bad codes and having me manually test them"). Visitors can now tell us. Claude's PR adds the Worker endpoint and makes the promo check stop listing a reported code at its next run.
+
+**API** (on the alerts Worker, the same base as email alerts: `ALERTS_UI_CONFIG["apiBase"]` in `page.py`):
+- `POST {apiBase}/v1/promo-report`, JSON `{"store": "<store>", "code": "<code>"}`. Take both from the offer's `data-promo-id` (a JSON `[store, code]`), exactly as written.
+- Replies:
+  - `202 {"ok": true}`: thanks.
+  - `400`: bad code.
+  - `403`: wrong origin; only `https://shreddeals.com` is allowed.
+  - `429`: 20 reports a day per visitor.
+  - `503`: reports are off.
+- No cookies and no personal data. The Worker keeps an HMAC of the IP, never the IP.
+
+**Wanted:**
+- **Button:** a small "Didn't work?" text button on each offer that has a code. Not on "No code" offers. Put it in the ⓘ details popover, or next to the code if it fits on a phone.
+- **After a tap:**
+  - Show "Thanks, we'll stop showing it" in `#promoStatus`, the existing live region.
+  - Hide that offer for this visitor, the same way × hides it: add it to the existing dismissed set and key, so nothing new needs storing.
+  - On a network error or a non-202 reply, still hide it. Say "Thanks" without promising anything.
+- **One tap per code per visitor:** the hide already covers that.
+- **When `apiBase` is empty:** hide the button entirely.
+
+**Keep:** URL parameters, `localStorage` keys (reuse the promo dismiss key; no new key) and the saved-view format. The strip's layout and the × button stay as they are.
+
+**Tests** (in the `ci/` pattern):
+- **Report:** a mocked `fetch` gets one POST with the offer's store and code. The offer hides, and the status text shows.
+- **No code:** "No code" offers have no button.
+- **Off:** with an empty `apiBase` there's no button.
+- **Phone:** works at 390 px; the strip doesn't grow taller than today.

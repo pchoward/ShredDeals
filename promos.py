@@ -557,6 +557,39 @@ def fetch_newsletters(env=None, transport=None, now=None):
     return [entry for entry in mail or [] if isinstance(entry, dict)]
 
 
+# "Didn't work" reports from the promo strip (owner, 2026-12-02): a visitor
+# says the store refused a code at checkout. The Worker keeps them 60 days;
+# a code reported in that time isn't listed (logged in the Actions run).
+REPORT_LOOKBACK = 60  # days
+
+
+def fetch_promo_reports(env=None, transport=None, now=None):
+    """[{"store", "code", "reporters", "last_at"}] from the Worker, or None."""
+    env = _os.environ if env is None else env
+    api_url = str(env.get("ALERTS_API_URL") or "").strip().rstrip("/")
+    secret = str(env.get("ALERTS_HMAC_SECRET") or "").strip()
+    if not api_url.startswith("https://") or len(secret) < 32:
+        return None
+    import types
+    import alerts_delivery
+    now = int(now if now is not None else time.time())
+    config = types.SimpleNamespace(api_url=api_url, secret=secret)
+    try:
+        data = alerts_delivery._call(config, "GET", f"/v1/internal/promo-reports?since={now - REPORT_LOOKBACK * 86400}",
+                                     transport=transport, now=now)
+    except Exception as exc:
+        logger.warning("Promo reports not read (%s)", exc)
+        return None
+    reports = data.get("reports") if isinstance(data, dict) else None
+    return [entry for entry in reports or [] if isinstance(entry, dict)]
+
+
+def _reported(promo, reports):
+    return any(report.get("store") == promo.get("store") and
+               str(report.get("code") or "").upper() == str(promo.get("code") or "").upper()
+               for report in reports or [])
+
+
 # A welcome mail's code is a sign-up code, not a sale ("Welcome to
 # Competitive Cyclist. Use This Coupon On Your Next Purchase"; Jenson's
 # "Welcome... Here's 15% off one full-priced item", 2026-11-28).
@@ -659,6 +692,10 @@ def run(stores=None, today=None, path=PATH, fetch=None, sleep=time.sleep):
             logger.info("Newsletters: %s mails, %s current offers", len(mail), len(mailed))
             found.extend(mailed)
         current = merge(previous, found, read, today)
+        reports = saved_reports() or []
+        for promo in [p for p in current if p.get("code") and _reported(p, reports)]:
+            logger.info("Promo reports: %s %s reported as not working; not listed", promo["store"], promo["code"])
+            current.remove(promo)
         with open(path, "w", encoding="utf-8") as handle:
             json.dump({"updated": today.isoformat(), "promos": current}, handle, indent=1, ensure_ascii=False)
             handle.write("\n")
@@ -727,11 +764,20 @@ def save_newsletters(path=MAIL_FILE, env=None):
     """The newsletter job: fetch stored mail and write it for the promo job.
     Reads no store pages. Writes nothing when not set up."""
     mail = fetch_newsletters(env)
-    if mail is None:
+    reports = fetch_promo_reports(env)
+    if mail is None and reports is None:
         return False
+    saved = {}
+    if mail is not None:
+        saved["newsletters"] = mail
+    if reports is not None:
+        saved["promo_reports"] = reports
     with open(path, "w", encoding="utf-8") as handle:
-        json.dump({"newsletters": mail}, handle)
-    logger.info("Newsletters: %s mails saved for the promo check", len(mail))
+        json.dump(saved, handle)
+    if mail is not None:
+        logger.info("Newsletters: %s mails saved for the promo check", len(mail))
+    if reports is not None:
+        logger.info("Promo reports: %s codes reported in the last %s days", len(reports), REPORT_LOOKBACK)
     return True
 
 
@@ -742,7 +788,21 @@ def saved_newsletters(path=MAIL_FILE):
             mail = json.load(handle).get("newsletters")
     except (OSError, ValueError, AttributeError):
         return None
+    if mail is None:
+        return None
     return [entry for entry in mail or [] if isinstance(entry, dict)]
+
+
+def saved_reports(path=MAIL_FILE):
+    """"Didn't work" reports the newsletter job saved, or None."""
+    try:
+        with open(path, encoding="utf-8") as handle:
+            reports = json.load(handle).get("promo_reports")
+    except (OSError, ValueError, AttributeError):
+        return None
+    if reports is None:
+        return None
+    return [entry for entry in reports if isinstance(entry, dict)]
 
 
 if __name__ == "__main__":

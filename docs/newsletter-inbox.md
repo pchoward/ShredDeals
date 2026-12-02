@@ -62,3 +62,9 @@ the owner's OK for the subscription.
 The promo check's log says "Newsletters: N mails, M current offers". The
 store monitor lists new email offers on the "Store monitor" issue for the
 first weeks, so wrong matches can be tuned.
+
+## "Didn't work" reports (2026-12-02)
+- **From the page:** the promo strip's "Didn't work?" button (Codex task 33) posts `{store, code}` to the Worker's `POST /v1/promo-report`. Only shreddeals.com may post, with a limit of 20 reports a day per visitor. The visitor is kept as an HMAC of the IP, never the IP.
+- **In the promo check:** the newsletter job also reads the signed `GET /v1/internal/promo-reports` and hands the counts to the promo job. A code reported in the last 60 days isn't listed, and the Actions log names each one ("reported as not working").
+- **Deploy:** needs migration `0003_promo_reports.sql`. Run "Alerts - Deploy Worker" with dry run off.
+
