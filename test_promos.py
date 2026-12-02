@@ -226,6 +226,18 @@ class ScanTests(unittest.TestCase):
         self.assertEqual(result[1]["first_seen"], "2026-11-18")
         self.assertEqual(result[1]["last_seen"], "2026-11-19")
 
+    def test_codes_the_store_refused_are_never_listed(self):
+        # Owner, 2026-12-02: NHS refused HOTHEADS at checkout.
+        bad = {"store": "NHS", "code": "HOTHEADS", "percent": 50, "ends": "", "sports": ["skate"],
+               "first_seen": "2026-11-30", "last_seen": "2026-12-01"}
+        good = dict(bad, code="OUT15", percent=15)
+        self.assertEqual([p["code"] for p in promos.merge([bad], [bad, good], {"NHS"}, TODAY)], ["OUT15"])
+        self.assertEqual(promos.merge([bad], [], set(), TODAY), [])
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "promos.json"
+            path.write_text(json.dumps({"promos": [bad, good]}))
+            self.assertEqual([p["code"] for p in promos.for_sport("skate", path=str(path))], ["OUT15"])
+
     def test_run_writes_file_with_sports(self):
         with tempfile.TemporaryDirectory() as folder:
             path = str(Path(folder) / "promos.json")
