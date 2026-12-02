@@ -1,59 +1,43 @@
 {
-  "checked_at": "2026-12-02T07:44:26+00:00",
+  "checked_at": "2026-12-02T22:17:15+00:00",
   "counts": {
-    "action": 1,
-    "watch": 5
+    "action": 2,
+    "watch": 2
   },
   "date": "2026-12-02",
   "findings": [
     {
-      "key": "evo_Accessories",
+      "key": "Tactics_Protection",
       "kind": "held",
       "level": "watch",
       "reason": "partial_catalog_drop",
       "runs": 1,
-      "store": "evo"
+      "store": "Tactics"
     },
     {
-      "key": "evo_Decks",
+      "key": "Tactics_Trucks",
       "kind": "held",
       "level": "watch",
       "reason": "partial_catalog_drop",
       "runs": 1,
-      "store": "evo"
-    },
-    {
-      "key": "evo_Protection",
-      "kind": "held",
-      "level": "watch",
-      "reason": "partial_catalog_drop",
-      "runs": 1,
-      "store": "evo"
-    },
-    {
-      "key": "evo_Trucks",
-      "kind": "held",
-      "level": "watch",
-      "reason": "partial_catalog_drop",
-      "runs": 1,
-      "store": "evo"
-    },
-    {
-      "key": "evo_Wheels",
-      "kind": "held",
-      "level": "watch",
-      "reason": "partial_catalog_drop",
-      "runs": 1,
-      "store": "evo"
+      "store": "Tactics"
     },
     {
       "change": "drop",
-      "count": 59,
+      "count": 58,
       "kind": "volume",
       "level": "action",
       "median": 284,
       "store": "Sourceboards"
+    },
+    {
+      "change": "drop",
+      "count": 38,
+      "kind": "volume",
+      "level": "action",
+      "median": 161.5,
+      "store": "evo"
     }
   ],
-  "last_scrape": "2026-12-02T07:13:59+00:00"
+  "last_scrape": "2026-12-02T21:46:19+00:00"
 }
