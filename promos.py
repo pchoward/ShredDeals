@@ -477,6 +477,22 @@ def stores_of(scrapers):
     return stores
 
 
+# Codes the owner tried and the store refused ((store, code) -> date): a
+# store can leave an ended code on its pages. They are not listed again,
+# wherever they're read from; take an entry out if the store brings it back.
+REJECTED_CODES = {
+    # Owner, 2026-12-02: "Enter a valid discount code" at NHS checkout.
+    ("NHS", "HOTHEADS"): "2026-12-02",
+    # Owner, 2026-12-02: worked over the Black Friday weekend, refused now,
+    # though NHS's pages still show it.
+    ("NHS", "SKATE20"): "2026-12-02",
+}
+
+
+def _rejected(promo):
+    return (promo.get("store"), str(promo.get("code") or "").upper()) in REJECTED_CODES
+
+
 def merge(previous, found, read, today):
     """Today's promo list from the last one and this run's reads.
 
@@ -485,12 +501,14 @@ def merge(previous, found, read, today):
     earlier = {(p.get("store"), p.get("code")): p for p in (previous or []) if isinstance(p, dict)}
     result = {}
     for promo in found:
+        if _rejected(promo):
+            continue
         key = (promo["store"], promo["code"])
         first = (earlier.get(key) or {}).get("first_seen") or today_s
         result[key] = dict(promo, first_seen=first, last_seen=today_s)
     oldest = (today - datetime.timedelta(days=KEEP_DAYS)).isoformat()
     for key, promo in earlier.items():
-        if key in result or key[0] in read:
+        if key in result or key[0] in read or _rejected(promo):
             continue
         if (promo.get("last_seen") or "") >= oldest:
             result[key] = promo
@@ -588,7 +606,7 @@ def load(path=PATH):
     try:
         with open(path, encoding="utf-8") as handle:
             data = json.load(handle)
-        return list(data.get("promos") or [])
+        return [promo for promo in data.get("promos") or [] if not (isinstance(promo, dict) and _rejected(promo))]
     except (OSError, ValueError, AttributeError):
         return []
 
