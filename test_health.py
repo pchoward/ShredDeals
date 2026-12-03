@@ -326,6 +326,17 @@ class CompletenessTests(unittest.TestCase):
         self.assertEqual(len(broken_store_warnings(saved)), 1)
         later = record_run(saved, "2026-10-02", {"Zumiez_Wheels": {"count": 30, "failed": False}})
         self.assertEqual(broken_store_warnings(later), [])
+        # The two-run warning too (the admin email of 2026-12-03 still named
+        # SkatePro Protection's failures of 2026-11-24 and 11-25).
+        gone = {"runs": [{"date": "2026-11-17", "results": {"SkatePro_Protection": {"count": 2}}},
+                         {"date": "2026-11-24", "results": {"SkatePro_Protection": {"count": 0, "failed": True}}},
+                         {"date": "2026-11-25", "results": {"SkatePro_Protection": {"count": 0, "failed": True}}},
+                         {"date": "2026-12-02", "results": {"Zumiez_Wheels": {"count": 30}}}],
+                "baseline": {"SkatePro_Protection": {"date": "2026-11-17", "count": 2}}}
+        self.assertEqual(broken_store_warnings(gone), [])
+        gone["runs"][-1]["date"] = "2026-11-25"
+        gone["runs"][-1]["results"]["SkatePro_Protection"] = {"count": 0, "failed": True}
+        self.assertEqual(len(broken_store_warnings(gone)), 1)
 
     def walk(self, state, actuals, start=10):
         """Assess and record one run per day; return the results in order."""

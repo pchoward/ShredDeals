@@ -371,9 +371,11 @@ def broken_store_warnings(state):
             if isinstance(results, dict) and key in results and isinstance(results[key], dict):
                 series.append((run["date"], results[key]))
         # A category no longer scraped (SkatePro Protection after 2026-11-25)
-        # kept repeating its last failure in every admin email: only the latest
-        # run's results raise an immediate warning.
-        if series and series[-1][0] == runs[-1]["date"]:
+        # kept repeating its last failure in every admin email: only a key in
+        # the latest run raises a warning, immediate or two-run.
+        if not series or series[-1][0] != runs[-1]["date"]:
+            continue
+        if series:
             immediate = _completeness_warning(key, series[-1][0], series[-1][1])
             if immediate:
                 warnings.append(immediate)
