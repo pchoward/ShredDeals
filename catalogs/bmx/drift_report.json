@@ -1,179 +1,133 @@
 {
-  "checked_at": "2026-12-02T22:50:43+00:00",
+  "checked_at": "2026-12-03T21:46:55+00:00",
   "counts": {
-    "action": 8,
-    "watch": 13
+    "action": 14,
+    "watch": 1
   },
-  "date": "2026-12-02",
+  "date": "2026-12-03",
   "findings": [
     {
       "key": "Source BMX US_Bikes",
       "kind": "held",
-      "level": "watch",
+      "level": "action",
       "reason": "empty_catalog_drop",
-      "runs": 1,
+      "runs": 2,
       "store": "Source BMX US"
     },
     {
       "key": "Source BMX US_Braking",
       "kind": "held",
-      "level": "watch",
+      "level": "action",
       "reason": "partial_catalog_drop",
-      "runs": 1,
+      "runs": 2,
       "store": "Source BMX US"
     },
     {
       "key": "Source BMX US_Drivetrain",
       "kind": "held",
-      "level": "watch",
+      "level": "action",
       "reason": "partial_catalog_drop",
-      "runs": 1,
+      "runs": 2,
       "store": "Source BMX US"
     },
     {
       "key": "Source BMX US_Frames & Forks",
       "kind": "held",
-      "level": "watch",
+      "level": "action",
       "reason": "partial_catalog_drop",
-      "runs": 1,
+      "runs": 2,
       "store": "Source BMX US"
     },
     {
       "key": "Source BMX US_Packs",
       "kind": "held",
-      "level": "watch",
+      "level": "action",
       "reason": "partial_catalog_drop",
-      "runs": 1,
+      "runs": 2,
       "store": "Source BMX US"
     },
     {
       "key": "Source BMX US_Protection",
       "kind": "held",
-      "level": "watch",
+      "level": "action",
       "reason": "partial_catalog_drop",
-      "runs": 1,
+      "runs": 2,
       "store": "Source BMX US"
     },
     {
       "key": "Source BMX US_Seating",
       "kind": "held",
-      "level": "watch",
+      "level": "action",
       "reason": "partial_catalog_drop",
-      "runs": 1,
+      "runs": 2,
       "store": "Source BMX US"
     },
     {
       "key": "Source BMX US_Steering",
       "kind": "held",
-      "level": "watch",
+      "level": "action",
       "reason": "partial_catalog_drop",
-      "runs": 1,
+      "runs": 2,
       "store": "Source BMX US"
     },
     {
       "key": "Source BMX US_Tires",
       "kind": "held",
-      "level": "watch",
+      "level": "action",
       "reason": "partial_catalog_drop",
-      "runs": 1,
+      "runs": 2,
       "store": "Source BMX US"
     },
     {
       "key": "Source BMX US_Tools & Care",
       "kind": "held",
-      "level": "watch",
+      "level": "action",
       "reason": "partial_catalog_drop",
-      "runs": 1,
+      "runs": 2,
       "store": "Source BMX US"
     },
     {
       "key": "Source BMX US_Wheel Parts",
       "kind": "held",
-      "level": "watch",
+      "level": "action",
       "reason": "partial_catalog_drop",
-      "runs": 1,
+      "runs": 2,
       "store": "Source BMX US"
     },
     {
       "key": "Source BMX US_Wheels",
       "kind": "held",
-      "level": "watch",
+      "level": "action",
       "reason": "partial_catalog_drop",
-      "runs": 1,
+      "runs": 2,
       "store": "Source BMX US"
-    },
-    {
-      "key": "Sparky's Brands_Drivetrain",
-      "kind": "held",
-      "level": "action",
-      "reason": "empty_catalog_drop",
-      "runs": 2,
-      "store": "Sparky's Brands"
-    },
-    {
-      "key": "Sparky's Brands_Frames & Forks",
-      "kind": "held",
-      "level": "action",
-      "reason": "empty_catalog_drop",
-      "runs": 2,
-      "store": "Sparky's Brands"
-    },
-    {
-      "key": "Sparky's Brands_Protection",
-      "kind": "held",
-      "level": "action",
-      "reason": "empty_catalog_drop",
-      "runs": 2,
-      "store": "Sparky's Brands"
-    },
-    {
-      "key": "Sparky's Brands_Seating",
-      "kind": "held",
-      "level": "action",
-      "reason": "empty_catalog_drop",
-      "runs": 2,
-      "store": "Sparky's Brands"
-    },
-    {
-      "key": "Sparky's Brands_Steering",
-      "kind": "held",
-      "level": "action",
-      "reason": "empty_catalog_drop",
-      "runs": 2,
-      "store": "Sparky's Brands"
-    },
-    {
-      "key": "Sparky's Brands_Tires",
-      "kind": "held",
-      "level": "action",
-      "reason": "empty_catalog_drop",
-      "runs": 2,
-      "store": "Sparky's Brands"
-    },
-    {
-      "key": "Sparky's Brands_Wheel Parts",
-      "kind": "held",
-      "level": "action",
-      "reason": "empty_catalog_drop",
-      "runs": 2,
-      "store": "Sparky's Brands"
-    },
-    {
-      "key": "Sparky's Brands_Wheels",
-      "kind": "held",
-      "level": "action",
-      "reason": "empty_catalog_drop",
-      "runs": 2,
-      "store": "Sparky's Brands"
     },
     {
       "key": "Tactics_Protection",
       "kind": "held",
-      "level": "watch",
+      "level": "action",
       "reason": "partial_catalog_drop",
-      "runs": 1,
+      "runs": 2,
       "store": "Tactics"
+    },
+    {
+      "change": "drop",
+      "count": 0,
+      "kind": "volume",
+      "level": "action",
+      "median": 122.0,
+      "store": "Sparky's Brands"
+    },
+    {
+      "field": "top_tube",
+      "items": 21,
+      "key": "Albe's BMX_Bikes",
+      "kind": "fill",
+      "level": "watch",
+      "median": 0.513,
+      "share": 0.238,
+      "store": "Albe's BMX"
     }
   ],
-  "last_scrape": "2026-12-02T22:17:58+00:00"
+  "last_scrape": "2026-12-03T21:08:31+00:00"
 }
