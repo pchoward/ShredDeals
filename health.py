@@ -76,6 +76,19 @@ ACCEPTED_DROPS = {
                     "Seating", "Braking", "Tools & Care", "Protection", "Packs")},
     "Mike's Bikes_Brakes": "2026-12-03",
     "Mike's Bikes_Drivetrain": "2026-12-03",
+    # Store monitor, 2026-12-03: more Black Friday sales ended, each read in
+    # full and steady over two or three runs. Source BMX US: 2,680 products,
+    # markdowns 1,308 -> 331. Tactics trucks: 3 sale pages -> 1 (116 -> 7).
+    **{f"Source BMX US_{part}": "2026-12-04"
+       for part in ("Bikes", "Frames & Forks", "Steering", "Drivetrain", "Wheels", "Wheel Parts", "Tires",
+                    "Seating", "Braking", "Tools & Care", "Protection", "Packs")},
+    "Tactics_Trucks": "2026-12-04",
+    "Tactics_Protection": "2026-12-04",
+    "evo_Poles": "2026-12-04",
+    "Fanatik_Pedals": "2026-12-04",
+    "Mike's Bikes_Tools & Care": "2026-12-04",
+    "The Lost Co._Pedals": "2026-12-04",
+    "The Lost Co._Wheels": "2026-12-04",
 }
 # The morning scrape is daily. A page older than a day and a half is stale.
 STALE_AFTER_HOURS = 36

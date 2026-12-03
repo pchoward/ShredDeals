@@ -173,3 +173,19 @@ class Decisions20261203Tests(unittest.TestCase):
                      for day in (1, 2)]
             result = health.assess_run({key: [{}] * now}, [], {"runs": runs}, "2026-12-03")[key]
             self.assertFalse(result["failed"], key)
+
+
+class Decisions20261204Tests(unittest.TestCase):
+    """Store monitor, 2026-12-03: more Black Friday sales ended."""
+
+    def test_these_drops_go_through(self):
+        keys = {"Source BMX US_Wheel Parts": (288, 71), "Tactics_Trucks": (116, 7), "Tactics_Protection": (35, 8),
+                "evo_Poles": (27, 12), "Fanatik_Pedals": (13, 6), "Mike's Bikes_Tools & Care": (53, 22),
+                "The Lost Co._Pedals": (36, 2), "The Lost Co._Wheels": (44, 13)}
+        for key, (usual, now) in keys.items():
+            self.assertEqual(health.ACCEPTED_DROPS[key], "2026-12-04")
+            runs = [{"date": f"2026-11-{day:02d}", "results": {key: {"count": usual}}} for day in range(15, 31)]
+            runs += [{"date": f"2026-12-0{day}", "results": {key: {"count": 0, "failed": True, "suspect": True}}}
+                     for day in (2, 3)]
+            result = health.assess_run({key: [{}] * now}, [], {"runs": runs}, "2026-12-04")[key]
+            self.assertFalse(result["failed"], key)
