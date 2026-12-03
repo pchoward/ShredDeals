@@ -269,35 +269,125 @@
         }
       },
       "scanned_at": "2026-12-02T11:50:51+00:00"
+    },
+    {
+      "date": "2026-12-03",
+      "results": {
+        "Aspen Ski and Board_Apparel": {
+          "count": 224,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 255,
+            "baseline_samples": 3,
+            "median_absolute_deviation": 3,
+            "actual_count": 224,
+            "percentage_change": -12.2,
+            "reason": "normal_variation"
+          }
+        },
+        "Exodus_Apparel": {
+          "count": 268,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 270,
+            "baseline_samples": 3,
+            "median_absolute_deviation": 2,
+            "actual_count": 268,
+            "percentage_change": -0.7,
+            "reason": "normal_variation"
+          }
+        },
+        "Skipro_Apparel": {
+          "count": 500,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 503,
+            "baseline_samples": 3,
+            "median_absolute_deviation": 3,
+            "actual_count": 500,
+            "percentage_change": -0.6,
+            "reason": "normal_variation"
+          }
+        },
+        "Tactics_Apparel": {
+          "count": 285,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 298,
+            "baseline_samples": 3,
+            "median_absolute_deviation": 11,
+            "actual_count": 285,
+            "percentage_change": -4.4,
+            "reason": "normal_variation"
+          }
+        },
+        "The Pro Ski and Ride_Apparel": {
+          "count": 19,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 19,
+            "baseline_samples": 3,
+            "median_absolute_deviation": 0,
+            "actual_count": 19,
+            "percentage_change": 0.0,
+            "reason": "normal_variation"
+          }
+        },
+        "Utah Ski_Apparel": {
+          "count": 288,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 417,
+            "baseline_samples": 3,
+            "median_absolute_deviation": 4,
+            "actual_count": 288,
+            "percentage_change": -30.9,
+            "reason": "normal_variation"
+          }
+        },
+        "Willis Ski and Board_Apparel": {
+          "count": 367,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 370,
+            "baseline_samples": 3,
+            "median_absolute_deviation": 1,
+            "actual_count": 367,
+            "percentage_change": -0.8,
+            "reason": "normal_variation"
+          }
+        }
+      },
+      "scanned_at": "2026-12-03T15:55:14+00:00"
     }
   ],
   "baseline": {
     "Aspen Ski and Board_Apparel": {
-      "date": "2026-12-02",
-      "count": 228
+      "date": "2026-12-03",
+      "count": 224
     },
     "Exodus_Apparel": {
-      "date": "2026-12-02",
+      "date": "2026-12-03",
       "count": 268
     },
     "Skipro_Apparel": {
-      "date": "2026-12-02",
+      "date": "2026-12-03",
       "count": 500
     },
     "Tactics_Apparel": {
-      "date": "2026-12-02",
-      "count": 287
+      "date": "2026-12-03",
+      "count": 285
     },
     "The Pro Ski and Ride_Apparel": {
-      "date": "2026-12-02",
+      "date": "2026-12-03",
       "count": 19
     },
     "Utah Ski_Apparel": {
-      "date": "2026-12-02",
+      "date": "2026-12-03",
       "count": 288
     },
     "Willis Ski and Board_Apparel": {
-      "date": "2026-12-02",
+      "date": "2026-12-03",
       "count": 367
     }
   },
@@ -314,6 +404,10 @@
       {
         "date": "2026-12-02",
         "count": 228
+      },
+      {
+        "date": "2026-12-03",
+        "count": 224
       }
     ],
     "Exodus_Apparel": [
@@ -327,6 +421,10 @@
       },
       {
         "date": "2026-12-02",
+        "count": 268
+      },
+      {
+        "date": "2026-12-03",
         "count": 268
       }
     ],
@@ -342,6 +440,10 @@
       {
         "date": "2026-12-02",
         "count": 500
+      },
+      {
+        "date": "2026-12-03",
+        "count": 500
       }
     ],
     "Tactics_Apparel": [
@@ -356,6 +458,10 @@
       {
         "date": "2026-12-02",
         "count": 287
+      },
+      {
+        "date": "2026-12-03",
+        "count": 285
       }
     ],
     "The Pro Ski and Ride_Apparel": [
@@ -369,6 +475,10 @@
       },
       {
         "date": "2026-12-02",
+        "count": 19
+      },
+      {
+        "date": "2026-12-03",
         "count": 19
       }
     ],
@@ -384,6 +494,10 @@
       {
         "date": "2026-12-02",
         "count": 288
+      },
+      {
+        "date": "2026-12-03",
+        "count": 288
       }
     ],
     "Willis Ski and Board_Apparel": [
@@ -397,6 +511,10 @@
       },
       {
         "date": "2026-12-02",
+        "count": 367
+      },
+      {
+        "date": "2026-12-03",
         "count": 367
       }
     ]
