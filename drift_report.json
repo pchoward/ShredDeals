@@ -1,25 +1,25 @@
 {
-  "checked_at": "2026-12-02T22:17:15+00:00",
+  "checked_at": "2026-12-03T09:27:42+00:00",
   "counts": {
-    "action": 2,
-    "watch": 2
+    "action": 4,
+    "watch": 0
   },
-  "date": "2026-12-02",
+  "date": "2026-12-03",
   "findings": [
     {
       "key": "Tactics_Protection",
       "kind": "held",
-      "level": "watch",
+      "level": "action",
       "reason": "partial_catalog_drop",
-      "runs": 1,
+      "runs": 2,
       "store": "Tactics"
     },
     {
       "key": "Tactics_Trucks",
       "kind": "held",
-      "level": "watch",
+      "level": "action",
       "reason": "partial_catalog_drop",
-      "runs": 1,
+      "runs": 2,
       "store": "Tactics"
     },
     {
@@ -35,9 +35,9 @@
       "count": 38,
       "kind": "volume",
       "level": "action",
-      "median": 161.5,
+      "median": 158,
       "store": "evo"
     }
   ],
-  "last_scrape": "2026-12-02T21:46:19+00:00"
+  "last_scrape": "2026-12-03T08:59:13+00:00"
 }
