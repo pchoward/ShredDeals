@@ -178,22 +178,31 @@ export async function receiveEmail(message, env, now = Math.floor(Date.now() / 1
   }
 }
 
+/**
+ * Checks a signed internal GET (timestamp, single-use nonce, HMAC of the
+ * path and query); returns its URL or throws HttpError(401).
+ */
+export async function verifyInternal(request, env, now) {
+  const timestamp = request.headers.get("X-SkateDeals-Timestamp") || "";
+  const nonce = request.headers.get("X-SkateDeals-Nonce") || "";
+  const signature = request.headers.get("X-SkateDeals-Signature") || "";
+  if (!/^\d{10}$/.test(timestamp) || Math.abs(now - Number(timestamp)) > CLOCK_SKEW) throw new HttpError(401, "unauthorized");
+  if (!/^[A-Za-z0-9_-]{16,64}$/.test(nonce)) throw new HttpError(401, "unauthorized");
+  const url = new URL(request.url);
+  const expected = await internalSignature(env.HMAC_SECRET, "GET", url.pathname + url.search, timestamp, nonce, "");
+  if (!safeEqual(expected, signature)) throw new HttpError(401, "unauthorized");
+  const used = await env.DB.prepare("INSERT OR IGNORE INTO nonces (nonce, expires_at) VALUES (?, ?)")
+    .bind(nonce, now + 2 * CLOCK_SKEW).run();
+  if (!used.meta || used.meta.changes !== 1) throw new HttpError(401, "unauthorized");
+  return url;
+}
+
 /** Signed GET /v1/internal/newsletters?since=<unix seconds>: stored mail, newest first. */
 export async function listNewsletters(request, env, now = Math.floor(Date.now() / 1000)) {
   if (!newslettersEnabled(env)) return json(503, { error: "service_unavailable" });
   if (request.method !== "GET") return json(405, { error: "method_not_allowed" });
   try {
-    const timestamp = request.headers.get("X-SkateDeals-Timestamp") || "";
-    const nonce = request.headers.get("X-SkateDeals-Nonce") || "";
-    const signature = request.headers.get("X-SkateDeals-Signature") || "";
-    if (!/^\d{10}$/.test(timestamp) || Math.abs(now - Number(timestamp)) > CLOCK_SKEW) throw new HttpError(401, "unauthorized");
-    if (!/^[A-Za-z0-9_-]{16,64}$/.test(nonce)) throw new HttpError(401, "unauthorized");
-    const url = new URL(request.url);
-    const expected = await internalSignature(env.HMAC_SECRET, "GET", url.pathname + url.search, timestamp, nonce, "");
-    if (!safeEqual(expected, signature)) throw new HttpError(401, "unauthorized");
-    const used = await env.DB.prepare("INSERT OR IGNORE INTO nonces (nonce, expires_at) VALUES (?, ?)")
-      .bind(nonce, now + 2 * CLOCK_SKEW).run();
-    if (!used.meta || used.meta.changes !== 1) throw new HttpError(401, "unauthorized");
+    const url = await verifyInternal(request, env, now);
     const since = Math.max(0, Number(url.searchParams.get("since") || 0) | 0);
     const { results } = await env.DB
       .prepare("SELECT store, received_at, subject, body FROM newsletters WHERE received_at >= ? ORDER BY received_at DESC LIMIT ?")

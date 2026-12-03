@@ -19,6 +19,7 @@ import {
 import { resendWebhook } from "./webhooks.js";
 import { catalogSearch, pruneCatalogLimits } from "./catalog.js";
 import { listNewsletters, newslettersEnabled, pruneNewsletters, receiveEmail } from "./newsletters.js";
+import { listPromoReports, prunePromoReports, reportPromo, reportsEnabled } from "./promo_reports.js";
 
 const PUBLIC = {
   "/v1/subscribe": { POST: subscribe },
@@ -99,6 +100,11 @@ export async function handle(request, env, deps = {}) {
   if (url.pathname === "/v1/internal/newsletters") {
     return listNewsletters(request, env, deps.now ? deps.now() : undefined);
   }
+  // "Didn't work" reports on promo codes stand alone too (owner, 2026-12-02).
+  if (url.pathname === "/v1/promo-report") return reportPromo(request, env, deps.now ? deps.now() : undefined);
+  if (url.pathname === "/v1/internal/promo-reports") {
+    return listPromoReports(request, env, deps.now ? deps.now() : undefined);
+  }
   const config = loadConfig(env);
   if (url.pathname === "/v1/health") return health(request, config);
   // Email-alert routes fail closed while their settings are incomplete.
@@ -162,6 +168,7 @@ export default {
   },
   async scheduled(_event, env, ctx) {
     if (newslettersEnabled(env)) ctx.waitUntil(pruneNewsletters(env.DB));
+    if (reportsEnabled(env)) ctx.waitUntil(prunePromoReports(env.DB));
     if (loadConfig(env).ok) ctx.waitUntil(runMaintenance(env.DB));
     else if (env.CATALOG_SEARCH_ENABLED === 'true' && env.DB?.prepare) {
       // Catalog-only configuration still retires its opaque rate counters.
