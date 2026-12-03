@@ -238,6 +238,34 @@ class ScanTests(unittest.TestCase):
             path.write_text(json.dumps({"promos": [bad, good]}))
             self.assertEqual([p["code"] for p in promos.for_sport("skate", path=str(path))], ["OUT15"])
 
+    def test_short_lived_codes_without_an_end_date_expire(self):
+        # Owner, 2026-12-02: NHS kept Black Friday codes on its pages after they
+        # stopped working; Dan's Comp mailed November and December codes.
+        base = {"store": "NHS", "percent": 20, "ends": "", "sports": ["skate"], "last_seen": "2026-12-02"}
+        cases = {
+            ("SKATE20", "2026-11-28"): "2026-11-30",   # seen Thanksgiving to Cyber Monday
+            ("NOV526", "2026-11-30"): "2026-11-30",    # named for its month
+            ("DEC526", "2026-11-30"): "2026-12-31",
+            ("JAN10", "2026-12-20"): "2027-01-31",
+            ("CYBER25", "2026-12-03"): "2026-12-10",   # named for the sale, seen later
+            ("SPRING10", "2026-11-20"): None,          # before the weekend: no assumed end
+            ("SPRING10", "2026-12-05"): None,
+        }
+        for (code, seen), end in cases.items():
+            with self.subTest(code=code, seen=seen):
+                found = promos.assumed_end(dict(base, code=code, first_seen=seen))
+                self.assertEqual(found.isoformat() if found else None, end)
+        self.assertIsNone(promos.assumed_end(dict(base, code="SKATE20", first_seen="2026-11-28", ends="2026-12-15")))
+        self.assertIsNone(promos.assumed_end(dict(base, code="", first_seen="2026-11-28")))
+        self.assertEqual(promos._cyber_monday(2025).isoformat(), "2025-12-01")
+        weekend = dict(base, code="OUT15", first_seen="2026-11-30")
+        steady = dict(base, code="DEATHGEAR10", first_seen="2026-11-24")
+        kept = promos.merge([weekend, steady], [weekend, steady], {"NHS"}, datetime.date(2026, 12, 1))
+        self.assertEqual([p["code"] for p in kept], ["DEATHGEAR10"])
+        with unittest.mock.patch.dict(promos.KEPT_CODES, {("NHS", "OUT15"): "2026-12-02"}):
+            kept = promos.merge([weekend], [weekend], {"NHS"}, datetime.date(2026, 12, 1))
+        self.assertEqual([p["code"] for p in kept], ["OUT15"])
+
     def test_run_writes_file_with_sports(self):
         with tempfile.TemporaryDirectory() as folder:
             path = str(Path(folder) / "promos.json")

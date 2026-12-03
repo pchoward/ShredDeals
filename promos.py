@@ -493,6 +493,57 @@ def _rejected(promo):
     return (promo.get("store"), str(promo.get("code") or "").upper()) in REJECTED_CODES
 
 
+# Codes with no end date of their own that are known to be short-lived
+# (owner, 2026-12-02: "we dont want to keep sending bad codes"). NHS left its
+# Black Friday codes on its pages after they stopped working; Dan's Comp's
+# mail named November and December codes.
+# * A code named after a month (NOV526, DEC1226) ends with that month.
+# * A code first seen from Thanksgiving to Cyber Monday, or named for the
+#   sale (BFCM, BLACKFRIDAY, CYBER), ends after Cyber Monday; one first seen
+#   later than that, 7 days after it was first seen.
+# KEPT_CODES ((store, code) -> date) are year-round codes the owner confirmed.
+KEPT_CODES = {}
+_MONTH_CODE = re.compile(r"^(JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)(?=\d|$|[-_])")
+_HOLIDAY_CODE = re.compile(r"BFCM|BLACK-?FRIDAY|CYBER|^BF\d|\bBF\b", re.I)
+
+
+def _cyber_monday(year):
+    november = datetime.date(year, 11, 1)
+    thanksgiving = november + datetime.timedelta(days=(3 - november.weekday()) % 7 + 21)
+    return thanksgiving + datetime.timedelta(days=4)
+
+
+def assumed_end(promo):
+    """The last day a code with no end date of its own is shown, or None."""
+    code = str(promo.get("code") or "").upper()
+    if not code or promo.get("ends") or (promo.get("store"), code) in KEPT_CODES:
+        return None
+    try:
+        seen = datetime.date.fromisoformat(str(promo.get("first_seen")))
+    except ValueError:
+        return None
+    month = _MONTH_CODE.match(code)
+    if month:
+        number = list(_MONTHS_SHORT).index(month.group(1)) + 1
+        year = seen.year + (1 if number < seen.month - 1 else 0)
+        following = datetime.date(year + number // 12, number % 12 + 1, 1)
+        return following - datetime.timedelta(days=1)
+    cyber = _cyber_monday(seen.year)
+    if cyber - datetime.timedelta(days=4) <= seen <= cyber:
+        return cyber
+    if _HOLIDAY_CODE.search(code):
+        return max(cyber, seen + datetime.timedelta(days=7))
+    return None
+
+
+_MONTHS_SHORT = ("JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC")
+
+
+def _expired(promo, today):
+    end = assumed_end(promo)
+    return bool(end and end < today)
+
+
 def merge(previous, found, read, today):
     """Today's promo list from the last one and this run's reads.
 
@@ -512,7 +563,8 @@ def merge(previous, found, read, today):
             continue
         if (promo.get("last_seen") or "") >= oldest:
             result[key] = promo
-    return sorted((p for p in result.values() if not p.get("ends") or p["ends"] >= today_s),
+    return sorted((p for p in result.values()
+                   if (not p.get("ends") or p["ends"] >= today_s) and not _expired(p, today)),
                   key=lambda p: (p.get("store") or "", p.get("code") or ""))
 
 
