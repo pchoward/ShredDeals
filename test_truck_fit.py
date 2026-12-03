@@ -25,8 +25,20 @@ class TruckFitTests(unittest.TestCase):
         self.assertEqual(native_size('Ace AF1 66')['fits'], ['9.0'])
         self.assertEqual(native_size('Ace Classic 66')['fits'], ['9.5+'])
         self.assertFalse(native_size('Ace 66')['fits'])
-        self.assertFalse(native_size('Thunder Team 149')['fits'])
         self.assertEqual(native_size('Thunder Team 149')['native'], '149')
+
+    def test_other_brands_fit_by_axle_width(self):
+        # Owner, 2026-12-03: "the fits deck filter only works for indy and ace".
+        thunder = native_size('Thunder Team 149')
+        self.assertEqual((thunder['axle'], thunder['fits'], thunder['fit_basis']), (8.5, ['8.5'], 'axle'))
+        self.assertEqual(range_text(thunder), '8.5″ axle, fits about 8.375–8.625″')
+        self.assertEqual(native_size('Venture V-Hollow 5.2')['fits'], ['8.0'])
+        self.assertEqual(native_size('Venture Hi', option='5.8')['fits'], ['8.5'])
+        self.assertEqual(native_size('Thunder 161 Hi')['fits'], ['9.0'])
+        self.assertEqual(native_size('Krux K5 DLK 8.25 Truck', 'Krux')['fits'], ['8.25'])
+        self.assertEqual(native_size('Slappy ST1 Hollow 8.5', 'Slappy')['fits'], ['8.5'])
+        self.assertFalse(native_size('Slappy Curb Killer 13.0', 'Slappy')['fits'])  # not an axle width
+        self.assertFalse(native_size('Venture 5.4 Hi')['fits'])  # not in the chart
 
     def test_leading_zero_sizes_and_maximum_only(self):
         self.assertEqual(native_size('Ace Classic 00')['native'], '00')
