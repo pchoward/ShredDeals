@@ -10,7 +10,7 @@
           "cut_high": 17,
           "cut_low": 14,
           "deals": {
-            "deals": 354,
+            "deals": 353,
             "high": 30,
             "low": 12,
             "max_off": 61,
@@ -228,15 +228,15 @@
           "moment": "Black Friday / Cyber Week",
           "start": "2026-11-26",
           "steps": [],
-          "tracked": 447,
+          "tracked": 445,
           "uniform": false
         },
         {
-          "cut": 7,
+          "cut": 19,
           "cut_high": 20,
           "cut_low": 6,
           "deals": {
-            "deals": 302,
+            "deals": 297,
             "high": 20,
             "low": 20,
             "max_off": 60,
@@ -250,12 +250,12 @@
             }
           ],
           "kind": "sale",
-          "listings": 39,
+          "listings": 57,
           "moment": "Black Friday / Cyber Week",
           "start": "2026-12-02",
           "steps": [],
           "tracked": 295,
-          "uniform": false
+          "uniform": true
         }
       ]
     },
@@ -269,18 +269,14 @@
           "cut_high": 21,
           "cut_low": 17,
           "deals": {
-            "deals": 404,
-            "high": 33,
+            "deals": 395,
+            "high": 32,
             "low": 20,
             "max_off": 93,
             "uniform": null
           },
           "end": null,
           "headlines": [
-            {
-              "from": "2026-11-17",
-              "text": "up to 73% off (most 20-33%)"
-            },
             {
               "from": "2026-11-22",
               "text": "up to 93% off (most 20-33%)"
@@ -300,6 +296,10 @@
             {
               "from": "2026-12-02",
               "text": "up to 93% off (most 20-33%)"
+            },
+            {
+              "from": "2026-12-04",
+              "text": "up to 93% off (most 20-32%)"
             }
           ],
           "kind": "sale",
@@ -316,5 +316,5 @@
       "events": []
     }
   },
-  "updated": "2026-12-03"
+  "updated": "2026-12-04"
 }
