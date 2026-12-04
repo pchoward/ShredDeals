@@ -17,11 +17,37 @@
           "cut_low": 17,
           "end": "2026-12-02",
           "kind": "sale",
-          "listings": 202,
+          "listings": 200,
           "moment": "",
           "start": null,
           "steps": [],
-          "tracked": 286,
+          "tracked": 283,
+          "uniform": true
+        },
+        {
+          "cut": 17,
+          "cut_high": 17,
+          "cut_low": 17,
+          "deals": {
+            "deals": 285,
+            "high": 50,
+            "low": 50,
+            "max_off": 75,
+            "uniform": 50
+          },
+          "end": null,
+          "headlines": [
+            {
+              "from": "2026-12-04",
+              "text": "most deals 50% off"
+            }
+          ],
+          "kind": "sale",
+          "listings": 187,
+          "moment": "",
+          "start": "2026-12-04",
+          "steps": [],
+          "tracked": 279,
           "uniform": true
         }
       ]
@@ -36,5 +62,5 @@
       "events": []
     }
   },
-  "updated": "2026-12-03"
+  "updated": "2026-12-04"
 }
