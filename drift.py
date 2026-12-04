@@ -147,20 +147,33 @@ def _store_counts(run):
     return totals
 
 
+def _accepted_since(store, keys):
+    """The latest date a drop at ``store`` was confirmed (health.ACCEPTED_DROPS), or ""."""
+    import health
+    return max((health.ACCEPTED_DROPS.get(key, "") for key in keys if _store_of(key) == store), default="")
+
+
 def volume(health):
     """Stores whose total listings today are well off their recent median.
-    Stores with a held part are left to ``held``."""
+    Stores with a held part are left to ``held``. A confirmed drop
+    (health.ACCEPTED_DROPS) or one the guard found to be an ended sale is
+    known: only runs since it count (store monitor, 2026-12-04)."""
     runs = (health or {}).get("runs") or []
     if len(runs) < 4:
         return []
+    latest = runs[-1].get("results") or {}
     today = _store_counts(runs[-1])
-    held_stores = {_store_of(k) for k, r in (runs[-1].get("results") or {}).items() if r.get("failed")}
+    held_stores = {_store_of(k) for k, r in latest.items() if r.get("failed")}
+    ended = {_store_of(k) for k, r in latest.items() if (r.get("diagnostics") or {}).get("reason") == "sale_ended"}
+    keys = {key for run in runs for key in (run.get("results") or {})}
     found = []
-    earlier = [_store_counts(run) for run in runs[-1 - RECENT_RUNS:-1]]
-    for store in sorted(set(today) | {s for counts in earlier for s in counts}):
-        if store in held_stores:
+    window = runs[-1 - RECENT_RUNS:-1]
+    for store in sorted(set(today) | {s for run in window for s in _store_counts(run)}):
+        if store in held_stores or store in ended:
             continue
-        history = [counts[store] for counts in earlier if store in counts]
+        since = _accepted_since(store, keys)
+        history = [counts[store] for counts in (_store_counts(run) for run in window
+                                                if str(run.get("date") or "") >= since) if store in counts]
         if len(history) < 3:
             continue
         median = statistics.median(history)
