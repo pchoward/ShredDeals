@@ -1,51 +1,19 @@
 {
-  "checked_at": "2026-12-03T22:26:31+00:00",
+  "checked_at": "2026-12-04T11:21:55+00:00",
   "counts": {
-    "action": 4,
+    "action": 0,
     "watch": 1
   },
-  "date": "2026-12-03",
+  "date": "2026-12-04",
   "findings": [
     {
-      "key": "Fanatik_Pedals",
-      "kind": "held",
-      "level": "action",
-      "reason": "partial_catalog_drop",
-      "runs": 2,
-      "store": "Fanatik"
-    },
-    {
-      "key": "Mike's Bikes_Tools & Care",
-      "kind": "held",
-      "level": "action",
-      "reason": "partial_catalog_drop",
-      "runs": 2,
-      "store": "Mike's Bikes"
-    },
-    {
-      "key": "The Lost Co._Cockpit",
-      "kind": "held",
+      "change": "drop",
+      "count": 260,
+      "kind": "volume",
       "level": "watch",
-      "reason": "partial_catalog_drop",
-      "runs": 1,
-      "store": "The Lost Co."
-    },
-    {
-      "key": "The Lost Co._Pedals",
-      "kind": "held",
-      "level": "action",
-      "reason": "partial_catalog_drop",
-      "runs": 2,
-      "store": "The Lost Co."
-    },
-    {
-      "key": "The Lost Co._Wheels",
-      "kind": "held",
-      "level": "action",
-      "reason": "partial_catalog_drop",
-      "runs": 2,
-      "store": "The Lost Co."
+      "median": 456,
+      "store": "Mike's Bikes"
     }
   ],
-  "last_scrape": "2026-12-03T22:15:27+00:00"
+  "last_scrape": "2026-12-04T11:10:41+00:00"
 }
