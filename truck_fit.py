@@ -4,7 +4,8 @@ Source: owner-supplied Independent/Ace table in the 2026-11-07 task discussion,
 plus the owner's AF1 80 image (10-inch axle / 188mm hanger) and subsequent
 owner-approved 9.75+ deck-fit guidance. These are not manufacturer claims.
 This is owner-provided reference data, NOT independently verified manufacturer
-charts. No other brand fit is inferred. The old part_specs parser stays intact.
+charts. Other brands (2026-12-03) fit by axle width, see AXLES. The old
+part_specs parser stays intact.
 """
 import re
 
@@ -78,6 +79,16 @@ CODES = {
     'venture': {'5.0','5.2','5.6','5.8','6.1'},
     'thunder': {'143','145','147','148','149','151','161'},
 }
+# Axle widths for brands sold by code (owner, 2026-12-03: "the fits deck
+# filter only works for indy and ace"). The axle widths agree across
+# retailers' charts (Blue Tomato, Rollersnakes, Boardworld, Skatedeluxe); their
+# deck ranges don't, so a deck fits by the common rule instead: within 1/8"
+# of the axle. Brands sold in inches (Krux 8.0, Slappy 8.25) state the axle.
+AXLES = {
+    'venture': {'5.0': 7.625, '5.2': 8.0, '5.6': 8.25, '5.8': 8.5, '6.1': 8.75},
+    'thunder': {'143': 7.125, '145': 7.625, '147': 8.0, '148': 8.25, '149': 8.5, '151': 8.75, '161': 9.125},
+}
+AXLE_MARGIN = 0.125
 _INCH = re.compile(r'(?<![\d.])(\d{1,2}(?:\.\d+)?)\s*(?:["″”]|inches?\b|in\b)',re.I)
 
 
@@ -132,15 +143,23 @@ def native_size(name, brand='', option=None):
     ideal = entry.get('ideal') if entry else None
     maximum = entry.get('maximum') if entry else None
     guidance = entry.get('guidance') if entry else None
+    by_axle = None
+    if not entry and not conflict:
+        axle = AXLES.get(key, {}).get(code)
+        if axle is None and len(inches) <= 1 and re.fullmatch(r'\d{1,2}\.\d+', code or ''):
+            axle = float(code)  # a size in inches is the axle width
+        if axle is not None and 7.0 <= axle <= 10.5:
+            by_axle = axle
+            ideal = (axle - AXLE_MARGIN, axle + AXLE_MARGIN)
     selected_range = ideal or maximum or guidance
     fits = [band for band in FIT_BANDS if selected_range and
             (((selected_range[1] is None or selected_range[1]>=9.5)) if band=='9.5+' else selected_range[0]<=float(band)<=(selected_range[1] if selected_range[1] is not None else float('inf')))]
     return {'brand':key,'brand_label':BRANDS.get(key,str(brand) or 'Unlisted brand'),
             'family':family,'native':code,'key':key+':'+code if key and code else '',
-            'printed_inches':inches,'axle':entry['axle'] if entry else (inches[0] if len(inches)==1 else None),
+            'printed_inches':inches,'axle':entry['axle'] if entry else by_axle if by_axle else (inches[0] if len(inches)==1 else None),
             'ideal':ideal,'maximum':maximum,'guidance':guidance,
             'hanger_mm':entry.get('hanger_mm') if entry else None,
-            'fits':fits,'fit_basis':'ideal' if ideal else 'maximum only' if maximum else 'owner guidance' if guidance else '',
+            'fits':fits,'fit_basis':'axle' if by_axle else 'ideal' if ideal else 'maximum only' if maximum else 'owner guidance' if guidance else '',
             'conflict':conflict}
 
 
@@ -168,6 +187,8 @@ def range_text(offer):
     bounds=offer.get('ideal') or offer.get('maximum') or offer.get('guidance')
     if not bounds:return 'fit not verified'
     text=f'{bounds[0]:g}+″' if bounds[1] is None else f'{bounds[0]:g}–{bounds[1]:g}″'
+    if offer.get('fit_basis') == 'axle':
+        return f'{offer["axle"]:g}″ axle, fits about {bounds[0]:g}–{bounds[1]:g}″'
     prefix='fits ' if offer.get('ideal') else 'maximum range ' if offer.get('maximum') else 'owner guidance '
     return prefix+text
 

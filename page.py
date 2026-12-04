@@ -2448,7 +2448,7 @@ def render_page(data, changes, price_history=None, failed_keys=None, generated_a
     native_buttons = [_spec_button(key, truck_fit.BRANDS.get(key.split(":")[0], key.split(":")[0]) + " " + key.split(":")[1],
                         sum(any(o["key"] == key and o["available"] is not False for o in r["truck_offers"]) for r in truck_records), "Native size, without inferred deck fit") for key in native_keys]
     truck_size_section = _gated("truckfit", "Fits deck", "Trucks", truck_fit_buttons,
-        "Owner-supplied guide. Uses ideal ranges; maximum-only entries are marked. 9.5+ groups wider ranges: see exact fit on cards. Unmapped sizes and widths below 7.75 remain in All.", len(truck_records))
+        "Independent and Ace use the owner-supplied guide; other brands fit decks within 1/8″ of their axle width. 9.5+ groups wider ranges: see exact fit on cards. Unmapped sizes and widths below 7.75 remain in All.", len(truck_records))
     truck_size_section += _gated("trucknative", "Brand sizes", "Trucks", native_buttons,
         "Native sizes for the selected brand. Unverified fit stays unmapped.", len(truck_records))
     truck_height_section = _gated(
