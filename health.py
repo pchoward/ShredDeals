@@ -77,6 +77,15 @@ ACCEPTED_DROPS = {
     "Mike's Bikes_Brakes": "2026-12-03",
     "Mike's Bikes_Drivetrain": "2026-12-03",
 }
+# A sale that ends is not a broken read (owner, 2026-12-04: "Yes" to letting
+# the guard spot ended sales itself, after three nights of accepting Black
+# Friday drops by hand). A Shopify store's whole sale feed is read each run
+# (stores/shopify.py FEED_SUMMARIES); when it held its usual number of
+# products, a category that shrank lost markdowns, not pages. Stores with no
+# feed (HTML pages: Tactics, Zumiez) keep the old guard.
+FEED_COMPLETE_FRACTION = 0.9
+FEED_MIN_PRODUCTS = 20
+FEED_WINDOW = 7
 # The morning scrape is daily. A page older than a day and a half is stale.
 STALE_AFTER_HOURS = 36
 
@@ -111,7 +120,7 @@ def split_key(key):
     return store, part
 
 
-def record_run(state, day, results, scanned_at=None):
+def record_run(state, day, results, scanned_at=None, feeds=None):
     """Append or replace the run for ``day``. Update baselines on good keys.
 
     Replacing the same day means a manual re-run does not count as a second
@@ -146,10 +155,15 @@ def record_run(state, day, results, scanned_at=None):
             kept = {"date": run.get("date"), "results": run.get("results") or {}}
             if run.get("scanned_at"):
                 kept["scanned_at"] = run.get("scanned_at")
+            if isinstance(run.get("feeds"), dict):
+                kept["feeds"] = run["feeds"]
             runs.append(kept)
     current = {"date": day, "results": clean}
     if scanned_at:
         current["scanned_at"] = str(scanned_at)
+    sizes = feed_sizes(feeds)
+    if sizes:
+        current["feeds"] = sizes
     runs.append(current)
     runs.sort(key=lambda run: run.get("date") or "")
     runs = runs[-MAX_RUNS:]
@@ -260,7 +274,46 @@ def rolling_baseline(state, key, day):
             "median_absolute_deviation": mad}
 
 
-def assess_run(current_data, failed_keys, health, day, suspect_keys=None, rule_excluded=None):
+def feed_sizes(feeds):
+    """{store: products} from FEED_SUMMARIES-style {store: {"products": n}} or {store: n}."""
+    sizes = {}
+    for store, value in (feeds or {}).items():
+        count = value.get("products") if isinstance(value, dict) else value
+        try:
+            count = int(count)
+        except (TypeError, ValueError):
+            continue
+        if count >= 0:
+            sizes[str(store)] = count
+    return sizes
+
+
+def feed_complete(state, store, feeds, day, previous_feeds=None):
+    """Whether ``store``'s sale feed was read whole this run: about its usual
+    number of products (median of recent runs, or the last run's summary
+    when there is no history yet)."""
+    current = feed_sizes(feeds).get(str(store))
+    if current is None:
+        return False
+    prior = []
+    for run in (state or {}).get("runs") or [] if isinstance(state, dict) else []:
+        if not isinstance(run, dict) or str(run.get("date") or "") >= str(day):
+            continue
+        size = feed_sizes(run.get("feeds")).get(str(store))
+        if size is not None:
+            prior.append(size)
+    prior = prior[-FEED_WINDOW:]
+    if not prior:
+        last = feed_sizes(previous_feeds).get(str(store))
+        prior = [last] if last is not None else []
+    if not prior:
+        return False
+    usual = _median(prior)
+    return usual >= FEED_MIN_PRODUCTS and current >= usual * FEED_COMPLETE_FRACTION
+
+
+def assess_run(current_data, failed_keys, health, day, suspect_keys=None, rule_excluded=None,
+               feeds=None, previous_feeds=None):
     """Assess raw results before retention or first-miss rows inflate counts.
 
     A drop must be at least 50%, at least five items, and exceed three median
@@ -296,6 +349,14 @@ def assess_run(current_data, failed_keys, health, day, suspect_keys=None, rule_e
                        and drop > COMPLETENESS_MAD_MULTIPLIER * baseline["median_absolute_deviation"])
             if suspect:
                 reason = "partial_catalog_drop" if actual else "empty_catalog_drop"
+                try:
+                    store_name = split_key(key)[0]
+                except ValueError:
+                    store_name = ""
+                if store_name and feed_complete(health, store_name, feeds, day, previous_feeds):
+                    suspect, reason = False, "sale_ended"
+                    logger.info("%s: %s of about %s listed; its sale feed was read whole, so the sale shrank",
+                                key, actual, expected)
         diagnostics = dict(baseline, actual_count=actual, percentage_change=change, reason=reason)
         entry = {"count": 0 if is_failed or suspect else actual,
                  "failed": bool(is_failed or suspect), "diagnostics": diagnostics}
@@ -552,7 +613,7 @@ def warnings_blurb(warnings, email=False):
     return text
 
 
-def empty_store_keys(current_data, failed_keys, health):
+def empty_store_keys(current_data, failed_keys, health, feeds=None, previous_feeds=None, day=None):
     """Keys to fail when a store that normally has items returned nothing.
 
     One empty category is left alone (bearings are often empty). Every
@@ -580,6 +641,9 @@ def empty_store_keys(current_data, failed_keys, health):
         # A store whose every category is a confirmed drop really has nothing
         # on sale (Sparky's Brands after Black Friday, 2026-12-02).
         if all(key in ACCEPTED_DROPS for key, _ in parts):
+            continue
+        # Its whole sale feed was read and nothing in it is on sale now.
+        if feeds and feed_complete(health, store, feeds, day or "9999-12-31", previous_feeds):
             continue
         normal = 0
         for bkey, info in baseline.items():

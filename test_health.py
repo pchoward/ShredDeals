@@ -468,3 +468,57 @@ class CompletenessTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class SaleEndedTests(unittest.TestCase):
+    """Owner, 2026-12-04: the guard tells an ended sale from a short read."""
+    KEY = "Source BMX US_Wheel Parts"
+
+    def state(self, feed=2670):
+        state = {"runs": [], "baseline": {}}
+        for offset in range(5):
+            day = (datetime.date(2026, 11, 25) + datetime.timedelta(days=offset)).isoformat()
+            state = record_run(state, day, {self.KEY: _ok(288)}, feeds={"Source BMX US": {"products": feed}})
+        return state
+
+    def assess(self, state, count, feeds, previous=None, day="2026-12-02"):
+        return assess_run({self.KEY: [{}] * count}, (), state, day, feeds=feeds, previous_feeds=previous)[self.KEY]
+
+    def test_a_whole_feed_with_fewer_markdowns_is_a_sale_ending(self):
+        result = self.assess(self.state(), 71, {"Source BMX US": {"products": 2680, "marked_down": 331}})
+        self.assertFalse(result["failed"])
+        self.assertEqual((result["count"], result["diagnostics"]["reason"]), (71, "sale_ended"))
+
+    def test_a_short_feed_or_no_feed_is_still_held(self):
+        for feeds in ({"Source BMX US": {"products": 1200}}, {}, None, {"Other": {"products": 2680}}):
+            with self.subTest(feeds=feeds):
+                result = self.assess(self.state(), 71, feeds)
+                self.assertTrue(result["failed"])
+                self.assertEqual(result["diagnostics"]["reason"], "partial_catalog_drop")
+
+    def test_the_last_run_s_summary_stands_in_before_there_is_history(self):
+        state = {"runs": [], "baseline": {}}
+        for offset in range(5):
+            day = (datetime.date(2026, 11, 25) + datetime.timedelta(days=offset)).isoformat()
+            state = record_run(state, day, {self.KEY: _ok(288)})
+        feeds = {"Source BMX US": {"products": 2680}}
+        self.assertFalse(self.assess(state, 71, feeds, previous={"Source BMX US": {"products": 2671}})["failed"])
+        self.assertTrue(self.assess(state, 71, feeds)["failed"])
+        # A tiny feed proves nothing.
+        small = {"Source BMX US": {"products": 12}}
+        self.assertTrue(self.assess(state, 2, small, previous=small)["failed"])
+
+    def test_feed_sizes_are_kept_with_each_run(self):
+        state = self.state()
+        self.assertEqual(state["runs"][0]["feeds"], {"Source BMX US": 2670})
+        state = record_run(state, "2026-12-01", {self.KEY: _ok(71)})
+        self.assertEqual(state["runs"][0]["feeds"], {"Source BMX US": 2670})
+        self.assertNotIn("feeds", state["runs"][-1])
+
+    def test_a_store_with_nothing_left_on_sale_is_not_held_as_empty(self):
+        keys = ["Some Shop_Wheels", "Some Shop_Tires"]
+        health = {"runs": [], "baseline": {key: {"date": "2026-11-30", "count": 12} for key in keys}}
+        empty = {key: [] for key in keys}
+        self.assertEqual(sorted(empty_store_keys(empty, [], health)), sorted(keys))
+        whole = {"Some Shop": {"products": 346, "marked_down": 0}}
+        self.assertEqual(empty_store_keys(empty, [], health, whole, whole, "2026-12-02"), [])
