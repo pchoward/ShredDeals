@@ -30,6 +30,13 @@ class SkiProtectionTests(unittest.TestCase):
         self.assertEqual(protection.protects("Anon M4S Goggles + Bonus Lens + MFI Facemask"), ["Goggles"])
         self.assertEqual(protection.protects("Stay Strong Race DVSN Goggle Lens - Clear"), ["Goggle lenses"])
         self.assertEqual(protection.protects("Fly Racing Zone goggle Replacement Lenses"), ["Goggle lenses"])
+        # Lenses that don't say "goggle" (owner, 2026-12-04: Snowboard's Protection was mostly these).
+        self.assertEqual(protection.protects("Anon M4 Toric Replacement Lenses - clear lens"), ["Goggle lenses"])
+        self.assertEqual(protection.protects("Scott React Replacement Lens (Final Sale)"), ["Goggle lenses"])
+        self.assertEqual(protection.protects("Oakley Holbrook Sunglasses Replacement Lenses"), [])
+        from sports.headings import heading
+        lens = {"part": "Protection", "name": "Dragon DX3 OTG Replacement Lenses - lumalens yellow lens"}
+        self.assertEqual(heading("snowboard", lens), "Goggles")
         self.assertEqual(evo.fields("Protection", "Atomic Live Shield Amid Lite Jr. Vest - Kids'", "Armor", [], "")["protects"],
                          ["Back & Spine"])
 
