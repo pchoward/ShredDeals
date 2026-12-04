@@ -54,3 +54,6 @@ Codes from stores we can't scrape arrive by email (`docs/newsletter-inbox.md`). 
 - No merging, force-pushing, new stores, affiliate signups or notifications beyond the "Store monitor" issue without the owner's OK.
 - Skate output doesn't change unless the owner asks.
 - A store that blocks us (robots.txt, a 403 or a bot wall) gets reported, never worked around.
+
+## Ended sales (2026-12-04)
+A category that shrinks a lot is held as a short read unless its store's whole Shopify sale feed was read at its usual size (`health.feed_complete`). In that case the drop is listed as `sale_ended`, with no finding and no admin email. Stores without a feed (Tactics, Zumiez and other HTML pages) are still held. Confirm those by hand with `health.ACCEPTED_DROPS`, as before.

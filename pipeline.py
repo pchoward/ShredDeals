@@ -49,7 +49,7 @@ def rule_excluded_counts(previous_data):
     return counts
 
 
-def prepare_run(current_data, failed_keys, previous_data, health, today=None):
+def prepare_run(current_data, failed_keys, previous_data, health, today=None, feeds=None, previous_feeds=None):
     """Classify raw fetches and retain unsafe categories before any catalog diff.
 
     Health results are captured before previous rows or first misses are carried
@@ -58,10 +58,11 @@ def prepare_run(current_data, failed_keys, previous_data, health, today=None):
     """
     day = _day(today)
     failed_keys = set(failed_keys or [])
-    suspect_keys = {key for key in empty_store_keys(current_data, failed_keys, health)
+    suspect_keys = {key for key in empty_store_keys(current_data, failed_keys, health, feeds, previous_feeds, day)
                     if key not in failed_keys and isinstance(current_data.get(key), list)}
     results = assess_run(current_data, failed_keys, health, day, suspect_keys,
-                         rule_excluded=rule_excluded_counts(previous_data))
+                         rule_excluded=rule_excluded_counts(previous_data),
+                         feeds=feeds, previous_feeds=previous_feeds)
     failed = {key for key, result in results.items() if result["failed"]}
     prepared = {key: list(items) if isinstance(items, list) else items
                 for key, items in (current_data or {}).items()}
@@ -88,6 +89,7 @@ def apply_run_updates(
     suspect_keys=None,
     skip_urls=None,
     health_results=None,
+    feeds=None,
 ):
     """Update price history and store health. Never raises.
 
@@ -149,7 +151,7 @@ def apply_run_updates(
 
     warnings = []
     try:
-        health = record_run(health, day, health_results, scanned_at=scanned_at)
+        health = record_run(health, day, health_results, scanned_at=scanned_at, feeds=feeds)
         warnings = [warning for warning in broken_store_warnings(health)
                     if warning["key"] not in suspect_keys]
         warnings.extend(suspect_store_warnings(suspect_keys, health, day))

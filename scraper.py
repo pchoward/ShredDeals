@@ -62,6 +62,16 @@ def save_health(health):
     safe_write_file(HEALTH_PATH, state_json(health))
 
 
+def load_previous_feeds():
+    """The last run's feed_summary.json stores, or {}. Never raises."""
+    try:
+        with open("feed_summary.json", encoding="utf-8") as handle:
+            stores = json.load(handle).get("stores")
+        return stores if isinstance(stores, dict) else {}
+    except (OSError, ValueError, AttributeError):
+        return {}
+
+
 def save_feed_summary(scanned_at):
     """What each Shopify store's sale feed held this run, including product
     types with no category, for the drift check (drift.py). Never raises."""
@@ -180,7 +190,13 @@ def _run(args, sport):
         sale_watch.run()
 
     health_before = load_state()
-    prepared = prepare_run(curr_data, failed_keys, prev_data, health_before, today=scanned_at[:10])
+    # Each Shopify store's sale feed this run, and the last run's summary, so
+    # the guard can tell an ended sale from a short read (health.feed_complete).
+    from stores import shopify as _shopify
+    feeds = dict(_shopify.FEED_SUMMARIES)
+    previous_feeds = load_previous_feeds()
+    prepared = prepare_run(curr_data, failed_keys, prev_data, health_before, today=scanned_at[:10],
+                           feeds=feeds, previous_feeds=previous_feeds)
     curr_data = prepared["current_data"]
     failed_keys = prepared["failed_keys"]
     suspect_keys = prepared["suspect_keys"]
@@ -239,6 +255,7 @@ def _run(args, sport):
             suspect_keys=suspect_keys,
             skip_urls=carried,
             health_results=prepared["health_results"],
+            feeds=feeds,
         )
         updates["save_history"] = False
         updates["history"] = {}
@@ -253,6 +270,7 @@ def _run(args, sport):
             suspect_keys=suspect_keys,
             skip_urls=carried,
             health_results=prepared["health_results"],
+            feeds=feeds,
         )
     if updates.get("save_history") and sport.product_details:
         # Deck wheelbase from product pages, once per listing; saved on the
