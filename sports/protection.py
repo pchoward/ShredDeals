@@ -157,6 +157,12 @@ def protects(title, product_type="", description=""):
     if "Goggles" in found and lens_only:
         found.remove("Goggles")
         found.append("Goggle lenses")
+    # Lenses that don't say "goggle" (owner, 2026-12-04: Tactics' "Anon M4
+    # Toric Replacement Lenses" filled Snowboard's Protection heading).
+    # Sunglasses aren't sold as replacement lenses.
+    if (not found and re.search(r"\b(?:replacement|spare)\s+lens(?:es)?\b", title or "", re.I)
+            and not re.search(r"\bsunglass", title or "", re.I)):
+        found.append("Goggle lenses")
     # Armor kits ("Zero PLUS Vest + Shorts", "X V7 Shorts + Knee Pads"): the
     # shorts in them are impact shorts. Chamois/bib shorts never are.
     if (found and "Hips & Tailbone" not in found and re.search(r"\bshorts\b", title or "", re.I)
