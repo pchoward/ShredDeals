@@ -46,6 +46,21 @@ class DriftChecks(unittest.TestCase):
         runs.append(run(days[-1], {"A_Decks": 0, "C_Decks": 0}, failed={"A_Decks"}))
         self.assertEqual(drift.volume({"runs": runs}), [])
 
+    def test_volume_leaves_known_drops_alone(self):
+        # Store monitor, 2026-12-04: accepted Black Friday drops kept showing
+        # up as "volume" until their old counts left the median.
+        from unittest import mock
+        import health
+        days = dates(8)
+        runs = [run(d, {"A_Decks": 100, "B_Decks": 100, "C_Decks": 100}) for d in days[:5]]
+        runs += [run(d, {"A_Decks": 20, "B_Decks": 100, "C_Decks": 100}) for d in days[5:7]]
+        last = run(days[7], {"A_Decks": 20, "B_Decks": 20, "C_Decks": 20})
+        last["results"]["B_Decks"]["diagnostics"]["reason"] = "sale_ended"
+        runs.append(last)
+        with mock.patch.dict(health.ACCEPTED_DROPS, {"A_Decks": days[5]}):
+            found = {f["store"] for f in drift.volume({"runs": runs})}
+        self.assertEqual(found, {"C"})  # A: accepted; B: the guard saw the sale end
+
     def test_new_unmapped_types_are_reported_once(self):
         feed = {"stores": {"evo": {"unmapped_types": [["e-Mountain Completes", 44], ["Sealant", 3], ["Valves", 1]]}}}
         found = drift.new_unmapped(feed, {"evo": ["Sealant"]})

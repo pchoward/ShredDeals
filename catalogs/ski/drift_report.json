@@ -1,19 +1,11 @@
 {
-  "checked_at": "2026-12-03T22:26:31+00:00",
+  "checked_at": "2026-12-04T11:21:55+00:00",
   "counts": {
-    "action": 3,
+    "action": 2,
     "watch": 0
   },
-  "date": "2026-12-03",
+  "date": "2026-12-04",
   "findings": [
-    {
-      "key": "evo_Poles",
-      "kind": "held",
-      "level": "action",
-      "reason": "partial_catalog_drop",
-      "runs": 2,
-      "store": "evo"
-    },
     {
       "field": "kind",
       "items": 20,
@@ -35,5 +27,5 @@
       "store": "evo"
     }
   ],
-  "last_scrape": "2026-12-03T22:05:14+00:00"
+  "last_scrape": "2026-12-04T10:59:42+00:00"
 }
