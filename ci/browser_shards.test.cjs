@@ -43,10 +43,15 @@ test('bounded parallel tasks can rendezvous while retaining plan order',async()=
  const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'browser-pool-'));
  try{
   for(const [name,other]of [['a','b'],['b','a']])fs.writeFileSync(path.join(tmp,name+'.cjs'),
-   `const fs=require('node:fs');fs.writeFileSync(${JSON.stringify(path.join(tmp,name))},'started');const timer=setInterval(()=>{if(fs.existsSync(${JSON.stringify(path.join(tmp,other))})){clearInterval(timer);}},10);`);
+   // Each child records its start, then cannot exit until it has seen its partner's start file:
+   // a serial runner would leave the first child waiting until the timeout fails it.
+   `const fs=require('node:fs');const started=Date.now();fs.writeFileSync(${JSON.stringify(path.join(tmp,name))},String(started));const timer=setInterval(()=>{if(fs.existsSync(${JSON.stringify(path.join(tmp,other))})){clearInterval(timer);fs.writeFileSync(${JSON.stringify(path.join(tmp,name+'.met'))},JSON.stringify({started,saw_other_at:Date.now()}));}},10);`);
   const tasks=['a','b'].map(id=>({id,script:id+'.cjs',output:id,env:{},args:[]}));
   const report=await runShard('unit','site',path.join(tmp,'out'),null,{cwd:tmp,tasks,concurrency:2,timeoutMs:5000});
   assert.deepEqual(report.tasks.map(t=>[t.id,t.status]),[['a','pass'],['b','pass']]);
-  assert(report.duration_ms<report.tasks.reduce((sum,t)=>sum+t.duration_ms,0));
+  assert(report.tasks.every(t=>t.timed_out===false));
+  // Real overlap, not a wall-clock comparison: each task saw the other start while it was still running.
+  const met=Object.fromEntries(['a','b'].map(id=>[id,JSON.parse(fs.readFileSync(path.join(tmp,id+'.met'),'utf8'))]));
+  assert(met.a.started<=met.b.saw_other_at&&met.b.started<=met.a.saw_other_at,'task intervals overlap');
  }finally{fs.rmSync(tmp,{recursive:true,force:true});}
 });
