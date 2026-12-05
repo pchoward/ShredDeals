@@ -118,13 +118,13 @@ class PeterGlennTests(unittest.TestCase):
 
         def fetch(url):
             asked.append(url)
-            return SKI_PAGE if url.endswith("page=1") else ""
+            # Page 2 has the snowboard cards; page 3 repeats page 1 (nothing new).
+            return {"1": SKI_PAGE, "2": SNOW_PAGE}.get(url.rsplit("=", 1)[1], SKI_PAGE)
 
         found = peterglenn.load("ski", fetch=fetch, sleep=waits.append, policy=(robots, None))
-        self.assertEqual(len(found), 7)
-        self.assertEqual(asked, ["https://www.peterglenn.com/ski/?On+Sale=YES&page=1",
-                                 "https://www.peterglenn.com/ski/?On+Sale=YES&page=2"])
-        self.assertEqual(waits, [peterglenn.PAGE_DELAY])
+        self.assertEqual(len(found), 11)
+        self.assertEqual([url.rsplit("=", 1)[1] for url in asked], ["1", "2", "3"])
+        self.assertEqual(waits, [peterglenn.PAGE_DELAY, peterglenn.PAGE_DELAY])
         blocked = urllib.robotparser.RobotFileParser()
         blocked.parse(["User-agent: *", "Disallow: /ski/"])
         self.assertIsNone(peterglenn.load("ski", fetch=fetch, sleep=waits.append, policy=(blocked, None)))

@@ -138,7 +138,9 @@ def load(sport_id, fetch=None, sleep=time.sleep, policy=None):
                 return None
             break
         if number == 1:
-            pages = last_page(page)
+            # Read on until a page brings nothing new: its page links aren't
+            # always in the HTML (live run, 2026-12-05: only page 1 was read).
+            pages = MAX_PAGES
         batch = [tile for tile in tiles(page) if (tile["id"] or tile["url"]) not in seen]
         if not batch:
             break
