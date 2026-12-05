@@ -73,4 +73,9 @@ def merged(sport, data, changes, history, failed_keys, root=None):
         failed.extend(key for key in section_failed if key not in failed)
         logger.info("%s: %s listings added to %s's page", section.id,
                     sum(len(items or []) for items in section_data.values()), sport.id)
+    if sport.id == "bmx":
+        # BMX-brand parts the MTB shops sell (owner, 2026-12-05: the Odyssey
+        # Bluebird chain was only on MTB).
+        from sports import bmx_from_bike_shops
+        data, history = bmx_from_bike_shops.merged(data, history, root)
     return data, changes, history, failed
