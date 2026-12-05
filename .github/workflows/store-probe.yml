@@ -21,6 +21,10 @@ on:
         description: Optional, one listing page URL to describe for a scraper (classes, prices, paging)
         required: false
         type: string
+      tile:
+        description: Optional, with sample, the CSS class of one product tile, shown in full
+        required: false
+        type: string
 
 permissions:
   contents: read
@@ -45,10 +49,15 @@ jobs:
           SPORT: ${{ inputs.sport }}
           URLS: ${{ inputs.urls }}
           SAMPLE: ${{ inputs.sample }}
+          TILE: ${{ inputs.tile }}
         run: |
           set -euo pipefail
           if [ -n "$SAMPLE" ]; then
-            python -m audit.store_probe --sample "$SAMPLE" --summary "$GITHUB_STEP_SUMMARY"
+            if [ -n "$TILE" ]; then
+              python -m audit.store_probe --sample "$SAMPLE" --tile "$TILE" --around 6000 --summary "$GITHUB_STEP_SUMMARY"
+            else
+              python -m audit.store_probe --sample "$SAMPLE" --summary "$GITHUB_STEP_SUMMARY"
+            fi
             echo '[]' > probe.json
             exit 0
           fi
