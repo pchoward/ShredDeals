@@ -122,13 +122,16 @@
             link.href = webURL(deal.url);
             link.target = "_blank";
             link.rel = "noopener noreferrer";
-            const photo = element("div", "top-deal-photo");
+            const photo = element("div", "top-deal-photo", "No photo");
+            photo.setAttribute("aria-hidden", "true");
             const image = webURL(deal.image);
             if (image) {
                 const img = element("img", "");
-                img.src = image;
                 img.alt = "";
                 img.loading = "lazy";
+                img.addEventListener("load", () => { photo.replaceChildren(img); }, { once:true });
+                img.addEventListener("error", () => img.remove(), { once:true });
+                img.src = image;
                 photo.append(img);
             }
             const tag = element("span", "top-deal-tag", sports.get(deal.sport) + " · " + deal.heading);

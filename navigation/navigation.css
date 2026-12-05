@@ -261,8 +261,8 @@ main { flex:1; min-height:0; overflow:auto; }
 #topDealGrid { display:grid; grid-template-columns:repeat(auto-fill,minmax(175px,1fr)); gap:8px; }
 .top-deal-card { display:block; overflow:hidden; border:1px solid var(--line); border-radius:5px; background:white; color:inherit; text-decoration:none; }
 .top-deal-card:hover .top-deal-name { text-decoration:underline; }
-.top-deal-photo { display:grid; place-items:center; aspect-ratio:1.2; background:#f7f9fb; }
-.top-deal-photo img { width:100%; height:100%; min-height:0; object-fit:contain; }
+.top-deal-photo { position:relative; color:#617286; font-size:11px; display:grid; place-items:center; aspect-ratio:1.2; background:#f7f9fb; }
+.top-deal-photo img { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; background:#f7f9fb; }
 .top-deal-details { padding:8px; overflow-wrap:anywhere; }
 .top-deal-tag, .top-deal-badge { display:inline-block; padding:2px 5px; border-radius:3px; background:#edf2f7; font-size:10px; font-weight:650; }
 .top-deal-tag[data-sport=skate] { background:#fce8de; color:#873619; }

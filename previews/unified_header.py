@@ -49,6 +49,9 @@ def build(output, source=SOURCE):
     live = engine.published_catalogs(source)
     sports = []
     for sport in source_config['sports']:
+        # Top deals belongs to the production shell, not a standalone catalog.
+        if sport['id'] == 'top':
+            continue
         if not re.fullmatch('[a-z][a-z0-9-]*', sport['id']):
             raise ValueError('Invalid sport ID')
         if sport['id'] != 'skate' and sport.get('catalog'):
