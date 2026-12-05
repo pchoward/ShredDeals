@@ -69,3 +69,10 @@ filters. **Change the wireframe first, then the code.**
    as on every sport (jackets, pants, bibs; Tactics' snowboard clothing deals
    and the snow shops'). Rules and values:
    `sports/snowboard/`. Its own scrape: `scrape-snowboard.yml`.
+10. **Top deals** (owner, 2026-12-05) is a tab **after BMX**: "Skate · Ski ·
+   Snowboard · MTB · BMX · Top deals". Not first, and not a strip above the
+   tabs (owner: those "would become the main view"). It shows the best deals
+   across every sport in one grid. Each card is tagged with its sport and
+   heading, with quick filters (All / Hot / All-time lows / Just dropped) and
+   sport tick-boxes. Ranking and caps (3 per heading, 24 per sport, 60 shown)
+   come from `top_deals.py`; the feed is `navigation/top-deals.json`.

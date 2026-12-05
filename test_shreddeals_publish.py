@@ -20,7 +20,8 @@ class ProductionNavigationTests(unittest.TestCase):
             self.assertEqual({str(p.relative_to(root)) for p in root.rglob('*') if p.is_file()},
                              {'index.html','navigation/navigation.js','navigation/navigation.css','navigation/skate-bridge.js',
                               'discover/view.js','discover/mtb-dirt-jump/index.html','.well-known/ucp-agent.json',
-                              *{'navigation/'+sport+'-categories.json' for sport in ('skate', *sports.published_catalogs(SOURCE))}})
+                              'navigation/top-deals.json',
+                      *{'navigation/'+sport+'-categories.json' for sport in ('skate', *sports.published_catalogs(SOURCE))}})
             html=path.read_text();soup=BeautifulSoup(html,'html.parser')
             config=json.loads(soup.select_one('#sportConfig').string)
             self.assertTrue(config['production'])
