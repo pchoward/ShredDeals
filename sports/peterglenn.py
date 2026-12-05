@@ -151,7 +151,7 @@ def load(sport_id, group="gear", fetch=None, sleep=time.sleep, policy=None):
                 break
             if number == 1:
                 read += 1
-            batch = [tile for tile in tiles(page) if (tile["id"] or tile["url"]) not in seen]
+            batch = [dict(tile, section=path) for tile in tiles(page) if (tile["id"] or tile["url"]) not in seen]
             if not batch:
                 break
             seen.update(tile["id"] or tile["url"] for tile in batch)
@@ -171,6 +171,11 @@ def _leaves(tile, top):
     return [c.split("/")[1] for c in tile["categories"] if c.casefold().startswith(top.casefold() + "/")]
 
 
+# Ski gear by the section it's listed in (live run, 2026-12-05: names like
+# "... Ski (Men's) 2026" didn't say "skis", so none were placed).
+SKI_SECTION_PARTS = {"/ski/skis/": "Skis", "/ski/ski-boots/": "Boots", "/ski/ski-bindings/": "Bindings",
+                     "/ski/poles/": "Poles", "/ski/goggles/": "Protection", "/ski/helmets/": "Helmets"}
+
 _APPAREL_LEAF = re.compile(r"jacket|pant|bib|layer|sweater|suit|glove|mitten|hat|beanie|sock|gaiter|headband|"
                            r"hood|fleece|vest|shirt|clothing|apparel|outerwear|footwear|shoe|apres", re.I)
 
@@ -180,6 +185,10 @@ def part_for(sport_id, tile):
     from sports import apparel, packs
     from sports.protection import protects
     name = tile["name"]
+    if sport_id == "ski" and tile.get("section") in SKI_SECTION_PARTS:
+        if packs.is_pack(name):
+            return packs.PART  # ski bags in the gear sections
+        return SKI_SECTION_PARTS[tile["section"]]
     leaves = _leaves(tile, "Ski" if sport_id == "ski" else "Snowboard")
     joined = " ".join(leaves)
     if packs.is_pack(name):

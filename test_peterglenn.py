@@ -142,6 +142,8 @@ class PeterGlennTests(unittest.TestCase):
 
         found = peterglenn.load("ski", "gear", fetch=fetch, sleep=lambda s: None, policy=(robots, None))
         self.assertEqual(len(found), 7)
+        # The section decides: a ski named "... Ski (Men's) 2026" is a ski.
+        self.assertEqual({peterglenn.part_for("ski", tile) for tile in found}, {"Skis"})
         sections = {url.split("?")[0] for url in asked}
         self.assertEqual(sections, {peterglenn.BASE + path for path in peterglenn.SECTIONS["ski"]["gear"]})
 
