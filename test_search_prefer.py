@@ -86,4 +86,5 @@ class SearchV2Tests(unittest.TestCase):
     def test_page_indexes_the_technical_catalog(self):
         text = (ROOT / "page.js").read_text(encoding="utf-8")
         self.assertIn('document.getElementById("technicalCatalog")', text)
-        self.assertIn("doc.specs = words", text)
+        self.assertIn("Object.assign(doc, technical)", text)
+        self.assertIn('specs: [...seen].join(" "), values: [...picks].join("|")', text)
