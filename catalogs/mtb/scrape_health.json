@@ -79487,14 +79487,14 @@
           }
         },
         "Bicycle Warehouse_Bikes": {
-          "count": 27,
+          "count": 26,
           "failed": false,
           "diagnostics": {
             "expected_count": 27.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 0.0,
-            "actual_count": 27,
-            "percentage_change": 0.0,
+            "actual_count": 26,
+            "percentage_change": -3.7,
             "reason": "normal_variation"
           }
         },
@@ -79952,15 +79952,15 @@
           }
         },
         "Cambria_Cockpit": {
-          "count": 183,
+          "count": 182,
           "failed": false,
           "diagnostics": {
             "expected_count": 184.5,
             "baseline_samples": 14,
             "median_absolute_deviation": 8.0,
             "rule_excluded": 7,
-            "actual_count": 183,
-            "percentage_change": -0.8,
+            "actual_count": 182,
+            "percentage_change": -1.4,
             "reason": "normal_variation"
           }
         },
@@ -82249,12 +82249,12 @@
           }
         }
       },
-      "scanned_at": "2026-12-05T03:23:51+00:00",
+      "scanned_at": "2026-12-05T04:21:51+00:00",
       "feeds": {
         "Worldwide Cyclery": 114,
         "Fanatik": 4143,
         "Mike's Bikes": 4547,
-        "Cambria": 7905,
+        "Cambria": 7904,
         "Bikes Online": 903,
         "Colorado Cyclist": 3401,
         "Troy Lee Designs": 218,
@@ -82270,7 +82270,7 @@
         "EVOC": 218,
         "45NRTH": 56,
         "The Lost Co.": 1044,
-        "Bicycle Warehouse": 571,
+        "Bicycle Warehouse": 570,
         "Bike Mart": 2273,
         "evo": 5515
       }
@@ -82455,7 +82455,7 @@
     },
     "Cambria_Cockpit": {
       "date": "2026-12-05",
-      "count": 183
+      "count": 182
     },
     "Cambria_Drivetrain": {
       "date": "2026-12-05",
@@ -82583,7 +82583,7 @@
     },
     "Bicycle Warehouse_Bikes": {
       "date": "2026-12-05",
-      "count": 27
+      "count": 26
     },
     "Bicycle Warehouse_Brakes": {
       "date": "2026-12-05",
@@ -85170,7 +85170,7 @@
       },
       {
         "date": "2026-12-05",
-        "count": 27
+        "count": 26
       }
     ],
     "Bicycle Warehouse_Brakes": [
@@ -87318,7 +87318,7 @@
       },
       {
         "date": "2026-12-05",
-        "count": 183
+        "count": 182
       }
     ],
     "Cambria_Drivetrain": [

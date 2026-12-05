@@ -36175,6 +36175,90 @@
             "reason": "normal_variation"
           }
         },
+        "Peter Glenn_Bindings": {
+          "count": 69,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": null,
+            "baseline_samples": 0,
+            "median_absolute_deviation": null,
+            "actual_count": 69,
+            "percentage_change": null,
+            "reason": "insufficient_history"
+          }
+        },
+        "Peter Glenn_Boots": {
+          "count": 156,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": null,
+            "baseline_samples": 0,
+            "median_absolute_deviation": null,
+            "actual_count": 156,
+            "percentage_change": null,
+            "reason": "insufficient_history"
+          }
+        },
+        "Peter Glenn_Helmets": {
+          "count": 37,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": null,
+            "baseline_samples": 0,
+            "median_absolute_deviation": null,
+            "actual_count": 37,
+            "percentage_change": null,
+            "reason": "insufficient_history"
+          }
+        },
+        "Peter Glenn_Packs": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": null,
+            "baseline_samples": 0,
+            "median_absolute_deviation": null,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "insufficient_history"
+          }
+        },
+        "Peter Glenn_Poles": {
+          "count": 3,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": null,
+            "baseline_samples": 0,
+            "median_absolute_deviation": null,
+            "actual_count": 3,
+            "percentage_change": null,
+            "reason": "insufficient_history"
+          }
+        },
+        "Peter Glenn_Protection": {
+          "count": 34,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": null,
+            "baseline_samples": 0,
+            "median_absolute_deviation": null,
+            "actual_count": 34,
+            "percentage_change": null,
+            "reason": "insufficient_history"
+          }
+        },
+        "Peter Glenn_Skis": {
+          "count": 140,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": null,
+            "baseline_samples": 0,
+            "median_absolute_deviation": null,
+            "actual_count": 140,
+            "percentage_change": null,
+            "reason": "insufficient_history"
+          }
+        },
         "Ski Essentials_Bindings": {
           "count": 18,
           "failed": false,
@@ -36404,14 +36488,14 @@
           }
         },
         "Smith_Protection": {
-          "count": 15,
+          "count": 14,
           "failed": false,
           "diagnostics": {
             "expected_count": 15.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 1.0,
-            "actual_count": 15,
-            "percentage_change": 0.0,
+            "actual_count": 14,
+            "percentage_change": -6.7,
             "reason": "normal_variation"
           }
         },
@@ -37016,7 +37100,7 @@
           }
         }
       },
-      "scanned_at": "2026-12-05T03:14:00+00:00",
+      "scanned_at": "2026-12-05T04:10:17+00:00",
       "feeds": {
         "Gear West": 5461,
         "Utah Ski": 578,
@@ -37162,7 +37246,7 @@
     },
     "Smith_Protection": {
       "date": "2026-12-05",
-      "count": 15
+      "count": 14
     },
     "evo_Boots": {
       "date": "2026-12-05",
@@ -37311,6 +37395,30 @@
     "Gear West_Poles": {
       "date": "2026-12-05",
       "count": 17
+    },
+    "Peter Glenn_Bindings": {
+      "date": "2026-12-05",
+      "count": 69
+    },
+    "Peter Glenn_Boots": {
+      "date": "2026-12-05",
+      "count": 156
+    },
+    "Peter Glenn_Helmets": {
+      "date": "2026-12-05",
+      "count": 37
+    },
+    "Peter Glenn_Poles": {
+      "date": "2026-12-05",
+      "count": 3
+    },
+    "Peter Glenn_Protection": {
+      "date": "2026-12-05",
+      "count": 34
+    },
+    "Peter Glenn_Skis": {
+      "date": "2026-12-05",
+      "count": 140
     }
   },
   "completeness_baseline": {
@@ -39750,6 +39858,48 @@
         "count": 156
       }
     ],
+    "Peter Glenn_Bindings": [
+      {
+        "date": "2026-12-05",
+        "count": 69
+      }
+    ],
+    "Peter Glenn_Boots": [
+      {
+        "date": "2026-12-05",
+        "count": 156
+      }
+    ],
+    "Peter Glenn_Helmets": [
+      {
+        "date": "2026-12-05",
+        "count": 37
+      }
+    ],
+    "Peter Glenn_Packs": [
+      {
+        "date": "2026-12-05",
+        "count": 0
+      }
+    ],
+    "Peter Glenn_Poles": [
+      {
+        "date": "2026-12-05",
+        "count": 3
+      }
+    ],
+    "Peter Glenn_Protection": [
+      {
+        "date": "2026-12-05",
+        "count": 34
+      }
+    ],
+    "Peter Glenn_Skis": [
+      {
+        "date": "2026-12-05",
+        "count": 140
+      }
+    ],
     "SkatePro_Helmets": [
       {
         "date": "2026-11-03",
@@ -41023,7 +41173,7 @@
       },
       {
         "date": "2026-12-05",
-        "count": 15
+        "count": 14
       }
     ],
     "Smith_Skis": [
