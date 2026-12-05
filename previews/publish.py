@@ -100,6 +100,15 @@ def publish(output=SOURCE, catalogs=None):
     if profile != SOURCE / '.well-known' / 'ucp-agent.json':
         shutil.copyfile(SOURCE / '.well-known' / 'ucp-agent.json', profile)
     publish_categories(output, config)
+    # Each sport's searchable deals, so a search finds what's in another
+    # sport too (owner, 2026-12-05). Read from the same pages as the categories.
+    import search_index
+    pages = {}
+    for sport in config['sports']:
+        if sport.get('catalog'):
+            page = output / sport['catalog']
+            pages[sport['id']] = str(page if page.is_file() else SOURCE / sport['catalog'])
+    config['searchIndexes'] = search_index.publish(output, pages)
     # Top deals across every sport (owner, 2026-12-05), for the tab after BMX.
     import top_deals
     config['topDealsURL'] = top_deals.publish(output, SOURCE)

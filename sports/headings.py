@@ -77,6 +77,44 @@ ALIASES = {
 }
 
 
+_GEAR_WORDS = (("Helmets", re.compile(r"\bhelmets?\b|\bfull face\b", re.I)),
+               ("Goggles", re.compile(r"\bgoggles?\b", re.I)),
+               ("Gloves", re.compile(r"\bgloves?\b|\bmitts?\b|\bmittens?\b", re.I)))
+
+
+def search_vocabulary(sport_id, aliases):
+    """A sport's search words with their categories named as its menu
+    headings (owner, 2026-12-05: search must find what's on the site).
+
+    The page tags each deal row with its heading ("Tires & Tubes",
+    "Goggles"), but sports/<id>/aliases.json names the stored categories it
+    also sorts scraped titles into ("Tires", "Protection"). Typed "tires" on
+    BMX filtered to a category no row had and found nothing. This returns a
+    copy with each category renamed to its heading, and Protection's helmet,
+    goggle and glove words moved to those headings. Skate (no headings of its
+    own) is returned unchanged."""
+    if sport_id not in _RENAMED or not isinstance(aliases, dict):
+        return aliases
+    renamed = _RENAMED[sport_id]
+    categories = {}
+
+    def add(heading, words):
+        target = categories.setdefault(heading, [])
+        target.extend(word for word in words if word not in target)
+
+    for category, words in (aliases.get("categories") or {}).items():
+        if category == "Protection":
+            rest = []
+            for word in words:
+                place = next((name for name, pattern in _GEAR_WORDS if pattern.search(word)), None)
+                (add(place, [word]) if place else rest.append(word))
+            if rest:
+                add("Protection", rest)
+            continue
+        add(renamed.get(category, category), words)
+    return dict(aliases, categories=categories)
+
+
 def headings(sport):
     """The sport's menu headings, in order (its store categories when it has
     no headings of its own: Skate)."""

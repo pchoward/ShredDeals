@@ -21,7 +21,8 @@ class ProductionNavigationTests(unittest.TestCase):
                              {'index.html','navigation/navigation.js','navigation/navigation.css','navigation/skate-bridge.js',
                               'discover/view.js','discover/mtb-dirt-jump/index.html','.well-known/ucp-agent.json',
                               'navigation/top-deals.json',
-                      *{'navigation/'+sport+'-categories.json' for sport in ('skate', *sports.published_catalogs(SOURCE))}})
+                      *{'navigation/'+sport+'-categories.json' for sport in ('skate', *sports.published_catalogs(SOURCE))},
+                      *{'navigation/search-'+sport+'.json' for sport in ('skate', *sports.published_catalogs(SOURCE))}})
             html=path.read_text();soup=BeautifulSoup(html,'html.parser')
             config=json.loads(soup.select_one('#sportConfig').string)
             self.assertTrue(config['production'])
