@@ -728,6 +728,31 @@ Brand stays first, as it is today. Open/closed state and counts are unchanged.
 - **Nothing found elsewhere:** no line.
 - **Loading:** an index loads only once.
 
+## 36. Tell the Worker when a search finds nothing (owner, 2026-12-05)
+**Why:** the owner approved anonymous zero-result search logging, to learn what visitors look for that the site doesn't have. Claude's PR adds the Worker endpoint and a weekly report (`docs/search-misses.md`, from `search_misses.py`), which the store monitor turns into synonyms and store candidates.
+
+**API** (the alerts Worker, `ALERTS_UI_CONFIG["apiBase"]` in `page.py`, as in task 33):
+- `POST {apiBase}/v1/search-miss`, JSON `{"sport": "<skate|ski|snowboard|mtb|bmx|top>", "query": "<what was typed>"}`.
+- Reply `202` (including when the Worker chooses not to keep it); `400` for an unknown sport, `403` for a wrong origin, `429` when rate limited, `503` when off. Ignore the reply; never show an error.
+- The Worker normalizes the query and keeps a daily-salted visitor hash, never the IP. It drops queries that look like emails, links or phone numbers.
+
+**Wanted:**
+1. **When:** a typed search finds **no deal in the open sport and none in any other sport**. Use task 35's counts. Before task 35 lands, use the open sport alone.
+2. **Only settled searches:** send after the visitor stops typing for about 1.5 s or presses Enter, not on every keystroke.
+3. **No repeats:** at most once per query per page visit, and not for queries under 2 characters.
+4. **Typed filters count:** the query is what was typed, filters included ("goggles under $10"). If filters chosen in the sidebar (not typed) are what empty the results, don't send.
+5. **Off switch:** nothing is sent when `apiBase` is empty. Use `fetch` with `keepalive: true` and no cookies (`credentials: "omit"`).
+
+**Keep:** URL parameters, `localStorage` keys and the saved-view format. Nothing visible changes.
+
+**Tests** (in the `ci/` pattern):
+- **Sent once:** a zero-result query posts once with the sport and query.
+- **Not sent:**
+  - a query with results, or with results in another sport;
+  - a second identical query, or one under 2 characters;
+  - when the sidebar's filters are what empty the results;
+  - when `apiBase` is empty.
+
 ## 37. Typed sizes and specs on every sport (owner, 2026-12-05)
 **Why:** the owner wants search to "give results if it exists on the site". Spec words already match ("boa", "mips", "hardtail", "gripwalk"), but numbers and sizes didn't. Skate's typed sizes ("53mm", "8.25", "indy 159") work; on the other sports these found nothing or the wrong things: "180cm skis", "100mm waist", "mondo 26.5", "120 flex", "158cm snowboard", "size 10 snowboard boots", "medium helmet", "large knee pads", "carbon frame large".
 

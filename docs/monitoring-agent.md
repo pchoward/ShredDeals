@@ -57,3 +57,11 @@ Codes from stores we can't scrape arrive by email (`docs/newsletter-inbox.md`). 
 
 ## Ended sales (2026-12-04)
 A category that shrinks a lot is held as a short read unless its store's whole Shopify sale feed was read at its usual size (`health.feed_complete`). In that case the drop is listed as `sale_ended`, with no finding and no admin email. Stores without a feed (Tactics, Zumiez and other HTML pages) are still held. Confirm those by hand with `health.ACCEPTED_DROPS`, as before.
+
+## Searches that found nothing (weekly, 2026-12-05)
+On Mondays `search-misses.yml` commits `docs/search-misses.md`: queries at least 3 visitors typed in the last 28 days that found no deal in any sport, with a rough "found now" check. On the first run after it changes:
+- **A word problem** (a brand shorthand, misspelling, plural or model nickname the deals do have): add it to that sport's `aliases.json` (`search/aliases.json` for Skate). One PR for the week's words.
+- **Something we don't carry** (a brand or store we don't read): list it under "Needs you" as a store or brand candidate, one line each. No new stores without the owner.
+- **"Found now" says it's there:** nothing to do; mention it only if it keeps coming back.
+Skip queries that look personal; the report shouldn't hold any, but if one slips through, say so on the issue rather than quoting it.
+
