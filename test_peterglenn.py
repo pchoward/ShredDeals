@@ -121,13 +121,29 @@ class PeterGlennTests(unittest.TestCase):
             # Page 2 has the snowboard cards; page 3 repeats page 1 (nothing new).
             return {"1": SKI_PAGE, "2": SNOW_PAGE}.get(url.rsplit("=", 1)[1], SKI_PAGE)
 
-        found = peterglenn.load("ski", fetch=fetch, sleep=waits.append, policy=(robots, None))
+        found = peterglenn.load("ski", "apparel", fetch=fetch, sleep=waits.append, policy=(robots, None))
         self.assertEqual(len(found), 11)
         self.assertEqual([url.rsplit("=", 1)[1] for url in asked], ["1", "2", "3"])
         self.assertEqual(waits, [peterglenn.PAGE_DELAY, peterglenn.PAGE_DELAY])
         blocked = urllib.robotparser.RobotFileParser()
         blocked.parse(["User-agent: *", "Disallow: /ski/"])
-        self.assertIsNone(peterglenn.load("ski", fetch=fetch, sleep=waits.append, policy=(blocked, None)))
+        self.assertIsNone(peterglenn.load("ski", "gear", fetch=fetch, sleep=waits.append, policy=(blocked, None)))
+
+    def test_gear_comes_from_every_gear_section_and_a_missing_one_is_skipped(self):
+        robots = urllib.robotparser.RobotFileParser()
+        robots.parse(["User-agent: *", "Disallow: /cart.php"])
+        asked = []
+
+        def fetch(url):
+            asked.append(url)
+            if "/ski/poles/" in url:
+                return None  # a section that isn't there
+            return SKI_PAGE if url.endswith("page=1") and "/ski/skis/" in url else ""
+
+        found = peterglenn.load("ski", "gear", fetch=fetch, sleep=lambda s: None, policy=(robots, None))
+        self.assertEqual(len(found), 7)
+        sections = {url.split("?")[0] for url in asked}
+        self.assertEqual(sections, {peterglenn.BASE + path for path in peterglenn.SECTIONS["ski"]["gear"]})
 
     def test_registered_for_ski_snowboard_and_apparel(self):
         from sports import apparel_stores

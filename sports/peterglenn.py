@@ -1,8 +1,8 @@
 """Peter Glenn (peterglenn.com, BigCommerce): ski and snowboard sale pages.
 
 Owner, 2026-12-05 ("yes add it"). Not Shopify: each section's sale filter
-(``/ski/?On+Sale=YES``, ``/snowboard/?On+Sale=YES``, allowed by robots.txt,
-no crawl delay; store probe 2026-12-05) lists 48 products a page as
+(``/ski/skis/?On+Sale=YES``, ``/snowboard/?On+Sale=YES``..., allowed by
+robots.txt, no crawl delay; store probe 2026-12-05; see SECTIONS) lists 48 products a page as
 ``<article class="card" ...>`` tiles that carry their own data:
 
     <article class="card ..." data-entity-id="12616" data-name="Whitespace
@@ -34,7 +34,15 @@ logger = logging.getLogger("sports.peterglenn")
 
 STORE = "Peter Glenn"
 BASE = "https://www.peterglenn.com"
-SECTIONS = {"ski": "/ski/", "snowboard": "/snowboard/"}
+# Sale sections per sport: gear and clothing. Ski's main section lists
+# clothing first and runs past 30 pages (live run, 2026-12-05: no skis in the
+# first 1,440 products), so its gear is read from the gear subsections.
+SECTIONS = {
+    "ski": {"gear": ("/ski/skis/", "/ski/ski-boots/", "/ski/ski-bindings/", "/ski/poles/", "/ski/goggles/",
+                     "/ski/helmets/"),
+            "apparel": ("/ski/",)},
+    "snowboard": {"gear": ("/snowboard/",), "apparel": ("/snowboard/",)},
+}
 LISTING = BASE + "{path}?On+Sale=YES&page={page}"
 MAX_PAGES = 30  # live run 2026-12-05: the ski sale ran past 15 pages
 PAGE_DELAY = 3.0
@@ -108,12 +116,13 @@ def last_page(page):
     return min(max((int(n) for n in _PAGES.findall(page or "")), default=1), MAX_PAGES)
 
 
-def load(sport_id, fetch=None, sleep=time.sleep, policy=None):
-    """Every sale tile in this sport's section, or None when robots.txt or
-    the first page can't be read."""
+def load(sport_id, group="gear", fetch=None, sleep=time.sleep, policy=None):
+    """Every sale tile in this sport's sections for ``group`` (gear or
+    apparel), or None when robots.txt or every section's first page can't be
+    read. A section that can't be read is skipped with a warning."""
     own = fetch is None and policy is None
-    if own and sport_id in _cache:
-        return _cache[sport_id]
+    if own and (sport_id, group) in _cache:
+        return _cache[(sport_id, group)]
     if policy is None:
         from stores.shopify import robots_policy
         policy = robots_policy(BASE)
@@ -123,34 +132,37 @@ def load(sport_id, fetch=None, sleep=time.sleep, policy=None):
     robots, crawl_delay = policy
     delay = max(PAGE_DELAY, crawl_delay or 0)
     fetch = fetch or _fetch
-    path = SECTIONS[sport_id]
-    found, seen, pages, number = [], set(), 1, 1
-    while number <= pages:
-        url = LISTING.format(path=path, page=number)
-        if not robots.can_fetch(_USER_AGENT, url):
-            logger.error("Peter Glenn: robots.txt disallows %s; not requested", url)
-            return None if number == 1 else found
-        if number > 1:
-            sleep(delay)
-        page = fetch(url)
-        if page is None:
+    found, seen, read, requests = [], set(), 0, 0
+    for path in SECTIONS[sport_id][group]:
+        # Read on until a page brings nothing new: its page links aren't
+        # always in the HTML (live run, 2026-12-05: only page 1 was read).
+        for number in range(1, MAX_PAGES + 1):
+            url = LISTING.format(path=path, page=number)
+            if not robots.can_fetch(_USER_AGENT, url):
+                logger.error("Peter Glenn: robots.txt disallows %s; not requested", url)
+                break
+            if requests:
+                sleep(delay)
+            requests += 1
+            page = fetch(url)
+            if page is None:
+                if number == 1:
+                    logger.warning("Peter Glenn: %s could not be read; skipped this run", url)
+                break
             if number == 1:
-                return None
-            break
-        if number == 1:
-            # Read on until a page brings nothing new: its page links aren't
-            # always in the HTML (live run, 2026-12-05: only page 1 was read).
-            pages = MAX_PAGES
-        batch = [tile for tile in tiles(page) if (tile["id"] or tile["url"]) not in seen]
-        if not batch:
-            break
-        seen.update(tile["id"] or tile["url"] for tile in batch)
-        found.extend(batch)
-        number += 1
-    logger.info("Peter Glenn %s sale: %s products on %s pages, %s with a was price", sport_id, len(found),
-                number - 1, sum(1 for tile in found if tile["was"]))
+                read += 1
+            batch = [tile for tile in tiles(page) if (tile["id"] or tile["url"]) not in seen]
+            if not batch:
+                break
+            seen.update(tile["id"] or tile["url"] for tile in batch)
+            found.extend(batch)
+    if not read:
+        return None
+    logger.info("Peter Glenn %s %s sale: %s products from %s of %s sections (%s pages), %s with a was price",
+                sport_id, group, len(found), read, len(SECTIONS[sport_id][group]), requests,
+                sum(1 for tile in found if tile["was"]))
     if own:
-        _cache[sport_id] = found
+        _cache[(sport_id, group)] = found
     return found
 
 
@@ -200,11 +212,13 @@ def part_for(sport_id, tile):
 
 class PeterGlennScraper(Scraper):
     def __init__(self, sport_id, part):
-        super().__init__(STORE, LISTING.format(path=SECTIONS[sport_id], page=1), part)
+        from sports import apparel
+        self.group = "apparel" if part == apparel.PART else "gear"
+        super().__init__(STORE, LISTING.format(path=SECTIONS[sport_id][self.group][0], page=1), part)
         self.sport_id = sport_id
 
     def scrape(self):
-        found = load(self.sport_id)
+        found = load(self.sport_id, self.group)
         if found is None:
             return None
         return self.items_from(found)

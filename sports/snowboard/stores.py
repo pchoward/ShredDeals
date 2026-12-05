@@ -51,7 +51,7 @@ def product_part(product_type, title, tags=None):
         # Peter Glenn 2026-12-05) isn't a board: singular "Bib"/"Pant" too.
         if not re.search(r"\b(?:bags?|wax|leash|stomp|lock|tool|jackets?|pants?|bibs?|gloves?|mitts?|mittens?"
                          r"|helmets?|goggles?|boots?|bindings?|socks?|hoodies?|tees?|shirts?|beanies?|hats?|suits?"
-                         r"|shells?|anoraks?|vests?|layers?|fleece|package|kit)\b", name, re.I):
+                         r"|shells?|anoraks?|vests?|layers?|fleece|package|kit|cases?|sleeves?|covers?|tubes?)\b", name, re.I):
             return "Snowboards"
     return None
 
