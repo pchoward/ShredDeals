@@ -303,7 +303,7 @@ _PRICE = re.compile(r"\$\s?\d[\d,]*(?:\.\d{2})?")
 _PRICE_WORDS = re.compile(r"\b(?:was|reg(?:ular)?|msrp|retail|list|sale|now|save|you save|our price|price)\b", re.I)
 
 
-def sample_page(url, fetch=_get, sleep=time.sleep, around=900, snippets=2):
+def sample_page(url, fetch=_get, sleep=time.sleep, around=900, snippets=2, tile_class=None):
     """How one listing page is built, for writing a scraper (2026-11-29,
     Universal Cycles' non-Shopify "Specials"): the most repeated CSS classes,
     the markup around the first prices, price wording and paging links.
@@ -366,8 +366,11 @@ def sample_page(url, fetch=_get, sleep=time.sleep, around=900, snippets=2):
     lines.append("Spec blocks: " + (" ## ".join(blocks[:8]) or "none"))
     # The first product tile itself: the most repeated class naming a
     # product, item or card (Universal Cycles: product-box).
-    tile = next((c for c, n in classes.most_common(60) if n >= 2 and re.search(r"product|item|card|tile|grid", c, re.I)
-                 and not re.search(r"list-group|nav|menu", c, re.I)), None)
+    # ``tile_class`` picks the tile when the guess lands inside it
+    # (2026-12-05, Peter Glenn: "card-text" rather than the whole "card").
+    tile = tile_class or next((c for c, n in classes.most_common(60) if n >= 2
+                               and re.search(r"product|item|card|tile|grid", c, re.I)
+                               and not re.search(r"list-group|nav|menu", c, re.I)), None)
     if tile:
         found = [m.start() for m in re.finditer(r'class="[^"]*\b' + re.escape(tile) + r'\b', body)]
         for index, at in enumerate(found[:snippets]):
@@ -399,9 +402,11 @@ def main(argv=None):
     parser.add_argument("--json", help="also write the full report as JSON here")
     parser.add_argument("--summary", help="append the markdown report here (e.g. $GITHUB_STEP_SUMMARY)")
     parser.add_argument("--sample", help="instead: show how this one listing page is built (for a scraper)")
+    parser.add_argument("--tile", help="with --sample: the CSS class of one product tile")
+    parser.add_argument("--around", type=int, default=900, help="with --sample: characters shown per tile (x2)")
     args = parser.parse_args(argv)
     if args.sample:
-        text = sample_page(args.sample)
+        text = sample_page(args.sample, around=args.around, tile_class=args.tile)
         print(text)
         if args.summary:
             with open(args.summary, "a", encoding="utf-8") as handle:

@@ -21,6 +21,14 @@ on:
         description: Optional, one listing page URL to describe for a scraper (classes, prices, paging)
         required: false
         type: string
+      tile:
+        description: Optional, with sample, the CSS class of one product tile, shown in full
+        required: false
+        type: string
+      try_store:
+        description: Optional, "<store> <sport>" (e.g. "peterglenn ski") to run a store's reader and print what it would list; nothing is saved
+        required: false
+        type: string
 
 permissions:
   contents: read
@@ -45,10 +53,23 @@ jobs:
           SPORT: ${{ inputs.sport }}
           URLS: ${{ inputs.urls }}
           SAMPLE: ${{ inputs.sample }}
+          TILE: ${{ inputs.tile }}
+          TRY_STORE: ${{ inputs.try_store }}
         run: |
           set -euo pipefail
+          if [ -n "$TRY_STORE" ]; then
+            [[ "$TRY_STORE" =~ ^[a-z]+\ [a-z]+$ ]] || { echo "try_store must be '<store> <sport>'"; exit 1; }
+            pip install -q -r requirements.txt
+            python -m audit.try_store $TRY_STORE | tee -a "$GITHUB_STEP_SUMMARY"
+            echo '[]' > probe.json
+            exit 0
+          fi
           if [ -n "$SAMPLE" ]; then
-            python -m audit.store_probe --sample "$SAMPLE" --summary "$GITHUB_STEP_SUMMARY"
+            if [ -n "$TILE" ]; then
+              python -m audit.store_probe --sample "$SAMPLE" --tile "$TILE" --around 6000 --summary "$GITHUB_STEP_SUMMARY"
+            else
+              python -m audit.store_probe --sample "$SAMPLE" --summary "$GITHUB_STEP_SUMMARY"
+            fi
             echo '[]' > probe.json
             exit 0
           fi
