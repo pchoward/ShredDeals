@@ -727,3 +727,30 @@ Brand stays first, as it is today. Open/closed state and counts are unchanged.
 - **Filters:** a typed filter is applied ("indy 159" counts only Skate's 159 trucks), and "goggles" counts goggles, not all protection.
 - **Nothing found elsewhere:** no line.
 - **Loading:** an index loads only once.
+
+## 37. Typed sizes and specs on every sport (owner, 2026-12-05)
+**Why:** the owner wants search to "give results if it exists on the site". Spec words already match ("boa", "mips", "hardtail", "gripwalk"), but numbers and sizes didn't. Skate's typed sizes ("53mm", "8.25", "indy 159") work; on the other sports these found nothing or the wrong things: "180cm skis", "100mm waist", "mondo 26.5", "120 flex", "158cm snowboard", "size 10 snowboard boots", "medium helmet", "large knee pads", "carbon frame large".
+
+**Data (Claude's PR, done):**
+- Each `navigation/search-<sport>.json` now has `fields`: every filter with `key`, `param` (the URL parameter), `label`, `words` (what people type for it: "ski length", "length", "cm"; "mondo", "boot size", "size"…) and `categories` (the headings it applies to).
+- Each field has `values`: `{value, min?, max?, unit?, words?}`. The numbers are parsed from the value ("150–159 cm" → 150–159 cm; "Stiff (105–120)" → 105–120; "Under 85 mm"; "25T"; `20"` → 20 in), and sizes carry names (M → "medium", "med", "md"; XL → "extra large").
+- Each row has `values`: `"ski_length=180–189 cm|ski_gender=Men"`, its filter values by URL parameter.
+- Fix: deal rows now get their spec words. The index builder had been missing them, so "158 snowboard" found nothing.
+
+**Reference:** `docs/typed-specs-reference.cjs` runs in Node against the published files and turns each failing query above into the right filter. For example, "177 skis" → ski length 170–179; "29 x 2.4 tire" → wheel 29 + tire width 2.4; "medium bindings" → snowboard binding size M; "12 speed cassette" → 12-speed. The rules it follows:
+1. **Candidate fields:** only fields that apply to the typed category, or to any category if none was typed.
+2. **Size words** (`values[].words`): match whole words. A one-letter size ("m", "l") only counts next to a field word ("size m").
+3. **Numbers:** a number, with an optional unit typed or glued ("180cm", `20"`, "25t", "12 speed"), picks every value whose range holds it.
+   - Prefer a field whose word is typed ("120 flex", "mondo 26.5", "150mm travel").
+   - Then prefer a closed range over an open-ended one ("177" is a ski length, not the "over 20 m" turn radius).
+   - If it's still ambiguous, leave it as words.
+4. **What the visitor sees:** the picks become the **same filter as ticking those boxes** (the field's `param` and values), shown as a removable chip like Skate's "53mm". The matched words are removed from the free-text part of the query.
+
+**Wanted:**
+- **Engine** (`search/search.js`): `parseQuery` reads typed specs from a sport's `fields`, returning `filters.specs = {param: [values]}` plus chip tokens. Skate's existing size, durometer and truck parsing is unchanged.
+- **Page:** apply `filters.specs` like the sidebar's own technical selection (same values, same `SportSpecFilters.allows` path) without changing the sidebar, as typed store and category filters already work. The page can take its own sport's `fields` from its `navigation/search-<sport>.json` (it's fetched for task 35 anyway) or have `page.py` embed them.
+- **Task 35** ("Also found in…"): another sport's counts apply its picks to `rows[].values`, as the reference does.
+
+**Keep:** URL parameters, `localStorage` keys and the saved-view format. Skate's search behaviour and results are unchanged.
+
+**Tests** (in the `ci/` pattern, from a small fixture): each example above becomes its filter and chip; removing the chip widens the results; an ambiguous number stays as words; a bare "m" doesn't pick a size.
