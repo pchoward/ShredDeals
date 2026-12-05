@@ -72,7 +72,10 @@
     // Aliases (search/aliases.json): phrase -> canonical, both normalized.
     let vocabulary = { phrases: new Map(), longest: 1, stores: new Map(), categories: new Map(), terms: [] };
 
-    function configure(aliases) {
+    let specFields = [];
+
+    function configure(aliases, fields = []) {
+        specFields = fields;
         const phrases = new Map();
         const stores = new Map();
         const categories = new Map();
@@ -253,11 +256,81 @@
      * discountMin, stores and parts (any of them); ``tokens`` lists what was read, with its place in ``text`` (for
      * chips); ``remainingText`` is the rest, for the fuzzy search.
      */
-    function parseQuery(text) {
+    function readTypedSpecs(raw, fields, parts, spans) {
+        const eligible = fields.filter(field => !parts.length || !field.categories.length ||
+            field.categories.some(part => parts.includes(part)));
+        const text = raw.toLowerCase();
+        const escape = word => word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        const mentions = new Map(eligible.map(field => [field, field.words.flatMap(word => {
+            const pattern = new RegExp("(?<![a-z0-9])" + escape(word) + "(?![a-z0-9])", "g");
+            return Array.from(text.matchAll(pattern), match => ({start:match.index,end:match.index + match[0].length}));
+        })]));
+        const tokens = [];
+        function read(start, end, candidates, singleLetter, preferredKey) {
+            if (overlaps(spans, start, end)) return;
+            const nearby = (field, adjacent) => mentions.get(field).find(word => {
+                if (overlaps([{start,end}], word.start, word.end)) return false;
+                const gap = word.end <= start ? text.slice(word.end,start) : text.slice(end,word.start);
+                return !adjacent || /^\s*$/.test(gap);
+            });
+            if (singleLetter) candidates = candidates.filter(([field]) => nearby(field, true));
+            if (preferredKey && candidates.some(([field]) => field.key === preferredKey))
+                candidates = candidates.filter(([field]) => field.key === preferredKey);
+            const named = candidates.filter(([field]) => nearby(field, true));
+            const contextual = named.length ? named : candidates.filter(([field]) => nearby(field, false));
+            if (contextual.length) candidates = contextual;
+            const closed = candidates.filter(([,values]) => values.some(value => value.min != null && value.max != null));
+            if (candidates.length > 1 && closed.length) candidates = closed;
+            if (candidates.length !== 1) return;
+            const [field, values] = candidates[0];
+            const word = nearby(field, true);
+            if (word && !overlaps(spans, word.start, word.end)) {
+                start = Math.min(start, word.start);
+                end = Math.max(end, word.end);
+            }
+            spans.push({start,end});
+            tokens.push({kind:"spec", param:field.param, value:values.map(value => value.value),
+                label:field.label + ": " + values.map(value => value.value).join(" / "), start,end});
+        }
+        const sizeWords = [...new Set(eligible.flatMap(field => field.values.flatMap(value => value.words || [])))]
+            .sort((a,b) => b.length-a.length);
+        if (sizeWords.length) {
+            const pattern = new RegExp("(?<![a-z0-9])(?:" + sizeWords.map(escape).join("|") + ")(?![a-z0-9])", "g");
+            for (const match of text.matchAll(pattern)) {
+                const word = match[0];
+                read(match.index, match.index + word.length, eligible.map(field =>
+                    [field,field.values.filter(value => value.words?.includes(word))]).filter(([,values]) => values.length),
+                    word.length === 1);
+            }
+        }
+        const tire = /\b(\d+(?:\.\d+)?)\s*x\s*(\d+(?:\.\d+)?)\s*(?:tires?\b|tyres?\b)/.exec(text);
+        const numbers = /(?<![a-z0-9.])(\d+(?:\.\d+)?)\s*(cm|mm|in|["″]|t|h|l|speed|spd)?(?![a-z0-9.])/g;
+        for (const match of text.matchAll(numbers)) {
+            const number = Number(match[1]);
+            const unit = (match[2] || "").replace(/["″]/, "in").replace("spd", "speed");
+            let end = match.index + match[0].trimEnd().length;
+            let preferredKey;
+            if (tire && match.index === tire.index) {
+                preferredKey = "wheel_size";
+                end += /^\s*x\s*/.exec(text.slice(end))?.[0].length || 0;
+            } else if (tire && match.index === tire.index + tire[0].indexOf(tire[2], tire[1].length)) {
+                preferredKey = "tire_width";
+            }
+            read(match.index, end, eligible.map(field => [field,field.values.filter(value =>
+                (value.min != null || value.max != null) &&
+                (value.min == null || number >= value.min) && (value.max == null || number <= value.max) &&
+                (!unit || (value.unit ? value.unit === unit : field.words.includes(unit)))
+            )]).filter(([,values]) => values.length), false, preferredKey);
+        }
+        return tokens;
+    }
+
+    function parseQuery(text, fields = specFields) {
         const raw = String(text == null ? "" : text);
         const spans = [];
         const tokens = [];
         PATTERNS.forEach(pattern => {
+            if (fields.length && !["priceMin", "priceMax", "discountMin"].includes(pattern.kind)) return;
             pattern.re.lastIndex = 0;
             let match;
             while ((match = pattern.re.exec(raw))) {
@@ -272,7 +345,8 @@
         phraseTokens(raw, spans, "store", vocabulary.stores).forEach(token => tokens.push(token));
         phraseTokens(raw, spans, "part", vocabulary.categories).forEach(token => tokens.push(token));
         const partTokens = tokens.filter(t => t.kind === "part");
-        if (!partTokens.length || partTokens.every(t => t.value === "Trucks")) {
+        if (fields.length) tokens.push(...readTypedSpecs(raw, fields, partTokens.map(token => token.value), spans));
+        if (!fields.length && (!partTokens.length || partTokens.every(t => t.value === "Trucks"))) {
             const native = /\b(indy|independent|ace)\s+(\d{2,3})\b/gi;
             let match;
             while ((match = native.exec(raw))) {
@@ -294,9 +368,12 @@
         const filters = {};
         tokens.forEach(token => {
             token.raw = raw.slice(token.start, token.end);
-            token.label = token.kind === "duros" ? duroLabel(token.typed, token.value) : label(token.kind, token.value);
+            token.label ||= token.kind === "duros" ? duroLabel(token.typed, token.value) : label(token.kind, token.value);
             // Several stores or categories widen the search: any of them.
-            if (token.kind === "duros") filters.duros = (filters.duros || []).concat(token.value);
+            if (token.kind === "spec") {
+                filters.specs ||= {};
+                filters.specs[token.param] = [...new Set((filters.specs[token.param] || []).concat(token.value))];
+            } else if (token.kind === "duros") filters.duros = (filters.duros || []).concat(token.value);
             else if (token.kind === "store") filters.stores = (filters.stores || []).concat(token.value);
             else if (token.kind === "truckNatives") filters.truckNatives = (filters.truckNatives || []).concat(token.value);
             else if (token.kind === "part") filters.parts = (filters.parts || []).concat(token.value);
@@ -383,6 +460,11 @@
     function rowAllows(filters, row, near) {
         const data = (row && row.dataset) || row || {};
         if (!filters) return true;
+        if (!row?.dataset && filters.specs) {
+            const values = new Set(String(data.values || "").split("|"));
+            if (!Object.entries(filters.specs).every(([param, choices]) =>
+                choices.some(choice => values.has(param + "=" + choice)))) return false;
+        }
         if ((filters.truckFit || filters.truckNatives) && typeof TruckFit !== "undefined") {
             if ((data.part || data.category) !== "Trucks") return false;
             if (!TruckFit.options({dataset: data}, {fits: filters.truckFit ? [filters.truckFit] : [], native: filters.truckNatives || []}, filters).length) return false;
@@ -431,7 +513,7 @@
             duros: data.duros || "",
             diameters: data.diameters || "", widths: data.widths || "", specOffers: data.specOffers || "",
             truckOffers: data.truckOffers || "",
-            specs: data.specs || ""
+            specs: data.specs || "", values: data.values || ""
         };
     }
 
@@ -656,6 +738,7 @@
 
     return {
         configure: configure,
+        configureSpecFields: fields => { specFields = fields; },
         suggest: suggest,
         didYouMean: didYouMean,
         highlightRanges: highlightRanges,

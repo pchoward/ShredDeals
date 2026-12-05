@@ -709,7 +709,9 @@ function truckSelection(overrides) {
 function technicalSelection(overrides, selected) {
     const over = overrides || {};
     const search = Object.prototype.hasOwnProperty.call(over, "search") ? over.search : state.search;
-    return SportSpecFilters.resolve(over.part ?? state.part, search, selected);
+    const selection = SportSpecFilters.resolve(over.part ?? state.part, search, selected);
+    const specs = typedFilters(search).specs;
+    return specs ? { ...selection, ...SportSpecFilters.typedSelection(specs) } : selection;
 }
 
 function selectedShoePrice(row, technical, ranges, overrides) {
@@ -1547,8 +1549,8 @@ function ensureSearchIndex() {
         const specs = technicalSearchWords();
         searchIndex = SkateSearch.createIndex(dealRows().map(row => {
             const doc = SkateSearch.docFromRow(row);
-            const words = specs[row.dataset.url || ""];
-            if (words) doc.specs = words;
+            const technical = specs[row.dataset.url || ""];
+            if (technical) Object.assign(doc, technical);
             return doc;
         }));
     }
@@ -1564,15 +1566,18 @@ function technicalSearchWords() {
     if (!node) return out;
     let catalog;
     try { catalog = JSON.parse(node.textContent); } catch (error) { return out; }
+    const params = new Map((catalog?.fields || []).map(field => [field.key, field.param]));
     Object.entries((catalog && catalog.items) || {}).forEach(([url, item]) => {
         const seen = new Set();
-        ((item && item.offers) || []).forEach(offer => Object.values((offer && offer.specs) || {}).forEach(values => {
+        const picks = new Set();
+        ((item && item.offers) || []).forEach(offer => Object.entries((offer && offer.specs) || {}).forEach(([key, values]) => {
             (Array.isArray(values) ? values : [values]).forEach(value => {
                 const text = String(value == null ? "" : value).replace(/\([^)]*\)/g, " ").replace(/\s+/g, " ").trim();
                 if (text) seen.add(text);
+                if (params.has(key) && value != null) picks.add(params.get(key) + "=" + value);
             });
         }));
-        if (seen.size) out[url] = Array.from(seen).join(" ");
+        if (seen.size) out[url] = { specs: [...seen].join(" "), values: [...picks].join("|") };
     });
     return out;
 }
@@ -1604,10 +1609,12 @@ function inferredParts(filters, hits) {
     const current = state.part || "all";
     if (filters.parts || current === "all") return null;
     if (filters.diameter != null || filters.duros) return current === "Wheels" ? null : ["Wheels"];
-    if (!hits || !hits.size) return null;
+    if ((!hits || !hits.size) && !filters.specs) return null;
     const found = {};
     dealRows().forEach(row => {
-        if (hits.has(row.dataset.id) && SkateSearch.rowAllows(filters, row)) found[row.dataset.part || ""] = true;
+        if ((!hits || hits.has(row.dataset.id)) && SkateSearch.rowAllows(filters, row) &&
+            (!filters.specs || SportSpecFilters.typedPartAllows(row.dataset.part, filters.specs)))
+            found[row.dataset.part || ""] = true;
     });
     if (found[current]) return null;
     const parts = Object.keys(found).filter(Boolean);
@@ -1627,7 +1634,8 @@ function searchMatches(row, query, near) {
     const typed = typedSearch(query);
     if (!typed) return (row.dataset.search || "").toLowerCase().includes(String(query).toLowerCase());
     if (typed.hits && !typed.hits.has(row.dataset.id)) return false;
-    return SkateSearch.rowAllows(typed.filters, row, near);
+    return (!typed.filters.specs || SportSpecFilters.typedPartAllows(row.dataset.part, typed.filters.specs)) &&
+        SkateSearch.rowAllows(typed.filters, row, near);
 }
 
 // Lists outside the index (Disappeared, All-time lows) match word by word.

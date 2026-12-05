@@ -91,6 +91,13 @@
             sync,
             mainValues,
             resolve,
+            typedSelection(specs){
+                return Object.fromEntries(fields.filter(field=>specs[field.param])
+                    .map(field=>[field.key,specs[field.param]]));
+            },
+            typedPartAllows(part,specs){
+                return fields.every(field=>!specs[field.param]||applies(field,part));
+            },
             paintSelection(part,search){showingMain=mainValues(part,search).length>0;paint();},
             kindValues(part){
                 if(!kind||part==='all'||!applies(kind,part))return [];
