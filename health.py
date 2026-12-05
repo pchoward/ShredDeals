@@ -89,6 +89,9 @@ ACCEPTED_DROPS = {
     "Mike's Bikes_Tools & Care": "2026-12-04",
     "The Lost Co._Pedals": "2026-12-04",
     "The Lost Co._Wheels": "2026-12-04",
+    # Store monitor, 2026-12-01: Sourceboards' Cyber Monday deck sale ended
+    # (285 -> ~60, its usual count; 248 of the 285 were 15-24% off).
+    "Sourceboards_Decks": "2026-12-01",
 }
 # A sale that ends is not a broken read (owner, 2026-12-04: "Yes" to letting
 # the guard spot ended sales itself, after three nights of accepting Black
