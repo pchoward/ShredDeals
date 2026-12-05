@@ -7073,6 +7073,19 @@ function init() {
         syncSearchSort();
         queueFilters();
     });
+    if (typeof mountSearchMisses !== "undefined") mountSearchMisses(window, search, {
+        apiBase: window.SKATEDEALS_ALERTS?.apiBase,
+        sport: typeof SPORT_SETTINGS === "undefined" ? "skate" : SPORT_SETTINGS.id,
+        isMiss(query) {
+            if (navMode !== "deals" || (window.frameElement && window.frameElement.hidden)) return false;
+            // Do not attribute sidebar exclusions to a typed search.
+            if (collectFilterActions().some(action => action.key !== "search" && action.key !== "part")) return false;
+            const typed = typedSearch(query);
+            const parts = typed?.parsed.filters.parts;
+            return !dealRows().some(row => (!parts || parts.includes(row.dataset.part)) &&
+                rowMatchesNow(row, { search: query, part: row.dataset.part }));
+        }
+    });
     ["priceMin", "priceMax", "discountMin", "discountMax", "scoreMin", "scoreMax"].forEach(id => {
         const node = document.getElementById(id);
         if (node) node.addEventListener("input", queueFilters);
