@@ -1,19 +1,25 @@
 {
-  "checked_at": "2026-12-04T11:21:55+00:00",
+  "checked_at": "2026-12-05T03:34:16+00:00",
   "counts": {
-    "action": 0,
-    "watch": 1
+    "action": 1,
+    "watch": 0
   },
-  "date": "2026-12-04",
+  "date": "2026-12-05",
   "findings": [
     {
-      "change": "drop",
-      "count": 260,
-      "kind": "volume",
-      "level": "watch",
-      "median": 456,
-      "store": "Mike's Bikes"
+      "count": 1,
+      "examples": [
+        {
+          "name": "Sunlite Nylon Sport 9/16` Loose Ball Black Composite 104x97x26mm",
+          "part": "Pedals",
+          "store": "Bike Mart"
+        }
+      ],
+      "field": "pedal_type",
+      "kind": "new_unclassified",
+      "label": "pedal type",
+      "level": "action"
     }
   ],
-  "last_scrape": "2026-12-04T11:10:41+00:00"
+  "last_scrape": "2026-12-05T03:23:51+00:00"
 }

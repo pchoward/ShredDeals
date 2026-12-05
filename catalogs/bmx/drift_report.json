@@ -1,35 +1,11 @@
 {
-  "checked_at": "2026-12-04T11:21:55+00:00",
+  "checked_at": "2026-12-05T03:34:16+00:00",
   "counts": {
-    "action": 3,
-    "watch": 1
+    "action": 1,
+    "watch": 2
   },
-  "date": "2026-12-04",
+  "date": "2026-12-05",
   "findings": [
-    {
-      "change": "drop",
-      "count": 225,
-      "kind": "volume",
-      "level": "action",
-      "median": 1014,
-      "store": "Source BMX US"
-    },
-    {
-      "change": "drop",
-      "count": 0,
-      "kind": "volume",
-      "level": "action",
-      "median": 122.0,
-      "store": "Sparky's Brands"
-    },
-    {
-      "change": "drop",
-      "count": 5,
-      "kind": "volume",
-      "level": "action",
-      "median": 31,
-      "store": "Tactics"
-    },
     {
       "field": "top_tube",
       "items": 21,
@@ -39,7 +15,27 @@
       "median": 0.513,
       "share": 0.238,
       "store": "Albe's BMX"
+    },
+    {
+      "field": "fork_offset",
+      "items": 20,
+      "key": "Source BMX US_Frames & Forks",
+      "kind": "fill",
+      "level": "action",
+      "median": 0.302,
+      "share": 0,
+      "store": "Source BMX US"
+    },
+    {
+      "field": "color",
+      "items": 24,
+      "key": "Source BMX US_Tires",
+      "kind": "fill",
+      "level": "watch",
+      "median": 0.354,
+      "share": 0.083,
+      "store": "Source BMX US"
     }
   ],
-  "last_scrape": "2026-12-04T10:47:22+00:00"
+  "last_scrape": "2026-12-05T03:01:51+00:00"
 }

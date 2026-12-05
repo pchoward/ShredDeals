@@ -1,31 +1,31 @@
 {
-  "checked_at": "2026-12-04T11:21:55+00:00",
+  "checked_at": "2026-12-05T03:34:16+00:00",
   "counts": {
-    "action": 2,
-    "watch": 0
+    "action": 0,
+    "watch": 2
   },
-  "date": "2026-12-04",
+  "date": "2026-12-05",
   "findings": [
     {
       "field": "kind",
-      "items": 20,
+      "items": 21,
       "key": "evo_Bindings",
       "kind": "fill",
-      "level": "action",
-      "median": 0.345,
-      "share": 0,
+      "level": "watch",
+      "median": 0.344,
+      "share": 0.048,
       "store": "evo"
     },
     {
       "field": "ski_type",
-      "items": 20,
+      "items": 21,
       "key": "evo_Bindings",
       "kind": "fill",
-      "level": "action",
-      "median": 0.345,
-      "share": 0,
+      "level": "watch",
+      "median": 0.344,
+      "share": 0.048,
       "store": "evo"
     }
   ],
-  "last_scrape": "2026-12-04T10:59:42+00:00"
+  "last_scrape": "2026-12-05T03:14:00+00:00"
 }
