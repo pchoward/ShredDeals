@@ -11629,6 +11629,50 @@ const PACK_FILTER_VALUES = {"packSizes": ["Under 15L", "15\u201324L", "25\u20133
     return {mount, formatMoney};
 });
 
+/* Report settled misses without adding UI, cookies, or persistent state. */
+(function (root, mount) {
+    if (typeof module === "object" && module.exports) module.exports = mount;
+    else root.mountSearchMisses = mount;
+})(typeof window === "undefined" ? globalThis : window, function (win, input, options) {
+    const { apiBase, sport, isMiss } = options;
+    if (!apiBase || !input) return;
+    // The shell keeps this set when navigating between its catalog frames.
+    let visit = win;
+    try {
+        if (win.parent.location.origin === win.location.origin) visit = win.parent;
+    } catch (_) { /* A standalone or cross-origin catalog has its own visit. */ }
+    const sent = visit.shredSearchMisses ||= new Set();
+    let edited = false;
+    let timer;
+    function schedule(delay) {
+        win.clearTimeout(timer);
+        const query = input.value.trim();
+        const key = query.toLowerCase().replace(/\s+/g, " ");
+        if (!edited || query.length < 2 || sent.has(key)) return;
+        timer = win.setTimeout(() => {
+            if (input.value.trim() !== query || sent.has(key) || !isMiss(query)) return;
+            sent.add(key);
+            win.fetch(apiBase.replace(/\/+$/, "") + "/v1/search-miss", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ sport, query }),
+                keepalive: true,
+                credentials: "omit"
+            }).catch(() => {});
+        }, delay);
+    }
+    input.addEventListener("input", event => {
+        edited = true;
+        if (event.isComposing) win.clearTimeout(timer);
+        else schedule(1500);
+    });
+    input.addEventListener("compositionend", () => schedule(1500));
+    input.addEventListener("keydown", event => {
+        if (event.key === "Enter" && !event.isComposing) schedule(0);
+    });
+    win.addEventListener("pagehide", () => win.clearTimeout(timer));
+});
+
 // The sort a fresh visit opens on, and the one a link without ?sort= means.
 // Keep in step with query_state.DEFAULT_SORT.
 const DEFAULT_SORT = "discount";
@@ -12353,7 +12397,7 @@ function selectedShoePrice(row, technical, ranges, overrides) {
             ranges || technicalPriceConstraints());
         if (offer) return offer;
     }
-    const selected = state.shoeSizes || [];
+    const selected = overrides?.shoeSizes ?? state.shoeSizes ?? [];
     if (!selected.length || (row.dataset.part || "") !== "Sneakers") return null;
     const prices = shoeOfferMap(row.dataset.shoeprices);
     if (!Object.keys(prices).length) return null;
@@ -18703,6 +18747,26 @@ function init() {
     if (search) search.addEventListener("input", () => {
         syncSearchSort();
         queueFilters();
+    });
+    if (typeof mountSearchMisses !== "undefined") mountSearchMisses(window, search, {
+        apiBase: window.SKATEDEALS_ALERTS?.apiBase || window.SHRED_SEARCH_MISS_API_BASE,
+        sport: typeof SPORT_SETTINGS === "undefined" ? "skate" : SPORT_SETTINGS.id,
+        isMiss(query) {
+            if (navMode !== "deals" || (window.frameElement && window.frameElement.hidden)) return false;
+            // Run the typed query against the catalog without sidebar selections.
+            const typed = typedSearch(query)?.parsed.filters || {};
+            const defaults = {
+                ...Object.fromEntries(SPEC_FACETS.map(facet => [facet.stateKey, []])),
+                search: query, store: "all", brand: "all", length: "all", wheelbase: "all",
+                widths: [], colors: [], technical: {}, kinds: [], interval: "all", change: "all",
+                priceMin: typed.priceMin ?? null, priceMax: typed.priceMax ?? null,
+                discountMin: typed.discountMin ?? null, discountMax: null, scoreMin: null, scoreMax: null,
+                watching: false, highlights: false, cardNew: false, cardDrop: false, cardLow: false
+            };
+            return !dealRows().some(row => (!typed.parts || typed.parts.includes(row.dataset.part)) &&
+                (!typed.stores || typed.stores.includes(row.dataset.store)) &&
+                rowMatchesNow(row, { ...defaults, part: row.dataset.part }));
+        }
     });
     ["priceMin", "priceMax", "discountMin", "discountMax", "scoreMin", "scoreMax"].forEach(id => {
         const node = document.getElementById(id);
