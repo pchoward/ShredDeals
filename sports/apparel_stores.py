@@ -167,6 +167,9 @@ def scrapers_for(sport_id):
     if sport_id == "snowboard":  # Tactics' snowboard clothing deals (not Shopify)
         from sports.snowboard import tactics
         found += tactics.apparel_scrapers()
+    if sport_id in ("ski", "snowboard"):  # Peter Glenn's sale pages (owner, 2026-12-05)
+        from sports import peterglenn
+        found += peterglenn.apparel_scrapers(sport_id)
     return found
 
 

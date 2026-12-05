@@ -120,5 +120,7 @@ STORES = tuple(store(*shop) for shop in SHOPS)
 
 
 def scrapers():
+    from sports import peterglenn
     shopify_scrapers = [scraper for shop in STORES for scraper in shopify.scrapers_for(shop, PARTS)]
-    return tactics.scrapers() + shopify_scrapers
+    # Peter Glenn (owner, 2026-12-05): its snowboard sale pages, every part.
+    return tactics.scrapers() + shopify_scrapers + peterglenn.scrapers("snowboard")

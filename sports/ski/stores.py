@@ -291,11 +291,13 @@ STORES = (GEAR_WEST, UTAH_SKI, EVO) + BRAND_STORES + (SMITH,) + SKI_SHOPS + (SKI
 
 
 def scrapers():
+    from sports import peterglenn
     from sports.ski import christy, the_house
 
     shopify_scrapers = [scraper for store in STORES for scraper in shopify.scrapers_for(store, PARTS)]
     # SkatePro was dropped 2026-11-26 (owner: it turned us away for 8+ runs).
-    return shopify_scrapers + the_house.scrapers() + christy.scrapers()
+    # Peter Glenn added 2026-12-05 (owner: "yes add it").
+    return shopify_scrapers + the_house.scrapers() + christy.scrapers() + peterglenn.scrapers("ski")
 
 
 def preview(store=GEAR_WEST):
