@@ -15490,7 +15490,10 @@ mark.search-hit { background: #fef08a; color: inherit; border-radius: 2px; paddi
     // Aliases (search/aliases.json): phrase -> canonical, both normalized.
     let vocabulary = { phrases: new Map(), longest: 1, stores: new Map(), categories: new Map(), terms: [] };
 
-    function configure(aliases) {
+    let specFields = [];
+
+    function configure(aliases, fields = []) {
+        specFields = fields;
         const phrases = new Map();
         const stores = new Map();
         const categories = new Map();
@@ -15671,11 +15674,81 @@ mark.search-hit { background: #fef08a; color: inherit; border-radius: 2px; paddi
      * discountMin, stores and parts (any of them); ``tokens`` lists what was read, with its place in ``text`` (for
      * chips); ``remainingText`` is the rest, for the fuzzy search.
      */
-    function parseQuery(text) {
+    function readTypedSpecs(raw, fields, parts, spans) {
+        const eligible = fields.filter(field => !parts.length || !field.categories.length ||
+            field.categories.some(part => parts.includes(part)));
+        const text = raw.toLowerCase();
+        const escape = word => word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        const mentions = new Map(eligible.map(field => [field, field.words.flatMap(word => {
+            const pattern = new RegExp("(?<![a-z0-9])" + escape(word) + "(?![a-z0-9])", "g");
+            return Array.from(text.matchAll(pattern), match => ({start:match.index,end:match.index + match[0].length}));
+        })]));
+        const tokens = [];
+        function read(start, end, candidates, singleLetter, preferredKey) {
+            if (overlaps(spans, start, end)) return;
+            const nearby = (field, adjacent) => mentions.get(field).find(word => {
+                if (overlaps([{start,end}], word.start, word.end)) return false;
+                const gap = word.end <= start ? text.slice(word.end,start) : text.slice(end,word.start);
+                return !adjacent || /^\s*$/.test(gap);
+            });
+            if (singleLetter) candidates = candidates.filter(([field]) => nearby(field, true));
+            if (preferredKey && candidates.some(([field]) => field.key === preferredKey))
+                candidates = candidates.filter(([field]) => field.key === preferredKey);
+            const named = candidates.filter(([field]) => nearby(field, true));
+            const contextual = named.length ? named : candidates.filter(([field]) => nearby(field, false));
+            if (contextual.length) candidates = contextual;
+            const closed = candidates.filter(([,values]) => values.some(value => value.min != null && value.max != null));
+            if (candidates.length > 1 && closed.length) candidates = closed;
+            if (candidates.length !== 1) return;
+            const [field, values] = candidates[0];
+            const word = nearby(field, true);
+            if (word && !overlaps(spans, word.start, word.end)) {
+                start = Math.min(start, word.start);
+                end = Math.max(end, word.end);
+            }
+            spans.push({start,end});
+            tokens.push({kind:"spec", param:field.param, value:values.map(value => value.value),
+                label:field.label + ": " + values.map(value => value.value).join(" / "), start,end});
+        }
+        const sizeWords = [...new Set(eligible.flatMap(field => field.values.flatMap(value => value.words || [])))]
+            .sort((a,b) => b.length-a.length);
+        if (sizeWords.length) {
+            const pattern = new RegExp("(?<![a-z0-9])(?:" + sizeWords.map(escape).join("|") + ")(?![a-z0-9])", "g");
+            for (const match of text.matchAll(pattern)) {
+                const word = match[0];
+                read(match.index, match.index + word.length, eligible.map(field =>
+                    [field,field.values.filter(value => value.words?.includes(word))]).filter(([,values]) => values.length),
+                    word.length === 1);
+            }
+        }
+        const tire = /\b(\d+(?:\.\d+)?)\s*x\s*(\d+(?:\.\d+)?)\s*(?:tires?\b|tyres?\b)/.exec(text);
+        const numbers = /(?<![a-z0-9.])(\d+(?:\.\d+)?)\s*(cm|mm|in|["″]|t|h|l|speed|spd)?(?![a-z0-9.])/g;
+        for (const match of text.matchAll(numbers)) {
+            const number = Number(match[1]);
+            const unit = (match[2] || "").replace(/["″]/, "in").replace("spd", "speed");
+            let end = match.index + match[0].trimEnd().length;
+            let preferredKey;
+            if (tire && match.index === tire.index) {
+                preferredKey = "wheel_size";
+                end += /^\s*x\s*/.exec(text.slice(end))?.[0].length || 0;
+            } else if (tire && match.index === tire.index + tire[0].indexOf(tire[2], tire[1].length)) {
+                preferredKey = "tire_width";
+            }
+            read(match.index, end, eligible.map(field => [field,field.values.filter(value =>
+                (value.min != null || value.max != null) &&
+                (value.min == null || number >= value.min) && (value.max == null || number <= value.max) &&
+                (!unit || (value.unit ? value.unit === unit : field.words.includes(unit)))
+            )]).filter(([,values]) => values.length), false, preferredKey);
+        }
+        return tokens;
+    }
+
+    function parseQuery(text, fields = specFields) {
         const raw = String(text == null ? "" : text);
         const spans = [];
         const tokens = [];
         PATTERNS.forEach(pattern => {
+            if (fields.length && !["priceMin", "priceMax", "discountMin"].includes(pattern.kind)) return;
             pattern.re.lastIndex = 0;
             let match;
             while ((match = pattern.re.exec(raw))) {
@@ -15690,7 +15763,8 @@ mark.search-hit { background: #fef08a; color: inherit; border-radius: 2px; paddi
         phraseTokens(raw, spans, "store", vocabulary.stores).forEach(token => tokens.push(token));
         phraseTokens(raw, spans, "part", vocabulary.categories).forEach(token => tokens.push(token));
         const partTokens = tokens.filter(t => t.kind === "part");
-        if (!partTokens.length || partTokens.every(t => t.value === "Trucks")) {
+        if (fields.length) tokens.push(...readTypedSpecs(raw, fields, partTokens.map(token => token.value), spans));
+        if (!fields.length && (!partTokens.length || partTokens.every(t => t.value === "Trucks"))) {
             const native = /\b(indy|independent|ace)\s+(\d{2,3})\b/gi;
             let match;
             while ((match = native.exec(raw))) {
@@ -15712,9 +15786,12 @@ mark.search-hit { background: #fef08a; color: inherit; border-radius: 2px; paddi
         const filters = {};
         tokens.forEach(token => {
             token.raw = raw.slice(token.start, token.end);
-            token.label = token.kind === "duros" ? duroLabel(token.typed, token.value) : label(token.kind, token.value);
+            token.label ||= token.kind === "duros" ? duroLabel(token.typed, token.value) : label(token.kind, token.value);
             // Several stores or categories widen the search: any of them.
-            if (token.kind === "duros") filters.duros = (filters.duros || []).concat(token.value);
+            if (token.kind === "spec") {
+                filters.specs ||= {};
+                filters.specs[token.param] = [...new Set((filters.specs[token.param] || []).concat(token.value))];
+            } else if (token.kind === "duros") filters.duros = (filters.duros || []).concat(token.value);
             else if (token.kind === "store") filters.stores = (filters.stores || []).concat(token.value);
             else if (token.kind === "truckNatives") filters.truckNatives = (filters.truckNatives || []).concat(token.value);
             else if (token.kind === "part") filters.parts = (filters.parts || []).concat(token.value);
@@ -15801,6 +15878,11 @@ mark.search-hit { background: #fef08a; color: inherit; border-radius: 2px; paddi
     function rowAllows(filters, row, near) {
         const data = (row && row.dataset) || row || {};
         if (!filters) return true;
+        if (!row?.dataset && filters.specs) {
+            const values = new Set(String(data.values || "").split("|"));
+            if (!Object.entries(filters.specs).every(([param, choices]) =>
+                choices.some(choice => values.has(param + "=" + choice)))) return false;
+        }
         if ((filters.truckFit || filters.truckNatives) && typeof TruckFit !== "undefined") {
             if ((data.part || data.category) !== "Trucks") return false;
             if (!TruckFit.options({dataset: data}, {fits: filters.truckFit ? [filters.truckFit] : [], native: filters.truckNatives || []}, filters).length) return false;
@@ -15849,7 +15931,7 @@ mark.search-hit { background: #fef08a; color: inherit; border-radius: 2px; paddi
             duros: data.duros || "",
             diameters: data.diameters || "", widths: data.widths || "", specOffers: data.specOffers || "",
             truckOffers: data.truckOffers || "",
-            specs: data.specs || ""
+            specs: data.specs || "", values: data.values || ""
         };
     }
 
@@ -16074,6 +16156,7 @@ mark.search-hit { background: #fef08a; color: inherit; border-radius: 2px; paddi
 
     return {
         configure: configure,
+        configureSpecFields: fields => { specFields = fields; },
         suggest: suggest,
         didYouMean: didYouMean,
         highlightRanges: highlightRanges,
@@ -16187,6 +16270,13 @@ SkateSearch.configure({"_about":"Ski search vocabulary, in search/aliases.json's
             sync,
             mainValues,
             resolve,
+            typedSelection(specs){
+                return Object.fromEntries(fields.filter(field=>specs[field.param])
+                    .map(field=>[field.key,specs[field.param]]));
+            },
+            typedPartAllows(part,specs){
+                return fields.every(field=>!specs[field.param]||applies(field,part));
+            },
             paintSelection(part,search){showingMain=mainValues(part,search).length>0;paint();},
             kindValues(part){
                 if(!kind||part==='all'||!applies(kind,part))return [];
@@ -16268,7 +16358,7 @@ SkateSearch.configure({"_about":"Ski search vocabulary, in search/aliases.json's
         };
     };
 });
-</script>
+</script><script>SkateSearch.configureSpecFields([{"key": "condition", "param": "ski_condition", "label": "Condition", "words": ["condition"], "categories": ["Skis", "Boots", "Bindings"], "values": [{"value": "Demo"}]}, {"key": "ski_type", "param": "ski_type", "label": "Type", "words": ["type"], "categories": ["Skis", "Boots", "Bindings"], "values": [{"value": "All-Mountain"}, {"value": "Backcountry / Touring"}, {"value": "Carving / Frontside"}, {"value": "Freeride"}, {"value": "Park & Freestyle"}, {"value": "Powder"}, {"value": "Race"}]}, {"key": "length", "param": "ski_length", "label": "Ski length", "words": ["ski length", "length", "long", "cm"], "categories": ["Skis", "Poles"], "values": [{"value": "100\u2013109 cm", "min": 100.0, "max": 109.0, "unit": "cm"}, {"value": "110\u2013119 cm", "min": 110.0, "max": 119.0, "unit": "cm"}, {"value": "120\u2013129 cm", "min": 120.0, "max": 129.0, "unit": "cm"}, {"value": "130\u2013139 cm", "min": 130.0, "max": 139.0, "unit": "cm"}, {"value": "140\u2013149 cm", "min": 140.0, "max": 149.0, "unit": "cm"}, {"value": "150\u2013159 cm", "min": 150.0, "max": 159.0, "unit": "cm"}, {"value": "160\u2013169 cm", "min": 160.0, "max": 169.0, "unit": "cm"}, {"value": "170\u2013179 cm", "min": 170.0, "max": 179.0, "unit": "cm"}, {"value": "180\u2013189 cm", "min": 180.0, "max": 189.0, "unit": "cm"}, {"value": "190\u2013199 cm", "min": 190.0, "max": 199.0, "unit": "cm"}, {"value": "Under 100 cm", "max": 99.99, "unit": "cm"}]}, {"key": "waist", "param": "ski_waist", "label": "Waist width (stated or model number)", "words": ["waist width", "waist", "underfoot", "mm"], "categories": ["Skis"], "values": [{"value": "105\u2013114 mm", "min": 105.0, "max": 114.0, "unit": "mm"}, {"value": "115 mm and wider", "min": 115.0, "unit": "mm"}, {"value": "85\u201394 mm", "min": 85.0, "max": 94.0, "unit": "mm"}, {"value": "95\u2013104 mm", "min": 95.0, "max": 104.0, "unit": "mm"}, {"value": "Under 85 mm", "max": 84.99, "unit": "mm"}]}, {"key": "radius", "param": "ski_radius", "label": "Turn radius", "words": ["turn radius", "radius"], "categories": ["Skis"], "values": [{"value": "Long (over 20 m)", "min": 20.01, "unit": "m"}, {"value": "Medium (16\u201320 m)", "min": 16.0, "max": 20.0, "unit": "m"}, {"value": "Short (under 16 m)", "max": 15.99, "unit": "m"}]}, {"key": "rocker", "param": "ski_rocker", "label": "Rocker profile", "words": ["rocker profile"], "categories": ["Skis"], "values": [{"value": "Full Camber"}, {"value": "Full Rocker"}, {"value": "Rocker / Camber / Rocker"}, {"value": "Tip Rocker / Camber"}]}, {"key": "bindings", "param": "ski_bindings", "label": "Bindings", "words": ["bindings"], "categories": ["Skis"], "values": [{"value": "Flat (no bindings)"}, {"value": "Included"}]}, {"key": "mondo", "param": "ski_mondo", "label": "Boot size (Mondo)", "words": ["boot size", "mondo", "size"], "categories": ["Boots"], "values": [{"value": "15", "min": 15.0, "max": 15.0}, {"value": "15.5", "min": 15.5, "max": 15.5}, {"value": "16", "min": 16.0, "max": 16.0}, {"value": "16.5", "min": 16.5, "max": 16.5}, {"value": "17", "min": 17.0, "max": 17.0}, {"value": "17.5", "min": 17.5, "max": 17.5}, {"value": "18", "min": 18.0, "max": 18.0}, {"value": "18.5", "min": 18.5, "max": 18.5}, {"value": "19", "min": 19.0, "max": 19.0}, {"value": "19.5", "min": 19.5, "max": 19.5}, {"value": "20", "min": 20.0, "max": 20.0}, {"value": "20.5", "min": 20.5, "max": 20.5}, {"value": "21.5", "min": 21.5, "max": 21.5}, {"value": "22", "min": 22.0, "max": 22.0}, {"value": "22.5", "min": 22.5, "max": 22.5}, {"value": "23", "min": 23.0, "max": 23.0}, {"value": "23.5", "min": 23.5, "max": 23.5}, {"value": "24", "min": 24.0, "max": 24.0}, {"value": "24.5", "min": 24.5, "max": 24.5}, {"value": "25", "min": 25.0, "max": 25.0}, {"value": "25.5", "min": 25.5, "max": 25.5}, {"value": "26", "min": 26.0, "max": 26.0}, {"value": "26.5", "min": 26.5, "max": 26.5}, {"value": "27", "min": 27.0, "max": 27.0}, {"value": "27.5", "min": 27.5, "max": 27.5}, {"value": "28", "min": 28.0, "max": 28.0}, {"value": "28.5", "min": 28.5, "max": 28.5}, {"value": "29", "min": 29.0, "max": 29.0}, {"value": "29.5", "min": 29.5, "max": 29.5}, {"value": "30", "min": 30.0, "max": 30.0}, {"value": "30.5", "min": 30.5, "max": 30.5}, {"value": "31", "min": 31.0, "max": 31.0}, {"value": "31.5", "min": 31.5, "max": 31.5}, {"value": "32.5", "min": 32.5, "max": 32.5}]}, {"key": "flex", "param": "ski_flex", "label": "Flex (stated or model number)", "words": ["flex"], "categories": ["Boots"], "values": [{"value": "Medium (80\u2013100)", "min": 80.0, "max": 100.0}, {"value": "Soft (under 80)", "max": 79.99}, {"value": "Stiff (105\u2013120)", "min": 105.0, "max": 120.0}, {"value": "Very stiff (over 120)", "min": 120.01}]}, {"key": "last", "param": "ski_last", "label": "Last width", "words": ["last width", "last"], "categories": ["Boots"], "values": [{"value": "Medium (99\u2013101 mm)", "min": 99.0, "max": 101.0, "unit": "mm"}, {"value": "Narrow (98 mm and under)"}, {"value": "Wide (102 mm and over)", "min": 102.0, "unit": "mm"}]}, {"key": "sole", "param": "ski_sole", "label": "Binding compatibility", "words": ["binding compatibility"], "categories": ["Boots", "Bindings"], "values": [{"value": "Alpine (ISO 5355)"}, {"value": "GripWalk"}, {"value": "MNC"}, {"value": "Tech / Pin inserts"}, {"value": "Touring (ISO 9523)"}, {"value": "WTR"}]}, {"key": "din", "param": "ski_din", "label": "DIN (stated or model number)", "words": ["din"], "categories": ["Bindings"], "values": [{"value": "11\u201313", "min": 11.0, "max": 13.0}, {"value": "14 and up", "min": 14.0}, {"value": "Up to 10", "max": 10.0}]}, {"key": "brake", "param": "ski_brake", "label": "Brake width", "words": ["brake width", "brake"], "categories": ["Bindings"], "values": [{"value": "100 mm", "min": 100.0, "max": 100.0, "unit": "mm"}, {"value": "105 mm", "min": 105.0, "max": 105.0, "unit": "mm"}, {"value": "110 mm", "min": 110.0, "max": 110.0, "unit": "mm"}, {"value": "115 mm", "min": 115.0, "max": 115.0, "unit": "mm"}, {"value": "120 mm", "min": 120.0, "max": 120.0, "unit": "mm"}, {"value": "125 mm", "min": 125.0, "max": 125.0, "unit": "mm"}, {"value": "126 mm", "min": 126.0, "max": 126.0, "unit": "mm"}, {"value": "130 mm", "min": 130.0, "max": 130.0, "unit": "mm"}, {"value": "136 mm", "min": 136.0, "max": 136.0, "unit": "mm"}, {"value": "137 mm", "min": 137.0, "max": 137.0, "unit": "mm"}, {"value": "140 mm", "min": 140.0, "max": 140.0, "unit": "mm"}, {"value": "70 mm", "min": 70.0, "max": 70.0, "unit": "mm"}, {"value": "75 mm", "min": 75.0, "max": 75.0, "unit": "mm"}, {"value": "76 mm", "min": 76.0, "max": 76.0, "unit": "mm"}, {"value": "78 mm", "min": 78.0, "max": 78.0, "unit": "mm"}, {"value": "80 mm", "min": 80.0, "max": 80.0, "unit": "mm"}, {"value": "83 mm", "min": 83.0, "max": 83.0, "unit": "mm"}, {"value": "85 mm", "min": 85.0, "max": 85.0, "unit": "mm"}, {"value": "90 mm", "min": 90.0, "max": 90.0, "unit": "mm"}, {"value": "92 mm", "min": 92.0, "max": 92.0, "unit": "mm"}, {"value": "93 mm", "min": 93.0, "max": 93.0, "unit": "mm"}, {"value": "95 mm", "min": 95.0, "max": 95.0, "unit": "mm"}]}, {"key": "walk", "param": "ski_walk", "label": "Walk mode", "words": ["walk mode"], "categories": ["Boots"], "values": [{"value": "Walk mode"}]}, {"key": "closure", "param": "ski_closure", "label": "Closure", "words": ["closure"], "categories": ["Boots"], "values": [{"value": "BOA"}]}, {"key": "goggle_size", "param": "ski_gsize", "label": "Frame size", "words": ["frame size", "size", "frame"], "categories": ["Goggles"], "values": [{"value": "Small"}, {"value": "Medium"}, {"value": "Large"}, {"value": "XL", "words": ["xl", "x-large", "extra large"]}]}, {"key": "goggle_fit", "param": "ski_gfit", "label": "Fit", "words": ["fit"], "categories": ["Goggles"], "values": [{"value": "Kids"}, {"value": "Low bridge fit"}, {"value": "Over glasses (OTG)"}]}, {"key": "goggle_lens", "param": "ski_glens", "label": "Lens", "words": ["lens"], "categories": ["Goggles"], "values": [{"value": "Bonus lens included"}, {"value": "Magnetic lens change"}, {"value": "Photochromic"}]}, {"key": "lens_shape", "param": "ski_lshape", "label": "Lens shape", "words": ["lens shape"], "categories": ["Goggles"], "values": [{"value": "Cylindrical"}, {"value": "Spherical"}, {"value": "Toric"}]}, {"key": "helmet_shell", "param": "ski_shell", "label": "Helmet shell", "words": ["helmet shell"], "categories": ["Helmets"], "values": [{"value": "In-mold"}, {"value": "Hard shell"}, {"value": "Hybrid"}]}, {"key": "ability", "param": "ski_ability", "label": "Ability level", "words": ["ability level"], "categories": ["Skis", "Boots", "Bindings"], "values": [{"value": "Advanced"}, {"value": "Beginner"}, {"value": "Expert"}, {"value": "Intermediate"}]}, {"key": "gender", "param": "ski_gender", "label": "Gender", "words": ["gender"], "categories": [], "values": [{"value": "Men"}, {"value": "Women"}, {"value": "Unisex"}, {"value": "Kids"}, {"value": "Women's"}]}, {"key": "protects", "param": "ski_protects", "label": "Protects", "words": ["protects"], "categories": ["Helmets", "Protection", "Gloves"], "values": [{"value": "Helmets"}, {"value": "Chest & Ribs"}, {"value": "Back & Spine"}, {"value": "Wrists"}, {"value": "Hips & Tailbone"}]}, {"key": "helmet_style", "param": "ski_helmet", "label": "Helmet type", "words": ["helmet type"], "categories": ["Helmets", "Protection", "Gloves"], "values": [{"value": "Snow"}]}, {"key": "certification", "param": "ski_cert", "label": "Certification", "words": ["certification"], "categories": ["Helmets", "Protection", "Gloves"], "values": [{"value": "Dual certified (CPSC + ASTM F1492)"}, {"value": "CPSC (US bike)"}, {"value": "ASTM F2040 (snow)"}, {"value": "EN 1078 (EU bike / skate)"}, {"value": "EN 1077 (EU snow)"}, {"value": "EN 1621 (CE impact armor)"}, {"value": "Certified (standard not named)"}]}, {"key": "rotational", "param": "ski_rotational", "label": "Rotational protection", "words": ["rotational protection"], "categories": ["Helmets", "Protection", "Gloves"], "values": [{"value": "MIPS"}, {"value": "Spherical"}, {"value": "WaveCel"}]}, {"key": "prot_size", "param": "ski_psize", "label": "Size", "words": ["size"], "categories": ["Helmets", "Protection", "Gloves"], "values": [{"value": "XS", "words": ["xs", "x-small", "extra small"]}, {"value": "S", "words": ["s", "small", "sm"]}, {"value": "M", "words": ["m", "medium", "med", "md"]}, {"value": "L", "words": ["l", "large", "lg"]}, {"value": "XL", "words": ["xl", "x-large", "extra large"]}, {"value": "XXL", "words": ["xxl", "2xl", "xx-large"]}]}, {"key": "age", "param": "ski_age", "label": "Age", "words": ["age"], "categories": ["Helmets", "Protection", "Gloves"], "values": [{"value": "Adult"}, {"value": "Youth"}, {"value": "Kids"}]}, {"key": "pack_type", "param": "ski_packtype", "label": "Type", "words": ["type"], "categories": ["Packs", "Backpacks", "Packs & Hydration"], "values": [{"value": "Backpack"}, {"value": "Avalanche airbag pack"}]}, {"key": "pack_volume", "param": "ski_packsize", "label": "Size (liters)", "words": ["size", "liters", "liter", "l"], "categories": ["Packs", "Backpacks", "Packs & Hydration"], "values": [{"value": "Under 15L", "max": 14.99, "unit": "l"}, {"value": "15\u201324L", "min": 15.0, "max": 24.0, "unit": "l"}, {"value": "25\u201334L", "min": 25.0, "max": 34.0, "unit": "l"}, {"value": "35L+", "min": 35.0, "unit": "l"}]}, {"key": "pack_features", "param": "ski_packfeat", "label": "Features", "words": ["features"], "categories": ["Packs", "Backpacks", "Packs & Hydration"], "values": [{"value": "Water resistant"}, {"value": "Hydration compatible"}, {"value": "Waist strap"}, {"value": "Chest strap"}]}, {"key": "apparel_type", "param": "ski_appareltype", "label": "Type", "words": ["type"], "categories": ["Apparel"], "values": [{"value": "Shorts"}, {"value": "Liner Shorts"}, {"value": "Bibs"}, {"value": "Jerseys"}, {"value": "Pants"}, {"value": "Jackets"}, {"value": "Vests"}, {"value": "Tees"}, {"value": "Hoodies"}, {"value": "Shirts"}, {"value": "Base Layers"}, {"value": "Socks"}, {"value": "Hats"}]}, {"key": "apparel_size", "param": "ski_appsize", "label": "Size", "words": ["size"], "categories": ["Apparel"], "values": [{"value": "XXS", "words": ["xxs", "2xs"]}, {"value": "XS", "words": ["xs", "x-small", "extra small"]}, {"value": "S", "words": ["s", "small", "sm"]}, {"value": "M", "words": ["m", "medium", "med", "md"]}, {"value": "L", "words": ["l", "large", "lg"]}, {"value": "XL", "words": ["xl", "x-large", "extra large"]}, {"value": "XXL", "words": ["xxl", "2xl", "xx-large"]}, {"value": "XXXL", "words": ["xxxl", "3xl"]}, {"value": "32", "min": 32.0, "max": 32.0}, {"value": "34", "min": 34.0, "max": 34.0}, {"value": "36", "min": 36.0, "max": 36.0}, {"value": "38", "min": 38.0, "max": 38.0}, {"value": "One size", "words": ["one size", "os"]}]}]);</script>
 <script>const SPORT_SETTINGS = {"id": "ski", "label": "Ski", "defaultPart": "all", "parts": ["Skis", "Boots", "Bindings", "Poles", "Helmets", "Goggles", "Gloves", "Protection", "Backpacks", "Apparel"], "partAliases": {"body-armor": "Protection", "packs": "Backpacks", "pack": "Backpacks"}, "alerts": false};
 const WIDTH_RANGES = [{"id": "lt7", "label": "< 7.0", "min": null, "max": 7.0}, {"id": "7.0-7.25", "label": "7.0 - 7.25", "min": 7.0, "max": 7.25}, {"id": "7.25-7.5", "label": "7.25 - 7.5", "min": 7.25, "max": 7.5}, {"id": "7.5-7.75", "label": "7.5 - 7.75", "min": 7.5, "max": 7.75}, {"id": "7.75-8.0", "label": "7.75 - 8.0", "min": 7.75, "max": 8.0}, {"id": "8.0-8.125", "label": "8.0 - 8.125", "min": 8.0, "max": 8.125}, {"id": "8.125-8.25", "label": "8.125 - 8.25", "min": 8.125, "max": 8.25}, {"id": "8.25-8.375", "label": "8.25 - 8.375", "min": 8.25, "max": 8.375}, {"id": "8.375-8.5", "label": "8.375 - 8.5", "min": 8.375, "max": 8.5}, {"id": "8.5-8.75", "label": "8.5 - 8.75", "min": 8.5, "max": 8.75}, {"id": "8.75-9.0", "label": "8.75 - 9.0", "min": 8.75, "max": 9.0}, {"id": "9.0-9.25", "label": "9.0 - 9.25", "min": 9.0, "max": 9.25}, {"id": "9.25-9.5", "label": "9.25 - 9.5", "min": 9.25, "max": 9.5}, {"id": "9.5-10.0", "label": "9.5 - 10.0", "min": 9.5, "max": 10.0}, {"id": "10up", "label": "10.0+", "min": 10.0, "max": null}];
 const LENGTH_BUCKETS = [];
@@ -17315,7 +17405,9 @@ function truckSelection(overrides) {
 function technicalSelection(overrides, selected) {
     const over = overrides || {};
     const search = Object.prototype.hasOwnProperty.call(over, "search") ? over.search : state.search;
-    return SportSpecFilters.resolve(over.part ?? state.part, search, selected);
+    const selection = SportSpecFilters.resolve(over.part ?? state.part, search, selected);
+    const specs = typedFilters(search).specs;
+    return specs ? { ...selection, ...SportSpecFilters.typedSelection(specs) } : selection;
 }
 
 function selectedShoePrice(row, technical, ranges, overrides) {
@@ -18153,8 +18245,8 @@ function ensureSearchIndex() {
         const specs = technicalSearchWords();
         searchIndex = SkateSearch.createIndex(dealRows().map(row => {
             const doc = SkateSearch.docFromRow(row);
-            const words = specs[row.dataset.url || ""];
-            if (words) doc.specs = words;
+            const technical = specs[row.dataset.url || ""];
+            if (technical) Object.assign(doc, technical);
             return doc;
         }));
     }
@@ -18170,15 +18262,18 @@ function technicalSearchWords() {
     if (!node) return out;
     let catalog;
     try { catalog = JSON.parse(node.textContent); } catch (error) { return out; }
+    const params = new Map((catalog?.fields || []).map(field => [field.key, field.param]));
     Object.entries((catalog && catalog.items) || {}).forEach(([url, item]) => {
         const seen = new Set();
-        ((item && item.offers) || []).forEach(offer => Object.values((offer && offer.specs) || {}).forEach(values => {
+        const picks = new Set();
+        ((item && item.offers) || []).forEach(offer => Object.entries((offer && offer.specs) || {}).forEach(([key, values]) => {
             (Array.isArray(values) ? values : [values]).forEach(value => {
                 const text = String(value == null ? "" : value).replace(/\([^)]*\)/g, " ").replace(/\s+/g, " ").trim();
                 if (text) seen.add(text);
+                if (params.has(key) && value != null) picks.add(params.get(key) + "=" + value);
             });
         }));
-        if (seen.size) out[url] = Array.from(seen).join(" ");
+        if (seen.size) out[url] = { specs: [...seen].join(" "), values: [...picks].join("|") };
     });
     return out;
 }
@@ -18210,10 +18305,12 @@ function inferredParts(filters, hits) {
     const current = state.part || "all";
     if (filters.parts || current === "all") return null;
     if (filters.diameter != null || filters.duros) return current === "Wheels" ? null : ["Wheels"];
-    if (!hits || !hits.size) return null;
+    if ((!hits || !hits.size) && !filters.specs) return null;
     const found = {};
     dealRows().forEach(row => {
-        if (hits.has(row.dataset.id) && SkateSearch.rowAllows(filters, row)) found[row.dataset.part || ""] = true;
+        if ((!hits || hits.has(row.dataset.id)) && SkateSearch.rowAllows(filters, row) &&
+            (!filters.specs || SportSpecFilters.typedPartAllows(row.dataset.part, filters.specs)))
+            found[row.dataset.part || ""] = true;
     });
     if (found[current]) return null;
     const parts = Object.keys(found).filter(Boolean);
@@ -18233,7 +18330,8 @@ function searchMatches(row, query, near) {
     const typed = typedSearch(query);
     if (!typed) return (row.dataset.search || "").toLowerCase().includes(String(query).toLowerCase());
     if (typed.hits && !typed.hits.has(row.dataset.id)) return false;
-    return SkateSearch.rowAllows(typed.filters, row, near);
+    return (!typed.filters.specs || SportSpecFilters.typedPartAllows(row.dataset.part, typed.filters.specs)) &&
+        SkateSearch.rowAllows(typed.filters, row, near);
 }
 
 // Lists outside the index (Disappeared, All-time lows) match word by word.

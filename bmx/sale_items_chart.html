@@ -8661,7 +8661,10 @@ mark.search-hit { background: #fef08a; color: inherit; border-radius: 2px; paddi
     // Aliases (search/aliases.json): phrase -> canonical, both normalized.
     let vocabulary = { phrases: new Map(), longest: 1, stores: new Map(), categories: new Map(), terms: [] };
 
-    function configure(aliases) {
+    let specFields = [];
+
+    function configure(aliases, fields = []) {
+        specFields = fields;
         const phrases = new Map();
         const stores = new Map();
         const categories = new Map();
@@ -8842,11 +8845,81 @@ mark.search-hit { background: #fef08a; color: inherit; border-radius: 2px; paddi
      * discountMin, stores and parts (any of them); ``tokens`` lists what was read, with its place in ``text`` (for
      * chips); ``remainingText`` is the rest, for the fuzzy search.
      */
-    function parseQuery(text) {
+    function readTypedSpecs(raw, fields, parts, spans) {
+        const eligible = fields.filter(field => !parts.length || !field.categories.length ||
+            field.categories.some(part => parts.includes(part)));
+        const text = raw.toLowerCase();
+        const escape = word => word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        const mentions = new Map(eligible.map(field => [field, field.words.flatMap(word => {
+            const pattern = new RegExp("(?<![a-z0-9])" + escape(word) + "(?![a-z0-9])", "g");
+            return Array.from(text.matchAll(pattern), match => ({start:match.index,end:match.index + match[0].length}));
+        })]));
+        const tokens = [];
+        function read(start, end, candidates, singleLetter, preferredKey) {
+            if (overlaps(spans, start, end)) return;
+            const nearby = (field, adjacent) => mentions.get(field).find(word => {
+                if (overlaps([{start,end}], word.start, word.end)) return false;
+                const gap = word.end <= start ? text.slice(word.end,start) : text.slice(end,word.start);
+                return !adjacent || /^\s*$/.test(gap);
+            });
+            if (singleLetter) candidates = candidates.filter(([field]) => nearby(field, true));
+            if (preferredKey && candidates.some(([field]) => field.key === preferredKey))
+                candidates = candidates.filter(([field]) => field.key === preferredKey);
+            const named = candidates.filter(([field]) => nearby(field, true));
+            const contextual = named.length ? named : candidates.filter(([field]) => nearby(field, false));
+            if (contextual.length) candidates = contextual;
+            const closed = candidates.filter(([,values]) => values.some(value => value.min != null && value.max != null));
+            if (candidates.length > 1 && closed.length) candidates = closed;
+            if (candidates.length !== 1) return;
+            const [field, values] = candidates[0];
+            const word = nearby(field, true);
+            if (word && !overlaps(spans, word.start, word.end)) {
+                start = Math.min(start, word.start);
+                end = Math.max(end, word.end);
+            }
+            spans.push({start,end});
+            tokens.push({kind:"spec", param:field.param, value:values.map(value => value.value),
+                label:field.label + ": " + values.map(value => value.value).join(" / "), start,end});
+        }
+        const sizeWords = [...new Set(eligible.flatMap(field => field.values.flatMap(value => value.words || [])))]
+            .sort((a,b) => b.length-a.length);
+        if (sizeWords.length) {
+            const pattern = new RegExp("(?<![a-z0-9])(?:" + sizeWords.map(escape).join("|") + ")(?![a-z0-9])", "g");
+            for (const match of text.matchAll(pattern)) {
+                const word = match[0];
+                read(match.index, match.index + word.length, eligible.map(field =>
+                    [field,field.values.filter(value => value.words?.includes(word))]).filter(([,values]) => values.length),
+                    word.length === 1);
+            }
+        }
+        const tire = /\b(\d+(?:\.\d+)?)\s*x\s*(\d+(?:\.\d+)?)\s*(?:tires?\b|tyres?\b)/.exec(text);
+        const numbers = /(?<![a-z0-9.])(\d+(?:\.\d+)?)\s*(cm|mm|in|["″]|t|h|l|speed|spd)?(?![a-z0-9.])/g;
+        for (const match of text.matchAll(numbers)) {
+            const number = Number(match[1]);
+            const unit = (match[2] || "").replace(/["″]/, "in").replace("spd", "speed");
+            let end = match.index + match[0].trimEnd().length;
+            let preferredKey;
+            if (tire && match.index === tire.index) {
+                preferredKey = "wheel_size";
+                end += /^\s*x\s*/.exec(text.slice(end))?.[0].length || 0;
+            } else if (tire && match.index === tire.index + tire[0].indexOf(tire[2], tire[1].length)) {
+                preferredKey = "tire_width";
+            }
+            read(match.index, end, eligible.map(field => [field,field.values.filter(value =>
+                (value.min != null || value.max != null) &&
+                (value.min == null || number >= value.min) && (value.max == null || number <= value.max) &&
+                (!unit || (value.unit ? value.unit === unit : field.words.includes(unit)))
+            )]).filter(([,values]) => values.length), false, preferredKey);
+        }
+        return tokens;
+    }
+
+    function parseQuery(text, fields = specFields) {
         const raw = String(text == null ? "" : text);
         const spans = [];
         const tokens = [];
         PATTERNS.forEach(pattern => {
+            if (fields.length && !["priceMin", "priceMax", "discountMin"].includes(pattern.kind)) return;
             pattern.re.lastIndex = 0;
             let match;
             while ((match = pattern.re.exec(raw))) {
@@ -8861,7 +8934,8 @@ mark.search-hit { background: #fef08a; color: inherit; border-radius: 2px; paddi
         phraseTokens(raw, spans, "store", vocabulary.stores).forEach(token => tokens.push(token));
         phraseTokens(raw, spans, "part", vocabulary.categories).forEach(token => tokens.push(token));
         const partTokens = tokens.filter(t => t.kind === "part");
-        if (!partTokens.length || partTokens.every(t => t.value === "Trucks")) {
+        if (fields.length) tokens.push(...readTypedSpecs(raw, fields, partTokens.map(token => token.value), spans));
+        if (!fields.length && (!partTokens.length || partTokens.every(t => t.value === "Trucks"))) {
             const native = /\b(indy|independent|ace)\s+(\d{2,3})\b/gi;
             let match;
             while ((match = native.exec(raw))) {
@@ -8883,9 +8957,12 @@ mark.search-hit { background: #fef08a; color: inherit; border-radius: 2px; paddi
         const filters = {};
         tokens.forEach(token => {
             token.raw = raw.slice(token.start, token.end);
-            token.label = token.kind === "duros" ? duroLabel(token.typed, token.value) : label(token.kind, token.value);
+            token.label ||= token.kind === "duros" ? duroLabel(token.typed, token.value) : label(token.kind, token.value);
             // Several stores or categories widen the search: any of them.
-            if (token.kind === "duros") filters.duros = (filters.duros || []).concat(token.value);
+            if (token.kind === "spec") {
+                filters.specs ||= {};
+                filters.specs[token.param] = [...new Set((filters.specs[token.param] || []).concat(token.value))];
+            } else if (token.kind === "duros") filters.duros = (filters.duros || []).concat(token.value);
             else if (token.kind === "store") filters.stores = (filters.stores || []).concat(token.value);
             else if (token.kind === "truckNatives") filters.truckNatives = (filters.truckNatives || []).concat(token.value);
             else if (token.kind === "part") filters.parts = (filters.parts || []).concat(token.value);
@@ -8972,6 +9049,11 @@ mark.search-hit { background: #fef08a; color: inherit; border-radius: 2px; paddi
     function rowAllows(filters, row, near) {
         const data = (row && row.dataset) || row || {};
         if (!filters) return true;
+        if (!row?.dataset && filters.specs) {
+            const values = new Set(String(data.values || "").split("|"));
+            if (!Object.entries(filters.specs).every(([param, choices]) =>
+                choices.some(choice => values.has(param + "=" + choice)))) return false;
+        }
         if ((filters.truckFit || filters.truckNatives) && typeof TruckFit !== "undefined") {
             if ((data.part || data.category) !== "Trucks") return false;
             if (!TruckFit.options({dataset: data}, {fits: filters.truckFit ? [filters.truckFit] : [], native: filters.truckNatives || []}, filters).length) return false;
@@ -9020,7 +9102,7 @@ mark.search-hit { background: #fef08a; color: inherit; border-radius: 2px; paddi
             duros: data.duros || "",
             diameters: data.diameters || "", widths: data.widths || "", specOffers: data.specOffers || "",
             truckOffers: data.truckOffers || "",
-            specs: data.specs || ""
+            specs: data.specs || "", values: data.values || ""
         };
     }
 
@@ -9245,6 +9327,7 @@ mark.search-hit { background: #fef08a; color: inherit; border-radius: 2px; paddi
 
     return {
         configure: configure,
+        configureSpecFields: fields => { specFields = fields; },
         suggest: suggest,
         didYouMean: didYouMean,
         highlightRanges: highlightRanges,
@@ -9358,6 +9441,13 @@ SkateSearch.configure({"_about":"BMX search vocabulary, in search/aliases.json's
             sync,
             mainValues,
             resolve,
+            typedSelection(specs){
+                return Object.fromEntries(fields.filter(field=>specs[field.param])
+                    .map(field=>[field.key,specs[field.param]]));
+            },
+            typedPartAllows(part,specs){
+                return fields.every(field=>!specs[field.param]||applies(field,part));
+            },
             paintSelection(part,search){showingMain=mainValues(part,search).length>0;paint();},
             kindValues(part){
                 if(!kind||part==='all'||!applies(kind,part))return [];
@@ -9439,7 +9529,7 @@ SkateSearch.configure({"_about":"BMX search vocabulary, in search/aliases.json's
         };
     };
 });
-</script>
+</script><script>SkateSearch.configureSpecFields([{"key": "kind", "param": "bmx_kind", "label": "Type", "words": ["type"], "categories": [], "values": [{"value": "Brakes"}, {"value": "Brake Kits"}, {"value": "Brake Levers"}, {"value": "Brake Cables"}, {"value": "Brake Pads"}, {"value": "Brake Parts"}, {"value": "Bottom Brackets"}, {"value": "Chains"}, {"value": "Complete Bikes"}, {"value": "Crank Parts"}, {"value": "Cranks"}, {"value": "Detanglers"}, {"value": "Drivers & Freewheels"}, {"value": "Fork Parts"}, {"value": "Forks"}, {"value": "Frames"}, {"value": "Gloves"}, {"value": "Goggles"}, {"value": "Grips & Bar Ends"}, {"value": "Handlebars"}, {"value": "Headset Parts"}, {"value": "Headsets"}, {"value": "Helmets"}, {"value": "Hub Guards"}, {"value": "Hub Parts"}, {"value": "Hubs"}, {"value": "Padded Shirts"}, {"value": "Pads & Guards"}, {"value": "Pedal Parts"}, {"value": "Pedals"}, {"value": "Pegs"}, {"value": "Rims & Rim Strips"}, {"value": "Seat Post Clamps"}, {"value": "Seat Posts"}, {"value": "Seats"}, {"value": "Spokes & Nipples"}, {"value": "Sprockets"}, {"value": "Stems"}, {"value": "Tires"}, {"value": "Tubes"}, {"value": "Wheels"}]}, {"key": "wheel_size", "param": "bmx_wheel", "label": "Wheel size (in)", "words": ["wheel size", "wheel", "wheels", "inch", "in"], "categories": ["Bikes", "Frames & Forks", "Wheels", "Tires", "Wheels & Hubs", "Tires & Tubes"], "values": [{"value": "12", "min": 12.0, "max": 12.0}, {"value": "14", "min": 14.0, "max": 14.0}, {"value": "16", "min": 16.0, "max": 16.0}, {"value": "18", "min": 18.0, "max": 18.0}, {"value": "20", "min": 20.0, "max": 20.0}, {"value": "22", "min": 22.0, "max": 22.0}, {"value": "24", "min": 24.0, "max": 24.0}, {"value": "26", "min": 26.0, "max": 26.0}, {"value": "27.5", "min": 27.5, "max": 27.5}, {"value": "29", "min": 29.0, "max": 29.0}]}, {"key": "hub_type", "param": "bmx_hub", "label": "Hub Type", "words": ["hub type"], "categories": ["Bikes", "Wheels", "Wheel Parts", "Wheels & Hubs"], "values": [{"value": "Cassette"}, {"value": "Freecoaster"}]}, {"key": "top_tube", "param": "bmx_tt", "label": "Toptube Length", "words": ["toptube length", "top tube", "toptube", "tt"], "categories": ["Bikes", "Frames & Forks"], "values": [{"value": "18.5\"", "min": 18.5, "max": 18.5, "unit": "in"}, {"value": "19\"", "min": 19.0, "max": 19.0, "unit": "in"}, {"value": "19.5\"", "min": 19.5, "max": 19.5, "unit": "in"}, {"value": "20\"", "min": 20.0, "max": 20.0, "unit": "in"}, {"value": "20.25\"", "min": 20.25, "max": 20.25, "unit": "in"}, {"value": "20.5\"", "min": 20.5, "max": 20.5, "unit": "in"}, {"value": "20.6\"", "min": 20.6, "max": 20.6, "unit": "in"}, {"value": "20.7\"", "min": 20.7, "max": 20.7, "unit": "in"}, {"value": "20.8\"", "min": 20.8, "max": 20.8, "unit": "in"}, {"value": "21\"", "min": 21.0, "max": 21.0, "unit": "in"}, {"value": "21.2\"", "min": 21.2, "max": 21.2, "unit": "in"}, {"value": "21.25\"", "min": 21.25, "max": 21.25, "unit": "in"}, {"value": "21.4\"", "min": 21.4, "max": 21.4, "unit": "in"}, {"value": "21.7\"", "min": 21.7, "max": 21.7, "unit": "in"}, {"value": "21.75\"", "min": 21.75, "max": 21.75, "unit": "in"}, {"value": "22.13\"", "min": 22.13, "max": 22.13, "unit": "in"}]}, {"key": "drive_side", "param": "bmx_drive", "label": "Drive Side", "words": ["drive side"], "categories": ["Bikes", "Wheels", "Wheel Parts", "Wheels & Hubs", "Drivetrain"], "values": [{"value": "Left (LHD)"}, {"value": "Right (RHD)"}]}, {"key": "bar_rise", "param": "bmx_rise", "label": "Bar Rise", "words": ["bar rise"], "categories": ["Steering", "Bars & Steering"], "values": [{"value": "9.25\"", "min": 9.25, "max": 9.25, "unit": "in"}, {"value": "9.5\"", "min": 9.5, "max": 9.5, "unit": "in"}]}, {"key": "crank_length", "param": "bmx_crank", "label": "Crank Length", "words": ["crank length"], "categories": ["Drivetrain"], "values": [{"value": "177.5 mm", "min": 177.5, "max": 177.5, "unit": "mm"}, {"value": "180 mm", "min": 180.0, "max": 180.0, "unit": "mm"}]}, {"key": "teeth", "param": "bmx_teeth", "label": "Sprocket Teeth", "words": ["sprocket teeth", "teeth", "tooth", "t"], "categories": ["Drivetrain"], "values": [{"value": "25T", "min": 25.0, "max": 25.0, "unit": "t"}, {"value": "27T", "min": 27.0, "max": 27.0, "unit": "t"}, {"value": "28T", "min": 28.0, "max": 28.0, "unit": "t"}, {"value": "32T", "min": 32.0, "max": 32.0, "unit": "t"}, {"value": "34T", "min": 34.0, "max": 34.0, "unit": "t"}, {"value": "35T", "min": 35.0, "max": 35.0, "unit": "t"}, {"value": "36T", "min": 36.0, "max": 36.0, "unit": "t"}, {"value": "37T", "min": 37.0, "max": 37.0, "unit": "t"}, {"value": "38T", "min": 38.0, "max": 38.0, "unit": "t"}, {"value": "39T", "min": 39.0, "max": 39.0, "unit": "t"}, {"value": "40T", "min": 40.0, "max": 40.0, "unit": "t"}, {"value": "41T", "min": 41.0, "max": 41.0, "unit": "t"}, {"value": "42T", "min": 42.0, "max": 42.0, "unit": "t"}, {"value": "43T", "min": 43.0, "max": 43.0, "unit": "t"}, {"value": "44T", "min": 44.0, "max": 44.0, "unit": "t"}, {"value": "45T", "min": 45.0, "max": 45.0, "unit": "t"}, {"value": "46T", "min": 46.0, "max": 46.0, "unit": "t"}, {"value": "48T", "min": 48.0, "max": 48.0, "unit": "t"}, {"value": "52T", "min": 52.0, "max": 52.0, "unit": "t"}]}, {"key": "tire_width", "param": "bmx_tirewidth", "label": "Tire Width", "words": ["tire width", "width", "tire", "tires"], "categories": ["Tires", "Tires & Tubes"], "values": [{"value": "1.75\"", "min": 1.75, "max": 1.75, "unit": "in"}, {"value": "1.95\"", "min": 1.95, "max": 1.95, "unit": "in"}, {"value": "2.1\"", "min": 2.1, "max": 2.1, "unit": "in"}, {"value": "2.25\"", "min": 2.25, "max": 2.25, "unit": "in"}, {"value": "2.3\"", "min": 2.3, "max": 2.3, "unit": "in"}, {"value": "2.35\"", "min": 2.35, "max": 2.35, "unit": "in"}, {"value": "2.4\"", "min": 2.4, "max": 2.4, "unit": "in"}]}, {"key": "hub_holes", "param": "bmx_holes", "label": "Holes", "words": ["holes", "hole", "h"], "categories": ["Wheels", "Wheel Parts", "Wheels & Hubs"], "values": [{"value": "28H", "min": 28.0, "max": 28.0, "unit": "h"}, {"value": "36H", "min": 36.0, "max": 36.0, "unit": "h"}]}, {"key": "driver", "param": "bmx_driver", "label": "Driver", "words": ["driver"], "categories": ["Bikes", "Wheels", "Wheel Parts", "Wheels & Hubs"], "values": [{"value": "10T", "min": 10.0, "max": 10.0, "unit": "t"}, {"value": "9T", "min": 9.0, "max": 9.0, "unit": "t"}]}, {"key": "stem_type", "param": "bmx_stem", "label": "Stem Type", "words": ["stem type"], "categories": ["Steering", "Bars & Steering"], "values": [{"value": "Top load"}]}, {"key": "stem_reach", "param": "bmx_reach", "label": "Stem Reach", "words": ["stem reach"], "categories": ["Steering", "Bars & Steering"], "values": [{"value": "44 mm", "min": 44.0, "max": 44.0, "unit": "mm"}, {"value": "45 mm", "min": 45.0, "max": 45.0, "unit": "mm"}, {"value": "48 mm", "min": 48.0, "max": 48.0, "unit": "mm"}]}, {"key": "fork_offset", "param": "bmx_offset", "label": "Fork Offset", "words": ["fork offset"], "categories": ["Frames & Forks"], "values": [{"value": "15 mm", "min": 15.0, "max": 15.0, "unit": "mm"}, {"value": "24 mm", "min": 24.0, "max": 24.0, "unit": "mm"}, {"value": "30 mm", "min": 30.0, "max": 30.0, "unit": "mm"}, {"value": "31 mm", "min": 31.0, "max": 31.0, "unit": "mm"}, {"value": "32 mm", "min": 32.0, "max": 32.0, "unit": "mm"}]}, {"key": "axle", "param": "bmx_axle", "label": "Axle", "words": ["axle"], "categories": ["Bikes", "Frames & Forks", "Wheels", "Wheel Parts", "Wheels & Hubs"], "values": [{"value": "10mm", "min": 10.0, "max": 10.0, "unit": "mm"}, {"value": "14mm", "min": 14.0, "max": 14.0, "unit": "mm"}, {"value": "3/8\""}]}, {"key": "material", "param": "bmx_material", "label": "Material", "words": ["material"], "categories": [], "values": [{"value": "Aluminum"}, {"value": "Carbon"}, {"value": "Nylon / Plastic"}, {"value": "Titanium"}]}, {"key": "color", "param": "bmx_color", "label": "Color", "words": ["color"], "categories": [], "values": [{"value": "Black"}, {"value": "Blue"}, {"value": "Brown"}, {"value": "Chrome / Polished"}, {"value": "Gold"}, {"value": "Green"}, {"value": "Grey"}, {"value": "Oil Slick"}, {"value": "Orange"}, {"value": "Pink"}, {"value": "Purple"}, {"value": "Red"}, {"value": "Teal"}, {"value": "White"}, {"value": "Yellow"}]}, {"key": "protects", "param": "bmx_protects", "label": "Protects", "words": ["protects"], "categories": ["Protection", "Helmets", "Goggles", "Gloves"], "values": [{"value": "Helmets"}, {"value": "Goggles"}, {"value": "Shoulders"}, {"value": "Chest & Ribs"}, {"value": "Back & Spine"}, {"value": "Elbows"}, {"value": "Wrists"}, {"value": "Gloves"}, {"value": "Hips & Tailbone"}, {"value": "Knees"}, {"value": "Shins"}, {"value": "Ankles"}, {"value": "Goggle lenses"}, {"value": "Pad Sets"}]}, {"key": "helmet_style", "param": "bmx_helmet", "label": "Helmet type", "words": ["helmet type"], "categories": ["Protection", "Helmets", "Goggles", "Gloves"], "values": [{"value": "Full face"}, {"value": "Half shell (skate / BMX)"}, {"value": "Snow"}]}, {"key": "certification", "param": "bmx_cert", "label": "Certification", "words": ["certification"], "categories": ["Protection", "Helmets", "Goggles", "Gloves"], "values": [{"value": "Dual certified (CPSC + ASTM F1492)"}, {"value": "CPSC (US bike)"}, {"value": "ASTM F1492 (skate)"}, {"value": "ASTM F2032 (BMX)"}, {"value": "ASTM F1952 (downhill)"}, {"value": "ASTM F2040 (snow)"}, {"value": "EN 1078 (EU bike / skate)"}, {"value": "EN 1077 (EU snow)"}, {"value": "EN 1621 (CE impact armor)"}, {"value": "EN 14120 (roller sports pads)"}, {"value": "Certified (standard not named)"}]}, {"key": "rotational", "param": "bmx_rotational", "label": "Rotational protection", "words": ["rotational protection"], "categories": ["Protection", "Helmets", "Goggles", "Gloves"], "values": [{"value": "MIPS"}, {"value": "Spherical"}, {"value": "Kineticore"}, {"value": "SPIN"}]}, {"key": "prot_size", "param": "bmx_psize", "label": "Size", "words": ["size"], "categories": ["Protection", "Helmets", "Goggles", "Gloves"], "values": [{"value": "XS", "words": ["xs", "x-small", "extra small"]}, {"value": "S", "words": ["s", "small", "sm"]}, {"value": "M", "words": ["m", "medium", "med", "md"]}, {"value": "L", "words": ["l", "large", "lg"]}, {"value": "XL", "words": ["xl", "x-large", "extra large"]}, {"value": "XXL", "words": ["xxl", "2xl", "xx-large"]}]}, {"key": "age", "param": "bmx_age", "label": "Age", "words": ["age"], "categories": ["Protection", "Helmets", "Goggles", "Gloves"], "values": [{"value": "Adult"}, {"value": "Youth"}, {"value": "Kids"}]}, {"key": "pack_type", "param": "bmx_packtype", "label": "Type", "words": ["type"], "categories": ["Packs", "Backpacks", "Packs & Hydration"], "values": [{"value": "Backpack"}]}, {"key": "pack_volume", "param": "bmx_packsize", "label": "Size (liters)", "words": ["size", "liters", "liter", "l"], "categories": ["Packs", "Backpacks", "Packs & Hydration"], "values": [{"value": "15\u201324L", "min": 15.0, "max": 24.0, "unit": "l"}]}, {"key": "pack_features", "param": "bmx_packfeat", "label": "Features", "words": ["features"], "categories": ["Packs", "Backpacks", "Packs & Hydration"], "values": [{"value": "Skateboard straps"}, {"value": "Water resistant"}, {"value": "Hydration compatible"}, {"value": "Waist strap"}, {"value": "Chest strap"}]}, {"key": "apparel_type", "param": "bmx_appareltype", "label": "Type", "words": ["type"], "categories": ["Apparel"], "values": [{"value": "Jerseys"}, {"value": "Pants"}, {"value": "Jackets"}, {"value": "Tees"}, {"value": "Hoodies"}, {"value": "Hats"}]}, {"key": "apparel_gender", "param": "bmx_gender", "label": "Gender", "words": ["gender"], "categories": ["Apparel"], "values": [{"value": "Youth"}, {"value": "Unisex"}]}, {"key": "apparel_size", "param": "bmx_appsize", "label": "Size", "words": ["size"], "categories": ["Apparel"], "values": [{"value": "S", "words": ["s", "small", "sm"]}, {"value": "M", "words": ["m", "medium", "med", "md"]}, {"value": "L", "words": ["l", "large", "lg"]}, {"value": "XL", "words": ["xl", "x-large", "extra large"]}, {"value": "XXL", "words": ["xxl", "2xl", "xx-large"]}, {"value": "30", "min": 30.0, "max": 30.0}, {"value": "32", "min": 32.0, "max": 32.0}, {"value": "34", "min": 34.0, "max": 34.0}, {"value": "26", "min": 26.0, "max": 26.0}]}]);</script>
 <script>const SPORT_SETTINGS = {"id": "bmx", "label": "BMX", "defaultPart": "all", "parts": ["Bikes", "Frames & Forks", "Bars & Steering", "Drivetrain", "Wheels & Hubs", "Tires & Tubes", "Seats & Posts", "Brakes", "Tools & Care", "Helmets", "Goggles", "Gloves", "Protection", "Backpacks", "Apparel"], "partAliases": {"steering": "Bars & Steering", "wheels": "Wheels & Hubs", "wheel-parts": "Wheels & Hubs", "tires": "Tires & Tubes", "seating": "Seats & Posts", "braking": "Brakes", "pads-gloves": "Protection", "packs": "Backpacks", "pack": "Backpacks"}, "alerts": false};
 const WIDTH_RANGES = [{"id": "lt7", "label": "< 7.0", "min": null, "max": 7.0}, {"id": "7.0-7.25", "label": "7.0 - 7.25", "min": 7.0, "max": 7.25}, {"id": "7.25-7.5", "label": "7.25 - 7.5", "min": 7.25, "max": 7.5}, {"id": "7.5-7.75", "label": "7.5 - 7.75", "min": 7.5, "max": 7.75}, {"id": "7.75-8.0", "label": "7.75 - 8.0", "min": 7.75, "max": 8.0}, {"id": "8.0-8.125", "label": "8.0 - 8.125", "min": 8.0, "max": 8.125}, {"id": "8.125-8.25", "label": "8.125 - 8.25", "min": 8.125, "max": 8.25}, {"id": "8.25-8.375", "label": "8.25 - 8.375", "min": 8.25, "max": 8.375}, {"id": "8.375-8.5", "label": "8.375 - 8.5", "min": 8.375, "max": 8.5}, {"id": "8.5-8.75", "label": "8.5 - 8.75", "min": 8.5, "max": 8.75}, {"id": "8.75-9.0", "label": "8.75 - 9.0", "min": 8.75, "max": 9.0}, {"id": "9.0-9.25", "label": "9.0 - 9.25", "min": 9.0, "max": 9.25}, {"id": "9.25-9.5", "label": "9.25 - 9.5", "min": 9.25, "max": 9.5}, {"id": "9.5-10.0", "label": "9.5 - 10.0", "min": 9.5, "max": 10.0}, {"id": "10up", "label": "10.0+", "min": 10.0, "max": null}];
 const LENGTH_BUCKETS = [];
@@ -10486,7 +10576,9 @@ function truckSelection(overrides) {
 function technicalSelection(overrides, selected) {
     const over = overrides || {};
     const search = Object.prototype.hasOwnProperty.call(over, "search") ? over.search : state.search;
-    return SportSpecFilters.resolve(over.part ?? state.part, search, selected);
+    const selection = SportSpecFilters.resolve(over.part ?? state.part, search, selected);
+    const specs = typedFilters(search).specs;
+    return specs ? { ...selection, ...SportSpecFilters.typedSelection(specs) } : selection;
 }
 
 function selectedShoePrice(row, technical, ranges, overrides) {
@@ -11324,8 +11416,8 @@ function ensureSearchIndex() {
         const specs = technicalSearchWords();
         searchIndex = SkateSearch.createIndex(dealRows().map(row => {
             const doc = SkateSearch.docFromRow(row);
-            const words = specs[row.dataset.url || ""];
-            if (words) doc.specs = words;
+            const technical = specs[row.dataset.url || ""];
+            if (technical) Object.assign(doc, technical);
             return doc;
         }));
     }
@@ -11341,15 +11433,18 @@ function technicalSearchWords() {
     if (!node) return out;
     let catalog;
     try { catalog = JSON.parse(node.textContent); } catch (error) { return out; }
+    const params = new Map((catalog?.fields || []).map(field => [field.key, field.param]));
     Object.entries((catalog && catalog.items) || {}).forEach(([url, item]) => {
         const seen = new Set();
-        ((item && item.offers) || []).forEach(offer => Object.values((offer && offer.specs) || {}).forEach(values => {
+        const picks = new Set();
+        ((item && item.offers) || []).forEach(offer => Object.entries((offer && offer.specs) || {}).forEach(([key, values]) => {
             (Array.isArray(values) ? values : [values]).forEach(value => {
                 const text = String(value == null ? "" : value).replace(/\([^)]*\)/g, " ").replace(/\s+/g, " ").trim();
                 if (text) seen.add(text);
+                if (params.has(key) && value != null) picks.add(params.get(key) + "=" + value);
             });
         }));
-        if (seen.size) out[url] = Array.from(seen).join(" ");
+        if (seen.size) out[url] = { specs: [...seen].join(" "), values: [...picks].join("|") };
     });
     return out;
 }
@@ -11381,10 +11476,12 @@ function inferredParts(filters, hits) {
     const current = state.part || "all";
     if (filters.parts || current === "all") return null;
     if (filters.diameter != null || filters.duros) return current === "Wheels" ? null : ["Wheels"];
-    if (!hits || !hits.size) return null;
+    if ((!hits || !hits.size) && !filters.specs) return null;
     const found = {};
     dealRows().forEach(row => {
-        if (hits.has(row.dataset.id) && SkateSearch.rowAllows(filters, row)) found[row.dataset.part || ""] = true;
+        if ((!hits || hits.has(row.dataset.id)) && SkateSearch.rowAllows(filters, row) &&
+            (!filters.specs || SportSpecFilters.typedPartAllows(row.dataset.part, filters.specs)))
+            found[row.dataset.part || ""] = true;
     });
     if (found[current]) return null;
     const parts = Object.keys(found).filter(Boolean);
@@ -11404,7 +11501,8 @@ function searchMatches(row, query, near) {
     const typed = typedSearch(query);
     if (!typed) return (row.dataset.search || "").toLowerCase().includes(String(query).toLowerCase());
     if (typed.hits && !typed.hits.has(row.dataset.id)) return false;
-    return SkateSearch.rowAllows(typed.filters, row, near);
+    return (!typed.filters.specs || SportSpecFilters.typedPartAllows(row.dataset.part, typed.filters.specs)) &&
+        SkateSearch.rowAllows(typed.filters, row, near);
 }
 
 // Lists outside the index (Disappeared, All-time lows) match word by word.

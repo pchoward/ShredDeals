@@ -19196,7 +19196,10 @@ mark.search-hit { background: #fef08a; color: inherit; border-radius: 2px; paddi
     // Aliases (search/aliases.json): phrase -> canonical, both normalized.
     let vocabulary = { phrases: new Map(), longest: 1, stores: new Map(), categories: new Map(), terms: [] };
 
-    function configure(aliases) {
+    let specFields = [];
+
+    function configure(aliases, fields = []) {
+        specFields = fields;
         const phrases = new Map();
         const stores = new Map();
         const categories = new Map();
@@ -19377,11 +19380,81 @@ mark.search-hit { background: #fef08a; color: inherit; border-radius: 2px; paddi
      * discountMin, stores and parts (any of them); ``tokens`` lists what was read, with its place in ``text`` (for
      * chips); ``remainingText`` is the rest, for the fuzzy search.
      */
-    function parseQuery(text) {
+    function readTypedSpecs(raw, fields, parts, spans) {
+        const eligible = fields.filter(field => !parts.length || !field.categories.length ||
+            field.categories.some(part => parts.includes(part)));
+        const text = raw.toLowerCase();
+        const escape = word => word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        const mentions = new Map(eligible.map(field => [field, field.words.flatMap(word => {
+            const pattern = new RegExp("(?<![a-z0-9])" + escape(word) + "(?![a-z0-9])", "g");
+            return Array.from(text.matchAll(pattern), match => ({start:match.index,end:match.index + match[0].length}));
+        })]));
+        const tokens = [];
+        function read(start, end, candidates, singleLetter, preferredKey) {
+            if (overlaps(spans, start, end)) return;
+            const nearby = (field, adjacent) => mentions.get(field).find(word => {
+                if (overlaps([{start,end}], word.start, word.end)) return false;
+                const gap = word.end <= start ? text.slice(word.end,start) : text.slice(end,word.start);
+                return !adjacent || /^\s*$/.test(gap);
+            });
+            if (singleLetter) candidates = candidates.filter(([field]) => nearby(field, true));
+            if (preferredKey && candidates.some(([field]) => field.key === preferredKey))
+                candidates = candidates.filter(([field]) => field.key === preferredKey);
+            const named = candidates.filter(([field]) => nearby(field, true));
+            const contextual = named.length ? named : candidates.filter(([field]) => nearby(field, false));
+            if (contextual.length) candidates = contextual;
+            const closed = candidates.filter(([,values]) => values.some(value => value.min != null && value.max != null));
+            if (candidates.length > 1 && closed.length) candidates = closed;
+            if (candidates.length !== 1) return;
+            const [field, values] = candidates[0];
+            const word = nearby(field, true);
+            if (word && !overlaps(spans, word.start, word.end)) {
+                start = Math.min(start, word.start);
+                end = Math.max(end, word.end);
+            }
+            spans.push({start,end});
+            tokens.push({kind:"spec", param:field.param, value:values.map(value => value.value),
+                label:field.label + ": " + values.map(value => value.value).join(" / "), start,end});
+        }
+        const sizeWords = [...new Set(eligible.flatMap(field => field.values.flatMap(value => value.words || [])))]
+            .sort((a,b) => b.length-a.length);
+        if (sizeWords.length) {
+            const pattern = new RegExp("(?<![a-z0-9])(?:" + sizeWords.map(escape).join("|") + ")(?![a-z0-9])", "g");
+            for (const match of text.matchAll(pattern)) {
+                const word = match[0];
+                read(match.index, match.index + word.length, eligible.map(field =>
+                    [field,field.values.filter(value => value.words?.includes(word))]).filter(([,values]) => values.length),
+                    word.length === 1);
+            }
+        }
+        const tire = /\b(\d+(?:\.\d+)?)\s*x\s*(\d+(?:\.\d+)?)\s*(?:tires?\b|tyres?\b)/.exec(text);
+        const numbers = /(?<![a-z0-9.])(\d+(?:\.\d+)?)\s*(cm|mm|in|["″]|t|h|l|speed|spd)?(?![a-z0-9.])/g;
+        for (const match of text.matchAll(numbers)) {
+            const number = Number(match[1]);
+            const unit = (match[2] || "").replace(/["″]/, "in").replace("spd", "speed");
+            let end = match.index + match[0].trimEnd().length;
+            let preferredKey;
+            if (tire && match.index === tire.index) {
+                preferredKey = "wheel_size";
+                end += /^\s*x\s*/.exec(text.slice(end))?.[0].length || 0;
+            } else if (tire && match.index === tire.index + tire[0].indexOf(tire[2], tire[1].length)) {
+                preferredKey = "tire_width";
+            }
+            read(match.index, end, eligible.map(field => [field,field.values.filter(value =>
+                (value.min != null || value.max != null) &&
+                (value.min == null || number >= value.min) && (value.max == null || number <= value.max) &&
+                (!unit || (value.unit ? value.unit === unit : field.words.includes(unit)))
+            )]).filter(([,values]) => values.length), false, preferredKey);
+        }
+        return tokens;
+    }
+
+    function parseQuery(text, fields = specFields) {
         const raw = String(text == null ? "" : text);
         const spans = [];
         const tokens = [];
         PATTERNS.forEach(pattern => {
+            if (fields.length && !["priceMin", "priceMax", "discountMin"].includes(pattern.kind)) return;
             pattern.re.lastIndex = 0;
             let match;
             while ((match = pattern.re.exec(raw))) {
@@ -19396,7 +19469,8 @@ mark.search-hit { background: #fef08a; color: inherit; border-radius: 2px; paddi
         phraseTokens(raw, spans, "store", vocabulary.stores).forEach(token => tokens.push(token));
         phraseTokens(raw, spans, "part", vocabulary.categories).forEach(token => tokens.push(token));
         const partTokens = tokens.filter(t => t.kind === "part");
-        if (!partTokens.length || partTokens.every(t => t.value === "Trucks")) {
+        if (fields.length) tokens.push(...readTypedSpecs(raw, fields, partTokens.map(token => token.value), spans));
+        if (!fields.length && (!partTokens.length || partTokens.every(t => t.value === "Trucks"))) {
             const native = /\b(indy|independent|ace)\s+(\d{2,3})\b/gi;
             let match;
             while ((match = native.exec(raw))) {
@@ -19418,9 +19492,12 @@ mark.search-hit { background: #fef08a; color: inherit; border-radius: 2px; paddi
         const filters = {};
         tokens.forEach(token => {
             token.raw = raw.slice(token.start, token.end);
-            token.label = token.kind === "duros" ? duroLabel(token.typed, token.value) : label(token.kind, token.value);
+            token.label ||= token.kind === "duros" ? duroLabel(token.typed, token.value) : label(token.kind, token.value);
             // Several stores or categories widen the search: any of them.
-            if (token.kind === "duros") filters.duros = (filters.duros || []).concat(token.value);
+            if (token.kind === "spec") {
+                filters.specs ||= {};
+                filters.specs[token.param] = [...new Set((filters.specs[token.param] || []).concat(token.value))];
+            } else if (token.kind === "duros") filters.duros = (filters.duros || []).concat(token.value);
             else if (token.kind === "store") filters.stores = (filters.stores || []).concat(token.value);
             else if (token.kind === "truckNatives") filters.truckNatives = (filters.truckNatives || []).concat(token.value);
             else if (token.kind === "part") filters.parts = (filters.parts || []).concat(token.value);
@@ -19507,6 +19584,11 @@ mark.search-hit { background: #fef08a; color: inherit; border-radius: 2px; paddi
     function rowAllows(filters, row, near) {
         const data = (row && row.dataset) || row || {};
         if (!filters) return true;
+        if (!row?.dataset && filters.specs) {
+            const values = new Set(String(data.values || "").split("|"));
+            if (!Object.entries(filters.specs).every(([param, choices]) =>
+                choices.some(choice => values.has(param + "=" + choice)))) return false;
+        }
         if ((filters.truckFit || filters.truckNatives) && typeof TruckFit !== "undefined") {
             if ((data.part || data.category) !== "Trucks") return false;
             if (!TruckFit.options({dataset: data}, {fits: filters.truckFit ? [filters.truckFit] : [], native: filters.truckNatives || []}, filters).length) return false;
@@ -19555,7 +19637,7 @@ mark.search-hit { background: #fef08a; color: inherit; border-radius: 2px; paddi
             duros: data.duros || "",
             diameters: data.diameters || "", widths: data.widths || "", specOffers: data.specOffers || "",
             truckOffers: data.truckOffers || "",
-            specs: data.specs || ""
+            specs: data.specs || "", values: data.values || ""
         };
     }
 
@@ -19780,6 +19862,7 @@ mark.search-hit { background: #fef08a; color: inherit; border-radius: 2px; paddi
 
     return {
         configure: configure,
+        configureSpecFields: fields => { specFields = fields; },
         suggest: suggest,
         didYouMean: didYouMean,
         highlightRanges: highlightRanges,
@@ -19893,6 +19976,13 @@ SkateSearch.configure({"_about":"Mountain bike search vocabulary, in search/alia
             sync,
             mainValues,
             resolve,
+            typedSelection(specs){
+                return Object.fromEntries(fields.filter(field=>specs[field.param])
+                    .map(field=>[field.key,specs[field.param]]));
+            },
+            typedPartAllows(part,specs){
+                return fields.every(field=>!specs[field.param]||applies(field,part));
+            },
             paintSelection(part,search){showingMain=mainValues(part,search).length>0;paint();},
             kindValues(part){
                 if(!kind||part==='all'||!applies(kind,part))return [];
@@ -19974,7 +20064,7 @@ SkateSearch.configure({"_about":"Mountain bike search vocabulary, in search/alia
         };
     };
 });
-</script>
+</script><script>SkateSearch.configureSpecFields([{"key": "kind", "param": "mtb_type", "label": "Type", "words": ["type"], "categories": ["Suspension", "Wheels", "Tires", "Drivetrain", "Brakes", "Cockpit"], "values": [{"value": "Forks"}, {"value": "Rear Shocks"}, {"value": "Coil Springs"}, {"value": "Fork Parts"}, {"value": "Shock Parts"}, {"value": "Wheels"}, {"value": "Hubs"}, {"value": "Rims"}, {"value": "Hub Parts"}, {"value": "Rim Tape & Valves"}, {"value": "Tires"}, {"value": "Tubes"}, {"value": "Tubeless & Repair"}, {"value": "Groupsets"}, {"value": "Cranks"}, {"value": "Chainrings"}, {"value": "Chains"}, {"value": "Cassettes"}, {"value": "Derailleurs"}, {"value": "Shifters"}, {"value": "Bottom Brackets"}, {"value": "Chain Guides"}, {"value": "Drivetrain Parts"}, {"value": "Brakes"}, {"value": "Levers"}, {"value": "Rotors"}, {"value": "Pads"}, {"value": "Brake Parts"}, {"value": "Handlebars"}, {"value": "Stems"}, {"value": "Grips"}, {"value": "Saddles"}, {"value": "Seatposts"}, {"value": "Dropper Posts"}, {"value": "Headsets"}, {"value": "Cockpit Parts"}]}, {"key": "condition", "param": "mtb_condition", "label": "Condition", "words": ["condition"], "categories": [], "values": [{"value": "Demo"}]}, {"key": "power", "param": "mtb_motor", "label": "Motor", "words": ["motor"], "categories": ["Bikes", "Frames"], "values": [{"value": "E-MTB"}, {"value": "Regular"}]}, {"key": "suspension", "param": "mtb_suspension", "label": "Suspension", "words": ["suspension"], "categories": ["Bikes", "Frames"], "values": [{"value": "Full suspension"}, {"value": "Hardtail"}]}, {"key": "frame_material", "param": "mtb_material", "label": "Frame material", "words": ["frame material"], "categories": ["Bikes", "Frames"], "values": [{"value": "Alloy"}, {"value": "Carbon"}, {"value": "Steel"}]}, {"key": "wheel_size", "param": "mtb_wheel", "label": "Wheel size (in)", "words": ["wheel size", "wheel", "wheels", "inch", "in"], "categories": ["Bikes", "Frames", "Forks & Shocks", "Suspension", "Wheels", "Tires"], "values": [{"value": "26", "min": 26.0, "max": 26.0}, {"value": "27.5", "min": 27.5, "max": 27.5}, {"value": "29", "min": 29.0, "max": 29.0}]}, {"key": "travel_mm", "param": "mtb_travel", "label": "Suspension travel (mm)", "words": ["suspension travel", "travel", "mm"], "categories": ["Bikes", "Frames", "Forks & Shocks", "Suspension"], "values": [{"value": "100", "min": 100.0, "max": 100.0}, {"value": "120", "min": 120.0, "max": 120.0}, {"value": "125", "min": 125.0, "max": 125.0}, {"value": "130", "min": 130.0, "max": 130.0}, {"value": "140", "min": 140.0, "max": 140.0}, {"value": "145", "min": 145.0, "max": 145.0}, {"value": "150", "min": 150.0, "max": 150.0}, {"value": "158", "min": 158.0, "max": 158.0}, {"value": "160", "min": 160.0, "max": 160.0}, {"value": "165", "min": 165.0, "max": 165.0}, {"value": "170", "min": 170.0, "max": 170.0}, {"value": "180", "min": 180.0, "max": 180.0}, {"value": "190", "min": 190.0, "max": 190.0}, {"value": "200", "min": 200.0, "max": 200.0}, {"value": "220", "min": 220.0, "max": 220.0}, {"value": "63", "min": 63.0, "max": 63.0}]}, {"key": "frame_size", "param": "mtb_frame", "label": "Frame size", "words": ["frame size", "size", "frame"], "categories": ["Bikes", "Frames"], "values": [{"value": "L", "words": ["l", "large", "lg"]}, {"value": "M", "words": ["m", "medium", "med", "md"]}, {"value": "S", "words": ["s", "small", "sm"]}, {"value": "S1"}, {"value": "S2"}, {"value": "S3"}, {"value": "S4"}, {"value": "S5"}, {"value": "S6"}, {"value": "XL", "words": ["xl", "x-large", "extra large"]}, {"value": "XS", "words": ["xs", "x-small", "extra small"]}, {"value": "XXL", "words": ["xxl", "2xl", "xx-large"]}]}, {"key": "tire_width", "param": "mtb_tirewidth", "label": "Tire width (in)", "words": ["tire width", "width", "tire", "tires"], "categories": ["Tires"], "values": [{"value": "1.5", "min": 1.5, "max": 1.5}, {"value": "1.65", "min": 1.65, "max": 1.65}, {"value": "1.75", "min": 1.75, "max": 1.75}, {"value": "1.9", "min": 1.9, "max": 1.9}, {"value": "1.95", "min": 1.95, "max": 1.95}, {"value": "2", "min": 2.0, "max": 2.0}, {"value": "2.1", "min": 2.1, "max": 2.1}, {"value": "2.15", "min": 2.15, "max": 2.15}, {"value": "2.2", "min": 2.2, "max": 2.2}, {"value": "2.25", "min": 2.25, "max": 2.25}, {"value": "2.3", "min": 2.3, "max": 2.3}, {"value": "2.35", "min": 2.35, "max": 2.35}, {"value": "2.4", "min": 2.4, "max": 2.4}, {"value": "2.5", "min": 2.5, "max": 2.5}, {"value": "2.6", "min": 2.6, "max": 2.6}, {"value": "2.8", "min": 2.8, "max": 2.8}, {"value": "3", "min": 3.0, "max": 3.0}, {"value": "3.5", "min": 3.5, "max": 3.5}, {"value": "4", "min": 4.0, "max": 4.0}, {"value": "4.5", "min": 4.5, "max": 4.5}, {"value": "4.8", "min": 4.8, "max": 4.8}, {"value": "4.9", "min": 4.9, "max": 4.9}]}, {"key": "axle", "param": "mtb_axle", "label": "Axle / spacing", "words": ["axle / spacing"], "categories": ["Frames", "Forks & Shocks", "Suspension", "Wheels"], "values": [{"value": "12x100mm"}, {"value": "12x142mm"}, {"value": "12x148mm"}, {"value": "15x100mm"}, {"value": "15x110mm"}]}, {"key": "rotor_mm", "param": "mtb_rotor", "label": "Rotor diameter (mm)", "words": ["rotor diameter", "rotor", "rotors", "mm"], "categories": ["Brakes"], "values": [{"value": "140", "min": 140.0, "max": 140.0}, {"value": "160", "min": 160.0, "max": 160.0}, {"value": "180", "min": 180.0, "max": 180.0}, {"value": "200", "min": 200.0, "max": 200.0}, {"value": "203", "min": 203.0, "max": 203.0}, {"value": "220", "min": 220.0, "max": 220.0}]}, {"key": "speed", "param": "mtb_speed", "label": "Speed", "words": ["speed", "spd"], "categories": ["Drivetrain", "Bikes"], "values": [{"value": "12-speed", "min": 12.0, "max": 12.0, "unit": "speed"}, {"value": "11-speed", "min": 11.0, "max": 11.0, "unit": "speed"}, {"value": "10-speed", "min": 10.0, "max": 10.0, "unit": "speed"}, {"value": "9-speed", "min": 9.0, "max": 9.0, "unit": "speed"}, {"value": "8-speed", "min": 8.0, "max": 8.0, "unit": "speed"}, {"value": "7-speed", "min": 7.0, "max": 7.0, "unit": "speed"}]}, {"key": "casing", "param": "mtb_casing", "label": "Casing", "words": ["casing"], "categories": ["Tires"], "values": [{"value": "DH"}, {"value": "DoubleDown"}, {"value": "EXO"}, {"value": "EXO+"}, {"value": "Grid"}, {"value": "Grid Gravity"}, {"value": "Grid Trail"}, {"value": "Radial"}, {"value": "Super Downhill"}, {"value": "Super Gravity"}, {"value": "Super Ground"}, {"value": "Super Race"}, {"value": "Super Trail"}, {"value": "Tough"}]}, {"key": "tubeless", "param": "mtb_tubeless", "label": "Tubeless", "words": ["tubeless"], "categories": ["Tires"], "values": [{"value": "Tubeless ready"}]}, {"key": "pedal_type", "param": "mtb_pedal", "label": "Pedal type", "words": ["pedal type"], "categories": ["Pedals"], "values": [{"value": "Flat"}, {"value": "Clipless (MTB)"}, {"value": "Hybrid (flat + clip)"}, {"value": "Clipless (road)"}, {"value": "Cleats"}, {"value": "Parts & accessories"}]}, {"key": "pedal_material", "param": "mtb_pedalmat", "label": "Material", "words": ["material"], "categories": ["Pedals"], "values": [{"value": "Aluminum"}, {"value": "Composite"}]}, {"key": "pedal_thread", "param": "mtb_pedalthread", "label": "Thread", "words": ["thread"], "categories": ["Pedals"], "values": [{"value": "9/16\""}]}, {"key": "riding_type", "param": "mtb_ride", "label": "Riding type", "words": ["riding type"], "categories": [], "values": [{"value": "dirt jump"}, {"value": "downhill"}, {"value": "enduro"}, {"value": "trail"}]}, {"key": "protects", "param": "mtb_protects", "label": "Protects", "words": ["protects"], "categories": ["Protection", "Helmets", "Goggles", "Gloves"], "values": [{"value": "Helmets"}, {"value": "Goggles"}, {"value": "Shoulders"}, {"value": "Chest & Ribs"}, {"value": "Back & Spine"}, {"value": "Elbows"}, {"value": "Wrists"}, {"value": "Gloves"}, {"value": "Hips & Tailbone"}, {"value": "Knees"}, {"value": "Shins"}, {"value": "Ankles"}]}, {"key": "helmet_style", "param": "mtb_helmet", "label": "Helmet type", "words": ["helmet type"], "categories": ["Protection", "Helmets", "Goggles", "Gloves"], "values": [{"value": "Full face"}, {"value": "Half shell (skate / BMX)"}, {"value": "Half shell (trail)"}, {"value": "Snow"}, {"value": "Road / commuter"}]}, {"key": "certification", "param": "mtb_cert", "label": "Certification", "words": ["certification"], "categories": ["Protection", "Helmets", "Goggles", "Gloves"], "values": [{"value": "Dual certified (CPSC + ASTM F1492)"}, {"value": "CPSC (US bike)"}, {"value": "ASTM F1492 (skate)"}, {"value": "ASTM F2032 (BMX)"}, {"value": "ASTM F1952 (downhill)"}, {"value": "ASTM F2040 (snow)"}, {"value": "EN 1078 (EU bike / skate)"}, {"value": "EN 1077 (EU snow)"}, {"value": "EN 1621 (CE impact armor)"}, {"value": "EN 14120 (roller sports pads)"}, {"value": "Certified (standard not named)"}]}, {"key": "rotational", "param": "mtb_rotational", "label": "Rotational protection", "words": ["rotational protection"], "categories": ["Protection", "Helmets", "Goggles", "Gloves"], "values": [{"value": "MIPS"}, {"value": "Spherical"}, {"value": "Kineticore"}, {"value": "SPIN"}, {"value": "FLAD / 6D ODS"}]}, {"key": "prot_size", "param": "mtb_psize", "label": "Size", "words": ["size"], "categories": ["Protection", "Helmets", "Goggles", "Gloves"], "values": [{"value": "XS", "words": ["xs", "x-small", "extra small"]}, {"value": "S", "words": ["s", "small", "sm"]}, {"value": "M", "words": ["m", "medium", "med", "md"]}, {"value": "L", "words": ["l", "large", "lg"]}, {"value": "XL", "words": ["xl", "x-large", "extra large"]}, {"value": "XXL", "words": ["xxl", "2xl", "xx-large"]}]}, {"key": "age", "param": "mtb_age", "label": "Age", "words": ["age"], "categories": ["Protection", "Helmets", "Goggles", "Gloves"], "values": [{"value": "Adult"}, {"value": "Youth"}, {"value": "Kids"}]}, {"key": "pack_type", "param": "mtb_packtype", "label": "Type", "words": ["type"], "categories": ["Packs", "Backpacks", "Packs & Hydration"], "values": [{"value": "Backpack"}, {"value": "Hydration pack"}, {"value": "Hip pack"}, {"value": "Protector pack"}]}, {"key": "pack_volume", "param": "mtb_packsize", "label": "Size (liters)", "words": ["size", "liters", "liter", "l"], "categories": ["Packs", "Backpacks", "Packs & Hydration"], "values": [{"value": "Under 15L", "max": 14.99, "unit": "l"}, {"value": "15\u201324L", "min": 15.0, "max": 24.0, "unit": "l"}, {"value": "25\u201334L", "min": 25.0, "max": 34.0, "unit": "l"}, {"value": "35L+", "min": 35.0, "unit": "l"}]}, {"key": "pack_features", "param": "mtb_packfeat", "label": "Features", "words": ["features"], "categories": ["Packs", "Backpacks", "Packs & Hydration"], "values": [{"value": "Water resistant"}, {"value": "Hydration compatible"}, {"value": "Waist strap"}, {"value": "Chest strap"}]}, {"key": "apparel_type", "param": "mtb_appareltype", "label": "Type", "words": ["type"], "categories": ["Apparel"], "values": [{"value": "Shorts"}, {"value": "Liner Shorts"}, {"value": "Bibs"}, {"value": "Jerseys"}, {"value": "Pants"}, {"value": "Jackets"}, {"value": "Vests"}, {"value": "Tees"}, {"value": "Hoodies"}, {"value": "Shirts"}, {"value": "Base Layers"}, {"value": "Socks"}, {"value": "Hats"}]}, {"key": "apparel_gender", "param": "mtb_gender", "label": "Gender", "words": ["gender"], "categories": ["Apparel"], "values": [{"value": "Men's"}, {"value": "Women's"}, {"value": "Youth"}, {"value": "Unisex"}]}, {"key": "apparel_size", "param": "mtb_appsize", "label": "Size", "words": ["size"], "categories": ["Apparel"], "values": [{"value": "XXS", "words": ["xxs", "2xs"]}, {"value": "XS", "words": ["xs", "x-small", "extra small"]}, {"value": "S", "words": ["s", "small", "sm"]}, {"value": "M", "words": ["m", "medium", "med", "md"]}, {"value": "L", "words": ["l", "large", "lg"]}, {"value": "XL", "words": ["xl", "x-large", "extra large"]}, {"value": "XXL", "words": ["xxl", "2xl", "xx-large"]}, {"value": "XXXL", "words": ["xxxl", "3xl"]}, {"value": "28", "min": 28.0, "max": 28.0}, {"value": "30", "min": 30.0, "max": 30.0}, {"value": "31", "min": 31.0, "max": 31.0}, {"value": "32", "min": 32.0, "max": 32.0}, {"value": "33", "min": 33.0, "max": 33.0}, {"value": "34", "min": 34.0, "max": 34.0}, {"value": "36", "min": 36.0, "max": 36.0}, {"value": "38", "min": 38.0, "max": 38.0}, {"value": "40", "min": 40.0, "max": 40.0}, {"value": "42", "min": 42.0, "max": 42.0}, {"value": "One size", "words": ["one size", "os"]}, {"value": "26", "min": 26.0, "max": 26.0}, {"value": "44", "min": 44.0, "max": 44.0}]}]);</script>
 <script>const SPORT_SETTINGS = {"id": "mtb", "label": "MTB", "defaultPart": "all", "parts": ["Bikes", "Frames", "Suspension", "Wheels", "Tires", "Drivetrain", "Brakes", "Cockpit", "Pedals", "Tools & Care", "Helmets", "Goggles", "Gloves", "Protection", "Packs & Hydration", "Apparel"], "partAliases": {"forks-shocks": "Suspension", "packs": "Packs & Hydration", "pack": "Packs & Hydration"}, "partRenames": {"Forks & Shocks": "Suspension"}, "alerts": false};
 const WIDTH_RANGES = [{"id": "lt7", "label": "< 7.0", "min": null, "max": 7.0}, {"id": "7.0-7.25", "label": "7.0 - 7.25", "min": 7.0, "max": 7.25}, {"id": "7.25-7.5", "label": "7.25 - 7.5", "min": 7.25, "max": 7.5}, {"id": "7.5-7.75", "label": "7.5 - 7.75", "min": 7.5, "max": 7.75}, {"id": "7.75-8.0", "label": "7.75 - 8.0", "min": 7.75, "max": 8.0}, {"id": "8.0-8.125", "label": "8.0 - 8.125", "min": 8.0, "max": 8.125}, {"id": "8.125-8.25", "label": "8.125 - 8.25", "min": 8.125, "max": 8.25}, {"id": "8.25-8.375", "label": "8.25 - 8.375", "min": 8.25, "max": 8.375}, {"id": "8.375-8.5", "label": "8.375 - 8.5", "min": 8.375, "max": 8.5}, {"id": "8.5-8.75", "label": "8.5 - 8.75", "min": 8.5, "max": 8.75}, {"id": "8.75-9.0", "label": "8.75 - 9.0", "min": 8.75, "max": 9.0}, {"id": "9.0-9.25", "label": "9.0 - 9.25", "min": 9.0, "max": 9.25}, {"id": "9.25-9.5", "label": "9.25 - 9.5", "min": 9.25, "max": 9.5}, {"id": "9.5-10.0", "label": "9.5 - 10.0", "min": 9.5, "max": 10.0}, {"id": "10up", "label": "10.0+", "min": 10.0, "max": null}];
 const LENGTH_BUCKETS = [];
@@ -21021,7 +21111,9 @@ function truckSelection(overrides) {
 function technicalSelection(overrides, selected) {
     const over = overrides || {};
     const search = Object.prototype.hasOwnProperty.call(over, "search") ? over.search : state.search;
-    return SportSpecFilters.resolve(over.part ?? state.part, search, selected);
+    const selection = SportSpecFilters.resolve(over.part ?? state.part, search, selected);
+    const specs = typedFilters(search).specs;
+    return specs ? { ...selection, ...SportSpecFilters.typedSelection(specs) } : selection;
 }
 
 function selectedShoePrice(row, technical, ranges, overrides) {
@@ -21859,8 +21951,8 @@ function ensureSearchIndex() {
         const specs = technicalSearchWords();
         searchIndex = SkateSearch.createIndex(dealRows().map(row => {
             const doc = SkateSearch.docFromRow(row);
-            const words = specs[row.dataset.url || ""];
-            if (words) doc.specs = words;
+            const technical = specs[row.dataset.url || ""];
+            if (technical) Object.assign(doc, technical);
             return doc;
         }));
     }
@@ -21876,15 +21968,18 @@ function technicalSearchWords() {
     if (!node) return out;
     let catalog;
     try { catalog = JSON.parse(node.textContent); } catch (error) { return out; }
+    const params = new Map((catalog?.fields || []).map(field => [field.key, field.param]));
     Object.entries((catalog && catalog.items) || {}).forEach(([url, item]) => {
         const seen = new Set();
-        ((item && item.offers) || []).forEach(offer => Object.values((offer && offer.specs) || {}).forEach(values => {
+        const picks = new Set();
+        ((item && item.offers) || []).forEach(offer => Object.entries((offer && offer.specs) || {}).forEach(([key, values]) => {
             (Array.isArray(values) ? values : [values]).forEach(value => {
                 const text = String(value == null ? "" : value).replace(/\([^)]*\)/g, " ").replace(/\s+/g, " ").trim();
                 if (text) seen.add(text);
+                if (params.has(key) && value != null) picks.add(params.get(key) + "=" + value);
             });
         }));
-        if (seen.size) out[url] = Array.from(seen).join(" ");
+        if (seen.size) out[url] = { specs: [...seen].join(" "), values: [...picks].join("|") };
     });
     return out;
 }
@@ -21916,10 +22011,12 @@ function inferredParts(filters, hits) {
     const current = state.part || "all";
     if (filters.parts || current === "all") return null;
     if (filters.diameter != null || filters.duros) return current === "Wheels" ? null : ["Wheels"];
-    if (!hits || !hits.size) return null;
+    if ((!hits || !hits.size) && !filters.specs) return null;
     const found = {};
     dealRows().forEach(row => {
-        if (hits.has(row.dataset.id) && SkateSearch.rowAllows(filters, row)) found[row.dataset.part || ""] = true;
+        if ((!hits || hits.has(row.dataset.id)) && SkateSearch.rowAllows(filters, row) &&
+            (!filters.specs || SportSpecFilters.typedPartAllows(row.dataset.part, filters.specs)))
+            found[row.dataset.part || ""] = true;
     });
     if (found[current]) return null;
     const parts = Object.keys(found).filter(Boolean);
@@ -21939,7 +22036,8 @@ function searchMatches(row, query, near) {
     const typed = typedSearch(query);
     if (!typed) return (row.dataset.search || "").toLowerCase().includes(String(query).toLowerCase());
     if (typed.hits && !typed.hits.has(row.dataset.id)) return false;
-    return SkateSearch.rowAllows(typed.filters, row, near);
+    return (!typed.filters.specs || SportSpecFilters.typedPartAllows(row.dataset.part, typed.filters.specs)) &&
+        SkateSearch.rowAllows(typed.filters, row, near);
 }
 
 // Lists outside the index (Disappeared, All-time lows) match word by word.
