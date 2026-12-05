@@ -25,7 +25,7 @@ def inject_header(html, config):
 
 def inert(html):
     """Preview only: preserve the existing alerts panel in its offline state."""
-    html = re.sub(r'<script>window\.SKATEDEALS_ALERTS = .*?</script>', '', html, flags=re.S)
+    html = re.sub(r'<script>window\.(?:SKATEDEALS_ALERTS|SHRED_SEARCH_MISS_API_BASE) = .*?</script>', '', html, flags=re.S)
     html = re.sub(r'<!-- Cloudflare Web Analytics -->.*?<!-- End Cloudflare Web Analytics -->', '', html, flags=re.S)
     html = re.sub(r'<script\b[^>]*src=["\']https://static\.cloudflareinsights\.com/[^>]*>\s*</script>', '', html, flags=re.I)
     policy = '<meta http-equiv="Content-Security-Policy" content="connect-src &apos;self&apos;; form-action &apos;none&apos;; frame-src &apos;none&apos;; object-src &apos;none&apos;">'

@@ -7074,7 +7074,7 @@ function init() {
         queueFilters();
     });
     if (typeof mountSearchMisses !== "undefined") mountSearchMisses(window, search, {
-        apiBase: window.SKATEDEALS_ALERTS?.apiBase,
+        apiBase: window.SKATEDEALS_ALERTS?.apiBase || window.SHRED_SEARCH_MISS_API_BASE,
         sport: typeof SPORT_SETTINGS === "undefined" ? "skate" : SPORT_SETTINGS.id,
         isMiss(query) {
             if (navMode !== "deals" || (window.frameElement && window.frameElement.hidden)) return false;
