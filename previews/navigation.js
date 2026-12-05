@@ -94,6 +94,109 @@
         if (key === "ArrowLeft") return (index - 1 + length) % length;
         return null;
     }
+    function mountTopDeals(win, config) {
+        const doc = win.document;
+        const panel = doc.getElementById("topDeals");
+        const grid = doc.getElementById("topDealGrid");
+        const status = doc.getElementById("topDealStatus");
+        const modes = doc.getElementById("topDealModes");
+        const sports = new Map(config.sports.filter(sport => sport.id !== "top")
+            .map(sport => [sport.id, sport.label]));
+        const selected = new Set(sports.keys());
+        const money = new Intl.NumberFormat("en-US", { style:"currency", currency:"USD" });
+        let mode = "all", feed, loading;
+        function element(tag, className, content) {
+            const node = doc.createElement(tag);
+            node.className = className;
+            if (content != null) node.textContent = content;
+            return node;
+        }
+        function webURL(value) {
+            try {
+                const url = new URL(value);
+                return ["https:", "http:"].includes(url.protocol) ? url.href : null;
+            } catch (_) { return null; }
+        }
+        function card(deal) {
+            const link = element("a", "top-deal-card");
+            link.href = webURL(deal.url);
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            const photo = element("div", "top-deal-photo");
+            const image = webURL(deal.image);
+            if (image) {
+                const img = element("img", "");
+                img.src = image;
+                img.alt = "";
+                img.loading = "lazy";
+                photo.append(img);
+            }
+            const tag = element("span", "top-deal-tag", sports.get(deal.sport) + " · " + deal.heading);
+            tag.dataset.sport = deal.sport;
+            const details = element("div", "top-deal-details");
+            details.append(tag, element("div", "top-deal-store", deal.store),
+                element("h3", "top-deal-name", deal.name));
+            const price = element("div", "top-deal-pricing");
+            price.append(element("strong", "top-deal-percent", "↓ " + deal.percent + "%"),
+                element("span", "top-deal-price",
+                    "Was " + money.format(deal.was) + " · Now " + money.format(deal.price)));
+            details.append(price);
+            if (deal.all_time_low) details.append(element("span", "top-deal-badge", "All-time low"));
+            if (deal.price_drop) details.append(element("span", "top-deal-badge", "Just dropped"));
+            link.append(photo, details);
+            return link;
+        }
+        function paint() {
+            if (!feed) return;
+            const deals = feed.deals.filter(deal => selected.has(deal.sport) && webURL(deal.url) &&
+                (mode === "all" || (mode === "hot" && (deal.all_time_low || deal.price_drop)) ||
+                 (mode === "low" && deal.all_time_low) || (mode === "drop" && deal.price_drop)))
+                .slice(0, feed.shown);
+            grid.replaceChildren(...deals.map(card));
+            status.textContent = deals.length ? deals.length + (deals.length === 1 ? " deal" : " deals") : "0 deals match these filters.";
+        }
+        for (const [id, name] of sports) {
+            const label = element("label", "");
+            const input = element("input", "");
+            input.type = "checkbox";
+            input.checked = true;
+            input.addEventListener("change", () => {
+                if (input.checked) selected.add(id);
+                else selected.delete(id);
+                paint();
+            });
+            label.append(input, name);
+            doc.getElementById("topDealSports").append(label);
+        }
+        modes.addEventListener("click", event => {
+            const button = event.target.closest("button[data-mode]");
+            if (!button) return;
+            mode = button.dataset.mode;
+            for (const chip of modes.children) chip.setAttribute("aria-pressed", String(chip === button));
+            paint();
+        });
+        return active => {
+            panel.hidden = !active;
+            if (!active || feed || loading) return;
+            if (!config.topDealsURL) {
+                status.textContent = "Top deals are unavailable.";
+                return;
+            }
+            status.textContent = "Loading top deals…";
+            loading = win.fetch(config.topDealsURL).then(response => {
+                if (!response.ok) throw new Error("Top deals feed unavailable");
+                return response.json();
+            }).then(data => {
+                if (!Number.isSafeInteger(data.shown) || data.shown < 0 || !Array.isArray(data.deals))
+                    throw new Error("Invalid top deals feed");
+                feed = data;
+                paint();
+            }).catch(() => {
+                status.textContent = "Top deals couldn’t load. Open this tab again to retry.";
+            }).finally(() => { loading = null; });
+        };
+    }
+
     function mount(win, config) {
         const cleanURL = new URL(win.location.href);
         if (cleanURL.searchParams.has("discipline")) {
@@ -102,6 +205,7 @@
         }
         const doc = win.document;
         const sportTabs = doc.getElementById("sportTabs");
+        const showTopDeals = mountTopDeals(win, config);
         const frame = doc.getElementById("skateFrame");
         const viewport = doc.getElementById("catalogViewport");
         const loadingStatus = doc.getElementById("catalogLoading");
@@ -448,6 +552,7 @@
             return true;
         }
         function openSportMenu(id,button) {
+            if (id === 'top') { closeCategories(); return; }
             win.clearTimeout(dismissTimer);
             if (panel.hidden) region.append(panel);
             menuSport = id; opener = button; panel.hidden = false;
@@ -544,9 +649,9 @@
         for (const item of config.sports) {
             const link = doc.getElementById('sport-' + item.id);
             link.setAttribute('role', 'tab');
-            link.setAttribute('aria-haspopup', 'true');
+            if (item.id !== 'top') link.setAttribute('aria-haspopup', 'true');
             link.setAttribute('aria-expanded', 'false');
-            link.setAttribute('aria-controls', 'categoryPanel sportPanel');
+            link.setAttribute('aria-controls', item.id === 'top' ? 'sportPanel' : 'categoryPanel sportPanel');
             link.addEventListener('pointerenter',event=>{if(canHover.matches && event.pointerType !== 'touch' && !hoverBlockPoint)openSportMenu(item.id,link);});
             link.addEventListener('focus',()=>{if(!suppressFocus)openSportMenu(item.id,link);});
             let touch = false;
@@ -554,6 +659,13 @@
             link.addEventListener("click", event => {
                 if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
                 event.preventDefault();
+                if (item.id === 'top') {
+                    const next = navigate(win.location.href, config, item.id);
+                    clearCatalogQuery(next.searchParams, config);
+                    if (next.href !== win.location.href) win.history.pushState({}, '', next);
+                    render();
+                    return;
+                }
                 if (touch) {
                     touch = false;
                     if (hasCatalog(item)) {
@@ -642,10 +754,12 @@
             }
             doc.getElementById("sportPanel").setAttribute("aria-labelledby", "sport-" + current.sport.id);
             if (!config.production) doc.title = config.brand.name + " · " + current.sport.label + " preview";
+            const top = current.sport.id === 'top';
+            showTopDeals(top);
             const skate = hasCatalog(current.sport);
             if (viewport) viewport.hidden = !skate;
             frame.hidden = !skate;
-            unavailable.hidden = skate;
+            unavailable.hidden = skate || top;
             unavailable.textContent = skate ? "" : current.sport.label + " catalog is unavailable. Choose another sport.";
             const note = doc.getElementById("contextNote");
             note.hidden = !!config.production;

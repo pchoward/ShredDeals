@@ -25,6 +25,19 @@ __TAGLINE__
 </div>
 <iframe id="skateFrame" title="Deals catalog" hidden></iframe>
 </div>
+<section id="topDeals" aria-labelledby="topDealsTitle" hidden>
+<h2 id="topDealsTitle">Top deals across all sports</h2>
+<p class="top-intro">The best deals right now from every sport: biggest markdowns, all-time lows and fresh price drops.</p>
+<div id="topDealModes" role="group" aria-label="Deal type">
+<button type="button" data-mode="all" aria-pressed="true">All</button>
+<button type="button" data-mode="hot" aria-pressed="false">Hot</button>
+<button type="button" data-mode="low" aria-pressed="false">All-time lows</button>
+<button type="button" data-mode="drop" aria-pressed="false">Just dropped</button>
+</div>
+<fieldset id="topDealSports"><legend class="sr-only">Sports</legend></fieldset>
+<p id="topDealStatus" role="status"></p>
+<div id="topDealGrid"></div>
+</section>
 <p id="catalogUnavailable" role="status" hidden></p>
 <noscript><p class="no-script-links">Browse deals by sport: __NOSCRIPT_LINKS__</p></noscript>
 </section></main>

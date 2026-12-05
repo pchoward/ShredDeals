@@ -239,7 +239,12 @@ async function runHomepage(browser, base, view, options) {
             await page.locator("#sport-" + sport).click();
             await page.waitForTimeout(250);
             expect(new URL(page.url()).searchParams.get("sport") === sport, `URL does not say sport=${sport}`);
-            if (catalogs[sport]) {
+            if (sport === "top") {
+                expect(await page.locator("#topDealsTitle").isVisible(), "Top deals did not open");
+                expect(!(await page.locator("#skateFrame").isVisible()), "Top deals shows a catalog frame");
+                await shot("sport-top");
+                seen.push("Top deals");
+            } else if (catalogs[sport]) {
                 let count = 0;
                 for (let i = 0; i < 60 && !count; i++) {
                     const shown = await page.evaluate(() => {
