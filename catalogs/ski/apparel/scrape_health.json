@@ -397,32 +397,134 @@
         "Willis Ski and Board": 679,
         "Dakine": 40
       }
+    },
+    {
+      "date": "2026-12-05",
+      "results": {
+        "Aspen Ski and Board_Apparel": {
+          "count": 219,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 228,
+            "baseline_samples": 5,
+            "median_absolute_deviation": 6,
+            "actual_count": 219,
+            "percentage_change": -3.9,
+            "reason": "normal_variation"
+          }
+        },
+        "Dakine_Apparel": {
+          "count": 6,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 11,
+            "baseline_samples": 5,
+            "median_absolute_deviation": 0,
+            "actual_count": 6,
+            "percentage_change": -45.5,
+            "reason": "normal_variation"
+          }
+        },
+        "Peter Glenn_Apparel": {
+          "count": 751,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": null,
+            "baseline_samples": 0,
+            "median_absolute_deviation": null,
+            "actual_count": 751,
+            "percentage_change": null,
+            "reason": "insufficient_history"
+          }
+        },
+        "Skipro_Apparel": {
+          "count": 496,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 500,
+            "baseline_samples": 5,
+            "median_absolute_deviation": 3,
+            "actual_count": 496,
+            "percentage_change": -0.8,
+            "reason": "normal_variation"
+          }
+        },
+        "The Pro Ski and Ride_Apparel": {
+          "count": 19,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 19,
+            "baseline_samples": 5,
+            "median_absolute_deviation": 0,
+            "actual_count": 19,
+            "percentage_change": 0.0,
+            "reason": "normal_variation"
+          }
+        },
+        "Utah Ski_Apparel": {
+          "count": 251,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 288,
+            "baseline_samples": 5,
+            "median_absolute_deviation": 35,
+            "actual_count": 251,
+            "percentage_change": -12.8,
+            "reason": "normal_variation"
+          }
+        },
+        "Willis Ski and Board_Apparel": {
+          "count": 365,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 367,
+            "baseline_samples": 5,
+            "median_absolute_deviation": 1,
+            "actual_count": 365,
+            "percentage_change": -0.5,
+            "reason": "normal_variation"
+          }
+        }
+      },
+      "scanned_at": "2026-12-05T21:17:56+00:00",
+      "feeds": {
+        "Aspen Ski and Board": 934,
+        "Skipro": 2062,
+        "The Pro Ski and Ride": 161,
+        "Utah Ski": 570,
+        "Willis Ski and Board": 680,
+        "Dakine": 38
+      }
     }
   ],
   "baseline": {
     "Aspen Ski and Board_Apparel": {
-      "date": "2026-12-04",
-      "count": 222
+      "date": "2026-12-05",
+      "count": 219
     },
     "Dakine_Apparel": {
-      "date": "2026-12-04",
-      "count": 8
+      "date": "2026-12-05",
+      "count": 6
     },
     "Skipro_Apparel": {
-      "date": "2026-12-04",
-      "count": 497
+      "date": "2026-12-05",
+      "count": 496
     },
     "The Pro Ski and Ride_Apparel": {
-      "date": "2026-12-04",
+      "date": "2026-12-05",
       "count": 19
     },
     "Utah Ski_Apparel": {
-      "date": "2026-12-04",
-      "count": 253
+      "date": "2026-12-05",
+      "count": 251
     },
     "Willis Ski and Board_Apparel": {
-      "date": "2026-12-04",
-      "count": 366
+      "date": "2026-12-05",
+      "count": 365
+    },
+    "Peter Glenn_Apparel": {
+      "date": "2026-12-05",
+      "count": 751
     }
   },
   "completeness_baseline": {
@@ -446,6 +548,10 @@
       {
         "date": "2026-12-04",
         "count": 222
+      },
+      {
+        "date": "2026-12-05",
+        "count": 219
       }
     ],
     "Dakine_Apparel": [
@@ -468,6 +574,16 @@
       {
         "date": "2026-12-04",
         "count": 8
+      },
+      {
+        "date": "2026-12-05",
+        "count": 6
+      }
+    ],
+    "Peter Glenn_Apparel": [
+      {
+        "date": "2026-12-05",
+        "count": 751
       }
     ],
     "Skipro_Apparel": [
@@ -490,6 +606,10 @@
       {
         "date": "2026-12-04",
         "count": 497
+      },
+      {
+        "date": "2026-12-05",
+        "count": 496
       }
     ],
     "The Pro Ski and Ride_Apparel": [
@@ -511,6 +631,10 @@
       },
       {
         "date": "2026-12-04",
+        "count": 19
+      },
+      {
+        "date": "2026-12-05",
         "count": 19
       }
     ],
@@ -534,6 +658,10 @@
       {
         "date": "2026-12-04",
         "count": 253
+      },
+      {
+        "date": "2026-12-05",
+        "count": 251
       }
     ],
     "Willis Ski and Board_Apparel": [
@@ -556,6 +684,10 @@
       {
         "date": "2026-12-04",
         "count": 366
+      },
+      {
+        "date": "2026-12-05",
+        "count": 365
       }
     ]
   }

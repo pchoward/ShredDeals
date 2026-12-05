@@ -94,4 +94,9 @@ def sidebar(data, section, sport, *, wrap=True):
 def script(data, sport):
     config = json.dumps(payload(data, sport)).replace('<', '\\u003c')
     js = (Path(__file__).resolve().parents[1] / 'previews/sport-filters.js').read_text()
-    return '<script type="application/json" id="technicalCatalog">' + config + '</script><script>' + js + '</script>'
+    fields = ""
+    if not sport.is_default:
+        from search_index import spec_fields
+        metadata = json.dumps(spec_fields(config)).replace("<", "\\u003c")
+        fields = f'<script>SkateSearch.configureSpecFields({metadata});</script>'
+    return '<script type="application/json" id="technicalCatalog">' + config + '</script><script>' + js + '</script>' + fields

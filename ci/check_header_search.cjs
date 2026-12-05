@@ -4,6 +4,54 @@ const {serve,catalogSports} = require('./check_topbar.cjs');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
+async function checkSearchMisses(browser, base) {
+    const page = await browser.newPage();
+    const requests = [];
+    await page.route('**/*', route => new URL(route.request().url()).origin === base ? route.continue() : route.abort());
+    await page.route('**/v1/search-miss', route => {
+        requests.push(route.request().postDataJSON());
+        return route.fulfill({status:202});
+    });
+    try {
+        await page.addInitScript(origin => {
+            if (!location.search.includes('misses-off')) window.SKATEDEALS_ALERTS = {apiBase:origin};
+        }, base);
+        await page.goto(base + '/sale_items_chart.html');
+        const input = page.locator('#searchInput');
+        await page.waitForFunction(() => document.shredCatalogReady);
+        const query = 'zzzz-codex-missing under $10';
+        const posted = page.waitForResponse('**/v1/search-miss');
+        await input.fill(query);
+        assert.deepEqual(requests, []);
+        await posted;
+        assert.deepEqual(requests, [{sport:'skate',query}]);
+        await input.fill('');
+        await input.fill(query);
+        await input.press('Enter');
+        await input.fill('x');
+        await input.press('Enter');
+        const sample = await page.locator('.deal-row:not([data-removed="1"])[data-brand]:not([data-brand=""])').first().getAttribute('data-brand');
+        assert(sample);
+        await input.fill(sample);
+        await input.press('Enter');
+        await page.waitForTimeout(1600);
+        await page.evaluate(() => {
+            document.getElementById('priceMax').value = '0.01';
+            applyFilters();
+        });
+        await input.fill(sample);
+        await input.press('Enter');
+        await page.waitForTimeout(100);
+        assert.equal(requests.length, 1);
+        await page.goto(base + '/sale_items_chart.html?misses-off');
+        await page.waitForFunction(() => document.shredCatalogReady);
+        await input.fill('zzzz-missing-with-api-off');
+        await input.press('Enter');
+        await page.waitForTimeout(1600);
+        assert.equal(requests.length, 1);
+    } finally { await page.close(); }
+}
+
 async function main() {
     const [site, output] = process.argv.slice(2);
     fs.mkdirSync(output, {recursive:true});
@@ -11,6 +59,7 @@ async function main() {
     const browser = await chromium.launch({executablePath:process.env.BROWSER_BINARY, args:['--no-sandbox','--disable-dev-shm-usage']});
     const results = [];
     try {
+        await checkSearchMisses(browser, base);
         for (const width of [1440, 390]) {
             const page = await browser.newPage({viewport:{width,height:1000}});
             const errors = [];
