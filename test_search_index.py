@@ -28,8 +28,14 @@ PAGE = """<html><body><table>
     data-brand="Independent" data-name="Independent Stage 11 Hollow Trucks"
     data-truck-offers="[{&quot;key&quot;:&quot;independent:159&quot;},{&quot;key&quot;:&quot;independent:149&quot;}]"></tr>
 </table>
-<script type="application/json" id="technicalCatalog">{"items": {"https://shop.example/goggle":
-  {"offers": [{"specs": {"lens": ["Mirror (tinted)"], "fit": "Youth"}}]}}}</script>
+<script type="application/json" id="technicalCatalog">{"fields": [
+  {"key": "lens", "label": "Lens", "param": "bmx_lens", "categories": ["Goggles"], "values": ["Mirror (tinted)"]},
+  {"key": "fit", "label": "Fit", "param": "bmx_fit", "categories": ["Goggles"], "values": ["Youth"]},
+  {"key": "prot_size", "label": "Size", "param": "bmx_psize", "categories": ["Goggles"], "values": ["S", "M", "L"]},
+  {"key": "tire_width", "label": "Tire Width", "param": "bmx_tirewidth", "categories": ["Tires & Tubes"],
+   "values": ["2.3 in", "2.4 in"]}],
+ "items": {"https://shop.example/goggle":
+  {"offers": [{"specs": {"lens": ["Mirror (tinted)"], "fit": "Youth", "prot_size": ["M"]}}]}}}</script>
 </body></html>"""
 
 
@@ -78,8 +84,36 @@ class SearchIndexTests(unittest.TestCase):
                          ("Bike Mart", "Drivetrain", "19.99", "33.3"))
         self.assertNotIn("specOffers", chain)
         self.assertNotIn("search", chain)
-        self.assertEqual(rows["9"]["specs"], "Mirror Youth")  # filter values as words, notes dropped
+        self.assertEqual(rows["9"]["specs"], "Mirror Youth M")  # filter values as words, notes dropped
+        self.assertEqual(rows["9"]["values"], "bmx_lens=Mirror (tinted)|bmx_fit=Youth|bmx_psize=M")
         self.assertEqual(rows["10"]["truckNatives"], "independent:159 independent:149")
+
+    def test_a_big_page_still_gives_every_deal_its_spec_words(self):
+        # Read in pieces, the parser never passed on the catalog: no deal had
+        # spec words, so "158 snowboard" found nothing (2026-12-05).
+        big = PAGE.replace("</table>", "</table>" + "<p>" + "x" * 200000 + "</p>")
+        Path(self.page).write_text(big, encoding="utf-8")
+        rows = {row["id"]: row for row in search_index.rows_of(self.page)}
+        self.assertEqual(rows["9"]["specs"], "Mirror Youth M")
+
+    def test_typed_spec_fields_carry_words_ranges_and_size_names(self):
+        fields = {f["key"]: f for f in search_index.fields_of(self.page)}
+        self.assertEqual(fields["prot_size"]["param"], "bmx_psize")
+        self.assertIn("size", fields["prot_size"]["words"])
+        medium = next(v for v in fields["prot_size"]["values"] if v["value"] == "M")
+        self.assertIn("medium", medium["words"])
+        self.assertEqual(fields["tire_width"]["values"][1], {"value": "2.4 in", "min": 2.4, "max": 2.4, "unit": "in"})
+
+    def test_value_ranges(self):
+        cases = {"150–159 cm": {"min": 150, "max": 159, "unit": "cm"}, "Under 85 mm": {"max": 84.99, "unit": "mm"},
+                 "115 mm and wider": {"min": 115, "unit": "mm"}, "Medium (80–100)": {"min": 80, "max": 100},
+                 "Very stiff (over 120)": {"min": 120.01}, "Up to 10": {"max": 10}, "14 and up": {"min": 14},
+                 "Short (under 16 m)": {"max": 15.99, "unit": "m"}, "27.5": {"min": 27.5, "max": 27.5},
+                 "25T": {"min": 25, "max": 25, "unit": "t"}, "12-speed": {"min": 12, "max": 12, "unit": "speed"},
+                 "M": {}, "12x148mm": {}, "Mid-Wide": {}, '2.4"': {"min": 2.4, "max": 2.4, "unit": "in"}}
+        for value, expected in cases.items():
+            with self.subTest(value=value):
+                self.assertEqual(search_index.value_range(value), expected)
 
     def test_published_with_the_sport_s_vocabulary(self):
         os.makedirs(os.path.join(self.folder, "navigation"), exist_ok=True)
@@ -88,6 +122,7 @@ class SearchIndexTests(unittest.TestCase):
         self.assertTrue(urls["bmx"].startswith("navigation/search-bmx.json?v="))
         feed = json.loads(Path(self.folder, "navigation", "search-bmx.json").read_text(encoding="utf-8"))
         self.assertIn("Tires & Tubes", feed["aliases"]["categories"])
+        self.assertTrue(feed["fields"])
         self.assertEqual(len(feed["rows"]), 4)
 
     def test_the_search_engine_finds_another_sport_s_deals_from_the_index(self):

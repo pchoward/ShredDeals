@@ -84,6 +84,29 @@ def _truck_natives(text):
     return " ".join(keys)
 
 
+def _spec_values(catalog_text):
+    """{url: "ski_length=180–189 cm|ski_gender=Men"}: each deal's filter values by
+    URL parameter, for typed specs in another sport (spec_fields)."""
+    try:
+        catalog = json.loads(catalog_text)
+    except ValueError:
+        return {}
+    params = {field.get("key"): field.get("param") for field in (catalog or {}).get("fields") or []}
+    out = {}
+    for url, item in ((catalog or {}).get("items") or {}).items():
+        seen = []
+        for offer in (item or {}).get("offers") or []:
+            for key, values in ((offer or {}).get("specs") or {}).items():
+                param = params.get(key)
+                for value in (values if isinstance(values, list) else [values]) if param else []:
+                    pair = f"{param}={value}"
+                    if value not in (None, "") and pair not in seen:
+                        seen.append(pair)
+        if seen:
+            out[url] = "|".join(seen)
+    return out
+
+
 def _spec_words(catalog_text):
     """{url: "Knees Full face Youth ..."}: page.js technicalSearchWords, in Python."""
     try:
@@ -104,17 +127,111 @@ def _spec_words(catalog_text):
     return out
 
 
+# Typed specs (owner, 2026-12-05: "180 skis", "medium helmet", "size 10
+# boots"): each filter's words, values and the numbers in them, so the search
+# engine can turn typed sizes into the same filter as ticking its box.
+_DASH = "[-\u2013\u2014]"
+_NUM = r"(\d+(?:\.\d+)?)"
+_UNIT = r"\s*(cm|mm|in|\"|m|t|h|l)?\b"
+SIZE_WORDS = {
+    "XXS": ["xxs", "2xs"], "XS": ["xs", "x-small", "extra small"], "S": ["s", "small", "sm"],
+    "M": ["m", "medium", "med", "md"], "L": ["l", "large", "lg"], "XL": ["xl", "x-large", "extra large"],
+    "XXL": ["xxl", "2xl", "xx-large"], "XXXL": ["xxxl", "3xl"], "S/M": ["s/m", "small/medium"],
+    "M/L": ["m/l", "medium/large"], "L/XL": ["l/xl", "large/x-large"], "One size": ["one size", "os"],
+}
+# Words people type for a field that its label doesn't say.
+FIELD_WORDS = {
+    "mondo": ["mondo", "boot size", "size"], "boot_size": ["boot size", "size", "us"], "board_size": ["size", "cm"],
+    "length": ["length", "long", "cm"], "waist": ["waist", "underfoot", "mm"], "flex": ["flex"],
+    "radius": ["radius", "turn radius"], "din": ["din"], "brake": ["brake"], "last": ["last"],
+    "prot_size": ["size"], "frame_size": ["frame size", "size", "frame"], "binding_size": ["size"],
+    "apparel_size": ["size"], "goggle_size": ["size", "frame"], "wheel_size": ["wheel", "wheels", "inch", "in"],
+    "tire_width": ["width", "tire", "tires"], "travel_mm": ["travel", "mm"], "rotor_mm": ["rotor", "rotors", "mm"],
+    "speed": ["speed", "spd"], "teeth": ["teeth", "tooth", "t"], "hub_holes": ["holes", "hole", "h"],
+    "top_tube": ["top tube", "toptube", "tt"], "pack_volume": ["liters", "liter", "l"],
+}
+
+
+def _number(text):
+    try:
+        return float(text)
+    except (TypeError, ValueError):
+        return None
+
+
+def value_range(value):
+    """{min, max, unit} the numbers in a filter value state, or {}."""
+    text = str(value or "").strip()
+    found = {}
+    match = re.search(_NUM + r"\s*" + _DASH + r"\s*" + _NUM + _UNIT, text, re.I)
+    if match:
+        found = {"min": _number(match.group(1)), "max": _number(match.group(2)), "unit": match.group(3)}
+    elif re.search(r"(?i)\b(?:under|up to|below)\s+" + _NUM + _UNIT, text):
+        match = re.search(r"(?i)\b(under|up to|below)\s+" + _NUM + _UNIT, text)
+        top = _number(match.group(2))
+        found = {"max": top if match.group(1).lower() == "up to" else top - 0.01, "unit": match.group(3)}
+    elif re.search(_NUM + _UNIT + r"\s*(?:and (?:up|over|wider|longer)|\+)", text, re.I):
+        match = re.search(_NUM + _UNIT + r"\s*(?:and (?:up|over|wider|longer)|\+)", text, re.I)
+        found = {"min": _number(match.group(1)), "unit": match.group(2)}
+    elif re.search(r"(?i)\b(?:over|wider than|more than)\s+" + _NUM + _UNIT, text):
+        match = re.search(r"(?i)\b(?:over|wider than|more than)\s+" + _NUM + _UNIT, text)
+        found = {"min": _number(match.group(1)) + 0.01, "unit": match.group(2)}
+    else:
+        match = re.fullmatch(r"\s*" + _NUM + r"\s*(cm|mm|in|\"|t|h|l|-speed)?\s*", text, re.I)
+        if match:
+            number = _number(match.group(1))
+            found = {"min": number, "max": number, "unit": (match.group(2) or "").replace("-speed", "speed") or None}
+    if found.get("unit"):
+        found["unit"] = "in" if found["unit"] == '"' else found["unit"].lower()
+    return {key: value for key, value in found.items() if value is not None}
+
+
+def spec_fields(catalog_text):
+    """[{key, param, label, words, categories, values: [{value, min, max, unit, words}]}]
+    from a page's technicalCatalog."""
+    try:
+        catalog = json.loads(catalog_text)
+    except ValueError:
+        return []
+    fields = []
+    for field in (catalog or {}).get("fields") or []:
+        key, values = field.get("key"), field.get("values") or field.get("order") or []
+        if not key or not values:
+            continue
+        label = re.sub(r"\([^)]*\)", " ", str(field.get("label") or "")).lower()
+        words = [" ".join(label.split())] + FIELD_WORDS.get(key, [])
+        entries = []
+        for value in values:
+            entry = {"value": value}
+            entry.update(value_range(value))
+            if str(value) in SIZE_WORDS:
+                entry["words"] = SIZE_WORDS[str(value)]
+            entries.append(entry)
+        fields.append({"key": key, "param": field.get("param"), "label": field.get("label"),
+                       "words": [w for w in dict.fromkeys(words) if w], "categories": field.get("categories") or [],
+                       "values": entries})
+    return fields
+
+
 def rows_of(page_path):
     """The searchable rows of one built sport page."""
     parser = _Rows()
+    # Fed whole: fed in pieces, the parser never passed on the spec catalog's
+    # text (2026-12-05: no deal got its spec words, so "158 snowboard" found nothing).
     with open(page_path, encoding="utf-8") as handle:
-        for chunk in iter(lambda: handle.read(65536), ""):
-            parser.feed(chunk)
-    specs = _spec_words("".join(parser._chunks)) if parser._chunks else {}
+        parser.feed(handle.read())
+    parser.close()
+    text = "".join(parser._chunks)
+    specs = _spec_words(text) if text else {}
+    values = _spec_values(text) if text else {}
     rows = []
     for row, url in zip(parser.rows, parser.urls):
-        words = specs.get(url)
-        rows.append(dict(row, specs=words) if words else row)
+        row = dict(row)
+        if specs.get(url):
+            row["specs"] = specs[url]
+        if values.get(url):
+            row["values"] = values[url]
+        rows.append(row)
     return rows
 
 
@@ -136,6 +253,14 @@ def vocabulary(sport_id):
     return search_vocabulary(sport_id, aliases)  # as the page configures it
 
 
+def fields_of(page_path):
+    """The typed-spec fields of one built sport page (see spec_fields)."""
+    with open(page_path, encoding="utf-8") as handle:
+        text = handle.read()
+    match = re.search(r'<script type="application/json" id="technicalCatalog">(.*?)</script>', text, re.S)
+    return spec_fields(match.group(1)) if match else []
+
+
 def publish(output, pages):
     """Write navigation/search-<sport>.json ({"aliases", "rows"}) for each
     {sport id: page path}; returns {sport id: versioned URL}."""
@@ -143,7 +268,7 @@ def publish(output, pages):
     for sport_id, page in pages.items():
         if not page or not os.path.isfile(page):
             continue
-        payload = json.dumps({"aliases": vocabulary(sport_id), "rows": rows_of(page)},
+        payload = json.dumps({"aliases": vocabulary(sport_id), "fields": fields_of(page), "rows": rows_of(page)},
                              ensure_ascii=False, separators=(",", ":")) + "\n"
         relative = f"navigation/search-{sport_id}.json"
         target = os.path.join(str(output), relative)
