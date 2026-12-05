@@ -287,9 +287,13 @@ def _alerts_config_script(config=None):
     return "<script>window.SKATEDEALS_ALERTS = " + literal.replace("</", "<\\/") + ";</script>"
 
 
-def _search_aliases(path=None):
-    """A sport's search vocabulary as a script literal: compact, and nothing in it can end the <script>."""
+def _search_aliases(path=None, sport_id=None):
+    """A sport's search vocabulary as a script literal: compact, and nothing in it can end the <script>.
+    Its categories are named as the sport's menu headings (sports.headings.search_vocabulary)."""
     aliases = json.loads(Path(path).read_text(encoding="utf-8") if path else _read_asset("search/aliases.json"))
+    if sport_id:
+        from sports.headings import search_vocabulary
+        aliases = search_vocabulary(sport_id, aliases)
     return json.dumps(aliases, separators=(",", ":"), ensure_ascii=False).replace("<", "\\u003c")
 
 
@@ -3210,7 +3214,7 @@ def render_page(data, changes, price_history=None, failed_keys=None, generated_a
     chunks.append(
         # Search: MiniSearch (vendored, MIT) and SkateDeals' search module.
         f"<script>{_read_asset('truck-fit.js')}\n{_read_asset('search/vendor/minisearch.js')}\n{_read_asset('search/search.js')}\n"
-        f"SkateSearch.configure({_search_aliases(sport.aliases_file())});</script>"
+        f"SkateSearch.configure({_search_aliases(sport.aliases_file(), sport.id)});</script>"
     )
     if sport.facets and (not sport.is_default or skate_apparel_specs):
         from sports.facets import script

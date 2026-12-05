@@ -679,3 +679,51 @@ Brand stays first, as it is today. Open/closed state and counts are unchanged.
 - **Tab:** `?sport=top` opens the tab, and the tab row has six tabs with Top deals last.
 - **Phone:** works at 390 px, with no sideways page scroll.
 - **Browser checks:** update any that pin five tabs (see task 32).
+
+## 35. Search finds deals in the other sports (owner, 2026-12-05)
+**Why:** the owner searched "Bluebird" on BMX and got nothing. The Odyssey Bluebird chain was on MTB (Claude's #424 now lists BMX-brand parts from bike shops on BMX too). Owner: "the search should be super robust ... typing something will give results if it exists on the site". Search only looks in the open sport.
+
+**Data (Claude's PR):**
+- For each sport, `python -m previews.publish` writes `navigation/search-<sport>.json`: `{"aliases": <that sport's search words, as its page configures them>, "rows": [...]}`.
+- Each row has the same keys as a deal row's `dataset` that `SkateSearch.docFromRow` reads: `id name brand part store shape duros size diameters widths specs`. It also has `price original discount` and `truckNatives` (e.g. "independent:159 independent:149").
+- The homepage config's `searchIndexes` maps sport id → versioned URL.
+- Total ~3.3 MB, ~460 KB gzipped. Fetch a sport's file only the first time a search needs it, and cache it for the visit.
+
+**Wanted:**
+1. **When:** a search is typed on any sport page (debounced like the page's own search). Count the matches in **each other** sport, and in the open sport when it's run from the Top deals tab.
+2. **Show it:**
+   - A line under the result count, e.g. **"Also found: 1 in MTB · 3 in BMX"**. Each part links to that sport with the same search (`?sport=<id>&q=<query>`, the existing search parameter; don't rename it).
+   - When the open sport has **no** results, make it prominent: "No matches in BMX. Found 1 in MTB →".
+   - Nothing when the other sports have no matches.
+3. **Count exactly as that sport's page would.** This was verified in Node against the real files (the owner's list: "bluebird", "blubird", "tld shorts", "indy 159", "53mm wheels", "goggles under $50", "29 tires", "knee pads"):
+   ```js
+   // Per other sport s: f = await fetch(searchIndexes[s]).json()
+   SkateSearch.configure(f.aliases);              // that sport's words ("tld" = Troy Lee on MTB)
+   const index = SkateSearch.createIndex(f.rows.map(SkateSearch.docFromRow));  // build once, keep
+   const p = SkateSearch.parseQuery(query), t = p.filters;
+   const hits = p.remainingText ? SkateSearch.search(index, p.remainingText) : null;
+   const prefer = p.preferText ? SkateSearch.preferred(index, p.preferText) : null;
+   const ok = f.rows.filter(r =>
+     (!hits || hits.has(r.id)) &&
+     (!t.parts || t.parts.includes(r.part)) &&
+     (!t.stores || t.stores.includes(r.store)) &&
+     (!t.truckNatives || t.truckNatives.some(k => (" " + (r.truckNatives || "") + " ").includes(" " + k + " "))) &&
+     (t.priceMin == null || +r.price >= t.priceMin) && (t.priceMax == null || +r.price <= t.priceMax) &&
+     (t.discountMin == null || +r.discount >= t.discountMin) &&
+     SkateSearch.rowAllows({diameter: t.diameter, width: t.width, duros: t.duros}, r));
+   // A narrower word than its category ("goggles", "knee pads"): count only those when there are any.
+   const narrow = prefer && prefer.size ? ok.filter(r => prefer.has(r.id)) : [];
+   const count = (narrow.length ? narrow : ok).length;
+   SkateSearch.configure(OWN_ALIASES);            // put the open page's words back
+   ```
+   `SkateSearch` keeps one vocabulary, so configure the other sport's words, then build or search, then restore the page's own. Build each index once (normalized with its own words) and reuse it.
+4. **Phone:** the line wraps nicely at 390 px and adds at most one line of height.
+
+**Keep:** URL parameters (`q`, `sport`), `localStorage` keys and the saved-view format. The page's own results and counts are unchanged.
+
+**Tests** (in the `ci/` pattern, with a two-sport fixture index):
+- **Other sports:** "bluebird" on BMX shows "1 in MTB" with the right link.
+- **Typo:** "blubird" still matches.
+- **Filters:** a typed filter is applied ("indy 159" counts only Skate's 159 trucks), and "goggles" counts goggles, not all protection.
+- **Nothing found elsewhere:** no line.
+- **Loading:** an index loads only once.
