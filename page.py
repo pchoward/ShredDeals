@@ -3196,6 +3196,10 @@ def render_page(data, changes, price_history=None, failed_keys=None, generated_a
     # Subscriber alerts are Skate-only until a sport opts in (sports/__init__.py
     # delivery); without the config page.js shows alerts as "coming soon".
     chunks.append(_alerts_config_script() if sport.delivery else "")
+    # Search reporting uses the same Worker on every catalog, independently of alerts.
+    if not sport.delivery and ALERTS_UI_CONFIG.get("apiBase"):
+        api_base = json.dumps(str(ALERTS_UI_CONFIG["apiBase"]).strip()).replace("<", "\\u003c")
+        chunks.append(f"<script>window.SHRED_SEARCH_MISS_API_BASE = {api_base};</script>")
     catalog_config = {"enabled": LIVE_CATALOG_UI_CONFIG.get("enabled") is True,
                       "apiBase": str(LIVE_CATALOG_UI_CONFIG.get("apiBase") or "")}
     chunks.append('<script type="application/json" id="liveCatalogSettings">' +
@@ -3241,7 +3245,7 @@ def render_page(data, changes, price_history=None, failed_keys=None, generated_a
         f"const WHEELBASE_BUCKETS = {json.dumps([{key: bucket[key] for key in ('id', 'label', 'min', 'max')} for bucket in wheel_buckets])};\n"
         f"const CARD_PAGE_SIZE = {CARD_PAGE_SIZE};\n"
         f"const PACK_FILTER_VALUES = {json.dumps({'packSizes': packs.VOLUME_SIZES, 'packTypes': packs.PACK_TYPES})};\n"
-        f"{_read_asset('phone-filters.js')}\n{_read_asset('catalog-search.js')}\n{_read_asset('page.js')}</script>"
+        f"{_read_asset('phone-filters.js')}\n{_read_asset('catalog-search.js')}\n{_read_asset('search/search-miss.js')}\n{_read_asset('page.js')}</script>"
     )
     chunks.append(f"<script>{_read_asset('search/search-ui.js')}</script>")
     chunks.append('''<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "542cbf4d24534b70be3715cefe0e6a8e"}'></script><!-- End Cloudflare Web Analytics -->''')

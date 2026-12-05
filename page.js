@@ -722,7 +722,7 @@ function selectedShoePrice(row, technical, ranges, overrides) {
             ranges || technicalPriceConstraints());
         if (offer) return offer;
     }
-    const selected = state.shoeSizes || [];
+    const selected = overrides?.shoeSizes ?? state.shoeSizes ?? [];
     if (!selected.length || (row.dataset.part || "") !== "Sneakers") return null;
     const prices = shoeOfferMap(row.dataset.shoeprices);
     if (!Object.keys(prices).length) return null;
@@ -7072,6 +7072,26 @@ function init() {
     if (search) search.addEventListener("input", () => {
         syncSearchSort();
         queueFilters();
+    });
+    if (typeof mountSearchMisses !== "undefined") mountSearchMisses(window, search, {
+        apiBase: window.SKATEDEALS_ALERTS?.apiBase || window.SHRED_SEARCH_MISS_API_BASE,
+        sport: typeof SPORT_SETTINGS === "undefined" ? "skate" : SPORT_SETTINGS.id,
+        isMiss(query) {
+            if (navMode !== "deals" || (window.frameElement && window.frameElement.hidden)) return false;
+            // Run the typed query against the catalog without sidebar selections.
+            const typed = typedSearch(query)?.parsed.filters || {};
+            const defaults = {
+                ...Object.fromEntries(SPEC_FACETS.map(facet => [facet.stateKey, []])),
+                search: query, store: "all", brand: "all", length: "all", wheelbase: "all",
+                widths: [], colors: [], technical: {}, kinds: [], interval: "all", change: "all",
+                priceMin: typed.priceMin ?? null, priceMax: typed.priceMax ?? null,
+                discountMin: typed.discountMin ?? null, discountMax: null, scoreMin: null, scoreMax: null,
+                watching: false, highlights: false, cardNew: false, cardDrop: false, cardLow: false
+            };
+            return !dealRows().some(row => (!typed.parts || typed.parts.includes(row.dataset.part)) &&
+                (!typed.stores || typed.stores.includes(row.dataset.store)) &&
+                rowMatchesNow(row, { ...defaults, part: row.dataset.part }));
+        }
     });
     ["priceMin", "priceMax", "discountMin", "discountMax", "scoreMin", "scoreMax"].forEach(id => {
         const node = document.getElementById(id);
