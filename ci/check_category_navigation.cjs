@@ -8,6 +8,51 @@ const sportPaths = {
  skate: '/sale_items_chart.html', ski: '/ski/sale_items_chart.html', snowboard: '/snowboard/sale_items_chart.html',
  mtb: '/mtb/sale_items_chart.html', bmx: '/bmx/sale_items_chart.html',
 };
+const tabIds = [...Object.keys(sportPaths), 'top'];
+
+async function checkTopDeals(page, base, width) {
+ const deals = Array.from({length:66}, (_,id)=>({
+  sport: id<62 ? 'skate' : 'ski', heading: 'Boots', name: 'Deal '+id, store: 'Fixture Shop',
+  url: 'https://example.test/deal/'+id, price: 40, was:80, percent:50,
+  all_time_low:id%2===0, price_drop:id%3===0, rank:66-id,
+ }));
+ await page.route('**/navigation/top-deals.json*',route=>route.fulfill({json:{shown:60,deals}}));
+ await page.goto(base+'/?sport=top');
+ const panel=page.locator('#topDeals');
+ const cards=panel.locator('.top-deal-card');
+ const names=()=>cards.locator('h3').allTextContents();
+ const expectDeals=async expected=>{
+  await page.waitForFunction(count=>document.querySelectorAll('.top-deal-card').length===count,expected.length);
+  assert.deepEqual(await names(),expected.map(deal=>deal.name));
+  assert.match(await panel.getByRole('status').textContent(),new RegExp('^'+expected.length+' deals?'));
+ };
+ assert.equal(await page.locator('#sport-top').getAttribute('aria-current'),'page');
+ assert.equal(await page.locator('#skateFrame').isVisible(),false);
+ await expectDeals(deals.slice(0,60));
+ assert.equal(await cards.first().getAttribute('href'),deals[0].url);
+ assert.equal(await cards.first().getAttribute('target'),'_blank');
+ assert.match(await cards.first().innerText(),/All-time low/);
+ assert.match(await cards.first().innerText(),/Just dropped/);
+ if (width<=640) {
+  const first=await cards.nth(0).boundingBox(),second=await cards.nth(1).boundingBox();
+  assert.equal(first.y,second.y);
+  assert(second.x>first.x);
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ }
+ for(const [label, predicate] of [
+  ['Hot',deal=>deal.all_time_low||deal.price_drop],
+  ['All-time lows',deal=>deal.all_time_low],
+  ['Just dropped',deal=>deal.price_drop],
+  ['All',()=>true],
+ ]){
+  await panel.getByRole('button',{name:label,exact:true}).click();
+  await expectDeals(deals.filter(predicate).slice(0,60));
+ }
+ await panel.getByRole('checkbox',{name:'Skate',exact:true}).uncheck();
+ await expectDeals(deals.filter(deal=>deal.sport==='ski'));
+ await panel.getByRole('checkbox',{name:'Ski',exact:true}).uncheck();
+ await expectDeals([]);
+}
 async function checkStaticSportLinks(browser, base, site) {
  const page = await browser.newPage({javaScriptEnabled:false, viewport:{width:390,height:844}});
  await page.route('**/*', route => new URL(route.request().url()).origin === base ? route.continue() : route.abort());
@@ -20,7 +65,8 @@ async function checkStaticSportLinks(browser, base, site) {
     const response = await page.goto(base + source);
     assert(response.ok());
     const links = page.locator(selector).getByRole('link');
-    assert.equal(await links.count(), Object.keys(sportPaths).length);
+    assert.equal(await links.count(), source === '/' ? tabIds.length : Object.keys(sportPaths).length);
+    if(source==='/')assert.equal(await links.last().getAttribute('href'),'?sport=top');
     assert.equal(await page.locator(selector + ' a[aria-current="page"]').innerText(), current);
     const link = page.locator(selector + ' a').nth(Object.keys(sportPaths).indexOf(sport));
     const published = fs.existsSync(path.join(site, destination.slice(1)));
@@ -48,20 +94,20 @@ async function main(){
     await page.route('**/*',route=>new URL(route.request().url()).origin===base?route.continue():route.abort());
     await page.goto(base+'/?sport=snowboard');
     const tabs=page.locator('#sportTabs [role="tab"]');
-    await tabs.nth(4).waitFor();
-    assert.deepEqual(await tabs.evaluateAll(links=>links.map(link=>link.id.slice(6))), Object.keys(sportPaths));
+    await tabs.nth(5).waitFor();
+    assert.deepEqual(await tabs.evaluateAll(links=>links.map(link=>link.id.slice(6))), tabIds);
     assert.equal(await page.locator('#sport-snowboard').getAttribute('aria-current'),'page');
     await page.goto(base+'/?sport=skate');
     await page.waitForFunction(()=>document.getElementById('skateFrame').contentDocument?.shredCatalogReady &&
         !document.getElementById('categoryToggle').disabled);
-    await page.screenshot({path:path.join(output,`five-sports-${width}.png`)});
-    for (const sport of Object.keys(sportPaths)){
+    await page.screenshot({path:path.join(output,`six-tabs-${width}.png`)});
+    for (const sport of tabIds){
      const tab=page.locator('#sport-'+sport);
      await tab.scrollIntoViewIfNeeded();
      if(phone){
       await tab.tap();
       const all=page.locator('#categoryChoices [data-part="all"]');
-      if(fs.existsSync(path.join(site,sportPaths[sport].slice(1)))) await all.click();
+      if(sportPaths[sport]&&fs.existsSync(path.join(site,sportPaths[sport].slice(1)))) await all.click();
      }else await tab.click();
      await page.waitForURL(url=>url.searchParams.get('sport')===sport);
      assert.equal(await tab.getAttribute('aria-current'),'page');
@@ -70,6 +116,7 @@ async function main(){
      const box=await page.locator(button).boundingBox();
      assert(box&&box.x>=0&&box.x+box.width<=width,'header controls fit the viewport');
     }
+    if(width===390) await checkTopDeals(page, base, width);
    }finally{await page.close();}
   }
   for(const width of widths)for(const sport of catalogSports(site,['skate','ski','mtb','bmx'])){
@@ -127,7 +174,7 @@ async function main(){
     await page.locator('#categoryToggle').click();await page.screenshot({path:path.join(output,`before-menu-${width}.png`)});
    }
    await page.goto(base+'/?sport='+sport);await ready();let child=await frame();await counts();
-   assert.equal(await page.locator('#sportTabs a[role="tab"]').count(),Object.keys(sportPaths).length);
+   assert.equal(await page.locator('#sportTabs a[role="tab"]').count(),tabIds.length);
    assert.equal(await page.locator('#sport-'+sport).getAttribute('aria-current'),'page');
    if(width===390){
     const lines=await page.locator('.site-tagline').evaluate(node=>{
