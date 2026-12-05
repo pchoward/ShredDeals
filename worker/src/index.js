@@ -20,6 +20,7 @@ import { resendWebhook } from "./webhooks.js";
 import { catalogSearch, pruneCatalogLimits } from "./catalog.js";
 import { listNewsletters, newslettersEnabled, pruneNewsletters, receiveEmail } from "./newsletters.js";
 import { listPromoReports, prunePromoReports, reportPromo, reportsEnabled } from "./promo_reports.js";
+import { listMisses, missesEnabled, pruneMisses, reportMiss } from "./search_misses.js";
 
 const PUBLIC = {
   "/v1/subscribe": { POST: subscribe },
@@ -102,6 +103,11 @@ export async function handle(request, env, deps = {}) {
   }
   // "Didn't work" reports on promo codes stand alone too (owner, 2026-12-02).
   if (url.pathname === "/v1/promo-report") return reportPromo(request, env, deps.now ? deps.now() : undefined);
+  // Searches that found nothing (owner, 2026-12-05); stands alone too.
+  if (url.pathname === "/v1/search-miss") return reportMiss(request, env, deps.now ? deps.now() : undefined);
+  if (url.pathname === "/v1/internal/search-misses") {
+    return listMisses(request, env, deps.now ? deps.now() : undefined);
+  }
   if (url.pathname === "/v1/internal/promo-reports") {
     return listPromoReports(request, env, deps.now ? deps.now() : undefined);
   }
@@ -169,6 +175,7 @@ export default {
   async scheduled(_event, env, ctx) {
     if (newslettersEnabled(env)) ctx.waitUntil(pruneNewsletters(env.DB));
     if (reportsEnabled(env)) ctx.waitUntil(prunePromoReports(env.DB));
+    if (missesEnabled(env)) ctx.waitUntil(pruneMisses(env.DB));
     if (loadConfig(env).ok) ctx.waitUntil(runMaintenance(env.DB));
     else if (env.CATALOG_SEARCH_ENABLED === 'true' && env.DB?.prepare) {
       // Catalog-only configuration still retires its opaque rate counters.

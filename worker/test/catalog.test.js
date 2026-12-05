@@ -161,7 +161,7 @@ test('cached responses advertise remaining lifetime rather than a fresh ten minu
 test('Catalog-only deployment prunes old rate counters through the existing cron',async()=>{
   const app=setup();await app.env.DB.prepare("INSERT INTO rate_limits VALUES ('catalogIp:old',1,0),('catalogGlobal:old',1,0),('alerts:unrelated',1,0)").run();
   const promises=[];await worker.scheduled({}, {...app.env,MODE:undefined}, {waitUntil:p=>promises.push(p)});
-  await Promise.all(promises);assert.equal(promises.length,2); // catalog counters, plus promo-report pruning (2026-12-02)
+  await Promise.all(promises);assert.equal(promises.length,3); // catalog counters, plus promo-report (2026-12-02) and search-miss (2026-12-05) pruning
   const {results}=await app.env.DB.prepare('SELECT bucket FROM rate_limits').all();
   assert.deepEqual(results,[{bucket:'alerts:unrelated'}]);
 });
