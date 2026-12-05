@@ -548,6 +548,28 @@ async function main(){
       assert.deepEqual(await shown(),['tire']);
      }finally{await page.close();}
     });
+    if(sport==='ski') await check(sport,width,'Typed size uses the variant facet and a removable chip',async()=>{
+     const page=await browser.newPage({viewport:{width,height:900},isMobile:width===390,hasTouch:width===390});
+     try{
+      await page.route('**/*',r=>new URL(r.request().url()).origin===base?r.continue():r.abort());
+      await page.goto(base+'/'+fixture.path);
+      await page.waitForFunction(()=>document.shredCatalogReady);
+      const search=page.locator('#searchInput');
+      await search.fill('177 skis');
+      const chip=page.locator('#searchChips').getByRole('button',{name:/Remove Ski length/i});
+      await chip.waitFor();
+      await page.waitForFunction(()=>state.search==='177 skis');
+      const matching=await rows(page);
+      assert.deepEqual(matching.map(row=>row.url).sort(),[
+       'https://example.test/ski/match','https://example.test/ski/split',
+      ]);
+      assert.equal(Number(matching.find(row=>row.url.endsWith('/match')).price),250);
+      assert.deepEqual(await page.evaluate(()=>SportSpecFilters.capture()),{});
+      await chip.click();
+      await page.waitForFunction(()=>state.search==='skis');
+      assert((await rows(page)).length>matching.length);
+     }finally{await page.close();}
+    });
     await check(sport,width,'Synthetic same-variant, missing-spec, sold-out and price boundaries',async()=>{
      const page=await browser.newPage({viewport:{width,height:900},isMobile:width<800,hasTouch:width<800});
      try {
