@@ -644,3 +644,38 @@ Brand stays first, as it is today. Open/closed state and counts are unchanged.
 - **No code:** "No code" offers have no button.
 - **Off:** with an empty `apiBase` there's no button.
 - **Phone:** works at 390 px; the strip doesn't grow taller than today.
+
+## 34. "Top deals" tab after BMX (owner, 2026-12-05)
+**Why:** the owner browses the top picture rows of one category at a time, and nothing shows the best deals across all sports. They looked at two mockups (a strip above the tabs, and a tab before Skate) and chose a **tab after BMX**: "up top ... would become the main view and bump the current main view down. and before skate takes prominence too". Rule 10 in `docs/menu-wireframe.md`.
+
+**Data (Claude's PR, done):**
+- `navigation/top-deals.json` is written by `python -m previews.publish`, which every scrape and page rebuild already runs.
+- The homepage config holds `topDealsURL`, a versioned URL like the categories files.
+- Shape: `{"shown": 60, "per_heading": 3, "per_sport": 24, "deals": [...]}`.
+- Deals are already ranked best first, at most 3 per heading and 24 per sport, with one colour per product.
+- Each deal: `sport` (skate/ski/snowboard/mtb/bmx), `heading` (the menu heading, e.g. "Boots", "Apparel"), `name`, `brand`, `store`, `url` (the store's page), `image`, `price`, `was`, `percent`, `all_time_low` (bool), `price_drop` (bool), `rank`.
+
+**Wanted:**
+1. **Tab:** "Top deals" in the sport tab row, after BMX (`previews/sports.json`), e.g. `{"id": "top", "label": "Top deals", ...}`. It needs no catalog page: it renders from the feed. The 🔥 icon is optional.
+2. **Page:**
+   - **Heading and line:** "Top deals across all sports" and one short line ("The best deals right now from every sport: biggest markdowns, all-time lows and fresh price drops.").
+   - **Grid:** the same card style as the sport pages: image, a sport·heading tag (e.g. "Ski · Boots", one colour per sport), store, name, ↓ percent, "Was $X · Now $Y". "All-time low" and "Just dropped" badges come from the booleans.
+   - **Order:** the feed's order. Show the first `shown` (60) of the deals that pass the filters.
+3. **Filters:**
+   - **Chips:** All / Hot (`all_time_low` or `price_drop`) / All-time lows / Just dropped.
+   - **Sport tick-boxes:** all on by default.
+   - **Count:** how many are shown.
+   - **Visible:** filters stay visible, never tucked away (owner, 2026-11-29).
+4. **Clicks:** a card opens the store's page in a new tab, like the sport pages' cards. Optionally, a small link under the grid to each sport's page.
+5. **Phone:**
+   - The six tabs fit at 320–390 px by scrolling sideways, as task 32 did for five. "Top deals" must not push the header buttons off screen.
+   - Two cards per row on a phone.
+
+**Keep:** URL parameters, `localStorage` keys and the saved-view format. `?sport=top` opens the tab. Old `?sport=` links still open their sport, and Skate stays the default tab.
+
+**Tests** (in the `ci/` pattern, with a small fixture feed):
+- **Order:** cards render in feed order, capped at 60.
+- **Filters:** each chip and sport tick-box filters correctly, and the count updates.
+- **Tab:** `?sport=top` opens the tab, and the tab row has six tabs with Top deals last.
+- **Phone:** works at 390 px, with no sideways page scroll.
+- **Browser checks:** update any that pin five tabs (see task 32).

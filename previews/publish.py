@@ -100,6 +100,9 @@ def publish(output=SOURCE, catalogs=None):
     if profile != SOURCE / '.well-known' / 'ucp-agent.json':
         shutil.copyfile(SOURCE / '.well-known' / 'ucp-agent.json', profile)
     publish_categories(output, config)
+    # Top deals across every sport (owner, 2026-12-05), for the tab after BMX.
+    import top_deals
+    config['topDealsURL'] = top_deals.publish(output, SOURCE)
     if any(sport['id'] == 'mtb' and sport.get('catalog') for sport in config['sports']):
         from explore.public import publish_demo
         config['exploreScopes'] = [publish_demo(output)]
