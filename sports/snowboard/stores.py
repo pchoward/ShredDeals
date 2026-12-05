@@ -47,8 +47,11 @@ def product_part(product_type, title, tags=None):
     if re.search(r"\bboots?\b", text, re.I) and not re.search(r"\b(?:liners?|laces?|dryer|heaters?|bags?)\b", name, re.I):
         return "Boots"
     if re.search(r"\b(?:snowboards?|splitboards?|split\s*boards?)\b", name, re.I) or re.search(r"^\s*snowboards?\s*$", kind, re.I):
-        if not re.search(r"\b(?:bags?|wax|leash|stomp|lock|tool|jackets?|pants|bibs|gloves|mitts?|helmets?|goggles?"
-                         r"|boots?|bindings?|socks?|hoodie|tee|shirt|beanie|hat|package|kit)\b", name, re.I):
+        # Clothing named for the sport ("Volcom Roan Shell Snowboard Bib",
+        # Peter Glenn 2026-12-05) isn't a board: singular "Bib"/"Pant" too.
+        if not re.search(r"\b(?:bags?|wax|leash|stomp|lock|tool|jackets?|pants?|bibs?|gloves?|mitts?|mittens?"
+                         r"|helmets?|goggles?|boots?|bindings?|socks?|hoodies?|tees?|shirts?|beanies?|hats?|suits?"
+                         r"|shells?|anoraks?|vests?|layers?|fleece|package|kit)\b", name, re.I):
             return "Snowboards"
     return None
 

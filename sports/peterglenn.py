@@ -36,7 +36,7 @@ STORE = "Peter Glenn"
 BASE = "https://www.peterglenn.com"
 SECTIONS = {"ski": "/ski/", "snowboard": "/snowboard/"}
 LISTING = BASE + "{path}?On+Sale=YES&page={page}"
-MAX_PAGES = 15
+MAX_PAGES = 30  # live run 2026-12-05: the ski sale ran past 15 pages
 PAGE_DELAY = 3.0
 _USER_AGENT = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
                "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36")
@@ -176,6 +176,8 @@ def part_for(sport_id, tile):
         return "Helmets"
     if protects(name):
         return "Protection"  # goggles, lenses, gloves, armor, impact shorts (headings sort them)
+    if apparel.kind(name):
+        return apparel.PART  # clothing named for the sport ("... Snowboard Bib")
     if sport_id == "snowboard":
         from sports.snowboard.stores import product_part
         for leaf in leaves or [""]:
