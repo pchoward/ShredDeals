@@ -39,7 +39,7 @@ async function checkSearchMisses(browser, base) {
             document.getElementById('priceMax').value = '0.01';
             applyFilters();
         });
-        await input.fill('zzzz-missing-with-sidebar');
+        await input.fill(sample);
         await input.press('Enter');
         await page.waitForTimeout(100);
         assert.equal(requests.length, 1);
