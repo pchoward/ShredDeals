@@ -34,6 +34,7 @@ ShredDeals (shreddeals.com) lists marked-down gear from many shops, on sport tab
   - Promo codes twice a day: `promo-check.yml` (store pages, plus store newsletters through a separate job).
   - Worker deploy, by hand: **"Alerts - Deploy Worker"** (`deploy-worker.yml`, dry run by default; no codespace needed). `worker-drift.yml` flags undeployed `worker/` changes nightly.
   - Monthly MTB specialist shop check: `specialist-check.yml` (2nd of the month).
+  - Weekly search misses report: `search-misses.yml` (Mondays 14:41 UTC) writes `docs/search-misses.md` from the Worker's anonymous zero-result counts (`worker/src/search_misses.js`; the page sends them via Codex task 36).
 - **Store monitor:** a nightly routine follows `docs/monitoring-agent.md` and posts on issue #326 ("Store monitor").
 - **Data:** Skate's files are at the repo root; other sports are in `catalogs/<sport>/`. Published pages are `sale_items_chart.html` and `<sport>/sale_items_chart.html`.
 - **Sale history:** `sale_events.py` finds a sale as many listings cut by the same percent on one day, until the prices go back up.

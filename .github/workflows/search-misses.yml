@@ -1,0 +1,56 @@
+name: Search misses report
+
+# Weekly (owner, 2026-12-05: "yes add the zero-result search logging"):
+# search_misses.py reads, with a signed request, which searches found no deal
+# in any sport (the alerts Worker counts them anonymously) and commits
+# docs/search-misses.md: queries at least 3 different visitors typed in the
+# last 28 days. The store monitor reads it. It reads no store pages and
+# emails nothing. Skipped while ALERTS_API_URL or the secret is missing.
+on:
+  schedule:
+    - cron: '41 14 * * 1'
+  workflow_dispatch:
+
+# The scrapes' lock: never pushes at the same time as a scrape or rebuild.
+concurrency:
+  group: scrape-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  report:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Write the report
+        run: python search_misses.py
+        env:
+          ALERTS_API_URL: ${{ vars.ALERTS_API_URL }}
+          ALERTS_HMAC_SECRET: ${{ secrets.ALERTS_HMAC_SECRET }}
+
+      - name: Commit and push
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          [ -e docs/search-misses.md ] || exit 0
+          git add docs/search-misses.md
+          git diff --quiet --cached && exit 0
+          git commit -m "Search misses report $(date +'%Y-%m-%d')"
+          for attempt in 1 2 3 4; do
+            git pull --rebase origin main && git push && break
+            git rebase --abort 2>/dev/null || true
+            if [ "$attempt" = 4 ]; then exit 1; fi
+            sleep $((attempt * 5))
+          done
