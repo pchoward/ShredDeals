@@ -247,3 +247,37 @@ main { flex:1; min-height:0; overflow:auto; }
 
 .site-tagline { flex:none; margin:0; padding:2px 8px; text-align:center; color:var(--muted); font-size:11px; font-weight:400; line-height:14px; }
 .no-script-links, #catalogUnavailable { margin:12px; font-size:13px; }
+
+#topDeals { width:min(100%, 1500px); margin:0 auto; padding:16px; color:#243447; }
+#topDealsTitle { margin:0; font-size:clamp(20px,3vw,28px); }
+.top-intro { color:var(--muted); font-size:13px; margin:6px 0 12px; }
+#topDealModes, #topDealSports { display:flex; flex-wrap:wrap; gap:4px 8px; }
+#topDealModes button { min-height:38px; padding:4px 10px; border:1px solid var(--line); border-radius:4px; background:white; font-size:12px; }
+#topDealModes [aria-pressed=true] { background:#e7eff9; border-color:#6788ad; color:#1e3a5f; font-weight:650; }
+#topDealSports { min-width:0; margin:4px 0 0; padding:0; border:0; }
+#topDealSports label { display:flex; align-items:center; gap:4px; min-height:38px; font-size:12px; cursor:pointer; }
+#topDealSports input { margin:0; }
+#topDealStatus { color:var(--muted); font-size:12px; margin:4px 0 8px; }
+#topDealGrid { display:grid; grid-template-columns:repeat(auto-fill,minmax(175px,1fr)); gap:8px; }
+.top-deal-card { display:block; overflow:hidden; border:1px solid var(--line); border-radius:5px; background:white; color:inherit; text-decoration:none; }
+.top-deal-card:hover .top-deal-name { text-decoration:underline; }
+.top-deal-photo { position:relative; color:#617286; font-size:11px; display:grid; place-items:center; aspect-ratio:1.2; background:#f7f9fb; }
+.top-deal-photo img { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; background:#f7f9fb; }
+.top-deal-details { padding:8px; overflow-wrap:anywhere; }
+.top-deal-tag, .top-deal-badge { display:inline-block; padding:2px 5px; border-radius:3px; background:#edf2f7; font-size:10px; font-weight:650; }
+.top-deal-tag[data-sport=skate] { background:#fce8de; color:#873619; }
+.top-deal-tag[data-sport=ski] { background:#e1effc; color:#245375; }
+.top-deal-tag[data-sport=snowboard] { background:#eee8fa; color:#553a80; }
+.top-deal-tag[data-sport=mtb] { background:#deefe5; color:#245d3c; }
+.top-deal-tag[data-sport=bmx] { background:#f8eed8; color:#745015; }
+.top-deal-store { margin-top:5px; color:var(--muted); font-size:11px; }
+.top-deal-name { margin:2px 0 5px; font-size:14px; line-height:1.25; }
+.top-deal-pricing { display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 6px; }
+.top-deal-percent { font-size:15px; color:#096244; }
+.top-deal-price { font-size:12px; }
+.top-deal-badge { margin:4px 4px 0 0; }
+
+@media (max-width:640px) {
+ #topDeals { padding:8px; }
+ #topDealGrid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}

@@ -26,7 +26,7 @@ class ProductionNavigationTests(unittest.TestCase):
             html=path.read_text();soup=BeautifulSoup(html,'html.parser')
             config=json.loads(soup.select_one('#sportConfig').string)
             self.assertTrue(config['production'])
-            self.assertEqual([s['id'] for s in config['sports']],['skate','ski','snowboard','mtb','bmx'])
+            self.assertEqual([s['id'] for s in config['sports']],['skate','ski','snowboard','mtb','bmx','top'])
             self.assertEqual(config['sports'][0]['catalog'],'sale_items_chart.html')
             self.assertNotIn('Development prototype',html)
             self.assertNotIn('live delivery is disabled',html)
@@ -59,7 +59,12 @@ class ProductionNavigationTests(unittest.TestCase):
                 self.assertEqual(soup.select_one(f'meta[property="og:{key}"]')['content'], value)
             self.assertIsNone(soup.select_one('meta[property="og:image"]'))
             links = soup.select(selector)
-            self.assertEqual([link.text for link in links], ['Skate', 'Ski', 'Snowboard', 'MTB', 'BMX'])
+            labels = ['Skate', 'Ski', 'Snowboard', 'MTB', 'BMX']
+            if selector == '#sportTabs a':
+                labels.append('Top deals')
+                self.assertEqual(links[-1]['href'], '?sport=top')
+                links = links[:-1]
+            self.assertEqual([link.text for link in soup.select(selector)], labels)
             # On the homepage, a sport with no catalog yet (Snowboard before its
             # first scrape) links to ?sport=; catalog pages link to its page.
             live = sports.published_catalogs()
@@ -75,7 +80,7 @@ class ProductionNavigationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             soup = check_page(publish(Path(directory)).read_text(), 'ShredDeals · Gear on sale', '',
                               '#sportTabs a', 'Skate')
-            self.assertEqual(len(soup.select('noscript a')), len(sports.SPORTS))
+            self.assertEqual(len(soup.select('noscript a')), len(sports.SPORTS) + 1)
             self.assertEqual(soup.select_one('#myStuffStatus').text, '')
             self.assertEqual(soup.select_one('#catalogLoadingStatus').text, '')
         for sport in sports.SPORTS.values():

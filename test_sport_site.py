@@ -59,7 +59,7 @@ class PreviewSiteTests(unittest.TestCase):
             config = json.loads(home.split('id="sportConfig"', 1)[1].split(">", 1)[1].split("</script>", 1)[0])
             catalogs = {sport["id"]: sport["catalog"] for sport in config["sports"]}
             self.assertEqual(catalogs, {"skate": "sale_items_chart.html", "ski": None, "snowboard": None, "mtb": None,
-                                        "bmx": "bmx/sale_items_chart.html"})
+                                        "bmx": "bmx/sale_items_chart.html", "top": None})
 
     def test_without_sport_data_the_preview_is_unchanged(self):
         with tempfile.TemporaryDirectory() as data_root, tempfile.TemporaryDirectory() as out:
