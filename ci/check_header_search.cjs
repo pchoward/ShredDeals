@@ -201,6 +201,7 @@ async function main() {
                 }
                 // Programmatic search-chip changes use URL state rather than input events.
                 await header.fill('under 100'); await frameInput('searchInput','under 100');
+                await header.press('Escape');
                 await frame.locator('#searchChips .search-chip').first().waitFor();
                 await frame.locator('#searchChips .search-chip').first().click(); await headerValue('');
                 await header.fill('history-first'); await frameInput('searchInput','history-first');
