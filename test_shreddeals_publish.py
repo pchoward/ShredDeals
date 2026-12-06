@@ -194,12 +194,16 @@ class ProductionNavigationTests(unittest.TestCase):
     def test_header_asset_urls_match_current_content_versions(self):
         import hashlib
         with tempfile.TemporaryDirectory() as directory:
-            soup = BeautifulSoup(publish(Path(directory)).read_text(), 'html.parser')
+            root = Path(directory)
+            soup = BeautifulSoup(publish(root).read_text(), 'html.parser')
             for name, selector, attribute in [('navigation.css', 'link[rel=stylesheet]', 'href'),
-                                              ('navigation.js', 'script[src]', 'src')]:
+                                              ('navigation.js', 'script[src^="navigation/navigation.js?"]', 'src')]:
                 version = hashlib.sha256((HERE/name).read_bytes()).hexdigest()[:12]
                 self.assertEqual(soup.select_one(selector)[attribute], 'navigation/' + name + '?v=' + version)
             config = json.loads(soup.select_one('#sportConfig').string)
+            engine = hashlib.sha256((root / 'navigation/search.js').read_bytes()).hexdigest()[:12]
+            self.assertEqual(config['searchEngine'], 'navigation/search.js?v=' + engine)
+            self.assertIsNotNone(soup.select_one(f'script[src="{config["searchEngine"]}"][defer]'))
             self.assertEqual(config['bridgeVersion'], hashlib.sha256((HERE/'skate-bridge.js').read_bytes()).hexdigest()[:12])
 
     def test_category_navigation_is_one_browse_row_without_static_category_counts(self):
