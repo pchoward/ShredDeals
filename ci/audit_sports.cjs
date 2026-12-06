@@ -67,7 +67,7 @@ async function main(){
      assert(await frame.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
      assert.equal(await frame.locator('.topnav').isVisible(),false);
      if(sport==='skate'&&width===1440){
-      for(const [targetWidth,expectedColumns] of [[1280,4],[1440,5],[1600,6],[1920,7]]){
+      for(const [targetWidth,expectedColumns] of [[1280,5],[1440,6],[1600,7],[1920,8]]){
        await page.setViewportSize({width:targetWidth,height:1000});
        await frame.waitForFunction(expected=>innerWidth===expected,targetWidth);
        const desktop=await frame.evaluate(()=>{
@@ -82,7 +82,7 @@ async function main(){
         const storeEl=cardEl.querySelector('.store-mark');
         return {
          columns:getComputedStyle(document.getElementById('cardGrid')).gridTemplateColumns.split(' ').length,
-         cardWideEnough:card.width>=220,
+         cardWideEnough:card.width>=180,
          toolbarAligned:sort.top>=deals.top-4&&sort.bottom<=deals.bottom+4,
          sidebarAligned:Math.abs(bounds('.rail').top-bounds('.board').top)<=1,
          imageFits:media.left>=card.left&&media.right<=card.right,

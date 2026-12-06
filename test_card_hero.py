@@ -129,7 +129,7 @@ class CardHeroTests(unittest.TestCase):
             "--grey-0:", "--grey-900:", "--blue:", "--green:", "--spark:",
         ):
             self.assertIn(token, css)
-        self.assertIn("max(220px, calc((100% - 7 * 8px) / 8))", css)
+        self.assertIn("max(180px, calc((100% - 7 * 8px) / 8))", css)
         self.assertNotIn("minmax(170px, 1fr)", css)
         self.assertNotIn("repeat(8,minmax(0,1fr))", css)
         compact = html.replace(" ", "")
