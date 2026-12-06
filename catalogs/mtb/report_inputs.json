@@ -1,44 +1,96 @@
 {
  "changes": {
-  "Bike Mart_Tires": [
+  "Colorado Cyclist_Tires": [
    {
     "item": {
      "at_all_time_low": true,
      "availability": "In stock",
-     "brand": "Kenda",
-     "image": "https://cdn.shopify.com/s/files/1/0705/8928/4605/files/TR4038.jpg?v=1762254189",
-     "link": "https://www.bikemart.com/products/kenda-k1247-amrak-tire?variant=46838529360125",
-     "name": "Kenda K1247 Amrak Tire - Clincher Wire Black 30tpi",
+     "brand": "WTB",
+     "image": "https://cdn.shopify.com/s/files/1/0761/3592/3952/files/19001_TR1594_7fabf2a9-2459-4319-95b1-bd68e9ca4472.jpg?v=1796535277",
+     "images": [
+      "https://cdn.shopify.com/s/files/1/0761/3592/3952/files/19001_TR1594_7fabf2a9-2459-4319-95b1-bd68e9ca4472.jpg?v=1796535277",
+      "https://cdn.shopify.com/s/files/1/0761/3592/3952/files/19001_TR1594-01_41a95883-781a-418b-a9f8-64b2c0a7cbad.jpg?v=1796535277",
+      "https://cdn.shopify.com/s/files/1/0761/3592/3952/files/19001_TR1594-02_559005b9-cc64-41ed-9398-8300ff97b5bd.jpg?v=1796535277"
+     ],
+     "length": 1.95,
+     "name": "WTB All Terrain Tire - 26 x 1.95, Clincher, Wire, Black, 27tpi",
      "part": "Tires",
-     "price_new": "39.95",
-     "price_old": "42.95",
+     "price_new": "29.95",
+     "price_old": "32.95",
      "product_type": "Tires",
-     "store": "Bike Mart",
+     "store": "Colorado Cyclist",
      "technical_offers": [
       {
        "available": true,
-       "compare": 42.95,
-       "price": 39.95,
+       "compare": 32.95,
+       "price": 29.95,
        "specs": {
         "tire_width": [
-         "2.2"
+         "1.95"
         ],
         "wheel_size": [
-         "27.5"
+         "26"
         ]
        },
-       "variant_id": 46838529360125
+       "variant_id": 51172196122864
       }
      ],
      "technical_specs": {
       "tire_width": [
-       "2.2"
+       "1.95"
       ],
       "wheel_size": [
-       "27.5"
+       "26"
       ]
      },
-     "url": "https://www.bikemart.com/products/kenda-k1247-amrak-tire"
+     "url": "https://www.coloradocyclist.com/products/wtb-all-terrain-tire-26-x-1-95-clincher-wire-black-27tpi",
+     "width": 26.0
+    },
+    "type": "new"
+   },
+   {
+    "item": {
+     "at_all_time_low": true,
+     "availability": "In stock",
+     "brand": "WTB",
+     "image": "https://cdn.shopify.com/s/files/1/0761/3592/3952/files/31184_TR1617_a9e76932-5954-4aaf-bed6-e868748ec62f.jpg?v=1796536143",
+     "images": [
+      "https://cdn.shopify.com/s/files/1/0761/3592/3952/files/31184_TR1617_a9e76932-5954-4aaf-bed6-e868748ec62f.jpg?v=1796536143",
+      "https://cdn.shopify.com/s/files/1/0761/3592/3952/files/31184_TR1617-01_e28debc1-7ca7-426e-babf-0450abaaf02f.jpg?v=1796536143"
+     ],
+     "length": 2.3,
+     "name": "WTB Vigilante Tire - 26 x 2.3, Clincher, Wire, Black",
+     "part": "Tires",
+     "price_new": "32.95",
+     "price_old": "36.95",
+     "product_type": "Tires",
+     "store": "Colorado Cyclist",
+     "technical_offers": [
+      {
+       "available": true,
+       "compare": 36.95,
+       "price": 32.95,
+       "specs": {
+        "tire_width": [
+         "2.3"
+        ],
+        "wheel_size": [
+         "26"
+        ]
+       },
+       "variant_id": 51171667575024
+      }
+     ],
+     "technical_specs": {
+      "tire_width": [
+       "2.3"
+      ],
+      "wheel_size": [
+       "26"
+      ]
+     },
+     "url": "https://www.coloradocyclist.com/products/wtb-vigilante-tire-26-x-2-3-clincher-wire-black",
+     "width": 26.0
     },
     "type": "new"
    }
@@ -46,26 +98,6 @@
  },
  "digest": {
   "cross_store": [
-   {
-    "cheapest_price": 9099.99,
-    "key": "sport|Bikes|specialized|4|electric|levo|suspension|turbo|works",
-    "label": "Specialized works turbo levo 4 electric suspension",
-    "offers": [
-     {
-      "name": "Specialized S-Works Levo 4 X",
-      "price": 10799.99,
-      "store": "Bicycle Warehouse",
-      "url": "https://bicyclewarehouse.com/products/s-works-levo-4-x"
-     },
-     {
-      "name": "Specialized 2026 S-Works Turbo Levo 4 Electric Full Suspension Mountain Bike",
-      "price": 9099.99,
-      "store": "Bike Mart",
-      "url": "https://www.bikemart.com/products/s-works-turbo-levo-4-1"
-     }
-    ],
-    "part": "Bikes"
-   },
    {
     "cheapest_price": 8199.99,
     "key": "sport|Bikes|specialized|15|evo|stumpjumper|works",
@@ -829,6 +861,12 @@
     "label": "ODI rogue v2 1 lock",
     "offers": [
      {
+      "name": "ODI Rogue v2.1 Lock-On Grips",
+      "price": 28.8,
+      "store": "Bike Mart",
+      "url": "https://www.bikemart.com/products/odi-rogue-v2-1-lock-on-grips"
+     },
+     {
       "name": "ODI Rogue v2.1 Lock-On Grips - Black",
       "price": 28.8,
       "store": "Cambria",
@@ -845,26 +883,6 @@
       "price": 28.8,
       "store": "The Lost Co.",
       "url": "https://www.thelostco.com/products/odi-rogue-v2-1-lock-on-grips-blue"
-     }
-    ],
-    "part": "Cockpit"
-   },
-   {
-    "cheapest_price": 28.8,
-    "key": "sport|Cockpit|odi|1|lock|ruffian|v2",
-    "label": "ODI ruffian v2 1 lock",
-    "offers": [
-     {
-      "name": "ODI Ruffian v2.1 Lock-On Grips - Black",
-      "price": 28.8,
-      "store": "Cambria",
-      "url": "https://cambriabike.com/products/odi-ruffian-v2-1-lock-on-grips-black"
-     },
-     {
-      "name": "ODI Ruffian v2.1 Lock-On Grips - Gray",
-      "price": 28.8,
-      "store": "The Lost Co.",
-      "url": "https://www.thelostco.com/products/odi-ruffian-v2-1-lock-on-grips-gray"
      }
     ],
     "part": "Cockpit"
@@ -1582,26 +1600,6 @@
      }
     ],
     "part": "Pedals"
-   },
-   {
-    "cheapest_price": 180.0,
-    "key": "sport|Protection|troyleedesigns|mips|stage",
-    "label": "Troy Lee Designs stage mips",
-    "offers": [
-     {
-      "name": "Troy Lee Designs Stage MIPS Helmet - 2025",
-      "price": 300.0,
-      "store": "Fanatik",
-      "url": "https://www.fanatikbike.com/products/troy-lee-stage-mips-helmet-2025"
-     },
-     {
-      "name": "Troy Lee Designs Stage MIPS Bike Helmet",
-      "price": 180.0,
-      "store": "evo",
-      "url": "https://www.evo.com/products/145465-troy-lee-designs-stage-mips-bike-helmet"
-     }
-    ],
-    "part": "Protection"
    },
    {
     "cheapest_price": 86.95,
@@ -4815,50 +4813,99 @@
    {
     "at_all_time_low": true,
     "availability": "In stock",
-    "brand": "Kenda",
-    "image": "https://cdn.shopify.com/s/files/1/0705/8928/4605/files/TR4038.jpg?v=1762254189",
-    "link": "https://www.bikemart.com/products/kenda-k1247-amrak-tire?variant=46838529360125",
-    "name": "Kenda K1247 Amrak Tire - Clincher Wire Black 30tpi",
+    "brand": "WTB",
+    "image": "https://cdn.shopify.com/s/files/1/0761/3592/3952/files/19001_TR1594_7fabf2a9-2459-4319-95b1-bd68e9ca4472.jpg?v=1796535277",
+    "images": [
+     "https://cdn.shopify.com/s/files/1/0761/3592/3952/files/19001_TR1594_7fabf2a9-2459-4319-95b1-bd68e9ca4472.jpg?v=1796535277",
+     "https://cdn.shopify.com/s/files/1/0761/3592/3952/files/19001_TR1594-01_41a95883-781a-418b-a9f8-64b2c0a7cbad.jpg?v=1796535277",
+     "https://cdn.shopify.com/s/files/1/0761/3592/3952/files/19001_TR1594-02_559005b9-cc64-41ed-9398-8300ff97b5bd.jpg?v=1796535277"
+    ],
+    "length": 1.95,
+    "name": "WTB All Terrain Tire - 26 x 1.95, Clincher, Wire, Black, 27tpi",
     "part": "Tires",
-    "price_new": "39.95",
-    "price_old": "42.95",
+    "price_new": "29.95",
+    "price_old": "32.95",
     "product_type": "Tires",
-    "store": "Bike Mart",
+    "store": "Colorado Cyclist",
     "technical_offers": [
      {
       "available": true,
-      "compare": 42.95,
-      "price": 39.95,
+      "compare": 32.95,
+      "price": 29.95,
       "specs": {
        "tire_width": [
-        "2.2"
+        "1.95"
        ],
        "wheel_size": [
-        "27.5"
+        "26"
        ]
       },
-      "variant_id": 46838529360125
+      "variant_id": 51172196122864
      }
     ],
     "technical_specs": {
      "tire_width": [
-      "2.2"
+      "1.95"
      ],
      "wheel_size": [
-      "27.5"
+      "26"
      ]
     },
-    "url": "https://www.bikemart.com/products/kenda-k1247-amrak-tire"
+    "url": "https://www.coloradocyclist.com/products/wtb-all-terrain-tire-26-x-1-95-clincher-wire-black-27tpi",
+    "width": 26.0
+   },
+   {
+    "at_all_time_low": true,
+    "availability": "In stock",
+    "brand": "WTB",
+    "image": "https://cdn.shopify.com/s/files/1/0761/3592/3952/files/31184_TR1617_a9e76932-5954-4aaf-bed6-e868748ec62f.jpg?v=1796536143",
+    "images": [
+     "https://cdn.shopify.com/s/files/1/0761/3592/3952/files/31184_TR1617_a9e76932-5954-4aaf-bed6-e868748ec62f.jpg?v=1796536143",
+     "https://cdn.shopify.com/s/files/1/0761/3592/3952/files/31184_TR1617-01_e28debc1-7ca7-426e-babf-0450abaaf02f.jpg?v=1796536143"
+    ],
+    "length": 2.3,
+    "name": "WTB Vigilante Tire - 26 x 2.3, Clincher, Wire, Black",
+    "part": "Tires",
+    "price_new": "32.95",
+    "price_old": "36.95",
+    "product_type": "Tires",
+    "store": "Colorado Cyclist",
+    "technical_offers": [
+     {
+      "available": true,
+      "compare": 36.95,
+      "price": 32.95,
+      "specs": {
+       "tire_width": [
+        "2.3"
+       ],
+       "wheel_size": [
+        "26"
+       ]
+      },
+      "variant_id": 51171667575024
+     }
+    ],
+    "technical_specs": {
+     "tire_width": [
+      "2.3"
+     ],
+     "wheel_size": [
+      "26"
+     ]
+    },
+    "url": "https://www.coloradocyclist.com/products/wtb-vigilante-tire-26-x-2-3-clincher-wire-black",
+    "width": 26.0
    }
   ],
   "removed": []
  },
  "failed_keys": [],
  "fingerprints": {
-  "data": "2bf3b6fa27e90a0bad2c05255c819736f88ef93945621bf0738588b36985d188",
-  "history": "1b85500857b8ec320fca9f8ee68cad4885f2ae5d213eebe99073f9e9f6d3ef4e"
+  "data": "a599b946b242659a11d1cf400c06ff4a8d584537c34f22ebc6a36ffa2e3ffe10",
+  "history": "5a231a1a86df171996880656fa2d5e48e4373b3a54d0c61e0ed79dbc66275b9b"
  },
- "generated_at": "2026-12-05T08:10:25+00:00",
+ "generated_at": "2026-12-06T07:58:07+00:00",
  "history": "file",
  "version": 1
 }
