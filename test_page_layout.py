@@ -223,8 +223,9 @@ class GridAndLoadTests(unittest.TestCase):
         mobile = (ROOT / "mobile.css").read_text(encoding="utf-8")
         last = css.split(".card-grid {")[-1].split("}", 1)[0]
         self.assertIn("calc((100% - 7 * 8px) / 8)", last)
-        self.assertIn("170px", last)
+        self.assertIn("220px", last)
         self.assertNotIn("minmax(170px, 1fr)", css)
+        self.assertNotIn("repeat(8,minmax(0,1fr))", css)
         phone = mobile.split(".card-grid {", 1)[1].split("}", 1)[0]
         self.assertIn("minmax(160px, 1fr)", phone)
         self.assertNotIn("7 * 8px", phone)

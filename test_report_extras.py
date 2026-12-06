@@ -155,7 +155,7 @@ class ReportExtraTests(unittest.TestCase):
         self.assertIn("function paintFacetCounts()", html)
         self.assertNotIn("minmax(176px, 1fr)", html)
         self.assertNotIn("minmax(170px, 1fr)", html)
-        self.assertIn("max(170px, calc((100% - 7 * 8px) / 8))", html)
+        self.assertIn("max(220px, calc((100% - 7 * 8px) / 8))", html)
         self.assertNotIn("@container deals (min-width: 1092px)", html)
         prices = html.split(".card-prices {", 1)[1].split("}", 1)[0]
         self.assertIn("flex-wrap: wrap", prices)
