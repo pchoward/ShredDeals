@@ -274,15 +274,24 @@ async function main() {
                 await frame.evaluate(() => { const input=document.getElementById('searchInput');input.value='native-search';input.dispatchEvent(new Event('input',{bubbles:true})); }); await headerValue('native-search');
                 await frame.evaluate(() => clearFilters()); await headerValue('');
                 if (sport === 'skate') {
+                    // Retailer previews open a new tab. Stub it at the context
+                    // level, then close it so the catalog remains foregrounded.
+                    await page.context().route('**/*', route =>
+                        new URL(route.request().url()).origin === base ? route.continue() :
+                            route.fulfill({body:'Retailer fixture'}));
                     await header.fill('spi');
-                    await page.locator('#shellSuggestions [role=option]').first().waitFor();
+                    await page.locator('#shellSuggestions .search-preview-result').first().waitFor();
                     await header.press('ArrowDown');
                     await page.waitForFunction(() => document.getElementById('shellSearch').hasAttribute('aria-activedescendant'));
+                    const keyboardPopup = page.waitForEvent('popup');
                     await header.press('Enter');
+                    await (await keyboardPopup).close();
                     await page.locator('#shellSuggestions').waitFor({state:'hidden'});
                     await frame.evaluate(() => clearFilters()); await headerValue('');
                     await header.fill('spi');
-                    await page.locator('#shellSuggestions [role=option]').first().click();
+                    const clickPopup = page.waitForEvent('popup');
+                    await page.locator('#shellSuggestions .search-preview-result').first().click();
+                    await (await clickPopup).close();
                     await page.locator('#shellSuggestions').waitFor({state:'hidden'});
                     await frame.evaluate(() => clearFilters()); await headerValue('');
                 }

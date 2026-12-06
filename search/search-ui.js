@@ -410,6 +410,7 @@
         highlightCards();
         paintRescue();
         paintOtherSports();
+        if (window.shredBridgeInstalled) window.dispatchEvent(new Event("shreddeals:search-rendered"));
     };
 
     function init() {

@@ -883,6 +883,7 @@
                 try {
                     // Reject messages still queued from the previous sport/view.
                     mergeSkateURL(win.location.href, event.data.href, config, currentSport);
+                    if (shellSearch.value !== event.data.query) instantPreview?.close();
                     shellSearch.value = event.data.query;
                 } catch (_) { /* Ignore a late load or foreign path. */ }
                 return;
