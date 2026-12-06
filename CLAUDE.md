@@ -1,11 +1,11 @@
 # ShredDeals: working notes for Claude
 
-ShredDeals (shreddeals.com) lists marked-down gear from many shops, on sport tabs: Skate, Ski, MTB and BMX, plus Snowboard (data and page live; its tab waits on Codex task 32). The owner works mostly from a phone, merges PRs themselves and sometimes runs the scrapers by hand.
+ShredDeals (shreddeals.com) lists marked-down gear from many shops, on sport tabs: Skate, Ski, Snowboard, MTB and BMX, plus a cross-sport Top deals tab. The owner works mostly from a phone, merges PRs themselves and sometimes runs the scrapers by hand.
 
 ## Who does what
 - **Claude:** scraping, stores, data, specs and matching (`stores/`, `sports/`, `product_specs.py`, `matching.py`, `sale_*.py`), plus menu headings (`sports/headings.py`).
-- **Codex:** page UI and navigation (`page.js`, `navigation/`, `previews/`, sidebar layout). Codex's queue is in `docs/codex-backlog-*.md`.
-- Hand UI work to Codex as a written brief in `docs/`, not as code.
+- **Antigravity** (Google; all UI on a trial basis, owner 2026-12-06): page UI and navigation (`page.js`, `navigation/`, `previews/`, sidebar layout). Its queue is `docs/antigravity-backlog.md`. Codex did this before; its finished queue is `docs/codex-backlog-2026-11-07.md`.
+- Hand UI work to Antigravity as a written brief in `docs/antigravity-backlog.md`, not as code.
 
 ## Standing rules
 - **Branches and PRs:** one branch and PR per change. Never merge; the owner merges. Call a PR ready only after both PR checks are green.
@@ -28,26 +28,27 @@ ShredDeals (shreddeals.com) lists marked-down gear from many shops, on sport tab
 - **Workflows:**
   - Scrapes: `scrape.yml` (Skate, 07:17 UTC plus backups) and `scrape-sports.yml` (BMX/Ski/MTB, 21:37 UTC plus backups).
   - Snowboard: `scrape-snowboard.yml` (05:29 UTC plus a 10:51 backup; owner 2026-11-29). Its own run: Tactics (`sports/snowboard/tactics.py`, sale plus Limited Time Deals pages; each product page read once for Tactics' filters, cached in `catalogs/snowboard/tactics_specs.json`) and the snow shops' Shopify sale collections (`sports/snowboard/stores.py`).
-  - Apparel: `scrape-apparel.yml` (every sport's Apparel, 13:11 UTC). Each sport's own data in `catalogs/<sport>/apparel`, merged into that sport's page at build (`sports/apparel.py` rules, `sports/apparel_stores.py` stores, `sports/apparel_merge.py`; 20% minimum, owner 2026-11-29). Skate's apparel filters are Codex task 31.
+  - Apparel: `scrape-apparel.yml` (every sport's Apparel, 13:11 UTC). Each sport's own data in `catalogs/<sport>/apparel`, merged into that sport's page at build (`sports/apparel.py` rules, `sports/apparel_stores.py` stores, `sports/apparel_merge.py`; 20% minimum, owner 2026-11-29). Skate's apparel filters are built (task 31).
   - Sale checker every 2 hours: `sale-sniffer.yml`.
   - Page rebuild after each merge: `rebuild-page.yml`.
   - Promo codes twice a day: `promo-check.yml` (store pages, plus store newsletters through a separate job).
   - Worker deploy, by hand: **"Alerts - Deploy Worker"** (`deploy-worker.yml`, dry run by default; no codespace needed). `worker-drift.yml` flags undeployed `worker/` changes nightly.
   - Monthly MTB specialist shop check: `specialist-check.yml` (2nd of the month).
-  - Weekly search misses report: `search-misses.yml` (Mondays 14:41 UTC) writes `docs/search-misses.md` from the Worker's anonymous zero-result counts (`worker/src/search_misses.js`; the page sends them via Codex task 36).
+  - Weekly search misses report: `search-misses.yml` (Mondays 14:41 UTC) writes `docs/search-misses.md` from the Worker's anonymous zero-result counts (`worker/src/search_misses.js`; the page sends them, task 36).
 - **Store monitor:** a nightly routine follows `docs/monitoring-agent.md` and posts on issue #326 ("Store monitor").
 - **Data:** Skate's files are at the repo root; other sports are in `catalogs/<sport>/`. Published pages are `sale_items_chart.html` and `<sport>/sale_items_chart.html`.
 - **Sale history:** `sale_events.py` finds a sale as many listings cut by the same percent on one day, until the prices go back up.
 
-## Open work as of 2026-11-28
-- Codex's queue is `docs/codex-backlog-2026-11-07.md`. Tasks 23 and 25–29 are done.
-- **Top deals tab** (owner, 2026-12-05): after BMX, never first or above the tabs. Data: `top_deals.py` writes `navigation/top-deals.json` at every homepage publish. UI: Codex task 34.
-- **Search across sports** (owner, 2026-12-05: "if it exists on the site", search finds it): `search_index.py` writes `navigation/search-<sport>.json` at every homepage publish; the page's search words name its menu headings (`sports.headings.search_vocabulary`). UI: Codex task 35. BMX also lists BMX-brand parts from the MTB shops (`sports/bmx_from_bike_shops.py`).
+## Open work as of 2026-12-06
+- UI queue: `docs/antigravity-backlog.md` (A1 AvantLink pages first). Codex tasks 1–32 and 34–38 are done.
+- **Page weight** (Antigravity's #434, 2026-12-06): each sport page's deal data is one compact `#catalogJson`; cards, table rows and the All-time-low/Disappeared tables are built in the browser. `search_index.py` reads `#catalogJson`. Pages are 80–94% smaller (MTB 79 MB to about 11 MB).
+- **Top deals tab** (owner, 2026-12-05): after BMX, never first or above the tabs. Data: `top_deals.py` writes `navigation/top-deals.json` at every homepage publish. UI built (task 34).
+- **Search across sports** (owner, 2026-12-05: "if it exists on the site", search finds it): `search_index.py` writes `navigation/search-<sport>.json` at every homepage publish; the page's search words name its menu headings (`sports.headings.search_vocabulary`). UI built (tasks 35, 37, 38). BMX also lists BMX-brand parts from the MTB shops (`sports/bmx_from_bike_shops.py`).
 - **Filters stay fully visible** (owner, 2026-11-29): they're the site's key differentiator. Don't tuck them under "More filters" or hide them by default, even if visitors call them overwhelming; a later revamp must keep them prominent.
 - **Parked: "Ships to" by country** (owner, 2026-11-29, from user feedback: "which stores ship to my country?"). Almost every store is a US shop pricing in USD. For later: a per-store shipping table (US only / US + Canada / worldwide, from each store's shipping page, "unclear" when it doesn't say), a "Ships to" filter and a card badge. Don't start it until the owner asks.
-- **AvantLink (owner, 2026-12-06: "i want to do avantlink soon"):** publisher pages, policies, a sitemap and Search Console are approved (Codex task 39 redoes #332 on current main; close #332 after). Contact: alerts@shreddeals.com. Reviewed policy text: `docs/publisher/policy-drafts.md`; update it whenever what the site keeps changes. Affiliate links themselves (Claude, after approval) come later.
+- **AvantLink (owner, 2026-12-06: "i want to do avantlink soon"):** publisher pages, policies, a sitemap and Search Console are approved (Antigravity task A1 redoes #332 on current main; close #332 after). Contact: alerts@shreddeals.com. Reviewed policy text: `docs/publisher/policy-drafts.md`; update it whenever what the site keeps changes. Affiliate links themselves (Claude, after approval) come later.
 - **Search traffic, the rest still parked** (owner, 2026-11-28): don't render the catalog on the homepage instead of in the frame, and no Product/Offer structured data, until the owner asks. No `noindex` either (owner's choice).
-- Task 10, trucks "Fits deck": data side in PR 238 (truck `spec_offers`); Codex builds the UI.
+- Task 10, trucks "Fits deck": data side in PR 238 (truck `spec_offers`); the UI is built.
 - **Store newsletters are live (2026-11-28):** `docs/newsletter-inbox.md`.
   - **Routing:** Cloudflare Email Routing is on for shreddeals.com. The catch-all forwards to the owner's Gmail, and `deals@shreddeals.com` goes to the Worker.
   - **Resend:** its receiving MX was removed; nothing used it. Sending is unchanged.

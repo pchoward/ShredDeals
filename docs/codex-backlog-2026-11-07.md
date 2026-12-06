@@ -1,5 +1,7 @@
 # Codex backlog: November 7, 2026
 
+> **Closed (owner, 2026-12-06):** UI work now goes to Antigravity on a trial basis. Its queue is `docs/antigravity-backlog.md`. Tasks 33 and 39 move there as A2 and A1; their briefs below still apply.
+
 Work for Codex while Claude's usage is low. Do the tasks in order, one PR each, with green checks before review. The owner merges.
 
 **Read first:**
