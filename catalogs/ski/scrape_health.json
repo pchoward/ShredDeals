@@ -37223,14 +37223,14 @@
           }
         },
         "Smith_Helmets": {
-          "count": 7,
+          "count": 6,
           "failed": false,
           "diagnostics": {
             "expected_count": 8.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 0.0,
-            "actual_count": 7,
-            "percentage_change": -12.5,
+            "actual_count": 6,
+            "percentage_change": -25.0,
             "reason": "normal_variation"
           }
         },
@@ -37799,26 +37799,26 @@
           }
         },
         "evo_Boots": {
-          "count": 206,
+          "count": 205,
           "failed": false,
           "diagnostics": {
             "expected_count": 210.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 3.5,
-            "actual_count": 206,
-            "percentage_change": -1.9,
+            "actual_count": 205,
+            "percentage_change": -2.4,
             "reason": "normal_variation"
           }
         },
         "evo_Helmets": {
-          "count": 130,
+          "count": 129,
           "failed": false,
           "diagnostics": {
             "expected_count": 149.5,
             "baseline_samples": 14,
             "median_absolute_deviation": 21.0,
-            "actual_count": 130,
-            "percentage_change": -13.0,
+            "actual_count": 129,
+            "percentage_change": -13.7,
             "reason": "normal_variation"
           }
         },
@@ -37859,19 +37859,19 @@
           }
         },
         "evo_Skis": {
-          "count": 154,
+          "count": 153,
           "failed": false,
           "diagnostics": {
             "expected_count": 180.5,
             "baseline_samples": 14,
             "median_absolute_deviation": 15.0,
-            "actual_count": 154,
-            "percentage_change": -14.7,
+            "actual_count": 153,
+            "percentage_change": -15.2,
             "reason": "normal_variation"
           }
         }
       },
-      "scanned_at": "2026-12-06T02:53:23+00:00",
+      "scanned_at": "2026-12-06T07:47:34+00:00",
       "feeds": {
         "Gear West": 5461,
         "Utah Ski": 569,
@@ -37929,7 +37929,7 @@
     },
     "evo_Skis": {
       "date": "2026-12-06",
-      "count": 154
+      "count": 153
     },
     "Christy Sports_Bindings": {
       "date": "2026-12-06",
@@ -37985,7 +37985,7 @@
     },
     "evo_Helmets": {
       "date": "2026-12-06",
-      "count": 130
+      "count": 129
     },
     "evo_Protection": {
       "date": "2026-12-06",
@@ -38013,7 +38013,7 @@
     },
     "Smith_Helmets": {
       "date": "2026-12-06",
-      "count": 7
+      "count": 6
     },
     "Smith_Protection": {
       "date": "2026-12-06",
@@ -38021,7 +38021,7 @@
     },
     "evo_Boots": {
       "date": "2026-12-06",
-      "count": 206
+      "count": 205
     },
     "Aspen Ski and Board_Bindings": {
       "date": "2026-12-06",
@@ -41798,7 +41798,7 @@
       },
       {
         "date": "2026-12-06",
-        "count": 7
+        "count": 6
       }
     ],
     "Smith_Packs": [
@@ -44582,7 +44582,7 @@
       },
       {
         "date": "2026-12-06",
-        "count": 206
+        "count": 205
       }
     ],
     "evo_Helmets": [
@@ -44640,7 +44640,7 @@
       },
       {
         "date": "2026-12-06",
-        "count": 130
+        "count": 129
       }
     ],
     "evo_Packs": [
@@ -44792,7 +44792,7 @@
       },
       {
         "date": "2026-12-06",
-        "count": 154
+        "count": 153
       }
     ]
   }
