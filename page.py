@@ -72,7 +72,7 @@ from protection import SUBTYPE_TOKENS, ordered_sizes as ordered_protection_sizes
 from protection import classify as classify_protection
 from protection import sizes_in as protection_sizes_in
 from query_state import STARTER_VIEWS, WIDTH_RANGES, bucket_for_width
-from score import FORMULA, SCORE_LEGEND, deal_score, score_band
+from score import FORMULA, GEAR_FORMULA, GEAR_LEGEND, SCORE_LEGEND, deal_score, score_band
 from site_sales import activity_line, describe_sales, display_name, load_state
 import sale_events
 from sports import headings as sport_headings, packs
@@ -1726,6 +1726,8 @@ def render_page(data, changes, price_history=None, failed_keys=None, generated_a
                 width=specs.get("width"),
                 today=today,
             )
+            if not sport.is_default:
+                score["no_size"] = True  # only Skate decks earn popular-size points
             first = str(entry.get("first_seen") or "")[:10]
             last = str(entry.get("last_seen") or "")[:10] or today
             first_day = _as_date(first)
@@ -2045,7 +2047,10 @@ def render_page(data, changes, price_history=None, failed_keys=None, generated_a
             entry["sparkEnd"] = str(record["spark_end"])[:10]
         score_obj = record["score"]
         s_parts = score_obj.get("parts") or {}
-        why = {"p": [int(s_parts.get(k) or 0) for k in ("discount", "lowest", "drop", "size")]}
+        # Off Skate no part earns popular-size points: three parts, and the
+        # page leaves that row out (docs/antigravity-backlog.md A9).
+        why_keys = ("discount", "lowest", "drop") if score_obj.get("no_size") else ("discount", "lowest", "drop", "size")
+        why = {"p": [int(s_parts.get(k) or 0) for k in why_keys]}
         specific = {}
         notes = []
         for factor in score_obj.get("breakdown") or []:
@@ -3154,7 +3159,7 @@ def render_page(data, changes, price_history=None, failed_keys=None, generated_a
             head.append(
                 '<th data-sort="score" onclick="sortBy(\'score\')">Score '
                 f'<button type="button" class="info-dot" id="scoreInfo">?</button>'
-                f'<span class="tip" id="scoreTip" role="tooltip">{escape(SCORE_LEGEND)}</span></th>'
+                f'<span class="tip" id="scoreTip" role="tooltip">{escape(SCORE_LEGEND if sport.is_default else GEAR_LEGEND)}</span></th>'
             )
         else:
             head.append(
@@ -3300,7 +3305,7 @@ def render_page(data, changes, price_history=None, failed_keys=None, generated_a
     else:
         stores_line = f"Deals from {', '.join(sorted(store_counts))}. " if store_counts else "No stores yet. "
         chunks.append(
-            f"<footer><p>{escape(stores_line)}{escape(FORMULA)} "
+            f"<footer><p>{escape(stores_line)}{escape(GEAR_FORMULA)} "
             "Stars are saved in this browser. "
             "A site-wide sale is a day when a store's sale count is at least 2.5× its recent median and 30 items higher, "
             "after 7 quieter days.</p>"
@@ -4086,6 +4091,8 @@ def _why_html(record, dom_id=None):
         ("Recent drop", parts.get("drop") or 0, hint("Recent drop", "drop", "Up to 15, or 4 for a smaller dip")),
         ("Popular size", parts.get("size") or 0, hint("Popular size", "size", "10 when the deck is 8.25–8.75")),
     )
+    if score.get("no_size"):
+        factors = factors[:3]
     rows = []
     for label, points, detail in factors:
         rows.append(
@@ -4096,7 +4103,10 @@ def _why_html(record, dom_id=None):
     return (
         f'<div class="why" id="{escape(dom_id or "why-" + str(record["id"]), quote=True)}" role="tooltip">'
         f'<strong>Why {score["score"]}?</strong><ul>{"".join(rows)}</ul>'
-        "<p class=\"why-legend\">Discount, historical low, recent drop, and popular size are the whole score. "
+        "<p class=\"why-legend\">"
+        + ("Discount, historical low and recent drop" if score.get("no_size")
+           else "Discount, historical low, recent drop, and popular size")
+        + " are the whole score. "
         "Historical low uses only prices tracked here. Days tracked are not added. 70 or above is hot.</p></div>"
     )
 

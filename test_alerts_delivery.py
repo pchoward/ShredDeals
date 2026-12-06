@@ -455,7 +455,7 @@ class EndToEndWithWorkerMockTests(Base):
         _, outbox = self.http("GET", "/v1/mock/outbox")
         [mail] = outbox["messages"]
         self.assertEqual(mail["to"], "rider@example.com")
-        self.assertEqual(mail["subject"], 'SkateDeals alert: Heroin Egg 8.75" Skateboard Deck')
+        self.assertEqual(mail["subject"], 'ShredDeals alert: Heroin Egg 8.75" Skateboard Deck')
         self.assertIn("Maximum price reached · Wide Heroin decks", mail["text"])
         self.assertIn("List-Unsubscribe=One-Click", mail["headers"]["List-Unsubscribe-Post"])
 
@@ -479,7 +479,7 @@ class EndToEndWithWorkerMockTests(Base):
         summary = ad.deliver_subscriber_alerts(CATALOG, {}, previous=previous, day=DAY, env=self.env, transport=self.transport)
         self.assertEqual(summary["results"], {"sent": 1})
         [mail] = self.http("GET", "/v1/mock/outbox")[1]["messages"]
-        self.assertEqual(mail["subject"], "SkateDeals: 1 alert and 1 deal today")
+        self.assertEqual(mail["subject"], "ShredDeals: 1 alert and 1 deal today")
         self.assertIn("Maximum price reached", mail["text"])
         self.assertIn("Today's deals", mail["text"])
         self.assertIn("Price drop", mail["text"])

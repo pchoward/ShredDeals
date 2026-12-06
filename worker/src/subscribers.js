@@ -296,12 +296,12 @@ export async function unsubscribePage(ctx, request) {
   const action = `${ctx.settings.apiUrl}/v1/unsubscribe?token=${encodeURIComponent(token)}`;
   const body = valid
     ? `<form method="post" action="${action.replace(/"/g, "&quot;")}"><input type="hidden" name="List-Unsubscribe" value="One-Click">
-<p>Stop all SkateDeals alert emails to this address and delete your alert settings?</p>
+<p>Stop all ShredDeals alert emails to this address and delete your alert settings?</p>
 <button type="submit" style="font-size:16px;padding:10px 16px">Unsubscribe</button></form>`
     : "<p>This unsubscribe link is not valid. If you already unsubscribed, nothing else is needed.</p>";
   return html(valid ? 200 : 400, `<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SkateDeals alerts</title></head><body style="font-family:Arial,sans-serif;max-width:480px;margin:40px auto;padding:0 16px">
-<h1 style="font-size:20px">SkateDeals alerts</h1>${body}</body></html>`);
+<title>ShredDeals alerts</title></head><body style="font-family:Arial,sans-serif;max-width:480px;margin:40px auto;padding:0 16px">
+<h1 style="font-size:20px">ShredDeals alerts</h1>${body}</body></html>`);
 }
 
 export { deleteSubscriber, links, maskEmail };
