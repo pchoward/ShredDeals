@@ -191,6 +191,18 @@ class ProductionNavigationTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 publish(root, catalogs={'mtb': 'mtb/sale_items_chart.html'})
 
+    def test_search_reporting_is_disabled_only_in_preview_shells(self):
+        from page import SEARCH_MISS_API_BASE
+
+        with tempfile.TemporaryDirectory() as directory, patch('page.ALERTS_UI_CONFIG', {}):
+            root = Path(directory)
+            def config(**kwargs):
+                soup = BeautifulSoup(publish(root, catalogs={}, **kwargs).read_text(), 'html.parser')
+                return json.loads(soup.select_one('#sportConfig').string)
+
+            self.assertNotIn('searchMissApiBase', config(search_misses=False))
+            self.assertEqual(config()['searchMissApiBase'], SEARCH_MISS_API_BASE)
+
     def test_header_asset_urls_match_current_content_versions(self):
         import hashlib
         with tempfile.TemporaryDirectory() as directory:
