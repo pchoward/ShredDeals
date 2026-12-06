@@ -827,17 +827,6 @@ html.layout-cards .table-wrap { display: none; }
     font-size: 0.75rem;
     line-height: 1.4;
 }
-@media (min-width: 801px) {
-    #quickView.is-sheet:not([hidden]) {
-        align-items: center;
-        padding: 16px;
-    }
-    #quickView.is-sheet .quick-panel {
-        max-height: calc(100vh - 32px);
-        border-radius: 10px;
-        box-shadow: 0 20px 50px rgb(15 23 42 / 0.28);
-    }
-}
 body.quick-sheet { overflow: hidden; }
 .quick-panel { position: relative; }
 .quick-head { display: flex; align-items: flex-start; justify-content: flex-end; gap: 12px; margin-bottom: 16px; }
@@ -3009,7 +2998,7 @@ body.alerts-open { overflow: hidden; }
     overflow-wrap: normal;
     word-break: normal;
 }
-@media (min-width: 801px) {
+@media (min-width: 641px) {
     .deal-card .card-quick {
         left: 50%;
         right: auto;
@@ -3033,6 +3022,17 @@ body.alerts-open { overflow: hidden; }
     .deal-card .card-quick:focus-visible {
         outline: 2px solid var(--blue);
         outline-offset: 1px;
+    }
+}
+@media (min-width: 801px) {
+    #quickView.is-sheet:not([hidden]) {
+        align-items: center;
+        padding: 16px;
+    }
+    #quickView.is-sheet .quick-panel {
+        max-height: calc(100vh - 32px);
+        border-radius: 10px;
+        box-shadow: 0 20px 50px rgb(15 23 42 / 0.28);
     }
 }
 .deal-row .row-quick {
