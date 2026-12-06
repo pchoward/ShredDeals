@@ -806,3 +806,34 @@ Brand stays first, as it is today. Open/closed state and counts are unchanged.
 - **Loading:** a sport's cards load once, and only when needed.
 - **Keys and taps:** arrow keys and Enter work; tapping opens the store link.
 - **Empty and phone:** no dropdown when there are no matches; it fits at 390 px.
+
+## 39. Publisher pages for AvantLink: redo #332 on current main (owner, 2026-12-06)
+**Why:** the owner wants to apply to AvantLink soon ("i want to do avantlink soon"). Codex's #332 (`codex/publisher-readiness`, Nov 23) did this work but now conflicts with five homepage files, so redo it on current main and close #332. The owner's answers (2026-12-06):
+1. Sitemap and Search Console: **yes**.
+2. Contact: an address already in use, **alerts@shreddeals.com**. Its replies reach the owner via the catch-all. Never use `deals@`: the Worker drops anything that isn't a store newsletter.
+3. Policies: **publish them**. Use the reviewed text in `docs/publisher/policy-drafts.md` (Claude checked it against the site: missed-search counting, promo reports, alerts not sending yet).
+
+**Wanted** (from #332; see its diff and `docs/publisher-readiness.md`):
+1. **Static pages,** readable without JavaScript, sharing one small stylesheet (`publisher.css`), each with a unique title, description and canonical URL and a compact footer linking them all:
+   - `/about/`: what ShredDeals is. Use the "Publisher profile draft" wording in `docs/publisher-readiness.md`, updated to five sports plus Top deals.
+   - `/how-it-works/`: how deals are found and ranked.
+     - The listing rule: a markdown of at least 5% off the store's own regular price and at least $2 (decks 10%/15%; apparel 20%).
+     - The deal score, the Top deals ranking, all-time lows and price drops.
+     - That commissions never affect any of it.
+   - `/contact/`: alerts@shreddeals.com.
+   - `/privacy/`, `/terms/`, `/affiliate-disclosure/`: the text in `docs/publisher/policy-drafts.md`.
+   - `/guides/`: the index, with the two guides from `docs/publisher/` (deck deals, price drops) once the owner has read them. Until then the index links to How it works and the sport pages.
+   - A custom `404.html` (noindex).
+2. **Links:** the pages from the existing My stuff panel, and the footer on publisher pages. The catalog layout is unchanged; filters stay fully visible.
+3. **Search engines:**
+   - `sitemap.xml` with the stable URLs: home, the six pages, guides.
+   - `robots.txt` advertising it.
+   - Canonical, description and Open Graph on the home page and publisher pages.
+   - `WebSite` JSON-LD on the home page only.
+   - No Product/Offer data, and no catalog rendered outside its frame (still parked).
+4. **Owner steps:** add a short "Search Console setup" section to `docs/publisher-readiness.md` (domain property via DNS TXT, submit the sitemap, URL inspection). Keep #332's AvantLink checklist there, updated: the policies are done.
+5. **Checks:** extend `ci/check_artifact.py` and the publish tests for the new files. Browser checks: the pages render at 390 px with no sideways scroll.
+
+**Keep:** URL parameters, `localStorage` keys, the saved-view format and the catalog's load path. No new analytics or tracking: Cloudflare Web Analytics only, as now.
+
+**After merging:** the owner closes #332, verifies the site in Search Console and submits the sitemap, then applies to AvantLink. Affiliate links come later, from Claude, once approved: link rewriting for participating stores, `rel="sponsored"`, and a label near paid links.
