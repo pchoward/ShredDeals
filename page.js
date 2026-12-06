@@ -4667,6 +4667,7 @@ function buildRowCells(row, item) {
     const linkHtml = href
         ? '<a class="product-link" href="' + escHtml(href) + '" target="_blank" rel="noopener">' + escHtml(name) + "</a>"
         : escHtml(name);
+    const rowQuickBtn = '<button type="button" class="row-quick" aria-expanded="false" aria-label="' + escHtml(name ? "Quick view: " + name : "Quick view") + '">Quick view</button>';
     const holder = document.createElement("template");
     if (item.removed) {
         const sizeHtml = item.size ? escHtml(item.size) : "—";
@@ -4677,7 +4678,7 @@ function buildRowCells(row, item) {
             "<td>" + escHtml(item.brand || "") + "</td>" +
             '<td><span class="part-badge">' + escHtml(item.part || "") + "</span></td>" +
             "<td>" + sizeHtml + "</td>" +
-            '<td class="product-name">' + linkHtml + '<div class="row-meta"><span class="gone-note">No longer in sale feed</span></div></td>' +
+            '<td class="product-name">' + linkHtml + '<div class="row-meta"><span class="gone-note">No longer in sale feed</span>' + rowQuickBtn + "</div></td>" +
             '<td class="price-cell"><span class="price price-new">' + escHtml(moneyFmt(item.price, item.currency)) + "</span></td>" +
             '<td class="price price-old">' + (item.original != null ? escHtml(moneyFmt(item.original, item.currency)) : "N/A") + "</td>" +
             "<td></td><td>" + escHtml(item.seen || "") + "</td><td></td></tr></tbody></table>";
@@ -4712,7 +4713,7 @@ function buildRowCells(row, item) {
             "<td>" + escHtml(item.brand || "") + "</td>" +
             '<td><span class="part-badge">' + escHtml(item.part || "") + "</span></td>" +
             "<td>" + sizeHtml + "</td>" +
-            '<td class="product-name">' + linkHtml + '<div class="row-meta">' + badgesHtml + lowHtml + stageHtml + soldHtml + "</div></td>" +
+            '<td class="product-name">' + linkHtml + '<div class="row-meta">' + rowQuickBtn + badgesHtml + lowHtml + stageHtml + soldHtml + "</div></td>" +
             '<td class="price-cell"><button type="button" class="price-btn" data-id="' + escHtml(id) + '"><span class="price price-new">' + escHtml(moneyFmt(item.price, item.currency)) + '</span></button>' +
             '<button type="button" class="spark-hit" data-id="' + escHtml(id) + '" aria-label="Price history"></button>' + dropHtml + "</td>" +
             '<td class="price price-old">' + (item.original != null ? escHtml(moneyFmt(item.original, item.currency)) : "N/A") + "</td>" +
@@ -6152,11 +6153,11 @@ function syncQuickStar(card) {
 }
 
 function setQuickExpanded(on) {
-    document.querySelectorAll(".card-quick[aria-expanded='true'], .card-more[aria-expanded='true']").forEach(button => {
+    document.querySelectorAll(".card-quick[aria-expanded='true'], .row-quick[aria-expanded='true'], .card-more[aria-expanded='true']").forEach(button => {
         button.setAttribute("aria-expanded", "false");
     });
     if (!on || !quickCard) return;
-    const more = quickCard.querySelector(".card-quick, .card-more");
+    const more = quickCard.querySelector(".card-quick, .row-quick, .card-more");
     if (more) more.setAttribute("aria-expanded", "true");
 }
 
@@ -6991,7 +6992,7 @@ function closeQuickView(fromHistory) {
     const panel = document.getElementById("quickView");
     const returnFocus = quickTrigger
         || (quickPinned && panel && panel.contains(document.activeElement)
-            && quickCard && quickCard.querySelector(".card-quick, .card-more"));
+            && quickCard && quickCard.querySelector(".card-quick, .row-quick, .card-more"));
     if (panel) {
         panel.hidden = true;
         panel.classList.remove("is-sheet");
@@ -7105,7 +7106,7 @@ function openQuickView(card, pinned, forceSheet) {
     if (dialog) dialog.setAttribute("aria-modal", "true");
     if (pinned) {
         const from = document.activeElement;
-        const button = card.querySelector && card.querySelector(".card-quick");
+        const button = card.querySelector && card.querySelector(".card-quick, .row-quick");
         quickTrigger = (from && card.contains && card.contains(from)) ? from : (button || from);
     }
     fillQuickView(card);
@@ -7158,7 +7159,7 @@ function wireQuickView() {
     });
     document.addEventListener("click", event => {
         if (!isQuickOpen()) return;
-        if (event.target.closest("#quickView, .card-more, .card-quick, .card-alert, .group-quick, .group-chart, .price-btn, #alertsRoot, #navAlerts")) return;
+        if (event.target.closest("#quickView, .card-more, .card-quick, .row-quick, .card-alert, .group-quick, .group-chart, .price-btn, #alertsRoot, #navAlerts")) return;
         closeQuickView();
     });
     document.addEventListener("keydown", trapQuickFocus);
@@ -7223,6 +7224,16 @@ function wireDealEvents() {
             if (!card) return;
             if (isQuickOpen() && quickCard === card && quickPinned) closeQuickView();
             else openQuickView(card, true);
+            return;
+        }
+        const rowQuick = event.target.closest(".row-quick");
+        if (rowQuick) {
+            event.preventDefault();
+            event.stopPropagation();
+            const row = rowQuick.closest(".deal-row");
+            if (!row) return;
+            if (isQuickOpen() && quickCard === row && quickPinned) closeQuickView();
+            else openQuickView(row, true);
             return;
         }
         const more = event.target.closest(".card-more");
@@ -7300,6 +7311,16 @@ function wireDealEvents() {
             if (!card) return;
             if (isQuickOpen() && quickCard === card && quickPinned) closeQuickView();
             else openQuickView(card, true);
+            return;
+        }
+        const rowQuick = event.target.closest && event.target.closest(".row-quick");
+        if (rowQuick) {
+            event.preventDefault();
+            event.stopPropagation();
+            const row = rowQuick.closest(".deal-row");
+            if (!row) return;
+            if (isQuickOpen() && quickCard === row && quickPinned) closeQuickView();
+            else openQuickView(row, true);
             return;
         }
         const row = event.target.closest(".deal-row");
@@ -10148,7 +10169,7 @@ function appendQuickAlert(parent, card) {
         const draft = alertDraftFromDataset(dataset);
         draft.image = alertsProductImage(card);
         const returnFocus = card && typeof card.querySelector === "function"
-            ? card.querySelector(".card-alert, .card-quick, .card-more")
+            ? card.querySelector(".card-alert, .card-quick, .row-quick, .card-more")
             : button;
         if (typeof closeQuickView === "function") closeQuickView();
         openAlerts({ draft: draft, returnFocus: returnFocus });

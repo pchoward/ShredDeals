@@ -298,6 +298,15 @@ async function main(){
      }
      assert.equal(await frame.locator('#searchInput').getAttribute('aria-expanded'),'false');
      await card.hover();const dataset=await card.evaluate(n=>({...n.dataset}));
+     if(width>640){
+      const desktopQuick=await card.evaluate(node=>{
+       const q=node.querySelector('.card-quick'), s=node.querySelector('.store-mark');
+       const qr=q.getBoundingClientRect(), sr=s.getBoundingClientRect();
+       return {opacity:getComputedStyle(q).opacity, overlapsStore:!(qr.right<=sr.left||qr.left>=sr.right||qr.bottom<=sr.top||qr.top>=sr.bottom)};
+      });
+      assert.equal(desktopQuick.opacity,'1','Quick view button shows on desktop card hover');
+      assert.equal(desktopQuick.overlapsStore,false,'desktop Quick view button does not overlap store label');
+     }
      const current=await card.locator('.now-price').textContent();
      assert.equal(Number(current.replace(/[^0-9.]/g,'')),Number(dataset.price));
      if(sport==='skate'&&Number(dataset.original)>0){
@@ -309,10 +318,22 @@ async function main(){
      await card.locator('.card-quick').click();await frame.waitForSelector('#quickView:not([hidden])');
      assert((await frame.locator('#quickView').textContent()).includes(dataset.name));
      assert((await frame.locator('#quickView .quick-price').textContent()).includes(Number(dataset.price).toFixed(2)));
+     if(width>640){
+      const clear=await frame.locator('#quickView').evaluate(p=>{
+       const t=p.querySelector('.quick-title').getBoundingClientRect();
+       const c=p.querySelector('.quick-close').getBoundingClientRect();
+       return c.left>=t.right-1;
+      });
+      assert(clear,'Quick view close button stays clear of product title');
+     }
      const links=await frame.locator('#quickView a').evaluateAll(ns=>ns.filter(n=>n.href.startsWith('http')).map(n=>({href:n.href,target:n.target})));
      assert(links.some(l=>l.href===dataset.url&&l.target==='_blank'));
      assert(await frame.locator('#quickView .history-chart').count()>0||/No tracked|one tracked/i.test(await frame.locator('#quickView').textContent()));
      await page.goBack();await frame.waitForSelector('#quickView[hidden]',{state:'attached'});
+     if(width>640){
+      await card.locator('.card-quick').focus();
+      assert.equal(await card.locator('.card-quick').evaluate(n=>getComputedStyle(n).opacity),'1','Quick view button shows on keyboard focus');
+     }
      await card.locator('.star').click();assert.equal(await card.locator('.star').getAttribute('aria-pressed'),'true');await card.locator('.star').click();
      if(sport==='skate'&&width<=640){
       const alerts=frame.locator('#alertsRoot');
@@ -339,6 +360,18 @@ async function main(){
       assert(await frame.locator('.table-wrap').isVisible());
       assert(await frame.locator('#mainTable tbody td').count()>0);
       assert.equal(await frame.locator('#tableRows').count(),0);
+      const row=frame.locator('#mainTable tbody tr.deal-row:not(.filtered-out)').first();
+      const rowQuick=row.locator('.row-quick');
+      await rowQuick.waitFor({state:'visible'});
+      const rowName=await row.getAttribute('data-name');
+      assert.equal(await row.locator('.product-link').getAttribute('target'),'_blank');
+      await rowQuick.click();
+      await frame.waitForSelector('#quickView:not([hidden])');
+      assert.equal(await rowQuick.getAttribute('aria-expanded'),'true');
+      assert((await frame.locator('#quickView').textContent()).includes(rowName));
+      await page.keyboard.press('Escape');
+      await frame.waitForSelector('#quickView[hidden]',{state:'attached'});
+      assert.equal(await rowQuick.getAttribute('aria-expanded'),'false');
       await frame.locator('#layoutCards').click();
       assert(await frame.locator('#cardGrid .deal-card:not(.filtered-out)').first().isVisible());
      }

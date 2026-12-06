@@ -37,10 +37,14 @@ class QuickViewTests(unittest.TestCase):
         self.assertIn(".card-store-link", css)
         self.assertIn("opacity: 1", mobile[mobile.index("Small Quick view control"):])
         script = Path(__file__).with_name("page.js").read_text(encoding="utf-8")
+        self.assertIn(".deal-row .row-quick", css)
         handler = script[script.index('closest(".card-quick")'):script.index('closest(".card-quick")') + 420]
         self.assertIn("openQuickView(card, true)", handler)
+        row_handler = script[script.index('closest(".row-quick")'):script.index('closest(".row-quick")') + 420]
+        self.assertIn("openQuickView(row, true)", row_handler)
         closer = script[script.index("function wireQuickView("):script.index("function placeScoreFloat(")]
         self.assertIn(".card-quick", closer)
+        self.assertIn(".row-quick", closer)
         product = mobile[mobile.index("#quickView .quick-product"):]
         self.assertIn("grid-template-columns: minmax(0, 1fr)", product)
         self.assertIn("min-height: 180px", mobile)
