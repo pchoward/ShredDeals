@@ -34,7 +34,7 @@ class ToolbarBaselineTests(unittest.TestCase):
         self.assertLess(tool.find('class="search-box tool-search"'), tool.find('class="tool-deals"'))
         self.assertLess(tool.find('class="tool-deals"'), tool.find('id="sortSelect"'))
         self.assertLess(tool.find('id="sortSelect"'), tool.find('class="tool-display"'))
-        self.assertIn(">vs previous scrape<", tool)
+        self.assertIn(">Since last update<", tool)
         self.assertIn('data-baseline="previous-scrape"', tool)
         # % off is the default and first; the old default has a plain name.
         self.assertIn('<select id="sortSelect"><option value="discount" selected>% off</option>', tool)
@@ -135,7 +135,7 @@ if (nodes.btnNew.textContent !== "New 4") throw new Error(nodes.btnNew.textConte
 if (nodes.btnDrop.textContent !== "Price drops 2") throw new Error(nodes.btnDrop.textContent);
 if (nodes.btnLow.textContent !== "Hit lowest 1") throw new Error(nodes.btnLow.textContent);
 if (nodes.btnGone.textContent !== "Disappeared 3") throw new Error(nodes.btnGone.textContent);
-if (nodes.changePrefix.textContent !== "vs previous scrape") throw new Error(nodes.changePrefix.textContent);
+if (nodes.changePrefix.textContent !== "Since last update") throw new Error(nodes.changePrefix.textContent);
 
 const entries = [
   { key: "brand", label: "Baker" },

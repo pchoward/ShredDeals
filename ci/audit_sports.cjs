@@ -113,10 +113,30 @@ async function main(){
      }
      const stores=await frame.evaluate(()=>({
       options:[...document.querySelectorAll('#storeSelect option')].map(n=>n.value).sort(),
-      inline:[...document.querySelectorAll('#storeFilters .quick-row > button[data-store]')].map(n=>n.dataset.store).sort()
+      strip:[...document.querySelectorAll('#storeFilters button[data-store]')].map(n=>n.dataset.store).sort(),
+      sidebar:[...document.querySelectorAll('#storeList button[data-store]')].map(n=>n.dataset.store).sort(),
+      inlineTops:[...document.querySelectorAll('#storeFilters .quick-row > button[data-store]')].filter(n=>n.getClientRects().length).map(n=>Math.round(n.getBoundingClientRect().top)),
+      moreVisible:!document.getElementById('moreStores')?.hidden,
+      moreText:document.querySelector('#moreStores .more-toggle')?.textContent?.trim()||'',
+      moreCount:[...document.querySelectorAll('#moreStoresList button[data-store]')].filter(n=>!n.hidden).length,
+      prefix:document.getElementById('changePrefix')?.textContent?.trim()||'',
+      scan:document.querySelector('#stickyBar .scan-wrap')?.textContent?.trim()||'',
      }));
-     // An ineligible zero-count store can retain a hidden chip but have no select option.
-     assert.deepEqual(stores.inline.filter(store=>stores.options.includes(store)),stores.options,'eligible stores must be inline by default on every sport');
+     // Every eligible store stays reachable in the strip (inline or +N more) and fully visible in the sidebar.
+     assert.deepEqual(stores.strip.filter(store=>stores.options.includes(store)),stores.options,'eligible stores remain in the store strip');
+     assert.deepEqual(stores.sidebar.filter(store=>stores.options.includes(store)),stores.options,'sidebar store list stays complete');
+     assert.equal(stores.prefix,'Since last update');
+     assert.match(stores.scan,/^Updated /);
+     if(width>=1280){
+      assert(stores.inlineTops.length>0&&stores.inlineTops.every(t=>Math.abs(t-stores.inlineTops[0])<=2),'desktop store strip stays on one row');
+      if(stores.moreVisible){
+       assert.equal(stores.moreText,'+'+stores.moreCount+' more');
+       await frame.locator('#moreStores .more-toggle').click();
+       await frame.locator('#moreStoresList').waitFor({state:'visible'});
+       await page.keyboard.press('Escape');
+       await frame.locator('#moreStoresList').waitFor({state:'hidden'});
+      }
+     }
      const buttons=await page.locator('.catalog-sections button').evaluateAll(ns=>ns.map(n=>{const r=n.getBoundingClientRect();return {x:r.left,right:r.right,y:r.top,bottom:r.bottom}}));
      assert(buttons.every(r=>r.x>=0&&r.right<=width+1));
      assert(buttons.every((r,i)=>buttons.slice(i+1).every(b=>r.right<=b.x+1||r.bottom<=b.y+1||b.right<=r.x+1||b.bottom<=r.y+1)));
