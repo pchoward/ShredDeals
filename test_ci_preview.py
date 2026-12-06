@@ -49,7 +49,12 @@ class PreviewBuildTests(unittest.TestCase):
                 }],
             }]}))
             files = build_preview.build(directory, "PR #1 test", data_root=data_root)
-            self.assertEqual(files, [".well-known", "_headers", "history.json", "index.html", "navigation", "sale_items_chart.html"])
+            self.assertEqual(files, [
+                ".well-known", "404.html", "_headers", "about", "affiliate-disclosure",
+                "contact", "guides", "history.json", "how-it-works", "index.html",
+                "navigation", "privacy", "publisher.css", "robots.txt",
+                "sale_items_chart.html", "sitemap.xml", "terms",
+            ])
             home = (Path(directory) / "index.html").read_text(encoding="utf-8")
             self.assertIn("ShredDeals", home)
             self.assertNotIn("http-equiv=\"refresh\"", home)
@@ -94,6 +99,7 @@ class ArtifactCheckTests(unittest.TestCase):
             "a fake PNG": dict(shots={"desktop-home.png": b"<svg onload=x>"}),
             "an unexpected screenshot name": dict(shots={"evil.png": PNG}),
             "an extra site file": dict(site=("index.html", "evil.js")),
+            "an unexpected script in a publisher folder": dict(site=("about/evil.js",)),
             "an unapproved hidden file": dict(site=(".well-known/private.key",)),
             "test fixtures in the published site": dict(site=("audit-fixtures/manifest.json",)),
             "an extra navigation file": dict(site=("navigation/evil.js",)),

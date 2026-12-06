@@ -124,6 +124,17 @@ def build(out_dir, label="", data_root=None):
     catalogs = build_sport_pages(out, label, data_root)
     from previews.publish import publish
     publish(out, catalogs=catalogs, search_misses=False)
+    for slug in ("about", "how-it-works", "guides", "contact", "privacy", "terms", "affiliate-disclosure"):
+        source = ROOT / slug / "index.html"
+        if source.is_file():
+            target = out / slug / "index.html"
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(mark_preview(source.read_text(encoding="utf-8"), label), encoding="utf-8")
+    if (ROOT / "404.html").is_file():
+        (out / "404.html").write_text(mark_preview((ROOT / "404.html").read_text(encoding="utf-8"), label), encoding="utf-8")
+    for asset in ("publisher.css", "robots.txt", "sitemap.xml"):
+        if (ROOT / asset).is_file():
+            shutil.copyfile(ROOT / asset, out / asset)
     homepage = out / "index.html"
     homepage.write_text(mark_preview(homepage.read_text(encoding="utf-8"), label), encoding="utf-8")
     (out / "_headers").write_text("/*\n  X-Robots-Tag: noindex, nofollow\n", encoding="utf-8")

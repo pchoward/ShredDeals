@@ -47,7 +47,7 @@ def asset_version(name):
     return hashlib.sha256((HERE/name).read_bytes()).hexdigest()[:12]
 
 
-def render_shell(config, asset_prefix=''):
+def render_shell(config, asset_prefix='', *, publisher_pages=True):
     config = dict(config, bridgeVersion=asset_version('skate-bridge.js'))
     template = (HERE/'shell.html').read_text()
     template = template.replace('href="navigation.css"', f'href="{asset_prefix}navigation.css?v={asset_version("navigation.css")}"')
@@ -68,9 +68,25 @@ def render_shell(config, asset_prefix=''):
     )).replace('__NOSCRIPT_LINKS__', ' · '.join(sport_link(*link, current) for link in links))
     if production:
         template = template.replace('<span class="preview-badge">Development prototype</span>', '')
+        if publisher_pages:
+            template = template.replace(
+                '<!-- publisher-navigation -->',
+                '<footer><nav class="publisher-links" aria-label="About ShredDeals">'
+                '<a href="/about/">About</a><a href="/how-it-works/">How it works</a>'
+                '<a href="/guides/">Guides</a><a href="/contact/">Contact</a>'
+                '<a href="/privacy/">Privacy</a><a href="/terms/">Terms</a>'
+                '<a href="/affiliate-disclosure/">Affiliate disclosure</a></nav></footer>',
+            )
+    template = template.replace('<!-- publisher-navigation -->', '')
     template = template.replace('__TAGLINE__', f'<h1 class="site-tagline">{escape(TAGLINE)}</h1>' if production
                                 else '<h1 class="sr-only">ShredDeals</h1>')
-    template = template.replace('__METADATA__', metadata() if production else '<title>ShredDeals development preview</title>')
+    home_metadata = (
+        metadata() + '\n'
+        '<link rel="canonical" href="https://shreddeals.com/">\n'
+        '<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite",'
+        '"name":"ShredDeals","url":"https://shreddeals.com/"}</script>'
+    )
+    template = template.replace('__METADATA__', home_metadata if production else '<title>ShredDeals development preview</title>')
     payload = json.dumps(config).replace('<', '\\u003c')
     return template.replace('__CONFIG__', payload)
 
