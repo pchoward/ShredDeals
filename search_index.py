@@ -46,7 +46,8 @@ class _Rows(HTMLParser):
         attrs = dict(attrs)
         if tag == "script" and attrs.get("id") == "technicalCatalog":
             self._catalog = True
-        if "deal-row" not in (attrs.get("class") or "").split():
+        # Gone deals are kept in the catalog markup for the Disappeared tab.
+        if attrs.get("data-removed") == "1" or "deal-row" not in (attrs.get("class") or "").split():
             return
         row = {}
         for name, value in attrs.items():
