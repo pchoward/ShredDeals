@@ -7059,6 +7059,11 @@ function fitCardPhotos() {
     }
 }
 
+function shellSearchApp() {
+    try { return window.shredBridgeInstalled ? window.parent.shredApp : null; }
+    catch (_) { return null; }
+}
+
 function init() {
     restoreFilterSections();
     syncTypeSections(false);
@@ -7084,7 +7089,7 @@ function init() {
     if (typeof mountSearchMisses !== "undefined") mountSearchMisses(window, search, {
         apiBase: window.SKATEDEALS_ALERTS?.apiBase || window.SHRED_SEARCH_MISS_API_BASE,
         sport: typeof SPORT_SETTINGS === "undefined" ? "skate" : SPORT_SETTINGS.id,
-        isMiss(query) {
+        async isMiss(query) {
             if (navMode !== "deals" || (window.frameElement && window.frameElement.hidden)) return false;
             // Run the typed query against the catalog without sidebar selections.
             const typed = typedSearch(query)?.parsed.filters || {};
@@ -7096,9 +7101,16 @@ function init() {
                 discountMin: typed.discountMin ?? null, discountMax: null, scoreMin: null, scoreMax: null,
                 watching: false, highlights: false, cardNew: false, cardDrop: false, cardLow: false
             };
-            return !dealRows().some(row => (!typed.parts || typed.parts.includes(row.dataset.part)) &&
+            const localMatch = dealRows().some(row => (!typed.parts || typed.parts.includes(row.dataset.part)) &&
                 (!typed.stores || typed.stores.includes(row.dataset.store)) &&
                 rowMatchesNow(row, { ...defaults, part: row.dataset.part }));
+            if (localMatch) return false;
+            const crossSport = shellSearchApp()?.crossSport;
+            if (!crossSport) return true;
+            const sport = typeof SPORT_SETTINGS === "undefined" ? "skate" : SPORT_SETTINGS.id;
+            const groups = await crossSport.matches(query, sport);
+            return groups.every(group => group.available && !group.matches.length) &&
+                navMode === "deals" && !window.frameElement?.hidden;
         }
     });
     ["priceMin", "priceMax", "discountMin", "discountMax", "scoreMin", "scoreMax"].forEach(id => {

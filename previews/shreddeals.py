@@ -51,6 +51,10 @@ def render_shell(config, asset_prefix=''):
     config = dict(config, bridgeVersion=asset_version('skate-bridge.js'))
     template = (HERE/'shell.html').read_text()
     template = template.replace('href="navigation.css"', f'href="{asset_prefix}navigation.css?v={asset_version("navigation.css")}"')
+    if config.get('searchEngine'):
+        template = template.replace('<script src="navigation.js', '<script src="' +
+                                    escape(config['searchEngine'], quote=True) +
+                                    '" defer></script><script src="navigation.js')
     template = template.replace('src="navigation.js"', f'src="{asset_prefix}navigation.js?v={asset_version("navigation.js")}"')
     production = config.get('production')
     links = [

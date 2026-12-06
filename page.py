@@ -2953,6 +2953,7 @@ def render_page(data, changes, price_history=None, failed_keys=None, generated_a
         "</span></p>"
         '<nav class="crumbs" id="breadcrumbs" aria-label="Breadcrumb" hidden><ol></ol></nav>'
         f'<p class="result-count"><span id="statusCounts">{len(records)} deals</span></p>'
+        '<p id="otherSportMatches" class="search-other" aria-live="polite" hidden></p>'
         "</div>"
         f"{sort_select}"
         '<div class="tool-display">'

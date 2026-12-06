@@ -52,6 +52,76 @@ async function checkSearchMisses(browser, base) {
     } finally { await page.close(); }
 }
 
+async function checkCrossSport(browser, base) {
+    const page = await browser.newPage({viewport:{width:390,height:844}});
+    const requests = {}, misses = [];
+    const row = (id, name, part, data = {}) => ({id,name,part,store:'Shop',price:'20',discount:'50',...data});
+    const indexes = {
+        mtb:{aliases:{categories:{Protection:['goggles'],Skis:['skis']}},fields:[
+            {key:'length',param:'ski_length',label:'Length',words:['length','cm'],categories:['Skis'],
+                values:[{value:'170–179 cm',min:170,max:179,unit:'cm'}]}
+        ],rows:[
+            row('1','Odyssey Bluebird Chain','Drivetrain'),
+            row('2','Race Goggles','Protection'),
+            row('3','Knee Pads','Protection'),
+            row('4','All Mountain Skis','Skis',{values:'ski_length=170–179 cm'}),
+            row('5','Race Skis','Skis',{values:'ski_length=180–189 cm'})
+        ]},
+        skate:{aliases:{categories:{Trucks:['trucks']}},rows:[
+            row('1','Independent Stage 11 Truck','Trucks',{truckNatives:'independent:159'}),
+            row('2','Independent Stage 11 Truck','Trucks',{truckNatives:'independent:149'})
+        ]}
+    };
+    await page.addInitScript(origin => { window.SHRED_SEARCH_MISS_API_BASE = origin; }, base);
+    await page.route('**/*', route => new URL(route.request().url()).origin === base ? route.continue() : route.abort());
+    await page.route('**/v1/search-miss', route => {
+        misses.push(route.request().postDataJSON());
+        return route.fulfill({status:202});
+    });
+    await page.route('**/navigation/search-*.json*', route => {
+        const sport = new URL(route.request().url()).pathname.match(/search-(.+)\.json$/)[1];
+        requests[sport] = (requests[sport] || 0) + 1;
+        return route.fulfill({json:indexes[sport] || {aliases:{},rows:[]}});
+    });
+    try {
+        await page.goto(base + '/?sport=bmx');
+        const header = page.locator('#shellSearch');
+        const summary = page.frameLocator('#skateFrame').locator('#otherSportMatches');
+        await header.waitFor();
+        assert.deepEqual(requests, {}, 'no compact indexes on initial load');
+        for (const [query,label,sport] of [
+            ['bluebird','1 in MTB','mtb'],['blubird','1 in MTB','mtb'],
+            ['indy 159','1 in Skate','skate'],['goggles','1 in MTB','mtb'],['177 skis','1 in MTB','mtb']
+        ]) {
+            await header.fill(query);
+            const link = summary.getByRole('link',{name:label,exact:true});
+            await page.waitForFunction(({query,sport}) =>
+                [...document.getElementById('skateFrame').contentDocument.querySelectorAll('#otherSportMatches a')]
+                    .some(link => new URL(link.href).searchParams.get('q') === query &&
+                        new URL(link.href).searchParams.get('sport') === sport), {query,sport});
+            const url = new URL(await link.getAttribute('href'));
+            assert.deepEqual(Object.fromEntries(url.searchParams), {sport,q:query});
+            assert(await summary.evaluate(node => node.getBoundingClientRect().height < 25 &&
+                node.ownerDocument.documentElement.scrollWidth <= 390));
+        }
+        await header.press('Enter');
+        const count = page.waitForResponse('**/v1/search-miss');
+        await header.fill('zzzz-cross-sport-empty');
+        await summary.waitFor({state:'hidden'});
+        await header.press('Enter');
+        await count;
+        assert.deepEqual(misses,[{sport:'bmx',query:'zzzz-cross-sport-empty'}]);
+        assert.equal(requests.mtb,1);
+        assert.equal(requests.skate,1);
+        await page.locator('#sport-top').click();
+        await header.fill('bluebird');
+        await page.locator('#topSearchMatches').getByRole('link',{name:'1 in MTB'}).waitFor();
+        await header.press('Enter');
+        await page.waitForURL(url => url.searchParams.get('sport') === 'top' && url.searchParams.get('q') === 'bluebird');
+        assert.equal(requests.mtb,1);
+    } finally { await page.close(); }
+}
+
 async function main() {
     const [site, output] = process.argv.slice(2);
     fs.mkdirSync(output, {recursive:true});
@@ -60,6 +130,7 @@ async function main() {
     const results = [];
     try {
         await checkSearchMisses(browser, base);
+        await checkCrossSport(browser, base);
         for (const width of [1440, 390]) {
             const page = await browser.newPage({viewport:{width,height:1000}});
             const errors = [];

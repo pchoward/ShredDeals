@@ -375,6 +375,32 @@
         else empty.prepend(block);
     }
 
+    let countedQuery = null;
+    let otherGroups = null;
+    function paintOtherSports() {
+        const app = shellSearchApp();
+        const node = document.getElementById("otherSportMatches");
+        if (!app?.crossSport || !node) return;
+        const query = navMode === "deals" ? input.value.trim() : "";
+        const sport = typeof SPORT_SETTINGS === "undefined" ? "skate" : SPORT_SETTINGS.id;
+        function paint() {
+            app.paintSearchCounts(node, otherGroups, query, sport, visibleDealCount());
+        }
+        if (countedQuery === query) {
+            if (otherGroups) paint();
+            return;
+        }
+        countedQuery = query;
+        otherGroups = null;
+        node.hidden = true;
+        if (!query) return;
+        app.crossSport.matches(query, sport).then(groups => {
+            if (countedQuery !== query || input.value.trim() !== query) return;
+            otherGroups = groups;
+            paint();
+        });
+    }
+
     // page.js calls this after every filter pass.
     window.afterSearchFilters = function () {
         if (!input) return;
@@ -383,6 +409,7 @@
         paintChips();
         highlightCards();
         paintRescue();
+        paintOtherSports();
     };
 
     function init() {

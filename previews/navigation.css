@@ -281,3 +281,6 @@ main { flex:1; min-height:0; overflow:auto; }
  #topDeals { padding:8px; }
  #topDealGrid { grid-template-columns:repeat(2,minmax(0,1fr)); }
 }
+
+#topSearchMatches { font-size: 0.875rem; }
+#topSearchMatches a { white-space: nowrap; }

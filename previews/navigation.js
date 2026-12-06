@@ -209,6 +209,11 @@
         const doc = win.document;
         const sportTabs = doc.getElementById("sportTabs");
         const showTopDeals = mountTopDeals(win, config);
+        const crossSport = win.ShredCrossSport && config.searchIndexes ?
+            win.ShredCrossSport.create(win.fetch.bind(win), config.searchIndexes, win.SkateSearch) : null;
+        const searchLabels = Object.fromEntries(config.sports.map(sport => [sport.id, sport.label]));
+        const paintSearchCounts = (node, groups, query, sport, localCount) =>
+            win.ShredCrossSport.paintCounts(node, groups, query, sport, localCount, searchLabels, win.location.href);
         const frame = doc.getElementById("skateFrame");
         const viewport = doc.getElementById("catalogViewport");
         const loadingStatus = doc.getElementById("catalogLoading");
@@ -380,14 +385,45 @@
         function syncSearch(url) {
             const current = state(url, config);
             const params = new URL(url).searchParams;
-            shellSearch.value = hasCatalog(current.sport) ? params.get(current.scope ? 'ex_query' : 'q') || '' : '';
-            shellSearch.disabled = !hasCatalog(current.sport) || frame.hasAttribute("data-loading");
+            shellSearch.value = (hasCatalog(current.sport) || (crossSport && current.sport.id === "top")) ? params.get(current.scope ? 'ex_query' : 'q') || '' : '';
+            shellSearch.disabled = !(hasCatalog(current.sport) || (crossSport && current.sport.id === "top")) || frame.hasAttribute("data-loading");
+        }
+        const topMatches = doc.getElementById("topSearchMatches");
+        let topTimer;
+        function onTop() { return state(win.location.href, config).sport.id === "top"; }
+        function searchTop(delay) {
+            win.clearTimeout(topTimer);
+            topMatches.hidden = true;
+            const query = shellSearch.value.trim();
+            if (!crossSport || !onTop() || !query) return;
+            topTimer = win.setTimeout(async () => {
+                const groups = await crossSport.matches(query);
+                if (onTop() && shellSearch.value.trim() === query)
+                    paintSearchCounts(topMatches, groups, query, "top", 0);
+            }, delay);
+        }
+        function submitTopSearch() {
+            const url = new URL(win.location.href);
+            const query = shellSearch.value.trim();
+            if (query) url.searchParams.set("q", query);
+            else url.searchParams.delete("q");
+            if (url.href !== win.location.href) win.history.pushState(win.history.state, "", url);
+            searchTop(0);
         }
         function sendSearch() {
+            if (onTop()) { searchTop(250); return; }
             if (frame.hidden || !frame.contentWindow) return;
             frame.contentWindow.postMessage({ type:"shreddeals:search-query", query:shellSearch.value }, win.location.origin);
         }
         shellSearch.addEventListener("input", sendSearch);
+        if (crossSport && win.mountSearchMisses) win.mountSearchMisses(win, shellSearch, {
+            apiBase: config.searchMissApiBase, sport: "top",
+            async isMiss(query) {
+                if (!onTop()) return false;
+                const groups = await crossSport.matches(query);
+                return onTop() && groups.every(group => group.available && !group.matches.length);
+            }
+        });
         function searchEvent(type, extra={}) {
             if (!frame.hidden) frame.contentWindow.postMessage({type,...extra},win.location.origin);
         }
@@ -399,6 +435,10 @@
         });
         shellSearch.addEventListener('keydown', event => {
             if (!['ArrowDown','ArrowUp','Enter','Escape'].includes(event.key)) return;
+            if (onTop()) {
+                if (event.key === "Enter") { event.preventDefault(); submitTopSearch(); }
+                return;
+            }
             event.preventDefault(); searchEvent('shreddeals:search-key',{key:event.key});
         });
         doc.addEventListener("keydown", event => {
@@ -703,7 +743,7 @@
             frame.inert = loading;
             frame.setAttribute("aria-hidden", String(frame.hidden || loading));
             frame.tabIndex = frame.hidden || loading ? -1 : 0;
-            shellSearch.disabled = frame.hidden || loading;
+            shellSearch.disabled = loading || (frame.hidden && !(crossSport && onTop()));
         }
         function catalogReady(child, catalogDocument) {
             // Navigations reuse the iframe's WindowProxy. Only the active
@@ -759,6 +799,7 @@
             if (!config.production) doc.title = config.brand.name + " · " + current.sport.label + " preview";
             const top = current.sport.id === 'top';
             showTopDeals(top);
+            searchTop(0);
             const skate = hasCatalog(current.sport);
             if (viewport) viewport.hidden = !skate;
             frame.hidden = !skate;
@@ -846,7 +887,7 @@
         });
         brand.addEventListener("click", () => choose("skate", "sport"));
         render();
-        return { render, choose, chooseView, state: () => state(win.location.href, config), closeCategories, registerCategories, catalogReady, openPhoneFilters, closePhoneFilters, bridgeVersion: config.bridgeVersion };
+        return { render, choose, chooseView, state: () => state(win.location.href, config), closeCategories, registerCategories, catalogReady, openPhoneFilters, closePhoneFilters, crossSport, paintSearchCounts, searchLabels, bridgeVersion: config.bridgeVersion };
     }
     return { state, navigate, categoryURL, baseCategoryCounts, skateURL, catalogURL, mergeSkateURL, nextIndex, mount };
 });

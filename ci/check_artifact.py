@@ -21,7 +21,7 @@ from pathlib import Path
 SHOT = re.compile(r"^(desktop|mobile)-(home|search|quickview|shell|sport(?:-[a-z]+)?)\.png$")
 SITE_FILES = {"index.html", "sale_items_chart.html", "history.json", "_headers",
               "discover/view.js", "discover/mtb-dirt-jump/index.html",
-              "navigation/navigation.js", "navigation/navigation.css", "navigation/skate-bridge.js"}
+              "navigation/navigation.js", "navigation/navigation.css", "navigation/skate-bridge.js", "navigation/search.js"}
 SPORT_FILES = {f"{sport}/{name}" for sport in ('bmx', 'ski', 'mtb', 'snowboard')
                for name in ('sale_items_chart.html', 'history.json')}
 SITE_FILES |= SPORT_FILES

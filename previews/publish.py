@@ -109,6 +109,16 @@ def publish(output=SOURCE, catalogs=None):
             page = output / sport['catalog']
             pages[sport['id']] = str(page if page.is_file() else SOURCE / sport['catalog'])
     config['searchIndexes'] = search_index.publish(output, pages)
+    engine = assets / 'search.js'
+    if engine.is_symlink():
+        raise ValueError('Public assets must not be symlinks')
+    engine.write_text('\n'.join((SOURCE / name).read_text() for name in (
+        'truck-fit.js', 'search/vendor/minisearch.js', 'search/search.js', 'search/cross-sport.js', 'search/search-miss.js'
+    )))
+    from page import ALERTS_UI_CONFIG
+    if ALERTS_UI_CONFIG.get('apiBase'):
+        config['searchMissApiBase'] = ALERTS_UI_CONFIG['apiBase']
+    config['searchEngine'] = 'navigation/search.js?v=' + hashlib.sha256(engine.read_bytes()).hexdigest()[:12]
     config['searchCards'] = search_index.publish_cards(output, pages)  # the search preview's photos
     # Top deals across every sport (owner, 2026-12-05), for the tab after BMX.
     import top_deals
