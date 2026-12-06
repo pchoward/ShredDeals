@@ -109,7 +109,7 @@
                 }
                 if(clear.parentNode!==clearHome)clearHome.appendChild(clear);
                 close.textContent='×';more.hidden=true;show.disabled=false;show.textContent='Show results';hint.hidden=true;
-                if(filters.parentNode!==filterHome.parent)filterHome.parent.insertBefore(filters,filterHome.next?.parentNode===filterHome.parent?filterHome.next:null);
+                if(!doc.documentElement.classList.contains('shred-embedded')&&filters.parentNode!==filterHome.parent)filterHome.parent.insertBefore(filters,filterHome.next?.parentNode===filterHome.parent?filterHome.next:null);
                 titleState.forEach((title,link)=>{if(title===null)link.removeAttribute('title');else link.setAttribute('title',title);});titleState.clear();
             }
             rankBrands();

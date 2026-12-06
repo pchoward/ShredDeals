@@ -208,14 +208,14 @@ class ReportExtraTests(unittest.TestCase):
             part.split("</article>", 1)[0]
             for part in html.split('<article class="deal-card')[1:]
         ]
-        card = next(part for part in cards if "Independent Black Crossbolts" in part)
-        self.assertIn('class="discount card-off none"', card)
-        self.assertIn("No list price", card)
-        self.assertNotIn(">N/A<", card)
-        self.assertNotIn("card-off low", card)
         deck_card = next(part for part in cards if "Disney x HUF" in part)
         self.assertIn("card-off high", deck_card)
         self.assertNotIn("No list price", deck_card)
+        cat = json.loads(html.split('<script type="application/json" id="catalogJson">', 1)[1].split("</script>", 1)[0])
+        bolts = next(v for v in cat["items"].values() if "Independent Black Crossbolts" in v["name"])
+        self.assertNotIn("original", bolts)
+        self.assertNotIn("discount", bolts)
+        self.assertIn("No list price", html)
 
     def test_nav_scan_label_and_brand_case_merge(self):
         low = _deck("50.00", "https://example.com/low", "Tactics", "5boro Lucky Candle Brooklyn 8.25 Skateboard Deck")
@@ -243,9 +243,11 @@ class ReportExtraTests(unittest.TestCase):
         self.assertNotIn('data-brand="5boro"', html)
         self.assertNotIn('value="5boro"', html)
         self.assertIn('data-brand="5Boro"', html)
-        # Two filter rows, two cards, and one brand facet button.
-        self.assertEqual(html.count('data-brand="5Boro"'), 5)
+        # Two SSR cards and one brand facet button (table rows hydrate from catalogJson).
+        self.assertEqual(html.count('data-brand="5Boro"'), 3)
         self.assertEqual(html.count('value="5Boro"'), 1)
+        cat = json.loads(html.split('<script type="application/json" id="catalogJson">', 1)[1].split("</script>", 1)[0])
+        self.assertEqual([v["brand"] for v in cat["items"].values()], ["5Boro", "5Boro"])
         self.assertIn("const HISTORY_COLOR", html)
         self.assertIn("function brandSame(", html)
 
@@ -438,17 +440,12 @@ class ReportExtraTests(unittest.TestCase):
         self.assertNotIn("New low", card)
         self.assertNotIn("pill-lowest", card)
         self.assertNotIn("pill-hot", card)
-        flat = next(
-            part for part in html.split('<article class="deal-card')[1:] if "example.com/bones" in part
-        ).split("</article>", 1)[0]
-        self.assertNotIn("Price unchanged since Oct 2", flat)
-        self.assertIn("Now $30.00", flat)
-        self.assertNotIn("At lowest tracked price", flat)
-        self.assertNotIn("Verified low", flat)
-        self.assertNotIn("New low", flat)
-        self.assertIn('class="avg-price" data-symbol="$" hidden', flat)
-        flat_spark = flat.split('class="spark-hit', 1)[1].split("</button>", 1)[0]
-        self.assertNotIn("<svg", flat_spark)
+        cat = json.loads(html.split('<script type="application/json" id="catalogJson">', 1)[1].split("</script>", 1)[0])
+        flat_item = next(v for v in cat["items"].values() if "example.com/bones" in v["url"])
+        self.assertEqual(flat_item["price"], 30.0)
+        self.assertNotIn("avg", flat_item)
+        self.assertNotIn("hitlow", flat_item)
+        self.assertNotIn("lowest", flat_item)
         self.assertIn("flat ? 12 : 30", html)
         self.assertNotIn('id="categoryStrip"', html)
         self.assertIn('id="partFilters"', html)
@@ -477,10 +474,10 @@ class ReportExtraTests(unittest.TestCase):
         )
         self.assertIn('data-kind="highlights"', html)
         self.assertLess(html.find('id="dealTypes"'), html.find('data-kind="highlights"'))
-        def row_for(url):
-            return next(part for part in html.split("<tr ") if url in part)
-        self.assertIn('data-highlight="1"', row_for("https://example.com/fresh"))
-        self.assertIn('data-highlight="0"', row_for("https://example.com/older"))
+        cat = json.loads(html.split('<script type="application/json" id="catalogJson">', 1)[1].split("</script>", 1)[0])
+        by_url = {v["url"]: v for v in cat["items"].values()}
+        self.assertEqual(by_url["https://example.com/fresh"].get("highlight"), 1)
+        self.assertNotIn("highlight", by_url["https://example.com/older"])
         self.assertIn("if (highlights && row.dataset.highlight !== \"1\") return false;", html)
         self.assertNotIn("<summary>Today's highlights</summary>", html)
         self.assertIn("Deal type", html)
@@ -522,10 +519,12 @@ class ReportExtraTests(unittest.TestCase):
             price_history=history,
             generated_at="2026-10-11T21:46:35+00:00",
         )
-        card = html.split("https://example.com/newlow", 1)[1].split("</article>", 1)[0]
-        self.assertIn("pill-newlow", card)
-        self.assertIn(">New low<", card)
-        self.assertNotIn("Verified low", card)
+        cat = json.loads(html.split('<script type="application/json" id="catalogJson">', 1)[1].split("</script>", 1)[0])
+        entry = next(v for v in cat["items"].values() if v["url"] == deck["url"])
+        self.assertEqual(entry.get("hitlow"), 1)
+        self.assertEqual(entry.get("lowest"), 1)
+        self.assertIn("pill-newlow", html)
+        self.assertIn(">New low<", html)
         self.assertIn('data-kind="highlights"', html)
 
     def test_nav_overflow_keeps_all_and_the_selected_chip(self):
@@ -608,10 +607,11 @@ if (body.indexOf("if (!specKeyActive(facet.stateKey, viewPart)) continue;") < 0)
         }
         atl = _atl_section([dear, cheap], {})
         self.assertIn("sortSection('atlTable','price')", atl)
-        self.assertLess(atl.index('data-price="48.00"'), atl.index('data-price="19.00"'))
-        self.assertIn('data-store="CCS"', atl)
-        self.assertIn('data-part="Trucks"', atl)
-        self.assertIn('data-brand="Independent"', atl)
+        atl_rows = json.loads(atl.split('<script type="application/json" id="atlData">', 1)[1].split("</script>", 1)[0])
+        self.assertEqual([r[6] for r in atl_rows], [48.0, 19.0])
+        self.assertEqual([r[0] for r in atl_rows], ["Tactics", "CCS"])
+        self.assertEqual([r[1] for r in atl_rows], ["Trucks", "Decks"])
+        self.assertEqual([r[2] for r in atl_rows], ["Independent", "Baker"])
         history = {
             "https://example.com/gone-deck": {
                 "name": "Chocolate Anderson Jazz Lovers 8.5 Skateboard Deck",
@@ -633,12 +633,13 @@ if (body.indexOf("if (!specKeyActive(facet.stateKey, viewPart)) continue;") < 0)
         }
         gone = _gone_section(history, {}, "2026-09-22", [])
         self.assertIn("sortSection('goneTable','price')", gone)
-        self.assertIn('data-price="49.99"', gone)
-        self.assertIn('data-price="24.00"', gone)
-        self.assertIn('data-brand="Chocolate"', gone)
-        self.assertIn('data-store="Tactics"', gone)
-        self.assertIn("SOLD OUT", gone)
-        self.assertIn("NO LONGER LISTED", gone)
+        gone_rows = json.loads(gone.split('<script type="application/json" id="goneData">', 1)[1].split("</script>", 1)[0])
+        by_store = {r[0]: r for r in gone_rows}
+        self.assertEqual(by_store["Zumiez"][6], 49.99)
+        self.assertEqual(by_store["Zumiez"][2], "Chocolate")
+        self.assertEqual(by_store["Zumiez"][8], "sold_out")
+        self.assertEqual(by_store["Tactics"][6], 24.0)
+        self.assertEqual(by_store["Tactics"][8], "unlisted")
         source = Path(__file__).with_name("page.js").read_text(encoding="utf-8")
         compare = source[source.find("const SORT_NUMERIC"):source.find("function sortBy(")]
         matches = source[source.find("function sectionMatches("):source.find("function applySectionFilters(")]
@@ -980,15 +981,16 @@ if (pushes !== 1) throw new Error("default search pushed " + pushes);
             part.split("</article>", 1)[0]
             for part in html.split('<article class="deal-card')[1:]
         ]
-        self.assertGreaterEqual(len(cards), 2)
+        self.assertGreaterEqual(len(cards), 1)
         for card in cards:
             self.assertIn('<h3 class="product-name">', card)
             self.assertNotIn('class="product-name" title=', card)
             self.assertNotIn(">Details</button>", card)
             self.assertIn('class="card-quick"', card)
             self.assertIn('class="card-score" hidden', card)
-        shoe_card = next(card for card in cards if "Willow Green" in card)
-        self.assertIn('data-shoesize="7.5,8"', shoe_card)
+        cat = json.loads(html.split('<script type="application/json" id="catalogJson">', 1)[1].split("</script>", 1)[0])
+        shoe_item = next(v for v in cat["items"].values() if "Willow Green" in v["name"])
+        self.assertEqual(shoe_item["shoesize"], "7.5,8")
         source = Path(__file__).with_name("page.js").read_text(encoding="utf-8")
         refresh = source[source.find("function refreshCharts("):source.find("function clipSeries(")]
         self.assertNotIn("drawQuickChart", refresh)

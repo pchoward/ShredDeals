@@ -65,26 +65,24 @@ class DisappearedFeedTests(unittest.TestCase):
             generated_at="2026-10-28T15:23:36+00:00",
             digest=digest,
         )
-        grid = html.split('id="cardGrid"', 1)[1].split('id="cardPool"', 1)[0]
-        pool = html.split('id="cardPool"', 1)[1].split("</script>", 1)[0]
+        import json
+        grid = html.split('id="cardGrid"', 1)[1].split('id="showMoreCards"', 1)[0]
+        catalog = json.loads(html.split('<script type="application/json" id="catalogJson">', 1)[1].split("</script>", 1)[0])
         self.assertIn(live["url"], grid)
         self.assertNotIn('data-removed="1"', grid)
-        self.assertEqual(pool.count('data-removed="1"'), 2)
-        self.assertNotIn(live["url"], pool)
-        card = pool.split('<article class="deal-card filtered-out"', 1)[1]
-        card = card[: card.find("</article>")]
-        self.assertIn("No longer in sale feed", card)
-        self.assertIn("Last $55.95", card)
-        self.assertIn("Last seen Oct 20 · Tactics", card)
-        self.assertIn('href="https://www.tactics.com/plan-b/joslin"', card)
-        self.assertIn("Plan B Joslin Lew Holographic 8.375 Skateboard Deck", card)
-        self.assertIn('data-part="Decks"', card)
-        self.assertIn('data-store="Tactics"', card)
-        self.assertIn('data-removed="1"', card)
-        pad_card = pool.split('data-url="https://shop.ccs.com/products/pads-black"', 1)[1]
-        pad_card = pad_card[: pad_card.find("</article>")]
-        self.assertIn('data-part="Protection"', pad_card)
-        self.assertIn("Last seen Oct 18 · CCS", pad_card)
+        removed = [catalog["items"][item_id] for item_id in catalog["order"] if catalog["items"][item_id].get("removed")]
+        self.assertEqual(len(removed), 2)
+        self.assertNotIn(live["url"], [item["url"] for item in removed])
+        gone_item = next(item for item in removed if item["url"] == "https://www.tactics.com/plan-b/joslin")
+        self.assertEqual(gone_item["price"], 55.95)
+        self.assertEqual(gone_item["seen"], "2026-10-20")
+        self.assertEqual(gone_item["store"], "Tactics")
+        self.assertEqual(gone_item["part"], "Decks")
+        self.assertEqual(gone_item["name"], "Plan B Joslin Lew Holographic 8.375 Skateboard Deck")
+        pad_item = next(item for item in removed if item["url"] == "https://shop.ccs.com/products/pads-black")
+        self.assertEqual(pad_item["part"], "Protection")
+        self.assertEqual(pad_item["seen"], "2026-10-18")
+        self.assertEqual(pad_item["store"], "CCS")
         self.assertIn('data-drops="0"', html)
 
     def test_change_chips_filter_the_grid_and_match_its_count(self):

@@ -82,17 +82,22 @@ class CardWasPriceTests(unittest.TestCase):
         self.assertIn("↓ 91%", card)
 
     def test_days_at_one_price_are_not_an_average(self):
+        import json
         # Owner, 2026-11-04: "↓ 70% Average $7.49 / Now $7.49" read as a contradiction.
         item = _deck("7.49", "https://example.com/flat", "Triple 8 Street Elbow Pads", old="24.99", part="Protection")
         html = _page([item], {item["url"]: _history(item, {"2026-10-31": 7.49, "2026-11-01": 7.49})})
-        card = _card(html, "flat")
-        self.assertIn("Was $24.99", card)
-        self.assertNotIn("Avg $", card)
+        cat = json.loads(html.split('<script type="application/json" id="catalogJson">', 1)[1].split("</script>", 1)[0])
+        entry = next(v for v in cat["items"].values() if v["url"] == item["url"])
+        self.assertEqual(entry["original"], 24.99)
+        self.assertNotIn("avg", entry)
         flat_no_list = _deck("7.49", "https://example.com/flat-bare", "Bones Reds Bearings", old=None, part="Bearings")
         html = _page([flat_no_list], {flat_no_list["url"]: _history(flat_no_list, {"2026-10-31": 7.49, "2026-11-01": 7.49})})
-        self.assertNotIn("Avg $", _card(html, "flat-bare"))
+        cat2 = json.loads(html.split('<script type="application/json" id="catalogJson">', 1)[1].split("</script>", 1)[0])
+        entry2 = next(v for v in cat2["items"].values() if v["url"] == flat_no_list["url"])
+        self.assertNotIn("avg", entry2)
 
     def test_missing_list_price_has_no_was_line(self):
+        import json
         one = _deck("2.50", "https://example.com/no-list", "Bones Reds Bearings", old=None, part="Bearings")
         two = _deck(
             "2.50", "https://example.com/no-list-history", "Bones Swiss Bearings", old=None, part="Bearings"
@@ -104,16 +109,15 @@ class CardWasPriceTests(unittest.TestCase):
                 two["url"]: _history(two, {"2026-10-30": 4.00, "2026-11-01": 2.50}),
             },
         )
-        short = _card(html, "no-list\"")
-        self.assertIn("Now $2.50", short)
-        self.assertIn("No list price", short)
-        self.assertNotIn("Was ", short)
-        self.assertNotIn("Avg $", short)
-        self.assertIn('class="avg-price" data-symbol="$" hidden', short)
-        tracked = _card(html, "no-list-history")
-        self.assertIn("Avg $3.25 (we've seen)", tracked)
-        self.assertIn("No list price", tracked)
-        self.assertNotIn("Was ", tracked)
+        cat = json.loads(html.split('<script type="application/json" id="catalogJson">', 1)[1].split("</script>", 1)[0])
+        by_url = {v["url"]: v for v in cat["items"].values()}
+        short = by_url[one["url"]]
+        self.assertEqual(short["price"], 2.5)
+        self.assertNotIn("original", short)
+        self.assertNotIn("avg", short)
+        tracked = by_url[two["url"]]
+        self.assertEqual(tracked["avg"], 3.25)
+        self.assertNotIn("original", tracked)
 
     def test_client_repaint_matches_the_server_rule(self):
         source = Path("page.js").read_text(encoding="utf-8")

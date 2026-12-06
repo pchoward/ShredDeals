@@ -189,9 +189,10 @@ class ExactSpecsTests(unittest.TestCase):
         item=shopify.ShopifyScraper(exodus.SHOP,'Wheels').products_from([product])[0]
         html=build_report_html({'Exodus_Wheels':[item]}, {}, generated_at='2026-11-01T10:00:00+00:00')
         soup=BeautifulSoup(html,'html.parser')
-        row=soup.select_one('[data-part="Wheels"][data-spec-offers]')
-        self.assertIsNotNone(row)
-        data={k[5:].replace('spec-offers','specOffers'):v for k,v in row.attrs.items() if k.startswith('data-')}
+        catalog=json.loads(soup.find('script',id='catalogJson').string)
+        item_data=next((v for v in catalog['items'].values() if v.get('part')=='Wheels' and v.get('specOffers')), None)
+        self.assertIsNotNone(item_data)
+        data={k:(json.dumps(v) if isinstance(v,(list,dict)) else str(v)) for k,v in item_data.items()}
         script='''const assert=require('node:assert/strict');const S=require('./search/search.js');
 const row={dataset:JSON.parse(process.argv[1])};
 assert.equal(S.rowAllows({diameter:54},row),true);

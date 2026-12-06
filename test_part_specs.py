@@ -176,11 +176,12 @@ class SpecSectionTests(unittest.TestCase):
         self.assertIn('data-value="101a"', enough)
         self.assertIn('data-value="95a"', enough)
         self.assertIn("is-type-hidden", enough)
-        row = next(part for part in enough.split("<tr ") if "example.com/w5" in part)
-        self.assertIn('data-diameter="56+"', row)
-        self.assertIn('data-duros="101a,95a"', row)
-        self.assertIn('data-shape="conical"', row)
-        self.assertIn('data-part="Wheels"', row)
+        enough_items = json.loads(enough.split('id="catalogJson">', 1)[1].split("</script>", 1)[0])["items"]
+        row = next(item for item in enough_items.values() if "example.com/w5" in item.get("url", ""))
+        self.assertEqual(row.get("diameter"), "56+")
+        self.assertEqual(row.get("duros"), "101a,95a")
+        self.assertEqual(row.get("shape"), "conical")
+        self.assertEqual(row.get("part"), "Wheels")
 
     def test_truck_height_and_deck_length_follow_the_same_gate(self):
         trucks = [
@@ -197,7 +198,8 @@ class SpecSectionTests(unittest.TestCase):
         self.assertIn('data-value="venture:5.6"', html)
         self.assertIn('data-value="8.0"', html)
         self.assertIn('Native size, without inferred deck fit', html)
-        self.assertIn('data-trucksize="149"', html)
+        truck_items = json.loads(html.split('id="catalogJson">', 1)[1].split("</script>", 1)[0])["items"]
+        self.assertTrue(any(item.get("trucksize") == "149" for item in truck_items.values()))
         tall = trucks + [
             _item("Independent Mid 151 Skateboard Truck", "Trucks", "https://example.com/t6"),
             _item("Ace 44 Low Skateboard Truck", "Trucks", "https://example.com/t7"),
@@ -210,9 +212,10 @@ class SpecSectionTests(unittest.TestCase):
         self.assertIn('data-value="low"', tall_html)
         self.assertIn('data-value="mid"', tall_html)
         self.assertIn('data-value="high"', tall_html)
-        low = next(part for part in tall_html.split("<tr ") if "example.com/t5" in part)
-        self.assertIn('data-trucksize="8.0"', low)
-        self.assertIn('data-truckheight="low"', low)
+        tall_items = json.loads(tall_html.split('id="catalogJson">', 1)[1].split("</script>", 1)[0])["items"]
+        low = next(item for item in tall_items.values() if "example.com/t5" in item.get("url", ""))
+        self.assertEqual(low.get("trucksize"), "8.0")
+        self.assertEqual(low.get("truckheight"), "low")
 
         short = [
             _item(

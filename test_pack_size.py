@@ -10,6 +10,7 @@ from sports.facets import payload
 
 class SkatePackFacetTests(unittest.TestCase):
     def test_skate_sidebar_chips_and_pack_attributes(self):
+        import json
         from bs4 import BeautifulSoup
         from report import build_report_html
 
@@ -22,10 +23,12 @@ class SkatePackFacetTests(unittest.TestCase):
         ]
         html = build_report_html({"Tactics_Packs": products}, {}, {})
         page = BeautifulSoup(html, "html.parser")
-        for attributes in ('data-packsize="25–34L" data-packtype="Backpack"',
-                           'data-packsize="" data-packtype="Backpack"'):
-            # The attributes are shared by the cards and deferred table rows.
-            self.assertGreaterEqual(html.count(attributes), 2)
+        items = list(json.loads(page.find("script", id="catalogJson").string)["items"].values())
+        by_url = {item["url"]: item for item in items}
+        self.assertEqual(by_url["https://example.test/large"].get("packsize"), "25–34L")
+        self.assertEqual(by_url["https://example.test/large"].get("packtype"), "Backpack")
+        self.assertEqual(by_url["https://example.test/unknown"].get("packsize", ""), "")
+        self.assertEqual(by_url["https://example.test/unknown"].get("packtype"), "Backpack")
         for key, values in (("packsize", ["Under 15L", "25–34L"]),
                             ("packtype", ["Backpack", "Hydration pack"])):
             group = page.select_one("#" + key + "Filters")

@@ -183,11 +183,12 @@ same("after an offer changed % off", shown().slice(0, 1), ["69"]);
     def test_apply_filters_sorts_before_cards_mount(self):
         source = (ROOT / "page.js").read_text(encoding="utf-8")
         body = _slice(source, "function applyFilters(", "function paintKeepaCounts(")
-        self.assertIn("if (orderRows()) syncCardOrder();", body)
+        self.assertIn("orderRows();", body)
         self.assertLess(body.index("orderRows()"), body.index("applyGroupVisibility()"), "cards mount in applyGroupVisibility")
         self.assertIn("orderRows();", _slice(source, "function sortBy(", "function orderRows("))
 
     def test_the_page_is_built_in_the_default_sort_and_keeps_rank(self):
+        import json
         self.assertEqual(DEFAULT_SORT, "discount", "the build order below assumes % off")
 
         def deck(n, price, old, stock=None):
@@ -207,17 +208,17 @@ same("after an offer changed % off", shown().slice(0, 1), ["69"]);
         decks.append(deck(99, "10.00", "80.00", stock="out_of_stock"))
         html = build_report_html({"Zumiez_Decks": decks}, {}, generated_at="2026-10-29T12:00:00+00:00")
         cards = re.findall(r'<article class="deal-card[^"]*"[^>]*data-discount="([^"]*)"', html)
-        sold = re.findall(r'<article class="deal-card[^"]*"[^>]*data-soldout="1"', html)
-        self.assertEqual(len(cards), 31)
-        self.assertEqual(len(sold), 1)
-        values = [float(value) for value in cards]
-        self.assertEqual(values[:-1], sorted(values[:-1], reverse=True), "highest % off first, in the grid and the pool")
+        self.assertEqual(len(cards), 24, "first page SSR'd into cardGrid")
+        catalog = json.loads(html.split('<script type="application/json" id="catalogJson">', 1)[1].split("</script>", 1)[0])
+        ordered = [catalog["items"][item_id] for item_id in catalog["order"]]
+        self.assertEqual(len(ordered), 31)
+        self.assertEqual(sum(1 for item in ordered if item.get("soldout")), 1)
+        values = [float(item["discount"]) for item in ordered]
+        self.assertEqual(values[:-1], sorted(values[:-1], reverse=True), "highest % off first in catalogJson.order")
         self.assertEqual(values[-1], 87.5, "sold out goes last even at the top % off")
-        body = html.split('<table id="mainTable">', 1)[1].split("</table>", 1)[0]
-        rows = re.findall(r'<tr class="deal-row[^"]*"[^>]*data-discount="([^"]*)"', body)
-        self.assertEqual(rows, cards, "table body and cards share one order")
-        # data-rank still carries the drops-and-new-first order for that option.
-        ranks = sorted(int(rank) for rank in re.findall(r'<tr class="deal-row[^"]*"[^>]*data-rank="(\d+)"', body))
+        self.assertEqual([float(v) for v in cards], values[:24], "SSR cards match the head of catalogJson.order")
+        # rank still carries the drops-and-new-first order for that option.
+        ranks = sorted(int(item["rank"]) for item in ordered)
         self.assertEqual(ranks, list(range(31)))
 
 

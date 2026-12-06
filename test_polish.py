@@ -143,19 +143,21 @@ class LifecycleTests(unittest.TestCase):
         self.assertEqual(pruned[url]["stock"], "out_of_stock")
 
     def test_recently_gone_links_last_url_and_labels_stock(self):
+        import json
         url = "https://www.tactics.com/5boro/lucky-candle-brooklyn-825-skateboard-deck"
         history = {url: _entry({"2026-09-20": 47.95}, store="Tactics")}
         history[url]["name"] = "5boro Lucky Candle Brooklyn 8.25 Skateboard Deck"
         history[url]["store"] = "Tactics"
         history[url]["miss_streak"] = 2
         html = _gone_section(history, {}, "2026-09-22", [])
-        self.assertIn(f'href="{url}"', html)
-        self.assertIn('target="_blank"', html)
-        self.assertIn("NO LONGER LISTED", html)
-        self.assertNotIn("SOLD OUT", html)
+        rows = json.loads(html.split('id="goneData">', 1)[1].split("</script>", 1)[0])
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0][4], url)
+        self.assertEqual(rows[0][8], "unlisted")
         history[url]["stock"] = "out_of_stock"
         html = _gone_section(history, {}, "2026-09-22", [])
-        self.assertIn("SOLD OUT", html)
+        rows = json.loads(html.split('id="goneData">', 1)[1].split("</script>", 1)[0])
+        self.assertEqual(rows[0][8], "sold_out")
 
     def test_carried_miss_is_not_a_new_price(self):
         url = "https://example.com/baker"
@@ -386,13 +388,20 @@ class ReportPolishTests(unittest.TestCase):
             price_history=history,
             generated_at="2026-09-30T12:56:14+00:00",
         )
-        self.assertIn("from $44.99", html)
-        self.assertIn("2 stores", html)
-        self.assertIn("Best price:", html)
+        import json
+        catalog = json.loads(html.split('id="catalogJson">', 1)[1].split("</script>", 1)[0])
+        items = list(catalog["items"].values())
+        groups = {item.get("group") for item in items}
+        self.assertEqual(len(groups), 1)
+        self.assertTrue(next(iter(groups)))
+        by_url = {item["url"]: item for item in items}
+        self.assertEqual(by_url["https://example.com/s"].get("price"), 44.99)
+        self.assertGreater(by_url["https://example.com/s"].get("days", 0), 0)
+        self.assertGreater(by_url["https://example.com/s"].get("daysat", 0), 0)
+        self.assertTrue(by_url["https://example.com/s"].get("why"))
         self.assertIn("https://example.com/s", html)
         self.assertIn("d tracked", html)
         self.assertIn("d @ $", html)
-        self.assertIn("Why ", html)
         self.assertIn('data-section="more"', html)
         self.assertIn("Deck Width", html)
         self.assertIn('data-buckets="10up"', html)
@@ -403,7 +412,6 @@ class ReportPolishTests(unittest.TestCase):
         self.assertIn("Retailer activity", html)
         self.assertIn("Oct 1, 2026 8:56:14 AM ET".replace("Oct 1", "Sep 30"), html)
         self.assertIn('id="section-more"', html)
-        self.assertIn("data-daysat=", html)
 
     def test_width_range_chips_count_decks_and_keep_zeros(self):
         wide = _deck(

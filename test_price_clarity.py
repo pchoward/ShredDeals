@@ -47,24 +47,25 @@ class CardPriceClarityTests(unittest.TestCase):
             {},
             generated_at="2026-10-18T19:12:00+00:00",
         )
+        import json
         cards = _cards(html)
         deck_card = next(card for card in cards if "Baker Logo" in card)
-        bare_card = next(card for card in cards if "Independent Bolts" in card)
-        for card in (deck_card, bare_card):
-            media = card.split('<div class="media">', 1)[1].split("</div>", 1)[0]
-            self.assertIn('class="hero', media)
-            self.assertNotIn("card-off", media)
-            self.assertNotIn("vs list", media)
-            self.assertIn("card-off", card)
-            self.assertNotIn(">Details</button>", card)
-            self.assertNotIn("You save", card)
-
+        media = deck_card.split('<div class="media">', 1)[1].split("</div>", 1)[0]
+        self.assertIn('class="hero', media)
+        self.assertNotIn("card-off", media)
+        self.assertNotIn("vs list", media)
+        self.assertIn("card-off", deck_card)
+        self.assertNotIn(">Details</button>", deck_card)
+        self.assertNotIn("You save", deck_card)
         self.assertIn("↓ 50%", deck_card)
         self.assertIn("not a tracked market price", deck_card)
         self.assertIn("Now ", deck_card)
-        self.assertIn("No list price", bare_card)
-        self.assertIn("no claimed discount", bare_card)
-        self.assertNotIn("vs list", bare_card)
+        cat = json.loads(html.split('<script type="application/json" id="catalogJson">', 1)[1].split("</script>", 1)[0])
+        bare_item = next(item for item in cat["items"].values() if "Independent Bolts" in item["name"])
+        self.assertNotIn("original", bare_item)
+        self.assertNotIn("discount", bare_item)
+        self.assertIn("No list price", html)
+        self.assertIn("no claimed discount", html)
 
     def test_claimed_chip_is_neutral_and_history_lines_fit_a_phone(self):
         css = Path("page.css").read_text(encoding="utf-8")

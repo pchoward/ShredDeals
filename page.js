@@ -185,7 +185,26 @@ function scanDay() {
 
 function indexDeals() {
     if (rowList) return;
-    rowList = Array.from(document.querySelectorAll("#mainTable .deal-row"));
+    const tbody = document.querySelector("#mainTable tbody");
+    let rows = Array.from(document.querySelectorAll("#mainTable .deal-row"));
+    const cat = typeof catalog === "function" ? catalog() : null;
+    if (!rows.length && tbody && cat && Array.isArray(cat.order) && cat.items) {
+        const frag = document.createDocumentFragment();
+        const items = cat.items;
+        for (let i = 0; i < cat.order.length; i++) {
+            const id = cat.order[i];
+            const item = items[id];
+            if (!item) continue;
+            const tr = document.createElement("tr");
+            tr.className = "deal-row" + (item.listed ? " on-list" : "") + (item.removed ? " filtered-out" : "");
+            tr.tabIndex = 0;
+            populateDealDataset(tr.dataset, id, item);
+            frag.appendChild(tr);
+            rows.push(tr);
+        }
+        tbody.appendChild(frag);
+    }
+    rowList = rows;
     rowById = new Map();
     rowList.forEach(row => rowById.set(row.dataset.id, row));
     cardById = new Map();
@@ -200,6 +219,13 @@ function indexDeals() {
             if (id) lazyCardMarkup.set(id, markup + "</article>");
         }
         pool.textContent = "";
+    } else if (!pool && cat && Array.isArray(cat.order) && cat.items) {
+        lazyCardMarkup = new Map();
+        const items = cat.items;
+        for (let i = 0; i < cat.order.length; i++) {
+            const id = cat.order[i];
+            if (!cardById.has(id) && items[id]) lazyCardMarkup.set(id, items[id]);
+        }
     } else {
         pooledCards().forEach(card => cardById.set(card.dataset.id, card));
     }
@@ -207,6 +233,74 @@ function indexDeals() {
     document.querySelectorAll("#mainTable .detail-row").forEach(detail => {
         detailById.set(detail.dataset.for, detail);
     });
+}
+
+function populateDealDataset(ds, id, item) {
+    ds.id = String(id);
+    ds.url = item.url || "";
+    ds.soldout = item.soldout ? "1" : "0";
+    ds.store = item.store || "";
+    ds.part = item.part || "";
+    ds.size = item.size || "";
+    ds.brand = item.brand || "";
+    ds.name = item.name || "";
+    if (item.removed) {
+        ds.removed = "1";
+        ds.search = [item.name, item.store, item.part, item.brand, "No longer in sale feed"].filter(Boolean).join(" ");
+        ds.price = item.price != null ? String(item.price) : "";
+        ds.original = item.original != null ? String(item.original) : "";
+        ds.discount = item.discount != null ? String(item.discount) : "";
+        ds.seen = item.seen || "";
+        ds.added = "0"; ds.drop = "0"; ds.lowest = "0"; ds.hitlow = "0";
+        ds.fresh = "0"; ds.back = "0"; ds.hot = "0"; ds.score = ""; ds.group = "";
+        return;
+    }
+    let search = [item.name, item.store, item.part, item.brand, item.size].filter(Boolean).join(" ");
+    if (Array.isArray(item.truckOffers) && item.truckOffers.length) {
+        const natives = item.truckOffers.filter(o => o && o.available !== false && o.native).map(o => o.native);
+        if (natives.length) search += " " + natives.join(" ");
+    }
+    ds.search = search;
+    ds.price = item.price != null ? String(item.price) : "";
+    ds.original = item.original != null ? String(item.original) : "";
+    ds.discount = item.discount != null ? String(item.discount) : "";
+    ds.days = String(item.days || 0);
+    ds.daysat = String(item.daysat || 0);
+    ds.score = item.score != null ? String(item.score) : "0";
+    ds.rank = item.rank != null ? String(item.rank) : "0";
+    if (item.stageKey) ds.stage = item.stageKey;
+    if (item.length) ds.length = item.length;
+    if (item.wheelbase) ds.wheelbase = item.wheelbase;
+    if (item.color) ds.color = item.color;
+    if (item.diameters) ds.diameters = item.diameters;
+    if (item.widths) ds.widths = item.widths;
+    if (item.specOffers) ds.specOffers = JSON.stringify(item.specOffers);
+    if (item.diameter) ds.diameter = item.diameter;
+    if (item.duros) ds.duros = item.duros;
+    if (item.shape) ds.shape = item.shape;
+    if (item.deckshape) ds.deckshape = item.deckshape;
+    if (item.truckOffers) ds.truckOffers = JSON.stringify(item.truckOffers);
+    if (item.trucksize) ds.trucksize = item.trucksize;
+    if (item.truckheight) ds.truckheight = item.truckheight;
+    if (item.construction) ds.construction = item.construction;
+    if (item.abec) ds.abec = item.abec;
+    if (item.shoesize) ds.shoesize = item.shoesize;
+    if (item.shoeprices) ds.shoeprices = item.shoeprices;
+    if (item.shoecompares) ds.shoecompares = item.shoecompares;
+    if (item.prottype) ds.prottype = item.prottype;
+    if (item.protsize) ds.protsize = item.protsize;
+    if (item.packsize) ds.packsize = item.packsize;
+    if (item.packtype) ds.packtype = item.packtype;
+    ds.added = item.added ? "1" : "0";
+    ds.drop = item.drop ? "1" : "0";
+    ds.lowest = item.lowest ? "1" : "0";
+    ds.hitlow = item.hitlow ? "1" : "0";
+    ds.fresh = item.fresh ? "1" : "0";
+    ds.back = item.back ? "1" : "0";
+    ds.hot = item.hot ? "1" : "0";
+    if (item.dropday) ds.dropday = item.dropday;
+    ds.highlight = item.highlight ? "1" : "0";
+    ds.group = item.group || "";
 }
 
 function dealRows() {
@@ -218,15 +312,23 @@ function cardFor(id) {
     indexDeals();
     const existing = cardById.get(id);
     if (existing) return existing;
-    const markup = lazyCardMarkup?.get(id);
-    if (!markup) return null;
-    const holder = document.createElement("template");
-    holder.innerHTML = unpackMarkup(markup);
-    const card = holder.content.firstElementChild;
+    const entry = lazyCardMarkup?.get(id);
+    if (!entry) return null;
     const row = rowById.get(id);
-    card.classList.toggle("filtered-out", row.classList.contains("filtered-out"));
-    card.classList.toggle("grouped-hide", row.classList.contains("grouped-hide"));
-    paintStar(card, row.dataset.starred === "1");
+    let card;
+    if (typeof entry === "string") {
+        const holder = document.createElement("template");
+        holder.innerHTML = unpackMarkup(entry);
+        card = holder.content.firstElementChild;
+    } else if (typeof buildDealCard === "function") {
+        card = buildDealCard(id, entry, row);
+    }
+    if (!card) return null;
+    if (row) {
+        card.classList.toggle("filtered-out", row.classList.contains("filtered-out"));
+        card.classList.toggle("grouped-hide", row.classList.contains("grouped-hide"));
+        paintStar(card, row.dataset.starred === "1");
+    }
     cardById.set(id, card);
     lazyCardMarkup.delete(id);
     return card;
@@ -236,7 +338,7 @@ function unpackMarkup(markup) {
     return markup.replace(/<\\(\/script|!--)/gi, "<$1");
 }
 
-// Current pages store deferred markup as text. Older previews used a template.
+// Current pages build deferred cards from #catalogJson. Older previews used #cardPool.
 function cardPoolNode() {
     return document.getElementById("cardPool");
 }
@@ -767,6 +869,7 @@ function rowDiscount(row, technical, ranges, overrides) {
 
 function paintOfferPrices() {
     document.querySelectorAll(".deal-row, .deal-card").forEach(node => {
+        if (node.classList && node.classList.contains("deal-row") && !node.firstChild) return;
         const priceNode = node.querySelector(".price-new, .now-price");
         if (!priceNode) return;
         if (!node.dataset.priceSaved) {
@@ -1042,27 +1145,40 @@ function paintFacetCounts() {
     const brandCounts = Object.create(null);
     const storeCounts = Object.create(null);
     const partCounts = Object.create(null);
+    const hasLength = !!(document.getElementById("lengthSelect") || document.getElementById("lengthFilters"));
+    const hasWheelbase = !!(document.getElementById("wheelbaseSelect") || document.getElementById("wheelbaseFilters"));
+    const hasWidths = !!document.getElementById("sizeFilters");
     const lengthCounts = Object.create(null);
-    lengthBuckets().forEach(bucket => { lengthCounts[bucket.id] = 0; });
+    if (hasLength) lengthBuckets().forEach(bucket => { lengthCounts[bucket.id] = 0; });
     const wheelCounts = Object.create(null);
-    wheelbaseBuckets().forEach(bucket => { wheelCounts[bucket.id] = 0; });
+    if (hasWheelbase) wheelbaseBuckets().forEach(bucket => { wheelCounts[bucket.id] = 0; });
     let wheelDecks = 0;
     const widthCounts = Object.create(null);
-    widthRanges().forEach(range => { widthCounts[range.id] = 0; });
-    dealRows().forEach(row => {
-        if (rowMatches(row, { brand: "all" })) {
+    if (hasWidths) widthRanges().forEach(range => { widthCounts[range.id] = 0; });
+    const typed = typedFilters(state.search);
+    const brandAllSame = state.brand === "all";
+    const storeAllSame = state.store === "all" && !typed.stores;
+    const partAllSame = state.part === "all" && !typed.parts;
+    const lengthAllSame = !selectedLengths().length;
+    const wheelAllSame = !selectedWheelbases().length;
+    const widthAllSame = !state.widths.length;
+    const rows = dealRows();
+    for (let i = 0; i < rows.length; i++) {
+        const row = rows[i];
+        const baseMatch = rowMatches(row);
+        if (brandAllSame ? baseMatch : rowMatches(row, { brand: "all" })) {
             const brand = row.dataset.brand || "";
             if (brand) brandCounts[brand] = (brandCounts[brand] || 0) + 1;
         }
-        if (rowMatches(row, { store: "all" })) {
+        if (storeAllSame ? baseMatch : rowMatches(row, { store: "all" })) {
             const store = row.dataset.store || "";
             if (store) storeCounts[store] = (storeCounts[store] || 0) + 1;
         }
-        if (rowMatches(row, { part: "all" })) {
+        if (partAllSame ? baseMatch : rowMatches(row, { part: "all" })) {
             const part = row.dataset.part || "";
             if (part) partCounts[part] = (partCounts[part] || 0) + 1;
         }
-        if (rowMatches(row, { length: "all" })) {
+        if (hasLength && (lengthAllSame ? baseMatch : rowMatches(row, { length: "all" }))) {
             const length = row.dataset.length || "";
             if (length) {
                 lengthCounts[length] = (lengthCounts[length] || 0) + 1;
@@ -1070,7 +1186,7 @@ function paintFacetCounts() {
                 if (bucketId) lengthCounts[bucketId] = (lengthCounts[bucketId] || 0) + 1;
             }
         }
-        if (rowMatches(row, { wheelbase: "all" })) {
+        if (hasWheelbase && (wheelAllSame ? baseMatch : rowMatches(row, { wheelbase: "all" }))) {
             // A deck drilled for two wheelbases counts under each quarter it hits,
             // and once toward All.
             const seen = Object.create(null);
@@ -1083,11 +1199,11 @@ function paintFacetCounts() {
             });
             if (Object.keys(seen).length) wheelDecks += 1;
         }
-        if ((row.dataset.part || "") === "Decks" && rowMatches(row, { widths: [] })) {
+        if (hasWidths && (row.dataset.part || "") === "Decks" && (widthAllSame ? baseMatch : rowMatches(row, { widths: [] }))) {
             const id = bucketForWidth(parseFloat(row.dataset.size));
             if (id && Object.prototype.hasOwnProperty.call(widthCounts, id)) widthCounts[id] += 1;
         }
-    });
+    }
     document.querySelectorAll("#brandList .facet-value").forEach(node => {
         const brand = node.getAttribute("data-brand") || "";
         if (!brand || brand === "all") return;
@@ -1098,15 +1214,17 @@ function paintFacetCounts() {
         const on = node.getAttribute("aria-pressed") === "true";
         markFacetOption(node, count, on);
     });
-    document.querySelectorAll("#sizeFilters .width-chip").forEach(node => {
-        let count = 0;
-        widthGroupIds(node).forEach(id => { count += widthCounts[id] || 0; });
-        const slot = node.querySelector(".width-count");
-        if (slot) slot.textContent = String(count);
-        node.setAttribute("data-count", String(count));
-        const on = node.getAttribute("aria-pressed") === "true" || node.classList.contains("is-partial");
-        markFacetOption(node, count, on);
-    });
+    if (hasWidths) {
+        document.querySelectorAll("#sizeFilters .width-chip").forEach(node => {
+            let count = 0;
+            widthGroupIds(node).forEach(id => { count += widthCounts[id] || 0; });
+            const slot = node.querySelector(".width-count");
+            if (slot) slot.textContent = String(count);
+            node.setAttribute("data-count", String(count));
+            const on = node.getAttribute("aria-pressed") === "true" || node.classList.contains("is-partial");
+            markFacetOption(node, count, on);
+        });
+    }
     document.querySelectorAll('#storeList [data-store]').forEach(node => {
         const name = node.dataset.store;
         const count = name === 'all' ? Object.values(storeCounts).reduce((a,b) => a+b, 0) : storeCounts[name] || 0;
@@ -1125,38 +1243,47 @@ function paintFacetCounts() {
     paintQuickRow("storeFilters", "data-store", storeCounts, state.store || "all");
     paintQuickRow("partFilters", "data-part", partCounts, state.part || DEFAULT_PART);
     paintTypeHint();
-    paintSelectCounts("lengthSelect", lengthCounts);
-    const lengthGroup = document.getElementById("lengthFilters");
-    if (lengthGroup) lengthGroup._lengthCounts = lengthCounts;
-    syncLengthChips();
-    paintSelectCounts("wheelbaseSelect", wheelCounts);
-    const wheelGroup = document.getElementById("wheelbaseFilters");
-    if (wheelGroup) {
-        wheelGroup._wheelCounts = wheelCounts;
-        wheelGroup._wheelDecks = wheelDecks;
+    if (hasLength) {
+        paintSelectCounts("lengthSelect", lengthCounts);
+        const lengthGroup = document.getElementById("lengthFilters");
+        if (lengthGroup) lengthGroup._lengthCounts = lengthCounts;
+        syncLengthChips();
     }
-    syncWheelbaseChips();
-    syncColorSwatches("deckColorFilters", "Decks");
-    syncColorSwatches("wheelColorFilters", "Wheels");
+    if (hasWheelbase) {
+        paintSelectCounts("wheelbaseSelect", wheelCounts);
+        const wheelGroup = document.getElementById("wheelbaseFilters");
+        if (wheelGroup) {
+            wheelGroup._wheelCounts = wheelCounts;
+            wheelGroup._wheelDecks = wheelDecks;
+        }
+        syncWheelbaseChips();
+    }
+    if (document.getElementById("deckColorFilters")) syncColorSwatches("deckColorFilters", "Decks");
+    if (document.getElementById("wheelColorFilters")) syncColorSwatches("wheelColorFilters", "Wheels");
     scheduleNavFit();
     SPEC_FACETS.forEach(facet => {
+        const sectionNode = document.getElementById(facet.section);
+        if (!sectionNode) return;
         const counts = Object.create(null);
-        document.querySelectorAll("#" + facet.section + " .spec-chip").forEach(node => {
+        const chips = sectionNode.querySelectorAll(".spec-chip");
+        chips.forEach(node => {
             counts[node.getAttribute("data-value") || ""] = 0;
         });
         const override = {};
         override[facet.stateKey] = [];
-        if (facet.stateKey === "truckFits" || facet.stateKey === "truckNatives") override._truckOffers = true;
-        dealRows().forEach(row => {
-            if ((row.dataset.part || "") !== facet.part) return;
-            if (!rowMatches(row, override)) return;
-            const truckFacet = facet.stateKey === "truckFits" || facet.stateKey === "truckNatives";
+        const truckFacet = facet.stateKey === "truckFits" || facet.stateKey === "truckNatives";
+        if (truckFacet) override._truckOffers = true;
+        const sameAsBase = !truckFacet && !(state[facet.stateKey] && state[facet.stateKey].length);
+        for (let i = 0; i < rows.length; i++) {
+            const row = rows[i];
+            if ((row.dataset.part || "") !== facet.part) continue;
+            if (sameAsBase ? !rowMatches(row) : !rowMatches(row, override)) continue;
             const tokens = truckFacet ? [...new Set(TruckFit.options(row, truckSelection(override), technicalPriceConstraints(override)).flatMap(o => facet.stateKey === "truckFits" ? o.fits : [o.key]))] : specTokens(row, facet.attr);
             tokens.forEach(token => {
                 if (Object.prototype.hasOwnProperty.call(counts, token)) counts[token] += 1;
             });
-        });
-        document.querySelectorAll("#" + facet.section + " .spec-chip").forEach(node => {
+        }
+        chips.forEach(node => {
             const value = node.getAttribute("data-value") || "";
             const count = counts[value] || 0;
             const slot = node.querySelector(".spec-count");
@@ -1173,10 +1300,10 @@ function paintFacetCounts() {
                 if (!brandSame(TruckFit.brands[brand] || brand, state.brand)) setHidden(node, true);
             }
         });
-        syncFacetEmpty(document.getElementById(facet.section), ".spec-chip", "No options match");
+        syncFacetEmpty(sectionNode, ".spec-chip", "No options match");
     });
     paintTechnicalCounts();
-    syncFacetEmpty(document.getElementById("sizeFilters"), ".width-chip", "No sizes match");
+    if (hasWidths) syncFacetEmpty(document.getElementById("sizeFilters"), ".width-chip", "No sizes match");
     syncFacetEmpty(document.getElementById("brandList"), ".facet-value", "No matching brands");
     syncFacetEmpty(document.getElementById("dealTypes"), ".kind-btn", "No deal types match");
     paintKeepaCounts();
@@ -1527,12 +1654,13 @@ function dropInInterval(row, key) {
 }
 
 function rowMatches(row, overrides) {
-    const memoKey = matchMemo
-        ? (row.dataset.id || "") + "\u0000" + (overrides ? JSON.stringify(overrides) : "")
-        : "";
-    if (matchMemo && matchMemo.has(memoKey)) return matchMemo.get(memoKey);
+    if (!matchMemo) return rowMatchesNow(row, overrides);
+    const memoKey = !overrides
+        ? (row.dataset.id || "")
+        : (row.dataset.id || "") + "\u0000" + JSON.stringify(overrides);
+    if (matchMemo.has(memoKey)) return matchMemo.get(memoKey);
     const value = rowMatchesNow(row, overrides);
-    if (matchMemo) matchMemo.set(memoKey, value);
+    matchMemo.set(memoKey, value);
     return value;
 }
 
@@ -1661,14 +1789,24 @@ function typedOr(over, typed, key, fallback) {
 
 function rowMatchesNow(row, overrides) {
     const over = overrides || {};
-    if (typeof SportSpecFilters !== "undefined" && !SportSpecFilters.allows(row.dataset.url, row.dataset.part, technicalSelection(over, over.technical), technicalPriceConstraints(over))) return false;
+    const change = over.change != null ? over.change : state.change;
+    const removedOnly = row.dataset.removed === "1";
+    if (change === "removed") {
+        if (!removedOnly) return false;
+    } else if (removedOnly) {
+        return false;
+    }
+    if (typeof SportSpecFilters !== "undefined") {
+        const techSel = technicalSelection(over, over.technical);
+        if (techSel && Object.keys(techSel).length && !SportSpecFilters.allows(row.dataset.url, row.dataset.part, techSel, technicalPriceConstraints(over))) return false;
+    }
     const store = over.store != null ? over.store : state.store;
     const part = over.part != null ? over.part : state.part;
     const brand = over.brand != null ? over.brand : state.brand;
     const widths = Object.prototype.hasOwnProperty.call(over, "widths") ? over.widths : null;
     const search = Object.prototype.hasOwnProperty.call(over, "search") ? over.search : state.search;
-    if (!searchMatches(row, search, over.searchNear || 0)) return false;
-    const typed = typedFilters(search);
+    if (search && !searchMatches(row, search, over.searchNear || 0)) return false;
+    const typed = search ? typedFilters(search) : {};
     const truck = typeof TruckFit !== "undefined" ? truckSelection(over) : {fits: [], native: []};
     if ((truck.fits.length || truck.native.length || over._truckOffers) &&
         (row.dataset.part !== "Trucks" || !TruckFit.options(row, truck, technicalPriceConstraints(over)).length)) return false;
@@ -1684,28 +1822,29 @@ function rowMatchesNow(row, overrides) {
     for (let specIndex = 0; specIndex < SPEC_FACETS.length; specIndex++) {
         const facet = SPEC_FACETS[specIndex];
         if (facet.stateKey === "truckFits" || facet.stateKey === "truckNatives") continue;
+        const selected = Object.prototype.hasOwnProperty.call(over, facet.stateKey) ? over[facet.stateKey] : state[facet.stateKey];
+        if (!selected || !selected.length) continue;
         if (!specKeyActive(facet.stateKey, viewPart)) continue;
         if (facet.stateKey === "diameters" && typed.diameter != null) continue;
         if (facet.stateKey === "duros" && typed.duros) continue;
-        const selected = Object.prototype.hasOwnProperty.call(over, facet.stateKey) ? over[facet.stateKey] : state[facet.stateKey];
         if (!specAllowed(row, facet, selected)) return false;
     }
     if (brand !== "all" && !brandSame(row.dataset.brand, brand)) return false;
     const chosenLengths = selectedLengths(over);
-    if (specKeyActive("length", viewPart) && chosenLengths.length && !lengthAllowed(row.dataset.length, chosenLengths)) return false;
+    if (chosenLengths.length && specKeyActive("length", viewPart) && !lengthAllowed(row.dataset.length, chosenLengths)) return false;
     const chosenWheels = selectedWheelbases(over);
-    if (specKeyActive("wheelbase", viewPart) && chosenWheels.length && !wheelbaseAllowed(row, chosenWheels)) return false;
+    if (chosenWheels.length && specKeyActive("wheelbase", viewPart) && !wheelbaseAllowed(row, chosenWheels)) return false;
     const chosenColors = selectedColors(over);
-    if (specKeyActive("colors", viewPart) && chosenColors.length && !colorAllowed(row, chosenColors)) return false;
-    const price = rowPrice(row, over.technical, technicalPriceConstraints(over), over);
+    if (chosenColors.length && specKeyActive("colors", viewPart) && !colorAllowed(row, chosenColors)) return false;
     const priceMin = typedOr(over, typed, "priceMin", state.priceMin);
     const priceMax = typedOr(over, typed, "priceMax", state.priceMax);
     const discountMin = typedOr(over, typed, "discountMin", state.discountMin);
     const discountMax = Object.prototype.hasOwnProperty.call(over, "discountMax") ? over.discountMax : state.discountMax;
-    const scopedOffers = typeof SkateSearch !== "undefined" && SkateSearch.hasSpecOffers && SkateSearch.hasSpecOffers(typed, row);
+    const scopedOffers = search && typeof SkateSearch !== "undefined" && SkateSearch.hasSpecOffers && SkateSearch.hasSpecOffers(typed, row);
     if (scopedOffers) {
         if (!SkateSearch.rowAllows(Object.assign({}, typed, { priceMin, priceMax, discountMin, discountMax }), row, over.searchNear || 0)) return false;
-    } else {
+    } else if (priceMin != null || priceMax != null) {
+        const price = rowPrice(row, over.technical, technicalPriceConstraints(over), over);
         if (priceMin != null && !(price >= priceMin)) return false;
         if (priceMax != null && !(price <= priceMax)) return false;
     }
@@ -1715,39 +1854,33 @@ function rowMatchesNow(row, overrides) {
         if (discountMin != null && discount < discountMin) return false;
         if (discountMax != null && discount > discountMax) return false;
     }
-    const score = parseFloat(row.dataset.score);
     const scoreMin = Object.prototype.hasOwnProperty.call(over, "scoreMin") ? over.scoreMin : state.scoreMin;
     const scoreMax = Object.prototype.hasOwnProperty.call(over, "scoreMax") ? over.scoreMax : state.scoreMax;
-    if (scoreMin != null && !(score >= scoreMin)) return false;
-    if (scoreMax != null && !(score <= scoreMax)) return false;
+    if (scoreMin != null || scoreMax != null) {
+        const score = parseFloat(row.dataset.score);
+        if (scoreMin != null && !(score >= scoreMin)) return false;
+        if (scoreMax != null && !(score <= scoreMax)) return false;
+    }
     const watching = Object.prototype.hasOwnProperty.call(over, "watching") ? over.watching : state.watching;
     if (watching && row.dataset.starred !== "1") return false;
     const kinds = Object.prototype.hasOwnProperty.call(over, "kinds") ? over.kinds : state.kinds;
-    if (!kindMatch(row, kinds)) return false;
+    if (kinds && kinds.length && !kindMatch(row, kinds)) return false;
     const highlights = Object.prototype.hasOwnProperty.call(over, "highlights") ? over.highlights : state.highlights;
     if (highlights && row.dataset.highlight !== "1") return false;
     const interval = over.interval != null ? over.interval : state.dropInterval;
-    if (!dropInInterval(row, interval)) return false;
+    if (interval && interval !== "all" && !dropInInterval(row, interval)) return false;
     const cardNew = Object.prototype.hasOwnProperty.call(over, "cardNew") ? over.cardNew : state.cardNew;
     const cardDrop = Object.prototype.hasOwnProperty.call(over, "cardDrop") ? over.cardDrop : state.cardDrop;
     const cardLow = Object.prototype.hasOwnProperty.call(over, "cardLow") ? over.cardLow : state.cardLow;
     if (cardNew && row.dataset.added !== "1") return false;
     if (cardDrop && row.dataset.drop !== "1") return false;
     if (cardLow && row.dataset.lowest !== "1") return false;
-    const baseline = scrapeBaseline(row);
-    const change = over.change != null ? over.change : state.change;
-    // Disappeared rows come from the previous scrape and are not live deals.
-    // Any other chip, including All deals, leaves them out. A chip with no
-    // matches stays empty instead of showing the rest of the catalog.
-    const removedOnly = row.dataset.removed === "1";
-    if (change === "removed") {
-        if (!removedOnly) return false;
-    } else if (removedOnly) {
-        return false;
+    if (change === "new" || change === "drop" || change === "lowest") {
+        const baseline = scrapeBaseline(row);
+        if (change === "new" && !baseline.added) return false;
+        if (change === "drop" && !baseline.drop) return false;
+        if (change === "lowest" && !baseline.low) return false;
     }
-    if (change === "new" && !baseline.added) return false;
-    if (change === "drop" && !baseline.drop) return false;
-    if (change === "lowest" && !baseline.low) return false;
     return true;
 }
 
@@ -1868,19 +2001,19 @@ function groupGapText(offer, featured) {
 function rowGroupOffer(row) {
     const item = (catalog().items || {})[row.dataset.id] || {};
     const url = row.dataset.url || item.url || "";
-    let availability = "On sale";
-    let currency = "USD";
+    let availability = row.dataset.soldout === "1" ? "Sold out" : "On sale";
+    let currency = item.currency || "USD";
     (item.offers || []).forEach(offer => {
         if (!offer || !url || offer.url !== url) return;
         if (offer.availability) availability = offer.availability;
         if (offer.currency) currency = offer.currency;
     });
-    const badge = row.querySelector ? row.querySelector(".store-badge") : null;
-    const storeClass = badge ? String(badge.className || "") : (row.dataset.store ? "store-" + String(row.dataset.store).toLowerCase().replace(/[^a-z0-9]/g, "") : "");
+    const storeName = row.dataset.store || item.store || "Store";
+    const storeClass = storeName ? "store-" + String(storeName).toLowerCase().replace(/[^a-z0-9]/g, "") : "";
     const price = rowPrice(row);
     return {
         id: row.dataset.id || "",
-        store: row.dataset.store || item.store || "Store",
+        store: storeName,
         price: price,
         url: url,
         link: item.link || "",
@@ -2163,20 +2296,20 @@ function paintGroupBoard(visibleKeys) {
         if (!byKey.has(key)) byKey.set(key, []);
         byKey.get(key).push(rowGroupOffer(row));
     });
-    board.querySelectorAll(".group-card").forEach(card => card.remove());
     let empty = board.querySelector(".group-empty");
     if (!empty) {
         empty = document.createElement("p");
         empty.className = "group-empty lede";
         empty.textContent = "No products are at more than one store under the conservative match. Rows stay separate.";
-        board.appendChild(empty);
     }
     empty.hidden = byKey.size !== 0;
+    const frag = document.createDocumentFragment();
     byKey.forEach((offers, key) => {
         const card = renderGroupCard(key, offers);
-        if (!card.hidden) board.appendChild(card);
+        if (!card.hidden) frag.appendChild(card);
     });
-    board.appendChild(empty);
+    frag.appendChild(empty);
+    board.replaceChildren(frag);
     if (!focusInBoard || !activeKey) return;
     let card = null;
     board.querySelectorAll(".group-card").forEach(node => {
@@ -2192,41 +2325,54 @@ function restoreGroupFocus() {
     if (node && node.isConnected && node.focus) node.focus({ preventScroll: true });
 }
 
+let wasGrouped = false;
+
 function applyGroupVisibility() {
     const board = document.getElementById("groupBoard");
     if (!board) return;
     if (!state.grouped) {
         board.hidden = true;
-        dealRows().forEach(row => row.classList.remove("grouped-hide"));
+        if (wasGrouped) {
+            wasGrouped = false;
+            dealRows().forEach(row => row.classList.remove("grouped-hide"));
+        }
         mirrorCardFlags();
         return;
     }
+    wasGrouped = true;
     board.hidden = false;
     const visible = new Set();
-    dealRows().forEach(row => row.classList.remove("grouped-hide"));
-    dealRows().forEach(row => {
+    const rows = dealRows();
+    for (let i = 0; i < rows.length; i++) {
+        const row = rows[i];
+        row.classList.remove("grouped-hide");
         const key = row.dataset.group || "";
-        if (!key || row.classList.contains("filtered-out")) return;
+        if (!key || row.classList.contains("filtered-out")) continue;
         const offer = rowGroupOffer(row);
-        if (offer.price == null || !Number.isFinite(Number(offer.price))) return;
+        if (offer.price == null || !Number.isFinite(Number(offer.price))) continue;
         visible.add(key);
-    });
-    dealRows().forEach(row => {
+    }
+    for (let i = 0; i < rows.length; i++) {
+        const row = rows[i];
         const key = row.dataset.group || "";
         if (key && visible.has(key) && !row.classList.contains("filtered-out")) row.classList.add("grouped-hide");
-    });
+    }
     paintGroupBoard(visible);
     mirrorCardFlags();
 }
 
 function mirrorCardFlags() {
-    dealRows().forEach(row => {
+    const rows = dealRows();
+    for (let i = 0; i < rows.length; i++) {
+        const row = rows[i];
         const card = cardById?.get(row.dataset.id);
-        if (!card) return;
-        card.classList.toggle("filtered-out", row.classList.contains("filtered-out"));
-        card.classList.toggle("grouped-hide", row.classList.contains("grouped-hide"));
-    });
-    if (cardPoolNode()) syncMountedCards();
+        if (!card) continue;
+        const filt = row.classList.contains("filtered-out");
+        if (card.classList.contains("filtered-out") !== filt) card.classList.toggle("filtered-out", filt);
+        const grp = row.classList.contains("grouped-hide");
+        if (card.classList.contains("grouped-hide") !== grp) card.classList.toggle("grouped-hide", grp);
+    }
+    if (lazyCardMarkup || cardPoolNode()) syncMountedCards();
 }
 
 let filterTimer = 0;
@@ -2244,16 +2390,22 @@ function applyFilters() {
     if (crumbBatch) return;
     matchMemo = new Map();
     readControls();
-    dealRows().forEach(row => {
-        row.classList.toggle("filtered-out", !rowMatches(row));
-    });
+    const rows = dealRows();
+    for (let i = 0; i < rows.length; i++) {
+        const row = rows[i];
+        const hide = !rowMatches(row);
+        if (row.classList.contains("filtered-out") !== hide) row.classList.toggle("filtered-out", hide);
+    }
     paintOfferPrices();
     // A fresh visit opens on the default sort without sortBy running, and
     // shoe-size offers rewrite price and % off: re-sort before cards mount.
-    if (orderRows()) syncCardOrder();
+    orderRows();
     applySectionFilters();
     applyGroupVisibility();
-    syncGroupOrder();
+    if (state.grouped) syncGroupOrder();
+    if (!document.documentElement.classList.contains("layout-cards") && typeof hydrateVisibleTableRows === "function") {
+        hydrateVisibleTableRows();
+    }
     syncDetails();
     paintCards();
     paintWidthChips();
@@ -2281,29 +2433,53 @@ function paintKeepaCounts() {
     const intervalCounts = { all: 0, day: 0, week: 0, month: 0, quarter: 0 };
     const kindCounts = { new: 0, drop: 0, low: 0, back: 0, hot: 0, watch: 0, highlights: 0 };
     let categoryAll = 0;
-    const categoryCounts = {};
-    dealRows().forEach(row => {
-        if (rowMatches(row, { interval: "all" })) {
+    const categoryCounts = Object.create(null);
+    const typed = state.search ? typedFilters(state.search) : {};
+    const intervalAllSame = (state.dropInterval || "all") === "all";
+    const kindsAllSame = !(state.kinds && state.kinds.length);
+    const watchingAllSame = !state.watching;
+    const highlightsAllSame = !state.highlights;
+    const partAllSame = state.part === "all" && !typed.parts;
+    const end = scanDay();
+    const cutDay = end ? addDays(end, -1) : "";
+    const cutWeek = end ? addDays(end, -7) : "";
+    const cutMonth = end ? addDays(end, -30) : "";
+    const cutQuarter = end ? addDays(end, -90) : "";
+    const rows = dealRows();
+    for (let i = 0; i < rows.length; i++) {
+        const row = rows[i];
+        const baseMatch = rowMatches(row);
+        if (intervalAllSame ? baseMatch : rowMatches(row, { interval: "all" })) {
             intervalCounts.all += 1;
-            ["day", "week", "month", "quarter"].forEach(key => {
-                if (dropInInterval(row, key)) intervalCounts[key] += 1;
-            });
+            const day = row.dataset.dropday || "";
+            if (day && end && day <= end) {
+                if (day >= cutQuarter) {
+                    intervalCounts.quarter += 1;
+                    if (day >= cutMonth) {
+                        intervalCounts.month += 1;
+                        if (day >= cutWeek) {
+                            intervalCounts.week += 1;
+                            if (day >= cutDay) intervalCounts.day += 1;
+                        }
+                    }
+                }
+            }
         }
-        if (rowMatches(row, { kinds: [] })) {
+        if (kindsAllSame ? baseMatch : rowMatches(row, { kinds: [] })) {
             if (row.dataset.fresh === "1") kindCounts.new += 1;
             if (row.dataset.drop === "1") kindCounts.drop += 1;
             if (row.dataset.lowest === "1") kindCounts.low += 1;
             if (row.dataset.back === "1") kindCounts.back += 1;
             if (row.dataset.hot === "1") kindCounts.hot += 1;
         }
-        if (row.dataset.starred === "1" && rowMatches(row, { watching: false })) kindCounts.watch += 1;
-        if (row.dataset.highlight === "1" && rowMatches(row, { highlights: false })) kindCounts.highlights += 1;
-        if (rowMatches(row, { part: "all" })) {
+        if (row.dataset.starred === "1" && (watchingAllSame ? baseMatch : rowMatches(row, { watching: false }))) kindCounts.watch += 1;
+        if (row.dataset.highlight === "1" && (highlightsAllSame ? baseMatch : rowMatches(row, { highlights: false }))) kindCounts.highlights += 1;
+        if (partAllSame ? baseMatch : rowMatches(row, { part: "all" })) {
             categoryAll += 1;
             const part = row.dataset.part || "";
             if (part) categoryCounts[part] = (categoryCounts[part] || 0) + 1;
         }
-    });
+    }
     document.querySelectorAll("#dropInterval [data-interval]").forEach(button => {
         const key = button.getAttribute("data-interval") || "all";
         const slot = button.querySelector(".facet-count");
@@ -2843,40 +3019,60 @@ function sortBy(key, direction) {
     syncUrl();
 }
 
-// Put every deal row, filtered or not, in the chosen sort. The table body
-// is the live order the card grid mounts from, batch by batch, so this is
-// what keeps cards past the first page sorted too. Ties fall back to the
-// page's rank, so the result never depends on the sort before it. Returns
+let orderedRows = null;
+let tableOrderDirty = false;
+
+function syncTableDomOrder() {
+    if (!tableOrderDirty || !orderedRows) return;
+    const tbody = document.querySelector("#mainTable tbody");
+    if (!tbody) return;
+    indexDeals();
+    const frag = typeof document.createDocumentFragment === "function" ? document.createDocumentFragment() : null;
+    orderedRows.forEach(row => {
+        const detail = detailById.get(row.dataset.id);
+        (frag || tbody).appendChild(row);
+        if (detail) (frag || tbody).appendChild(detail);
+    });
+    if (frag) tbody.appendChild(frag);
+    tableOrderDirty = false;
+}
+
+// Put every deal row, filtered or not, in the chosen sort. Ties fall back to
+// the page's rank, so the result never depends on the sort before it. Returns
 // true when the order changed.
 function orderRows() {
     const tbody = document.querySelector("#mainTable tbody");
     if (!tbody) return false;
     const key = state.sortKey || DEFAULT_SORT;
     const direction = state.sortDir || defaultSortDir(key);
-    const rows = Array.from(tbody.querySelectorAll(".deal-row"));
+    const rows = orderedRows || Array.from(tbody.querySelectorAll(".deal-row"));
     const sorted = rows.slice().sort((a, b) =>
         compareSort(a, b, key, direction) || (parseFloat(a.dataset.rank) || 0) - (parseFloat(b.dataset.rank) || 0));
     if (sorted.every((row, index) => row === rows[index])) return false;
+    orderedRows = sorted;
     // Use the existing index instead of scanning the catalog once per row.
     indexDeals();
+    const frag = typeof document.createDocumentFragment === "function" ? document.createDocumentFragment() : null;
     sorted.forEach(row => {
         const detail = detailById.get(row.dataset.id);
-        tbody.appendChild(row);
-        if (detail) tbody.appendChild(detail);
+        (frag || tbody).appendChild(row);
+        if (detail) (frag || tbody).appendChild(detail);
     });
+    if (frag) tbody.appendChild(frag);
+    tableOrderDirty = false;
     return true;
 }
 
 function syncCardOrder() {
-    if (cardPoolNode()) syncMountedCards();
+    if (lazyCardMarkup || cardPoolNode()) syncMountedCards();
     else {
         const grid = document.getElementById("cardGrid");
         const tbody = document.querySelector("#mainTable tbody");
         if (!grid || !tbody) return;
         // dealRows() is cached the first time it runs, which is the rank order
         // (new items, then score). Reading that cache put the cards back and
-        // left a % off sort looking unsorted. The table body is the live order.
-        tbody.querySelectorAll(".deal-row").forEach(row => {
+        // left a % off sort looking unsorted. The live order is orderedRows or tbody.
+        (orderedRows || Array.from(tbody.querySelectorAll(".deal-row"))).forEach(row => {
             const card = cardFor(row.dataset.id);
             if (card) grid.appendChild(card);
         });
@@ -2885,28 +3081,30 @@ function syncCardOrder() {
 }
 
 // Keep the first cardShown matching deals in the grid, in the table's order.
-// Deferred cards are parsed only when needed. Previously shown cards stay cached.
+// Deferred cards are built only when needed. Previously shown cards stay cached.
 function syncMountedCards() {
     const grid = document.getElementById("cardGrid");
     const pool = cardPoolNode();
     const sink = pool && (pool.content || pool);
-    if (!grid || !sink || !cardById) return;
-    if (lazyCardMarkup && !document.documentElement.classList.contains("layout-cards")) return;
+    if (!grid || (!sink && !lazyCardMarkup) || !cardById) return;
+    if (lazyCardMarkup && document.documentElement && !document.documentElement.classList.contains("layout-cards")) return;
     const tbody = document.querySelector("#mainTable tbody");
     if (!tbody) return;
+    const sourceRows = orderedRows || Array.from(tbody.querySelectorAll(".deal-row"));
     const visible = [];
-    tbody.querySelectorAll(".deal-row").forEach(row => {
-        if (row.classList.contains("filtered-out") || row.classList.contains("grouped-hide")) return;
+    for (let i = 0; i < sourceRows.length; i++) {
+        const row = sourceRows[i];
+        if (row.classList.contains("filtered-out") || row.classList.contains("grouped-hide")) continue;
         visible.push(row.dataset.id);
-    });
+    }
     const limit = Math.min(cardShown, visible.length);
-    const keep = {};
+    const keep = Object.create(null);
     for (let i = 0; i < limit; i++) keep[visible[i]] = true;
     Array.from(grid.children).forEach(node => {
         if (!node.classList || !node.classList.contains("deal-card")) return;
         if (!keep[node.dataset.id]) {
             if (lazyCardMarkup) node.remove();
-            else sink.appendChild(node);
+            else if (sink) sink.appendChild(node);
         }
     });
     for (let i = 0; i < limit; i++) {
@@ -2982,31 +3180,26 @@ function syncGroupOrder() {
     if (cards.length < 2) return;
     const key = state.sortKey || "rank";
     const direction = state.sortDir || "asc";
-    const members = new Map();
-    document.querySelectorAll("#mainTable tbody .deal-row").forEach(row => {
+    const winners = new Map();
+    const rows = orderedRows || Array.from(document.querySelectorAll("#mainTable tbody .deal-row"));
+    for (let i = 0; i < rows.length; i++) {
+        const row = rows[i];
         const group = row.dataset.group || "";
-        if (!group || row.classList.contains("filtered-out")) return;
-        if (!members.has(group)) members.set(group, []);
-        members.get(group).push(row);
-    });
-    function winner(group) {
-        const list = members.get(group);
-        if (!list || !list.length) return null;
-        let best = list[0];
-        for (let i = 1; i < list.length; i++) {
-            if (compareSort(list[i], best, key, direction) < 0) best = list[i];
-        }
-        return best;
+        if (!group || row.classList.contains("filtered-out")) continue;
+        const best = winners.get(group);
+        if (!best || compareSort(row, best, key, direction) < 0) winners.set(group, row);
     }
     cards.sort((a, b) => {
-        const left = winner(a.dataset.key || "");
-        const right = winner(b.dataset.key || "");
+        const left = winners.get(a.dataset.key || "") || null;
+        const right = winners.get(b.dataset.key || "") || null;
         if (!left && !right) return 0;
         if (!left) return 1;
         if (!right) return -1;
         return compareSort(left, right, key, direction);
     });
-    cards.forEach(card => board.appendChild(card));
+    const frag = typeof document.createDocumentFragment === "function" ? document.createDocumentFragment() : null;
+    cards.forEach(card => (frag || board).appendChild(card));
+    if (frag) board.appendChild(frag);
 }
 
 function sortTable() {
@@ -3014,6 +3207,8 @@ function sortTable() {
 }
 
 function sortSection(tableId, key, direction) {
+    if (tableId === "atlTable" && typeof hydrateSection === "function") hydrateSection("atlSection");
+    if (tableId === "goneTable" && typeof hydrateSection === "function") hydrateSection("goneSection");
     const table = document.getElementById(tableId);
     const tbody = table ? table.querySelector("tbody") : null;
     if (!tbody) return;
@@ -3026,7 +3221,9 @@ function sortSection(tableId, key, direction) {
     table.setAttribute("data-sort-dir", direction);
     const rows = Array.from(tbody.querySelectorAll("tr"));
     rows.sort((a, b) => compareSort(a, b, key, direction));
-    rows.forEach(row => tbody.appendChild(row));
+    const frag = typeof document.createDocumentFragment === "function" ? document.createDocumentFragment() : null;
+    rows.forEach(row => (frag || tbody).appendChild(row));
+    if (frag) tbody.appendChild(frag);
     table.querySelectorAll("[data-sort]").forEach(node => {
         const on = node.getAttribute("data-sort") === key;
         node.classList.toggle("sorted", on);
@@ -3043,13 +3240,24 @@ function applySectionFilters() {
     ["goneSection", "atlSection"].forEach(id => {
         const section = document.getElementById(id);
         if (!section) return;
-        const rows = Array.from(section.querySelectorAll("tbody tr"));
+        const content = section.querySelector(".section-content");
+        const collapsed = !!(content && content.classList.contains("collapsed"));
+        const records = typeof sectionRecords === "function" ? sectionRecords(id) : null;
         let shown = 0;
-        rows.forEach(row => {
-            const hide = !sectionMatches(row);
-            row.classList.toggle("filtered-out", hide);
-            if (!hide) shown += 1;
-        });
+        if (records && collapsed && !section.dataset.hydrated) {
+            for (let i = 0; i < records.length; i++) {
+                if (sectionMatches(records[i])) shown += 1;
+            }
+        } else {
+            if (records && !section.dataset.hydrated && typeof hydrateSection === "function") hydrateSection(id);
+            const rows = Array.from(section.querySelectorAll("tbody tr"));
+            for (let i = 0; i < rows.length; i++) {
+                const row = rows[i];
+                const hide = !sectionMatches(row);
+                if (row.classList.contains("filtered-out") !== hide) row.classList.toggle("filtered-out", hide);
+                if (!hide) shown += 1;
+            }
+        }
         const badge = section.querySelector("h2 .badge");
         if (badge) badge.textContent = String(shown);
     });
@@ -3112,6 +3320,13 @@ function toggleSection(header) {
     header.classList.toggle("collapsed");
     const content = header.nextElementSibling;
     if (content) content.classList.toggle("collapsed");
+    if (content && !content.classList.contains("collapsed")) {
+        const section = header.closest && header.closest(".section");
+        if (section && (section.id === "atlSection" || section.id === "goneSection") && typeof hydrateSection === "function") {
+            hydrateSection(section.id);
+            applySectionFilters();
+        }
+    }
 }
 
 function toggleDetail(row) {
@@ -3159,20 +3374,33 @@ function updateChangeLine() {
         const count = parseInt(raw || "0", 10);
         return Number.isFinite(count) ? count : 0;
     }
-    // Rows under the current category, store, and other filters. The active
-    // chip uses the same rows as the result count. No table yet: the saved
-    // digest totals stay on the chips.
-    function changeMatchCount(kind) {
-        if (!document.querySelectorAll) return null;
+    let counts = null;
+    if (document.querySelectorAll) {
         const rows = dealRows();
-        if (!rows.length) return null;
-        let count = 0;
-        rows.forEach(row => {
-            if (!rowMatches(row, { change: kind })) return;
-            if (state.change === kind && row.classList.contains("grouped-hide")) return;
-            count += 1;
-        });
-        return count;
+        if (rows.length) {
+            counts = { new: 0, drop: 0, lowest: 0, removed: 0 };
+            const allChange = !state.change || state.change === "all";
+            for (let i = 0; i < rows.length; i++) {
+                const row = rows[i];
+                const ds = row.dataset;
+                if (ds.removed === "1") {
+                    if (rowMatches(row, { change: "removed" }) && !(state.change === "removed" && row.classList.contains("grouped-hide"))) {
+                        counts.removed += 1;
+                    }
+                    continue;
+                }
+                const isNew = ds.added === "1";
+                const isDrop = ds.drop === "1";
+                const isLow = ds.hitlow === "1";
+                if (!isNew && !isDrop && !isLow) continue;
+                const liveMatch = allChange ? rowMatches(row) : rowMatches(row, { change: "all" });
+                if (!liveMatch) continue;
+                const grpHide = row.classList.contains("grouped-hide");
+                if (isNew && !(state.change === "new" && grpHide)) counts.new += 1;
+                if (isDrop && !(state.change === "drop" && grpHide)) counts.drop += 1;
+                if (isLow && !(state.change === "lowest" && grpHide)) counts.lowest += 1;
+            }
+        }
     }
     [
         ["btnNew", "New ", "new", "new"],
@@ -3182,7 +3410,7 @@ function updateChangeLine() {
     ].forEach(item => {
         const node = document.getElementById(item[0]);
         if (!node) return;
-        const matched = changeMatchCount(item[2]);
+        const matched = counts ? counts[item[2]] : null;
         node.textContent = item[1] + (matched == null ? digestCount(item[3]) : matched);
     });
 }
@@ -4270,23 +4498,371 @@ function readLayout() {
     return "cards";
 }
 
-// Table rows ship as their <tr> and data-* attributes only, which is all
-// filtering and sorting read. The cells wait as raw text in #tableRows and
-// are parsed the first time the Table layout shows.
-function fillTableRows() {
-    const source = document.getElementById("tableRows");
-    if (!source) return;
-    source.remove();
+const _MONTH_NAMES = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const _STAGE_LABELS = { new: "NEW", price_drop: "PRICE DROP", all_time_low: "ALL-TIME LOW", sold_out: "SOLD OUT", unlisted: "NO LONGER LISTED", gone: "GONE" };
+const _PLACEHOLDER_SVG = '<svg viewBox="0 0 64 64" width="84" height="84" aria-hidden="true"><rect width="64" height="64" fill="#e2e8f0"/><rect x="8" y="28" width="48" height="8" rx="2" fill="#94a3b8"/></svg>';
+
+function escHtml(value) {
+    return String(value == null ? "" : value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+}
+
+function storeSlugClass(store) {
+    return "store-" + String(store || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+}
+
+function moneyFmt(amount, currency) {
+    const num = Number(amount);
+    if (!Number.isFinite(num)) return "N/A";
+    const sym = String(currency || "USD").toUpperCase() === "EUR" ? "€" : "$";
+    return sym + num.toFixed(2);
+}
+
+function monthDayLabel(iso) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || ""));
+    if (!m) return "";
+    const mo = parseInt(m[2], 10);
+    const da = parseInt(m[3], 10);
+    if (mo < 1 || mo > 12 || da < 1 || da > 31) return "";
+    return _MONTH_NAMES[mo - 1] + " " + da;
+}
+
+function thumbMarkup(image, alt, large) {
+    const css = large ? "hero" : "thumb";
+    const wrap = large ? "thumb-wrap hero-wrap" : "thumb-wrap";
+    if (!image) return '<span class="' + wrap + '"><span class="' + css + ' ph">' + _PLACEHOLDER_SVG + "</span></span>";
+    const size = large ? 200 : 84;
+    return '<span class="' + wrap + '"><img class="' + css + '" src="' + escHtml(image) + '" alt="' + escHtml(alt || "") +
+        '" width="' + size + '" height="' + size + '" loading="lazy" decoding="async" ' +
+        'onerror="this.hidden=true;if(this.nextElementSibling)this.nextElementSibling.hidden=false">' +
+        '<span class="' + css + ' ph" hidden>' + _PLACEHOLDER_SVG + "</span></span>";
+}
+
+function discountBand(percent) {
+    const p = Number(percent);
+    if (!Number.isFinite(p)) return "low";
+    if (p >= 40) return "high";
+    if (p >= 25) return "medium";
+    return "low";
+}
+
+function scoreBandName(score) {
+    const n = Number(score);
+    if (!Number.isFinite(n)) return "low";
+    if (n >= 70) return "hot";
+    if (n >= 45) return "good";
+    if (n >= 25) return "mid";
+    return "low";
+}
+
+function buildWhyElement(item, domId) {
+    if (!item || !item.why) return null;
+    const score = item.score != null ? item.score : 0;
+    const p = item.why.p || [0, 0, 0, 0];
+    const d = item.why.d || {};
+    const notes = item.why.n || [];
+    const hint = (title, key, generic) => {
+        const chosen = d[key] || "";
+        return chosen && chosen.toLowerCase() !== title.toLowerCase() ? chosen : generic;
+    };
+    const factors = [
+        ["Discount", p[0] || 0, hint("Discount", "d", "Percent off, max 50")],
+        ["Historical low", p[1] || 0, hint("Historical low", "l", "Points from the lowest price since tracking began. Not a price from before tracking.")],
+        ["Recent drop", p[2] || 0, hint("Recent drop", "r", "Up to 15, or 4 for a smaller dip")],
+        ["Popular size", p[3] || 0, hint("Popular size", "s", "10 when the deck is 8.25–8.75")],
+    ];
+    const div = document.createElement("div");
+    div.className = "why";
+    if (domId) {
+        div.id = domId;
+        div.setAttribute("role", "tooltip");
+    }
+    let rowsHtml = "";
+    for (let i = 0; i < factors.length; i++) {
+        rowsHtml += "<li><span>" + escHtml(factors[i][0]) + " <em>" + escHtml(factors[i][2]) + "</em></span><b>+" + parseInt(factors[i][1], 10) + "</b></li>";
+    }
+    for (let i = 0; i < notes.length; i++) {
+        rowsHtml += '<li class="why-note"><span>' + escHtml(notes[i]) + "</span><b>not scored</b></li>";
+    }
+    div.innerHTML = "<strong>Why " + escHtml(score) + "?</strong><ul>" + rowsHtml +
+        '</ul><p class="why-legend">Discount, historical low, recent drop, and popular size are the whole score. ' +
+        "Historical low uses only prices tracked here. Days tracked are not added. 70 or above is hot.</p>";
+    return div;
+}
+
+function buildDealCard(id, item, row) {
+    const store = item.store || "";
+    const name = item.name || "";
+    const href = item.link || item.url || "";
+    const sym = String(item.currency || "USD").toUpperCase() === "EUR" ? "€" : "$";
+    const storeLink = href
+        ? '<a class="card-store-link" href="' + escHtml(href) + '" target="_blank" rel="noopener"><span class="sr-only">' + escHtml(store ? (name || "Product") + " at " + store : (name || "Product")) + "</span></a>"
+        : "";
+    const quickBtn = '<button type="button" class="card-quick" aria-expanded="false" aria-label="' + escHtml(name ? "Quick view: " + name : "Quick view") + '">Quick view</button>';
+    const card = document.createElement("article");
+    if (item.removed) {
+        card.className = "deal-card filtered-out";
+        const seen = monthDayLabel(item.seen || "");
+        const meta = seen ? "Last seen " + seen + " · " + store : "Last seen · " + store;
+        card.innerHTML = storeLink +
+            '<button type="button" class="star" aria-pressed="false" aria-label="Watch this item">☆</button>' +
+            '<button type="button" class="card-alert">Alert me</button>' +
+            '<div class="media"><div class="card-photo">' + thumbMarkup(item.image, name, true) + '</div>' +
+            '<span class="store-mark">' + escHtml(store) + "</span>" + quickBtn + "</div>" +
+            '<h3 class="product-name">' + escHtml(name) + "</h3>" +
+            '<p class="gone-note">No longer in sale feed</p>' +
+            '<p class="card-prices"><span class="now-price">Last ' + escHtml(moneyFmt(item.price, item.currency)) + "</span></p>" +
+            '<p class="card-meta">' + escHtml(meta) + "</p>";
+    } else {
+        const hasPct = item.discount != null && item.original != null && Number(item.original) > 0;
+        const pctLabel = hasPct ? Math.round(Number(item.discount)) + "% off" : "N/A";
+        const offHtml = !hasPct
+            ? '<span class="discount card-off none" title="This store did not publish a list price, so there is no claimed discount.">No list price</span>'
+            : '<span class="discount card-off ' + discountBand(item.discount) + ' card-drop" title="Store\'s claimed discount versus its list price, not a tracked market price.">↓ ' + escHtml(pctLabel) + "</span>";
+        const soldPill = item.soldout ? ' <span class="pill pill-soldout" title="The store\'s product page says out of stock">Sold out</span>' : "";
+        const listPrice = Number(item.original);
+        const wasHtml = Number.isFinite(listPrice) && listPrice > 0
+            ? '<span class="was-price">Was ' + sym + listPrice.toFixed(2) + '</span><span class="price-sep" aria-hidden="true">·</span>'
+            : '<span class="was-price" hidden></span><span class="price-sep" aria-hidden="true" hidden>·</span>';
+        const avgHtml = item.avg != null
+            ? '<span class="avg-price" data-symbol="' + sym + '">Avg ' + sym + Number(item.avg).toFixed(2) + " (we've seen)</span>"
+            : '<span class="avg-price" data-symbol="' + sym + '" hidden></span>';
+        const found = monthDayLabel(item.first || item.sparkEnd || "");
+        const meta = found ? "Found " + found + " · " + store : store;
+        const truckHtml = Array.isArray(item.truckLabels) && item.truckLabels.length
+            ? '<p class="truck-fit-label">' + escHtml(item.truckLabels.join("; ")) + "</p>"
+            : "";
+        card.className = "deal-card" + (item.listed ? " on-list" : "") + (item.soldout ? " sold-out" : "");
+        card.innerHTML = storeLink +
+            '<button type="button" class="star" aria-pressed="false" aria-label="Watch this item">☆</button>' +
+            '<button type="button" class="card-alert">Alert me</button>' +
+            '<div class="media"><div class="card-photo">' + thumbMarkup(item.image, name, true) + "</div>" +
+            '<span class="store-mark">' + escHtml(store) + "</span>" + quickBtn + "</div>" +
+            '<h3 class="product-name">' + escHtml(name) + "</h3>" +
+            truckHtml +
+            '<div class="card-pricing"><div class="card-trend">' +
+            '<div class="card-sparkline"><button type="button" class="spark-hit spark-card" data-id="' + escHtml(id) + '" aria-label="Price history"></button></div>' +
+            '<p class="card-offer">' + offHtml + soldPill + "</p></div>" +
+            '<p class="card-prices">' + wasHtml + '<span class="now-price">Now ' + escHtml(moneyFmt(item.price, item.currency)) + "</span></p>" +
+            '<p class="card-average">' + avgHtml + "</p></div>" +
+            '<p class="card-meta">' + escHtml(meta) + "</p>";
+    }
+    if (row && row.dataset) {
+        Object.keys(row.dataset).forEach(k => { card.dataset[k] = row.dataset[k]; });
+    } else {
+        populateDealDataset(card.dataset, id, item);
+    }
+    return card;
+}
+
+function buildRowCells(row, item) {
+    if (!row || !item || row.firstChild) return;
+    const id = row.dataset.id || "";
+    const store = item.store || "";
+    const name = item.name || "";
+    const href = item.link || item.url || "";
+    const linkHtml = href
+        ? '<a class="product-link" href="' + escHtml(href) + '" target="_blank" rel="noopener">' + escHtml(name) + "</a>"
+        : escHtml(name);
     const holder = document.createElement("template");
-    holder.innerHTML = "<table><tbody>" + unpackMarkup(source.textContent) + "</tbody></table>";
+    if (item.removed) {
+        const sizeHtml = item.size ? escHtml(item.size) : "—";
+        holder.innerHTML = "<table><tbody><tr>" +
+            "<td>" + thumbMarkup(item.image, name, false) + "</td>" +
+            '<td><button type="button" class="star" aria-pressed="false" aria-label="Watch this item">☆</button></td>' +
+            '<td><span class="store-badge ' + storeSlugClass(store) + '">' + escHtml(store) + "</span></td>" +
+            "<td>" + escHtml(item.brand || "") + "</td>" +
+            '<td><span class="part-badge">' + escHtml(item.part || "") + "</span></td>" +
+            "<td>" + sizeHtml + "</td>" +
+            '<td class="product-name">' + linkHtml + '<div class="row-meta"><span class="gone-note">No longer in sale feed</span></div></td>' +
+            '<td class="price-cell"><span class="price price-new">' + escHtml(moneyFmt(item.price, item.currency)) + "</span></td>" +
+            '<td class="price price-old">' + (item.original != null ? escHtml(moneyFmt(item.original, item.currency)) : "N/A") + "</td>" +
+            "<td></td><td>" + escHtml(item.seen || "") + "</td><td></td></tr></tbody></table>";
+    } else {
+        const sym = String(item.currency || "USD").toUpperCase() === "EUR" ? "€" : "$";
+        const sizeHtml = item.size ? '<span class="size-badge">' + escHtml(item.size) + "</span>" : "—";
+        let badgesHtml = "";
+        (item.badges || []).forEach(pair => {
+            if (pair && pair[0]) badgesHtml += '<span class="pill pill-' + escHtml(pair[0]) + '">' + escHtml(pair[1] || "") + "</span>";
+        });
+        if (item.listed) badgesHtml += '<span class="pill pill-list">Watchlist</span>';
+        let lowHtml = "";
+        if (item.hitlow) lowHtml = '<span class="pill pill-newlow" title="Reached the lowest tracked price in this scan">New low</span>';
+        else if (item.lowest) lowHtml = '<span class="quiet-low" title="Lowest price since tracking began: at least 3 observations spanning 7 days. This is not a price from before tracking.">Verified low</span>';
+        else if (item.atlow) lowHtml = '<span class="quiet-low" title="Matches the lowest price tracked so far. It does not yet meet the 3-observation, 7-day rule, and says nothing about prices from before tracking.">At lowest tracked price</span>';
+        const stageHtml = item.stageKey && item.stage ? '<span class="stage stage-' + escHtml(item.stageKey) + '">' + escHtml(item.stage) + "</span>" : "";
+        const soldHtml = item.soldout ? ' <span class="pill pill-soldout" title="The store\'s product page says out of stock">Sold out</span>' : "";
+        const dropHtml = item.dropAmt
+            ? '<div class="delta">−' + sym + Number(item.dropAmt).toFixed(2) + " (−" + Number(item.dropPct || 0).toFixed(1) + "% vs prior sale)</div>"
+            : "";
+        const hasPct = item.discount != null && item.original != null && Number(item.original) > 0;
+        const pctLabel = hasPct ? Math.round(Number(item.discount)) + "% off" : "N/A";
+        const trendKey = item.trend === "down" || item.trend === "up" ? item.trend : "stable";
+        const trendSym = trendKey === "down" ? "↓" : trendKey === "up" ? "↑" : "→";
+        const trendTitle = trendKey === "down" ? "Price down" : trendKey === "up" ? "Price up" : "Price steady";
+        const scoreVal = item.score != null ? item.score : 0;
+        const band = scoreBandName(scoreVal);
+        holder.innerHTML = "<table><tbody><tr>" +
+            "<td>" + thumbMarkup(item.image, name, false) + "</td>" +
+            '<td><button type="button" class="star" aria-pressed="false" aria-label="Watch this item">☆</button></td>' +
+            '<td><span class="store-badge ' + storeSlugClass(store) + '">' + escHtml(store) + "</span></td>" +
+            "<td>" + escHtml(item.brand || "") + "</td>" +
+            '<td><span class="part-badge">' + escHtml(item.part || "") + "</span></td>" +
+            "<td>" + sizeHtml + "</td>" +
+            '<td class="product-name">' + linkHtml + '<div class="row-meta">' + badgesHtml + lowHtml + stageHtml + soldHtml + "</div></td>" +
+            '<td class="price-cell"><button type="button" class="price-btn" data-id="' + escHtml(id) + '"><span class="price price-new">' + escHtml(moneyFmt(item.price, item.currency)) + '</span></button>' +
+            '<button type="button" class="spark-hit" data-id="' + escHtml(id) + '" aria-label="Price history"></button>' + dropHtml + "</td>" +
+            '<td class="price price-old">' + (item.original != null ? escHtml(moneyFmt(item.original, item.currency)) : "N/A") + "</td>" +
+            '<td><span class="discount ' + discountBand(item.discount) + '">' + escHtml(pctLabel) + "</span></td>" +
+            '<td class="days-cell"><span class="trend trend-' + trendKey + '" title="' + trendTitle + '">' + trendSym + "</span>" + escHtml(item.held || "") + "</td>" +
+            '<td class="score-cell"><button type="button" class="score-btn score-' + band + '" aria-expanded="false" aria-controls="why-' + escHtml(id) + '">' +
+            escHtml(scoreVal) + (item.hot ? '<span class="hot">HOT</span>' : "") +
+            '</button><button type="button" class="info-dot score-info" aria-expanded="false" aria-controls="why-' + escHtml(id) + '" aria-label="Score breakdown">i</button></td></tr></tbody></table>';
+    }
+    const tr = holder.content.querySelector("tr");
+    if (tr) row.replaceChildren(...Array.from(tr.childNodes));
+}
+
+const sectionRecordCache = Object.create(null);
+
+function sectionRecords(sectionId) {
+    if (sectionRecordCache[sectionId] !== undefined) return sectionRecordCache[sectionId];
+    const dataId = sectionId === "atlSection" ? "atlData" : sectionId === "goneSection" ? "goneData" : "";
+    const node = dataId ? document.getElementById(dataId) : null;
+    if (!node) {
+        sectionRecordCache[sectionId] = null;
+        return null;
+    }
+    try {
+        const raw = JSON.parse(node.textContent);
+        const list = (Array.isArray(raw) ? raw : []).map(tuple => {
+            if (sectionId === "atlSection") {
+                const [store, part, brand, name, url, link, price, lowdate, obs, title] = tuple;
+                const search = [name, store, part, brand, "all-time low"].filter(Boolean).join(" ");
+                return { dataset: { store, part, brand, name, url, link: link || url, price: price == null ? "" : String(price), lowdate, observations: obs === "" ? "" : String(obs), title: title || "All-time low", search } };
+            }
+            const [store, part, brand, name, url, link, price, seen, stageKey] = tuple;
+            const stage = _STAGE_LABELS[stageKey] || "";
+            const search = [name, store, part, brand, stage].filter(Boolean).join(" ");
+            return { dataset: { store, part, brand, name, url, link: link || url, price: price == null ? "" : String(price), seen, stage, stageKey, search } };
+        });
+        sectionRecordCache[sectionId] = list;
+        return list;
+    } catch (err) {
+        sectionRecordCache[sectionId] = null;
+        return null;
+    }
+}
+
+function hydrateSection(sectionId) {
+    const section = document.getElementById(sectionId);
+    if (!section || section.dataset.hydrated) return;
+    const records = sectionRecords(sectionId);
+    const tbody = section.querySelector("tbody");
+    section.dataset.hydrated = "1";
+    if (!records || !tbody || tbody.firstChild) return;
+    const frag = document.createDocumentFragment();
+    for (let i = 0; i < records.length; i++) {
+        const d = records[i].dataset;
+        const tr = document.createElement("tr");
+        tr.dataset.store = d.store;
+        tr.dataset.part = d.part;
+        tr.dataset.brand = d.brand;
+        tr.dataset.name = d.name;
+        tr.dataset.price = d.price;
+        tr.dataset.search = d.search;
+        if (d.url) tr.dataset.url = d.url;
+        const href = d.link || d.url;
+        const linkHtml = href
+            ? '<a class="product-link" href="' + escHtml(href) + '" target="_blank" rel="noopener">' + escHtml(d.name) + "</a>"
+            : escHtml(d.name);
+        if (sectionId === "atlSection") {
+            tr.dataset.lowdate = d.lowdate;
+            tr.dataset.observations = d.observations;
+            tr.innerHTML = '<td><span class="store-badge ' + storeSlugClass(d.store) + '">' + escHtml(d.store) + "</span></td>" +
+                '<td><span class="part-badge">' + escHtml(d.part) + "</span></td>" +
+                '<td class="product-name">' + linkHtml + ' <span class="atl-badge" title="' + escHtml(d.title) + '">ALL-TIME LOW</span></td>' +
+                '<td class="price price-new">' + escHtml(moneyFmt(d.price, "USD")) + "</td>" +
+                "<td>" + escHtml(d.lowdate) + "</td>" +
+                "<td>" + escHtml(d.observations) + "</td>";
+        } else {
+            tr.dataset.seen = d.seen;
+            tr.dataset.stage = d.stage;
+            const stageHtml = d.stageKey && d.stage ? '<span class="stage stage-' + escHtml(d.stageKey) + '">' + escHtml(d.stage) + "</span>" : "";
+            tr.innerHTML = '<td><span class="store-badge ' + storeSlugClass(d.store) + '">' + escHtml(d.store) + "</span></td>" +
+                '<td><span class="part-badge">' + escHtml(d.part) + "</span></td>" +
+                '<td class="product-name">' + linkHtml + "</td>" +
+                '<td class="price">' + escHtml(moneyFmt(d.price, "USD")) + "</td>" +
+                "<td>" + escHtml(d.seen) + "</td>" +
+                "<td>" + stageHtml + "</td>";
+        }
+        frag.appendChild(tr);
+    }
+    tbody.appendChild(frag);
+}
+
+let tableHydrateTimer = 0;
+
+function hydrateVisibleTableRows() {
+    clearTimeout(tableHydrateTimer);
+    tableHydrateTimer = 0;
     indexDeals();
-    holder.content.querySelectorAll("tr[data-id]").forEach(full => {
-        const row = rowById.get(full.dataset.id);
-        if (row && !row.firstChild) row.replaceChildren(...Array.from(full.childNodes));
-    });
-    applyStars();
-    paintOfferPrices();
-    refreshCharts();
+    const items = (typeof catalog === "function" ? catalog().items : null) || {};
+    const rows = orderedRows || dealRows();
+    const pending = [];
+    for (let i = 0; i < rows.length; i++) {
+        const row = rows[i];
+        if (row.firstChild || row.classList.contains("filtered-out") || row.classList.contains("grouped-hide")) continue;
+        if (items[row.dataset.id]) pending.push(row);
+    }
+    if (!pending.length) return;
+    const stars = starSet();
+    let cursor = 0;
+    function step(limit) {
+        let count = 0;
+        while (cursor < pending.length && count < limit) {
+            const row = pending[cursor++];
+            if (row.firstChild) continue;
+            const item = items[row.dataset.id];
+            if (!item) continue;
+            buildRowCells(row, item);
+            paintStar(row, stars.has(row.dataset.url));
+            count += 1;
+        }
+        if (count > 0) {
+            paintOfferPrices();
+            refreshCharts();
+        }
+        if (cursor < pending.length && !document.documentElement.classList.contains("layout-cards")) {
+            tableHydrateTimer = setTimeout(() => step(100), 0);
+        }
+    }
+    step(100);
+}
+
+// Table rows hydrate their cells the first time the Table layout shows, from
+// #catalogJson (or legacy #tableRows text when present).
+function fillTableRows() {
+    if (typeof syncTableDomOrder === "function") syncTableDomOrder();
+    const source = document.getElementById("tableRows");
+    if (source) {
+        source.remove();
+        const holder = document.createElement("template");
+        holder.innerHTML = "<table><tbody>" + unpackMarkup(source.textContent) + "</tbody></table>";
+        indexDeals();
+        holder.content.querySelectorAll("tr[data-id]").forEach(full => {
+            const row = rowById.get(full.dataset.id);
+            if (row && !row.firstChild) row.replaceChildren(...Array.from(full.childNodes));
+        });
+        applyStars();
+        paintOfferPrices();
+        refreshCharts();
+        return;
+    }
+    hydrateVisibleTableRows();
 }
 
 function applyLayout(mode) {
@@ -4524,7 +5100,9 @@ function emptyResetPlan(entries, revealed, order) {
 }
 
 function goneRows() {
-    return Array.from(document.querySelectorAll("#goneTable tbody tr"));
+    const dom = Array.from(document.querySelectorAll("#goneTable tbody tr"));
+    if (dom.length) return dom;
+    return (typeof sectionRecords === "function" && sectionRecords("goneSection")) || [];
 }
 
 function goneRowMatches(row, over) {
@@ -5256,6 +5834,7 @@ function quickSymbol(item) {
             return String(offers[i].currency || "USD").toUpperCase() === "EUR" ? "€" : "$";
         }
     }
+    if (item && item.currency) return String(item.currency).toUpperCase() === "EUR" ? "€" : "$";
     return "$";
 }
 
@@ -6311,6 +6890,10 @@ function appendQuickScore(parent, card) {
         const node = card.querySelector(".card-score .why");
         if (node && String(node.className || "").split(/\s+/).indexOf("why") >= 0) why = node;
     }
+    if (!why && card.dataset && card.dataset.id && typeof catalog === "function" && typeof buildWhyElement === "function") {
+        const item = (catalog().items || {})[card.dataset.id];
+        if (item && item.why) why = buildWhyElement(item);
+    }
     if (!why && (score == null || score === "")) return;
     const block = document.createElement("details");
     block.className = "quick-score" + (card.dataset && card.dataset.hot === "1" ? " is-hot" : "");
@@ -6582,7 +7165,16 @@ function wireQuickView() {
 }
 
 function placeScoreFloat(cell, anchor) {
-    const why = cell.querySelector(".why");
+    let why = cell.querySelector(".why");
+    if (!why && typeof catalog === "function" && typeof buildWhyElement === "function") {
+        const row = cell.closest && cell.closest(".deal-row, .deal-card");
+        const id = row && row.dataset ? row.dataset.id : "";
+        const item = id ? (catalog().items || {})[id] : null;
+        if (item && item.why) {
+            why = buildWhyElement(item, "why-" + id);
+            if (why) cell.appendChild(why);
+        }
+    }
     const priceCard = cell.closest(".deal-card");
     const price = priceCard ? priceCard.querySelector(".card-prices") : null;
     if (why) placeFloat(why, anchor || cell, price);

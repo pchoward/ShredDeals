@@ -1225,10 +1225,37 @@ def _sort_headers(table_id, columns):
 
 
 def _atl_section(low_items, history):
-    rows = [
+    entries = []
+    for item in low_items:
+        try:
+            status = all_time_low_status(item, history)
+            store = item.get("store") or "Unknown"
+            part = item.get("part") or ""
+            name = item.get("name") or ""
+            brand = deal_brand(item, name, part)
+            observations = status.get("observations")
+            title = status.get("title") or "All-time low"
+            url = item.get("url") or ""
+            link = shop_href(item) or ""
+            entries.append([
+                store,
+                part,
+                brand,
+                name,
+                url,
+                link if link != url else "",
+                _price(item.get("price_new")),
+                status.get("low_date") or "",
+                "" if observations in (None, "") else observations,
+                "" if title == "All-time low" else title,
+            ])
+        except Exception as exc:
+            logger.error("All-time low row failed: %s", exc)
+    data = json.dumps(entries, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+    return "\n".join([
         '<div class="section" id="atlSection">',
         '<div class="section-header collapsed" onclick="toggleSection(this)">',
-        f'<h2>All-time lows <span class="badge">{len(low_items)}</span></h2>',
+        f'<h2>All-time lows <span class="badge">{len(entries)}</span></h2>',
         '<span class="toggle-icon">▼</span></div>',
         '<div class="section-content collapsed">',
         '<p class="lede">Current sale price equals the lowest price tracked for that listing. '
@@ -1244,44 +1271,10 @@ def _atl_section(low_items, history):
             ("Low since", "lowdate"),
             ("Observations", "observations"),
         )),
-        "</tr></thead><tbody>",
-    ]
-    for item in low_items:
-        try:
-            status = all_time_low_status(item, history)
-            store = item.get("store") or "Unknown"
-            part = item.get("part") or ""
-            name = item.get("name") or ""
-            brand = deal_brand(item, name, part)
-            observations = status.get("observations")
-            title = escape(status.get("title") or "All-time low", quote=True)
-            search = " ".join(bit for bit in (name, store, part, brand, "all-time low") if bit)
-            rows.append(
-                "<tr "
-                + _data_attrs((
-                    ("store", store),
-                    ("part", part),
-                    ("brand", brand),
-                    ("name", name),
-                    ("price", _price_attr(item.get("price_new"))),
-                    ("lowdate", status.get("low_date") or ""),
-                    ("observations", "" if observations in (None, "") else observations),
-                    ("search", search),
-                ))
-                + ">"
-                f'<td><span class="store-badge {_store_class(store)}">{escape(store)}</span></td>'
-                f'<td><span class="part-badge">{escape(part)}</span></td>'
-                f'<td class="product-name">{_product_link(item)} '
-                f'<span class="atl-badge" title="{title}">ALL-TIME LOW</span></td>'
-                f'<td class="price price-new">{_money(item.get("price_new"))}</td>'
-                f'<td>{escape(status.get("low_date") or "")}</td>'
-                f'<td>{escape("" if observations in (None, "") else str(observations))}</td>'
-                "</tr>"
-            )
-        except Exception as exc:
-            logger.error("All-time low row failed: %s", exc)
-    rows.append("</tbody></table></div></div>")
-    return "\n".join(rows)
+        "</tr></thead><tbody></tbody></table>",
+        f'<script type="application/json" id="atlData">{data}</script>',
+        "</div></div>",
+    ])
 
 
 def _euro_note(groups):
@@ -1931,26 +1924,156 @@ def render_page(data, changes, price_history=None, failed_keys=None, generated_a
     for index, record in enumerate(records):
         record["id"] = str(index)
         record["rank"] = index
-        catalog_json[record["id"]] = {
+        item = record["item"]
+        entry = {
             "name": record["name"],
             "url": record["url"],
-            **({"link": record["link"]} if record.get("link") and record["link"] != record["url"] else {}),
             "store": record["store"],
             "part": record["part"],
-            "size": record["width_key"],
-            "length": record["length_key"],
-            "wheelbase": record["wheel_key"],
-            "held": record["held"],
-            "first": record["first"],
-            "last": record["last"],
-            "stage": STAGE_LABEL.get(record.get("stage") or "", ""),
-            "image": record["image"],
-            "images": product_image_urls(record["item"], record["image"]),
+            "rank": index,
+            "score": record["score"]["score"],
         }
+        if record.get("link") and record["link"] != record["url"]:
+            entry["link"] = record["link"]
+        if record.get("brand"):
+            entry["brand"] = record["brand"]
+        price_val = _price(item.get("price_new"))
+        if price_val is not None:
+            entry["price"] = price_val
+        orig_val = _price(item.get("price_old"))
+        if orig_val is not None:
+            entry["original"] = orig_val
+        if record.get("percent") is not None:
+            entry["discount"] = round(record["percent"], 1)
+        currency = str(item.get("currency") or "USD").upper()
+        if currency != "USD":
+            entry["currency"] = currency
+        if record.get("days"):
+            entry["days"] = record["days"]
+        if record.get("at_days"):
+            entry["daysat"] = record["at_days"]
+        if record.get("held"):
+            entry["held"] = record["held"]
+        if record.get("first"):
+            entry["first"] = record["first"]
+        if record.get("last"):
+            entry["last"] = record["last"]
+        stage_key = record.get("stage") or ""
+        if stage_key:
+            entry["stageKey"] = stage_key
+            stage_label = STAGE_LABEL.get(stage_key, "")
+            if stage_label:
+                entry["stage"] = stage_label
+        if record.get("image"):
+            entry["image"] = record["image"]
+        for dst, val in (
+            ("size", record.get("width_key")),
+            ("length", record.get("length_key")),
+            ("wheelbase", record.get("wheel_key")),
+            ("color", record.get("color")),
+            ("diameter", record.get("diameter")),
+            ("shape", record.get("shape")),
+            ("deckshape", deck_shape(record.get("name") or "") if record.get("part") == "Decks" else ""),
+            ("trucksize", record.get("truck_size")),
+            ("truckheight", record.get("truck_height")),
+            ("construction", record.get("construction")),
+            ("abec", record.get("abec")),
+            ("prottype", record.get("prot_type")),
+            ("packsize", record.get("pack_size") if record.get("pack_kind") else ""),
+            ("packtype", record.get("pack_kind")),
+            ("dropday", record.get("drop_day")),
+            ("trend", record.get("trend")),
+            ("group", (record.get("group") or {}).get("key")),
+        ):
+            if val:
+                entry[dst] = val
+        diameters_list = item.get("diameters_mm") or ([item["diameter_mm"]] if item.get("diameter_mm") else [])
+        if diameters_list:
+            entry["diameters"] = ",".join(str(v) for v in diameters_list)
+        if item.get("widths"):
+            entry["widths"] = ",".join(str(v) for v in item["widths"])
+        if item.get("spec_offers"):
+            entry["specOffers"] = item["spec_offers"]
+        if record.get("duros"):
+            entry["duros"] = ",".join(record["duros"])
+        if record.get("truck_offers"):
+            entry["truckOffers"] = record["truck_offers"]
+            truck_labels = list(dict.fromkeys(
+                o["brand_label"] + " " + (o["native"] or "size not listed") + " · " + truck_fit.range_text(o)
+                for o in record["truck_offers"] if o.get("available") is not False
+            ))
+            if truck_labels:
+                entry["truckLabels"] = truck_labels
+        shoe_sizes = record.get("shoe_sizes") or []
+        if shoe_sizes:
+            entry["shoesize"] = ",".join(shoe_sizes)
+            for src_key, dst_key in (("shoe_prices", "shoeprices"), ("shoe_compares", "shoecompares")):
+                mapping = item.get(src_key) or {}
+                encoded = [f"{s}:{mapping[s]}" for s in shoe_sizes if mapping.get(s) not in (None, "")]
+                if encoded:
+                    entry[dst_key] = ",".join(encoded)
+        if record.get("prot_sizes"):
+            entry["protsize"] = ",".join(record["prot_sizes"])
+        for flag_key, cond in (
+            ("soldout", record.get("sold_out")),
+            ("added", record.get("added")),
+            ("drop", record.get("drop") is not None),
+            ("lowest", record.get("lowest")),
+            ("hitlow", record.get("hit_low")),
+            ("atlow", record.get("at_tracked_low")),
+            ("fresh", record.get("fresh")),
+            ("back", record.get("back")),
+            ("hot", record.get("hot")),
+            ("highlight", record.get("highlight")),
+            ("listed", record.get("listed")),
+        ):
+            if cond:
+                entry[flag_key] = 1
+        points = clip_daily_prices(record.get("prices"), 90, record.get("spark_end"))
+        if len(points) >= 2 and any(abs(p - points[0][1]) >= 0.005 for _, p in points) and record.get("average") is not None:
+            entry["avg"] = round(float(record["average"]), 2)
+        shown_badges = [[b.get("kind") or "", b.get("label") or ""] for b in _shown_badges(record)]
+        if shown_badges:
+            entry["badges"] = shown_badges
+        if record.get("drop") is not None and record.get("drop_amount"):
+            entry["dropAmt"] = round(float(record["drop_amount"]), 2)
+            try:
+                entry["dropPct"] = round(float(record["drop"].get("percent_vs_prior")), 1)
+            except (TypeError, ValueError):
+                entry["dropPct"] = 0.0
+        if record.get("spark_end"):
+            entry["sparkEnd"] = str(record["spark_end"])[:10]
+        score_obj = record["score"]
+        s_parts = score_obj.get("parts") or {}
+        why = {"p": [int(s_parts.get(k) or 0) for k in ("discount", "lowest", "drop", "size")]}
+        specific = {}
+        notes = []
+        for factor in score_obj.get("breakdown") or []:
+            label = factor.get("label") or ""
+            if not label:
+                continue
+            if factor.get("points"):
+                lowered = label.lower()
+                if label.endswith("% off"):
+                    specific["d"] = label
+                elif "lowest" in lowered:
+                    specific["l"] = label
+                elif "reduced" in lowered:
+                    specific["r"] = label
+                elif label == "Popular size":
+                    specific["s"] = label
+            else:
+                notes.append(label)
+        if specific:
+            why["d"] = specific
+        if notes:
+            why["n"] = notes
+        entry["why"] = why
         # Other sports' filter fields (sports/bmx/specs.py); Skate has none.
         for key in ("kind", "wheel_size", "condition", "gender", "lengths", "sizes"):
-            if record["item"].get(key):
-                catalog_json[record["id"]][key] = record["item"][key]
+            if item.get(key):
+                entry[key] = item[key]
+        catalog_json[record["id"]] = entry
 
     by_group = {}
     for record in records:
@@ -1994,12 +2117,17 @@ def render_page(data, changes, price_history=None, failed_keys=None, generated_a
                     ),
                 }
             )
-        catalog_json[record["id"]]["offers"] = offers
-        history_json[record["url"] or f"#{record['id']}"] = {
+        if len(offers) > 1 or offers[0]["availability"] != "On sale" or offers[0]["currency"] != "USD":
+            catalog_json[record["id"]]["offers"] = offers
+        gallery = product_image_urls(record["item"], record["image"])
+        hist_entry = {
             "series": record["chain"],
             "daily": _daily_points(record["prices"]),
             "seriesList": series,
         }
+        if gallery:
+            hist_entry["images"] = gallery
+        history_json[record["url"] or f"#{record['id']}"] = hist_entry
 
     store_counts = {}
     part_counts = {}
@@ -2115,6 +2243,8 @@ def render_page(data, changes, price_history=None, failed_keys=None, generated_a
                 highlight_urls.add(url)
     for record in records:
         record["highlight"] = record.get("url") in highlight_urls
+        if record["highlight"]:
+            catalog_json[record["id"]]["highlight"] = 1
 
     chunks = [
         "<!DOCTYPE html>",
@@ -3050,34 +3180,26 @@ def render_page(data, changes, price_history=None, failed_keys=None, generated_a
         + _promo_strip(sport.id)
         + '<div id="emptyState" class="empty-state" hidden></div>'
     )
-    chunks.append(f'<div class="table-wrap"><table id="mainTable"><thead><tr>{"".join(head)}</tr></thead><tbody>')
-    # Each table row is only its <tr> with the data-* attributes page.js
-    # filters and sorts on. The cells wait as raw text in #tableRows (not
-    # parsed, so they cost no DOM) until the Table layout is first shown.
-    cell_chunks = []
+    chunks.append(f'<div class="table-wrap"><table id="mainTable"><thead><tr>{"".join(head)}</tr></thead><tbody></tbody></table></div>')
+    # Only the first page of default-view cards is rendered on the server for
+    # instant paint. All remaining cards, table cells and row metadata are built
+    # on demand in page.js from #catalogJson (single source of truth).
     card_chunks = ['<div class="card-grid" id="cardGrid">']
-    pool_chunks = []
-    shown_decks = 0
-    pooled_decks = 0
+    shown_default = 0
+    pooled_default = 0
+    deal_order = []
     # Built in the default sort (% off) so the first cards are right before
     # page.js runs; it re-sorts the same way. ``rank`` keeps the drops-first
     # order for the "Today's drops & new first" option.
     for record in sorted(records, key=_default_sort_key):
         try:
-            row_html = _row_html(record)
-            card_html = _card_html(record)
-            opening, _, cells = row_html.partition(">")
-            chunks.append(opening + "></tr>")
-            cell_chunks.append(f'<tr data-id="{_attr(record["id"])}">{cells}')
-            # The fresh visit is Decks, in this same rank order. The first
-            # page of those cards is in the grid; everything else waits.
-            if record["part"] == "Decks" and shown_decks < CARD_PAGE_SIZE:
-                card_chunks.append(card_html)
-                shown_decks += 1
-            else:
-                if record["part"] == "Decks":
-                    pooled_decks += 1
-                pool_chunks.append(card_html)
+            deal_order.append(record["id"])
+            is_default_view = (record["part"] == "Decks") if sport.is_default else True
+            if is_default_view and shown_default < CARD_PAGE_SIZE:
+                card_chunks.append(_card_html(record))
+                shown_default += 1
+            elif is_default_view:
+                pooled_default += 1
         except Exception as exc:
             logger.error("Row render failed for %s: %s", record.get("url"), exc)
     try:
@@ -3088,33 +3210,53 @@ def render_page(data, changes, price_history=None, failed_keys=None, generated_a
     for index, removed in enumerate(removed_feed):
         row_id = f"g{index}"
         try:
-            opening, _, cells = _removed_row_html(removed, row_id).partition(">")
-            chunks.append(opening + "></tr>")
-            cell_chunks.append(f'<tr data-id="{row_id}">{cells}')
-            pool_chunks.append(_removed_card_html(removed, row_id))
-            catalog_json[row_id] = {
+            deal_order.append(row_id)
+            rem_price = _price(removed.get("price"))
+            rem_old = _price(removed.get("price_old"))
+            rem_pct = percent_off_value(removed.get("price"), removed.get("price_old"))
+            rem_entry = {
+                "removed": 1,
                 "name": removed["name"],
                 "url": removed["url"],
                 "store": removed["store"],
                 "part": removed["part"],
-                "image": removed.get("image") or "",
-                "images": product_image_urls(removed["item"], removed.get("image") or ""),
-                "daily": [],
-                "series": [],
             }
+            if removed.get("brand"):
+                rem_entry["brand"] = removed["brand"]
+            if removed.get("width_key"):
+                rem_entry["size"] = removed["width_key"]
+            if rem_price is not None:
+                rem_entry["price"] = rem_price
+            if rem_old is not None:
+                rem_entry["original"] = rem_old
+            if rem_pct is not None:
+                rem_entry["discount"] = round(rem_pct, 1)
+            rem_curr = str(removed.get("currency") or "USD").upper()
+            if rem_curr != "USD":
+                rem_entry["currency"] = rem_curr
+            if removed.get("last_seen"):
+                rem_entry["seen"] = removed["last_seen"]
+            if removed.get("image"):
+                rem_entry["image"] = removed["image"]
+            catalog_json[row_id] = rem_entry
+            rem_gallery = product_image_urls(removed["item"], removed.get("image") or "")
+            if rem_gallery and (removed["url"] or f"#{row_id}") not in history_json:
+                history_json[removed["url"] or f"#{row_id}"] = {
+                    "series": [],
+                    "daily": [],
+                    "seriesList": [],
+                    "images": rem_gallery,
+                }
         except Exception as exc:
             logger.error("Disappeared row failed for %s: %s", removed.get("url"), exc)
-    chunks.append("</tbody></table></div>")
-    chunks.append(f'<script type="text/html" id="tableRows">{_script_text("".join(cell_chunks))}</script>')
     card_chunks.append("</div>")
-    more_hidden = "" if pooled_decks else " hidden"
+    more_hidden = "" if pooled_default else " hidden"
     card_chunks.append(
         f'<button type="button" class="show-more-cards" id="showMoreCards"{more_hidden}>'
         "Show more</button>"
     )
     chunks.append("".join(card_chunks))
-    chunks.append(f'<script type="text/html" id="cardPool">{_script_text("".join(pool_chunks))}</script>')
-    chunks.append(_group_board(records))
+    chunks.append('<div class="group-board" id="groupBoard" hidden></div>')
     chunks.append('<section id="liveCatalogDeals" class="catalog-live" aria-labelledby="liveCatalogTitle" hidden>'
                   '<h2 id="liveCatalogTitle">More deals from other shops</h2>'
                   '<p class="catalog-live-disclosure">Results from Shopify Catalog. Prices and stock from each shop; check before you buy.</p>'
@@ -3176,8 +3318,11 @@ def render_page(data, changes, price_history=None, failed_keys=None, generated_a
             "scanLabel": format_scan_et(generated_at),
             "chartNote": CHART_NOTE,
             "views": list(STARTER_VIEWS),
+            "order": deal_order,
             "items": catalog_json,
-        }
+        },
+        ensure_ascii=False,
+        separators=(",", ":"),
     ).replace("<", "\\u003c")
     chunks.append(
         '<div id="sparkPanel" hidden>'
@@ -3187,7 +3332,11 @@ def render_page(data, changes, price_history=None, failed_keys=None, generated_a
         '<div id="sparkTip" hidden></div>'
     )
     chunks.append(f'<script type="application/json" id="catalogJson">{payload}</script>')
-    history_payload = json.dumps({"generated": str(generated_at), "items": history_json}).replace("<", "\\u003c")
+    history_payload = json.dumps(
+        {"generated": str(generated_at), "items": history_json},
+        ensure_ascii=False,
+        separators=(",", ":"),
+    ).replace("<", "\\u003c")
     chunks.append(f'<script type="application/json" id="historyJson">{history_payload}</script>')
     ranges_literal = json.dumps(
         [
@@ -4074,47 +4223,39 @@ def _activity_html(sales, generated_at, history_html=""):
 
 def _gone_section(history, current_data, today, failed_keys):
     rows = recently_gone(history, current_data, today=today, skip_keys=failed_keys)
-    body = []
+    entries = []
     for row in rows:
         store = row.get("store") or "Unknown"
         part = row.get("part") or ""
         name = row.get("name") or ""
         brand = listing_brand(name, part)
-        stage = STAGE_LABEL.get(row.get("stage") or "", "")
-        search = " ".join(bit for bit in (name, store, part, brand, stage) if bit)
-        body.append(
-            "<tr "
-            + _data_attrs((
-                ("store", store),
-                ("part", part),
-                ("brand", brand),
-                ("name", name),
-                ("price", _price_attr(row.get("price"))),
-                ("seen", row.get("last_seen") or ""),
-                ("stage", stage),
-                ("search", search),
-            ))
-            + ">"
-            f'<td><span class="store-badge {_store_class(store)}">{escape(store)}</span></td>'
-            f'<td><span class="part-badge">{escape(part)}</span></td>'
-            f'<td class="product-name">{_product_link(row)}</td>'
-            f'<td class="price">{_money(row.get("price"))}</td>'
-            f'<td>{escape(row.get("last_seen") or "")}</td>'
-            f'<td>{_stage_html(row.get("stage"))}</td>'
-            "</tr>"
-        )
+        stage_key = row.get("stage") or ""
+        url = row.get("url") or ""
+        link = shop_href(row) or ""
+        entries.append([
+            store,
+            part,
+            brand,
+            name,
+            url,
+            link if link != url else "",
+            _price(row.get("price")),
+            row.get("last_seen") or "",
+            stage_key,
+        ])
+    data = json.dumps(entries, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
     note = (
         "Kept for 7 days after a listing is missing from two successful scans in a row, "
         "with the last price and the last day it was seen. "
         "Sold out means the product page says out of stock. Otherwise the listing is no longer on the sale page. "
         "Column headers sort this table. Search, price, store, type, and brand use the same choices as All Deals."
     )
-    if not rows:
+    if not entries:
         note = "Nothing has disappeared in the last 7 days. " + note
     return (
         '<div class="section gone-section" id="goneSection">'
         '<div class="section-header collapsed" onclick="toggleSection(this)">'
-        f'<h2>Recently gone <span class="badge">{len(rows)}</span></h2>'
+        f'<h2>Recently gone <span class="badge">{len(entries)}</span></h2>'
         '<span class="toggle-icon">▼</span></div>'
         '<div class="section-content collapsed">'
         f'<p class="lede">{escape(note)}</p>'
@@ -4128,5 +4269,5 @@ def _gone_section(history, current_data, today, failed_keys):
             ("Last seen", "seen"),
             ("Stage", "stage"),
         ))
-        + f"</tr></thead><tbody>{''.join(body)}</tbody></table></div></div>"
+        + f'</tr></thead><tbody></tbody></table><script type="application/json" id="goneData">{data}</script></div></div>'
     )

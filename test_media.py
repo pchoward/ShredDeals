@@ -64,11 +64,13 @@ class MediaTests(unittest.TestCase):
     def test_gallery_reaches_the_static_report_catalog(self):
         item = {"name": "Baker Team Deck 8.25", "url": "https://example.com/deck", "price_new": "40", "price_old": "80", "part": "Decks", "store": "Zumiez", "image": "https://example.com/front.jpg", "images": ["https://example.com/front.jpg", "https://example.com/back.jpg", "javascript:bad"]}
         html = build_report_html({"Zumiez_Decks": [item]}, {}, generated_at="2026-10-18")
-        data = json.loads(BeautifulSoup(html, "html.parser").find(id="catalogJson").string)
+        soup = BeautifulSoup(html, "html.parser")
+        data = json.loads(soup.find(id="catalogJson").string)
         product = next(iter(data["items"].values()))
         self.assertNotIn("images", data)
         self.assertEqual(product["image"], item["image"])
-        self.assertEqual(product["images"], [item["image"], "https://example.com/back.jpg"])
+        hist = json.loads(soup.find(id="historyJson").string)
+        self.assertEqual(hist["items"][item["url"]]["images"], [item["image"], "https://example.com/back.jpg"])
 
     def test_history_keeps_the_image(self):
         item = {

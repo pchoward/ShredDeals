@@ -214,17 +214,65 @@ def spec_fields(catalog_text):
     return fields
 
 
+_CATALOG_JSON = re.compile(r'<script type="application/json" id="catalogJson">(.*?)</script>', re.S)
+_TECH_JSON = re.compile(r'<script type="application/json" id="technicalCatalog">(.*?)</script>', re.S)
+
+
+def _catalog_of(text):
+    match = _CATALOG_JSON.search(text)
+    if not match:
+        return None
+    try:
+        data = json.loads(match.group(1))
+    except ValueError:
+        return None
+    return data if isinstance(data, dict) and isinstance(data.get("order"), list) and isinstance(data.get("items"), dict) else None
+
+
 def rows_of(page_path):
     """The searchable rows of one built sport page."""
+    with open(page_path, encoding="utf-8") as handle:
+        text = handle.read()
+    tech_match = _TECH_JSON.search(text)
+    tech_text = tech_match.group(1) if tech_match else ""
+    specs = _spec_words(tech_text) if tech_text else {}
+    values = _spec_values(tech_text) if tech_text else {}
+    catalog = _catalog_of(text)
+    if catalog is not None:
+        items = catalog["items"]
+        rows = []
+        for row_id in catalog["order"]:
+            item = items.get(row_id)
+            if not isinstance(item, dict) or item.get("removed") or not item.get("name"):
+                continue
+            row = {"id": str(row_id)}
+            for field in FIELDS:
+                if field == "id":
+                    continue
+                val = item.get(field)
+                if val not in (None, ""):
+                    row[field] = str(val)
+            offers = item.get("truckOffers")
+            if offers:
+                keys = []
+                for offer in offers if isinstance(offers, list) else []:
+                    key = (offer or {}).get("key") if isinstance(offer, dict) else None
+                    if key and key not in keys:
+                        keys.append(key)
+                if keys:
+                    row["truckNatives"] = " ".join(keys)
+            url = item.get("url") or ""
+            if specs.get(url):
+                row["specs"] = specs[url]
+            if values.get(url):
+                row["values"] = values[url]
+            rows.append(row)
+        return rows
     parser = _Rows()
     # Fed whole: fed in pieces, the parser never passed on the spec catalog's
     # text (2026-12-05: no deal got its spec words, so "158 snowboard" found nothing).
-    with open(page_path, encoding="utf-8") as handle:
-        parser.feed(handle.read())
+    parser.feed(text)
     parser.close()
-    text = "".join(parser._chunks)
-    specs = _spec_words(text) if text else {}
-    values = _spec_values(text) if text else {}
     rows = []
     for row, url in zip(parser.rows, parser.urls):
         row = dict(row)
@@ -258,7 +306,7 @@ def fields_of(page_path):
     """The typed-spec fields of one built sport page (see spec_fields)."""
     with open(page_path, encoding="utf-8") as handle:
         text = handle.read()
-    match = re.search(r'<script type="application/json" id="technicalCatalog">(.*?)</script>', text, re.S)
+    match = _TECH_JSON.search(text)
     return spec_fields(match.group(1)) if match else []
 
 
@@ -267,12 +315,22 @@ _HERO = re.compile(r'<img class="hero" src="([^"]+)"')
 
 
 def cards_of(page_path):
-    """{row id: [store link, photo]} from a built page's card template, for the
+    """{row id: [store link, photo]} from a built page's catalog data, for the
     search preview (owner, 2026-12-05: option A, a separate file fetched only
     when a preview shows; the search file stays light)."""
     import html as html_lib
     with open(page_path, encoding="utf-8") as handle:
         text = handle.read()
+    catalog = _catalog_of(text)
+    if catalog is not None:
+        items = catalog["items"]
+        cards = {}
+        for row_id in catalog["order"]:
+            item = items.get(row_id)
+            if not isinstance(item, dict) or item.get("removed"):
+                continue
+            cards[str(row_id)] = [item.get("link") or item.get("url") or "", item.get("image") or ""]
+        return cards
     pool = text.find('id="cardPool"')
     start = text.find('id="cardGrid"')
     end = text.find("</script>", pool) if pool >= 0 else len(text)
