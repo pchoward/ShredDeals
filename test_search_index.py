@@ -27,6 +27,8 @@ PAGE = """<html><body><table>
 <tr class="deal-row" data-id="10" data-url="https://shop.example/truck" data-store="Zumiez" data-part="Trucks"
     data-brand="Independent" data-name="Independent Stage 11 Hollow Trucks"
     data-truck-offers="[{&quot;key&quot;:&quot;independent:159&quot;},{&quot;key&quot;:&quot;independent:149&quot;}]"></tr>
+<tr class="deal-row" data-id="11" data-removed="1" data-url="https://shop.example/disappeared"
+    data-part="Drivetrain" data-name="Disappeared Bluebird Chain" data-price="20.00"></tr>
 </table>
 <script type="application/json" id="technicalCatalog">{"fields": [
   {"key": "lens", "label": "Lens", "param": "bmx_lens", "categories": ["Goggles"], "values": ["Mirror (tinted)"]},
@@ -78,6 +80,7 @@ class SearchIndexTests(unittest.TestCase):
 
     def test_rows_keep_the_search_fields_and_leave_offers_out(self):
         rows = {row["id"]: row for row in search_index.rows_of(self.page)}
+        self.assertNotIn("11", rows)  # The Disappeared tab is not a live deal.
         chain = rows["7"]
         self.assertEqual(chain["name"], 'Odyssey Bluebird Chain - Single Speed 1/2" x 1/8"')
         self.assertEqual((chain["store"], chain["part"], chain["price"], chain["discount"]),
