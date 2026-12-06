@@ -372,6 +372,43 @@ async function main(){
       await page.keyboard.press('Escape');
       await frame.waitForSelector('#quickView[hidden]',{state:'attached'});
       assert.equal(await rowQuick.getAttribute('aria-expanded'),'false');
+      if(width===1440){
+       await page.setViewportSize({width:1280,height:800});
+       await frame.waitForFunction(()=>innerWidth===1280);
+       const fit=await frame.evaluate(()=>{
+        const board=document.querySelector('.board');
+        const br=board.getBoundingClientRect();
+        const tbl=document.getElementById('mainTable');
+        const tr=tbl.getBoundingClientRect();
+        const th=tbl.querySelector('thead th').getBoundingClientRect();
+        const r1=tbl.querySelector('tbody tr.deal-row:not(.filtered-out)');
+        const r1r=r1.getBoundingClientRect();
+        const thumbR=r1.querySelector('.thumb-wrap').getBoundingClientRect();
+        const starR=r1.querySelector('.star').getBoundingClientRect();
+        const priceR=r1.querySelector('.price-cell').getBoundingClientRect();
+        const scoreR=r1.querySelector('.score-cell').getBoundingClientRect();
+        const rows=[...tbl.querySelectorAll('tbody tr.deal-row:not(.filtered-out)')];
+        let scrolledClear=true;
+        if(rows.length>5){
+         rows[5].scrollIntoView({block:'start'});
+         const thAfter=tbl.querySelector('thead th').getBoundingClientRect();
+         const r6After=rows[5].getBoundingClientRect();
+         scrolledClear=document.documentElement.scrollTop===0&&r6After.top>=thAfter.bottom-1;
+         board.scrollTop=0;
+        }
+        return {
+         fitsBoard:tr.right<=br.right+1&&board.scrollWidth<=board.clientWidth+1,
+         priceVisible:priceR.width>0&&priceR.right<=br.right+1,
+         scoreVisible:scoreR.width>0&&scoreR.right<=br.right+1,
+         thumbClearOfStar:thumbR.right<=starR.left+1,
+         row1ClearAtTop:r1r.top>=th.bottom-1,
+         scrolledClear,
+        };
+       });
+       assert.deepEqual(fit,{fitsBoard:true,priceVisible:true,scoreVisible:true,thumbClearOfStar:true,row1ClearAtTop:true,scrolledClear:true});
+       await page.setViewportSize({width,height:1000});
+       await frame.waitForFunction(expected=>innerWidth===expected,width);
+      }
       await frame.locator('#layoutCards').click();
       assert(await frame.locator('#cardGrid .deal-card:not(.filtered-out)').first().isVisible());
      }

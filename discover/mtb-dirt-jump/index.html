@@ -2242,7 +2242,7 @@ select option:disabled { color: #94a3b8; }
 .show-results { display: none; }
 .facet-value[aria-pressed="true"] .facet-count { color: #1d4ed8; }
 @media (min-width: 801px) {
-    html, body { height: 100%; overflow: hidden; }
+    html, body { height: 100%; overflow: hidden; overflow: clip; }
     /* The base min-height: 100vh is taller than the viewport minus the nav, so
        it wins over height and the page stays scrollable by exactly the bar.
        That slide hides the first row under the sticky nav and cannot be
@@ -2255,6 +2255,7 @@ select option:disabled { color: #94a3b8; }
     }
     .rail { height: 100%; max-height: none; overflow: hidden; }
     .board { height: 100%; overflow-y: auto; overflow-x: hidden; }
+    html:not(.layout-cards) .board { scroll-padding-top: 3.25rem; }
     /* The nav is outside this scrollport. top: var(--stick-top) shoved the
        header down by the whole nav and across the first rows. top: 0 still
        left the board's 0.4rem padding as a gap under the bar, so pull the
@@ -3056,6 +3057,135 @@ body.alerts-open { overflow: hidden; }
 .deal-row .row-quick:focus-visible {
     outline: 2px solid var(--blue);
     outline-offset: 1px;
+}
+#mainTable {
+    width: 100%;
+    max-width: 100%;
+    table-layout: auto;
+}
+#mainTable thead th {
+    padding: 0.45rem 0.4rem;
+    font-size: 0.68rem;
+    line-height: 1.2;
+}
+#mainTable td {
+    padding: 0.45rem 0.4rem;
+}
+#mainTable .thumb-wrap,
+#mainTable .thumb,
+#mainTable .thumb.ph {
+    width: 48px;
+    height: 48px;
+    overflow: hidden;
+}
+#mainTable .thumb.ph svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+#mainTable th:nth-child(1),
+#mainTable td:nth-child(1) {
+    width: 56px;
+    padding-right: 0.2rem;
+}
+#mainTable th:nth-child(2),
+#mainTable td:nth-child(2) {
+    width: 28px;
+    padding-inline: 0.15rem;
+    text-align: center;
+}
+#mainTable td:nth-child(3) {
+    max-width: 104px;
+}
+#mainTable td:nth-child(3) .store-badge {
+    white-space: normal;
+    line-height: 1.2;
+}
+#mainTable td:nth-child(4) {
+    max-width: 96px;
+    overflow-wrap: break-word;
+    line-height: 1.25;
+}
+#mainTable td:nth-child(5),
+#mainTable td:nth-child(6) {
+    max-width: 88px;
+    overflow-wrap: break-word;
+}
+#mainTable td.product-name {
+    min-width: 160px;
+    max-width: none;
+    overflow-wrap: break-word;
+}
+#mainTable td.product-name .product-link {
+    font-size: 0.875rem;
+    line-height: 1.28;
+}
+#mainTable td.price-cell {
+    white-space: nowrap;
+}
+#mainTable td.price-cell .price-new {
+    font-size: 0.96rem;
+}
+#mainTable td.price-cell .delta {
+    white-space: normal;
+    max-width: 120px;
+    font-size: 0.68rem;
+    line-height: 1.2;
+}
+#mainTable td.price-old {
+    white-space: nowrap;
+    font-size: 0.75rem;
+}
+#mainTable td:nth-child(10) {
+    white-space: nowrap;
+}
+#mainTable td:nth-child(10) .discount {
+    padding: 0.1rem 0.36rem;
+    font-size: 0.72rem;
+}
+#mainTable th.days-head {
+    white-space: normal;
+    max-width: 120px;
+}
+#mainTable th.days-head button {
+    display: inline-block;
+}
+#mainTable td.days-cell {
+    white-space: normal;
+    max-width: 120px;
+    font-size: 0.72rem;
+    line-height: 1.25;
+}
+#mainTable td.score-cell {
+    white-space: nowrap;
+}
+#scoreTip {
+    left: auto;
+    right: 0;
+}
+@media (max-width: 1360px) {
+    #mainTable th:nth-child(5),
+    #mainTable td:nth-child(5),
+    #mainTable th:nth-child(6),
+    #mainTable td:nth-child(6) {
+        display: none;
+    }
+}
+@media (max-width: 1120px) {
+    #mainTable th:nth-child(4),
+    #mainTable td:nth-child(4),
+    #mainTable th:nth-child(9),
+    #mainTable td:nth-child(9) {
+        display: none;
+    }
+}
+@media (max-width: 960px) {
+    #mainTable th:nth-child(1),
+    #mainTable td:nth-child(1),
+    #mainTable th:nth-child(11),
+    #mainTable td:nth-child(11) {
+        display: none;
+    }
 }
 .deal-card .star,
 .deal-card .card-alert {

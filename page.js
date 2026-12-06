@@ -4881,6 +4881,7 @@ function applyLayout(mode) {
         /* private mode should not break the page */
     }
     fitCardPhotos();
+    if (!cards && typeof measureBar === "function") measureBar();
     if (cards && chartGeneration) refreshCharts();
 }
 
