@@ -1,0 +1,91 @@
+# Antigravity backlog: December 6, 2026
+
+All page UI goes to Antigravity, on a trial basis (owner, 2026-12-06: "all ui to antigravity, for now on a trial basis"). Codex's old queue is `docs/codex-backlog-2026-11-07.md`: tasks 1–32 and 34–38 are done, and its unbuilt tasks 33 and 39 are listed below. Their full briefs stay in that file.
+
+Do the tasks in order, one PR each, with both PR checks green before review. The owner merges.
+
+**Read first:**
+- `CLAUDE.md`: the standing rules.
+- `docs/menu-wireframe.md`: the menu map and its rules. Change the wireframe first, then the code.
+
+**Keep unchanged everywhere:**
+- URL parameter names. Old links must keep working; add aliases instead.
+- `localStorage` keys (`salesscraper2.*` included, even after the repo is renamed).
+- The saved-view format.
+- Stored data files (`previous_data.json`, `price_history.json`).
+- Claude's files: `sports/headings.py`, `stores/`, `sports/`, `search_index.py`, `top_deals.py`.
+- Data contracts: `#catalogJson`, `#technicalCatalog`, `navigation/*.json`. Claude's search index reads `#catalogJson` (PR #434), so ask before changing its shape.
+
+**Owner rules that apply to UI:**
+- **Filters stay fully visible** (owner, 2026-11-29): they're the site's key differentiator. Don't tuck them under "More filters" or hide them by default.
+- **Top deals tab:** after BMX, never first or above the tabs (rule 10 in the wireframe).
+- **Parked until the owner asks:** rendering the catalog on the homepage instead of in the frame, Product/Offer structured data, "Ships to" by country, live Shopify search UI.
+
+**Tests:** `python -m unittest` and the browser checks in `ci/` (pattern: `ci/check_category_navigation.cjs`). New Python test files go in the `_config.yml` exclude list. Check every change at 390 px and 1280 px.
+
+---
+
+## A1. Publisher pages for AvantLink (was Codex task 39)
+The owner wants to apply to AvantLink soon. The full brief is task 39 in `docs/codex-backlog-2026-11-07.md`:
+- About, How it works, Contact, Privacy, Terms, Affiliate disclosure and Guides pages, plus a 404 page.
+- Sitemap and Search Console.
+- Policy text from `docs/publisher/policy-drafts.md`. Contact is alerts@shreddeals.com, never `deals@`.
+
+Close #332 when it merges.
+
+## A2. "Didn't work?" on promo codes (was Codex task 33)
+The Worker endpoint is live in code (`POST /v1/promo-report`; migration 0003 needs the owner's Deploy Worker run). The full brief is task 33 in the Codex backlog.
+
+## A3. Desktop cards: 4–5 columns, readable
+**Why** (Antigravity's review): at 1280 px the grid has 8 columns of ~123 px. Names, stores and the average line are cut off (`Quasi Dream 8.25"...`, `Sourceboa...`), while phone cards are easier to read than desktop ones.
+
+**Wanted:**
+- **Width:** a minimum card width of about 220 px, so 1280 px shows 4–5 columns and 1600 px about 6. Phones keep today's 2 columns.
+- **Text:** names wrap to two lines before truncating. Store and "Found" lines don't cut words mid-way.
+- **Photos:** a fixed-ratio photo box (`object-fit: contain` on a light background), so mixed photo shapes and dark backgrounds don't make rows uneven. Keep the lazy loading.
+
+**Keep:** card content and order, the sort, and `CARD_PAGE_SIZE` paging.
+
+## A4. Quick view on desktop
+**Why:** phones have a Quick view (price history chart, 90-day average, all-time low), but desktop cards don't offer it.
+
+**Wanted:** the same Quick view on desktop, from a button on the card (visible on hover and keyboard focus) and from the table row. The card's main link still goes to the store.
+
+## A5. Table view at 1280 px
+**Why:** the table overflows sideways at 1280 px, cutting off `TRACKED AT PRICE` and `SCORE`, and the sticky header covers row 1 when scrolling.
+
+**Wanted:**
+- **Fit:** the table fits 1280 px without sideways scrolling: tighter columns, wrapped names, and less important columns dropped at narrower widths (not Price or Score).
+- **Header:** the sticky header never covers a row.
+
+## A6. Less chrome above the first deals
+**Why:** the first cards start at y ≈ 295 px, lower on MTB, whose 30-store strip wraps to 3 rows.
+
+**Wanted:**
+- **Store strip:** one row, with "+N more" that opens the rest. The store filters in the sidebar stay fully visible; this is only the strip.
+- **Shopper wording:**
+  - "vs previous scrape" (`page.py` `#changePrefix`, `page.js`) becomes "Since last update".
+  - "last scan 20 hours ago" becomes "Updated 20h ago".
+  - Element ids stay.
+- **Space:** move the cards up where spacing allows, without hiding filters or the promo strip.
+
+## A7. Top deals: search and suggestions
+**Why:**
+- On Top deals, "See all 827 results" goes to `?sport=top&q=helmet` but the 60 cards shown aren't filtered.
+- Suggestions came out all Skate, though MTB and Ski had 10× more matches.
+
+**Wanted:**
+- **See all:** on Top deals, "See all" lists the matches by sport, each linking to that sport's page with the query (the cross-sport links of task 35). Or it filters the Top deals cards when they match. Pick the clearer one and say which in the PR.
+- **Suggestions:** spread suggestions across sports in proportion to their matches, at least one from each sport that has any.
+
+## A8. Phone snags (390 px)
+- **Tabs:** the category button (`Decks 643 ▾`) sits on top of the Top deals tab.
+- **Popover:** switching to Top deals can leave the previous sport's category popover open; close it on any tab switch.
+- **Promo strip:** its "→ 2 more" button overlaps the last promo chip.
+
+## A9. Same top-right buttons on every sport
+**Why:** Subscribe is enabled on Skate but disabled on Ski, Snowboard, MTB and BMX, and Explore only appears on MTB.
+
+**Wanted:**
+- **Explore:** show it on every sport, or none. Say which in the PR.
+- **Subscribe:** its label reads "Subscribe to ShredDeals deal emails" (`page.js`), not SkateDeals. Leave which sports enable Subscribe as it is: alert delivery isn't on yet, and Claude is checking the Turnstile ("The captcha check failed") error on the Worker side.

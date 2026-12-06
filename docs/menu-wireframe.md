@@ -57,8 +57,8 @@ filters. **Change the wireframe first, then the code.**
    and boots with gear, and other sports' clothing (moto, snow) stays out.
    Apparel has its own scrape (`catalogs/<sport>/apparel`), merged into the sport's
    page when it is built. Rules: `sports/apparel.py`; stores:
-   `sports/apparel_stores.py`. Skate's Type/Gender/Size filters need Codex
-   (task 31): Skate's sidebar is built in `page.py`/`page.js`.
+   `sports/apparel_stores.py`. Skate's Type/Gender/Size filters are built
+   (task 31) in `page.py`/`page.js`, where Skate's sidebar lives.
 9. **Snowboard** (owner, 2026-11-29) is the fifth sport: **Snowboards · Bindings ·
    Boots**, then the shared gear (Helmets · Goggles · Gloves · Protection ·
    Backpacks). Its filters follow Tactics' own: Snowboards: Size (cm), Width
