@@ -88,7 +88,9 @@ The Worker endpoint is live in code (`POST /v1/promo-report`; migration 0003 nee
 
 **Wanted:**
 - **Explore:** show it on every sport, or none. Say which in the PR.
-- **Subscribe:** its label reads "Subscribe to ShredDeals deal emails" (`page.js`), not SkateDeals. Leave which sports enable Subscribe as it is: alert delivery isn't on yet, and Claude is checking the Turnstile ("The captcha check failed") error on the Worker side.
+- **Subscribe:** its label and the alerts form copy read ShredDeals, not SkateDeals (`page.js`: the Subscribe button's `aria-label`, "Get general SkateDeals deal emails", the consent line).
+- **"Why N?" popover off Skate:** only Skate decks earn popular-size points. On other sports `item.why.p` now has three entries (discount, lowest, drop). When it does, `buildWhyElement` leaves out the "Popular size" row and says "Discount, historical low and recent drop are the whole score." The footer and the Score column tip already say this (Claude's PR).
+- **Leave alone:** which sports enable Subscribe. Alert delivery isn't on yet, and Claude is checking the Turnstile ("The captcha check failed") error on the Worker side.
 
 ## A10. Old brand links keep working
 **Why:** pages now show one spelling per brand (Claude's PR, owner review 2026-12-06). For example "FA" → "Fucking Awesome", "Death Wish" → "Deathwish", "Gsport" → "G-Sport". A link or saved view with `brand=FA` would otherwise match nothing.
