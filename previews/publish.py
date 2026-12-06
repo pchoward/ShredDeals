@@ -113,7 +113,7 @@ def publish(output=SOURCE, catalogs=None):
     if engine.is_symlink():
         raise ValueError('Public assets must not be symlinks')
     engine.write_text('\n'.join((SOURCE / name).read_text() for name in (
-        'truck-fit.js', 'search/vendor/minisearch.js', 'search/search.js', 'search/cross-sport.js', 'search/search-miss.js'
+        'truck-fit.js', 'search/vendor/minisearch.js', 'search/search.js', 'search/cross-sport.js', 'search/search-miss.js', 'search/instant-preview.js'
     )))
     from page import ALERTS_UI_CONFIG
     if ALERTS_UI_CONFIG.get('apiBase'):

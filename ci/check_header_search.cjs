@@ -122,6 +122,92 @@ async function checkCrossSport(browser, base) {
     } finally { await page.close(); }
 }
 
+async function checkInstantPreview(browser, base, output) {
+    const context = await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
+    const page = await context.newPage();
+    const counts = {};
+    const rows = scores => scores.map((score, id) => ({
+        id:String(id),name:'Prime Trail Deal with a Two-Line Product Name',part:'Protection',
+        store:'Fixture Shop',discount:'50',price:String(20+score),score:String(score)
+    }));
+    const indexes = {skate:rows([10,70,50]),mtb:rows([100,90,60])};
+    await context.route('https://fixture.shop/**', route => route.fulfill({body:'Retailer fixture'}));
+    await page.route('**/*', route => {
+        const target = new URL(route.request().url());
+        if (target.hostname === 'fixture.shop') return route.fulfill({body:'Retailer fixture'});
+        return target.origin === base ? route.continue() : route.abort();
+    });
+    await page.route('**/navigation/search-*.json*', route => {
+        const sport = new URL(route.request().url()).pathname.match(/search-(.+)\.json$/)[1];
+        return route.fulfill({json:{aliases:{},rows:indexes[sport] || []}});
+    });
+    await page.route('**/navigation/cards-*.json*', route => {
+        const sport = new URL(route.request().url()).pathname.match(/cards-(.+)\.json$/)[1];
+        counts[sport] = (counts[sport] || 0) + 1;
+        return route.fulfill({json:Object.fromEntries((indexes[sport] || []).map(row =>
+            [row.id,['https://fixture.shop/' + sport + '/' + row.id,'https://fixture.shop/broken.jpg']]))});
+    });
+    try {
+        await page.goto(base + '/?sport=bmx');
+        const header = page.locator('#shellSearch');
+        const popup = page.locator('#shellSuggestions');
+        const cards = popup.locator('.search-preview-result');
+        await header.fill('p');
+        assert.equal(await cards.count(),0);
+        assert.deepEqual(counts,{});
+        await header.fill('prime');
+        await cards.nth(4).waitFor();
+        assert.equal(await cards.count(),5);
+        assert.deepEqual(await cards.locator('.search-preview-pricing strong').allTextContents(),
+            ['$120.00','$110.00','$90.00','$80.00','$70.00']);
+        assert.deepEqual(counts,{mtb:1,skate:1});
+        assert(await popup.evaluate(node => {
+            const dropdown = node.getBoundingClientRect();
+            const input = document.getElementById('shellSearch').getBoundingClientRect();
+            return dropdown.left >= 0 && dropdown.right <= innerWidth && dropdown.top >= input.bottom &&
+                document.documentElement.scrollWidth <= innerWidth;
+        }));
+        await page.screenshot({path:path.join(output,'instant-preview-390.png')});
+        await header.press('ArrowDown');
+        assert.equal(await header.getAttribute('aria-activedescendant'), 'searchPreview0');
+        const fromKey = page.waitForEvent('popup');
+        await header.press('Enter');
+        const tab = await fromKey;
+        await tab.waitForURL('https://fixture.shop/mtb/0');
+        await tab.close();
+        await popup.waitFor({state:'hidden'});
+        await header.fill('prime under $100');
+        await cards.nth(3).waitFor();
+        assert.equal(await cards.count(),4);
+        const fromTap = page.waitForEvent('popup');
+        await cards.first().tap();
+        const tapped = await fromTap;
+        await tapped.waitForURL('https://fixture.shop/skate/1');
+        await tapped.close();
+        await header.fill('prime under $120');
+        await cards.nth(4).waitFor();
+        await header.press('Escape');
+        await popup.waitFor({state:'hidden'});
+        await header.fill('prime under $121');
+        await cards.nth(4).waitFor();
+        await popup.getByRole('option',{name:'See all 6 results'}).tap();
+        await popup.waitFor({state:'hidden'});
+        await page.waitForURL(url => url.searchParams.get('q') === 'prime under $121');
+        await header.fill('zzzz-preview-unmatched');
+        await page.waitForURL(url => url.searchParams.get('q') === 'zzzz-preview-unmatched');
+        await page.waitForTimeout(300);
+        assert(await popup.isHidden());
+        assert.deepEqual(counts,{mtb:1,skate:1});
+        await page.locator('#sport-top').tap();
+        await header.fill('prime');
+        await cards.nth(4).waitFor();
+        await header.press('Enter');
+        await page.waitForURL(url => url.searchParams.get('sport') === 'top' && url.searchParams.get('q') === 'prime');
+        assert(await popup.isHidden());
+        assert.deepEqual(counts,{mtb:1,skate:1});
+    } finally { await context.close(); }
+}
+
 async function main() {
     const [site, output] = process.argv.slice(2);
     fs.mkdirSync(output, {recursive:true});
@@ -131,6 +217,7 @@ async function main() {
     try {
         await checkSearchMisses(browser, base);
         await checkCrossSport(browser, base);
+        await checkInstantPreview(browser, base, output);
         for (const width of [1440, 390]) {
             const page = await browser.newPage({viewport:{width,height:1000}});
             const errors = [];

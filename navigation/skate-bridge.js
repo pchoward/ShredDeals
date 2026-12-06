@@ -136,6 +136,7 @@
         const popup = window.parent.document.getElementById('shellSuggestions');
         if (list && popup) {
             function mirrorSuggestions() {
+                if (window.parent.shredApp?.handlesSearchPreview()) return;
                 const open = !list.hidden && header.ownerDocument.activeElement === header;
                 popup.hidden = !open;
                 header.setAttribute('aria-expanded',String(open));
