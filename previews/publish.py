@@ -113,7 +113,7 @@ def publish(output=SOURCE, catalogs=None, *, search_misses=True):
     if engine.is_symlink():
         raise ValueError('Public assets must not be symlinks')
     engine.write_text('\n'.join((SOURCE / name).read_text() for name in (
-        'truck-fit.js', 'search/vendor/minisearch.js', 'search/search.js', 'search/cross-sport.js', 'search/search-miss.js'
+        'truck-fit.js', 'search/vendor/minisearch.js', 'search/search.js', 'search/cross-sport.js', 'search/search-miss.js', 'search/instant-preview.js'
     )))
     from page import SEARCH_MISS_API_BASE
     if search_misses and SEARCH_MISS_API_BASE:

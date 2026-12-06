@@ -382,10 +382,14 @@
             }
             if(focused&&!stuffPanel.hidden)list.querySelector('[data-view-key='+JSON.stringify(focused)+']')?.focus({preventScroll:true});
         }
+        let instantPreview = null;
         function syncSearch(url) {
             const current = state(url, config);
             const params = new URL(url).searchParams;
-            shellSearch.value = (hasCatalog(current.sport) || (crossSport && current.sport.id === "top")) ? params.get(current.scope ? 'ex_query' : 'q') || '' : '';
+            const query = (hasCatalog(current.sport) || (crossSport && current.sport.id === "top")) ?
+                params.get(current.scope ? 'ex_query' : 'q') || '' : '';
+            if (shellSearch.value !== query) instantPreview?.close();
+            shellSearch.value = query;
             shellSearch.disabled = !(hasCatalog(current.sport) || (crossSport && current.sport.id === "top")) || frame.hasAttribute("data-loading");
         }
         const topMatches = doc.getElementById("topSearchMatches");
@@ -427,6 +431,23 @@
         function searchEvent(type, extra={}) {
             if (!frame.hidden) frame.contentWindow.postMessage({type,...extra},win.location.origin);
         }
+        if (crossSport && config.searchCards && win.ShredInstantPreview) {
+            instantPreview = win.ShredInstantPreview.mount(win, {
+                input: shellSearch,
+                popup: doc.getElementById("shellSuggestions"),
+                search: crossSport,
+                urls: config.searchCards,
+                labels: searchLabels,
+                activeSport() {
+                    const current = state(win.location.href, config);
+                    return !shellSearch.disabled && !current.scope ? current.sport.id : null;
+                },
+                submit() {
+                    if (onTop()) submitTopSearch();
+                    else searchEvent('shreddeals:search-key', { key: 'Enter' });
+                }
+            });
+        }
         shellSearch.addEventListener('focus', () => searchEvent('shreddeals:search-focus',{focused:true}));
         shellSearch.addEventListener('blur', () => {
             doc.getElementById('shellSuggestions').hidden = true;
@@ -434,7 +455,8 @@
             searchEvent('shreddeals:search-focus',{focused:false});
         });
         shellSearch.addEventListener('keydown', event => {
-            if (!['ArrowDown','ArrowUp','Enter','Escape'].includes(event.key)) return;
+            if (event.isComposing || !['ArrowDown','ArrowUp','Enter','Escape'].includes(event.key)) return;
+            if (instantPreview?.keydown(event)) { event.preventDefault(); return; }
             if (onTop()) {
                 if (event.key === "Enter") { event.preventDefault(); submitTopSearch(); }
                 return;
@@ -766,6 +788,7 @@
             frame.contentWindow.postMessage({ type: "shreddeals:restore", href: expected.href, state: historyState && historyState.skateState || null }, win.location.origin);
         }
         function render(focusGroup) {
+            instantPreview?.close();
             closeHeaderMenu();closeMyStuff();stuffReady=false;clearRename();
             doc.getElementById('myStuffViews').replaceChildren();
             doc.getElementById('myStuffSave').disabled=true;doc.getElementById('myStuffWatching').disabled=true;
@@ -860,6 +883,7 @@
                 try {
                     // Reject messages still queued from the previous sport/view.
                     mergeSkateURL(win.location.href, event.data.href, config, currentSport);
+                    if (shellSearch.value !== event.data.query) instantPreview?.close();
                     shellSearch.value = event.data.query;
                 } catch (_) { /* Ignore a late load or foreign path. */ }
                 return;
@@ -887,7 +911,8 @@
         });
         brand.addEventListener("click", () => choose("skate", "sport"));
         render();
-        return { render, choose, chooseView, state: () => state(win.location.href, config), closeCategories, registerCategories, catalogReady, openPhoneFilters, closePhoneFilters, crossSport, paintSearchCounts, searchLabels, bridgeVersion: config.bridgeVersion };
+        return { render, choose, chooseView, state: () => state(win.location.href, config), closeCategories, registerCategories, catalogReady, openPhoneFilters, closePhoneFilters, crossSport, paintSearchCounts,
+            handlesSearchPreview: () => instantPreview?.ownsPopup(), bridgeVersion: config.bridgeVersion };
     }
     return { state, navigate, categoryURL, baseCategoryCounts, skateURL, catalogURL, mergeSkateURL, nextIndex, mount };
 });
