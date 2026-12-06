@@ -634,6 +634,9 @@ async function main(){
      }
      await details.waitFor({state:'visible'});
      assert.match(await details.textContent(),/25% off gear, 15% off parts, until Dec 2 · Applied at checkout/);
+     assert.equal(await details.locator('[data-report-promo]').count(),0);
+     assert.equal(await strip.locator('[data-report-promo]').count(),0);
+     assert.equal(await strip.getByRole('button',{name:'CCS offer details'}).count(),0);
      await page.keyboard.press('Escape');
      await details.waitFor({state:'hidden'});
      if(!phone){
@@ -672,6 +675,84 @@ async function main(){
       document.dispatchEvent(new Event('visibilitychange'));
      });
      assert.deepEqual(await stores(),['CCS','GeneralFixture']);
+    }finally{await page.close();}
+   });
+   for(const width of [1366,390]) await check('mtb',width,'Promo "Didn\'t work?" report button',async()=>{
+    const phone=width===390;
+    const page=await browser.newPage({viewport:{width,height:phone?844:768},isMobile:phone,hasTouch:phone});
+    const requests=[];
+    try{
+     if(phone)await page.addInitScript(()=>{window.SHRED_SEARCH_MISS_API_BASE='https://alerts.example.test/';});
+     else await page.addInitScript(()=>{window.SKATEDEALS_ALERTS={apiBase:'https://alerts.example.test'};});
+     await page.route('**/*',async route=>{
+      const url=new URL(route.request().url());
+      if(url.origin===base)return route.continue();
+      if(url.origin==='https://alerts.example.test'&&url.pathname==='/v1/promo-report'&&route.request().method()==='POST'){
+       const body=JSON.parse(route.request().postData()||'{}');
+       requests.push(body);
+       if(body.store==='CCS'){
+        return route.fulfill({status:202,contentType:'application/json',body:JSON.stringify({ok:true})});
+       }
+       if(phone)return route.abort('failed');
+       return route.fulfill({status:503,contentType:'application/json',body:JSON.stringify({error:'off'})});
+      }
+      return route.abort();
+     });
+     await page.goto(base+'/'+fixtures.mtb.path+'?type=bikes');
+     const strip=page.locator('#promoStrip');
+     const offers=strip.locator('.promo-offer:visible');
+     const stores=()=>offers.locator('a').allTextContents();
+     const details=strip.locator('#promoDetails');
+     await strip.waitFor({state:'visible'});
+     assert.deepEqual(await stores(),['Alpine','Zebra','CCS','GeneralFixture']);
+     const positions=await offers.evaluateAll(nodes=>nodes.map(node=>{
+      const {top,height}=node.getBoundingClientRect();return {top,height};
+     }));
+     assert(positions.every(node=>node.top===positions[0].top&&node.height>=36&&node.height<=40));
+     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+     // No-code offers never get a "Didn't work?" button.
+     for(const storeName of ['Alpine','Zebra']){
+      const noCodeInfo=strip.getByRole('button',{name:storeName+' offer details'});
+      await noCodeInfo.scrollIntoViewIfNeeded();
+      if(phone)await noCodeInfo.tap();else await noCodeInfo.hover();
+      await details.waitFor({state:'visible'});
+      assert.equal(await details.locator('[data-report-promo]').count(),0);
+      await page.keyboard.press('Escape');
+      await details.waitFor({state:'hidden'});
+     }
+     // 202 report hides offer, persists in existing dismiss key, and confirms in #promoStatus.
+     const ccsInfo=strip.getByRole('button',{name:'CCS offer details'});
+     await ccsInfo.scrollIntoViewIfNeeded();
+     if(phone)await ccsInfo.tap();else await ccsInfo.click();
+     await details.waitFor({state:'visible'});
+     const reportBtn=details.getByRole('button',{name:"Didn't work?"});
+     await reportBtn.waitFor({state:'visible'});
+     if(phone)await reportBtn.tap();else await reportBtn.click();
+     await page.waitForFunction(()=>document.querySelectorAll('#promoOffers .promo-offer:not([hidden])').length===3);
+     assert.deepEqual(requests,[{store:'CCS',code:'FIXTURE40'}]);
+     assert.deepEqual(await stores(),['Alpine','Zebra','GeneralFixture']);
+     assert.equal(await strip.locator('#promoStatus').textContent(),"Thanks, we'll stop showing it");
+     const stored=await page.evaluate(()=>({
+      keys:Object.keys(localStorage).filter(k=>k.includes('promo')),
+      dismissed:JSON.parse(localStorage.getItem('shreddeals.promo-dismissed')||'[]'),
+     }));
+     assert.deepEqual(stored.keys,['shreddeals.promo-dismissed']);
+     assert.deepEqual(stored.dismissed.map(id=>JSON.parse(id)),[['CCS','FIXTURE40']]);
+     await page.reload();
+     await strip.waitFor({state:'visible'});
+     assert.deepEqual(await stores(),['Alpine','Zebra','GeneralFixture']);
+     // Non-202 reply still hides offer and says "Thanks" without promising removal.
+     const genInfo=strip.getByRole('button',{name:'GeneralFixture offer details'});
+     await genInfo.scrollIntoViewIfNeeded();
+     if(phone)await genInfo.tap();else await genInfo.click();
+     await details.waitFor({state:'visible'});
+     const genReport=details.getByRole('button',{name:"Didn't work?"});
+     await genReport.waitFor({state:'visible'});
+     if(phone)await genReport.tap();else await genReport.click();
+     await page.waitForFunction(()=>document.querySelectorAll('#promoOffers .promo-offer:not([hidden])').length===2);
+     assert.deepEqual(requests,[{store:'CCS',code:'FIXTURE40'},{store:'GeneralFixture',code:'SPORTS10'}]);
+     assert.deepEqual(await stores(),['Alpine','Zebra']);
+     assert.equal(await strip.locator('#promoStatus').textContent(),'Thanks');
     }finally{await page.close();}
    });
   }
