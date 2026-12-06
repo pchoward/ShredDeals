@@ -138,12 +138,12 @@ test("routes carry watches and the digest; one email holds alerts and today's de
   assert.equal(both.status, 200);
   assert.equal(both.data.results[0].status, "sent");
   const [mail] = (await outbox(env)).slice(before);
-  assert.equal(mail.subject, "SkateDeals: 1 alert and 3 deals today");
-  assert.match(mail.text_body, /Your SkateDeals alerts matched[\s\S]*Today's deals/);
+  assert.equal(mail.subject, "ShredDeals: 1 alert and 3 deals today");
+  assert.match(mail.text_body, /Your ShredDeals alerts matched[\s\S]*Today's deals/);
   assert.match(mail.text_body, /Price drop/);
   assert.match(mail.text_body, /\(was \$54\.99\)/);
   assert.match(mail.text_body, /1 more today: https:\/\/pchoward\.github\.io\//);
-  assert.match(mail.html_body, /See 1 more on SkateDeals/);
+  assert.match(mail.html_body, /See 1 more on ShredDeals/);
 
   // The same day's digest never goes out twice, even in a new delivery.
   const again = await deliver(api, [{ route_id: route.route_id, delivery_id: "2".repeat(64), digest: digestSection() }]);
@@ -154,7 +154,7 @@ test("routes carry watches and the digest; one email holds alerts and today's de
   ]);
   assert.equal(next.data.results[0].status, "sent");
   const last = (await outbox(env)).at(-1);
-  assert.equal(last.subject, "SkateDeals daily deals: 2 today");
+  assert.equal(last.subject, "ShredDeals daily deals: 2 today");
   assert.doesNotMatch(last.text_body, /more today/);
   assert.match(last.text_body, /Unsubscribe: /);
 });

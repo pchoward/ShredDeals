@@ -37,11 +37,11 @@ function footer(links) {
   return {
     text: [
       "",
-      "You get this because you subscribed to SkateDeals alerts and confirmed your email.",
+      "You get this because you subscribed to ShredDeals alerts and confirmed your email.",
       `Manage your alerts: ${links.manage}`,
       `Unsubscribe: ${links.unsubscribe}`,
     ].join("\n"),
-    html: `<p style="color:#64748b;font-size:12px;margin-top:24px">You get this because you subscribed to SkateDeals alerts and confirmed your email.<br>
+    html: `<p style="color:#64748b;font-size:12px;margin-top:24px">You get this because you subscribed to ShredDeals alerts and confirmed your email.<br>
 <a href="${escapeHtml(links.manage)}">Manage your alerts</a> · <a href="${escapeHtml(links.unsubscribe)}">Unsubscribe</a></p>`,
   };
 }
@@ -52,9 +52,9 @@ function wrap(title, bodyHtml) {
 }
 
 export function verificationEmail(links) {
-  const subject = "Confirm your SkateDeals alerts";
+  const subject = "Confirm your ShredDeals alerts";
   const text = [
-    "Someone (hopefully you) asked to get SkateDeals deal alerts at this address.",
+    "Someone (hopefully you) asked to get ShredDeals deal alerts at this address.",
     "",
     `Confirm: ${links.verify}`,
     "",
@@ -62,7 +62,7 @@ export function verificationEmail(links) {
   ].join("\n");
   const html = wrap(
     subject,
-    `<p>Someone (hopefully you) asked to get SkateDeals deal alerts at this address.</p>
+    `<p>Someone (hopefully you) asked to get ShredDeals deal alerts at this address.</p>
 <p><a href="${escapeHtml(links.verify)}" style="background:#1d4ed8;color:#fff;padding:10px 16px;border-radius:6px;text-decoration:none;display:inline-block">Confirm alerts</a></p>
 <p style="color:#64748b">The link works for 48 hours. If you did not ask for this, ignore this email; nothing will be sent.</p>`,
   );
@@ -70,9 +70,9 @@ export function verificationEmail(links) {
 }
 
 export function manageLinkEmail(links) {
-  const subject = "Your SkateDeals alerts link";
+  const subject = "Your ShredDeals alerts link";
   const text = [
-    "Here is a link to see or change your SkateDeals alerts.",
+    "Here is a link to see or change your ShredDeals alerts.",
     "",
     `Manage: ${links.manage}`,
     "",
@@ -80,7 +80,7 @@ export function manageLinkEmail(links) {
   ].join("\n");
   const html = wrap(
     subject,
-    `<p>Here is a link to see or change your SkateDeals alerts.</p>
+    `<p>Here is a link to see or change your ShredDeals alerts.</p>
 <p><a href="${escapeHtml(links.manage)}" style="background:#1d4ed8;color:#fff;padding:10px 16px;border-radius:6px;text-decoration:none;display:inline-block">Manage alerts</a></p>
 <p style="color:#64748b">The link works for 30 days. If you did not ask for it, you can ignore this email.</p>`,
   );
@@ -125,7 +125,7 @@ export function digestEmail(hits, links, digest = null) {
       const was = hit.item.price_old ? ` (was ${money(hit.item.price_old)})` : "";
       return itemRow(hit.item, `${hit.reasons.join(", ")}${hit.note ? ` · ${hit.note}` : ""}`, was);
     });
-    parts.push(section("Your SkateDeals alerts matched", rows));
+    parts.push(section("Your ShredDeals alerts matched", rows));
   }
   if (digest) {
     const rows = digest.items.map((entry) => {
@@ -136,20 +136,20 @@ export function digestEmail(hits, links, digest = null) {
     const done = section("Today's deals", rows);
     if (more > 0) {
       done.text.push(`${more} more today: ${links.site}`, "");
-      done.html += `<p><a href="${escapeHtml(links.site)}">See ${more} more on SkateDeals</a></p>`;
+      done.html += `<p><a href="${escapeHtml(links.site)}">See ${more} more on ShredDeals</a></p>`;
     }
     parts.push(done);
   }
   const plural = (count, word) => `${count} ${word}${count === 1 ? "" : "s"}`;
   let subject;
-  if (hits.length && digest) subject = `SkateDeals: ${plural(hits.length, "alert")} and ${plural(digest.total, "deal")} today`;
-  else if (digest) subject = `SkateDeals daily deals: ${digest.total} today`;
-  else subject = hits.length === 1 ? `SkateDeals alert: ${hits[0].item.name}`.slice(0, 120) : `SkateDeals alerts: ${hits.length} matches`;
+  if (hits.length && digest) subject = `ShredDeals: ${plural(hits.length, "alert")} and ${plural(digest.total, "deal")} today`;
+  else if (digest) subject = `ShredDeals daily deals: ${digest.total} today`;
+  else subject = hits.length === 1 ? `ShredDeals alert: ${hits[0].item.name}`.slice(0, 120) : `ShredDeals alerts: ${hits.length} matches`;
   const end = footer(links);
   return {
     subject,
     text: `${parts.map((part) => part.text.join("\n")).join("\n")}${end.text}`,
-    html: wrap(hits.length ? "Your SkateDeals alerts" : "Today's SkateDeals deals", parts.map((part) => part.html).join("") + end.html),
+    html: wrap(hits.length ? "Your ShredDeals alerts" : "Today's ShredDeals deals", parts.map((part) => part.html).join("") + end.html),
   };
 }
 
