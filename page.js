@@ -2707,11 +2707,16 @@ function syncNavMore(cluster) {
         return;
     }
     cluster.menu.hidden = false;
+    if (toggle && cluster.root.id === "storeFilters") {
+        toggle.textContent = "+" + count + " more";
+        toggle.setAttribute("aria-label", "Show " + count + " more stores");
+    }
 }
 
 function pullPressedNavChip(cluster) {
-    const pressed = cluster.list.querySelector('.quick-chip[aria-pressed="true"]');
-    if (pressed) cluster.row.insertBefore(pressed, cluster.menu);
+    cluster.list.querySelectorAll('.quick-chip[aria-pressed="true"]').forEach(pressed => {
+        cluster.row.insertBefore(pressed, cluster.menu);
+    });
 }
 
 let navFitLock = false;
@@ -2755,7 +2760,13 @@ function fitNavPills() {
                 const viewport = document.documentElement.clientWidth || bar.clientWidth;
                 return Math.min(bar.clientWidth || viewport, viewport);
             };
-            while (limit() > 0 && bar.scrollWidth > limit() + 1 && guard < 40) {
+            const overflowing = () => {
+                const lim = limit();
+                if (lim <= 0) return false;
+                if (bar.scrollWidth > lim + 1) return true;
+                return clusters.some(c => c.row.clientWidth > 0 && c.row.scrollWidth > c.row.clientWidth + 1);
+            };
+            while (overflowing() && guard < 80) {
                 guard += 1;
                 const choice = nextNavOverflow(clusters.map(cluster => ({
                     chips: shownQuickChips(cluster.row).map(chip => ({
@@ -2767,7 +2778,7 @@ function fitNavPills() {
                 const cluster = clusters[choice.cluster];
                 const chip = shownQuickChips(cluster.row)[choice.index];
                 if (!chip) return;
-                cluster.list.appendChild(chip);
+                cluster.list.insertBefore(chip, cluster.list.firstChild);
                 syncNavMore(cluster);
             }
         };
@@ -2777,6 +2788,7 @@ function fitNavPills() {
         settle();
     } finally {
         navFitLock = false;
+        if (typeof measureBar === "function") measureBar();
     }
 }
 
@@ -3367,7 +3379,7 @@ function plural(count, singular, pluralText) {
 
 function updateChangeLine() {
     const prefix = document.getElementById("changePrefix");
-    if (prefix) prefix.textContent = "vs previous scrape";
+    if (prefix) prefix.textContent = "Since last update";
     function digestCount(dataKey) {
         const line = document.getElementById("changeLine");
         const raw = line && line.dataset ? line.dataset[dataKey] : "";
@@ -3610,9 +3622,9 @@ function updateAgo() {
     const seconds = Math.max(0, (Date.now() - parsed) / 1000);
     let label = raw;
     if (seconds < 90) label = "just now";
-    else if (seconds < 5400) label = Math.round(seconds / 60) + " minutes ago";
-    else if (seconds < 129600) label = Math.round(seconds / 3600) + " hours ago";
-    else label = Math.round(seconds / 86400) + " days ago";
+    else if (seconds < 5400) label = Math.round(seconds / 60) + "m ago";
+    else if (seconds < 129600) label = Math.round(seconds / 3600) + "h ago";
+    else label = Math.round(seconds / 86400) + "d ago";
     node.textContent = label;
     updateFreshness();
 }
@@ -7377,6 +7389,10 @@ function onDocumentEscape(event) {
         closeAlerts();
         return;
     }
+    document.querySelectorAll(".more-list").forEach(list => { list.hidden = true; });
+    document.querySelectorAll(".more-toggle").forEach(button => {
+        button.setAttribute("aria-expanded", "false");
+    });
     hideSparkTip();
     closeDrawer();
     closeSparkPanel();

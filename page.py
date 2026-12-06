@@ -2771,7 +2771,10 @@ def render_page(data, changes, price_history=None, failed_keys=None, generated_a
             store_buttons.append(
                 _quick_chip("store", store, store, store_counts[store], order=len(store_buttons))
             )
-    extra_stores = [store for store in sorted(store_counts) if store not in primary_stores]
+    extra_stores = sorted(
+        (store for store in store_counts if store not in primary_stores),
+        key=lambda store: (-store_counts[store], store.lower()),
+    )
     # Every sport's retailers get the same inline treatment as Skate's.
     # fitNavPills can move entries to More only if the row actually overflows.
     for store in extra_stores:
@@ -3108,7 +3111,7 @@ def render_page(data, changes, price_history=None, failed_keys=None, generated_a
         '<button type="button" class="nav-link" id="navTrack" aria-pressed="false">Track</button>'
         '<button type="button" class="nav-link" id="navInsights" aria-pressed="false">Insights</button>'
         "</div>"
-        '<span class="scan-wrap">last scan <time id="lastScan" datetime="'
+        '<span class="scan-wrap">Updated <time id="lastScan" datetime="'
         f'{escape(str(generated_at), quote=True)}">{escape(format_scan_et(generated_at))}</time>'
         f'<span class="scan-exact" id="scanExact">{escape(format_scan_et(generated_at))}</span></span>'
         '<span class="fresh-note" id="freshness"></span>'
@@ -3136,7 +3139,7 @@ def render_page(data, changes, price_history=None, failed_keys=None, generated_a
         'data-baseline="previous-scrape">'
         '<span class="digest-label sr-only">Digest of what changed since the previous daily scrape. '
         'New, price drops, hit lowest, and disappeared use that fixed baseline.</span> '
-        '<span class="baseline-note" id="changePrefix">vs previous scrape</span>'
+        '<span class="baseline-note" id="changePrefix">Since last update</span>'
         '<span class="segment" role="group" aria-label="What changed">'
         '<button type="button" class="change-btn active" id="btnAll" data-change="all" '
         'aria-pressed="true" onclick="setChange(\'all\')">All deals</button> '
