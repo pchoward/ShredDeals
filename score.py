@@ -45,6 +45,12 @@ FORMULA = (
     "Hot means 70 or above."
 )
 
+# Other sports: no part earns the popular-size points (only Skate decks do),
+# so their pages leave that sentence out (owner review, 2026-12-06).
+GEAR_FORMULA = FORMULA.replace(" + popular size", "").replace(
+    "A deck from 8.25\" to 8.75\" adds 10. ", ""
+)
+
 # Short legend for the report. Same four factors as FORMULA. Days tracked
 # are shown beside a deal and are not part of the sum.
 SCORE_LEGEND = (
@@ -54,6 +60,8 @@ SCORE_LEGEND = (
     "+ width fit (10 when the deck is 8.25–8.75 inches). "
     "70 or above is hot. Days tracked are shown for context and are not added."
 )
+
+GEAR_LEGEND = SCORE_LEGEND.replace(" + width fit (10 when the deck is 8.25–8.75 inches). ", ". ")
 
 
 def score_band(score):
