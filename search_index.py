@@ -262,7 +262,7 @@ def fields_of(page_path):
     return spec_fields(match.group(1)) if match else []
 
 
-_CARD = re.compile(r'<article class="deal-card"[^>]*?\bdata-id="(\d+)"[^>]*?\bdata-url="([^"]*)"(.*?)</article>', re.S)
+_CARD = re.compile(r'<article class="deal-card(?: on-list)?"[^>]*?\bdata-id="(\d+)"[^>]*?\bdata-url="([^"]*)"(.*?)</article>', re.S)
 _HERO = re.compile(r'<img class="hero" src="([^"]+)"')
 
 

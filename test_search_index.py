@@ -93,7 +93,7 @@ class SearchIndexTests(unittest.TestCase):
 
     def test_preview_cards_link_each_row_to_its_store_page_and_photo(self):
         # Option A (owner, 2026-12-05): photos in their own file, fetched only for a preview.
-        grid = ('<div id="cardGrid"><article class="deal-card" data-id="9" '
+        grid = ('<div id="cardGrid"><article class="deal-card on-list" data-id="9" '
                 'data-url="https://shop.example/goggle"><p>An initially visible card</p></article></div>')
         pool = ('<script type="text/html" id="cardPool">'
                 '<article class="deal-card" data-id="7" data-url="https://bikemart.example/bluebird?a=1&amp;b=2" '
