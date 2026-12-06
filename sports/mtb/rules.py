@@ -26,7 +26,10 @@ _NOT_MTB=(r'\b(?:campagnolo|campy|super\s+record|chorus|centaur|ekar|shimano\s+1
           # Shimano's road series (R610 Sprinter, RS910 junction, PD-R550). AXS/eTap
           # batteries and chargers fit MTB AXS too, so they stay.
           r'\bzipp\b[^;]*\b(?:202|303|353|404|454|808|858)\b|\bnsw\b|\bturbulent\b|\b\d{2}\|\d{2}\s+gr\b|'
-          r'\bblips?\b|\bsprinter\b|(?<!alfine )\bR[S]?\d{3,4}\b|'
+          r'\bblips?\b|\bsprinter\b|'
+          # SRAM Force (road and gravel cranks, derailleurs and brakes), Zipp's road
+          # stems, TT saddles (owner review, 2026-12-06).
+          r'\bsram\s+force\b|\bzipp\b[^;]*\b(?:sl\s+(?:sprint|speed)|service\s+course)\b|\btt\s+saddles?\b|(?<!alfine )\bR[S]?\d{3,4}\b|'
           r'\b(?:road|gravel|cyclocross|triathlon|bmx|commuter|ultegra|dura[- ]?ace|tiagra|sora|claris|grx|'
           r'rival|(?:force|red)\s+(?:axs|etap|22)|xplr|sram\s+red)\b|\b700\s*(?:c\b|x\s*\d)|\b700\s+(?:\w+\s+)?(?:tires?|tubes?)\b|\b27["″]\s*(?:tires?|tubes?)\b|\btires?\b.*\bwidth:\s*\d{2}\s*mm\b|(?<![\d.])\d{2}(?:-\d{2})?c\b|\bdrop[- ]bars?\b|\b(?:bar|handlebar)\s+tape\b')
 

@@ -66,6 +66,9 @@ def skate_only_pads(name):
     return None
 
 
+_BMX_ROAD = re.compile(r"\b(?:road|gravel|cyclocross|700\s*c)\b|\bexustar\b.*\bpr\d", re.I)
+
+
 def bmx(name, part, url="", price_new=None, price_old=None, description="", product_type=""):
     import sports
     apparel = _apparel(sports.BMX, name, part, product_type, price_new, price_old)
@@ -73,6 +76,11 @@ def bmx(name, part, url="", price_new=None, price_old=None, description="", prod
         return apparel
     if _EBIKE.search(f"{name} {product_type}"):
         return "electric bike"
+    # Road and gravel parts the BMX shops also sell (owner review, 2026-12-06):
+    # "Fairdale Rockitship Gravel Bike", a road/cyclocross hub, Exustar's road
+    # pedals. Not packs, whose colours can read "gravel".
+    if part != "Packs" and _BMX_ROAD.search(name or ""):
+        return "road or gravel part"
     reason = _basic(sports.BMX, name, part)
     if reason is None and part == "Protection":
         # Helmet replacement pads, visors, straps: protection only when it

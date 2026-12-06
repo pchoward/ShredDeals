@@ -69,7 +69,9 @@ _SNOW = r"snow|ski|skiing|snowboard(?:ing)?|insulated|gore-?tex\s+(?:jacket|pant
 _BIKE = r"cycling|chamois|bike\s+(?:shorts?|bibs?|jerseys?)|mtb|mountain\s+bike|road\s+bike|bib\s+shorts?"
 # Road, gravel and track clothing isn't mountain or BMX clothing (the bike
 # shops' apparel sales mix them: Colorado Cyclist, Mike's Bikes, 7mesh).
-_ROAD = r"road|gravel|aero|triathlon|tri\s*suit|cyclocross|velodrome|time\s*trial|skinsuit"
+_ROAD = (r"road|gravel|aero|triathlon|tri\s*suit|cyclocross|velodrome|time\s*trial|skinsuit"
+         # Triathlon shorts, tanks and jerseys (Pearl Izumi's "Elite Pursuit Tri Short" on MTB, owner review 2026-12-06).
+         r"|tri\s+(?:half\s+)?(?:shorts?|tanks?|tops?|sleeveless|jerseys?|singlets?)")
 _OTHER_SPORTS = {
     "mtb": re.compile(rf"\b(?:{_EVERYWHERE}|{_SNOW}|{_ROAD})\b", re.I),
     "bmx": re.compile(rf"\b(?:{_EVERYWHERE}|{_SNOW}|{_ROAD})\b", re.I),

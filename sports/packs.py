@@ -24,7 +24,8 @@ PART = "Packs"
 # packs and goggle tear-offs. Also checked when a page is built, so listings
 # saved under older rules drop off too.
 JUNK = (r"\bdisc\s*golf\b|\bchairs?\b|\bflasks?\b|\bcross\s*body\b|\bcamera\s*bags?\b|\bbum\s*bags?\b|"
-        r"\btear[\s-]*offs?\b|\bstickers?\b|\bpad\s*sets?\b")
+        r"\btear[\s-]*offs?\b|\bstickers?\b|\bpad\s*sets?\b|"
+        r"\bsmell[\s-]*proof\b")  # stash bags (Cookies on BMX, owner review 2026-12-06)
 _JUNK = re.compile(JUNK, re.I)
 
 _PACK = re.compile(
