@@ -67,25 +67,49 @@ async function main(){
      assert(await frame.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
      assert.equal(await frame.locator('.topnav').isVisible(),false);
      if(sport==='skate'&&width===1440){
-      for(const targetWidth of [1280,1440,1920]){
+      for(const [targetWidth,expectedColumns] of [[1280,5],[1440,6],[1600,7],[1920,8]]){
        await page.setViewportSize({width:targetWidth,height:1000});
        await frame.waitForFunction(expected=>innerWidth===expected,targetWidth);
        const desktop=await frame.evaluate(()=>{
         const bounds=selector=>document.querySelector(selector).getBoundingClientRect();
         const deals=bounds('#stickyBar .tool-deals'), sort=bounds('#stickyBar .sort-field');
-        const media=bounds('#cardGrid .deal-card:not(.filtered-out) .media');
-        const card=bounds('#cardGrid .deal-card:not(.filtered-out)');
+        const mediaEl=document.querySelector('#cardGrid .deal-card:not(.filtered-out) .media');
+        const cardEl=document.querySelector('#cardGrid .deal-card:not(.filtered-out)');
+        const media=mediaEl.getBoundingClientRect();
+        const card=cardEl.getBoundingClientRect();
+        const ratio=media.width/media.height;
+        const metaEl=cardEl.querySelector('.card-meta');
+        const storeEl=cardEl.querySelector('.store-mark');
         return {
          columns:getComputedStyle(document.getElementById('cardGrid')).gridTemplateColumns.split(' ').length,
+         cardWideEnough:card.width>=180,
          toolbarAligned:sort.top>=deals.top-4&&sort.bottom<=deals.bottom+4,
          sidebarAligned:Math.abs(bounds('.rail').top-bounds('.board').top)<=1,
          imageFits:media.left>=card.left&&media.right<=card.right,
+         photoRatioOk:Math.abs(ratio-(4/3))<0.05,
+         photoLightBg:getComputedStyle(mediaEl).backgroundColor!=='rgba(0, 0, 0, 0)',
+         metaNoClip:getComputedStyle(metaEl).textOverflow!=='ellipsis'&&metaEl.scrollWidth<=metaEl.clientWidth+1,
+         storeNoClip:getComputedStyle(storeEl).textOverflow!=='ellipsis'&&storeEl.scrollWidth<=storeEl.clientWidth+1,
         };
        });
-       assert.deepEqual(desktop,{columns:8,toolbarAligned:true,sidebarAligned:true,imageFits:true});
+       assert.deepEqual(desktop,{
+        columns:expectedColumns,
+        cardWideEnough:true,
+        toolbarAligned:true,
+        sidebarAligned:true,
+        imageFits:true,
+        photoRatioOk:true,
+        photoLightBg:true,
+        metaNoClip:true,
+        storeNoClip:true,
+       });
       }
       await page.setViewportSize({width,height:1000});
       await frame.waitForFunction(expected=>innerWidth===expected,width);
+     }
+     if(sport==='skate'&&width===390){
+      const phoneColumns=await frame.evaluate(()=>getComputedStyle(document.getElementById('cardGrid')).gridTemplateColumns.split(' ').length);
+      assert.equal(phoneColumns,2,'phones keep two card columns at 390px');
      }
      const stores=await frame.evaluate(()=>({
       options:[...document.querySelectorAll('#storeSelect option')].map(n=>n.value).sort(),

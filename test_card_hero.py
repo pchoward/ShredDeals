@@ -45,8 +45,8 @@ class CardHeroTests(unittest.TestCase):
         mobile = Path("mobile.css").read_text(encoding="utf-8")
         js = Path("page.js").read_text(encoding="utf-8")
         media = css.split(".deal-card .media {")[-1].split("}", 1)[0]
-        self.assertIn("aspect-ratio: 1 / 1", media)
-        self.assertIn("132px", media)
+        self.assertIn("aspect-ratio: 4 / 3", media)
+        self.assertIn("background: var(--grey-50)", media)
         self.assertIn(".deal-card .avg-price", css)
         self.assertIn('content: "No photo"', css)
         self.assertIn(".deal-card .hero-wrap.is-missing", css)
@@ -129,8 +129,9 @@ class CardHeroTests(unittest.TestCase):
             "--grey-0:", "--grey-900:", "--blue:", "--green:", "--spark:",
         ):
             self.assertIn(token, css)
-        self.assertIn("max(170px, calc((100% - 7 * 8px) / 8))", css)
+        self.assertIn("max(180px, calc((100% - 7 * 8px) / 8))", css)
         self.assertNotIn("minmax(170px, 1fr)", css)
+        self.assertNotIn("repeat(8,minmax(0,1fr))", css)
         compact = html.replace(" ", "")
         self.assertIn("!=='table'", compact)
         self.assertIn("layout-cards", compact)
