@@ -73,7 +73,7 @@ test("responses never reveal whether an address is subscribed", async () => {
   ).all();
   assert.deepEqual(JSON.parse(rules.results[0].fields).brand, "Heroin");
   const sent = (await outbox(env)).slice(before.length);
-  assert.equal(sent.find((row) => row.to_addr === "rider@example.com").subject, "Your SkateDeals alerts link");
+  assert.equal(sent.find((row) => row.to_addr === "rider@example.com").subject, "Your ShredDeals alerts link");
 
   const linkKnown = await api.call("POST", "/v1/link", { body: { email: "rider@example.com", turnstile_token: "mock-turnstile-pass" } });
   const linkUnknown = await api.call("POST", "/v1/link", { body: { email: "nobody@example.com", turnstile_token: "mock-turnstile-pass" } });

@@ -116,7 +116,7 @@ test("deliveries send once per event, even when retried", async () => {
   assert.equal(first.status, 200);
   assert.deepEqual(first.data.results, [{ route_id: route, delivery_id: "d".repeat(64), status: "sent" }]);
   const mail = (await outbox(env)).at(-1);
-  assert.equal(mail.subject, 'SkateDeals alert: Heroin Egg 8.75" Skateboard Deck');
+  assert.equal(mail.subject, 'ShredDeals alert: Heroin Egg 8.75" Skateboard Deck');
   assert.match(mail.text_body, /\$54\.99 \(was \$79\.95\)/);
   assert.match(mail.text_body, /Maximum price reached · Wide Heroin decks/);
   assert.match(JSON.parse(mail.headers)["List-Unsubscribe"], /^<https:\/\/alerts\.example\.test\/v1\/unsubscribe\?token=/);
