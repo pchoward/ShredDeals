@@ -46,7 +46,17 @@ def section_inputs(section, root=None):
 
 def merged(sport, data, changes, history, failed_keys, root=None):
     """``sport``'s page inputs with its sections' added. Returns new objects;
-    the arguments are unchanged. A sport without sections gets them back as is."""
+    the arguments are unchanged. A sport without sections gets them back as is.
+    Off Skate, a store's size and colour duplicates then show as one listing
+    (sports/variants.py)."""
+    data, changes, history, failed = _with_sections(sport, data, changes, history, failed_keys, root)
+    if sport is not None and not sport.is_default:
+        from sports import variants
+        data = variants.collapsed(data)
+    return data, changes, history, failed
+
+
+def _with_sections(sport, data, changes, history, failed_keys, root=None):
     if sport is None:
         return data, changes, history, failed_keys
     sections = sports.sections_of(sport)
