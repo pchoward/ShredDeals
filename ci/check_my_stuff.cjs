@@ -33,7 +33,9 @@ try{for(const width of[1440,390])for(const sport of catalogSports(site,['skate',
  if(width===390)assert(await page.locator('#myStuffPanel').evaluate(n=>n.getBoundingClientRect().right<=innerWidth));
  await page.screenshot({path:path.join(out,`${sport}-${width}.png`)});
  // Keyboard trap and outside tap both release the frame and return focus.
- await page.locator('#myStuffClose').focus();await page.keyboard.press('Shift+Tab');assert(await page.locator('#myStuffBookmark').evaluate(n=>n===document.activeElement));await page.keyboard.press('Tab');assert(await page.locator('#myStuffClose').evaluate(n=>n===document.activeElement));
+ await page.locator('#myStuffClose').focus();await page.keyboard.press('Shift+Tab');
+ const lastStop=await page.locator('#myStuffPanel .publisher-links a').count()?page.locator('#myStuffPanel .publisher-links a').last():page.locator('#myStuffBookmark');
+ assert(await lastStop.evaluate(n=>n===document.activeElement));await page.keyboard.press('Tab');assert(await page.locator('#myStuffClose').evaluate(n=>n===document.activeElement));
  await page.keyboard.press('Escape');assert.equal(await page.locator('#closedPanels > #myStuffPanel[hidden]').count(),1);
  await openStuff();await page.locator('#myStuffBackdrop').click({position:{x:4,y:900}});assert.equal(await page.locator('#myStuffPanel').isVisible(),false);assert.equal(await page.locator('#skateFrame').evaluate(n=>n.inert),false);
  await openStuff();await page.keyboard.press('/');assert.equal(await page.locator('#myStuffPanel').isVisible(),false);assert(await page.locator('#shellSearch').evaluate(n=>n===document.activeElement));

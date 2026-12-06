@@ -38,6 +38,55 @@ class ProductionNavigationTests(unittest.TestCase):
             for name in ('navigation.js','navigation.css','skate-bridge.js'):
                 self.assertEqual((root/'navigation'/name).read_bytes(),(HERE/name).read_bytes())
 
+    def test_publisher_links_match_canonical_sitemap_and_keep_drafts_private(self):
+        from urllib.parse import urlsplit
+        from xml.etree import ElementTree
+
+        pages = {
+            "/", "/about/", "/how-it-works/", "/guides/",
+            "/contact/", "/privacy/", "/terms/", "/affiliate-disclosure/",
+        }
+        urls = ElementTree.parse(SOURCE / "sitemap.xml").findall(".//{*}loc")
+        self.assertEqual({node.text for node in urls},
+                         {"https://shreddeals.com" + path for path in pages})
+        titles = set()
+        for path in pages:
+            raw = (SOURCE / path.strip("/") / "index.html").read_text(encoding="utf-8")
+            soup = BeautifulSoup(raw, "html.parser")
+            self.assertEqual(soup.select_one('link[rel="canonical"]')["href"],
+                             "https://shreddeals.com" + path)
+            self.assertTrue(soup.select_one('meta[name="description"]')["content"])
+            self.assertEqual(soup.select_one('meta[property="og:url"]')["content"],
+                             "https://shreddeals.com" + path)
+            self.assertTrue(soup.select_one('meta[property="og:title"]')["content"])
+            self.assertTrue(soup.select_one('meta[property="og:description"]')["content"])
+            titles.add(soup.title.string)
+            selector = ".publisher-links a" if path == "/" else "footer nav a"
+            self.assertTrue(pages - {"/"} <= {a["href"] for a in soup.select(selector)}, path)
+            if path == "/":
+                ld = [json.loads(node.string) for node in soup.select('script[type="application/ld+json"]')]
+                self.assertEqual(ld, [{"@context": "https://schema.org", "@type": "WebSite",
+                                       "name": "ShredDeals", "url": "https://shreddeals.com/"}])
+            else:
+                self.assertEqual(len(soup.select("main h1")), 1, path)
+                self.assertEqual(soup.select("script"), [], path)
+                self.assertNotIn("deals@", raw.lower(), path)
+                for link in soup.select("a[href]"):
+                    href = link["href"]
+                    if href.startswith("mailto:"):
+                        self.assertEqual(href, "mailto:alerts@shreddeals.com")
+                    else:
+                        self.assertIn(urlsplit(href).path, pages, f"{path} -> {href}")
+        self.assertEqual(len(titles), len(pages))
+        for slug in ("contact", "privacy", "terms"):
+            self.assertIn("alerts@shreddeals.com", (SOURCE / slug / "index.html").read_text(encoding="utf-8"))
+        robots = (SOURCE / "robots.txt").read_text(encoding="utf-8")
+        self.assertIn("Sitemap: https://shreddeals.com/sitemap.xml", robots)
+        missing = BeautifulSoup((SOURCE / "404.html").read_text(encoding="utf-8"), "html.parser")
+        self.assertIn("noindex", missing.select_one('meta[name="robots"]')["content"])
+        self.assertTrue(pages - {"/"} <= {a["href"] for a in missing.select("footer nav a")})
+        self.assertIn('  - "docs"', (SOURCE / "_config.yml").read_text(encoding="utf-8"))
+
     def test_shared_link_metadata_and_static_navigation(self):
         from urllib.parse import urljoin
 

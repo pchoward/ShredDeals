@@ -8,12 +8,12 @@ const path = require('node:path');
 const http = require('node:http');
 const [site, output, before] = process.argv.slice(2);
 if (require.main === module && (!site || !output)) throw new Error('Expected SITE_DIR OUTPUT_DIR [BEFORE_SITE_DIR]');
-const mime = {'.html':'text/html', '.js':'text/javascript', '.css':'text/css', '.json':'application/json'};
+const mime = {'.html':'text/html', '.js':'text/javascript', '.css':'text/css', '.json':'application/json', '.txt':'text/plain', '.xml':'application/xml'};
 async function serve(root) {
     root = path.resolve(root);
     const server = http.createServer((req, res) => {
         const name = decodeURIComponent(new URL(req.url, 'http://local').pathname);
-        const file = path.resolve(root, '.' + (name === '/' ? '/index.html' : name));
+        const file = path.resolve(root, '.' + (name.endsWith('/') ? name + 'index.html' : name));
         if (!file.startsWith(root + path.sep)) return res.writeHead(403).end();
         try { res.setHeader('Content-Type', mime[path.extname(file)] || 'application/octet-stream'); res.end(fs.readFileSync(file)); }
         catch { res.writeHead(404).end(); }
