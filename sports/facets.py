@@ -12,8 +12,35 @@ def applies(field, part):
     return not field.get('categories') or part in field['categories']
 
 
+GROUP_WORDS = (("pack_", "Pack"), ("apparel_", "Apparel"))
+
+
+def distinct_labels(fields):
+    """No two filters with the same name on one sidebar: on All products,
+    Snowboard showed Type twice and Gender twice (owner review, 2026-12-06).
+    A repeated label on a pack or apparel field gets that word in front
+    ("Pack type", "Apparel gender"); the sport's own field keeps its label.
+    Labels only: keys and URL parameters don't change."""
+    seen = {}
+    for field in fields:
+        seen[field['label']] = seen.get(field['label'], 0) + 1
+    out = []
+    for field in fields:
+        word = next((w for start, w in GROUP_WORDS if field['key'].startswith(start)), None)
+        if word and seen[field['label']] > 1:
+            label = field['label']
+            field = dict(field, label=f"{word} {label[0].lower()}{label[1:]}")
+        out.append(field)
+    return tuple(out)
+
+
+def definitions_for(sport):
+    fields = importlib.import_module(sport.facets).FIELDS
+    return fields if sport.is_default else distinct_labels(fields)  # Skate's sidebar is unchanged
+
+
 def payload(data, sport):
-    definitions = importlib.import_module(sport.facets).FIELDS
+    definitions = definitions_for(sport)
     values = {field['key']: set() for field in definitions}
     items = {}
     for group in (data or {}).values():
