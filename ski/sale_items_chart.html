@@ -4362,6 +4362,21 @@ mark.search-hit { background: #fef08a; color: inherit; border-radius: 2px; paddi
     white-space: normal;
     overflow-wrap: anywhere;
 }
+.promo-popover-text { display: inline; }
+.promo-popover .promo-report-btn {
+    margin-left: 8px;
+    padding: 2px 0;
+    border: 0;
+    background: none;
+    color: var(--promo-link);
+    font: inherit;
+    font-size: 0.92em;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+.promo-popover .promo-report-btn:disabled { opacity: 0.6; cursor: default; }
 #promoCopied { pointer-events: none; }
 .promo-strip[hidden], #promoRow[hidden], .promo-strip [hidden] { display: none; }
 
@@ -16218,10 +16233,51 @@ function initPromoStrip() {
     const copied = document.getElementById("promoCopied");
     const offers = Array.from(rail.children);
     const hover = window.matchMedia("(hover: hover)");
+    const reportApiBase = String(
+        (typeof window !== "undefined" && (window.SKATEDEALS_ALERTS?.apiBase || window.SHRED_SEARCH_MISS_API_BASE)) || ""
+    ).trim().replace(/\/+$/, "");
     let active = [];
     let detailButton = null;
+    let detailOffer = null;
     let copyTimer;
     let closeTimer;
+
+    function parsePromoId(offer) {
+        if (!offer || !offer.dataset.promoId) return null;
+        try {
+            const parsed = JSON.parse(offer.dataset.promoId);
+            if (Array.isArray(parsed) && parsed.length === 2 && parsed[0] && parsed[1]) {
+                return { store: String(parsed[0]), code: String(parsed[1]) };
+            }
+        } catch (_) {}
+        return null;
+    }
+
+    function dismissOffer(offer) {
+        const index = active.indexOf(offer);
+        dismissed.add(offer.dataset.promoId);
+        writeJson(dismissKey, [...dismissed]);
+        repaintPromoStrip();
+        const next = active[index] || active[index - 1];
+        (next?.querySelector("[data-dismiss-promo]") || document.getElementById("sortSelect"))?.focus();
+    }
+
+    if (reportApiBase) {
+        offers.forEach(offer => {
+            if (!offer.classList.contains("promo-code") || !parsePromoId(offer)) return;
+            if (offer.querySelector("[data-promo-details]")) return;
+            const infoBtn = document.createElement("button");
+            infoBtn.type = "button";
+            infoBtn.dataset.promoDetails = "Applied at checkout";
+            infoBtn.setAttribute("aria-label", (offer.dataset.store || "Store") + " offer details");
+            infoBtn.setAttribute("aria-expanded", "false");
+            infoBtn.setAttribute("aria-controls", "promoDetails");
+            infoBtn.textContent = "ⓘ";
+            const dismissBtn = offer.querySelector("[data-dismiss-promo]");
+            if (dismissBtn) offer.insertBefore(infoBtn, dismissBtn);
+            else offer.appendChild(infoBtn);
+        });
+    }
 
     function hidePopup(popup) {
         popup.hidePopover?.();
@@ -16243,15 +16299,30 @@ function initPromoStrip() {
         clearTimeout(closeTimer);
         detailButton?.setAttribute("aria-expanded", "false");
         detailButton = null;
+        detailOffer = null;
         hidePopup(details);
     }
 
     function openDetails(button) {
         closeDetails();
         hidePopup(copied);
+        const offer = button.closest(".promo-offer");
         detailButton = button;
+        detailOffer = offer;
         button.setAttribute("aria-expanded", "true");
-        details.textContent = button.dataset.promoDetails;
+        details.textContent = "";
+        const text = document.createElement("span");
+        text.className = "promo-popover-text";
+        text.textContent = button.dataset.promoDetails || "";
+        details.appendChild(text);
+        if (reportApiBase && offer && offer.classList.contains("promo-code") && parsePromoId(offer)) {
+            const reportBtn = document.createElement("button");
+            reportBtn.type = "button";
+            reportBtn.className = "promo-report-btn";
+            reportBtn.setAttribute("data-report-promo", "");
+            reportBtn.textContent = "Didn't work?";
+            details.appendChild(reportBtn);
+        }
         positionPopup(details, button);
     }
 
@@ -16307,27 +16378,60 @@ function initPromoStrip() {
     }, { capture: true, passive: true });
     new ResizeObserver(overflow).observe(rail);
 
+    let pressingDetails = false;
     strip.querySelectorAll("[data-promo-details]").forEach(button => {
         button.addEventListener("pointerenter", event => {
             if (hover.matches && event.pointerType === "mouse") openDetails(button);
         });
         button.addEventListener("pointerleave", () => {
-            if (hover.matches && detailButton === button && document.activeElement !== button) {
+            if (hover.matches && detailButton === button && document.activeElement !== button && !details.contains(document.activeElement)) {
                 closeTimer = setTimeout(closeDetails, 120);
             }
         });
         button.addEventListener("focus", () => {
             if (button.matches(":focus-visible")) openDetails(button);
         });
-        button.addEventListener("blur", closeDetails);
+        button.addEventListener("blur", event => {
+            if (pressingDetails || (event.relatedTarget && details.contains(event.relatedTarget))) return;
+            closeDetails();
+        });
         button.addEventListener("click", event => {
             if (detailButton !== button) openDetails(button);
             else if (!hover.matches || event.detail === 0) closeDetails();
         });
     });
+    details.addEventListener("pointerdown", () => {
+        pressingDetails = true;
+        setTimeout(() => { pressingDetails = false; }, 0);
+    });
     details.addEventListener("pointerenter", () => clearTimeout(closeTimer));
     details.addEventListener("pointerleave", () => {
-        if (document.activeElement !== detailButton) closeDetails();
+        if (document.activeElement !== detailButton && !details.contains(document.activeElement)) closeDetails();
+    });
+    details.addEventListener("focusout", event => {
+        if (pressingDetails || (event.relatedTarget && (details.contains(event.relatedTarget) || event.relatedTarget === detailButton))) return;
+        closeDetails();
+    });
+    details.addEventListener("click", async event => {
+        const reportBtn = event.target.closest("[data-report-promo]");
+        if (!reportBtn || reportBtn.disabled) return;
+        const offer = detailOffer;
+        const pair = parsePromoId(offer);
+        if (!offer || !pair || !reportApiBase) return;
+        reportBtn.disabled = true;
+        status.textContent = "";
+        let accepted = false;
+        try {
+            const response = await fetch(reportApiBase + "/v1/promo-report", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ store: pair.store, code: pair.code }),
+            });
+            accepted = !!response && response.status === 202;
+        } catch (_) {}
+        status.textContent = accepted ? "Thanks, we'll stop showing it" : "Thanks";
+        closeDetails();
+        dismissOffer(offer);
     });
     document.addEventListener("pointerdown", event => {
         if (detailButton && !details.contains(event.target) && !detailButton.contains(event.target)) closeDetails();
@@ -16345,12 +16449,7 @@ function initPromoStrip() {
         const offer = button?.closest(".promo-offer");
         if (!offer) return;
         if (button.hasAttribute("data-dismiss-promo")) {
-            const index = active.indexOf(offer);
-            dismissed.add(offer.dataset.promoId);
-            writeJson(dismissKey, [...dismissed]);
-            repaintPromoStrip();
-            const next = active[index] || active[index - 1];
-            (next?.querySelector("[data-dismiss-promo]") || document.getElementById("sortSelect"))?.focus();
+            dismissOffer(offer);
         } else if (button.hasAttribute("data-copy-promo")) {
             const code = button.querySelector("code").textContent;
             status.textContent = "";
