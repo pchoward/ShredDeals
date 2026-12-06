@@ -20,7 +20,9 @@ class SkateBackpacksLabelTests(unittest.TestCase):
         soup = BeautifulSoup(html, "html.parser")
         self.assertEqual(soup.select_one('#partFilters [data-part="Packs"] .quick-name').text, "Backpacks")
         self.assertEqual(soup.select_one('#partSelect option[value="Packs"]')["data-label"], "Backpacks")
-        self.assertIsNotNone(soup.select_one('.deal-row[data-part="Packs"]'))
+        import json
+        cat = json.loads(soup.select_one("#catalogJson").string)
+        self.assertTrue(any(item.get("part") == "Packs" for item in cat["items"].values()))
         parser = CategoryParser()
         parser.feed(html)
         self.assertEqual(parser.categories["Packs"]["label"], "Backpacks")

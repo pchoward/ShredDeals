@@ -81,8 +81,11 @@ class TruckFitTests(unittest.TestCase):
         items = [{'name':'Ace AF1 80','part':'Trucks','store':'TGM',
                   'url':'https://example.test/truck/'+str(i), 'price_new':100, 'price_old':150} for i in range(5)]
         html = report.build_report_html({'TGM_Trucks':items},{},{},set(),generated_at='2026-11-07T10:00:00+00:00')
-        self.assertIn('data-truck-offers=', html)
-        self.assertIn('owner guidance 9.75+″', html)
+        import json
+        cat = json.loads(html.split('<script type="application/json" id="catalogJson">', 1)[1].split("</script>", 1)[0])
+        first = next(iter(cat["items"].values()))
+        self.assertTrue(first.get("truckOffers"))
+        self.assertTrue(any("owner guidance 9.75+″" in label for label in first.get("truckLabels") or []))
         self.assertIn('data-section="truckfit" data-for="Trucks"', html)
         self.assertIn('data-section="trucknative" data-for="Trucks"', html)
         self.assertIn('data-value="ace:80"', html)

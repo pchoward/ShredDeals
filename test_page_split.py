@@ -46,13 +46,13 @@ class PageSplitTests(unittest.TestCase):
     def test_table_rows_are_attributes_only_and_their_cells_wait_as_text(self):
         html = _build()
         body = html.split('<table id="mainTable">', 1)[1].split("</table>", 1)[0]
-        rows = re.findall(r'<tr class="deal-row[^"]*"[^>]*>(.*?)</tr>', body, re.S)
-        self.assertEqual(rows, [""], "one row, no cells parsed up front")
-        self.assertIn('data-url="https://www.zumiez.com/baker-figgy.html"', body)
-        cells = _script(html, "tableRows")
-        self.assertIn('class="product-name"', cells)
-        self.assertIn('class="star"', cells)
-        # The cards are unchanged: built in full on the server.
+        self.assertIn("<tbody></tbody>", body, "table body starts empty and hydrates from catalogJson")
+        self.assertNotIn('id="tableRows"', html)
+        self.assertNotIn('id="cardPool"', html)
+        catalog = json.loads(_script(html, "catalogJson"))
+        self.assertEqual(catalog["order"], ["0"])
+        self.assertEqual(catalog["items"]["0"]["url"], URL)
+        # The first page of cards is rendered on the server for instant paint.
         self.assertIn('<article class="deal-card', html)
 
     def test_raw_text_cannot_end_its_script(self):
@@ -65,11 +65,11 @@ class PageSplitTests(unittest.TestCase):
         for field in ("daily", "series", "seriesList", "chartNote"):
             self.assertNotIn(field, item)
         self.assertEqual(item["url"], URL)
-        self.assertIn("offers", item, "the group view reads offers without waiting")
+        self.assertNotIn("offers", item, "single default on-sale USD offers are omitted to keep catalogJson slim")
 
         page, history = split_history(html)
         self.assertNotIn('id="historyJson"', page)
-        self.assertIn('id="tableRows"', page)
+        self.assertIn('id="catalogJson"', page)
         self.assertIn(
             '<link rel="preload" href="history.json?v=2026-10-28T15%3A23%3A36%2B00%3A00" as="fetch" crossorigin="anonymous">',
             page,

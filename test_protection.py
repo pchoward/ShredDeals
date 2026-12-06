@@ -212,13 +212,16 @@ class PageTests(unittest.TestCase):
         self.assertIn('data-part="Protection"', html)
         self.assertIn('data-section="prottype"', html)
         self.assertIn('data-section="protsize"', html)
-        row = re.search(r'<tr[^>]*data-name="Pro-Tec Classic Helmet"[^>]*>', html).group(0)
-        self.assertIn('data-prottype="helmet"', row)
-        self.assertIn('data-protsize="m,l"', row)
+        import json
+        cat = json.loads(html.split('<script type="application/json" id="catalogJson">', 1)[1].split("</script>", 1)[0])
+        by_name = {v["name"]: v for v in cat["items"].values()}
+        row = by_name["Pro-Tec Classic Helmet"]
+        self.assertEqual(row["prottype"], "helmet")
+        self.assertEqual(row["protsize"], "m,l")
         # No size list from the store: sizes printed in the name are used.
-        wrist = re.search(r'<tr[^>]*data-name="Triple Eight Wristsaver Wrist Guards Small"[^>]*>', html).group(0)
-        self.assertIn('data-protsize="s"', wrist)
-        self.assertIn('data-prottype="wrist"', wrist)
+        wrist = by_name["Triple Eight Wristsaver Wrist Guards Small"]
+        self.assertEqual(wrist["protsize"], "s")
+        self.assertEqual(wrist["prottype"], "wrist")
 
     def test_few_listings_hide_the_spec_sections(self):
         html = build_report_html({"CCS_Protection": [_gear("Pro-Tec Classic Helmet", "CCS", ["M"])]}, {},
@@ -289,19 +292,17 @@ class SoldOutTests(unittest.TestCase):
             self.assertIsNone(z.scrape(), "a failed sale page still fails the part")
 
     def test_the_page_marks_sold_out_cards_and_rows(self):
+        import json
         sold = dict(_gear("Pro-Tec Classic Black & Checkered Skateboard Helmet", "Zumiez", url="https://www.zumiez.com/protec-checkered.html",
                           price="14.99", old="39.95"), stock="out_of_stock")
         fine = _gear("Pro-Tec Classic Skate Helmet", "Zumiez", url="https://www.zumiez.com/protec-classic.html")
         html = build_report_html({"Zumiez_Protection": [sold, fine]}, {}, generated_at="2026-10-28T12:00:00+00:00")
-        card = re.search(r'<article class="deal-card sold-out"[^>]*>.*?</article>', html, re.S).group(0)
-        self.assertIn("protec-checkered", card)
-        self.assertIn('class="pill pill-soldout"', card)
-        self.assertEqual(html.count('class="deal-card sold-out"'), 1)
-        cells = html.split('id="tableRows">', 1)[1].split("</script>", 1)[0]
-        row_id = re.search(r'data-id="([^"]+)"', card).group(1)
-        row = re.search(fr'<tr data-id="{re.escape(row_id)}">.*?</tr>', cells, re.S).group(0)
-        self.assertIn("protec-checkered", row)
-        self.assertIn("Sold out", row)
+        cat = json.loads(html.split('<script type="application/json" id="catalogJson">', 1)[1].split("</script>", 1)[0])
+        by_url = {v["url"]: v for v in cat["items"].values()}
+        self.assertEqual(by_url["https://www.zumiez.com/protec-checkered.html"].get("soldout"), 1)
+        self.assertNotIn("soldout", by_url["https://www.zumiez.com/protec-classic.html"])
+        self.assertIn('class="pill pill-soldout"', html)
+        self.assertIn("Sold out", html)
 
     def test_an_alert_watch_sees_the_listing_as_out_of_stock(self):
         from notification_engine import _stock
@@ -320,8 +321,10 @@ class SoldOutSortTests(unittest.TestCase):
                           url="https://www.zumiez.com/protec-checkered.html", price="14.99", old="39.95"), stock="out_of_stock")
         fine = _gear("Pro-Tec Low Pro Certified Helmet", "Zumiez", url="https://www.zumiez.com/lowpro.html", price="49.99", old="79.95")
         html = build_report_html({"Zumiez_Protection": [sold, fine]}, {}, generated_at="2026-10-28T12:00:00+00:00")
-        self.assertRegex(html, r'data-url="https://www.zumiez.com/protec-checkered.html" data-soldout="1"')
-        self.assertRegex(html, r'data-url="https://www.zumiez.com/lowpro.html" data-soldout="0"')
+        cat = json.loads(html.split('<script type="application/json" id="catalogJson">', 1)[1].split("</script>", 1)[0])
+        by_url = {v["url"]: v for v in cat["items"].values()}
+        self.assertEqual(by_url["https://www.zumiez.com/protec-checkered.html"].get("soldout"), 1)
+        self.assertNotIn("soldout", by_url["https://www.zumiez.com/lowpro.html"])
         source = (Path(__file__).resolve().parent / "page.js").read_text(encoding="utf-8")
         start = source.index("const SORT_NUMERIC")
         end = source.index("function sortBy(")

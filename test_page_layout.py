@@ -230,16 +230,16 @@ class GridAndLoadTests(unittest.TestCase):
         self.assertNotIn("7 * 8px", phone)
 
     def test_first_page_of_cards_is_mounted_and_images_wait(self):
+        import json
         html = build_report_html(_catalog(), {}, generated_at="2026-10-11T21:46:35+00:00")
         grid = html.split('id="cardGrid">', 1)[1].split('id="showMoreCards"', 1)[0]
-        pool = html.split('<script type="text/html" id="cardPool">', 1)[1].split("</script>", 1)[0]
-        table = html.split('<script type="text/html" id="tableRows">', 1)[1].split("</script>", 1)[0]
-        self.assertIn('<tr data-id=', table)
-        self.assertNotIn('data-url=', table)
+        self.assertNotIn('id="cardPool"', html)
+        self.assertNotIn('id="tableRows"', html)
+        catalog = json.loads(html.split('<script type="application/json" id="catalogJson">', 1)[1].split("</script>", 1)[0])
         live_table = html.split('id="mainTable"', 1)[1].split("</table>", 1)[0]
         self.assertNotIn("<td>", live_table)
         self.assertEqual(grid.count("<article"), CARD_PAGE_SIZE)
-        self.assertGreater(pool.count("<article"), 0)
+        self.assertGreater(len(catalog["order"]), CARD_PAGE_SIZE)
         self.assertIn(">Show more<", html)
         self.assertIn("function syncMountedCards(", html)
         photo = grid.split("<img ", 1)[1].split(">", 1)[0]

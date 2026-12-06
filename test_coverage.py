@@ -1,5 +1,6 @@
 """Sneaker, bearing, and accessory parsers plus the Products row. No network."""
 
+import json
 import os
 import unittest
 from unittest import mock
@@ -239,15 +240,16 @@ class InStockVariantTests(unittest.TestCase):
             {},
             generated_at="2026-10-17T12:00:00+00:00",
         )
-        proof_row = html.split("data-url=\"https://shop.ccs.com/products/proof\"", 1)[1].split(">", 1)[0]
-        priced_row = html.split("data-url=\"https://shop.ccs.com/products/half-cab\"", 1)[1].split(">", 1)[0]
-        self.assertIn('data-shoesize="7.5,8"', proof_row)
-        self.assertNotIn("9.5", proof_row)
-        self.assertIn('data-shoesize="8,9.5"', priced_row)
-        self.assertIn('data-shoeprices="8:50.00,9.5:70.00"', priced_row)
-        self.assertIn('data-shoecompares="8:80.00,9.5:100.00"', priced_row)
-        self.assertIn(">Now $50.00<", html)
-        self.assertIn(">$50.00<", html)
+        items = json.loads(html.split('id="catalogJson">', 1)[1].split("</script>", 1)[0])["items"]
+        by_url = {item["url"]: item for item in items.values()}
+        proof_row = by_url["https://shop.ccs.com/products/proof"]
+        priced_row = by_url["https://shop.ccs.com/products/half-cab"]
+        self.assertEqual(proof_row.get("shoesize"), "7.5,8")
+        self.assertNotIn("9.5", proof_row.get("shoesize", ""))
+        self.assertEqual(priced_row.get("shoesize"), "8,9.5")
+        self.assertEqual(priced_row.get("shoeprices"), "8:50.00,9.5:70.00")
+        self.assertEqual(priced_row.get("shoecompares"), "8:80.00,9.5:100.00")
+        self.assertEqual(priced_row.get("price"), 50.0)
 
 
 class ReportCoverageTests(unittest.TestCase):
@@ -309,8 +311,9 @@ class ReportCoverageTests(unittest.TestCase):
         self.assertIn('data-part="Sneakers"', row)
         self.assertIn('data-part="Accessories"', row)
         self.assertIn('data-section="shoesize"', full)
-        self.assertIn('data-shoesize="10"', full)
-        self.assertIn('data-brand="Nike SB"', full)
+        full_items = list(json.loads(full.split('id="catalogJson">', 1)[1].split("</script>", 1)[0])["items"].values())
+        self.assertTrue(any(item.get("shoesize") == "10" for item in full_items))
+        self.assertTrue(any(item.get("brand") == "Nike SB" for item in full_items))
         decks = build_report_html(
             {
                 "Zumiez_Decks": [{
@@ -348,7 +351,8 @@ class ReportCoverageTests(unittest.TestCase):
             generated_at="2026-10-17T12:00:00+00:00",
         )
         self.assertNotIn('data-section="shoesize"', html)
-        self.assertIn('data-shoesize="10"', html)
+        few_items = list(json.loads(html.split('id="catalogJson">', 1)[1].split("</script>", 1)[0])["items"].values())
+        self.assertTrue(any(item.get("shoesize") == "10" for item in few_items))
 
 
 class QuietCategoryTests(unittest.TestCase):

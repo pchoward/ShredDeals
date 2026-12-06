@@ -27,7 +27,10 @@ def payload(data, sport):
             raw = item.get('technical_offers', [])
             if packs.PART in (part, item.get('store_part')):
                 raw = packs.technical_offers(item)  # pack size from the title (owner, 2026-11-25)
-            offers = [offer for offer in raw if offer.get('available') is not False]
+            offers = [
+                {k: v for k, v in offer.items() if k != 'variant_id' and not (k == 'available' and v is True)}
+                for offer in raw if offer.get('available') is not False
+            ]
             if not offers:
                 continue
             items[item['url']] = {'part': part, 'offers': offers}
@@ -92,11 +95,11 @@ def sidebar(data, section, sport, *, wrap=True):
 
 
 def script(data, sport):
-    config = json.dumps(payload(data, sport)).replace('<', '\\u003c')
+    config = json.dumps(payload(data, sport), ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
     js = (Path(__file__).resolve().parents[1] / 'previews/sport-filters.js').read_text()
     fields = ""
     if not sport.is_default:
         from search_index import spec_fields
-        metadata = json.dumps(spec_fields(config)).replace("<", "\\u003c")
+        metadata = json.dumps(spec_fields(config), ensure_ascii=False, separators=(',', ':')).replace("<", "\\u003c")
         fields = f'<script>SkateSearch.configureSpecFields({metadata});</script>'
     return '<script type="application/json" id="technicalCatalog">' + config + '</script><script>' + js + '</script>' + fields

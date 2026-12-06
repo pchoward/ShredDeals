@@ -57,16 +57,37 @@
         function applies(field,part){return !(field.categories||[]).length||field.categories.includes(part);}
         function narrowed(field,picked){return picked[field.key]&&!(field.main&&picked[field.key].includes('all'));}
         function active(url,picked=selected){const item=(config.items||{})[url];return fields.filter(f=>narrowed(f,picked)&&(!item||applies(f,item.part)));}
-        function inRange(offer,ranges={}){
+        function inRange(offer,ranges){
+            if(!ranges)return true;
+            const pMin=ranges.priceMin,pMax=ranges.priceMax,dMin=ranges.discountMin,dMax=ranges.discountMax;
+            if(pMin==null&&pMax==null&&dMin==null&&dMax==null)return true;
             const price=Number(offer.price),compare=Number(offer.compare);
             const discount=compare>0&&price>0?((compare-price)/compare)*100:null;
-            return (ranges.priceMin==null||price>=ranges.priceMin)&&
-                (ranges.priceMax==null||price<=ranges.priceMax)&&
-                (ranges.discountMin==null||(discount!=null&&discount>=ranges.discountMin))&&
-                (ranges.discountMax==null||(discount!=null&&discount<=ranges.discountMax));
+            return (pMin==null||price>=pMin)&&
+                (pMax==null||price<=pMax)&&
+                (dMin==null||(discount!=null&&discount>=dMin))&&
+                (dMax==null||(discount!=null&&discount<=dMax));
         }
-        function options(url,picked=selected,ranges){const item=(config.items||{})[url];return item?(item.offers||[]).filter(offer=>
-            offer.available!==false&&inRange(offer,ranges)&&active(url,picked).every(f=>((offer.specs||{})[f.key]||[]).some(v=>picked[f.key].includes(v)))):[];}
+        function options(url,picked=selected,ranges){
+            const item=(config.items||{})[url];
+            if(!item||!item.offers||!item.offers.length)return [];
+            const act=active(url,picked);
+            const out=[];
+            for(let i=0;i<item.offers.length;i++){
+                const offer=item.offers[i];
+                if(offer.available===false||!inRange(offer,ranges))continue;
+                let ok=true;
+                for(let j=0;j<act.length;j++){
+                    const fk=act[j].key,vals=(offer.specs||{})[fk],want=picked[fk];
+                    if(!vals||!vals.length){ok=false;break;}
+                    let hit=false;
+                    for(let k=0;k<vals.length;k++){if(want.includes(vals[k])){hit=true;break;}}
+                    if(!hit){ok=false;break;}
+                }
+                if(ok)out.push(offer);
+            }
+            return out;
+        }
         function sync(part){if(doc)fields.forEach(f=>{const node=doc.querySelector('[data-technical-field="'+f.key+'"]');
             if(node){node.hidden=part!=='all'&&!applies(f,part);node.style.display=node.hidden||(node.dataset||{}).techEmpty?'none':'';}});}
         return {
@@ -117,25 +138,81 @@
             // other spec picks), by the values of their matching offers.
             // ``matches(row, technical)`` is the page's own filter test.
             counts(rows,matches,ranges,part,search){
-                const out={},cache={};
-                fields.forEach(f=>{
+                const out={},cache={},itemsMap=config.items||{};
+                const hasRanges=!!(ranges&&(ranges.priceMin!=null||ranges.priceMax!=null||ranges.discountMin!=null||ranges.discountMax!=null));
+                const rangeOffers=new Map();
+                function offersFor(url){
+                    let list=rangeOffers.get(url);
+                    if(list!==undefined)return list;
+                    const item=itemsMap[url];
+                    if(!item||!item.offers||!item.offers.length){rangeOffers.set(url,null);return null;}
+                    if(!hasRanges){
+                        list=item.offers.every(o=>o.available!==false)?item.offers:item.offers.filter(o=>o.available!==false);
+                    } else {
+                        list=item.offers.filter(o=>o.available!==false&&inRange(o,ranges));
+                    }
+                    rangeOffers.set(url,list.length?list:null);
+                    return list.length?list:null;
+                }
+                for(let fi=0;fi<fields.length;fi++){
+                    const f=fields[fi];
+                    if(part&&part!=='all'&&!applies(f,part)){out[f.key]={'':0};continue;}
                     const rest={...selected};delete rest[f.key];
                     if(f.main)rest[f.key]=['all']; // Count this field without its implicit Main selection.
                     const effective=resolve(part,search,rest);
                     const cacheKey=JSON.stringify(rest);
-                    const passing=cache[cacheKey]||(cache[cacheKey]=rows.filter(row=>matches(row,rest)));
+                    let passing=cache[cacheKey];
+                    if(!passing){
+                        passing=[];
+                        for(let ri=0;ri<rows.length;ri++){
+                            if(matches(rows[ri],rest))passing.push(rows[ri]);
+                        }
+                        cache[cacheKey]=passing;
+                    }
+                    const narrowedFields=fields.filter(g=>narrowed(g,effective));
+                    const pickedSets=narrowedFields.length?narrowedFields.map(g=>({field:g,set:new Set(effective[g.key])})):null;
+                    const mainSet=f.main?new Set(f.main):null;
                     const tally={'':0};
-                    passing.forEach(row=>{
-                        if(!applies(f,row.part))return;
-                        const values=new Set();
-                        options(row.url,effective,ranges).forEach(offer=>((offer.specs||{})[f.key]||[]).forEach(v=>values.add(String(v))));
-                        if(!values.size)return;
+                    for(let pi=0;pi<passing.length;pi++){
+                        const row=passing[pi];
+                        if(!applies(f,row.part))continue;
+                        const offers=offersFor(row.url);
+                        if(!offers)continue;
+                        const itemPart=itemsMap[row.url].part;
+                        let values=null;
+                        for(let oi=0;oi<offers.length;oi++){
+                            const offer=offers[oi];
+                            const specs=offer.specs;
+                            if(!specs)continue;
+                            const fv=specs[f.key];
+                            if(!fv||!fv.length)continue;
+                            if(pickedSets){
+                                let ok=true;
+                                for(let j=0;j<pickedSets.length;j++){
+                                    const entry=pickedSets[j];
+                                    if(!applies(entry.field,itemPart))continue;
+                                    const ov=specs[entry.field.key];
+                                    if(!ov||!ov.length){ok=false;break;}
+                                    let hit=false;
+                                    for(let k=0;k<ov.length;k++){if(entry.set.has(ov[k])){hit=true;break;}}
+                                    if(!hit){ok=false;break;}
+                                }
+                                if(!ok)continue;
+                            }
+                            if(!values)values=new Set();
+                            for(let k=0;k<fv.length;k++)values.add(String(fv[k]));
+                        }
+                        if(!values)continue;
                         tally['']+=1;
-                        if(f.main&&[...values].some(v=>f.main.includes(v)))tally.main=(tally.main||0)+1;
-                        values.forEach(v=>{tally[v]=(tally[v]||0)+1;});
-                    });
+                        let hitMain=false;
+                        values.forEach(v=>{
+                            tally[v]=(tally[v]||0)+1;
+                            if(mainSet&&mainSet.has(v))hitMain=true;
+                        });
+                        if(hitMain)tally.main=(tally.main||0)+1;
+                    }
                     out[f.key]=tally;
-                });
+                }
                 return out;
             },
             price(url,value,ranges){
