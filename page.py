@@ -790,12 +790,68 @@ def _brand_key(label, keys):
     return bare if bare != key and bare in keys else key
 
 
+def _set_brand(record, canon):
+    record.setdefault("_brand_was", record.get("brand") or "")
+    record["brand"] = canon
+    item = record.get("item")
+    if isinstance(item, dict):
+        item["_brand"] = canon
+    search = record.get("search") or ""
+    if canon not in search:
+        record["search"] = (search + " " + canon).strip()
+
+
+def _squash(label):
+    return re.sub(r"[^0-9a-z&+%]+", "", label.casefold())
+
+
+def _respell_brands(records):
+    """One spelling per brand before the case/trade-word merge (owner review,
+    2026-12-06): the shared alias table (sports.brands.PAGE_ALIASES); labels
+    that differ only by spaces or punctuation ("Death Wish"/"Deathwish"), the
+    one most listings use winning; and a label that is only the start of a
+    longer brand on the page, when the title starts with that brand ("Santa"
+    -> "Santa Cruz", "The" -> "The North Face")."""
+    from sports.brands import page_spelling
+
+    for record in records:
+        brand = record.get("brand") or ""
+        if brand and page_spelling(brand) != brand:
+            _set_brand(record, page_spelling(brand))
+    uses = {}
+    for record in records:
+        if record.get("brand"):
+            uses[record["brand"]] = uses.get(record["brand"], 0) + 1
+    winners = {}
+    for label, count in uses.items():
+        key = _squash(label)
+        best = winners.get(key)
+        if best is None or (count, -len(label)) > (uses[best], -len(best)):
+            winners[key] = label
+    longer = sorted(uses, key=len, reverse=True)
+    for record in records:
+        brand = record.get("brand") or ""
+        if not brand:
+            continue
+        canon = winners.get(_squash(brand), brand)
+        title = " ".join(str(record.get("name") or "").split()).casefold()
+        for label in longer:
+            folded = label.casefold()
+            if len(label) > len(canon) and folded.startswith(canon.casefold() + " ") and \
+                    (title + " ").startswith(folded + " "):
+                canon = label
+                break
+        if canon != brand:
+            _set_brand(record, canon)
+
+
 def _canonicalize_brands(records):
     """Merge brand labels that are the same ignoring case, or that differ
     only by a trailing trade word ("Osprey Packs" -> "Osprey").
 
     Filtering stays an exact match on the chosen spelling.
     """
+    _respell_brands(records)
     labels = {record.get("brand") for record in records if record.get("brand")}
     keys = {label.casefold() for label in labels}
     groups = {}
@@ -814,13 +870,19 @@ def _canonicalize_brands(records):
         canon = chosen.get(brand.casefold(), brand)
         if canon == brand:
             continue
-        record["brand"] = canon
-        item = record.get("item")
-        if isinstance(item, dict):
-            item["_brand"] = canon
-        search = record.get("search") or ""
-        if canon not in search:
-            record["search"] = (search + " " + canon).strip()
+        _set_brand(record, canon)
+
+
+def brand_renames(records):
+    """{old label: label shown} for brands this build respelled, so links and
+    saved views naming the old label ("brand=FA") still pick the brand
+    (docs/antigravity-backlog.md A10)."""
+    found = {}
+    for record in records:
+        was, now = record.get("_brand_was") or "", record.get("brand") or ""
+        if was and now and was != now:
+            found[was] = now
+    return dict(sorted(found.items()))
 
 
 _PROTECTION_BRANDS = Path(__file__).resolve().parent / "sports" / "protection_brands.json"
@@ -3222,7 +3284,8 @@ def render_page(data, changes, price_history=None, failed_keys=None, generated_a
                 "part": removed["part"],
             }
             if removed.get("brand"):
-                rem_entry["brand"] = removed["brand"]
+                from sports.brands import page_spelling
+                rem_entry["brand"] = page_spelling(removed["brand"])
             if removed.get("width_key"):
                 rem_entry["size"] = removed["width_key"]
             if rem_price is not None:
@@ -3320,6 +3383,7 @@ def render_page(data, changes, price_history=None, failed_keys=None, generated_a
             "views": list(STARTER_VIEWS),
             "order": deal_order,
             "items": catalog_json,
+            **({"brandRenames": brand_renames(records)} if brand_renames(records) else {}),
         },
         ensure_ascii=False,
         separators=(",", ":"),

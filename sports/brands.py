@@ -31,6 +31,41 @@ def _table(aliases_path):
     return table
 
 
+# One spelling across every sport's page (owner review, 2026-12-06: "FA" and
+# "Fucking Awesome", "Santa" and "Santa Cruz", "G-Sport" and "Gsport").
+# Keys are _key() forms. A store's longer trading name maps to the brand
+# ("Dakine Equipment", "Vans International"). Used when a page is built
+# (page._canonicalize_brands), so stored data keeps the stores' own spelling.
+PAGE_ALIASES = {
+    "fa": "Fucking Awesome", "fucking awesome": "Fucking Awesome", "deathwish": "Deathwish", "death wish": "Deathwish",
+    "pass port": "Passport", "passport": "Passport", "anti hero": "Anti-Hero", "bronze56k": "Bronze 56K",
+    "bronze 56k": "Bronze 56K", "powell": "Powell Peralta", "powell peralta": "Powell Peralta",
+    "brand x": "Brand-X", "brand x toxic": "Brand-X", "brand xtoxic": "Brand-X", "primitive skateboarding": "Primitive",
+    "bronson speed co": "Bronson", "jacuzzi unlimited": "Jacuzzi", "theories of atlantis": "Theories",
+    "trade": "Trade", "absoluteblack": "Absolute Black", "absolute black": "Absolute Black",
+    "zipp speed weaponry": "Zipp", "endura kids": "Endura", "wheel manufacturing": "Wheels Manufacturing",
+    "gsport": "G-Sport", "g sport": "G-Sport", "crank bros": "Crankbrothers", "crankbrothers": "Crankbrothers",
+    "torkerracing com": "Torker", "thirty two": "ThirtyTwo", "thirtytwo": "ThirtyTwo", "karitraa": "Kari Traa",
+    "dakine equipment": "Dakine", "dakine": "Dakine", "dragon goggles": "Dragon", "nils skiwear": "Nils",
+    "picture organic": "Picture", "union binding company and design": "Union", "vans international": "Vans",
+    "komperdell us": "Komperdell",
+}
+# Brands that write their name in lower case; other all-lowercase vendors
+# ("cane creek", "chromag") are title-cased on the page.
+LOWERCASE_BRANDS = {"evo", "eivy", "rh+", "adidas"}
+
+
+def page_spelling(label):
+    """The spelling a page shows for a stored brand label."""
+    label = " ".join(str(label or "").split())
+    key = _key(label)
+    if key in PAGE_ALIASES:
+        return PAGE_ALIASES[key]
+    if label and label == label.lower() and label not in LOWERCASE_BRANDS and re.search(r"[a-z]{3}", label):
+        return label.title()
+    return label
+
+
 # Vendor values that are a condition or a placeholder, not a brand.
 NOT_BRANDS = {"scratch & dent", "scratch and dent", "scratch dent", "misc", "default", "unknown", "n a", "none"}
 
