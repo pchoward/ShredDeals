@@ -256,8 +256,9 @@ _COLOR_FIELD_NAMES = {"color", "colour"}
 # browser calls the Worker URL, and Turnstile site keys are meant to be seen.
 # Secrets never go here. The Worker is in staging mode, so it only accepts
 # its allowlisted address. An empty apiBase shows "Email alerts coming soon".
+SEARCH_MISS_API_BASE = "https://skatedeals-alerts.pchoward.workers.dev"
 ALERTS_UI_CONFIG = {
-    "apiBase": "https://skatedeals-alerts.pchoward.workers.dev",
+    "apiBase": SEARCH_MISS_API_BASE,
     "turnstileSiteKey": "0x4AAAAAAFjwOIPFNNUHi29X",
 }
 # Enable only after the owner deploys/configures the Worker and Catalog client.

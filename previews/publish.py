@@ -71,7 +71,7 @@ def publish_categories(output, config):
         sport['categoriesURL'] = relative + '?v=' + hashlib.sha256(payload.encode()).hexdigest()[:12]
 
 
-def publish(output=SOURCE, catalogs=None):
+def publish(output=SOURCE, catalogs=None, *, search_misses=True):
     """``catalogs`` maps other sports to their pages ({'bmx': 'bmx/sale_items_chart.html'}). Without it, the
     sports whose catalog has listings in the repository (sports.published_catalogs) get their tab."""
     if catalogs is None:
@@ -115,9 +115,9 @@ def publish(output=SOURCE, catalogs=None):
     engine.write_text('\n'.join((SOURCE / name).read_text() for name in (
         'truck-fit.js', 'search/vendor/minisearch.js', 'search/search.js', 'search/cross-sport.js', 'search/search-miss.js', 'search/instant-preview.js'
     )))
-    from page import ALERTS_UI_CONFIG
-    if ALERTS_UI_CONFIG.get('apiBase'):
-        config['searchMissApiBase'] = ALERTS_UI_CONFIG['apiBase']
+    from page import SEARCH_MISS_API_BASE
+    if search_misses and SEARCH_MISS_API_BASE:
+        config['searchMissApiBase'] = SEARCH_MISS_API_BASE
     config['searchEngine'] = 'navigation/search.js?v=' + hashlib.sha256(engine.read_bytes()).hexdigest()[:12]
     config['searchCards'] = search_index.publish_cards(output, pages)  # the search preview's photos
     # Top deals across every sport (owner, 2026-12-05), for the tab after BMX.
