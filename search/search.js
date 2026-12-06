@@ -11,7 +11,7 @@
     } else {
         root.SkateSearch = factory(root.MiniSearch);
     }
-})(typeof self !== "undefined" ? self : this, function (MiniSearch) {
+})(typeof self !== "undefined" ? self : this, function createEngine(MiniSearch) {
     "use strict";
 
     const FIELDS = ["brand", "name", "category", "store", "tags", "specs"];
@@ -737,6 +737,7 @@
     }
 
     return {
+        createEngine: () => createEngine(MiniSearch),
         configure: configure,
         configureSpecFields: fields => { specFields = fields; },
         suggest: suggest,

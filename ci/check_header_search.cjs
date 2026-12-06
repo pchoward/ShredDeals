@@ -52,6 +52,162 @@ async function checkSearchMisses(browser, base) {
     } finally { await page.close(); }
 }
 
+async function checkCrossSport(browser, base) {
+    const page = await browser.newPage({viewport:{width:390,height:844}});
+    const requests = {}, misses = [];
+    const row = (id, name, part, data = {}) => ({id,name,part,store:'Shop',price:'20',discount:'50',...data});
+    const indexes = {
+        mtb:{aliases:{categories:{Protection:['goggles'],Skis:['skis']}},fields:[
+            {key:'length',param:'ski_length',label:'Length',words:['length','cm'],categories:['Skis'],
+                values:[{value:'170–179 cm',min:170,max:179,unit:'cm'}]}
+        ],rows:[
+            row('1','Odyssey Bluebird Chain','Drivetrain'),
+            row('2','Race Goggles','Protection'),
+            row('3','Knee Pads','Protection'),
+            row('4','All Mountain Skis','Skis',{values:'ski_length=170–179 cm'}),
+            row('5','Race Skis','Skis',{values:'ski_length=180–189 cm'})
+        ]},
+        skate:{aliases:{categories:{Trucks:['trucks']}},rows:[
+            row('1','Independent Stage 11 Truck','Trucks',{truckNatives:'independent:159'}),
+            row('2','Independent Stage 11 Truck','Trucks',{truckNatives:'independent:149'})
+        ]}
+    };
+    await page.addInitScript(origin => { window.SHRED_SEARCH_MISS_API_BASE = origin; }, base);
+    await page.route('**/*', route => new URL(route.request().url()).origin === base ? route.continue() : route.abort());
+    await page.route('**/v1/search-miss', route => {
+        misses.push(route.request().postDataJSON());
+        return route.fulfill({status:202});
+    });
+    await page.route('**/navigation/search-*.json*', route => {
+        const sport = new URL(route.request().url()).pathname.match(/search-(.+)\.json$/)[1];
+        requests[sport] = (requests[sport] || 0) + 1;
+        return route.fulfill({json:indexes[sport] || {aliases:{},rows:[]}});
+    });
+    try {
+        await page.goto(base + '/?sport=bmx');
+        const header = page.locator('#shellSearch');
+        const summary = page.frameLocator('#skateFrame').locator('#otherSportMatches');
+        await header.waitFor();
+        assert.deepEqual(requests, {}, 'no compact indexes on initial load');
+        for (const [query,label,sport] of [
+            ['bluebird','1 in MTB','mtb'],['blubird','1 in MTB','mtb'],
+            ['indy 159','1 in Skate','skate'],['goggles','1 in MTB','mtb'],['177 skis','1 in MTB','mtb']
+        ]) {
+            await header.fill(query);
+            const link = summary.getByRole('link',{name:label,exact:true});
+            await page.waitForFunction(({query,sport}) =>
+                [...document.getElementById('skateFrame').contentDocument.querySelectorAll('#otherSportMatches a')]
+                    .some(link => new URL(link.href).searchParams.get('q') === query &&
+                        new URL(link.href).searchParams.get('sport') === sport), {query,sport});
+            const url = new URL(await link.getAttribute('href'));
+            assert.deepEqual(Object.fromEntries(url.searchParams), {sport,q:query});
+            assert(await summary.evaluate(node => node.getBoundingClientRect().height < 25 &&
+                node.ownerDocument.documentElement.scrollWidth <= 390));
+        }
+        await header.press('Enter');
+        const count = page.waitForResponse('**/v1/search-miss');
+        await header.fill('zzzz-cross-sport-empty');
+        await summary.waitFor({state:'hidden'});
+        await header.press('Enter');
+        await count;
+        assert.deepEqual(misses,[{sport:'bmx',query:'zzzz-cross-sport-empty'}]);
+        assert.equal(requests.mtb,1);
+        assert.equal(requests.skate,1);
+        await page.locator('#sport-top').click();
+        await header.fill('bluebird');
+        await page.locator('#topSearchMatches').getByRole('link',{name:'1 in MTB'}).waitFor();
+        await header.press('Enter');
+        await page.waitForURL(url => url.searchParams.get('sport') === 'top' && url.searchParams.get('q') === 'bluebird');
+        assert.equal(requests.mtb,1);
+    } finally { await page.close(); }
+}
+
+async function checkInstantPreview(browser, base, output) {
+    const context = await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
+    const page = await context.newPage();
+    const counts = {};
+    const rows = scores => scores.map((score, id) => ({
+        id:String(id),name:'Prime Trail Deal with a Two-Line Product Name',part:'Protection',
+        store:'Fixture Shop',discount:'50',price:String(20+score),score:String(score)
+    }));
+    const indexes = {skate:rows([10,70,50]),mtb:rows([100,90,60])};
+    await context.route('https://fixture.shop/**', route => route.fulfill({body:'Retailer fixture'}));
+    await page.route('**/*', route => {
+        const target = new URL(route.request().url());
+        if (target.hostname === 'fixture.shop') return route.fulfill({body:'Retailer fixture'});
+        return target.origin === base ? route.continue() : route.abort();
+    });
+    await page.route('**/navigation/search-*.json*', route => {
+        const sport = new URL(route.request().url()).pathname.match(/search-(.+)\.json$/)[1];
+        return route.fulfill({json:{aliases:{},rows:indexes[sport] || []}});
+    });
+    await page.route('**/navigation/cards-*.json*', route => {
+        const sport = new URL(route.request().url()).pathname.match(/cards-(.+)\.json$/)[1];
+        counts[sport] = (counts[sport] || 0) + 1;
+        return route.fulfill({json:Object.fromEntries((indexes[sport] || []).map(row =>
+            [row.id,['https://fixture.shop/' + sport + '/' + row.id,'https://fixture.shop/broken.jpg']]))});
+    });
+    try {
+        await page.goto(base + '/?sport=bmx');
+        const header = page.locator('#shellSearch');
+        const popup = page.locator('#shellSuggestions');
+        const cards = popup.locator('.search-preview-result');
+        await header.fill('p');
+        assert.equal(await cards.count(),0);
+        assert.deepEqual(counts,{});
+        await header.fill('prime');
+        await cards.nth(4).waitFor();
+        assert.equal(await cards.count(),5);
+        assert.deepEqual(await cards.locator('.search-preview-pricing strong').allTextContents(),
+            ['$120.00','$110.00','$90.00','$80.00','$70.00']);
+        assert.deepEqual(counts,{mtb:1,skate:1});
+        assert(await popup.evaluate(node => {
+            const dropdown = node.getBoundingClientRect();
+            const input = document.getElementById('shellSearch').getBoundingClientRect();
+            return dropdown.left >= 0 && dropdown.right <= innerWidth && dropdown.top >= input.bottom &&
+                document.documentElement.scrollWidth <= innerWidth;
+        }));
+        await page.screenshot({path:path.join(output,'instant-preview-390.png')});
+        await header.press('ArrowDown');
+        assert.equal(await header.getAttribute('aria-activedescendant'), 'searchPreview0');
+        const fromKey = page.waitForEvent('popup');
+        await header.press('Enter');
+        const tab = await fromKey;
+        await tab.waitForURL('https://fixture.shop/mtb/0');
+        await tab.close();
+        await popup.waitFor({state:'hidden'});
+        await header.fill('prime under $100');
+        await cards.nth(3).waitFor();
+        assert.equal(await cards.count(),4);
+        const fromTap = page.waitForEvent('popup');
+        await cards.first().tap();
+        const tapped = await fromTap;
+        await tapped.waitForURL('https://fixture.shop/skate/1');
+        await tapped.close();
+        await header.fill('prime under $120');
+        await cards.nth(4).waitFor();
+        await header.press('Escape');
+        await popup.waitFor({state:'hidden'});
+        await header.fill('prime under $121');
+        await cards.nth(4).waitFor();
+        await popup.getByRole('option',{name:'See all 6 results'}).tap();
+        await popup.waitFor({state:'hidden'});
+        await page.waitForURL(url => url.searchParams.get('q') === 'prime under $121');
+        await header.fill('zzzz-preview-unmatched');
+        await page.waitForURL(url => url.searchParams.get('q') === 'zzzz-preview-unmatched');
+        await page.waitForTimeout(300);
+        assert(await popup.isHidden());
+        assert.deepEqual(counts,{mtb:1,skate:1});
+        await page.locator('#sport-top').tap();
+        await header.fill('prime');
+        await cards.nth(4).waitFor();
+        await header.press('Enter');
+        await page.waitForURL(url => url.searchParams.get('sport') === 'top' && url.searchParams.get('q') === 'prime');
+        assert(await popup.isHidden());
+        assert.deepEqual(counts,{mtb:1,skate:1});
+    } finally { await context.close(); }
+}
+
 async function main() {
     const [site, output] = process.argv.slice(2);
     fs.mkdirSync(output, {recursive:true});
@@ -60,6 +216,8 @@ async function main() {
     const results = [];
     try {
         await checkSearchMisses(browser, base);
+        await checkCrossSport(browser, base);
+        await checkInstantPreview(browser, base, output);
         for (const width of [1440, 390]) {
             const page = await browser.newPage({viewport:{width,height:1000}});
             const errors = [];
@@ -116,20 +274,30 @@ async function main() {
                 await frame.evaluate(() => { const input=document.getElementById('searchInput');input.value='native-search';input.dispatchEvent(new Event('input',{bubbles:true})); }); await headerValue('native-search');
                 await frame.evaluate(() => clearFilters()); await headerValue('');
                 if (sport === 'skate') {
+                    // Retailer previews open a new tab. Stub it at the context
+                    // level, then close it so the catalog remains foregrounded.
+                    await page.context().route('**/*', route =>
+                        new URL(route.request().url()).origin === base ? route.continue() :
+                            route.fulfill({body:'Retailer fixture'}));
                     await header.fill('spi');
-                    await page.locator('#shellSuggestions [role=option]').first().waitFor();
+                    await page.locator('#shellSuggestions .search-preview-result').first().waitFor();
                     await header.press('ArrowDown');
                     await page.waitForFunction(() => document.getElementById('shellSearch').hasAttribute('aria-activedescendant'));
+                    const keyboardPopup = page.waitForEvent('popup');
                     await header.press('Enter');
+                    await (await keyboardPopup).close();
                     await page.locator('#shellSuggestions').waitFor({state:'hidden'});
                     await frame.evaluate(() => clearFilters()); await headerValue('');
                     await header.fill('spi');
-                    await page.locator('#shellSuggestions [role=option]').first().click();
+                    const clickPopup = page.waitForEvent('popup');
+                    await page.locator('#shellSuggestions .search-preview-result').first().click();
+                    await (await clickPopup).close();
                     await page.locator('#shellSuggestions').waitFor({state:'hidden'});
                     await frame.evaluate(() => clearFilters()); await headerValue('');
                 }
                 // Programmatic search-chip changes use URL state rather than input events.
                 await header.fill('under 100'); await frameInput('searchInput','under 100');
+                await header.press('Escape');
                 await frame.locator('#searchChips .search-chip').first().waitFor();
                 await frame.locator('#searchChips .search-chip').first().click(); await headerValue('');
                 await header.fill('history-first'); await frameInput('searchInput','history-first');

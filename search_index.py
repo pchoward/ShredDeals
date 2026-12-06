@@ -46,7 +46,8 @@ class _Rows(HTMLParser):
         attrs = dict(attrs)
         if tag == "script" and attrs.get("id") == "technicalCatalog":
             self._catalog = True
-        if "deal-row" not in (attrs.get("class") or "").split():
+        # Gone deals are kept in the catalog markup for the Disappeared tab.
+        if attrs.get("data-removed") == "1" or "deal-row" not in (attrs.get("class") or "").split():
             return
         row = {}
         for name, value in attrs.items():
@@ -261,7 +262,7 @@ def fields_of(page_path):
     return spec_fields(match.group(1)) if match else []
 
 
-_CARD = re.compile(r'<article class="deal-card"[^>]*?\bdata-id="(\d+)"[^>]*?\bdata-url="([^"]*)"(.*?)</article>', re.S)
+_CARD = re.compile(r'<article class="deal-card(?: on-list)?"[^>]*?\bdata-id="(\d+)"[^>]*?\bdata-url="([^"]*)"(.*?)</article>', re.S)
 _HERO = re.compile(r'<img class="hero" src="([^"]+)"')
 
 
@@ -272,10 +273,13 @@ def cards_of(page_path):
     import html as html_lib
     with open(page_path, encoding="utf-8") as handle:
         text = handle.read()
-    start = text.find('id="cardPool"')
-    pool = text[start:text.find("</script>", start)] if start >= 0 else ""
+    pool = text.find('id="cardPool"')
+    start = text.find('id="cardGrid"')
+    end = text.find("</script>", pool) if pool >= 0 else len(text)
+    # The first page of cards is rendered before the lazy card pool.
+    markup = text[start if start >= 0 else max(pool, 0):end]
     cards = {}
-    for match in _CARD.finditer(pool):
+    for match in _CARD.finditer(markup):
         photo = _HERO.search(match.group(3))
         cards[match.group(1)] = [html_lib.unescape(match.group(2)), html_lib.unescape(photo.group(1)) if photo else ""]
     return cards

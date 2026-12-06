@@ -27,6 +27,8 @@ PAGE = """<html><body><table>
 <tr class="deal-row" data-id="10" data-url="https://shop.example/truck" data-store="Zumiez" data-part="Trucks"
     data-brand="Independent" data-name="Independent Stage 11 Hollow Trucks"
     data-truck-offers="[{&quot;key&quot;:&quot;independent:159&quot;},{&quot;key&quot;:&quot;independent:149&quot;}]"></tr>
+<tr class="deal-row" data-id="11" data-removed="1" data-url="https://shop.example/disappeared"
+    data-part="Drivetrain" data-name="Disappeared Bluebird Chain" data-price="20.00"></tr>
 </table>
 <script type="application/json" id="technicalCatalog">{"fields": [
   {"key": "lens", "label": "Lens", "param": "bmx_lens", "categories": ["Goggles"], "values": ["Mirror (tinted)"]},
@@ -78,6 +80,7 @@ class SearchIndexTests(unittest.TestCase):
 
     def test_rows_keep_the_search_fields_and_leave_offers_out(self):
         rows = {row["id"]: row for row in search_index.rows_of(self.page)}
+        self.assertNotIn("11", rows)  # The Disappeared tab is not a live deal.
         chain = rows["7"]
         self.assertEqual(chain["name"], 'Odyssey Bluebird Chain - Single Speed 1/2" x 1/8"')
         self.assertEqual((chain["store"], chain["part"], chain["price"], chain["discount"]),
@@ -90,15 +93,18 @@ class SearchIndexTests(unittest.TestCase):
 
     def test_preview_cards_link_each_row_to_its_store_page_and_photo(self):
         # Option A (owner, 2026-12-05): photos in their own file, fetched only for a preview.
+        grid = ('<div id="cardGrid"><article class="deal-card on-list" data-id="9" '
+                'data-url="https://shop.example/goggle"><p>An initially visible card</p></article></div>')
         pool = ('<script type="text/html" id="cardPool">'
                 '<article class="deal-card" data-id="7" data-url="https://bikemart.example/bluebird?a=1&amp;b=2" '
                 'data-soldout="0"><a href="#"><img class="hero" src="https://cdn.example/chain.jpg" alt=""></a></article>'
                 '<article class="deal-card" data-id="8" data-url="https://shop.example/tires"><p>no photo</p></article>'
                 '</script>')
-        Path(self.page).write_text(PAGE.replace("</body>", pool + "</body>"), encoding="utf-8")
+        Path(self.page).write_text(PAGE.replace("</body>", grid + pool + "</body>"), encoding="utf-8")
         cards = search_index.cards_of(self.page)
         self.assertEqual(cards["7"], ["https://bikemart.example/bluebird?a=1&b=2", "https://cdn.example/chain.jpg"])
         self.assertEqual(cards["8"], ["https://shop.example/tires", ""])
+        self.assertEqual(cards["9"], ["https://shop.example/goggle", ""])
         os.makedirs(os.path.join(self.folder, "navigation"), exist_ok=True)
         urls = search_index.publish_cards(self.folder, {"bmx": self.page})
         self.assertTrue(urls["bmx"].startswith("navigation/cards-bmx.json?v="))

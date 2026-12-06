@@ -18,7 +18,7 @@ class ProductionNavigationTests(unittest.TestCase):
             root=Path(directory)
             path=publish(root)
             self.assertEqual({str(p.relative_to(root)) for p in root.rglob('*') if p.is_file()},
-                             {'index.html','navigation/navigation.js','navigation/navigation.css','navigation/skate-bridge.js',
+                             {'index.html','navigation/navigation.js','navigation/navigation.css','navigation/skate-bridge.js','navigation/search.js',
                               'discover/view.js','discover/mtb-dirt-jump/index.html','.well-known/ucp-agent.json',
                               'navigation/top-deals.json',
                       *{'navigation/'+sport+'-categories.json' for sport in ('skate', *sports.published_catalogs(SOURCE))},
@@ -132,7 +132,7 @@ class ProductionNavigationTests(unittest.TestCase):
     def test_checked_in_public_assets_are_current_and_pages_can_serve_them(self):
         with tempfile.TemporaryDirectory() as directory:
             root=Path(directory);publish(root)
-            for relative in ('index.html','navigation/navigation.js','navigation/navigation.css','navigation/skate-bridge.js',
+            for relative in ('index.html','navigation/navigation.js','navigation/navigation.css','navigation/skate-bridge.js','navigation/search.js',
                              'discover/view.js','discover/mtb-dirt-jump/index.html','.well-known/ucp-agent.json',
                              *('navigation/'+sport+'-categories.json' for sport in ('skate', *sports.published_catalogs(SOURCE)))):
                 self.assertEqual((root/relative).read_bytes(),(SOURCE/relative).read_bytes())
@@ -191,15 +191,31 @@ class ProductionNavigationTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 publish(root, catalogs={'mtb': 'mtb/sale_items_chart.html'})
 
+    def test_search_reporting_is_disabled_only_in_preview_shells(self):
+        from page import SEARCH_MISS_API_BASE
+
+        with tempfile.TemporaryDirectory() as directory, patch('page.ALERTS_UI_CONFIG', {}):
+            root = Path(directory)
+            def config(**kwargs):
+                soup = BeautifulSoup(publish(root, catalogs={}, **kwargs).read_text(), 'html.parser')
+                return json.loads(soup.select_one('#sportConfig').string)
+
+            self.assertNotIn('searchMissApiBase', config(search_misses=False))
+            self.assertEqual(config()['searchMissApiBase'], SEARCH_MISS_API_BASE)
+
     def test_header_asset_urls_match_current_content_versions(self):
         import hashlib
         with tempfile.TemporaryDirectory() as directory:
-            soup = BeautifulSoup(publish(Path(directory)).read_text(), 'html.parser')
+            root = Path(directory)
+            soup = BeautifulSoup(publish(root).read_text(), 'html.parser')
             for name, selector, attribute in [('navigation.css', 'link[rel=stylesheet]', 'href'),
-                                              ('navigation.js', 'script[src]', 'src')]:
+                                              ('navigation.js', 'script[src^="navigation/navigation.js?"]', 'src')]:
                 version = hashlib.sha256((HERE/name).read_bytes()).hexdigest()[:12]
                 self.assertEqual(soup.select_one(selector)[attribute], 'navigation/' + name + '?v=' + version)
             config = json.loads(soup.select_one('#sportConfig').string)
+            engine = hashlib.sha256((root / 'navigation/search.js').read_bytes()).hexdigest()[:12]
+            self.assertEqual(config['searchEngine'], 'navigation/search.js?v=' + engine)
+            self.assertIsNotNone(soup.select_one(f'script[src="{config["searchEngine"]}"][defer]'))
             self.assertEqual(config['bridgeVersion'], hashlib.sha256((HERE/'skate-bridge.js').read_bytes()).hexdigest()[:12])
 
     def test_category_navigation_is_one_browse_row_without_static_category_counts(self):

@@ -13,13 +13,18 @@
     const sent = visit.shredSearchMisses ||= new Set();
     let edited = false;
     let timer;
+    let generation = 0;
     function schedule(delay) {
         win.clearTimeout(timer);
+        const current = ++generation;
         const query = input.value.trim();
         const key = query.toLowerCase().replace(/\s+/g, " ");
         if (!edited || query.length < 2 || sent.has(key)) return;
-        timer = win.setTimeout(() => {
-            if (input.value.trim() !== query || sent.has(key) || !isMiss(query)) return;
+        timer = win.setTimeout(async () => {
+            if (input.value.trim() !== query || sent.has(key)) return;
+            let miss;
+            try { miss = await isMiss(query); } catch (_) { return; }
+            if (!miss || current !== generation || input.value.trim() !== query || sent.has(key)) return;
             sent.add(key);
             win.fetch(apiBase.replace(/\/+$/, "") + "/v1/search-miss", {
                 method: "POST",
@@ -39,5 +44,5 @@
     input.addEventListener("keydown", event => {
         if (event.key === "Enter" && !event.isComposing) schedule(0);
     });
-    win.addEventListener("pagehide", () => win.clearTimeout(timer));
+    win.addEventListener("pagehide", () => { generation++; win.clearTimeout(timer); });
 });

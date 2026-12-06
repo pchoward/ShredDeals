@@ -136,6 +136,7 @@
         const popup = window.parent.document.getElementById('shellSuggestions');
         if (list && popup) {
             function mirrorSuggestions() {
+                if (window.parent.shredApp?.handlesSearchPreview()) return;
                 const open = !list.hidden && header.ownerDocument.activeElement === header;
                 popup.hidden = !open;
                 header.setAttribute('aria-expanded',String(open));
@@ -171,6 +172,9 @@
             window.parent.postMessage({type:"shreddeals:search-sync", href:location.href, query:input.value}, location.origin);
         }
         input.addEventListener("input", sync);
+        // Clearing a query before its history timer fires may leave the same
+        // empty chip list. The catalog reports completion even in that case.
+        window.addEventListener("shreddeals:search-rendered", sync);
         // Chips/saved searches/reset can change .value without an input event,
         // even before the debounced URL update commits. Observe the catalog's
         // own rendered search state; do not replace its search implementation.

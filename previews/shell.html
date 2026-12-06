@@ -5,7 +5,7 @@ __METADATA__<link rel="stylesheet" href="navigation.css">
 <script type="application/json" id="sportConfig">__CONFIG__</script><script src="navigation.js" defer></script></head>
 <body class="catalog-loading"><a class="skip" href="#sportPanel">Skip navigation</a>
 <header class="shell-header"><div class="top-row"><button id="brandHome" class="brand" type="button">ShredDeals</button>
-<div class="shell-search" role="search"><span class="shell-search-icon" aria-hidden="true"></span><input id="shellSearch" type="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="shellSuggestions" autocomplete="off" spellcheck="false" placeholder="Search…" aria-label="Search current catalog"><div id="shellSuggestions" class="shell-suggestions" role="listbox" aria-label="Search suggestions" hidden></div></div>
+<div class="shell-search" role="search"><span class="shell-search-icon" aria-hidden="true"></span><input id="shellSearch" type="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="shellSuggestions" autocomplete="off" spellcheck="false" placeholder="Search…" aria-label="Search deals"><div id="shellSuggestions" class="shell-suggestions" role="listbox" aria-label="Search suggestions" hidden></div></div>
 <button id="headerMenuToggle" type="button" aria-label="Site navigation" aria-expanded="false" aria-controls="headerMenu"><span aria-hidden="true"></span></button>
 <div id="headerMenu"><div class="my-stuff"><button id="myStuffToggle" type="button" aria-expanded="false" aria-controls="myStuffPanel">My stuff</button>
 </div></div>
@@ -36,6 +36,7 @@ __TAGLINE__
 </div>
 <fieldset id="topDealSports"><legend class="sr-only">Sports</legend></fieldset>
 <p id="topDealStatus" role="status"></p>
+<p id="topSearchMatches" class="search-other" aria-live="polite" hidden></p>
 <div id="topDealGrid"></div>
 </section>
 <p id="catalogUnavailable" role="status" hidden></p>

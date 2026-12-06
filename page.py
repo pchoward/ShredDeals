@@ -256,8 +256,9 @@ _COLOR_FIELD_NAMES = {"color", "colour"}
 # browser calls the Worker URL, and Turnstile site keys are meant to be seen.
 # Secrets never go here. The Worker is in staging mode, so it only accepts
 # its allowlisted address. An empty apiBase shows "Email alerts coming soon".
+SEARCH_MISS_API_BASE = "https://skatedeals-alerts.pchoward.workers.dev"
 ALERTS_UI_CONFIG = {
-    "apiBase": "https://skatedeals-alerts.pchoward.workers.dev",
+    "apiBase": SEARCH_MISS_API_BASE,
     "turnstileSiteKey": "0x4AAAAAAFjwOIPFNNUHi29X",
 }
 # Enable only after the owner deploys/configures the Worker and Catalog client.
@@ -2953,6 +2954,7 @@ def render_page(data, changes, price_history=None, failed_keys=None, generated_a
         "</span></p>"
         '<nav class="crumbs" id="breadcrumbs" aria-label="Breadcrumb" hidden><ol></ol></nav>'
         f'<p class="result-count"><span id="statusCounts">{len(records)} deals</span></p>'
+        '<p id="otherSportMatches" class="search-other" aria-live="polite" hidden></p>'
         "</div>"
         f"{sort_select}"
         '<div class="tool-display">'

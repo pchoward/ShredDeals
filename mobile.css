@@ -554,6 +554,7 @@
     #stickyBar .tool-deals .fresh-note { grid-column:1/-1; grid-row:7; justify-self:end; }
     #stickyBar .fresh-note:empty { display:none; }
     #stickyBar .result-count, #stickyBar .tool-display .group-toggle { display:none; }
+    #stickyBar .search-other { grid-column:1/-1; grid-row:8; }
     #stickyBar .sort-field { grid-column:1; grid-row:5; display:flex; width:auto; margin:0; }
     #stickyBar .sort-field span {
         position:absolute;
