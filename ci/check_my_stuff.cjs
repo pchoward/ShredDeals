@@ -43,6 +43,18 @@ try{for(const width of[1440,390])for(const sport of catalogSports(site,['skate',
  await openStuff();await page.getByRole('button',{name:'Rename '+name,exact:true}).click();await page.locator('#myStuffName').fill(name+' renamed');await page.locator('#myStuffSave').click();await page.getByRole('button',{name:name+' renamed · Shared',exact:true}).waitFor();
  await page.getByRole('button',{name:'Delete '+name+' renamed',exact:true}).click();await page.waitForFunction(()=>JSON.parse(localStorage.getItem('salesscraper2.views')).length===2);assert.deepEqual((await page.evaluate(()=>JSON.parse(localStorage.getItem('salesscraper2.views')).map(view=>view.id))).sort(),['current-sport','foreign-sport']);
  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));assert.deepEqual(errors,[]);
+ // Legacy brand links and saved views resolve via #catalogJson brandRenames (A10).
+ const renamePair=await frame.evaluate(()=>{const r=catalog().brandRenames||{};const opts=new Set([...(document.getElementById('brandSelect')?._facetPool||document.getElementById('brandSelect')?.options||[])].map(o=>o.value));const entry=Object.entries(r).find(([oldName,newName])=>!opts.has(oldName)&&opts.has(newName));return entry||null;});
+ if(renamePair){
+  const [oldBrand,newBrand]=renamePair;
+  await page.evaluate(oldBrand=>{const views=JSON.parse(localStorage.getItem('salesscraper2.views')||'[]');views.push({id:'legacy-brand',name:'Legacy brand',query:'brand='+encodeURIComponent(oldBrand)});localStorage.setItem('salesscraper2.views',JSON.stringify(views));},oldBrand);
+  await page.reload();frame=await ready();await openStuff();
+  await page.getByRole('button',{name:'Legacy brand · Shared',exact:true}).click();
+  await frame.waitForFunction(expected=>state.brand===expected&&document.getElementById('brandSelect').value===expected,newBrand);
+  await page.goto(base+'/?sport='+sport+'&brand='+encodeURIComponent(oldBrand));frame=await ready();
+  await frame.waitForFunction(expected=>state.brand===expected&&document.getElementById('brandSelect').value===expected,newBrand);
+  assert.deepEqual(errors,[]);
+ }
  // Same artifact, no shell: all three personal sections remain in the drawer.
  await page.goto(base+(sport==='skate'?'/sale_items_chart.html':'/'+sport+'/sale_items_chart.html'));
  await page.waitForSelector('#personalTools',{state:'attached'});for(const section of['views','watching','bookmarks'])assert.equal(await page.locator('#filterDrawer [data-section="'+section+'"]').count(),1);
