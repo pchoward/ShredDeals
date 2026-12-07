@@ -1637,9 +1637,9 @@ def _promo_strip(sport_id):
     return (
         '<section id="promoStrip" class="promo-strip" aria-labelledby="promoTitle" hidden>'
         '<div class="promo-heading"><strong id="promoTitle">Sales &amp; promos</strong>'
-        '<button id="promoToggle" type="button" aria-expanded="true" aria-controls="promoRow">Hide ▴</button></div>'
-        '<div id="promoRow"><div id="promoOffers" tabindex="0" role="group" aria-label="Active offers">' + "".join(rows) + '</div>'
+        '<button id="promoToggle" type="button" aria-expanded="true" aria-controls="promoRow">Hide ▴</button>'
         '<button type="button" id="promoAdvance" aria-controls="promoOffers" hidden></button></div>'
+        '<div id="promoRow"><div id="promoOffers" tabindex="0" role="group" aria-label="Active offers">' + "".join(rows) + '</div></div>'
         '<div id="promoDetails" class="promo-popover" popover="manual" hidden></div>'
         '<div id="promoCopied" class="promo-popover" popover="manual" hidden>Copied!</div>'
         '<span class="sr-only" role="status" aria-live="polite" id="promoStatus"></span></section>'
