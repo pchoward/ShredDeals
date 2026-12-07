@@ -136,6 +136,17 @@ jobs:
           python ci/performance_metrics.py "$PERF_SITE" "$PERF_OUT" --sha "$MEASURED_SHA" \
             --browser "$PERF_OUT/browser.json" --history "$PERF_OUT/history.json" \
             --reference docs/performance-reference.json
+      - name: Verify browser instrumentation
+        if: github.event_name == 'pull_request' && steps.trials.outputs.count != ''
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          report = json.loads((Path(os.environ["PERF_OUT"]) / "browser.json").read_text())
+          assert len(report["cases"]) == 12, "Expected all six views at both widths"
+          assert not report["errors"], report["errors"]
+          PY
       - name: Record dependency and final disk footprint
         if: always()
         run: |

@@ -70,6 +70,7 @@ async function trial(browser, base, sport, width, catalogs, sample) {
                 await checkbox.uncheck();
                 assert.equal(await checkbox.isChecked(), false);
             });
+            await page.locator('#topDealSports input').first().check();
         } else {
             const store = frame.locator('#storeFilters .quick-chip[data-store]:not([data-store=all]):visible').first();
             const value = await store.getAttribute('data-store');
@@ -80,6 +81,9 @@ async function trial(browser, base, sport, width, catalogs, sample) {
                 await frame.waitForFunction(store => [...document.querySelectorAll('#storeFilters [aria-pressed="true"]')]
                     .some(button => button.dataset.store === store), value);
             });
+            const allStores = frame.locator('#storeFilters [data-store=all]');
+            await allStores.click();
+            assert.equal(await allStores.getAttribute('aria-pressed'), 'true');
             const select = frame.locator('#sortSelect');
             const sort = await select.locator('option').filter({hasText: 'Sale price, low to high'}).getAttribute('value');
             await timed('sort_ms', async () => {
@@ -171,12 +175,15 @@ async function main() {
                     try {
                         await trial(browser, base, sport, width, catalogs, sample);
                     } catch (error) {
-                        errors.push({sport, width, trial: i + 1, message: String(error.message).split('\n')[0]});
+                        const message = String(error.message).split('\n')[0];
+                        console.error(sport, width, i + 1, message);
+                        errors.push({sport, width, trial: i + 1, message});
                     }
                     samples.push(sample);
                 }
                 const metrics = {}, dispersion = {};
                 for (const key of Object.keys(Object.assign({}, ...samples))) {
+                    if (!/(_ms|_bytes|_nodes)$/.test(key)) continue;
                     const values = samples.map(sample => sample[key]).filter(Number.isFinite);
                     if (values.length < Math.ceil(repeats / 2)) continue;
                     metrics[key] = median(values);

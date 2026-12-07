@@ -74,6 +74,47 @@ def dump(path, value):
     path.write_text(json.dumps(value, indent=2) + "\n")
 
 
+def baseline(value, candidates):
+    if not candidates:
+        return None
+    center = statistics.median(candidates)
+    return {"median": center, "samples": len(candidates),
+            "delta_pct": round((value - center) / center * 100, 1) if center else None,
+            "mad": statistics.median(abs(item - center) for item in candidates)}
+
+
+def size_comparisons(current, previous):
+    """Compare payload growth with catalog count and normalized weight."""
+    paths = (("products",), ("html", "raw_bytes"), ("html", "gzip_bytes"),
+             ("catalog_json", "raw_bytes"), ("catalog_json", "gzip_bytes"),
+             ("weight_per_product", "raw_bytes"), ("weight_per_product", "gzip_bytes"))
+
+    def metric(run, sport, path):
+        result = run["build"]["sports"].get(sport, {})
+        for key in path:
+            result = result.get(key, {}) if isinstance(result, dict) else {}
+        return result if isinstance(result, (int, float)) else None
+
+    rows = []
+    for sport in current["build"]["sports"]:
+        for path in paths:
+            value = metric(current, sport, path)
+            if value is None:
+                continue
+
+            def observations(runs):
+                values = [metric(run, sport, path) for run in runs
+                          if run["build"]["schema"] == current["build"]["schema"]]
+                return baseline(value, [candidate for candidate in values if candidate is not None])
+
+            rows.append({"sport": sport, "metric": ".".join(path), "value": value,
+                         "rolling": observations(previous[-KEEP_RUNS:]),
+                         "earlier_window": observations(previous[-KEEP_RUNS:-7]),
+                         "recent_window": observations(previous[-7:]),
+                         "reference": observations([current["reference"]]) if current["reference"] else None})
+    return rows
+
+
 def compare(current, previous):
     """Group browser medians only across like environments and workloads."""
     def compatible(run, case):
@@ -88,29 +129,24 @@ def compare(current, previous):
     for case in (current["browser"] or {}).get("cases", []):
         sport = case["sport"]
         for metric, value in case["metrics"].items():
-            def baseline(runs):
+            def observations(runs):
                 candidates = []
                 for run in runs:
                     earlier = compatible(run, case)
                     if not earlier or metric not in earlier["metrics"]:
                         continue
                     candidates.append(earlier["metrics"][metric])
-                if not candidates:
-                    return None
-                ref = statistics.median(candidates)
-                return {"median": ref, "samples": len(candidates),
-                        "delta_pct": round((value-ref)/ref*100, 1) if ref else None,
-                        "mad": statistics.median(abs(item-ref) for item in candidates)}
+                return baseline(value, candidates)
             prior = [run for run in previous if run["id"] != current["id"]]
             matched = [run for run in prior if
                        run["build"]["sports"][sport]["catalog_digest"] ==
                        current["build"]["sports"][sport]["catalog_digest"]]
             rows.append({"sport": sport, "width": case["width"], "metric": metric, "value": value,
-                         "rolling": baseline(prior[-KEEP_RUNS:]),
-                         "earlier_window": baseline(prior[-KEEP_RUNS:-7]),
-                         "recent_window": baseline(prior[-7:]),
-                         "same_catalog": baseline(matched[-KEEP_RUNS:]),
-                         "reference": baseline([current["reference"]]) if current["reference"] else None})
+                         "rolling": observations(prior[-KEEP_RUNS:]),
+                         "earlier_window": observations(prior[-KEEP_RUNS:-7]),
+                         "recent_window": observations(prior[-7:]),
+                         "same_catalog": observations(matched[-KEEP_RUNS:]),
+                         "reference": observations([current["reference"]]) if current["reference"] else None})
     return rows
 
 
@@ -118,9 +154,10 @@ def summarize(output, build, browser, history, reference, run_id):
     current = {"id": run_id, "build": build, "browser": browser, "reference": reference}
     rows = compare(current, history)
     previous = [run for run in history if run["id"] != run_id]
+    sizes = size_comparisons(current, previous)
     previous.append({**current, "reference": None})
     dump(output / "history.json", {"runs": previous[-KEEP_RUNS:]})
-    dump(output / "report.json", {**current, "comparisons": rows})
+    dump(output / "report.json", {**current, "comparisons": rows, "size_comparisons": sizes})
     def percent(stats):
         return "—" if stats is None or stats["delta_pct"] is None else f'{stats["delta_pct"]:+g}%'
     lines = ["## Performance drift · observation only", "",
@@ -135,6 +172,13 @@ def summarize(output, build, browser, history, reference, run_id):
     lines.extend(["", "Top deals uses the shell and its feed. Catalog JSON is measured separately for sport pages.", "",
                   "Reproduce with `python ci/build_preview.py /tmp/sd-perf --label Performance` and "
                   "`node ci/performance_browser.cjs /tmp/sd-perf /tmp/browser.json 5`.", ""])
+    deltas = [row for row in sizes if row["rolling"] or row["reference"]]
+    if deltas:
+        lines.extend(["", "| Sport | Size metric | Current | Rolling Δ | Fixed Δ |",
+                      "|---|---|---:|---:|---:|"])
+        for row in deltas:
+            lines.append(f'| {row["sport"]} | {row["metric"]} | {row["value"]} | '
+                         f'{percent(row["rolling"])} | {percent(row["reference"])} |')
     if browser:
         lines.extend([f'Environment: `{json.dumps(browser["environment"], sort_keys=True)}`', "",
                       "| Sport | Width | Metric | Median | Rolling Δ | Same catalog Δ | Fixed Δ |",

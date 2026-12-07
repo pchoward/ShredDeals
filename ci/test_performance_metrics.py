@@ -3,7 +3,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from performance_metrics import SPORTS, compare, measure, size, summarize
+from performance_metrics import SPORTS, compare, measure, size, size_comparisons, summarize
 
 
 def observation(run_id, value, digest="same", browser="chromium"):
@@ -51,6 +51,15 @@ class PerformanceMetricsTests(unittest.TestCase):
         self.assertEqual(result["rolling"]["samples"], 2)
         self.assertEqual(result["same_catalog"]["samples"], 1)
         self.assertIsNone(result["reference"])
+
+    def test_payload_growth_can_be_distinguished_from_weight_per_product(self):
+        old = observation("old", 100)
+        new = observation("new", 125)
+        old["build"]["sports"]["skate"].update(products=100, weight_per_product={"raw_bytes": 90})
+        new["build"]["sports"]["skate"].update(products=125, weight_per_product={"raw_bytes": 90})
+        rows = {row["metric"]: row for row in size_comparisons(new, [old])}
+        self.assertEqual(rows["products"]["rolling"]["delta_pct"], 25)
+        self.assertEqual(rows["weight_per_product.raw_bytes"]["rolling"]["delta_pct"], 0)
 
     def test_retention_is_bounded_even_without_browser_results(self):
         with tempfile.TemporaryDirectory() as root:
