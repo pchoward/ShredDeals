@@ -23,8 +23,10 @@ import json
 import os
 import re
 
-PER_HEADING = 3
-PER_SPORT = 24
+# Room for the Top deals filter pills (owner, 2026-12-07: Sport, All-time
+# lows, New drops today, Under $50 / $100; docs/next-level-plan.md track 6).
+PER_HEADING = 6
+PER_SPORT = 60
 SHOWN = 60
 MIN_PRICE = 15.0
 PATH = "navigation/top-deals.json"
@@ -49,6 +51,20 @@ def rank(percent, saved, low, drop):
     return round(min(percent, 75) + (10 if low else 0) + (8 if drop else 0) + min(8.0, saved / 40), 1)
 
 
+def _dates(entry):
+    """(first seen, last price change) from a listing's price history, or ("", "")."""
+    if not isinstance(entry, dict):
+        return "", ""
+    prices = entry.get("prices") or {}
+    changed, last = "", None
+    for day in sorted(prices):
+        price = prices[day]
+        if last is not None and price != last:
+            changed = day
+        last = price
+    return str(entry.get("first_seen") or "")[:10], changed
+
+
 def _stem(name):
     """The product without its colour ("Burton Day Hiker 22L Backpack - soft sage")."""
     return re.sub(r"\s+[-–]\s+[^-–]*$", "", str(name or "").casefold()).strip()[:60]
@@ -59,6 +75,7 @@ def candidates(sport, root="."):
     Depends only on the saved data, never the clock, so a rebuild gives the
     same file (test_shreddeals_publish compares the checked-in homepage)."""
     import sports
+    from filters import normalize_url
     from score import deal_score
     from sports.headings import heading
     folders = [(os.path.join(root, sport.data_dir), False)]
@@ -87,12 +104,14 @@ def candidates(sport, root="."):
                     continue
                 low, drop = parts["lowest"] >= 25, parts["drop"] >= 8
                 percent = round(100 * (1 - new / old))
+                seen, dropped = _dates(history.get(normalize_url(item["url"])) or history.get(item["url"]))
                 found.append({
                     "sport": sport.id, "heading": place, "name": item.get("name") or "",
                     "brand": item.get("brand") or "", "store": item.get("store") or key.rsplit("_", 1)[0],
                     "url": item["url"], "image": item["image"], "price": round(new, 2), "was": round(old, 2),
                     "percent": percent, "all_time_low": low, "price_drop": drop,
                     "rank": rank(percent, old - new, low, drop),
+                    "found": seen, "dropped": dropped,
                 })
     return found
 
@@ -114,13 +133,33 @@ def best(rows):
     return picked
 
 
+def _latest(root="."):
+    """The newest price date in any listed sport's history: "today" for the
+    "New drops today" pill, without reading the clock."""
+    import sports
+    latest = ""
+    for sport in sports.SPORTS.values():
+        if not sport.listed:
+            continue
+        for folder in [sport.data_dir] + [section.data_dir for section in sports.sections_of(sport)]:
+            history = _load(os.path.join(root, folder, "price_history.json"), {})
+            for entry in history.values() if isinstance(history, dict) else ():
+                if isinstance(entry, dict) and entry.get("last_seen"):
+                    latest = max(latest, str(entry["last_seen"])[:10])
+    return latest
+
+
 def build(root="."):
+    """The feed. Each deal has ``found`` (first seen) and ``dropped`` (its
+    last price change); ``date`` is the newest price date, so "New drops
+    today" is ``dropped == date`` (docs/next-level-plan.md track 6)."""
     import sports
     rows = []
     for sport in sports.SPORTS.values():
         if sport.listed:
             rows += candidates(sport, root)
-    return {"shown": SHOWN, "per_heading": PER_HEADING, "per_sport": PER_SPORT, "deals": best(rows)}
+    return {"date": _latest(root), "shown": SHOWN, "per_heading": PER_HEADING, "per_sport": PER_SPORT,
+            "deals": best(rows)}
 
 
 def publish(output, root="."):
