@@ -23,8 +23,12 @@ SITE_FILES = {"index.html", "sale_items_chart.html", "history.json", "_headers",
               "discover/view.js", "discover/mtb-dirt-jump/index.html",
               "navigation/navigation.js", "navigation/navigation.css", "navigation/skate-bridge.js", "navigation/search.js",
               "navigation/page.css", "navigation/mobile.css", "navigation/page.js", "navigation/sport-filters.js"}
+# catalog.json, technical.json and sections.json: each page's data once it
+# leaves the HTML (docs/next-level-plan.md track 4).
+PAGE_DATA = ('catalog.json', 'technical.json', 'sections.json')
+SITE_FILES |= set(PAGE_DATA)
 SPORT_FILES = {f"{sport}/{name}" for sport in ('bmx', 'ski', 'mtb', 'snowboard')
-               for name in ('sale_items_chart.html', 'history.json')}
+               for name in ('sale_items_chart.html', 'history.json') + PAGE_DATA}
 SITE_FILES |= SPORT_FILES
 SITE_FILES |= {f'navigation/{sport}-categories.json' for sport in ('skate','ski','mtb','bmx','snowboard')}
 SITE_FILES |= {f'navigation/search-{sport}.json' for sport in ('skate','ski','mtb','bmx','snowboard')}  # search_index.py

@@ -218,12 +218,41 @@ _CATALOG_JSON = re.compile(r'<script type="application/json" id="catalogJson">(.
 _TECH_JSON = re.compile(r'<script type="application/json" id="technicalCatalog">(.*?)</script>', re.S)
 
 
-def _catalog_of(text):
+def _sibling(page_path, name):
+    """The text of a data file next to a built page, or None. Track 4 of
+    docs/next-level-plan.md moves #catalogJson and #technicalCatalog out of
+    the page into catalog.json and technical.json beside it; until then (and
+    for older pages) the inline blocks are read."""
+    path = os.path.join(os.path.dirname(os.path.abspath(page_path)), name)
+    try:
+        with open(path, encoding="utf-8") as handle:
+            return handle.read()
+    except OSError:
+        return None
+
+
+def _catalog_text(page_path, text):
+    found = _sibling(page_path, "catalog.json")
+    if found is not None:
+        return found
     match = _CATALOG_JSON.search(text)
-    if not match:
+    return match.group(1) if match else None
+
+
+def _tech_text(page_path, text):
+    found = _sibling(page_path, "technical.json")
+    if found is not None:
+        return found
+    match = _TECH_JSON.search(text)
+    return match.group(1) if match else ""
+
+
+def _catalog_of(text, page_path=None):
+    raw = _catalog_text(page_path, text) if page_path else (_CATALOG_JSON.search(text) or [None, None])[1]
+    if not raw:
         return None
     try:
-        data = json.loads(match.group(1))
+        data = json.loads(raw)
     except ValueError:
         return None
     return data if isinstance(data, dict) and isinstance(data.get("order"), list) and isinstance(data.get("items"), dict) else None
@@ -233,11 +262,10 @@ def rows_of(page_path):
     """The searchable rows of one built sport page."""
     with open(page_path, encoding="utf-8") as handle:
         text = handle.read()
-    tech_match = _TECH_JSON.search(text)
-    tech_text = tech_match.group(1) if tech_match else ""
+    tech_text = _tech_text(page_path, text)
     specs = _spec_words(tech_text) if tech_text else {}
     values = _spec_values(tech_text) if tech_text else {}
-    catalog = _catalog_of(text)
+    catalog = _catalog_of(text, page_path)
     if catalog is not None:
         items = catalog["items"]
         rows = []
@@ -306,8 +334,8 @@ def fields_of(page_path):
     """The typed-spec fields of one built sport page (see spec_fields)."""
     with open(page_path, encoding="utf-8") as handle:
         text = handle.read()
-    match = _TECH_JSON.search(text)
-    return spec_fields(match.group(1)) if match else []
+    tech_text = _tech_text(page_path, text)
+    return spec_fields(tech_text) if tech_text else []
 
 
 _CARD = re.compile(r'<article class="deal-card(?: on-list)?"[^>]*?\bdata-id="(\d+)"[^>]*?\bdata-url="([^"]*)"(.*?)</article>', re.S)
@@ -321,7 +349,7 @@ def cards_of(page_path):
     import html as html_lib
     with open(page_path, encoding="utf-8") as handle:
         text = handle.read()
-    catalog = _catalog_of(text)
+    catalog = _catalog_of(text, page_path)
     if catalog is not None:
         items = catalog["items"]
         cards = {}
