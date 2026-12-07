@@ -12441,14 +12441,37 @@ function brandSame(a, b) {
     return String(a || "").toLowerCase() === String(b || "").toLowerCase();
 }
 
+function renamedBrand(value) {
+    if (!value || value === "all") return "";
+    const cat = typeof catalog === "function" ? catalog() : null;
+    const renames = cat && cat.brandRenames;
+    if (!renames || typeof renames !== "object") return "";
+    if (Object.prototype.hasOwnProperty.call(renames, value)) return renames[value];
+    const key = Object.keys(renames).find(k => brandSame(k, value));
+    return key ? renames[key] : "";
+}
+
+function findBrandOption(options, value) {
+    if (!value) return null;
+    let match = options.find(option => option.value === value)
+        || options.find(option => brandSame(option.value, value));
+    if (!match) {
+        const renamed = renamedBrand(value);
+        if (renamed) {
+            match = options.find(option => option.value === renamed)
+                || options.find(option => brandSame(option.value, renamed));
+        }
+    }
+    return match || null;
+}
+
 function setSelect(id, value) {
     const node = document.getElementById(id);
     if (!node) return;
     const options = node._facetPool || Array.from(node.options || []);
-    let match = options.find(option => option.value === value);
-    if (!match && id === "brandSelect" && value) {
-        match = options.find(option => brandSame(option.value, value));
-    }
+    const match = id === "brandSelect"
+        ? findBrandOption(options, value)
+        : options.find(option => option.value === value);
     if (match) {
         if (match.parentNode !== node) node.appendChild(match);
         node.value = match.value;
@@ -12637,9 +12660,16 @@ function paintViews() {
     const builtins = (catalog().views || []).map(view => Object.assign({ builtin: true }, view));
     const views = builtins.concat(customViews().map(view => Object.assign({ builtin: false }, view)));
     row.innerHTML = "";
+    const brandSelect = document.getElementById("brandSelect");
+    const brandOptions = brandSelect ? (brandSelect._facetPool || Array.from(brandSelect.options || [])) : [];
     views.forEach(view => {
         const tab = document.createElement("span");
-        const viewQuery = encodeState(decodeQuery(view.query));
+        const decoded = decodeQuery(view.query);
+        if (decoded.brand && decoded.brand !== "all") {
+            const matched = findBrandOption(brandOptions, decoded.brand);
+            if (matched) decoded.brand = matched.value;
+        }
+        const viewQuery = encodeState(decoded);
         tab.className = "view-tab" + (viewQuery === current ? " on" : "");
         tab.dataset.view = view.id || "";
         if (renamingId && renamingId === view.id) {
