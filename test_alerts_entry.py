@@ -15,7 +15,8 @@ class AlertsEntryTests(unittest.TestCase):
         mobile = (ROOT / "mobile.css").read_text(encoding="utf-8")
         block = js[js.index("/* ALERTS_UI_START"):js.index("/* ALERTS_UI_END */")]
         self.assertIn('summary.textContent = "Advanced options"', block)
-        self.assertIn("Get general SkateDeals deal emails. This is not a watch on one product.", block)
+        self.assertIn("Get general ShredDeals deal emails. This is not a watch on one product.", block)
+        self.assertIn("I agree to receive ShredDeals deal emails. I can unsubscribe at any time.", block)
         self.assertIn("Alert when below $", block)
         self.assertIn("Any meaningful price drop", block)
         self.assertIn("We'll email you a link to confirm. Nothing is active until you verify that link.", block)
@@ -222,7 +223,7 @@ function press(key, extras) {
     document.body.appendChild(nav);
     wireAlerts();
     assert.equal(document.getElementById("navAlerts").textContent, "Subscribe");
-    assert.equal(document.getElementById("navAlerts").getAttribute("aria-label"), "Subscribe to SkateDeals deal emails");
+    assert.equal(document.getElementById("navAlerts").getAttribute("aria-label"), "Subscribe to ShredDeals deal emails");
 
     assert.equal(alertsProductImage({ querySelector() { return { getAttribute() { return "javascript:alert(1)"; } }; } }), "");
     assert.equal(alertsProductImage({ querySelector() { return { getAttribute() { return "data:image/png;base64,abc"; } }; } }), "");
@@ -248,7 +249,7 @@ function press(key, extras) {
     await openAlerts();
     assert.equal(document.getElementById("alertsTitle").textContent, "Subscribe");
     const digest = document.getElementById("alertsBody").textContent;
-    assert.match(digest, /Get general SkateDeals deal emails/);
+    assert.match(digest, /Get general ShredDeals deal emails/);
     assert.match(digest, /not a watch on one product/);
     assert.match(digest, /We'll email you a link to confirm/);
     assert.equal(document.getElementById("alertsEventnew").checked, true);

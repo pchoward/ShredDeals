@@ -42,7 +42,7 @@
         // Publication owns enabled scopes; rebuilt Deals pages need no injected markup.
         const app = window.parent.shredApp;
         const config = JSON.parse(parent.getElementById('sportConfig').textContent);
-        const scope = (config.exploreScopes || []).find(item => item.sport === app?.state().sport.id);
+        const scope = (config.exploreScopes || []).find(item => item.sport === app?.state().sport.id && !item.demo);
         if (scope && !links.querySelector('#navExplore')) {
             const button = document.createElement('button');
             button.id = 'navExplore'; button.type = 'button'; button.textContent = 'Explore';
