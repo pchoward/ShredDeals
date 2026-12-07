@@ -1063,6 +1063,136 @@ if (sameText.includes("At this price")) throw new Error(sameText);
         result = subprocess.run(["node", "-e", script], capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stderr or result.stdout)
 
+    def test_wave_b_table_pagination_and_card_polish(self):
+        from bs4 import BeautifulSoup
+        html = build_report_html(
+            {"Zumiez_Decks": [_deck("40.00", "https://example.com/d", "Zumiez", "Baker Team Deck 8.0")]},
+            {},
+            generated_at="2026-10-15T12:00:00+00:00",
+        )
+        soup = BeautifulSoup(html, "html.parser")
+        self.assertIsNotNone(soup.select_one(".table-wrap #showMoreRows"))
+        page_css = Path(__file__).with_name("page.css").read_text(encoding="utf-8")
+        mobile_css = Path(__file__).with_name("mobile.css").read_text(encoding="utf-8")
+        self.assertIn("#mainTable tr.table-paged-hide { display: none !important; }", page_css)
+        self.assertIn(".deal-card .card-sparkline .spark-hit:empty { display: none; }", page_css)
+        self.assertIn(".deal-card .card-pricing .price-sep { display:none; }", mobile_css)
+        self.assertIn("flex-direction:column;", mobile_css)
+
+        source = Path(__file__).with_name("page.js").read_text(encoding="utf-8")
+        # B2: lazy-built card % badge uses "↓ N%" (no " off") to match server-rendered cards.
+        card_fn = source[source.find("function buildDealCard("):source.find("function buildRowCells(")]
+        self.assertIn('Math.round(Number(item.discount)) + "%"', card_fn)
+        self.assertNotIn('Math.round(Number(item.discount)) + "% off"', card_fn)
+
+        # B1: hydrateVisibleTableRows paginates 50 rows at a time and revealMoreTableRows reveals the next batch.
+        paging = source[source.find("const TABLE_PAGE_SIZE"):source.find("// Table rows hydrate their cells")]
+        script = r"""
+let orderedRows = [];
+let hydratedIds = [];
+let paintCount = 0;
+let chartCount = 0;
+function indexDeals() {}
+function dealRows() { return orderedRows; }
+function starSet() { return new Set(); }
+function catalog() {
+  return { items: Object.fromEntries(orderedRows.map(r => [r.dataset.id, { id: r.dataset.id }])) };
+}
+function buildRowCells(row) { row.firstChild = { tag: "TD" }; hydratedIds.push(row.dataset.id); }
+function paintStar() {}
+function paintOfferPrices() { paintCount += 1; }
+function refreshCharts() { chartCount += 1; }
+const showMore = { hidden: true, textContent: "Show more" };
+const document = {
+  documentElement: { classList: { contains: () => false } },
+  getElementById: id => (id === "showMoreRows" ? showMore : null),
+};
+function makeRow(i) {
+  const classes = new Set();
+  return {
+    dataset: { id: "r" + i, url: "https://example.com/" + i },
+    firstChild: null,
+    classList: {
+      add: c => classes.add(c),
+      remove: c => classes.delete(c),
+      contains: c => classes.has(c),
+    },
+  };
+}
+orderedRows = Array.from({ length: 75 }, (_, i) => makeRow(i));
+""" + paging + r"""
+hydrateVisibleTableRows();
+if (hydratedIds.length !== 50) throw new Error("expected 50 hydrated, got " + hydratedIds.length);
+if (orderedRows.filter(r => r.classList.contains("table-paged-hide")).length !== 25) throw new Error("expected 25 paged-hidden");
+if (showMore.hidden !== false || showMore.textContent !== "Show more (25 more)") throw new Error("button: " + JSON.stringify(showMore));
+if (paintCount !== 1 || chartCount !== 1) throw new Error("expected 1 paint/chart pass");
+revealMoreTableRows();
+if (hydratedIds.length !== 75) throw new Error("expected 75 hydrated after reveal, got " + hydratedIds.length);
+if (orderedRows.some(r => r.classList.contains("table-paged-hide"))) throw new Error("expected 0 paged-hidden");
+if (showMore.hidden !== true) throw new Error("button should hide when all rows shown");
+"""
+        result = subprocess.run(["node", "-e", script], capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr or result.stdout)
+
+    def test_wave_b_store_order_placeholder_popover_and_search_preview(self):
+        from bs4 import BeautifulSoup
+        import sports
+        from page import _NEUTRAL_PLACEHOLDER, _PLACEHOLDER
+
+        # B3 & B6: non-Skate sorts ALL stores by deal count descending and uses neutral placeholder SVG.
+        mtb_data = {
+            "CCS_Pedals": [{"name": "Race Face Chester Pedal 1", "url": "https://example.com/p1", "price_new": "20.00", "price_old": "40.00", "part": "Pedals", "store": "CCS", "image": ""}],
+            "BikeMart_Protection": [
+                {"name": f"Fox Speedframe Helmet {i}", "url": f"https://example.com/h{i}", "price_new": "50.00", "price_old": "100.00", "part": "Protection", "store": "Bike Mart", "image": ""}
+                for i in range(4)
+            ],
+            "Jenson_Tires": [
+                {"name": f"Maxxis Minion DHF Tire {i}", "url": f"https://example.com/t{i}", "price_new": "35.00", "price_old": "70.00", "part": "Tires", "store": "Jenson USA", "image": ""}
+                for i in range(2)
+            ],
+        }
+        mtb_html = build_report_html(mtb_data, {}, generated_at="2026-10-15T12:00:00+00:00", sport=sports.MTB)
+        mtb_soup = BeautifulSoup(mtb_html, "html.parser")
+        mtb_stores = [btn.get("data-store") for btn in mtb_soup.select("#storeFilters button[data-store]")]
+        self.assertEqual(mtb_stores, ["all", "Bike Mart", "Jenson USA", "CCS"])
+        mtb_ph = str(mtb_soup.select_one("#cardGrid .ph"))
+        self.assertIn('fill="#eef2f6"', mtb_ph)
+        self.assertIn("<circle", mtb_ph)
+        self.assertNotIn('fill="#e2e8f0"', mtb_ph)
+
+        # Skate keeps its primary_stores priority order and skateboard placeholder.
+        skate_data = {
+            "Zumiez_Decks": [{"name": "Baker Deck 8.0", "url": "https://example.com/z1", "price_new": "45.00", "price_old": "75.00", "part": "Decks", "store": "Zumiez", "image": ""}],
+            "Other_Decks": [
+                {"name": f"Shop Deck {i} 8.25", "url": f"https://example.com/o{i}", "price_new": "40.00", "price_old": "70.00", "part": "Decks", "store": "OtherShop", "image": ""}
+                for i in range(3)
+            ],
+        }
+        skate_html = build_report_html(skate_data, {}, generated_at="2026-10-15T12:00:00+00:00", sport=sports.SKATE)
+        skate_soup = BeautifulSoup(skate_html, "html.parser")
+        skate_stores = [btn.get("data-store") for btn in skate_soup.select("#storeFilters button[data-store]")]
+        self.assertEqual(skate_stores, ["all", "Zumiez", "OtherShop"])
+        skate_ph = str(skate_soup.select_one("#cardGrid .ph"))
+        self.assertIn('fill="#e2e8f0"', skate_ph)
+        self.assertNotIn("<circle", skate_ph)
+
+        # B4: instant-preview suppresses mousedown blur so clicking suggestions / "See all" lands cleanly.
+        preview_js = Path(__file__).with_name("search").joinpath("instant-preview.js").read_text(encoding="utf-8")
+        self.assertIn('node.addEventListener("mousedown", event => event.preventDefault())', preview_js)
+        self.assertIn('popup.addEventListener("mousedown", event => event.preventDefault())', preview_js)
+
+        # B5 & B6: score popover bounds/dismissal and compare-section filtering are wired.
+        page_css = Path(__file__).with_name("page.css").read_text(encoding="utf-8")
+        page_js = Path(__file__).with_name("page.js").read_text(encoding="utf-8")
+        self.assertIn("max-width: calc(100vw - 16px);", page_css)
+        self.assertIn("white-space: normal;", page_css.split(".why {", 1)[1].split("}", 1)[0])
+        self.assertIn(":root:not(.layout-cards) #showMoreCards { display: none !important; }", page_css)
+        self.assertIn(".score-cell.why-dismissed .why { display: none !important; }", page_css)
+        self.assertIn("function closeScoreFloats(dismiss)", page_js)
+        self.assertIn("closeScoreFloats(true);", page_js)
+        self.assertIn('document.getElementById("compareSection")', page_js)
+        self.assertIn("compare.hidden = filtering && shown === 0;", page_js)
+
 
 if __name__ == "__main__":
     unittest.main()
