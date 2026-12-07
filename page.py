@@ -276,6 +276,14 @@ _PLACEHOLDER = (
     '<rect x="8" y="28" width="48" height="8" rx="2" fill="#94a3b8"/>'
     "</svg>"
 )
+_NEUTRAL_PLACEHOLDER = (
+    '<svg viewBox="0 0 64 64" width="84" height="84" aria-hidden="true">'
+    '<rect width="64" height="64" fill="#eef2f6"/>'
+    '<rect x="14" y="18" width="36" height="28" rx="3" fill="none" stroke="#94a3b8" stroke-width="2.5"/>'
+    '<circle cx="24" cy="27" r="3" fill="#94a3b8"/>'
+    '<path d="M16 44l10-10 7 7 6-5 9 8" fill="none" stroke="#94a3b8" stroke-width="2.5" stroke-linejoin="round"/>'
+    "</svg>"
+)
 
 
 def _alerts_config_script(config=None):
@@ -1187,9 +1195,12 @@ def _trend_html(trend):
     return f'<span class="trend trend-{trend}" title="{title}">{symbol}</span>'
 
 
+_RENDER_SPORT_ID = "skate"
+
+
 def _thumb(image, alt, large=False):
     css = "hero" if large else "thumb"
-    icon = _PLACEHOLDER
+    icon = _PLACEHOLDER if _RENDER_SPORT_ID == "skate" else _NEUTRAL_PLACEHOLDER
     if not image:
         return f'<span class="thumb-wrap{" hero-wrap" if large else ""}"><span class="{css} ph">{icon}</span></span>'
     safe = escape(image, quote=True)
@@ -1707,6 +1718,8 @@ def render_page(data, changes, price_history=None, failed_keys=None, generated_a
     # The sport's categories, branding and search vocabulary (sports/).
     # Skate's page is built exactly as before and carries no sport settings.
     sport = sport or sports.SKATE
+    global _RENDER_SPORT_ID
+    _RENDER_SPORT_ID = sport.id
     part_order_for_sport = PART_ORDER if sport.is_default else sport_headings.headings(sport)
     default_part = sport.default_part
     # Shared assets live at the site root; a page in bmx/ reaches them with ../
@@ -2327,7 +2340,7 @@ def render_page(data, changes, price_history=None, failed_keys=None, generated_a
         f"<style>{_read_asset('page.css')}</style>",
         f"<style>{_read_asset('mobile.css')}</style>",
         "<script>try{if(localStorage.getItem('salesscraper2.layout')!=='table')document.documentElement.classList.add('layout-cards')}catch(e){document.documentElement.classList.add('layout-cards')}</script>",
-        "</head><body>",
+        "</head><body" + ("" if sport.is_default else f' data-sport="{escape(sport.id, quote=True)}"') + ">",
         f'<h1 class="sr-only">ShredDeals: {escape(sport.label)} deals</h1>',
     ]
     store_options = ['<option value="all">All stores</option>']
@@ -2766,15 +2779,21 @@ def render_page(data, changes, price_history=None, failed_keys=None, generated_a
     primary_stores = ("Zumiez", "Tactics", "SkateWarehouse", "CCS", "TGM", "Deathgear", "Kinetic", "SPoT", "Exodus", "SoCal")
     store_total = sum(store_counts.values())
     store_buttons = [_quick_chip("store", "all", "All stores", store_total, pressed=True, order=0)]
-    for store in primary_stores:
-        if store in store_counts:
-            store_buttons.append(
-                _quick_chip("store", store, store, store_counts[store], order=len(store_buttons))
-            )
-    extra_stores = sorted(
-        (store for store in store_counts if store not in primary_stores),
-        key=lambda store: (-store_counts[store], store.lower()),
-    )
+    if sport.id == "skate":
+        for store in primary_stores:
+            if store in store_counts:
+                store_buttons.append(
+                    _quick_chip("store", store, store, store_counts[store], order=len(store_buttons))
+                )
+        extra_stores = sorted(
+            (store for store in store_counts if store not in primary_stores),
+            key=lambda store: (-store_counts[store], store.lower()),
+        )
+    else:
+        extra_stores = sorted(
+            store_counts,
+            key=lambda store: (-store_counts[store], store.lower()),
+        )
     # Every sport's retailers get the same inline treatment as Skate's.
     # fitNavPills can move entries to More only if the row actually overflows.
     for store in extra_stores:
@@ -3250,7 +3269,10 @@ def render_page(data, changes, price_history=None, failed_keys=None, generated_a
         + _promo_strip(sport.id)
         + '<div id="emptyState" class="empty-state" hidden></div>'
     )
-    chunks.append(f'<div class="table-wrap"><table id="mainTable"><thead><tr>{"".join(head)}</tr></thead><tbody></tbody></table></div>')
+    chunks.append(
+        f'<div class="table-wrap"><table id="mainTable"><thead><tr>{"".join(head)}</tr></thead><tbody></tbody></table>'
+        '<button type="button" class="show-more-cards show-more-rows" id="showMoreRows" hidden>Show more</button></div>'
+    )
     # Only the first page of default-view cards is rendered on the server for
     # instant paint. All remaining cards, table cells and row metadata are built
     # on demand in page.js from #catalogJson (single source of truth).

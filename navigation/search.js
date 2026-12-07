@@ -3135,6 +3135,7 @@
                     node.setAttribute("role", "option");
                     node.setAttribute("aria-selected", "false");
                     node.addEventListener("pointerdown", event => event.preventDefault());
+                    node.addEventListener("mousedown", event => event.preventDefault());
                 });
                 popup.classList.add("has-search-preview");
                 popup.replaceChildren(...nodes);
@@ -3176,6 +3177,7 @@
         input.addEventListener("compositionend", schedule);
         input.addEventListener("focus", schedule);
         input.addEventListener("blur", close);
+        popup.addEventListener("mousedown", event => event.preventDefault());
         doc.addEventListener("pointerdown", event => {
             if (event.target !== input && !popup.contains(event.target)) close();
         });

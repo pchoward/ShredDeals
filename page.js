@@ -2403,7 +2403,8 @@ function applyFilters() {
     applySectionFilters();
     applyGroupVisibility();
     if (state.grouped) syncGroupOrder();
-    if (!document.documentElement.classList.contains("layout-cards") && typeof hydrateVisibleTableRows === "function") {
+    if (typeof TABLE_PAGE_SIZE === "number") tableShown = TABLE_PAGE_SIZE;
+    if (document.documentElement && !document.documentElement.classList.contains("layout-cards") && typeof hydrateVisibleTableRows === "function") {
         hydrateVisibleTableRows();
     }
     syncDetails();
@@ -3027,6 +3028,10 @@ function sortBy(key, direction) {
     const header = document.querySelector('#mainTable [data-sort="' + key + '"]');
     if (header) header.classList.add("sorted");
     mirrorSort(key, direction);
+    if (document.documentElement && !document.documentElement.classList.contains("layout-cards") && typeof hydrateVisibleTableRows === "function") {
+        if (typeof TABLE_PAGE_SIZE === "number") tableShown = TABLE_PAGE_SIZE;
+        hydrateVisibleTableRows();
+    }
     syncCardOrder();
     syncUrl();
 }
@@ -3273,6 +3278,44 @@ function applySectionFilters() {
         const badge = section.querySelector("h2 .badge");
         if (badge) badge.textContent = String(shown);
     });
+    const compare = document.getElementById("compareSection");
+    if (compare) {
+        const cards = Array.from(compare.querySelectorAll(".compare-card"));
+        const rows = dealRows();
+        let activeTotal = 0;
+        const visibleUrls = new Set();
+        for (let i = 0; i < rows.length; i++) {
+            const row = rows[i];
+            if (row.dataset.removed === "1") continue;
+            activeTotal += 1;
+            if (!row.classList.contains("filtered-out") && row.dataset.url) visibleUrls.add(row.dataset.url);
+        }
+        const filtering = Boolean(state.search && state.search.trim()) || visibleUrls.size < activeTotal;
+        let shown = 0;
+        for (let i = 0; i < cards.length; i++) {
+            const card = cards[i];
+            let keep = true;
+            if (filtering) {
+                if (!visibleUrls.size) keep = false;
+                else {
+                    const links = card.querySelectorAll(".compare-offers a[href]");
+                    keep = false;
+                    for (let j = 0; j < links.length; j++) {
+                        const raw = links[j].getAttribute("href") || "";
+                        if (visibleUrls.has(raw) || visibleUrls.has(links[j].href)) {
+                            keep = true;
+                            break;
+                        }
+                    }
+                }
+            }
+            card.hidden = !keep;
+            if (keep) shown += 1;
+        }
+        const badge = compare.querySelector("h2 .badge");
+        if (badge) badge.textContent = String(shown);
+        compare.hidden = filtering && shown === 0;
+    }
 }
 
 function mirrorSort(key, direction) {
@@ -4497,12 +4540,15 @@ function placeFloat(pop, anchor, avoid) {
     const box = anchor.getBoundingClientRect();
     const avoidBox = avoid ? avoid.getBoundingClientRect() : null;
     const margin = 8;
-    const width = popRect.width;
+    const viewW = (document.documentElement && document.documentElement.clientWidth) || window.innerWidth;
+    const viewH = (document.documentElement && document.documentElement.clientHeight) || window.innerHeight;
+    const width = Math.min(popRect.width, Math.max(0, viewW - margin * 2));
     const height = popRect.height;
-    let left = Math.min(Math.max(margin, box.left), Math.max(margin, window.innerWidth - margin - width));
-    const candidates = [box.top - height - 6];
-    if (avoidBox && avoidBox.height) candidates.push(avoidBox.bottom + 6);
-    candidates.push(box.bottom + 6);
+    let left = Math.min(Math.max(margin, box.left), Math.max(margin, viewW - margin - width));
+    const stickyBar = document.getElementById("stickyBar");
+    const minTop = stickyBar ? Math.max(margin, Math.round(stickyBar.getBoundingClientRect().bottom) + 4) : margin;
+    const candidates = [box.bottom + 6, box.top - height - 6];
+    if (avoidBox && avoidBox.height) candidates.splice(1, 0, avoidBox.bottom + 6);
     let top = candidates[0];
     let placed = false;
     candidates.forEach(candidate => {
@@ -4516,12 +4562,12 @@ function placeFloat(pop, anchor, avoid) {
         const hitsPrice = avoidBox && avoidBox.height &&
             rect.top < avoidBox.bottom && rect.bottom > avoidBox.top &&
             rect.left < avoidBox.right && rect.right > avoidBox.left;
-        if (candidate >= margin && rect.bottom <= window.innerHeight - margin && !hitsPrice) {
+        if (candidate >= minTop && rect.bottom <= viewH - margin && !hitsPrice) {
             top = candidate;
             placed = true;
         }
     });
-    if (!placed) top = Math.max(margin, Math.min(top, window.innerHeight - margin - height));
+    if (!placed) top = Math.max(minTop, Math.min(top, viewH - margin - height));
     pop.style.position = "fixed";
     pop.style.top = Math.round(top) + "px";
     pop.style.left = Math.round(left) + "px";
@@ -4543,6 +4589,13 @@ function readLayout() {
 const _MONTH_NAMES = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const _STAGE_LABELS = { new: "NEW", price_drop: "PRICE DROP", all_time_low: "ALL-TIME LOW", sold_out: "SOLD OUT", unlisted: "NO LONGER LISTED", gone: "GONE" };
 const _PLACEHOLDER_SVG = '<svg viewBox="0 0 64 64" width="84" height="84" aria-hidden="true"><rect width="64" height="64" fill="#e2e8f0"/><rect x="8" y="28" width="48" height="8" rx="2" fill="#94a3b8"/></svg>';
+const _NEUTRAL_PLACEHOLDER_SVG = '<svg viewBox="0 0 64 64" width="84" height="84" aria-hidden="true"><rect width="64" height="64" fill="#eef2f6"/><rect x="14" y="18" width="36" height="28" rx="3" fill="none" stroke="#94a3b8" stroke-width="2.5"/><circle cx="24" cy="27" r="3" fill="#94a3b8"/><path d="M16 44l10-10 7 7 6-5 9 8" fill="none" stroke="#94a3b8" stroke-width="2.5" stroke-linejoin="round"/></svg>';
+
+function placeholderSvg() {
+    return typeof SPORT_SETTINGS !== "undefined" && SPORT_SETTINGS.id && SPORT_SETTINGS.id !== "skate"
+        ? _NEUTRAL_PLACEHOLDER_SVG
+        : _PLACEHOLDER_SVG;
+}
 
 function escHtml(value) {
     return String(value == null ? "" : value)
@@ -4575,12 +4628,13 @@ function monthDayLabel(iso) {
 function thumbMarkup(image, alt, large) {
     const css = large ? "hero" : "thumb";
     const wrap = large ? "thumb-wrap hero-wrap" : "thumb-wrap";
-    if (!image) return '<span class="' + wrap + '"><span class="' + css + ' ph">' + _PLACEHOLDER_SVG + "</span></span>";
+    const ph = placeholderSvg();
+    if (!image) return '<span class="' + wrap + '"><span class="' + css + ' ph">' + ph + "</span></span>";
     const size = large ? 200 : 84;
     return '<span class="' + wrap + '"><img class="' + css + '" src="' + escHtml(image) + '" alt="' + escHtml(alt || "") +
         '" width="' + size + '" height="' + size + '" loading="lazy" decoding="async" ' +
         'onerror="this.hidden=true;if(this.nextElementSibling)this.nextElementSibling.hidden=false">' +
-        '<span class="' + css + ' ph" hidden>' + _PLACEHOLDER_SVG + "</span></span>";
+        '<span class="' + css + ' ph" hidden>' + ph + "</span></span>";
 }
 
 function discountBand(percent) {
@@ -4666,7 +4720,7 @@ function buildDealCard(id, item, row) {
             '<p class="card-meta">' + escHtml(meta) + "</p>";
     } else {
         const hasPct = item.discount != null && item.original != null && Number(item.original) > 0;
-        const pctLabel = hasPct ? Math.round(Number(item.discount)) + "% off" : "N/A";
+        const pctLabel = hasPct ? Math.round(Number(item.discount)) + "%" : "N/A";
         const offHtml = !hasPct
             ? '<span class="discount card-off none" title="This store did not publish a list price, so there is no claimed discount.">No list price</span>'
             : '<span class="discount card-off ' + discountBand(item.discount) + ' card-drop" title="Store\'s claimed discount versus its list price, not a tracked market price.">↓ ' + escHtml(pctLabel) + "</span>";
@@ -4853,48 +4907,98 @@ function hydrateSection(sectionId) {
     tbody.appendChild(frag);
 }
 
-let tableHydrateTimer = 0;
+const TABLE_PAGE_SIZE = 50;
+let tableShown = TABLE_PAGE_SIZE;
+let fillingTable = false;
+let tableFillSteps = 0;
 
 function hydrateVisibleTableRows() {
-    clearTimeout(tableHydrateTimer);
-    tableHydrateTimer = 0;
     indexDeals();
     const items = (typeof catalog === "function" ? catalog().items : null) || {};
     const rows = orderedRows || dealRows();
-    const pending = [];
+    const stars = starSet();
+    let totalVisible = 0;
+    let hydrated = 0;
     for (let i = 0; i < rows.length; i++) {
         const row = rows[i];
-        if (row.firstChild || row.classList.contains("filtered-out") || row.classList.contains("grouped-hide")) continue;
-        if (items[row.dataset.id]) pending.push(row);
-    }
-    if (!pending.length) return;
-    const stars = starSet();
-    let cursor = 0;
-    function step(limit) {
-        let count = 0;
-        while (cursor < pending.length && count < limit) {
-            const row = pending[cursor++];
-            if (row.firstChild) continue;
-            const item = items[row.dataset.id];
-            if (!item) continue;
-            buildRowCells(row, item);
-            paintStar(row, stars.has(row.dataset.url));
-            count += 1;
+        if (row.classList.contains("filtered-out") || row.classList.contains("grouped-hide")) {
+            row.classList.remove("table-paged-hide");
+            continue;
         }
-        if (count > 0) {
-            paintOfferPrices();
-            refreshCharts();
-        }
-        if (cursor < pending.length && !document.documentElement.classList.contains("layout-cards")) {
-            tableHydrateTimer = setTimeout(() => step(100), 0);
+        totalVisible += 1;
+        if (totalVisible <= tableShown) {
+            row.classList.remove("table-paged-hide");
+            if (!row.firstChild && items[row.dataset.id]) {
+                buildRowCells(row, items[row.dataset.id]);
+                paintStar(row, stars.has(row.dataset.url));
+                hydrated += 1;
+            }
+        } else {
+            row.classList.add("table-paged-hide");
         }
     }
-    step(100);
+    const button = document.getElementById("showMoreRows");
+    if (button) {
+        const remaining = Math.max(0, totalVisible - tableShown);
+        button.hidden = remaining === 0 || (document.documentElement && document.documentElement.classList.contains("layout-cards"));
+        button.textContent = remaining > 0 ? "Show more (" + remaining + " more)" : "Show more";
+    }
+    if (hydrated > 0) {
+        paintOfferPrices();
+        refreshCharts();
+    }
+}
+
+function revealMoreTableRows() {
+    const button = document.getElementById("showMoreRows");
+    if (!button || button.hidden) return;
+    tableShown += TABLE_PAGE_SIZE;
+    hydrateVisibleTableRows();
+}
+
+function fillTableWindow() {
+    if (fillingTable) return;
+    const button = document.getElementById("showMoreRows");
+    if (!button || button.hidden || (document.documentElement && document.documentElement.classList.contains("layout-cards"))) {
+        tableFillSteps = 0;
+        return;
+    }
+    const rect = button.getBoundingClientRect ? button.getBoundingClientRect() : null;
+    const view = (typeof window !== "undefined" && window.innerHeight) || 800;
+    if (!rect || rect.top > view + 480) {
+        tableFillSteps = 0;
+        return;
+    }
+    if (tableFillSteps >= 4) return;
+    tableFillSteps += 1;
+    fillingTable = true;
+    revealMoreTableRows();
+    fillingTable = false;
+    if (typeof requestAnimationFrame === "function") requestAnimationFrame(fillTableWindow);
+}
+
+function wireTablePaging() {
+    const button = document.getElementById("showMoreRows");
+    if (!button || button.dataset.wired) return;
+    button.dataset.wired = "1";
+    button.addEventListener("click", revealMoreTableRows);
+    if (typeof IntersectionObserver !== "function") return;
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) {
+                tableFillSteps = 0;
+                return;
+            }
+            fillTableWindow();
+        });
+    }, { root: null, rootMargin: "480px" });
+    observer.observe(button);
 }
 
 // Table rows hydrate their cells the first time the Table layout shows, from
 // #catalogJson (or legacy #tableRows text when present).
 function fillTableRows() {
+    tableShown = TABLE_PAGE_SIZE;
     if (typeof syncTableDomOrder === "function") syncTableDomOrder();
     const source = document.getElementById("tableRows");
     if (source) {
@@ -4916,9 +5020,13 @@ function fillTableRows() {
 
 function applyLayout(mode) {
     const cards = mode === "cards";
-    if (!cards) fillTableRows();
     document.documentElement.classList.toggle("layout-cards", cards);
-    if (cards && rowList) syncMountedCards();
+    if (!cards) fillTableRows();
+    if (cards) {
+        const moreRows = document.getElementById("showMoreRows");
+        if (moreRows) moreRows.hidden = true;
+        if (rowList) syncMountedCards();
+    }
     const tableBtn = document.getElementById("layoutTable");
     const cardBtn = document.getElementById("layoutCards");
     if (tableBtn) tableBtn.setAttribute("aria-pressed", cards ? "false" : "true");
@@ -7230,6 +7338,23 @@ function placeScoreFloat(cell, anchor) {
     if (why) placeFloat(why, anchor || cell, price);
 }
 
+function closeScoreFloats(dismiss) {
+    document.querySelectorAll(".score-cell.pinned").forEach(cell => {
+        cell.classList.remove("pinned");
+        if (dismiss) cell.classList.add("why-dismissed");
+        cell.querySelectorAll(".score-btn, .score-info").forEach(control => {
+            control.setAttribute("aria-expanded", "false");
+        });
+    });
+    if (dismiss) {
+        const activeCell = document.activeElement && document.activeElement.closest && document.activeElement.closest(".score-cell");
+        if (activeCell) activeCell.classList.add("why-dismissed");
+        try {
+            document.querySelectorAll(".score-cell:hover").forEach(cell => cell.classList.add("why-dismissed"));
+        } catch (e) {}
+    }
+}
+
 function wireDealEvents() {
     document.addEventListener("click", event => {
         const spark = event.target.closest(".spark-hit");
@@ -7246,13 +7371,17 @@ function wireDealEvents() {
             event.stopPropagation();
             const cell = score.closest(".score-cell");
             if (!cell) return;
-            const pinned = cell.classList.toggle("pinned");
+            const willPin = !cell.classList.contains("pinned");
+            closeScoreFloats(false);
+            cell.classList.toggle("pinned", willPin);
+            cell.classList.toggle("why-dismissed", !willPin);
             cell.querySelectorAll(".score-btn, .score-info").forEach(control => {
-                control.setAttribute("aria-expanded", pinned ? "true" : "false");
+                control.setAttribute("aria-expanded", willPin ? "true" : "false");
             });
-            if (pinned) placeScoreFloat(cell, score);
+            if (willPin) placeScoreFloat(cell, score);
             return;
         }
+        if (!event.target.closest(".score-cell")) closeScoreFloats(false);
         const cardAlert = event.target.closest(".card-alert");
         if (cardAlert) {
             event.preventDefault();
@@ -7396,6 +7525,8 @@ function wireDealEvents() {
     document.addEventListener("mouseout", event => {
         const spark = event.target.closest(".spark-hit");
         if (spark && !(event.relatedTarget && spark.contains(event.relatedTarget)) && !sparkPinned) hideSparkTip();
+        const cell = event.target.closest(".score-cell");
+        if (cell && !(event.relatedTarget && cell.contains(event.relatedTarget))) cell.classList.remove("why-dismissed");
     });
     document.addEventListener("focusin", event => {
         const spark = event.target.closest(".spark-hit");
@@ -7407,6 +7538,7 @@ function wireDealEvents() {
         }
         const cell = event.target.closest(".score-cell");
         if (cell) {
+            cell.classList.remove("why-dismissed");
             const anchor = cell.querySelector(".score-info") || cell.querySelector(".score-btn") || cell;
             placeScoreFloat(cell, anchor);
         }
@@ -7414,6 +7546,8 @@ function wireDealEvents() {
     document.addEventListener("focusout", event => {
         const spark = event.target.closest(".spark-hit");
         if (spark && !(event.relatedTarget && spark.contains(event.relatedTarget)) && !sparkPinned) hideSparkTip();
+        const cell = event.target.closest(".score-cell");
+        if (cell && !(event.relatedTarget && cell.contains(event.relatedTarget))) cell.classList.remove("why-dismissed");
     });
     wireQuickView();
 }
@@ -7429,6 +7563,7 @@ function onDocumentEscape(event) {
     document.querySelectorAll(".more-toggle").forEach(button => {
         button.setAttribute("aria-expanded", "false");
     });
+    closeScoreFloats(true);
     hideSparkTip();
     closeDrawer();
     closeSparkPanel();
@@ -8078,6 +8213,7 @@ function init() {
         applyFilters();
     }
     wireCardPaging();
+    wireTablePaging();
     refreshCharts();
     if (typeof requestAnimationFrame === "function") requestAnimationFrame(fillCardWindow);
     wireAlerts();

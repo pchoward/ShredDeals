@@ -565,16 +565,20 @@ thead th button[data-sort] {
     right: auto;
     top: 0;
     left: 0;
-    z-index: 92;
+    z-index: 110;
     width: 240px;
+    max-width: calc(100vw - 16px);
+    box-sizing: border-box;
     background: white;
     border: 1px solid var(--border);
     border-radius: 10px;
     box-shadow: var(--shadow);
     padding: 0.55rem 0.65rem 0.4rem;
     text-align: left;
+    white-space: normal;
 }
 .score-cell:hover .why, .score-cell:focus-within .why, .score-cell.pinned .why { display: block; }
+.score-cell.why-dismissed .why { display: none !important; }
 .why strong { display: block; font-size: 0.82rem; margin-bottom: 0.3rem; }
 .why ul { list-style: none; margin: 0; padding: 0; }
 .why li {
@@ -2553,6 +2557,26 @@ header.is-stale .fresh-dot, header.is-failed .fresh-dot { background: #fb923c; }
     text-transform: uppercase;
     color: #64748b;
 }
+body[data-sport] .deal-card .hero-wrap.is-missing::before,
+body[data-sport] .deal-card .hero-wrap:has(> .hero.ph:not([hidden]))::before {
+    display: none;
+}
+body[data-sport] .deal-card .hero-wrap.is-missing,
+body[data-sport] .deal-card .hero-wrap:has(> .hero.ph:not([hidden])) {
+    align-items: center;
+    padding-bottom: 0;
+}
+body[data-sport] .deal-card .hero.ph {
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+body[data-sport] .deal-card .hero.ph svg {
+    display: block;
+    width: 56px;
+    height: 56px;
+    border-radius: 10px;
+}
 
 .quick-actions {
     display: flex;
@@ -2932,6 +2956,9 @@ body.alerts-open { overflow: hidden; }
     cursor: pointer;
 }
 .show-more-cards[hidden] { display: none !important; }
+:root:not(.layout-cards) #showMoreCards { display: none !important; }
+:root.layout-cards #showMoreRows { display: none !important; }
+#mainTable tr.table-paged-hide { display: none !important; }
 #cardPool { display: none !important; }
 .deal-card {
     position: relative;
@@ -3298,6 +3325,7 @@ body.alerts-open { overflow: hidden; }
     outline-offset: 2px;
 }
 .deal-card .spark-hit { position: relative; z-index: 3; }
+.deal-card .card-sparkline .spark-hit:empty { display: none; }
 .deal-card .product-name .product-link {
     display: -webkit-box;
     -webkit-box-orient: vertical;
