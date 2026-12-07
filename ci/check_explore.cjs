@@ -20,10 +20,20 @@ async function main() {
             page.on('response', response => { if (response.url().startsWith(base) && response.status() >= 400) failures.push(response.url()); }); page.on('pageerror', e => errors.push(String(e)));
             await page.route('**/*', route => new URL(route.request().url()).origin === base ? route.continue() : route.abort());
             await page.goto(base + prefix + '/index.html?sport=' + sport);
-            await page.locator('[data-catalog-control="navExplore"]').waitFor({state:'attached'});
-            assert(!page.url().includes('view=explore'), 'Deals is default');
-            if(width<=640) await page.getByRole('button',{name:'Site navigation'}).click();
-            await page.locator('[data-catalog-control="navExplore"]').click();
+            if (publicDemo) {
+                await page.locator('[data-catalog-control="navDeals"]').waitFor({state:'attached'});
+                assert.equal(await page.locator('[data-catalog-control="navExplore"]').count(), 0, 'demo Explore button must not appear in public header');
+                assert.deepEqual(
+                    await page.locator('.catalog-sections button').allTextContents(),
+                    ['Deals', 'Track', 'Insights', 'Subscribe']
+                );
+                await page.goto(base + prefix + '/index.html?sport=mtb&view=explore&scope=mtb-dirt-jump');
+            } else {
+                await page.locator('[data-catalog-control="navExplore"]').waitFor({state:'attached'});
+                assert(!page.url().includes('view=explore'), 'Deals is default');
+                if(width<=640) await page.getByRole('button',{name:'Site navigation'}).click();
+                await page.locator('[data-catalog-control="navExplore"]').click();
+            }
             await page.waitForURL('**view=explore**');
             let frame = await (await page.waitForSelector('#skateFrame')).contentFrame();
             await frame.locator('.inventory-card').first().waitFor();
@@ -72,7 +82,12 @@ async function main() {
             if(width<=640) await page.getByRole('button',{name:'Site navigation'}).click();
             await page.locator('[data-catalog-control="navDeals"]').click();
             await page.waitForURL(url => !url.searchParams.has('view'));
-            await page.locator('[data-catalog-control="navExplore"]').waitFor({state:'attached'});
+            if (publicDemo) {
+                await page.locator('[data-catalog-control="navDeals"]').waitFor({state:'attached'});
+                assert.equal(await page.locator('[data-catalog-control="navExplore"]').count(), 0);
+            } else {
+                await page.locator('[data-catalog-control="navExplore"]').waitFor({state:'attached'});
+            }
             await page.goBack();
             await page.waitForURL('**view=explore**');
             frame = await (await page.$('#skateFrame')).contentFrame();
