@@ -111,6 +111,29 @@ class SearchIndexTests(unittest.TestCase):
         rows = {row["id"]: row for row in search_index.rows_of(self.page)}
         self.assertEqual(set(cards) <= set(rows), True)
 
+    def test_page_data_in_sibling_files(self):
+        # docs/next-level-plan.md track 4: the catalog and spec data move out
+        # of the page into catalog.json and technical.json beside it.
+        import re
+        tech = re.search(r'<script type="application/json" id="technicalCatalog">(.*?)</script>', PAGE, re.S).group(1)
+        catalog = {"generated": "2026-12-07", "order": ["9", "11"], "items": {
+            "9": {"name": "100% Accuri 2 MX Goggle", "url": "https://shop.example/goggle", "store": "Albe's BMX",
+                  "part": "Goggles", "price": 40.0, "image": "https://cdn.example/g.jpg"},
+            "11": {"name": "Gone Goggle", "url": "https://shop.example/gone", "removed": 1}}}
+        inline = ('<html><body><script type="application/json" id="catalogJson">'
+                  + json.dumps(catalog) + '</script><script type="application/json" id="technicalCatalog">'
+                  + tech + '</script></body></html>')
+        Path(self.page).write_text(inline, encoding="utf-8")
+        before = (search_index.rows_of(self.page), search_index.fields_of(self.page), search_index.cards_of(self.page))
+        Path(self.page).write_text("<html><body><p>No inline data</p></body></html>", encoding="utf-8")
+        Path(self.folder, "catalog.json").write_text(json.dumps(catalog), encoding="utf-8")
+        Path(self.folder, "technical.json").write_text(tech, encoding="utf-8")
+        after = (search_index.rows_of(self.page), search_index.fields_of(self.page), search_index.cards_of(self.page))
+        self.assertEqual(before, after)
+        self.assertEqual([row["id"] for row in after[0]], ["9"])  # the gone listing stays out
+        self.assertEqual(after[0][0]["specs"], "Mirror Youth M")
+        self.assertEqual(after[2]["9"], ["https://shop.example/goggle", "https://cdn.example/g.jpg"])
+
     def test_a_big_page_still_gives_every_deal_its_spec_words(self):
         # Read in pieces, the parser never passed on the catalog: no deal had
         # spec words, so "158 snowboard" found nothing (2026-12-05).
