@@ -736,6 +736,14 @@ async function main(){
      const details=strip.locator('#promoDetails');
      if(phone){
       assert(await advance.isVisible());
+      const promoOverlap=await strip.evaluate(()=>{
+       const a=document.getElementById('promoAdvance').getBoundingClientRect();
+       return [...document.querySelectorAll('#promoOffers .promo-offer:not([hidden])')].some(node=>{
+        const b=node.getBoundingClientRect();
+        return a.left<b.right-1&&b.left<a.right-1&&a.top<b.bottom-1&&b.top<a.bottom-1;
+       });
+      });
+      assert.equal(promoOverlap,false,'promo advance button must not overlap promo chips');
       await advance.click();
       await page.waitForFunction(()=>document.getElementById('promoOffers').scrollLeft>0);
       await rail.evaluate(node=>node.scrollLeft=0);

@@ -586,6 +586,7 @@
                 panel.hidden = true;
                 closedPanels.append(panel);
             }
+            menuSport = null;
             pendingMenuFocus = null;
             sportTabs.querySelectorAll('a').forEach(button => button.setAttribute('aria-expanded','false'));
             doc.getElementById('categoryToggle').setAttribute('aria-expanded','false');
@@ -823,15 +824,22 @@
             link.addEventListener('pointerenter',event=>{if(canHover.matches && event.pointerType !== 'touch' && !hoverBlockPoint)openSportMenu(item.id,link);});
             link.addEventListener('focus',()=>{if(!suppressFocus)openSportMenu(item.id,link);});
             let touch = false;
-            link.addEventListener('pointerdown',event=>{touch = event.pointerType === 'touch';});
+            link.addEventListener('pointerdown',event=>{
+                touch = event.pointerType === 'touch';
+                if (item.id === 'top') closeCategories();
+            });
             link.addEventListener("click", event => {
                 if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
                 event.preventDefault();
                 if (item.id === 'top') {
+                    touch = false;
+                    hoverBlockPoint = {x:event.clientX,y:event.clientY};
+                    closeCategories();
                     const next = navigate(win.location.href, config, item.id);
                     clearCatalogQuery(next.searchParams, config);
                     if (next.href !== win.location.href) win.history.pushState({}, '', next);
                     render();
+                    closeCategories();
                     return;
                 }
                 if (touch) {

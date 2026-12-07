@@ -739,21 +739,13 @@
 }
 .promo-offer [data-dismiss-promo] { color: var(--promo-muted); font-size: 16px; }
 #promoAdvance {
-    position: relative;
+    margin-left: auto;
+    min-height: 28px;
+    padding: 0 6px;
     flex: none;
     white-space: nowrap;
     color: var(--promo-link);
-    background: var(--promo-surface);
-}
-#promoAdvance::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    right: 100%;
-    bottom: 0;
-    width: 14px;
-    background: linear-gradient(to right, transparent, var(--promo-surface));
-    pointer-events: none;
+    font-weight: 600;
 }
 .promo-popover {
     position: fixed;
@@ -790,7 +782,7 @@
 
 @media (max-width:640px) and (max-height:600px) {
     .promo-strip { margin-bottom: 0; }
-    #promoToggle { min-height: 24px; }
+    #promoToggle, #promoAdvance { min-height: 24px; }
     .promo-offer { min-height: 36px; }
 }
 
@@ -927,11 +919,11 @@
 @media (min-width:351px) and (max-width:390px) and (max-height:600px) {
     #cardGrid .deal-card:is([data-part="Decks"], [data-part="Completes"]):has(.card-pricing) {
         --card-action-row:5;
-        --card-photo-ratio:1.16;
+        --card-photo-ratio:1.45;
     }
     /* Leave room for the tagline and the Completes category chip above the grid. */
     #cardGrid .deal-card[data-part="Completes"]:has(.card-pricing) {
         --card-store-row:4;
-        --card-photo-ratio:1.38;
+        --card-photo-ratio:1.68;
     }
 }
