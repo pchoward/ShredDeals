@@ -1,0 +1,258 @@
+/* Optional, configured technical facets. Existing page.js owns filtering/history.
+ * Each field is a Skate-style chip section (sports/facets.py): tap several
+ * values to match any of them; "All" clears the field. Values are matched per
+ * variant offer, so a picked size shows that size's price. */
+(function(root,factory){
+    const create=factory();
+    if(typeof module==='object'&&module.exports)module.exports=create;
+    else {
+        const node=document.getElementById('technicalCatalog');
+        if(node){root.SportSpecFilters=create(JSON.parse(node.textContent));
+            document.addEventListener('DOMContentLoaded',()=>root.SportSpecFilters.mount(document));}
+    }
+})(typeof window==='undefined'?this:window,function(){
+    'use strict';
+    return function(config){
+        const fields=config.fields||[];
+        const kind=fields.find(field=>field.key==='kind');
+        const kindByPart=new Map();
+        let selected={};
+        let doc=null;
+        let showingMain=false;
+        function list(value){
+            if(Array.isArray(value))return value.map(String);
+            if(value===undefined||value===null||value==='')return [];
+            return String(value).split(',').map(v=>v.trim()).filter(Boolean);
+        }
+        function clean(value){
+            const result={};
+            fields.forEach(f=>{
+                const requested=list(value&&value[f.key]);
+                const picked=requested.filter(v=>f.values.includes(v));
+                if(f.main&&requested.includes('all'))result[f.key]=['all'];
+                else if(picked.length)result[f.key]=Array.from(new Set(picked));
+            });
+            return result;
+        }
+        function mainValues(part,search){
+            return kind?.main&&part!=='all'&&!search&&applies(kind,part)?kind.main:[];
+        }
+        function resolve(part,search,value=selected){
+            const main=mainValues(part,search);
+            return main.length&&!value.kind?{...value,kind:main}:value;
+        }
+        function paint(){
+            if(!doc||typeof doc.querySelectorAll!=='function')return;
+            doc.querySelectorAll('.tech-chip').forEach(chip=>{
+                const picked=selected[chip.dataset.techKey]||[];
+                const value=chip.dataset.value;
+                const allChip=chip.dataset.techKey==='kind'&&value==='all'&&kind?.main;
+                const on=allChip ? picked.includes('all')||(!showingMain&&!picked.length)
+                    : value===''?!picked.length:picked.includes(value);
+                chip.classList.toggle('active',on);
+                chip.setAttribute('aria-pressed',String(on));
+            });
+        }
+        function restore(value){selected=clean(value);paint();}
+        function applies(field,part){return !(field.categories||[]).length||field.categories.includes(part);}
+        function narrowed(field,picked){return picked[field.key]&&!(field.main&&picked[field.key].includes('all'));}
+        function active(url,picked=selected){const item=(config.items||{})[url];return fields.filter(f=>narrowed(f,picked)&&(!item||applies(f,item.part)));}
+        function inRange(offer,ranges){
+            if(!ranges)return true;
+            const pMin=ranges.priceMin,pMax=ranges.priceMax,dMin=ranges.discountMin,dMax=ranges.discountMax;
+            if(pMin==null&&pMax==null&&dMin==null&&dMax==null)return true;
+            const price=Number(offer.price),compare=Number(offer.compare);
+            const discount=compare>0&&price>0?((compare-price)/compare)*100:null;
+            return (pMin==null||price>=pMin)&&
+                (pMax==null||price<=pMax)&&
+                (dMin==null||(discount!=null&&discount>=dMin))&&
+                (dMax==null||(discount!=null&&discount<=dMax));
+        }
+        function options(url,picked=selected,ranges){
+            const item=(config.items||{})[url];
+            if(!item||!item.offers||!item.offers.length)return [];
+            const act=active(url,picked);
+            const out=[];
+            for(let i=0;i<item.offers.length;i++){
+                const offer=item.offers[i];
+                if(offer.available===false||!inRange(offer,ranges))continue;
+                let ok=true;
+                for(let j=0;j<act.length;j++){
+                    const fk=act[j].key,vals=(offer.specs||{})[fk],want=picked[fk];
+                    if(!vals||!vals.length){ok=false;break;}
+                    let hit=false;
+                    for(let k=0;k<vals.length;k++){if(want.includes(vals[k])){hit=true;break;}}
+                    if(!hit){ok=false;break;}
+                }
+                if(ok)out.push(offer);
+            }
+            return out;
+        }
+        function sync(part){if(doc)fields.forEach(f=>{const node=doc.querySelector('[data-technical-field="'+f.key+'"]');
+            if(node){node.hidden=part!=='all'&&!applies(f,part);node.style.display=node.hidden||(node.dataset||{}).techEmpty?'none':'';}});}
+        return {
+            // One value reads back as a string (older links and callers), several as a list.
+            capture(){const out={};Object.keys(selected).forEach(k=>{out[k]=selected[k].length===1?selected[k][0]:[...selected[k]];});return out;},
+            restore,
+            clear(){restore({});},
+            decode(params){const result={};fields.forEach(f=>{const v=params.get(f.param);if(v)result[f.key]=v;});return clean(result);},
+            encode(params,value){const result=clean(value);fields.forEach(f=>{if(result[f.key])params.set(f.param,result[f.key].join(','));});},
+            allows(url,part,value,ranges){
+                const picked=value===undefined?selected:clean(value);
+                const applicable=fields.some(f=>narrowed(f,picked)&&applies(f,part===undefined?((config.items||{})[url]||{}).part:part));
+                return !applicable||options(url,picked,ranges).length>0;
+            },
+            // Metadata for the existing active-filter/zero-result UI. Facet
+            // labels and values remain owned by each sport's configuration.
+            actions(part){return fields.filter(f=>part===undefined||part==='all'||applies(f,part)).flatMap(f=>(selected[f.key]||[]).map(value=>{
+                const remaining={...selected,[f.key]:selected[f.key].filter(v=>v!==value)};
+                if(!remaining[f.key].length)delete remaining[f.key];
+                return {key:'technical:'+f.key+':'+value,label:f.label+': '+(value==='all'?'All':value),remaining};
+            }));},
+            sync,
+            mainValues,
+            resolve,
+            typedSelection(specs){
+                return Object.fromEntries(fields.filter(field=>specs[field.param])
+                    .map(field=>[field.key,specs[field.param]]));
+            },
+            typedPartAllows(part,specs){
+                return fields.every(field=>!specs[field.param]||applies(field,part));
+            },
+            paintSelection(part,search){showingMain=mainValues(part,search).length>0;paint();},
+            kindValues(part){
+                if(!kind||part==='all'||!applies(kind,part))return [];
+                if(!kindByPart.has(part)){
+                    const values=new Set();
+                    Object.values(config.items||{}).forEach(item=>{
+                        if(item.part!==part)return;
+                        (item.offers||[]).forEach(offer=>
+                            ((offer.specs||{}).kind||[]).forEach(value=>values.add(String(value))));
+                    });
+                    kindByPart.set(part,kind.values.filter(value=>values.has(value)));
+                }
+                return kindByPart.get(part);
+            },
+            // Live chip counts, like Skate's: each field counts the listings
+            // that pass every other filter (brand, store, type, price and the
+            // other spec picks), by the values of their matching offers.
+            // ``matches(row, technical)`` is the page's own filter test.
+            counts(rows,matches,ranges,part,search){
+                const out={},cache={},itemsMap=config.items||{};
+                const hasRanges=!!(ranges&&(ranges.priceMin!=null||ranges.priceMax!=null||ranges.discountMin!=null||ranges.discountMax!=null));
+                const rangeOffers=new Map();
+                function offersFor(url){
+                    let list=rangeOffers.get(url);
+                    if(list!==undefined)return list;
+                    const item=itemsMap[url];
+                    if(!item||!item.offers||!item.offers.length){rangeOffers.set(url,null);return null;}
+                    if(!hasRanges){
+                        list=item.offers.every(o=>o.available!==false)?item.offers:item.offers.filter(o=>o.available!==false);
+                    } else {
+                        list=item.offers.filter(o=>o.available!==false&&inRange(o,ranges));
+                    }
+                    rangeOffers.set(url,list.length?list:null);
+                    return list.length?list:null;
+                }
+                for(let fi=0;fi<fields.length;fi++){
+                    const f=fields[fi];
+                    if(part&&part!=='all'&&!applies(f,part)){out[f.key]={'':0};continue;}
+                    const rest={...selected};delete rest[f.key];
+                    if(f.main)rest[f.key]=['all']; // Count this field without its implicit Main selection.
+                    const effective=resolve(part,search,rest);
+                    const cacheKey=JSON.stringify(rest);
+                    let passing=cache[cacheKey];
+                    if(!passing){
+                        passing=[];
+                        for(let ri=0;ri<rows.length;ri++){
+                            if(matches(rows[ri],rest))passing.push(rows[ri]);
+                        }
+                        cache[cacheKey]=passing;
+                    }
+                    const narrowedFields=fields.filter(g=>narrowed(g,effective));
+                    const pickedSets=narrowedFields.length?narrowedFields.map(g=>({field:g,set:new Set(effective[g.key])})):null;
+                    const mainSet=f.main?new Set(f.main):null;
+                    const tally={'':0};
+                    for(let pi=0;pi<passing.length;pi++){
+                        const row=passing[pi];
+                        if(!applies(f,row.part))continue;
+                        const offers=offersFor(row.url);
+                        if(!offers)continue;
+                        const itemPart=itemsMap[row.url].part;
+                        let values=null;
+                        for(let oi=0;oi<offers.length;oi++){
+                            const offer=offers[oi];
+                            const specs=offer.specs;
+                            if(!specs)continue;
+                            const fv=specs[f.key];
+                            if(!fv||!fv.length)continue;
+                            if(pickedSets){
+                                let ok=true;
+                                for(let j=0;j<pickedSets.length;j++){
+                                    const entry=pickedSets[j];
+                                    if(!applies(entry.field,itemPart))continue;
+                                    const ov=specs[entry.field.key];
+                                    if(!ov||!ov.length){ok=false;break;}
+                                    let hit=false;
+                                    for(let k=0;k<ov.length;k++){if(entry.set.has(ov[k])){hit=true;break;}}
+                                    if(!hit){ok=false;break;}
+                                }
+                                if(!ok)continue;
+                            }
+                            if(!values)values=new Set();
+                            for(let k=0;k<fv.length;k++)values.add(String(fv[k]));
+                        }
+                        if(!values)continue;
+                        tally['']+=1;
+                        let hitMain=false;
+                        values.forEach(v=>{
+                            tally[v]=(tally[v]||0)+1;
+                            if(mainSet&&mainSet.has(v))hitMain=true;
+                        });
+                        if(hitMain)tally.main=(tally.main||0)+1;
+                    }
+                    out[f.key]=tally;
+                }
+                return out;
+            },
+            price(url,value,ranges){
+                const picked=value===undefined?selected:clean(value);
+                if(!active(url,picked).length)return null;
+                const offers=options(url,picked,ranges).filter(o=>Number.isFinite(Number(o.price))&&Number(o.price)>0&&Number(o.compare)>Number(o.price));
+                if(!offers.length)return null;
+                const best=offers.reduce((a,b)=>Number(a.price)<=Number(b.price)?a:b);
+                return {price:Number(best.price),compare:Number(best.compare)};
+            },
+            paintCompare(node,offer){
+                if(node.dataset.techCompareBase===undefined)node.dataset.techCompareBase=node.dataset.original||'';
+                node.dataset.original=offer&&Number.isFinite(offer.compare)?String(offer.compare):node.dataset.techCompareBase;
+                const was=node.querySelector('.avg-price');
+                if(!was||!/^Was\s/.test(was.dataset.techBaseText||was.textContent))return;
+                if(!was.dataset.techBaseText)was.dataset.techBaseText=was.textContent;
+                const symbol=was.dataset.techBaseText.includes('€')?'€':'$';
+                was.textContent=offer&&Number.isFinite(offer.compare)?'Was '+symbol+offer.compare.toFixed(2):was.dataset.techBaseText;
+            },
+            mount(document){
+                doc=document;restore(selected);sync((doc.getElementById("partSelect")||{}).value||"all");
+                if(typeof doc.addEventListener==='function')doc.addEventListener('click',event=>{
+                    const chip=event.target.closest&&event.target.closest('.tech-chip');
+                    if(!chip)return;
+                    const key=chip.dataset.techKey;
+                    const picked=new Set(selected[key]||[]);
+                    if(chip.dataset.value==='all'&&key==='kind'&&kind?.main){
+                        picked.clear();if(showingMain)picked.add('all');
+                    }
+                    else if(chip.dataset.value==='')picked.clear();
+                    else if(chip.hasAttribute('data-exclusive')){picked.clear();picked.add(chip.dataset.value);}
+                    else if(picked.delete('all'))picked.add(chip.dataset.value);
+                    else if(picked.has(chip.dataset.value))picked.delete(chip.dataset.value);
+                    else picked.add(chip.dataset.value);
+                    const next={...selected};
+                    if(picked.size)next[key]=Array.from(picked);else delete next[key];
+                    selected=clean(next);paint();
+                    if(typeof applyFilters==='function')applyFilters();
+                });
+            }
+        };
+    };
+});

@@ -90,9 +90,16 @@ assert.equal(H.nextIndex(0,'Tab',4),null);
                 self.assertIn('form-action &apos;none&apos;', text)
                 self.assertIn('connect-src &apos;self&apos;', text)
                 self.assertIn('noindex,nofollow', text)
+            import re as _re
+            nav_refs = set()
+            for src_path in [SOURCE / 'sale_items_chart.html', *(SOURCE / live[s] for s in live)]:
+                for ref in _re.findall(r'\b(?:href|src)=["\'](?:\.\./)?(navigation/[^"\'?]+)', src_path.read_text(), flags=_re.I):
+                    if ref in {'navigation/page.css', 'navigation/mobile.css', 'navigation/page.js', 'navigation/sport-filters.js', 'navigation/search.js'} and (SOURCE / ref).is_file():
+                        nav_refs.add(ref)
             self.assertEqual({str(p.relative_to(root)) for p in root.rglob('*') if p.is_file()},
                              pages | {'history.json', 'manifest.json'}
-                             | {str(Path(live[s]).parent / 'history.json') for s in live})
+                             | {str(Path(live[s]).parent / 'history.json') for s in live}
+                             | nav_refs)
         self.assertEqual(before, hashes())
 
     def test_preview_rejects_existing_or_production_output(self):

@@ -12,7 +12,7 @@ from pathlib import Path
 
 import rebuild_page
 import scraper
-from page import split_history, write_page
+from page import split_history, split_shared_assets, write_page
 from pipeline import decorate_digest
 from report import build_digest, build_report_html, compare_catalogs
 
@@ -75,6 +75,7 @@ class RebuildPageTests(unittest.TestCase):
     def assertPublished(self, html):
         """The page and history.json together are the built page, split."""
         page, history = split_history(html)
+        page = split_shared_assets(page)
         self.assertEqual(Path("sale_items_chart.html").read_text(encoding="utf-8"), page)
         self.assertEqual(Path("history.json").read_text(encoding="utf-8"), history)
         self.assertNotIn('id="historyJson"', page)

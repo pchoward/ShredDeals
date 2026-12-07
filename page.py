@@ -7,6 +7,7 @@ drawer run in the browser. A problem in one section is logged and skipped.
 import truck_fit
 from collections import Counter
 import datetime
+import hashlib
 import json
 import logging
 import math
@@ -3504,8 +3505,8 @@ def render_page(data, changes, price_history=None, failed_keys=None, generated_a
     )
     chunks.append(
         # Search: MiniSearch (vendored, MIT) and SkateDeals' search module.
-        f"<script>{_read_asset('truck-fit.js')}\n{_read_asset('search/vendor/minisearch.js')}\n{_read_asset('search/search.js')}\n"
-        f"SkateSearch.configure({_search_aliases(sport.aliases_file(), sport.id)});</script>"
+        f"<script>{_shared_inline_search_js()}</script>\n"
+        f"<script>SkateSearch.configure({_search_aliases(sport.aliases_file(), sport.id)});</script>"
     )
     if sport.facets and (not sport.is_default or skate_apparel_specs):
         from sports.facets import script
@@ -3531,10 +3532,9 @@ def render_page(data, changes, price_history=None, failed_keys=None, generated_a
         f"const LENGTH_BUCKETS = {length_literal};\n"
         f"const WHEELBASE_BUCKETS = {json.dumps([{key: bucket[key] for key in ('id', 'label', 'min', 'max')} for bucket in wheel_buckets])};\n"
         f"const CARD_PAGE_SIZE = {CARD_PAGE_SIZE};\n"
-        f"const PACK_FILTER_VALUES = {json.dumps({'packSizes': packs.VOLUME_SIZES, 'packTypes': packs.PACK_TYPES})};\n"
-        f"{_read_asset('phone-filters.js')}\n{_read_asset('catalog-search.js')}\n{_read_asset('search/search-miss.js')}\n{_read_asset('page.js')}</script>"
+        f"const PACK_FILTER_VALUES = {json.dumps({'packSizes': packs.VOLUME_SIZES, 'packTypes': packs.PACK_TYPES})};</script>"
     )
-    chunks.append(f"<script>{_read_asset('search/search-ui.js')}</script>")
+    chunks.append(f"<script>{_shared_page_js()}</script>")
     chunks.append('''<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "542cbf4d24534b70be3715cefe0e6a8e"}'></script><!-- End Cloudflare Web Analytics -->''')
     chunks.append("</body></html>")
     return "\n".join(chunk for chunk in chunks if chunk)
@@ -3542,6 +3542,87 @@ def render_page(data, changes, price_history=None, failed_keys=None, generated_a
 
 HISTORY_FILE = "history.json"
 _HISTORY_BLOCK = re.compile(r'\n?<script type="application/json" id="historyJson">(.*?)</script>', re.S)
+SHARED_INLINE_SEARCH_JS_FILES = ("truck-fit.js", "search/vendor/minisearch.js", "search/search.js")
+SHARED_SEARCH_JS_FILES = (
+    "truck-fit.js",
+    "search/vendor/minisearch.js",
+    "search/search.js",
+    "search/cross-sport.js",
+    "search/search-miss.js",
+    "search/instant-preview.js",
+)
+SHARED_PAGE_JS_FILES = (
+    "phone-filters.js",
+    "catalog-search.js",
+    "search/search-miss.js",
+    "page.js",
+    "search/search-ui.js",
+)
+SHARED_NAVIGATION_ASSETS = ("page.css", "mobile.css", "page.js", "sport-filters.js", "search.js")
+
+
+def _shared_inline_search_js():
+    return "\n".join(_read_asset(name) for name in SHARED_INLINE_SEARCH_JS_FILES)
+
+
+def shared_search_js():
+    """Shared search bundle published to navigation/search.js."""
+    return "\n".join(_read_asset(name) for name in SHARED_SEARCH_JS_FILES)
+
+
+def _shared_page_js():
+    return "\n".join(_read_asset(name) for name in SHARED_PAGE_JS_FILES)
+
+
+def shared_page_assets():
+    """Shared catalog CSS/JS files published under navigation/ and cached across sports."""
+    return {
+        "page.css": _read_asset("page.css"),
+        "mobile.css": _read_asset("mobile.css"),
+        "page.js": _shared_page_js(),
+        "sport-filters.js": _read_asset("previews/sport-filters.js"),
+    }
+
+
+def _asset_version(text):
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()[:12]
+
+
+def split_shared_assets(html):
+    """Replace inline shared CSS/JS blocks with versioned navigation/ links.
+
+    build_report_html() keeps styles and scripts inline so unit tests and
+    standalone fixtures stay self-contained; write_page() calls this so
+    published sport pages share one cached copy of each asset.
+    """
+    prefix = "../" if 'bridge.src="../navigation/skate-bridge.js"' in html else ""
+    assets = shared_page_assets()
+    replacements = (
+        (
+            f"<style>{assets['page.css']}</style>",
+            f'<link rel="stylesheet" href="{prefix}navigation/page.css?v={_asset_version(assets["page.css"])}">',
+        ),
+        (
+            f"<style>{assets['mobile.css']}</style>",
+            f'<link rel="stylesheet" href="{prefix}navigation/mobile.css?v={_asset_version(assets["mobile.css"])}">',
+        ),
+        (
+            f"<script>{_shared_inline_search_js()}</script>",
+            f'<script src="{prefix}navigation/search.js?v={_asset_version(shared_search_js())}"></script>',
+        ),
+        (
+            f"<script>{assets['sport-filters.js']}</script>",
+            f'<script src="{prefix}navigation/sport-filters.js?v={_asset_version(assets["sport-filters.js"])}"></script>',
+        ),
+        (
+            f"<script>{assets['page.js']}</script>",
+            f'<script src="{prefix}navigation/page.js?v={_asset_version(assets["page.js"])}"></script>',
+        ),
+    )
+    for inline_block, external_tag in replacements:
+        if inline_block in html:
+            html = html.replace(inline_block, external_tag, 1)
+    return html
 
 
 def split_history(html):
@@ -3581,13 +3662,15 @@ def _replace_text(path, text):
     return True
 
 
-def write_page(html, page_path, history_path=None):
+def write_page(html, page_path, history_path=None, *, external_assets=True):
     """Publish the page and its history.json next to it. True when either changed.
 
     History first, so a published page never asks for a history file that is
     not there yet.
     """
     page, history = split_history(html)
+    if external_assets:
+        page = split_shared_assets(page)
     folder = os.path.dirname(page_path)
     if folder:
         os.makedirs(folder, exist_ok=True)  # a sport's first page (bmx/)

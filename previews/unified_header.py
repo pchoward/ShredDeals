@@ -73,13 +73,24 @@ def build(output, source=SOURCE):
                                 **({'aliases': [up + alias for alias in other['aliases']]} if other.get('aliases') else {}))
                            for other in sports]}
 
+    approved_nav = {'navigation/page.css', 'navigation/mobile.css', 'navigation/page.js', 'navigation/sport-filters.js', 'navigation/search.js'}
+    referenced_nav = set()
+
+    def collect_nav(text):
+        for ref in re.findall(r'\b(?:href|src)=["\'](?:\.\./)?(navigation/[^"\'?]+)', text, flags=re.I):
+            if ref in approved_nav:
+                referenced_nav.add(ref)
+
+    collect_nav(html)
     for sport in sports:
         config = config_for(sport)
         if sport['id'] == 'skate':
             rendered = inert(html)
         elif sport['id'] in live:
             page = source / sport['href']
-            rendered = inert(page.read_text())
+            raw_page = page.read_text()
+            collect_nav(raw_page)
+            rendered = inert(raw_page)
             (output / sport['href']).parent.mkdir(parents=True, exist_ok=True)
             history = page.parent / 'history.json'
             if history.is_file():
@@ -87,7 +98,7 @@ def build(output, source=SOURCE):
         else:
             label = escape(sport['label'])
             # Reuse the source's base styles, without any catalog or app scripts.
-            styles = ''.join(re.findall(r'<style\b[^>]*>.*?</style>', html, flags=re.S))
+            styles = ''.join(re.findall(r'<style\b[^>]*>.*?</style>|<link\b[^>]*rel=["\']stylesheet["\'][^>]*>', html, flags=re.S | re.I))
             rendered = f'''<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>ShredDeals — {label}</title>{styles}</head>
 <body><header id="stickyBar"><div class="topnav"><h1 class="brand"><button class="brand-home" id="homeReset" type="button" onclick="location.href='index.html'">ShredDeals</button></h1>
@@ -97,6 +108,11 @@ def build(output, source=SOURCE):
         rendered = inject_header(rendered, config)
         rendered = rendered.replace('</body>', '<p style="position:fixed;bottom:0;right:0;z-index:1000;margin:0;padding:3px 8px;background:#78350f;color:white;font:11px system-ui">HEADER PREVIEW · alerts and analytics off</p></body>', 1)
         (output / sport['href']).write_text(rendered)
+    if referenced_nav:
+        (output / 'navigation').mkdir(exist_ok=True)
+        for ref in sorted(referenced_nav):
+            if (source / ref).is_file():
+                shutil.copyfile(source / ref, output / ref)
     shutil.copyfile(source / 'history.json', output / 'history.json')
     # Native standalone alias tests the same shared header without the old shell.
     alias_config = {'brand': 'ShredDeals', 'currentSport': 'skate', 'sports': sports}

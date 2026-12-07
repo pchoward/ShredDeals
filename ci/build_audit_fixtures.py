@@ -92,7 +92,11 @@ def build(output):
                                      generated_at='2026-11-02T00:00:00+00:00')
         path = output / 'audit-fixtures' / sport.id / 'sale_items_chart.html'
         path.parent.mkdir(parents=True, exist_ok=True)
-        page.write_page(mark_preview(html, 'SYNTHETIC UI QA — NOT LIVE INVENTORY'), str(path))
+        page.write_page(
+            mark_preview(html, 'SYNTHETIC UI QA — NOT LIVE INVENTORY'),
+            str(path),
+            external_assets=False,
+        )
         manifest[sport.id] = {'path': str(path.relative_to(output)), 'part': part, 'selected': target,
                              'match': items[0]['url'], 'price': 250, 'synthetic': True}
         if sport is sports.MTB:
