@@ -70,8 +70,8 @@ Every scrape commits the built pages: the repo is ~1.1 GB, and PRs conflict on g
 
 | Who | Step |
 |---|---|
-| Claude | A workflow that builds every page and deploys with `actions/deploy-pages` after scrapes and merges. Then stop committing generated pages and navigation files. Old URLs stay the same. |
-| Owner | Settings → Pages → Source: **GitHub Actions**, when the PR is ready. |
+| Claude | **Step 1:** `deploy-pages.yml` + `ci/assemble_site.py` deploy an allowlisted copy of the committed site after every merge, scrape, rebuild and promo run. **Step 2:** the deploy builds the pages from data, and scrapes stop committing generated pages and navigation files. Old URLs stay the same. |
+| Owner | After step 1 merges: Settings → Pages → Source: **GitHub Actions**, then Actions → **Pages - Deploy** → Run workflow once. Check shreddeals.com loads. |
 
 ---
 
@@ -94,7 +94,7 @@ Every scrape commits the built pages: the repo is ~1.1 GB, and PRs conflict on g
 - `body.page-prose`: publisher pages and guides.
 - `body.page-landing`: landing pages (68ch intro, listing grid up to 1100px; 2 columns at 390px, 3–4 on desktop).
 - Claude's generator fills in the title, meta and canonical, JSON-LD, intro, cards, and a "See all N deals with filters →" link.
-- **URL:** both recommend `/<sport>/<heading>/` (`/mtb/helmets/`, `/skate/decks/`, `/ski/boots/`), pending the owner's OK. Slugs come from the menu heading, e.g. "Wheels & Hubs" becomes `wheels-hubs`. A renamed heading keeps its old slug as an alias.
+- **URL:** `/<sport>/<heading>/` (owner, 2026-12-07: "yes use /sport/heading/") (`/mtb/helmets/`, `/skate/decks/`, `/ski/boots/`). Slugs come from the menu heading, e.g. "Wheels & Hubs" becomes `wheels-hubs`. A renamed heading keeps its old slug as an alias.
 
 **Track 5.** Both places:
 - **Card:** a one-line pill (~18px, never wraps), e.g. "Lowest · 3 stores" in soft green or "At 3 stores" in slate. Tapping it opens Quick view at the store comparison.
@@ -120,5 +120,3 @@ Every scrape commits the built pages: the repo is ~1.1 GB, and PRs conflict on g
   5. Landing and guide template (3)
   6. Beacon (7)
 
-## Open question for the owner
-- Landing page URLs: `/<sport>/<heading>/` (e.g. `/mtb/helmets/`)? Claude and Antigravity both recommend it.
