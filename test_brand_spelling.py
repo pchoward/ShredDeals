@@ -37,6 +37,67 @@ class BrandSpellingTests(unittest.TestCase):
         # Old links name the old label (docs/antigravity-backlog.md A10).
         self.assertEqual(page.brand_renames(records), {"KariTraa": "Kari Traa", "Santa": "Santa Cruz", "The": "The North Face"})
 
+    def test_old_brand_links_resolve_brand_renames(self):
+        import subprocess
+        from pathlib import Path
+
+        js = (Path(__file__).resolve().parent / "page.js").read_text(encoding="utf-8")
+        cat_start = js.index("function catalog()")
+        cat_end = js.index("\n// Price history", cat_start)
+        sel_start = js.index("function brandSame(")
+        sel_end = js.index("\nfunction writeControls(", sel_start)
+        script = (
+            "let catalogData = null;\n"
+            + js[cat_start:cat_end]
+            + "\n"
+            + js[sel_start:sel_end]
+            + r'''
+const assert = require("node:assert/strict");
+function makeSelect(values) {
+    const select = { value: "all", options: [], appendChild(opt) { opt.parentNode = select; this.options.push(opt); } };
+    for (const value of values) select.appendChild({ value, parentNode: select });
+    return select;
+}
+let brandSelect = makeSelect(["all", "Baker", "Deathwish", "Fucking Awesome", "G-Sport"]);
+let catalogNode = { textContent: JSON.stringify({ items: {}, views: [], brandRenames: { FA: "Fucking Awesome", "Death Wish": "Deathwish", Gsport: "G-Sport" } }) };
+global.document = {
+    getElementById(id) {
+        if (id === "brandSelect") return brandSelect;
+        if (id === "catalogJson") return catalogNode;
+        return null;
+    }
+};
+
+// Old label resolves via brandRenames (exact and case-insensitive).
+setSelect("brandSelect", "FA");
+assert.equal(brandSelect.value, "Fucking Awesome");
+setSelect("brandSelect", "fa");
+assert.equal(brandSelect.value, "Fucking Awesome");
+setSelect("brandSelect", "Death Wish");
+assert.equal(brandSelect.value, "Deathwish");
+setSelect("brandSelect", "Gsport");
+assert.equal(brandSelect.value, "G-Sport");
+
+// Existing option in the list still matches directly, and unknown/prototype keys fall back to "all".
+setSelect("brandSelect", "Baker");
+assert.equal(brandSelect.value, "Baker");
+setSelect("brandSelect", "NotABrand");
+assert.equal(brandSelect.value, "all");
+setSelect("brandSelect", "toString");
+assert.equal(brandSelect.value, "all");
+
+// When brandRenames is absent from #catalogJson, resolution degrades cleanly without throwing.
+catalogData = null;
+catalogNode = { textContent: JSON.stringify({ items: {}, views: [] }) };
+setSelect("brandSelect", "FA");
+assert.equal(brandSelect.value, "all");
+setSelect("brandSelect", "Fucking Awesome");
+assert.equal(brandSelect.value, "Fucking Awesome");
+'''
+        )
+        proc = subprocess.run(["node", "-e", script], capture_output=True, text=True)
+        self.assertEqual(proc.returncode, 0, proc.stderr or proc.stdout)
+
 
 if __name__ == "__main__":
     unittest.main()
