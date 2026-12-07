@@ -8,7 +8,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from page import _script_text, split_history, write_page
+from page import _script_text, shared_page_assets, shared_search_js, split_history, split_shared_assets, write_page
 from report import build_report_html
 
 URL = "https://www.zumiez.com/baker-figgy.html"
@@ -88,11 +88,67 @@ class PageSplitTests(unittest.TestCase):
             self.assertTrue(write_page(html, str(page_path)))
             history = Path(directory) / "history.json"
             self.assertTrue(history.exists())
-            self.assertEqual((page_path.read_text(), history.read_text()), split_history(html))
+            expected_page, expected_history = split_history(html)
+            self.assertEqual((page_path.read_text(), history.read_text()), (split_shared_assets(expected_page), expected_history))
             self.assertFalse(write_page(html, str(page_path)), "the same build changes nothing")
             self.assertFalse(list(Path(directory).glob("*.tmp")))
         # A page without inline history (an older build) is written as is.
         self.assertEqual(split_history("<html></html>"), ("<html></html>", None))
+        self.assertEqual(split_shared_assets("<html></html>"), "<html></html>")
+
+    def test_write_page_externalizes_shared_js_and_css_with_matching_hashes(self):
+        import hashlib
+        import sports
+        from previews.publish import publish
+        from previews.shreddeals import build as build_shreddeals
+
+        inline_skate = _build()
+        # build_report_html() stays self-contained for unit tests and standalone fixtures.
+        self.assertIn("<style>", inline_skate)
+        self.assertNotIn("navigation/page.css?v=", inline_skate)
+
+        external_skate = split_shared_assets(split_history(inline_skate)[0])
+        self.assertGreater(len(inline_skate) - len(external_skate), 700_000)
+        assets = {**shared_page_assets(), "search.js": shared_search_js()}
+        hashes = {name: hashlib.sha256(text.encode("utf-8")).hexdigest()[:12] for name, text in assets.items()}
+        for name in ("page.css", "mobile.css"):
+            self.assertIn(f'<link rel="stylesheet" href="navigation/{name}?v={hashes[name]}">', external_skate)
+        for name in ("search.js", "page.js"):
+            self.assertIn(f'<script src="navigation/{name}?v={hashes[name]}"></script>', external_skate)
+        self.assertNotIn("<style>", external_skate)
+
+        mtb_data = {
+            "BikeMart_Protection": [{
+                "name": "Fox Speedframe Helmet", "url": "https://example.test/helmet",
+                "price_new": "59.99", "price_old": "119.99", "part": "Protection", "store": "Bike Mart",
+                "technical_offers": [{"available": True, "price": 59.99, "compare": 119.99, "specs": {"helmet_type": ["Half-shell"]}}],
+            }]
+        }
+        inline_mtb = build_report_html(mtb_data, {}, generated_at=GENERATED, sport=sports.MTB)
+        external_mtb = split_shared_assets(split_history(inline_mtb)[0])
+        for name in ("page.css", "mobile.css"):
+            self.assertIn(f'<link rel="stylesheet" href="../navigation/{name}?v={hashes[name]}">', external_mtb)
+        for name in ("search.js", "sport-filters.js", "page.js"):
+            self.assertIn(f'<script src="../navigation/{name}?v={hashes[name]}"></script>', external_mtb)
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            site = root / "site"
+            site.mkdir()
+            write_page(inline_skate, str(site / "sale_items_chart.html"))
+            publish(site, catalogs={})
+            for name, expected_hash in hashes.items():
+                published = site / "navigation" / name
+                self.assertTrue(published.is_file(), f"missing published navigation/{name}")
+                self.assertEqual(hashlib.sha256(published.read_bytes()).hexdigest()[:12], expected_hash)
+            # previews.shreddeals copies referenced shared navigation assets and rewrites skate/ paths.
+            preview_index = build_shreddeals(root / "preview", source=site)
+            preview_root = preview_index.parent
+            copied_skate = (preview_root / "skate/sale_items_chart.html").read_text(encoding="utf-8")
+            self.assertIn(f'href="../navigation/page.css?v={hashes["page.css"]}"', copied_skate)
+            self.assertIn(f'src="../navigation/page.js?v={hashes["page.js"]}"', copied_skate)
+            self.assertTrue((preview_root / "navigation/page.css").is_file())
+            self.assertTrue((preview_root / "navigation/page.js").is_file())
 
     def test_page_js_merges_fetched_history_by_url_and_survives_a_failed_fetch(self):
         source = Path(__file__).with_name("page.js").read_text(encoding="utf-8")

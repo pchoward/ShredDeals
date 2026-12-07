@@ -109,13 +109,16 @@ def publish(output=SOURCE, catalogs=None, *, search_misses=True, publisher_pages
             page = output / sport['catalog']
             pages[sport['id']] = str(page if page.is_file() else SOURCE / sport['catalog'])
     config['searchIndexes'] = search_index.publish(output, pages)
+    from page import SEARCH_MISS_API_BASE, shared_page_assets, shared_search_js
+    for name, content in shared_page_assets().items():
+        target = assets / name
+        if target.is_symlink():
+            raise ValueError('Public assets must not be symlinks')
+        target.write_text(content, encoding='utf-8')
     engine = assets / 'search.js'
     if engine.is_symlink():
         raise ValueError('Public assets must not be symlinks')
-    engine.write_text('\n'.join((SOURCE / name).read_text() for name in (
-        'truck-fit.js', 'search/vendor/minisearch.js', 'search/search.js', 'search/cross-sport.js', 'search/search-miss.js', 'search/instant-preview.js'
-    )))
-    from page import SEARCH_MISS_API_BASE
+    engine.write_text(shared_search_js(), encoding='utf-8')
     if search_misses and SEARCH_MISS_API_BASE:
         config['searchMissApiBase'] = SEARCH_MISS_API_BASE
     config['searchEngine'] = 'navigation/search.js?v=' + hashlib.sha256(engine.read_bytes()).hexdigest()[:12]

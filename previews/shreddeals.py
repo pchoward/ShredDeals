@@ -106,16 +106,26 @@ def build(output, source=SOURCE, config_path=HERE/'sports.json'):
     html = page.read_text()
     if '<body>' not in html or not history.is_file():
         raise ValueError('Saved public page and history.json are required')
-    # All current app/search/style code is inline. Fail rather than silently lose
-    # future local dependencies if production changes its generated-page format.
-    local_scripts = re.findall(r'<script[^>]+src=["\'](?!https?://)([^"\']+)', html, re.I)
-    local_links = re.findall(r'<link[^>]+href=["\'](?!https?://|data:|#)([^"\']+)', html, re.I)
-    if local_scripts or any(link.split('?', 1)[0] != 'history.json' for link in local_links):
+    # Approved shared catalog assets live under navigation/. Refuse any other
+    # local script or link rather than silently dropping unknown dependencies.
+    approved_nav = {f'navigation/{name}' for name in ('page.css', 'mobile.css', 'page.js', 'sport-filters.js', 'search.js')}
+    local_scripts = [ref.split('?', 1)[0] for ref in re.findall(r'<script[^>]+src=["\'](?!https?://)([^"\']+)', html, re.I)]
+    local_links = [ref.split('?', 1)[0] for ref in re.findall(r'<link[^>]+href=["\'](?!https?://|data:|#)([^"\']+)', html, re.I)]
+    referenced_nav = {ref for ref in (*local_scripts, *local_links) if ref in approved_nav}
+    if any(ref not in approved_nav for ref in local_scripts) or any(ref != 'history.json' and ref not in approved_nav for ref in local_links):
         raise ValueError('New local asset dependencies need review before copying')
+    for ref in referenced_nav:
+        if not (source / ref).is_file():
+            raise ValueError(f'Missing referenced local asset: {ref}')
     output.mkdir(parents=True)
     (output/'skate').mkdir()
     policy = '<meta http-equiv="Content-Security-Policy" content="connect-src &apos;self&apos;; form-action &apos;none&apos;; frame-src &apos;none&apos;; script-src &apos;self&apos; &apos;unsafe-inline&apos;">'
     html = re.sub(r'<script\b[^>]*src=["\']https://static\.cloudflareinsights\.com/[^>]*>\s*</script>', '', html, flags=re.I)
+    if referenced_nav:
+        (output / 'navigation').mkdir(exist_ok=True)
+        for ref in sorted(referenced_nav):
+            shutil.copyfile(source / ref, output / ref)
+        html = re.sub(r'(\b(?:href|src)=["\'])(navigation/)', r'\1../\2', html)
     html = html.replace('<head>', '<head>'+policy+'<script src="../skate-bridge.js"></script>', 1)
     (output/'skate/sale_items_chart.html').write_text(html)
     shutil.copyfile(history, output/'skate/history.json')
