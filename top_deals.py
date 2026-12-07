@@ -52,17 +52,25 @@ def rank(percent, saved, low, drop):
 
 
 def _dates(entry):
-    """(first seen, last price change) from a listing's price history, or ("", "")."""
+    """(first seen, day of the current drop) from a listing's price history,
+    or ("", ""). ``dropped`` is set on a price decrease, kept while the
+    price stays flat, and cleared by a later increase: a $99 -> $109 rise
+    is not a drop, and a drop that rebounded is over (owner, 2026-12-07)."""
     if not isinstance(entry, dict):
         return "", ""
     prices = entry.get("prices") or {}
-    changed, last = "", None
+    dropped, last = "", None
     for day in sorted(prices):
-        price = prices[day]
-        if last is not None and price != last:
-            changed = day
+        try:
+            price = float(prices[day])
+        except (TypeError, ValueError):
+            continue
+        if last is not None and price < last:
+            dropped = day
+        elif last is not None and price > last:
+            dropped = ""
         last = price
-    return str(entry.get("first_seen") or "")[:10], changed
+    return str(entry.get("first_seen") or "")[:10], dropped
 
 
 def _stem(name):
@@ -150,8 +158,8 @@ def _latest(root="."):
 
 
 def build(root="."):
-    """The feed. Each deal has ``found`` (first seen) and ``dropped`` (its
-    last price change); ``date`` is the newest price date, so "New drops
+    """The feed. Each deal has ``found`` (first seen) and ``dropped`` (the
+    day of its current price drop, see _dates); ``date`` is the newest price date, so "New drops
     today" is ``dropped == date`` (docs/next-level-plan.md track 6)."""
     import sports
     rows = []

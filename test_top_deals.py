@@ -68,6 +68,18 @@ class TopDealsTests(unittest.TestCase):
         self.assertEqual(top_deals._dates(entry), ("2026-11-20", "2026-12-01"))
         self.assertEqual(top_deals._dates({"first_seen": "2026-12-07", "prices": {"2026-12-07": 50}}), ("2026-12-07", ""))
         self.assertEqual(top_deals._dates(None), ("", ""))
+        # A rise is not a drop: $99 -> $109.
+        rise = {"first_seen": "2026-12-01", "prices": {"2026-12-01": 99.0, "2026-12-05": 109.0, "2026-12-07": 109.0}}
+        self.assertEqual(top_deals._dates(rise), ("2026-12-01", ""))
+        # A drop that rebounds is over; a later drop counts again.
+        rebound = {"first_seen": "2026-11-20", "prices": {"2026-11-20": 120.0, "2026-12-01": 99.0,
+                                                          "2026-12-04": 120.0, "2026-12-07": 120.0}}
+        self.assertEqual(top_deals._dates(rebound), ("2026-11-20", ""))
+        again = dict(rebound, prices=dict(rebound["prices"], **{"2026-12-08": 95.0}))
+        self.assertEqual(top_deals._dates(again), ("2026-11-20", "2026-12-08"))
+        # A rise then a drop below the start: the drop's day.
+        dip = {"first_seen": "2026-12-01", "prices": {"2026-12-01": 99.0, "2026-12-03": 109.0, "2026-12-06": 89.0}}
+        self.assertEqual(top_deals._dates(dip), ("2026-12-01", "2026-12-06"))
         with tempfile.TemporaryDirectory() as root:
             os.makedirs(os.path.join(root, sports.SKI.data_dir))
             boot = item("Lange LX 95 Ski Boots", 109.24, 479.95)
