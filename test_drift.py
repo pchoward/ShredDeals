@@ -74,6 +74,22 @@ class DriftChecks(unittest.TestCase):
         found = drift.fill_drops(drift.fill_rates({"evo_Skis": blank}), past)
         self.assertEqual([(f["field"], f["share"]) for f in found], [("waist", 0)])
 
+    def test_fill_history_restarts_after_an_accepted_drop(self):
+        # Source BMX's sale ended (accepted 2026-12-04): the forks with an
+        # offset left, and the old median flagged it every night.
+        forks = [{"name": f"Fork {i}", "technical_specs": {"fork_offset": ["28 mm"]}} for i in range(20)]
+        frames = [{"name": f"Frame {i}", "technical_specs": {}} for i in range(20)]
+        before = drift.fill_rates({"Source BMX US_Frames & Forks": forks})
+        after = drift.fill_rates({"Source BMX US_Frames & Forks": frames})
+        past = [("2026-12-01", before), ("2026-12-02", before), ("2026-12-03", before),
+                ("2026-12-04", after), ("2026-12-05", after)]
+        accepted = {"Source BMX US_Wheels": "2026-12-04"}  # any key of that store
+        self.assertEqual(drift.fill_drops(after, past, accepted), [])
+        # Without the accept it's still flagged, and a store's own later break still shows.
+        self.assertEqual(len(drift.fill_drops(after, past, {})), 1)
+        later = past + [("2026-12-06", before)] * 3
+        self.assertEqual(len(drift.fill_drops(after, later[-3:], accepted)), 1)
+
     def test_stale(self):
         self.assertEqual(drift.stale({"runs": [run(dates(1)[0], {})]}, DAY), [])
         old = (DAY - datetime.timedelta(days=3)).isoformat()

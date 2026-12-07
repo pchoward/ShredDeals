@@ -263,12 +263,23 @@ def new_unclassified(missing, seen):
     return found
 
 
-def fill_drops(rates, past):
+def fill_drops(rates, past, accepted=None):
     """Fields whose share of a store/part's listings fell below half its
-    recent median."""
+    recent median. ``past`` holds each day's fill rates, oldest first, as
+    dicts or (date, dict) pairs. ``accepted`` ({key: date}, default
+    health.ACCEPTED_DROPS): after a confirmed drop at a store only days from
+    then on count, as for volume. Source BMX's ended Black Friday sale left 4
+    forks among 20 frames and forks, none naming an offset, and the old
+    median flagged it every night (store monitor, 2026-12-06)."""
+    if accepted is None:
+        import health
+        accepted = health.ACCEPTED_DROPS
+    dated = [day if isinstance(day, tuple) else ("", day) for day in past]
     found = []
     for key, today in sorted(rates.items()):
-        samples = [day.get(key) for day in past if day.get(key)]
+        store = _store_of(key)
+        since = max((date for k, date in accepted.items() if _store_of(k) == store), default="")
+        samples = [day.get(key) for date, day in dated if day.get(key) and (not since or not date or date >= since)]
         if len(samples) < FILL_MIN_SAMPLES:
             continue
         fields = {f for sample in samples for f in sample["fields"]}
@@ -304,7 +315,7 @@ def check(folder, today, sport_id=""):
     feed = _read(folder / "feed_summary.json", {})
     history = _read(folder / HISTORY, {})
     days = history.get("days") or {}
-    past = [days[d]["fill"] for d in sorted(days) if d < today.isoformat() and days[d].get("fill")][-RECENT_RUNS:]
+    past = [(d, days[d]["fill"]) for d in sorted(days) if d < today.isoformat() and days[d].get("fill")][-RECENT_RUNS:]
     seen = history.get("unmapped_seen") or {}
 
     rates = fill_rates(current)
