@@ -290,5 +290,57 @@ assert.ok(built < 3000, "indexing " + built + " ms");
         self.assertEqual(code, 0, out)
 
 
+class InstantPreviewRankTests(unittest.TestCase):
+    def test_proportional_cross_sport_spread_ignores_idf_skew(self):
+        code, out = run(r"""
+const IP = require("./search/instant-preview.js");
+const make = (sport, n, relevance, scores) => ({
+  sport,
+  matches: Array.from({ length: n }, (_, i) => ({
+    sport,
+    relevance,
+    preferred: false,
+    row: { id: sport + "-" + i, name: sport + " item " + i, score: String(scores ? scores[i] : 75 - (i % 5)) }
+  }))
+});
+const countBy = items => items.reduce((acc, item) => ((acc[item.sport] = (acc[item.sport] || 0) + 1), acc), {});
+
+// 1. All 5 sports match, with tiny Skate having 25x higher raw IDF than Ski/MTB:
+//    every matching sport gets 1 of the 5 slots and Ski/MTB lead ahead of Skate.
+const helmet = IP.rank([
+  make("skate", 25, 25),
+  make("ski", 309, 1),
+  make("snowboard", 24, 1),
+  make("mtb", 290, 1),
+  make("bmx", 76, 1)
+]);
+assert.equal(helmet.length, 25 + 309 + 24 + 290 + 76);
+assert.deepEqual(countBy(helmet.slice(0, 5)), { ski: 1, mtb: 1, bmx: 1, skate: 1, snowboard: 1 });
+assert.deepEqual(helmet.slice(0, 2).map(x => x.sport), ["ski", "mtb"]);
+
+// 2. Four matching sports (265 / 43 / 41 / 4): Ski gets 2, others get 1 each even when MTB has higher raw IDF.
+const goggles = IP.rank([
+  make("ski", 265, 1),
+  make("snowboard", 43, 1),
+  make("mtb", 41, 50),
+  make("bmx", 4, 1)
+]);
+assert.deepEqual(countBy(goggles.slice(0, 5)), { ski: 2, snowboard: 1, mtb: 1, bmx: 1 });
+
+// 3. Two matching sports (149 / 3): Skate gets 4, MTB still gets at least 1.
+const shoes = IP.rank([make("skate", 149, 1), make("mtb", 3, 35)]);
+assert.deepEqual(countBy(shoes.slice(0, 5)), { skate: 4, mtb: 1 });
+
+// 4. Three matching sports (175 / 172 / 54): 2 MTB, 2 BMX, 1 Skate.
+const pads = IP.rank([make("skate", 54, 40), make("mtb", 175, 1), make("bmx", 172, 33)]);
+assert.deepEqual(countBy(pads.slice(0, 5)), { mtb: 2, bmx: 2, skate: 1 });
+
+// 5. Equal counts (3 vs 3): tie breaks to higher-scored sport (MTB 3, Skate 2), ordered by score.
+const tied = IP.rank([make("skate", 3, 10, [10, 70, 50]), make("mtb", 3, 10, [100, 90, 60])]);
+assert.deepEqual(tied.slice(0, 5).map(x => Number(x.row.score)), [100, 90, 70, 60, 50]);
+""")
+        self.assertEqual(code, 0, out)
+
+
 if __name__ == "__main__":
     unittest.main()

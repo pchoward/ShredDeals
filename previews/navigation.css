@@ -282,8 +282,35 @@ main { flex:1; min-height:0; overflow:auto; }
  #topDealGrid { grid-template-columns:repeat(2,minmax(0,1fr)); }
 }
 
-#topSearchMatches { font-size: 0.875rem; }
-#topSearchMatches a { white-space: nowrap; }
+#topSearchMatches {
+ margin: 0 0 12px; padding: 10px 12px; border: 1px solid #c6d6e8; border-radius: 6px;
+ background: #f5f8fc; color: #1e344c; font-size: 0.875rem; box-sizing: border-box;
+}
+#topSearchMatches[hidden] { display: none; }
+.top-search-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; }
+.top-search-summary { font-weight: 650; }
+.top-search-clear {
+ min-height: 32px; padding: 4px 10px; border: 1px solid #b6c8dc; border-radius: 4px;
+ background: #fff; color: #1e3a5f; font-size: 12px; font-weight: 600; cursor: pointer;
+}
+.top-search-clear:hover { background: #e7eff9; border-color: #6788ad; }
+.top-search-links { display: flex; flex-wrap: wrap; gap: 6px 8px; margin-top: 8px; }
+#topSearchMatches a.top-search-link {
+ display: inline-flex; align-items: center; min-height: 34px; padding: 4px 10px;
+ border: 1px solid rgba(36, 52, 71, 0.16); border-radius: 4px; background: #fff;
+ color: #1e3a5f; font-size: 13px; font-weight: 650; text-decoration: none; white-space: nowrap;
+}
+#topSearchMatches a.top-search-link[data-sport=skate] { background: #fce8de; color: #873619; border-color: #eab9a3; }
+#topSearchMatches a.top-search-link[data-sport=ski] { background: #e1effc; color: #245375; border-color: #b5d4f2; }
+#topSearchMatches a.top-search-link[data-sport=snowboard] { background: #eee8fa; color: #553a80; border-color: #cfc0ee; }
+#topSearchMatches a.top-search-link[data-sport=mtb] { background: #deefe5; color: #245d3c; border-color: #b1d9c2; }
+#topSearchMatches a.top-search-link[data-sport=bmx] { background: #f8eed8; color: #745015; border-color: #e2cca0; }
+#topSearchMatches a.top-search-link:hover { text-decoration: underline; }
+@media (max-width:640px) {
+ #topSearchMatches { padding: 8px 10px; }
+ .top-search-clear { min-height: 40px; }
+ #topSearchMatches a.top-search-link { min-height: 40px; }
+}
 
 .shell-suggestions.has-search-preview { max-height: min(26rem, 65dvh); }
 .shell-suggestions .search-preview-result {
