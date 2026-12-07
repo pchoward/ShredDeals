@@ -27,6 +27,10 @@ permissions:
   contents: read
   pages: write
   id-token: write
+  # deploy-pages looks up this run's uploaded site; without read access to
+  # the run's artifacts it failed with "Fetching artifact metadata failed"
+  # (2026-12-07, two of five runs).
+  actions: read
 
 # One deploy at a time; a queued one waits rather than cancelling a live one.
 concurrency:
