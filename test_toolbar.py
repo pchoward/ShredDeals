@@ -37,8 +37,8 @@ class ToolbarBaselineTests(unittest.TestCase):
         self.assertIn(">Since last update<", tool)
         self.assertIn('data-baseline="previous-scrape"', tool)
         # % off is the default and first; the old default has a plain name.
-        self.assertIn('<select id="sortSelect"><option value="discount" selected>% off</option>', tool)
-        self.assertIn('<option value="rank">Today\'s drops &amp; new first</option>', tool)
+        self.assertIn('<select id="sortSelect"><option value="discount" selected>Biggest % off</option>', tool)
+        self.assertIn('<option value="rank">New &amp; price drops first</option>', tool)
         self.assertNotIn("biggest drop", tool)
         self.assertNotIn("baselineSelect", html)
         self.assertNotIn("Since your last visit", html)

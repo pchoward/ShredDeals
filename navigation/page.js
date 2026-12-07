@@ -600,6 +600,7 @@ function populateDealDataset(ds, id, item) {
     ds.discount = item.discount != null ? String(item.discount) : "";
     ds.days = String(item.days || 0);
     ds.daysat = String(item.daysat || 0);
+    if (item.first) ds.first = item.first;
     ds.score = item.score != null ? String(item.score) : "0";
     ds.rank = item.rank != null ? String(item.rank) : "0";
     if (item.stageKey) ds.stage = item.stageKey;
@@ -3333,6 +3334,34 @@ function compareSort(a, b, key, direction) {
     if (aSold !== bSold) return aSold ? 1 : -1;
     if (key === "relevance") return (searchScore(b) - searchScore(a)) || compareSort(a, b, "discount", "desc");
     if (key === "rank") return (parseFloat(a.dataset.rank) || 0) - (parseFloat(b.dataset.rank) || 0);
+    if (key === "newest") {
+        const af = a.dataset.first || "";
+        const bf = b.dataset.first || "";
+        if (af && bf) {
+            if (af !== bf) return af > bf ? -1 : 1;
+        } else if (af !== bf) {
+            return af ? -1 : 1;
+        }
+        const ad = parseFloat(a.dataset.days);
+        const bd = parseFloat(b.dataset.days);
+        if (Number.isFinite(ad) && Number.isFinite(bd) && ad !== bd) return ad - bd;
+        return 0;
+    }
+    if (key === "savings") {
+        const savingsOf = row => {
+            const orig = parseFloat(row.dataset.original);
+            const price = parseFloat(row.dataset.price);
+            return Number.isFinite(orig) && Number.isFinite(price) && orig > price ? orig - price : NaN;
+        };
+        const as = savingsOf(a);
+        const bs = savingsOf(b);
+        const aMiss = !Number.isFinite(as);
+        const bMiss = !Number.isFinite(bs);
+        if (aMiss && bMiss) return 0;
+        if (aMiss) return 1;
+        if (bMiss) return -1;
+        return direction === "asc" ? as - bs : bs - as;
+    }
     const av = a.dataset[key];
     const bv = b.dataset[key];
     const aMissing = av === undefined || av === "";
@@ -3658,18 +3687,24 @@ function mirrorSort(key, direction) {
     let value = "";
     if (key === "price" && direction === "desc") value = "price-desc";
     else if (key === "price" && direction === "asc") value = "price";
-    else if (select.querySelector('option[value="' + key + '"]')) value = key;
+    else if (select.querySelector && select.querySelector('option[value="' + key + '"]')) value = key;
+    if (value === "relevance" && select.querySelector) {
+        const rel = select.querySelector('option[value="relevance"]');
+        if (rel) rel.hidden = false;
+    }
     if (value) select.value = value;
 }
 
-function applySortChoice() {
+function applySortChoice(overrideValue) {
     const choice = document.getElementById("sortSelect");
-    if (!choice) return;
-    const value = choice.value;
+    const value = overrideValue || (choice ? choice.value : "");
+    if (!value) return;
     if (value === "rank") sortBy("rank", "asc");
     else if (value === "score") sortBy("score", "desc");
+    else if (value === "newest") sortBy("newest", "desc");
     else if (value === "price") sortBy("price", "asc");
     else if (value === "price-desc") sortBy("price", "desc");
+    else if (value === "savings") sortBy("savings", "desc");
     else if (value === "original") sortBy("original", "asc");
     else if (value === "discount") sortBy("discount", "desc");
     else if (value === "size") sortBy("size", "asc");
@@ -3689,6 +3724,8 @@ function syncSearchSort() {
     const input = document.getElementById("searchInput");
     if (!select || !input) return;
     const typed = !!input.value.trim();
+    const relOpt = select.querySelector ? select.querySelector('option[value="relevance"]') : null;
+    if (relOpt) relOpt.hidden = !typed;
     if (typed && select.value === DEFAULT_SORT && !relevanceAuto) {
         select.value = "relevance";
         relevanceAuto = true;
@@ -4187,7 +4224,7 @@ function decodeQuery(query) {
         else if (key === "length" && value && value !== "all") stateOut.length = normalizeLengthParam(value);
         else if (key === "wheelbase" && value && value !== "all") stateOut.wheelbase = normalizeWheelbaseParam(value);
         else if (key === "color" && value && value !== "all") stateOut.colors = normalizeColorParam(value);
-        else if (key === "sort" && ["rank", "score", "price", "price-desc", "original", "discount", "size", "store", "brand", "days", "daysat", "relevance"].indexOf(value) >= 0) {
+        else if (key === "sort" && ["rank", "score", "newest", "price", "price-desc", "savings", "original", "discount", "size", "store", "brand", "days", "daysat", "relevance"].indexOf(value) >= 0) {
             stateOut.sort = value;
         } else if (key === "change" && ["new", "drop", "lowest", "removed"].indexOf(value) >= 0) {
             stateOut.change = value;
@@ -4325,7 +4362,7 @@ function captureState() {
         length: state.length,
         wheelbase: state.wheelbase,
         colors: (state.colors || []).slice(),
-        sort: sort ? sort.value : DEFAULT_SORT,
+        sort: state.sortKey ? (state.sortKey === "price" && state.sortDir === "desc" ? "price-desc" : state.sortKey) : (sort ? sort.value : DEFAULT_SORT),
         change: state.change,
         watching: state.watching,
         low: state.cardLow,
@@ -4549,7 +4586,7 @@ function restoreFromUrl() {
 
 function applySnapshot(snapshot) {
     writeControls(snapshot);
-    applySortChoice();
+    applySortChoice(snapshot.sort || DEFAULT_SORT);
     applyFilters();
 }
 
@@ -5068,6 +5105,16 @@ function buildDealCard(id, item, row) {
             : '<span class="avg-price" data-symbol="' + sym + '" hidden></span>';
         const found = monthDayLabel(item.first || item.sparkEnd || "");
         const meta = found ? "Found " + found + " · " + store : store;
+        let changeTag = "";
+        if (item.drop && item.dropAmt > 0) {
+            const amtNum = Number(item.dropAmt);
+            const amt = Math.abs(amtNum - Math.round(amtNum)) < 0.005 ? String(Math.round(amtNum)) : amtNum.toFixed(2);
+            changeTag = '<span class="pill pill-drop card-change">\u2212' + sym + escHtml(amt) + " drop</span>";
+        } else if (item.added && item.fresh) {
+            changeTag = '<span class="pill pill-new card-change">New</span>';
+        } else if (item.added) {
+            changeTag = '<span class="pill pill-back card-change">Back in stock</span>';
+        }
         const truckHtml = Array.isArray(item.truckLabels) && item.truckLabels.length
             ? '<p class="truck-fit-label">' + escHtml(item.truckLabels.join("; ")) + "</p>"
             : "";
@@ -5084,7 +5131,7 @@ function buildDealCard(id, item, row) {
             '<p class="card-offer">' + offHtml + soldPill + "</p></div>" +
             '<p class="card-prices">' + wasHtml + '<span class="now-price">Now ' + escHtml(moneyFmt(item.price, item.currency)) + "</span></p>" +
             '<p class="card-average">' + avgHtml + "</p></div>" +
-            '<p class="card-meta">' + escHtml(meta) + "</p>";
+            '<p class="card-meta">' + changeTag + "<span>" + escHtml(meta) + "</span></p>";
     }
     if (row && row.dataset) {
         Object.keys(row.dataset).forEach(k => { card.dataset[k] = row.dataset[k]; });

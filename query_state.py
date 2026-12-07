@@ -161,8 +161,10 @@ DEFAULT_SORT = "discount"
 SORTS = (
     "rank",
     "score",
+    "newest",
     "price",
     "price-desc",
+    "savings",
     "original",
     "discount",
     "size",
