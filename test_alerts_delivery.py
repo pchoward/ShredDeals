@@ -381,6 +381,39 @@ class KindsTests(Base):
         again = self.run_day(worker, catalog, previous, DAY)
         self.assertEqual(again["results"], {"duplicate": 3})
 
+    def test_other_sports_run_watches_only_from_their_own_journal(self):
+        # Owner, 2026-12-07: alerts on every sport. Digests and searches name
+        # Skate's parts, so an MTB run must not send them a second time.
+        worker = FakeWorker([{"route_id": "route_a", "rules": [WATCH, DIGEST, RULE]}])
+        previous = {"Zumiez_Decks": [dict(ITEM, price_new="64.99")] + _filler("z", 5)}
+        catalog = {"Zumiez_Decks": [ITEM] + _filler("z", 5)}
+        summary = ad.deliver_subscriber_alerts(catalog, {}, (), previous=previous, day=DAY, env=self.env,
+                                               transport=worker, sport="mtb")
+        self.assertEqual((summary["sport"], summary["results"]), ("mtb", {"sent": 1}))
+        [[delivery]] = self.deliveries(worker)
+        self.assertNotIn("digest", delivery)
+        self.assertEqual([hit["reasons"] for hit in delivery["hits"]], [["Maximum price reached"]])
+        state_dir = Path(self.env["ALERTS_STATE_DIR"])
+        self.assertTrue((state_dir / "mtb" / f"{_hash('route_a')}.json").exists())
+        self.assertFalse((state_dir / f"{_hash('route_a')}.json").exists(), "Skate's journal is untouched")
+        bad = ad.deliver_subscriber_alerts(catalog, {}, (), previous=previous, day=DAY, env=self.env,
+                                           transport=worker, sport="../skate")
+        self.assertEqual(bad["status"], "error")
+
+    def test_every_store_in_the_data_can_be_watched(self):
+        import glob
+        from urllib.parse import urlsplit
+        root = Path(__file__).resolve().parent
+        files = [root / "previous_data.json"] + [Path(p) for p in glob.glob(str(root / "catalogs" / "*" / "previous_data.json"))]
+        files += [Path(p) for p in glob.glob(str(root / "catalogs" / "*" / "apparel" / "previous_data.json"))]
+        hosts = set()
+        for path in files:
+            for items in json.loads(path.read_text(encoding="utf-8")).values():
+                for item in items if isinstance(items, list) else []:
+                    if isinstance(item, dict) and item.get("url"):
+                        hosts.add(urlsplit(item["url"]).hostname)
+        self.assertEqual(sorted(hosts - set(ad.STORE_HOSTS) - {None}), [])
+
     def test_watch_hits_and_digest_share_one_email(self):
         worker = FakeWorker([{"route_id": "route_a", "rules": [WATCH, DIGEST]}])
         previous = {"Zumiez_Decks": [dict(ITEM, price_new="64.99")] + _filler("z", 5)}

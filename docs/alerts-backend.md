@@ -259,3 +259,11 @@ with these values, so any setting that differs from a default needs a
 repository variable `WORKER_<NAME>` (e.g. `WORKER_MODE=production`). Worker
 secrets (`HMAC_SECRET`, `TOKEN_PEPPER`, `RESEND_API_KEY`, ...) live on the
 Worker and a deploy keeps them.
+
+## Every sport (owner, 2026-12-07)
+
+Product watches work on every sport and on each sport's Apparel. The Skate scrape runs every rule kind, as before. The BMX/Ski/MTB, Snowboard and Apparel scrapes run **product watches only**, each from its own journal in `alerts_state/<sport>/` with its own Actions cache key (`alerts-sports-v1-…`, `alerts-snowboard-v1-…`, `alerts-apparel-v1-…`). Search rules and digests name Skate's parts, so running them there would send the same digest again.
+
+- `STORE_HOSTS` (Python and `worker/src/email.js`, kept equal by a test) lists every store the site carries, so a watch can name any listing.
+- The first run with delivery on needs `ALERTS_ALLOW_BOOTSTRAP=1` once for each new journal, as for Skate.
+- The Worker change (the host list) is live only after **"Alerts - Deploy Worker"** runs.

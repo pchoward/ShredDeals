@@ -81,15 +81,36 @@ _RULE_ID_RE = re.compile(r"r_[0-9a-f]{24}")
 _PARTS = {"Decks", "Wheels", "Trucks", "Bearings"}
 _CATALOG_PARTS = ("Decks", "Trucks", "Wheels", "Bearings", "Sneakers", "Accessories", "Completes", "Protection")
 # worker/src/email.js STORE_HOSTS: the only hosts a watch may name.
+# Every store the site lists, on every sport (owner, 2026-12-07: alerts on
+# every sport). Keep in step with worker/src/email.js; test_alerts_hosts.py
+# checks both lists match and cover every store in the data.
 STORE_HOSTS = frozenset({
-    "www.zumiez.com", "www.skatewarehouse.com", "shop.ccs.com", "www.tactics.com",
-    "tgmskateboards.com", "www.tgmskateboards.com",
-    "www.deathgearproducts.com", "deathgearproducts.com",
-    "kineticskateboarding.com", "www.kineticskateboarding.com",
-    "skateparkoftampa.com", "www.skateparkoftampa.com",
-    "exodusrideshop.com", "www.exodusrideshop.com",
-    "socalskateshop.com", "www.socalskateshop.com",
-    "www.skatedeluxe.com", "muirskate.com", "www.muirskate.com",
+    "187killerpads.com", "45nrth.com", "7idp.com", "7mesh.com", "albes.com", "alpinestars.com",
+    "aspenskiandboard.com", "bernunlimited.com", "bicyclewarehouse.com", "bikemart.com", "bikesonline.com",
+    "cambriabike.com", "christysports.com", "circuitbmx.com", "coloradocyclist.com", "dakine.com",
+    "deathgearproducts.com", "demonunited.com", "endurasport.com", "evo.com", "evocsports.us",
+    "exodusrideshop.com", "fanatikbike.com", "fasthouse.com", "g-form.com", "gearwest.com", "harobikes.com",
+    "kaliprotectives.com", "kineticskateboarding.com", "kinkbmx.com", "meserollshop.com", "mikesbikes.com",
+    "muirskate.com", "nhsskatedirect.com", "peterglenn.com", "powersbmx.com", "raceface.com", "shop.ccs.com",
+    "shredly.com", "skatedeluxe.com", "skateparkoftampa.com", "skatewarehouse.com", "skiessentials.com",
+    "skipro.com", "smithoptics.com", "socalskateshop.com", "sourceboards.com", "sparkysbrands.com", "tactics.com",
+    "tgmskateboards.com", "the-house.com", "thelostco.com", "theproskiandride.com", "triple8.com",
+    "troyleedesigns.com", "universalcycles.com", "us.sourcebmx.com", "utahskis.com", "willisskiandboard.com",
+    "worldwidecyclery.com", "www.187killerpads.com", "www.45nrth.com", "www.7idp.com", "www.7mesh.com",
+    "www.albes.com", "www.alpinestars.com", "www.aspenskiandboard.com", "www.bernunlimited.com",
+    "www.bicyclewarehouse.com", "www.bikemart.com", "www.bikesonline.com", "www.cambriabike.com",
+    "www.christysports.com", "www.circuitbmx.com", "www.coloradocyclist.com", "www.dakine.com",
+    "www.deathgearproducts.com", "www.demonunited.com", "www.endurasport.com", "www.evo.com", "www.evocsports.us",
+    "www.exodusrideshop.com", "www.fanatikbike.com", "www.fasthouse.com", "www.g-form.com", "www.gearwest.com",
+    "www.harobikes.com", "www.kaliprotectives.com", "www.kineticskateboarding.com", "www.kinkbmx.com",
+    "www.meserollshop.com", "www.mikesbikes.com", "www.muirskate.com", "www.nhsskatedirect.com",
+    "www.peterglenn.com", "www.powersbmx.com", "www.raceface.com", "www.shredly.com", "www.skatedeluxe.com",
+    "www.skateparkoftampa.com", "www.skatewarehouse.com", "www.skiessentials.com", "www.skipro.com",
+    "www.smithoptics.com", "www.socalskateshop.com", "www.sourceboards.com", "www.sparkysbrands.com",
+    "www.tactics.com", "www.tgmskateboards.com", "www.the-house.com", "www.thelostco.com",
+    "www.theproskiandride.com", "www.triple8.com", "www.troyleedesigns.com", "www.universalcycles.com",
+    "www.utahskis.com", "www.willisskiandboard.com", "www.worldwidecyclery.com", "www.zeitbike.com",
+    "www.zumiez.com", "zeitbike.com", "zumiez.com",
 })
 _TEXT = {"brand": 60, "name": 80, "note": 80, "label": 120}
 _WIDTHS = ("width", "min_width", "max_width", "back_in_stock_width")
@@ -558,8 +579,14 @@ def _digest_section(route_id, rules, candidates, day):
 
 
 def deliver_subscriber_alerts(catalog, history, failed_keys=(), previous=None, stock_evidence=None,
-                              skip_urls=(), day=None, env=None, transport=None, now=None):
-    """Run one delivery pass. Never raises. Returns a summary of counts only."""
+                              skip_urls=(), day=None, env=None, transport=None, now=None, sport="skate"):
+    """Run one delivery pass. Never raises. Returns a summary of counts only.
+
+    ``sport``: the scrape's sport id (owner, 2026-12-07: alerts on every
+    sport). Skate runs every rule kind, as before. Other sports, and their
+    apparel sections, run product watches only, from a journal of their own
+    under ``<state dir>/<sport>/``: search rules and digests name Skate's
+    parts, so running them there would send Skate's digest again."""
     summary = {"status": "disabled", "routes": 0, "deliveries": 0, "results": {}}
     try:
         config = load_config(env)
@@ -569,14 +596,21 @@ def deliver_subscriber_alerts(catalog, history, failed_keys=(), previous=None, s
             logger.error("Subscriber alerts not configured (%s); delivery skipped", ", ".join(config.problems))
             summary["status"] = "misconfigured"
             return summary
-        return _deliver(config, catalog, history, failed_keys, previous, stock_evidence, skip_urls, day, transport, now, summary)
+        if sport and sport != "skate":
+            if not re.fullmatch(r"[a-z][a-z0-9-]{0,30}", str(sport)):
+                raise ValueError("bad sport id")
+            config.state_dir = config.state_dir / sport
+        summary["sport"] = sport or "skate"
+        return _deliver(config, catalog, history, failed_keys, previous, stock_evidence, skip_urls, day, transport, now,
+                        summary, watches_only=bool(sport and sport != "skate"))
     except Exception as exc:
         logger.error("Subscriber alerts failed (%s); delivery skipped", type(exc).__name__)
         summary["status"] = "error"
         return summary
 
 
-def _deliver(config, catalog, history, failed_keys, previous, stock_evidence, skip_urls, day, transport, now, summary):
+def _deliver(config, catalog, history, failed_keys, previous, stock_evidence, skip_urls, day, transport, now, summary,
+             watches_only=False):
     state_dir = config.state_dir
     if not (state_dir / MANIFEST).exists():
         if not config.allow_bootstrap:
@@ -594,6 +628,9 @@ def _deliver(config, catalog, history, failed_keys, previous, stock_evidence, sk
             logger.error("Subscriber alert routes unavailable (%s); delivery skipped", exc)
             summary["status"] = "api_unavailable"
             return summary
+        if watches_only:
+            routes = {route_id: [rule for rule in rules if rule.get("kind") == "watch"] for route_id, rules in routes.items()}
+            routes = {route_id: rules for route_id, rules in routes.items() if rules}
         summary["routes"] = len(routes)
 
         # A subscriber who left: forget their journal.

@@ -7,6 +7,7 @@ import os
 import shutil
 import subprocess
 import tempfile
+import re
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -138,16 +139,22 @@ class LiveSportsWorkflowTests(unittest.TestCase):
         skate = yaml.safe_load((ROOT / ".github/workflows/scrape.yml").read_text(encoding="utf-8"))
         self.assertEqual(skate["concurrency"]["group"], self.workflow["concurrency"]["group"])
         # Only the evening email step reads secrets, and only the SMTP ones
-        # Skate's email uses (sports_email.py, owner 2026-11-12).
+        # Skate's email uses (sports_email.py, owner 2026-11-12). The scrape
+        # step reads the alerts Worker's signing secret for subscriber product
+        # watches, off unless ALERTS_DELIVERY_ENABLED (owner, 2026-12-07).
         mail = {"SMTP_HOST", "SMTP_PORT", "SMTP_USER", "SMTP_PASSWORD", "EMAIL_FROM", "EMAIL_TO", "SMTP_SECURITY"}
+        alerts = {"ALERTS_HMAC_SECRET"}
         for step in self.workflow["jobs"]["scrape"]["steps"]:
             secret_env = {k for k, v in (step.get("env") or {}).items() if "secrets." in str(v)}
             if step.get("name") == "Email BMX, Ski and MTB deals":
                 self.assertEqual(secret_env, mail)
+            elif step.get("name") == "Scrape":
+                self.assertEqual(secret_env, alerts)
             else:
                 self.assertFalse(secret_env, step.get("name"))
-        self.assertEqual(self.text.count("${{ secrets."), len(mail))
-        self.assertNotIn("${{ vars.", self.text)
+        self.assertEqual(self.text.count("${{ secrets."), len(mail) + len(alerts))
+        variables = set(re.findall(r"\$\{\{ vars\.([A-Z_]+) \}\}", self.text)) | set(re.findall(r"vars\.([A-Z_]+) ==", self.text))
+        self.assertEqual(variables, {"ALERTS_DELIVERY_ENABLED", "ALERTS_ALLOW_BOOTSTRAP", "ALERTS_API_URL"})
         adds = [line.strip() for line in self.text.splitlines() if "git add" in line]
         self.assertEqual(adds, ["git add index.html navigation discover",
                                 'if [ -e "catalogs/$sport" ]; then git add -A -- "catalogs/$sport"; fi',
