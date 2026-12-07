@@ -3,7 +3,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from performance_metrics import SPORTS, compare, measure, size, size_comparisons, summarize
+from ci.performance_metrics import SPORTS, compare, measure, size, size_comparisons, summarize
 
 
 def observation(run_id, value, digest="same", browser="chromium"):
@@ -51,6 +51,17 @@ class PerformanceMetricsTests(unittest.TestCase):
         self.assertEqual(result["rolling"]["samples"], 2)
         self.assertEqual(result["same_catalog"]["samples"], 1)
         self.assertIsNone(result["reference"])
+
+    def test_filter_history_requires_the_same_target(self):
+        current = observation("now", 150)
+        current["browser"]["cases"][0]["filter_target"] = "Tactics"
+        same = observation("same", 100)
+        same["browser"]["cases"][0]["filter_target"] = "Tactics"
+        different = observation("different", 25)
+        different["browser"]["cases"][0]["filter_target"] = "CCS"
+        result, = compare(current, [same, different])
+        self.assertEqual(result["rolling"]["samples"], 1)
+        self.assertEqual(result["rolling"]["delta_pct"], 50)
 
     def test_payload_growth_can_be_distinguished_from_weight_per_product(self):
         old = observation("old", 100)
