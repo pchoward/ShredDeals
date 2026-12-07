@@ -2942,10 +2942,69 @@
 (function (root) {
     "use strict";
 
-    function rank(groups) {
-        const weight = item => item.relevance * (1 + (Number(item.row.score) || 0) / 200);
-        return groups.flatMap(group => group.matches).sort((a, b) =>
-            Number(b.preferred) - Number(a.preferred) || weight(b) - weight(a));
+    function rank(groups, limit = 5) {
+        const active = [];
+        for (const group of groups) {
+            if (!group.matches || !group.matches.length) continue;
+            const localWeight = item => (Number(item.relevance) || 0) * (1 + (Number(item.row.score) || 0) / 200);
+            const items = [...group.matches].sort((a, b) =>
+                Number(b.preferred) - Number(a.preferred) || localWeight(b) - localWeight(a));
+            const maxRel = items.reduce((max, item) => Math.max(max, Number(item.relevance) || 0), 0) || 1;
+            active.push({
+                sport: group.sport,
+                count: items.length,
+                quota: 0,
+                entries: items.map(item => ({
+                    item,
+                    sportCount: items.length,
+                    normWeight: ((Number(item.relevance) || 0) / maxRel) * (1 + (Number(item.row.score) || 0) / 200)
+                }))
+            });
+        }
+        if (!active.length) return [];
+
+        const compareEntry = (a, b) =>
+            Number(b.item.preferred) - Number(a.item.preferred) ||
+            b.normWeight - a.normWeight ||
+            b.sportCount - a.sportCount;
+
+        const total = active.reduce((sum, g) => sum + g.count, 0);
+        const slots = Math.min(limit, total);
+
+        if (active.length >= slots) {
+            const byPriority = [...active].sort((a, b) =>
+                b.count - a.count || compareEntry(a.entries[0], b.entries[0]));
+            for (let i = 0; i < slots; i++) byPriority[i].quota = 1;
+        } else {
+            for (const g of active) g.quota = 1;
+            let remaining = slots - active.length;
+            while (remaining > 0) {
+                let best = null;
+                let bestDeficit = -Infinity;
+                for (const g of active) {
+                    if (g.quota >= g.count) continue;
+                    const deficit = (slots * g.count) / total - g.quota;
+                    if (
+                        !best ||
+                        deficit > bestDeficit + 1e-9 ||
+                        (Math.abs(deficit - bestDeficit) <= 1e-9 && (
+                            g.count > best.count ||
+                            (g.count === best.count && compareEntry(g.entries[g.quota], best.entries[best.quota]) < 0)
+                        ))
+                    ) {
+                        best = g;
+                        bestDeficit = deficit;
+                    }
+                }
+                if (!best) break;
+                best.quota++;
+                remaining--;
+            }
+        }
+
+        const picked = active.flatMap(g => g.entries.slice(0, g.quota)).sort(compareEntry);
+        const rest = active.flatMap(g => g.entries.slice(g.quota)).sort(compareEntry);
+        return [...picked, ...rest].map(entry => entry.item);
     }
 
     function mount(win, { input, popup, search, urls, labels, activeSport, submit }) {

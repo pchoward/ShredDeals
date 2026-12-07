@@ -208,6 +208,88 @@ async function checkInstantPreview(browser, base, output) {
     } finally { await context.close(); }
 }
 
+async function checkTopDealsSearch(browser, base) {
+    const page = await browser.newPage({viewport:{width:390,height:844}});
+    const makeRows = (sport, n, namePrefix, part) => Array.from({length:n}, (_, i) => ({
+        id: `${sport}-${i}`, name: `${namePrefix} ${i}`, part, store: 'Fixture Shop',
+        discount: '50', price: String(40 + i), score: '75'
+    }));
+    // Ski & MTB match "helmet" via category alias (relevance=1); Skate matches via text (high IDF).
+    const indexes = {
+        ski: {aliases:{categories:{Helmets:['helmet','helmets']}}, rows:makeRows('ski', 12, 'Alpine Lid', 'Helmets')},
+        mtb: {aliases:{categories:{Helmets:['helmet','helmets']}}, rows:makeRows('mtb', 10, 'Trail Lid', 'Helmets')},
+        skate: {aliases:{}, rows:[
+            {id:'skate-0', name:'Classic Skate Helmet 0', part:'Protection', store:'Fixture Shop', discount:'50', price:'35', score:'75'},
+            {id:'skate-1', name:'Classic Skate Helmet 1', part:'Protection', store:'Fixture Shop', discount:'50', price:'36', score:'75'},
+            ...makeRows('deck', 20, 'Maple Deck', 'Decks')
+        ]}
+    };
+    const topDealsFeed = {
+        shown: 60,
+        deals: [
+            {sport:'ski', heading:'Helmets', name:'Alpine Lid 0', store:'Fixture Shop', url:'https://fixture.shop/ski/0', price:40, was:80, percent:50, all_time_low:true, price_drop:false, rank:90},
+            {sport:'mtb', heading:'Helmets', name:'Trail Lid 0', store:'Fixture Shop', url:'https://fixture.shop/mtb/0', price:40, was:80, percent:50, all_time_low:false, price_drop:true, rank:85},
+            {sport:'skate', heading:'Decks', name:'Maple Deck 0', store:'Fixture Shop', url:'https://fixture.shop/skate/deck', price:30, was:60, percent:50, all_time_low:false, price_drop:false, rank:80}
+        ]
+    };
+    await page.route('**/*', route => new URL(route.request().url()).origin === base ? route.continue() : route.abort());
+    await page.route('**/navigation/top-deals.json*', route => route.fulfill({json:topDealsFeed}));
+    await page.route('**/navigation/search-*.json*', route => {
+        const sport = new URL(route.request().url()).pathname.match(/search-(.+)\.json$/)[1];
+        return route.fulfill({json:indexes[sport] || {aliases:{},rows:[]}});
+    });
+    await page.route('**/navigation/cards-*.json*', route => {
+        const sport = new URL(route.request().url()).pathname.match(/cards-(.+)\.json$/)[1];
+        const rows = (indexes[sport] || {rows:[]}).rows;
+        return route.fulfill({json:Object.fromEntries(rows.map(r => [r.id, ['https://fixture.shop/' + sport + '/' + r.id, '']]))});
+    });
+    try {
+        await page.goto(base + '/?sport=top');
+        const header = page.locator('#shellSearch');
+        const popup = page.locator('#shellSuggestions');
+        const topCards = page.locator('#topDealGrid .top-deal-card');
+        const summary = page.locator('#topSearchMatches');
+        await page.waitForFunction(() => document.querySelectorAll('#topDealGrid .top-deal-card').length === 3);
+
+        // 1. Suggestions spread proportionally across Ski (2), MTB (2), Skate (1) despite Skate's higher IDF.
+        await header.fill('helmet');
+        await popup.locator('.search-preview-result').nth(4).waitFor();
+        const suggestionSports = await popup.locator('.search-preview-result .search-preview-sport').allTextContents();
+        const sportCounts = suggestionSports.reduce((acc, s) => ((acc[s] = (acc[s] || 0) + 1), acc), {});
+        assert.deepEqual(sportCounts, {Ski:2, MTB:2, Skate:1});
+
+        // 2. Clicking "See all 24 results" lists sport links largest-first and filters Top deals cards.
+        await popup.getByRole('option', {name:'See all 24 results'}).click();
+        await popup.waitFor({state:'hidden'});
+        await page.waitForURL(url => url.searchParams.get('sport') === 'top' && url.searchParams.get('q') === 'helmet');
+        await summary.waitFor({state:'visible'});
+        assert.deepEqual(await summary.locator('a.top-search-link').allTextContents(), ['12 in Ski', '10 in MTB', '2 in Skate']);
+        const firstHref = new URL(await summary.locator('a.top-search-link').first().getAttribute('href'));
+        assert.deepEqual(Object.fromEntries(firstHref.searchParams), {sport:'ski', q:'helmet'});
+        await page.waitForFunction(() => document.querySelectorAll('#topDealGrid .top-deal-card').length === 2);
+        assert.deepEqual(await topCards.locator('h3').allTextContents(), ['Alpine Lid 0', 'Trail Lid 0']);
+        assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+
+        // 3. Direct URL load with ?sport=top&q=helmet also filters Top deals and shows sport links.
+        await page.goto(base + '/?sport=top&q=helmet');
+        await summary.waitFor({state:'visible'});
+        await page.waitForFunction(() => document.querySelectorAll('#topDealGrid .top-deal-card').length === 2);
+
+        // 4. Clear search restores all Top deals and clears ?q.
+        await summary.getByRole('button', {name:'Clear search'}).click();
+        await summary.waitFor({state:'hidden'});
+        await page.waitForURL(url => url.searchParams.get('sport') === 'top' && !url.searchParams.has('q'));
+        await page.waitForFunction(() => document.querySelectorAll('#topDealGrid .top-deal-card').length === 3);
+
+        // 5. Zero-match query shows clear feedback and 0 cards.
+        await header.fill('zzzz-top-unmatched');
+        await header.press('Enter');
+        await summary.waitFor({state:'visible'});
+        assert.match(await summary.textContent(), /No matches for "zzzz-top-unmatched"/);
+        await page.waitForFunction(() => document.querySelectorAll('#topDealGrid .top-deal-card').length === 0);
+    } finally { await page.close(); }
+}
+
 async function main() {
     const [site, output] = process.argv.slice(2);
     fs.mkdirSync(output, {recursive:true});
@@ -218,6 +300,7 @@ async function main() {
         await checkSearchMisses(browser, base);
         await checkCrossSport(browser, base);
         await checkInstantPreview(browser, base, output);
+        await checkTopDealsSearch(browser, base);
         for (const width of [1440, 390]) {
             const page = await browser.newPage({viewport:{width,height:1000}});
             const errors = [];

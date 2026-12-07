@@ -104,7 +104,9 @@
             .map(sport => [sport.id, sport.label]));
         const selected = new Set(sports.keys());
         const money = new Intl.NumberFormat("en-US", { style:"currency", currency:"USD" });
+        const normKey = (name, store) => String(name || "").trim().toLowerCase() + "\0" + String(store || "").trim().toLowerCase();
         let mode = "all", feed, loading;
+        let searchQuery = "", searchKeys = null, searchTotal = 0, searchPending = false;
         function element(tag, className, content) {
             const node = doc.createElement(tag);
             node.className = className;
@@ -151,12 +153,24 @@
         }
         function paint() {
             if (!feed) return;
+            if (searchQuery && searchPending) {
+                grid.replaceChildren();
+                status.textContent = "Searching top deals…";
+                return;
+            }
             const deals = feed.deals.filter(deal => selected.has(deal.sport) && webURL(deal.url) &&
                 (mode === "all" || (mode === "hot" && (deal.all_time_low || deal.price_drop)) ||
-                 (mode === "low" && deal.all_time_low) || (mode === "drop" && deal.price_drop)))
+                 (mode === "low" && deal.all_time_low) || (mode === "drop" && deal.price_drop)) &&
+                (!searchQuery || Boolean(searchKeys?.get(deal.sport)?.has(normKey(deal.name, deal.store)))))
                 .slice(0, feed.shown);
             grid.replaceChildren(...deals.map(card));
-            status.textContent = deals.length ? deals.length + (deals.length === 1 ? " deal" : " deals") : "0 deals match these filters.";
+            if (searchQuery) {
+                if (deals.length) status.textContent = deals.length + (deals.length === 1 ? " top deal" : " top deals") + ' matching "' + searchQuery + '"';
+                else if (searchTotal > 0) status.textContent = 'No top deals match "' + searchQuery + '". Open a sport above for all ' + searchTotal + (searchTotal === 1 ? " result." : " results.");
+                else status.textContent = '0 deals match "' + searchQuery + '".';
+            } else {
+                status.textContent = deals.length ? deals.length + (deals.length === 1 ? " deal" : " deals") : "0 deals match these filters.";
+            }
         }
         for (const [id, name] of sports) {
             const label = element("label", "");
@@ -178,7 +192,7 @@
             for (const chip of modes.children) chip.setAttribute("aria-pressed", String(chip === button));
             paint();
         });
-        return active => {
+        function setActive(active) {
             panel.hidden = !active;
             if (!active || feed || loading) return;
             if (!config.topDealsURL) {
@@ -197,7 +211,15 @@
             }).catch(() => {
                 status.textContent = "Top deals couldn’t load. Open this tab again to retry.";
             }).finally(() => { loading = null; });
-        };
+        }
+        function setSearch(query, matchedKeys, totalMatches = 0, pending = false) {
+            searchQuery = query || "";
+            searchKeys = matchedKeys || null;
+            searchTotal = totalMatches || 0;
+            searchPending = Boolean(pending);
+            paint();
+        }
+        return { setActive, setSearch, normKey };
     }
 
     function mount(win, config) {
@@ -208,7 +230,7 @@
         }
         const doc = win.document;
         const sportTabs = doc.getElementById("sportTabs");
-        const showTopDeals = mountTopDeals(win, config);
+        const topDeals = mountTopDeals(win, config);
         const crossSport = win.ShredCrossSport && config.searchIndexes ?
             win.ShredCrossSport.create(win.fetch.bind(win), config.searchIndexes, win.SkateSearch) : null;
         const searchLabels = Object.fromEntries(config.sports.map(sport => [sport.id, sport.label]));
@@ -393,17 +415,86 @@
             shellSearch.disabled = !(hasCatalog(current.sport) || (crossSport && current.sport.id === "top")) || frame.hasAttribute("data-loading");
         }
         const topMatches = doc.getElementById("topSearchMatches");
-        let topTimer;
+        let topTimer, topSearchSeq = 0;
         function onTop() { return state(win.location.href, config).sport.id === "top"; }
+        function clearTopSearch() {
+            shellSearch.value = "";
+            instantPreview?.close();
+            const url = new URL(win.location.href);
+            if (url.searchParams.has("q")) {
+                url.searchParams.delete("q");
+                win.history.pushState(win.history.state, "", url);
+            }
+            searchTop(0);
+            shellSearch.focus({ preventScroll: true });
+        }
+        function paintTopMatches(groups, query) {
+            const found = groups
+                .filter(group => group.matches.length)
+                .sort((a, b) => b.matches.length - a.matches.length);
+            const total = found.reduce((sum, group) => sum + group.matches.length, 0);
+            topMatches.replaceChildren();
+            topMatches.classList.toggle("search-other-empty", total === 0);
+            const head = doc.createElement("div");
+            head.className = "top-search-head";
+            const summary = doc.createElement("span");
+            summary.className = "top-search-summary";
+            summary.textContent = total ?
+                total + (total === 1 ? " result" : " results") + ' for "' + query + '" across all sports' :
+                'No matches for "' + query + '" in any sport';
+            const clear = doc.createElement("button");
+            clear.type = "button";
+            clear.className = "top-search-clear";
+            clear.textContent = "Clear search";
+            clear.addEventListener("click", clearTopSearch);
+            head.append(summary, clear);
+            topMatches.append(head);
+            if (found.length) {
+                const links = doc.createElement("div");
+                links.className = "top-search-links";
+                for (const { sport, matches } of found) {
+                    const link = doc.createElement("a");
+                    link.className = "top-search-link";
+                    link.dataset.sport = sport;
+                    const url = new URL(win.location.href);
+                    url.search = new URLSearchParams({ sport, q: query });
+                    url.hash = "";
+                    link.href = url.href;
+                    link.target = "_top";
+                    link.textContent = matches.length + " in " + searchLabels[sport];
+                    links.append(link);
+                }
+                topMatches.append(links);
+            }
+            topMatches.hidden = false;
+        }
         function searchTop(delay) {
             win.clearTimeout(topTimer);
-            topMatches.hidden = true;
+            const seq = ++topSearchSeq;
             const query = shellSearch.value.trim();
-            if (!crossSport || !onTop() || !query) return;
+            if (!crossSport || !onTop() || !query) {
+                topMatches.hidden = true;
+                topMatches.replaceChildren();
+                topDeals.setSearch("", null, 0, false);
+                return;
+            }
+            if (delay === 0) topDeals.setSearch(query, null, 0, true);
             topTimer = win.setTimeout(async () => {
                 const groups = await crossSport.matches(query);
-                if (onTop() && shellSearch.value.trim() === query)
-                    paintSearchCounts(topMatches, groups, query, "top", 0);
+                if (seq !== topSearchSeq || !onTop() || shellSearch.value.trim() !== query) return;
+                const matchedKeys = new Map();
+                let total = 0;
+                for (const group of groups) {
+                    total += group.matches.length;
+                    if (group.matches.length) {
+                        matchedKeys.set(
+                            group.sport,
+                            new Set(group.matches.map(item => topDeals.normKey(item.row.name, item.row.store)))
+                        );
+                    }
+                }
+                topDeals.setSearch(query, matchedKeys, total, false);
+                paintTopMatches(groups, query);
             }, delay);
         }
         function submitTopSearch() {
@@ -415,7 +506,19 @@
             searchTop(0);
         }
         function sendSearch() {
-            if (onTop()) { searchTop(250); return; }
+            if (onTop()) {
+                if (!shellSearch.value.trim()) {
+                    const url = new URL(win.location.href);
+                    if (url.searchParams.has("q")) {
+                        url.searchParams.delete("q");
+                        win.history.replaceState(win.history.state, "", url);
+                    }
+                    searchTop(0);
+                    return;
+                }
+                searchTop(250);
+                return;
+            }
             if (frame.hidden || !frame.contentWindow) return;
             frame.contentWindow.postMessage({ type:"shreddeals:search-query", query:shellSearch.value }, win.location.origin);
         }
@@ -821,7 +924,7 @@
             doc.getElementById("sportPanel").setAttribute("aria-labelledby", "sport-" + current.sport.id);
             if (!config.production) doc.title = config.brand.name + " · " + current.sport.label + " preview";
             const top = current.sport.id === 'top';
-            showTopDeals(top);
+            topDeals.setActive(top);
             searchTop(0);
             const skate = hasCatalog(current.sport);
             if (viewport) viewport.hidden = !skate;
