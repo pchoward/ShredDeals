@@ -893,6 +893,45 @@ def brand_renames(records):
     return dict(sorted(found.items()))
 
 
+_WHO = re.compile(r"\b(?:women'?s?|womens|men'?s?|mens|youth|kids?|junior|jr|boys?|girls?)\b", re.I)
+
+
+def _who(name):
+    return {word.casefold().rstrip("s'").replace("jr", "junior") for word in _WHO.findall(str(name or ""))}
+
+
+def _store_compare(record, members):
+    """The "Lowest of N stores" pill's data (docs/next-level-plan.md track 5):
+    {"n": stores, "low": 1 when this listing is the cheapest, "gap": dollars
+    to the next-cheapest store when lowest, else above the cheapest}. Only
+    for a clean match: every store once, at least two stores, USD prices,
+    and no listing naming another gender or age (a loose group can join
+    7iDP elbow and knee pads, or men's and women's boots). None otherwise."""
+    if len(members) < 2:
+        return None
+    stores = [member["store"] for member in members]
+    if len(set(stores)) != len(stores):
+        return None
+    who = _who(record.get("name"))
+    prices = []
+    for member in members:
+        amount = _price(member["item"].get("price_new"))
+        if amount is None or str(member["item"].get("currency") or "USD").upper() != "USD":
+            return None
+        if _who(member.get("name")) != who:
+            return None
+        prices.append(amount)
+    own = _price(record["item"].get("price_new"))
+    if own is None:
+        return None
+    cheapest = min(prices)
+    others = sorted(prices)
+    others.remove(own) if own in others else None
+    low = abs(own - cheapest) < 0.005
+    gap = (min(others) - own) if low and others else (own - cheapest)
+    return {"n": len(stores), "low": 1 if low else 0, "gap": round(max(gap, 0.0), 2)}
+
+
 _PROTECTION_BRANDS = Path(__file__).resolve().parent / "sports" / "protection_brands.json"
 
 
@@ -2199,6 +2238,9 @@ def render_page(data, changes, price_history=None, failed_keys=None, generated_a
             )
         if len(offers) > 1 or offers[0]["availability"] != "On sale" or offers[0]["currency"] != "USD":
             catalog_json[record["id"]]["offers"] = offers
+        compare = _store_compare(record, members)
+        if compare:
+            catalog_json[record["id"]]["cmp"] = compare
         gallery = product_image_urls(record["item"], record["image"])
         hist_entry = {
             "series": record["chain"],
