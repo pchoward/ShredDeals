@@ -2503,7 +2503,7 @@ def render_page(data, changes, price_history=None, failed_keys=None, generated_a
         )
     sort_select = (
         '<label class="field sort-field"><span>Sort</span><select id="sortSelect">'
-        '<option value="discount" selected>Biggest % off</option>'
+        '<option value="discount" selected>% off</option>'
         '<option value="rank">New &amp; price drops first</option>'
         '<option value="score">Deal score</option>'
         '<option value="newest">Newest deals</option>'

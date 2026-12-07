@@ -1255,7 +1255,7 @@ if (showMore.hidden !== true) throw new Error("button should hide when all rows 
 
         opts = [(opt["value"], opt.get_text(strip=True), opt.has_attr("hidden")) for opt in soup.select("#sortSelect option")]
         self.assertEqual(opts, [
-            ("discount", "Biggest % off", False),
+            ("discount", "% off", False),
             ("rank", "New & price drops first", False),
             ("score", "Deal score", False),
             ("newest", "Newest deals", False),
