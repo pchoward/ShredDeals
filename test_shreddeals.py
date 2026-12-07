@@ -84,7 +84,12 @@ assert.deepEqual(N.baseCategoryCounts([{part:'Protection'},{dataset:{part:'Seats
             old=BeautifulSoup((SOURCE/'sale_items_chart.html').read_text(),'html.parser')
             new=BeautifulSoup((root/'skate/sale_items_chart.html').read_text(),'html.parser')
             self.assertEqual([x.string for x in old.select('style')],[x.string for x in new.select('style')])
-            self.assertEqual([x.string for x in old.select('script:not([src])')], [x.string for x in new.select('script:not([src])')])
+            # The preview sits one folder down (skate/), so build() points the
+            # shared navigation/ assets one level up, also where an inline
+            # loader names them (#458, 2026-12-07). Otherwise the inline
+            # application is untouched.
+            moved=[(x.string or '').replace('="../navigation/','="navigation/') for x in new.select('script:not([src])')]
+            self.assertEqual([x.string or '' for x in old.select('script:not([src])')], moved)
             self.assertEqual(len(old.find_all(class_='deal-card')),len(new.find_all(class_='deal-card')))
             self.assertEqual([x.get('href') for x in old.select('a[target="_blank"]')], [x.get('href') for x in new.select('a[target="_blank"]')])
             self.assertEqual((root/'skate/history.json').read_bytes(),(SOURCE/'history.json').read_bytes())
