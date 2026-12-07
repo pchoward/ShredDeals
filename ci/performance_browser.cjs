@@ -77,7 +77,8 @@ async function trial(browser, base, sport, width, catalogs, sample) {
             sample.retailer = value;
             await timed('filter_ms', async () => {
                 await store.click();
-                await page.waitForFunction(store => new URL(location.href).searchParams.get('store')?.includes(store), value);
+                await frame.waitForFunction(store => [...document.querySelectorAll('#storeFilters [aria-pressed="true"]')]
+                    .some(button => button.dataset.store === store), value);
             });
             const select = frame.locator('#sortSelect');
             const sort = await select.locator('option').filter({hasText: 'Sale price, low to high'}).getAttribute('value');
