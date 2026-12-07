@@ -221,7 +221,9 @@ function section(title, rows) {
  * One email per delivery: the person's own alerts first, then the general
  * digest (if they have one and it is due). Either part may be empty.
  */
-export function digestEmail(hits, links, digest = null) {
+const SPORT_LABELS = { skate: "Skate", ski: "Ski", snowboard: "Snowboard", mtb: "MTB", bmx: "BMX" };
+
+export function digestEmail(hits, links, digest = null, weekly = null) {
   const parts = [];
   if (hits.length) {
     const rows = hits.map((hit) => {
@@ -243,16 +245,37 @@ export function digestEmail(hits, links, digest = null) {
     }
     parts.push(done);
   }
+  if (weekly) {
+    // Grouped by sport, in the order the deals are ranked.
+    const order = [...new Set(weekly.items.map((entry) => entry.sport))];
+    for (const sport of order) {
+      const rows = weekly.items
+        .filter((entry) => entry.sport === sport)
+        .map((entry) => itemRow(entry.item, `${entry.percent}% off · ${entry.item.part}`, ` (was ${money(entry.item.price_old)})`));
+      parts.push(section(`${SPORT_LABELS[sport]}: this week's top deals`, rows));
+    }
+    const more = weekly.total - weekly.items.length;
+    const tail = parts[parts.length - 1];
+    // The homepage's Top deals tab (the site's own origin, PUBLIC_ORIGIN).
+    const topDeals = links.home ? `${links.home}/?sport=top` : links.site;
+    tail.text.push(`${more > 0 ? `${more} more top deals` : "All top deals"}: ${topDeals}`, "");
+    tail.html += `<p><a href="${escapeHtml(topDeals)}">${more > 0 ? `See ${more} more top deals` : "See all top deals"} on ShredDeals</a></p>`;
+  }
   const plural = (count, word) => `${count} ${word}${count === 1 ? "" : "s"}`;
   let subject;
-  if (hits.length && digest) subject = `ShredDeals: ${plural(hits.length, "alert")} and ${plural(digest.total, "deal")} today`;
+  if (weekly && !hits.length && !digest) subject = `ShredDeals weekly: ${weekly.items.length} top deals`;
+  else if (weekly) subject = `ShredDeals: ${plural(hits.length + (digest ? digest.total : 0), "deal")} and this week's top deals`;
+  else if (hits.length && digest) subject = `ShredDeals: ${plural(hits.length, "alert")} and ${plural(digest.total, "deal")} today`;
   else if (digest) subject = `ShredDeals daily deals: ${digest.total} today`;
   else subject = hits.length === 1 ? `ShredDeals alert: ${hits[0].item.name}`.slice(0, 120) : `ShredDeals alerts: ${hits.length} matches`;
   const end = footer(links);
   return {
     subject,
     text: `${parts.map((part) => part.text.join("\n")).join("\n")}${end.text}`,
-    html: wrap(hits.length ? "Your ShredDeals alerts" : "Today's ShredDeals deals", parts.map((part) => part.html).join("") + end.html),
+    html: wrap(
+      hits.length ? "Your ShredDeals alerts" : digest ? "Today's ShredDeals deals" : "This week's ShredDeals top deals",
+      parts.map((part) => part.html).join("") + end.html,
+    ),
   };
 }
 

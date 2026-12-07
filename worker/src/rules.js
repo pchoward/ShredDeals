@@ -5,6 +5,8 @@
 //           The original v1 rule, unchanged.
 //   watch   one store listing, identified by its URL (see productKey).
 //   digest  the general daily deals email: no product, optional filters.
+//   weekly  the weekly Top deals email (owner, 2026-12-07): optional sports
+//           and a maximum price; built from navigation/top-deals.json.
 
 import { sha256Hex } from "./crypto.js";
 import { STORE_HOSTS } from "./email.js";
@@ -12,7 +14,9 @@ import { STORE_HOSTS } from "./email.js";
 export const PARTS = ["Decks", "Wheels", "Trucks", "Bearings"];
 // Every part the site lists (page.py PART_ORDER). Digest filters only.
 export const CATALOG_PARTS = ["Decks", "Trucks", "Wheels", "Bearings", "Sneakers", "Accessories", "Completes", "Protection"];
-export const KINDS = ["search", "watch", "digest"];
+export const KINDS = ["search", "watch", "digest", "weekly"];
+// The sports the weekly email can cover (sports/__init__.py ids).
+export const SPORTS = ["skate", "ski", "snowboard", "mtb", "bmx"];
 export const DIGEST_EVENTS = ["new", "drop", "low"];
 // The same hosts as history_identity.SHOPIFY_HOSTS: Shopify keeps a product
 // handle unique per shop, so collection paths and /products/ are one product.
@@ -27,6 +31,7 @@ const FIELDS = {
   search: new Set(["kind", "part", "brand", "name", "note", ...WIDTH_FIELDS, "max_price", ...FLAG_FIELDS]),
   watch: new Set(["kind", "product_url", "label", "note", "max_price", ...FLAG_FIELDS]),
   digest: new Set(["kind", "parts", "events", "min_width", "max_width", "max_price", "note"]),
+  weekly: new Set(["kind", "sports", "max_price", "note"]),
 };
 // Fields some kind accepts. Sent with the wrong kind they get "not_for_kind",
 // so the page can tell a kind mix-up from a typo ("unknown_field").
@@ -177,6 +182,13 @@ function digest(input, rule, errors) {
   text(input, rule, errors, "note");
 }
 
+function weekly(input, rule, errors) {
+  rule.kind = "weekly";
+  choiceList(input, rule, errors, "sports", SPORTS);
+  maxPrice(input, rule, errors);
+  text(input, rule, errors, "note");
+}
+
 /**
  * Returns { rule, errors }. `rule` is normalized (keys sorted, defaults
  * applied); `errors` maps field names to short reason codes.
@@ -192,7 +204,7 @@ export function validateRule(input) {
     if (!FIELDS[kind].has(key)) errors[key] = KNOWN.has(key) ? "not_for_kind" : "unknown_field";
   }
   const rule = {};
-  ({ search, watch, digest })[kind](input, rule, errors);
+  ({ search, watch, digest, weekly })[kind](input, rule, errors);
   if (Object.keys(errors).length) return { rule: null, errors };
   return { rule: sorted(rule), errors };
 }
@@ -212,6 +224,7 @@ export function validateRules(list, maxRules) {
   const rules = [];
   const seen = new Set();
   let digests = 0;
+  let weeklies = 0;
   list.forEach((input, index) => {
     const result = validateRule(input);
     if (!result.rule) {
@@ -220,6 +233,10 @@ export function validateRules(list, maxRules) {
     }
     if (result.rule.kind === "digest" && (digests += 1) > 1) {
       errors[`rules[${index}]`] = "one_digest_only";
+      return;
+    }
+    if (result.rule.kind === "weekly" && (weeklies += 1) > 1) {
+      errors[`rules[${index}]`] = "one_weekly_only";
       return;
     }
     const key = signature(result.rule);

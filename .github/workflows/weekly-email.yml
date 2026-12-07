@@ -1,0 +1,52 @@
+name: Alerts - Weekly Top deals email
+
+# The weekly Top deals email (weekly_email.py; owner, 2026-12-07). Reads the
+# published navigation/top-deals.json and sends each subscriber with a weekly
+# rule their week's best deals through the alerts Worker. Off unless
+# ALERTS_DELIVERY_ENABLED is set; while the Worker is in staging it only
+# emails the owner's allowlisted address. A re-run in the same week sends
+# nothing new (the Worker answers "duplicate").
+on:
+  schedule:
+    - cron: '23 15 * * 5'   # Fridays 15:23 UTC (morning in the US)
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Plan only; send nothing
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: weekly-email
+  cancel-in-progress: false
+
+jobs:
+  send:
+    if: vars.ALERTS_DELIVERY_ENABLED == '1' || vars.ALERTS_DELIVERY_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Send the weekly email
+        env:
+          ALERTS_DELIVERY_ENABLED: ${{ vars.ALERTS_DELIVERY_ENABLED }}
+          ALERTS_API_URL: ${{ vars.ALERTS_API_URL }}
+          ALERTS_HMAC_SECRET: ${{ secrets.ALERTS_HMAC_SECRET }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && '--dry-run' || '' }}
+        run: python weekly_email.py $DRY_RUN

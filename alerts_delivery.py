@@ -119,7 +119,11 @@ _ALLOWED = {
     "search": {"id", "kind", "part", "brand", "name", "note", *_WIDTHS, "max_price", *_FLAGS},
     "watch": {"id", "kind", "product_url", "product_key", "label", "note", "max_price", *_FLAGS},
     "digest": {"id", "kind", "parts", "events", "min_width", "max_width", "max_price", "note"},
+    # The weekly Top deals email (weekly_email.py); the daily runs skip it.
+    "weekly": {"id", "kind", "sports", "max_price", "note"},
 }
+# worker/src/rules.js SPORTS: the sports a weekly email can cover.
+WEEKLY_SPORTS = ("skate", "ski", "snowboard", "mtb", "bmx")
 # What the engine sees as a watched listing's part. Watches match by identity
 # only, so the engine's part check must not depend on the listing's real part
 # (which may be unknown on a day the listing is missing).
@@ -312,6 +316,10 @@ def _clean_rule(rule):
             return None
         if "max_price" not in clean and not any(field in clean for field in _FLAGS):
             clean["alert_on_drop"] = True
+    elif kind == "weekly":
+        if not _choices(rule, clean, "sports", WEEKLY_SPORTS) or not _numbers(rule, clean, (), False) \
+                or not _text(rule, clean, "note"):
+            return None
     else:
         if not _choices(rule, clean, "parts", _CATALOG_PARTS) or not _choices(rule, clean, "events", DIGEST_EVENTS):
             return None

@@ -267,3 +267,7 @@ Product watches work on every sport and on each sport's Apparel. The Skate scrap
 - `STORE_HOSTS` (Python and `worker/src/email.js`, kept equal by a test) lists every store the site carries, so a watch can name any listing.
 - The first run with delivery on needs `ALERTS_ALLOW_BOOTSTRAP=1` once for each new journal, as for Skate.
 - The Worker change (the host list) is live only after **"Alerts - Deploy Worker"** runs.
+
+## Weekly Top deals email (owner, 2026-12-07)
+
+`weekly_email.py`, run by **"Alerts - Weekly Top deals email"** (`weekly-email.yml`), Fridays 15:23 UTC or by hand (dry run by default when started by hand). For each subscriber with a `weekly` rule it picks the best deals of `navigation/top-deals.json` (their sports, under their price), up to 4 per sport and 12 in all, and sends them through the same signed `/v1/internal/deliveries` call as the daily alerts. The section's event id is a hash of the route and the ISO week, so the Worker sends it once a week; no journal is kept. Off unless `ALERTS_DELIVERY_ENABLED` is set. While the Worker is in staging it emails only `STAGING_ALLOWED_EMAILS`, which is the owner's dry run.

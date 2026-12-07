@@ -100,3 +100,18 @@ The Worker endpoint is live in code (`POST /v1/promo-report`; migration 0003 nee
 **Wanted:** when a URL or saved view names a brand that isn't in the list but is a key of `brandRenames`, pick the renamed brand. Don't rewrite or rename the parameter, and keep the saved-view format.
 
 **Tests:** `?brand=FA` on a fixture with `brandRenames: {"FA": "Fucking Awesome"}` selects Fucking Awesome.
+
+## A11. "Weekly Top deals" in the Subscribe form
+**Why:** the weekly Top deals email (owner, 2026-12-07; Claude's PR adds the Worker rule and the sender).
+
+**Data:** a rule `{"kind": "weekly"}`, optionally with `"sports": ["mtb", "ski", ...]` and `"max_price"`. See `docs/alerts-api.md`, "`weekly`". One per subscriber (`one_weekly_only`); it can sit next to the daily `digest` and watches.
+
+**Wanted:**
+- **Form:** in the Subscribe form, a "Weekly Top deals (Fridays)" choice next to the daily deals email. Checked, it adds `{"kind": "weekly"}`; unchecked, it removes it.
+- **Sports:** optionally, sport chips that fill `sports` (none chosen means every sport).
+- **Manage page:** the alerts manage page shows and edits the same choice.
+
+**Keep:** the `localStorage` keys and the saved-view format; filters stay fully visible.
+
+**Tests:** a mocked `PUT /v1/preferences` gets the weekly rule; unchecking removes it; it works at 390 px.
+

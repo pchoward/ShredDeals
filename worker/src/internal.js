@@ -2,13 +2,14 @@
 // HMAC_SECRET (see crypto.internalSignature) and can be used once.
 //
 // GET  /v1/internal/routes      verified subscribers' rules, no addresses
-// POST /v1/internal/deliveries  engine hits and the daily digest to email,
-//                               idempotent per event
+// POST /v1/internal/deliveries  engine hits, the daily digest and the
+//                               weekly Top deals to email, idempotent per event
 
 import { internalSignature, safeEqual } from "./crypto.js";
 import { digestEmail, sendEmail, STORE_HOSTS } from "./email.js";
 import { hit } from "./guards.js";
 import { HttpError, json, MAX_INTERNAL_BODY, readBody } from "./http.js";
+import { SPORTS } from "./rules.js";
 import { links } from "./subscribers.js";
 
 const CLOCK_SKEW = 300;
@@ -29,6 +30,10 @@ const MAX_EVENTS_PER_HIT = 20;
 // `total` says how many qualified before the cap.
 export const MAX_DIGEST_ITEMS = 30;
 export const DIGEST_KINDS = new Set(["new", "drop", "low"]);
+// The weekly Top deals email (owner, 2026-12-07): one section a week, one
+// event id per subscriber and ISO week, so it goes out once.
+export const MAX_WEEKLY_ITEMS = 24;
+const WEEK = /^\d{4}-W(0[1-9]|[1-4]\d|5[0-3])$/;
 
 export async function authenticate(ctx, request, rawBody) {
   const timestamp = request.headers.get("X-SkateDeals-Timestamp") || "";
@@ -139,6 +144,23 @@ function cleanDigest(input) {
   return { event_id: input.event_id, total: input.total, items: clean };
 }
 
+/** The weekly section: top deals across the subscriber's sports. */
+function cleanWeekly(input) {
+  if (!input || typeof input !== "object" || !HEX64.test(input.event_id || "") || !WEEK.test(input.week || "")) return null;
+  const items = input.items;
+  if (!Array.isArray(items) || items.length < 1 || items.length > MAX_WEEKLY_ITEMS) return null;
+  if (!Number.isInteger(input.total) || input.total < items.length || input.total > 100000) return null;
+  const clean = [];
+  for (const entry of items) {
+    if (!entry || !SPORTS.includes(entry.sport)) return null;
+    if (!Number.isInteger(entry.percent) || entry.percent < 1 || entry.percent > 99) return null;
+    const item = cleanItem(entry.item);
+    if (!item || !item.price_old) return null;
+    clean.push({ sport: entry.sport, percent: entry.percent, item });
+  }
+  return { event_id: input.event_id, week: input.week, total: input.total, items: clean };
+}
+
 function parseDeliveries(raw) {
   let body;
   try {
@@ -162,8 +184,10 @@ function parseDeliveries(raw) {
     if (hits.includes(null)) throw new HttpError(400, "invalid_request");
     const digest = delivery.digest === undefined ? null : cleanDigest(delivery.digest);
     if (delivery.digest !== undefined && !digest) throw new HttpError(400, "invalid_request");
-    if (hits.length === 0 && !digest) throw new HttpError(400, "invalid_request");
-    return { route_id: delivery.route_id, delivery_id: delivery.delivery_id, hits, digest };
+    const weekly = delivery.weekly === undefined ? null : cleanWeekly(delivery.weekly);
+    if (delivery.weekly !== undefined && !weekly) throw new HttpError(400, "invalid_request");
+    if (hits.length === 0 && !digest && !weekly) throw new HttpError(400, "invalid_request");
+    return { route_id: delivery.route_id, delivery_id: delivery.delivery_id, hits, digest, weekly };
   });
 }
 
@@ -183,7 +207,7 @@ async function deliverOne(ctx, delivery) {
     .first();
   if (!subscriber) return "inactive";
 
-  const digestIds = delivery.digest ? [delivery.digest.event_id] : [];
+  const digestIds = [delivery.digest, delivery.weekly].filter(Boolean).map((section) => section.event_id);
   const eventIds = [...new Set([...delivery.hits.flatMap((hit) => hit.event_ids), ...digestIds])];
   const placeholders = eventIds.map(() => "?").join(", ");
   const { results } = await ctx.db
@@ -194,12 +218,14 @@ async function deliverOne(ctx, delivery) {
   const done = new Set(results.map((row) => row.event_id));
   const fresh = delivery.hits.filter((hit) => hit.event_ids.some((id) => !done.has(id)));
   const digest = delivery.digest && !done.has(delivery.digest.event_id) ? delivery.digest : null;
-  if (fresh.length === 0 && !digest) return "duplicate";
+  const weekly = delivery.weekly && !done.has(delivery.weekly.event_id) ? delivery.weekly : null;
+  if (fresh.length === 0 && !digest && !weekly) return "duplicate";
 
   const cap = await hit(ctx.db, ctx.settings.pepper, "subscriberDaily", subscriber.id, ctx.now, ctx.settings.dailyEmailsPerSubscriber);
   if (!cap.allowed) return "deferred";
 
-  const pending = [...new Set([...fresh.flatMap((hit) => hit.event_ids), ...(digest ? [digest.event_id] : [])])].filter(
+  const sections = [digest, weekly].filter(Boolean).map((section) => section.event_id);
+  const pending = [...new Set([...fresh.flatMap((hit) => hit.event_ids), ...sections])].filter(
     (id) => !done.has(id),
   );
   await ctx.db.batch(
@@ -213,7 +239,7 @@ async function deliverOne(ctx, delivery) {
   );
 
   const urls = await links(ctx, subscriber.id);
-  const message = digestEmail(fresh, urls, digest);
+  const message = digestEmail(fresh, urls, digest, weekly);
   const outcome = await sendEmail(
     ctx.env,
     ctx.settings,
