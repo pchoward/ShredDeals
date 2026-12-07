@@ -49,8 +49,8 @@ MTB is 11 MB, Ski 8.5 MB, Snowboard 4.3 MB and Skate 3.6 MB. `page.js`/`page.css
 ## 5. "Lowest of N stores" on cards (Antigravity's #4)
 | Who | Step |
 |---|---|
-| Claude | Put the across-stores match into the catalog data per listing: group id, number of stores, whether this listing is the lowest, and the other stores' prices and links (from `matching.py`). Add tests. |
-| Antigravity | A compact "Lowest of N stores" / "Also at 2 stores" pill on matching cards. Show the other stores' prices in Quick view. |
+| Claude | **Done:** each listing in a clean match has `cmp` in `#catalogJson` (later `catalog.json`): `{"n": stores, "low": 1 when this listing is the cheapest (ties too), "gap": dollars}`. When `low` is 1, `gap` is the lead over the next store; otherwise it is how far above the cheapest this listing is. The stores' prices and links are in the existing `offers` list (`cheapest` marks the lowest). `cmp` is left out when a group joins one store twice, mixes genders or ages, or has another currency, so a loose match never shows a pill. |
+| Antigravity | A compact pill only where `cmp` exists: "Lowest · N stores" when `cmp.low` is 1, else "At N stores" (Quick view can add "$gap less elsewhere"). The comparison in Quick view comes from `offers`. |
 
 ## 6. Top deals as a daily habit page (Antigravity's #5)
 | Who | Step |
