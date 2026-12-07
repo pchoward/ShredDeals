@@ -1,757 +1,6 @@
 {
   "runs": [
     {
-      "date": "2026-11-07",
-      "results": {
-        "Bern_Bindings": {
-          "count": 0,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 0.0,
-            "baseline_samples": 4,
-            "median_absolute_deviation": 0.0,
-            "actual_count": 0,
-            "percentage_change": null,
-            "reason": "normal_variation"
-          }
-        },
-        "Bern_Boots": {
-          "count": 0,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 0.0,
-            "baseline_samples": 4,
-            "median_absolute_deviation": 0.0,
-            "actual_count": 0,
-            "percentage_change": null,
-            "reason": "normal_variation"
-          }
-        },
-        "Bern_Helmets": {
-          "count": 2,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 2.0,
-            "baseline_samples": 4,
-            "median_absolute_deviation": 0.0,
-            "actual_count": 2,
-            "percentage_change": 0.0,
-            "reason": "normal_variation"
-          }
-        },
-        "Bern_Poles": {
-          "count": 0,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 0.0,
-            "baseline_samples": 4,
-            "median_absolute_deviation": 0.0,
-            "actual_count": 0,
-            "percentage_change": null,
-            "reason": "normal_variation"
-          }
-        },
-        "Bern_Protection": {
-          "count": 0,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 0.0,
-            "baseline_samples": 4,
-            "median_absolute_deviation": 0.0,
-            "actual_count": 0,
-            "percentage_change": null,
-            "reason": "normal_variation"
-          }
-        },
-        "Bern_Skis": {
-          "count": 0,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 0.0,
-            "baseline_samples": 4,
-            "median_absolute_deviation": 0.0,
-            "actual_count": 0,
-            "percentage_change": null,
-            "reason": "normal_variation"
-          }
-        },
-        "Christy Sports_Bindings": {
-          "count": 12,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 10,
-            "baseline_samples": 5,
-            "median_absolute_deviation": 0,
-            "actual_count": 12,
-            "percentage_change": 20.0,
-            "reason": "normal_variation"
-          }
-        },
-        "Christy Sports_Boots": {
-          "count": 158,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 157,
-            "baseline_samples": 5,
-            "median_absolute_deviation": 0,
-            "actual_count": 158,
-            "percentage_change": 0.6,
-            "reason": "normal_variation"
-          }
-        },
-        "Christy Sports_Helmets": {
-          "count": 0,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 0,
-            "baseline_samples": 5,
-            "median_absolute_deviation": 0,
-            "actual_count": 0,
-            "percentage_change": null,
-            "reason": "normal_variation"
-          }
-        },
-        "Christy Sports_Poles": {
-          "count": 6,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 6,
-            "baseline_samples": 5,
-            "median_absolute_deviation": 0,
-            "actual_count": 6,
-            "percentage_change": 0.0,
-            "reason": "normal_variation"
-          }
-        },
-        "Christy Sports_Protection": {
-          "count": 0,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 0.0,
-            "baseline_samples": 4,
-            "median_absolute_deviation": 0.0,
-            "actual_count": 0,
-            "percentage_change": null,
-            "reason": "normal_variation"
-          }
-        },
-        "Christy Sports_Skis": {
-          "count": 95,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 96,
-            "baseline_samples": 5,
-            "median_absolute_deviation": 0,
-            "actual_count": 95,
-            "percentage_change": -1.0,
-            "reason": "normal_variation"
-          }
-        },
-        "Demon_Bindings": {
-          "count": 0,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 0.0,
-            "baseline_samples": 4,
-            "median_absolute_deviation": 0.0,
-            "actual_count": 0,
-            "percentage_change": null,
-            "reason": "normal_variation"
-          }
-        },
-        "Demon_Boots": {
-          "count": 0,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 0.0,
-            "baseline_samples": 4,
-            "median_absolute_deviation": 0.0,
-            "actual_count": 0,
-            "percentage_change": null,
-            "reason": "normal_variation"
-          }
-        },
-        "Demon_Helmets": {
-          "count": 1,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 1.0,
-            "baseline_samples": 4,
-            "median_absolute_deviation": 0.0,
-            "actual_count": 1,
-            "percentage_change": 0.0,
-            "reason": "normal_variation"
-          }
-        },
-        "Demon_Poles": {
-          "count": 0,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 0.0,
-            "baseline_samples": 4,
-            "median_absolute_deviation": 0.0,
-            "actual_count": 0,
-            "percentage_change": null,
-            "reason": "normal_variation"
-          }
-        },
-        "Demon_Protection": {
-          "count": 5,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 5.0,
-            "baseline_samples": 4,
-            "median_absolute_deviation": 0.0,
-            "actual_count": 5,
-            "percentage_change": 0.0,
-            "reason": "normal_variation"
-          }
-        },
-        "Demon_Skis": {
-          "count": 0,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 0.0,
-            "baseline_samples": 4,
-            "median_absolute_deviation": 0.0,
-            "actual_count": 0,
-            "percentage_change": null,
-            "reason": "normal_variation"
-          }
-        },
-        "Gear West_Bindings": {
-          "count": 2,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 0.0,
-            "baseline_samples": 6,
-            "median_absolute_deviation": 0.0,
-            "actual_count": 2,
-            "percentage_change": null,
-            "reason": "normal_variation"
-          }
-        },
-        "Gear West_Boots": {
-          "count": 170,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 168.0,
-            "baseline_samples": 6,
-            "median_absolute_deviation": 1.0,
-            "actual_count": 170,
-            "percentage_change": 1.2,
-            "reason": "normal_variation"
-          }
-        },
-        "Gear West_Helmets": {
-          "count": 5,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 5.0,
-            "baseline_samples": 6,
-            "median_absolute_deviation": 0.0,
-            "actual_count": 5,
-            "percentage_change": 0.0,
-            "reason": "normal_variation"
-          }
-        },
-        "Gear West_Poles": {
-          "count": 0,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 0.0,
-            "baseline_samples": 6,
-            "median_absolute_deviation": 0.0,
-            "actual_count": 0,
-            "percentage_change": null,
-            "reason": "normal_variation"
-          }
-        },
-        "Gear West_Protection": {
-          "count": 6,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 6.0,
-            "baseline_samples": 4,
-            "median_absolute_deviation": 0.0,
-            "actual_count": 6,
-            "percentage_change": 0.0,
-            "reason": "normal_variation"
-          }
-        },
-        "Gear West_Skis": {
-          "count": 137,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 128.5,
-            "baseline_samples": 6,
-            "median_absolute_deviation": 2.0,
-            "actual_count": 137,
-            "percentage_change": 6.6,
-            "reason": "normal_variation"
-          }
-        },
-        "SkatePro_Helmets": {
-          "count": 30,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 30.0,
-            "baseline_samples": 4,
-            "median_absolute_deviation": 0.0,
-            "actual_count": 30,
-            "percentage_change": 0.0,
-            "reason": "normal_variation"
-          }
-        },
-        "SkatePro_Protection": {
-          "count": 8,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 8.0,
-            "baseline_samples": 4,
-            "median_absolute_deviation": 0.0,
-            "actual_count": 8,
-            "percentage_change": 0.0,
-            "reason": "normal_variation"
-          }
-        },
-        "Smith_Bindings": {
-          "count": 0,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 0,
-            "baseline_samples": 1,
-            "median_absolute_deviation": 0,
-            "actual_count": 0,
-            "percentage_change": null,
-            "reason": "insufficient_history"
-          }
-        },
-        "Smith_Boots": {
-          "count": 0,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 0,
-            "baseline_samples": 1,
-            "median_absolute_deviation": 0,
-            "actual_count": 0,
-            "percentage_change": null,
-            "reason": "insufficient_history"
-          }
-        },
-        "Smith_Helmets": {
-          "count": 14,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 16,
-            "baseline_samples": 1,
-            "median_absolute_deviation": 0,
-            "actual_count": 14,
-            "percentage_change": -12.5,
-            "reason": "insufficient_history"
-          }
-        },
-        "Smith_Poles": {
-          "count": 0,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 0,
-            "baseline_samples": 1,
-            "median_absolute_deviation": 0,
-            "actual_count": 0,
-            "percentage_change": null,
-            "reason": "insufficient_history"
-          }
-        },
-        "Smith_Protection": {
-          "count": 23,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 23,
-            "baseline_samples": 1,
-            "median_absolute_deviation": 0,
-            "actual_count": 23,
-            "percentage_change": 0.0,
-            "reason": "insufficient_history"
-          }
-        },
-        "Smith_Skis": {
-          "count": 0,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 0,
-            "baseline_samples": 1,
-            "median_absolute_deviation": 0,
-            "actual_count": 0,
-            "percentage_change": null,
-            "reason": "insufficient_history"
-          }
-        },
-        "The House_Bindings": {
-          "count": 9,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 9,
-            "baseline_samples": 5,
-            "median_absolute_deviation": 0,
-            "actual_count": 9,
-            "percentage_change": 0.0,
-            "reason": "normal_variation"
-          }
-        },
-        "The House_Boots": {
-          "count": 80,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 80,
-            "baseline_samples": 5,
-            "median_absolute_deviation": 0,
-            "actual_count": 80,
-            "percentage_change": 0.0,
-            "reason": "normal_variation"
-          }
-        },
-        "The House_Helmets": {
-          "count": 13,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 13,
-            "baseline_samples": 5,
-            "median_absolute_deviation": 0,
-            "actual_count": 13,
-            "percentage_change": 0.0,
-            "reason": "normal_variation"
-          }
-        },
-        "The House_Poles": {
-          "count": 14,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 14,
-            "baseline_samples": 5,
-            "median_absolute_deviation": 0,
-            "actual_count": 14,
-            "percentage_change": 0.0,
-            "reason": "normal_variation"
-          }
-        },
-        "The House_Protection": {
-          "count": 15,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 15.0,
-            "baseline_samples": 4,
-            "median_absolute_deviation": 0.0,
-            "actual_count": 15,
-            "percentage_change": 0.0,
-            "reason": "normal_variation"
-          }
-        },
-        "The House_Skis": {
-          "count": 62,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 62,
-            "baseline_samples": 5,
-            "median_absolute_deviation": 0,
-            "actual_count": 62,
-            "percentage_change": 0.0,
-            "reason": "normal_variation"
-          }
-        },
-        "Triple 8_Bindings": {
-          "count": 0,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 0.0,
-            "baseline_samples": 4,
-            "median_absolute_deviation": 0.0,
-            "actual_count": 0,
-            "percentage_change": null,
-            "reason": "normal_variation"
-          }
-        },
-        "Triple 8_Boots": {
-          "count": 0,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 0.0,
-            "baseline_samples": 4,
-            "median_absolute_deviation": 0.0,
-            "actual_count": 0,
-            "percentage_change": null,
-            "reason": "normal_variation"
-          }
-        },
-        "Triple 8_Helmets": {
-          "count": 3,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 3.0,
-            "baseline_samples": 4,
-            "median_absolute_deviation": 0.0,
-            "actual_count": 3,
-            "percentage_change": 0.0,
-            "reason": "normal_variation"
-          }
-        },
-        "Triple 8_Poles": {
-          "count": 0,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 0.0,
-            "baseline_samples": 4,
-            "median_absolute_deviation": 0.0,
-            "actual_count": 0,
-            "percentage_change": null,
-            "reason": "normal_variation"
-          }
-        },
-        "Triple 8_Protection": {
-          "count": 0,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 1.0,
-            "baseline_samples": 4,
-            "median_absolute_deviation": 0.0,
-            "actual_count": 0,
-            "percentage_change": -100.0,
-            "reason": "normal_variation"
-          }
-        },
-        "Triple 8_Skis": {
-          "count": 0,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 0.0,
-            "baseline_samples": 4,
-            "median_absolute_deviation": 0.0,
-            "actual_count": 0,
-            "percentage_change": null,
-            "reason": "normal_variation"
-          }
-        },
-        "Utah Ski_Bindings": {
-          "count": 3,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 3,
-            "baseline_samples": 5,
-            "median_absolute_deviation": 0,
-            "actual_count": 3,
-            "percentage_change": 0.0,
-            "reason": "normal_variation"
-          }
-        },
-        "Utah Ski_Boots": {
-          "count": 29,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 29,
-            "baseline_samples": 5,
-            "median_absolute_deviation": 0,
-            "actual_count": 29,
-            "percentage_change": 0.0,
-            "reason": "normal_variation"
-          }
-        },
-        "Utah Ski_Helmets": {
-          "count": 24,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 24,
-            "baseline_samples": 5,
-            "median_absolute_deviation": 0,
-            "actual_count": 24,
-            "percentage_change": 0.0,
-            "reason": "normal_variation"
-          }
-        },
-        "Utah Ski_Poles": {
-          "count": 25,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 25,
-            "baseline_samples": 5,
-            "median_absolute_deviation": 0,
-            "actual_count": 25,
-            "percentage_change": 0.0,
-            "reason": "normal_variation"
-          }
-        },
-        "Utah Ski_Protection": {
-          "count": 48,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 48.0,
-            "baseline_samples": 4,
-            "median_absolute_deviation": 0.0,
-            "actual_count": 48,
-            "percentage_change": 0.0,
-            "reason": "normal_variation"
-          }
-        },
-        "Utah Ski_Skis": {
-          "count": 48,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 48,
-            "baseline_samples": 5,
-            "median_absolute_deviation": 0,
-            "actual_count": 48,
-            "percentage_change": 0.0,
-            "reason": "normal_variation"
-          }
-        },
-        "Zeitbike_Bindings": {
-          "count": 0,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": null,
-            "baseline_samples": 0,
-            "median_absolute_deviation": null,
-            "actual_count": 0,
-            "percentage_change": null,
-            "reason": "insufficient_history"
-          }
-        },
-        "Zeitbike_Boots": {
-          "count": 0,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": null,
-            "baseline_samples": 0,
-            "median_absolute_deviation": null,
-            "actual_count": 0,
-            "percentage_change": null,
-            "reason": "insufficient_history"
-          }
-        },
-        "Zeitbike_Helmets": {
-          "count": 0,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": null,
-            "baseline_samples": 0,
-            "median_absolute_deviation": null,
-            "actual_count": 0,
-            "percentage_change": null,
-            "reason": "insufficient_history"
-          }
-        },
-        "Zeitbike_Poles": {
-          "count": 0,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": null,
-            "baseline_samples": 0,
-            "median_absolute_deviation": null,
-            "actual_count": 0,
-            "percentage_change": null,
-            "reason": "insufficient_history"
-          }
-        },
-        "Zeitbike_Protection": {
-          "count": 0,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": null,
-            "baseline_samples": 0,
-            "median_absolute_deviation": null,
-            "actual_count": 0,
-            "percentage_change": null,
-            "reason": "insufficient_history"
-          }
-        },
-        "Zeitbike_Skis": {
-          "count": 0,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": null,
-            "baseline_samples": 0,
-            "median_absolute_deviation": null,
-            "actual_count": 0,
-            "percentage_change": null,
-            "reason": "insufficient_history"
-          }
-        },
-        "evo_Bindings": {
-          "count": 26,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 25,
-            "baseline_samples": 5,
-            "median_absolute_deviation": 0,
-            "actual_count": 26,
-            "percentage_change": 4.0,
-            "reason": "normal_variation"
-          }
-        },
-        "evo_Boots": {
-          "count": 0,
-          "failed": true,
-          "suspect": true,
-          "diagnostics": {
-            "expected_count": 297.0,
-            "baseline_samples": 4,
-            "median_absolute_deviation": 1.0,
-            "actual_count": 0,
-            "percentage_change": -100.0,
-            "reason": "empty_catalog_drop"
-          }
-        },
-        "evo_Helmets": {
-          "count": 155,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 152,
-            "baseline_samples": 5,
-            "median_absolute_deviation": 0,
-            "actual_count": 155,
-            "percentage_change": 2.0,
-            "reason": "normal_variation"
-          }
-        },
-        "evo_Poles": {
-          "count": 20,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 19,
-            "baseline_samples": 5,
-            "median_absolute_deviation": 0,
-            "actual_count": 20,
-            "percentage_change": 5.3,
-            "reason": "normal_variation"
-          }
-        },
-        "evo_Protection": {
-          "count": 133,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 127.5,
-            "baseline_samples": 4,
-            "median_absolute_deviation": 0.5,
-            "actual_count": 133,
-            "percentage_change": 4.3,
-            "reason": "normal_variation"
-          }
-        },
-        "evo_Skis": {
-          "count": 195,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 190,
-            "baseline_samples": 5,
-            "median_absolute_deviation": 1,
-            "actual_count": 195,
-            "percentage_change": 2.6,
-            "reason": "normal_variation"
-          }
-        }
-      },
-      "scanned_at": "2026-11-07T09:20:04+00:00"
-    },
-    {
       "date": "2026-11-08",
       "results": {
         "Bern_Bindings": {
@@ -37888,251 +37137,1701 @@
         "Ski Essentials": 255,
         "EVOC": 218
       }
+    },
+    {
+      "date": "2026-12-07",
+      "results": {
+        "Aspen Ski and Board_Bindings": {
+          "count": 8,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 8.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 8,
+            "percentage_change": 0.0,
+            "reason": "normal_variation"
+          }
+        },
+        "Aspen Ski and Board_Boots": {
+          "count": 130,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 139.5,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 5.0,
+            "actual_count": 130,
+            "percentage_change": -6.8,
+            "reason": "normal_variation"
+          }
+        },
+        "Aspen Ski and Board_Helmets": {
+          "count": 19,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 20.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 1.0,
+            "actual_count": 19,
+            "percentage_change": -5.0,
+            "reason": "normal_variation"
+          }
+        },
+        "Aspen Ski and Board_Packs": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 0.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "normal_variation"
+          }
+        },
+        "Aspen Ski and Board_Poles": {
+          "count": 23,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 23.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 23,
+            "percentage_change": 0.0,
+            "reason": "normal_variation"
+          }
+        },
+        "Aspen Ski and Board_Protection": {
+          "count": 27,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 30.5,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 2.0,
+            "actual_count": 27,
+            "percentage_change": -11.5,
+            "reason": "normal_variation"
+          }
+        },
+        "Aspen Ski and Board_Skis": {
+          "count": 79,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 85.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 3.5,
+            "actual_count": 79,
+            "percentage_change": -7.1,
+            "reason": "normal_variation"
+          }
+        },
+        "Bern_Bindings": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 0.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "normal_variation"
+          }
+        },
+        "Bern_Boots": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 0.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "normal_variation"
+          }
+        },
+        "Bern_Helmets": {
+          "count": 1,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 1.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 1,
+            "percentage_change": 0.0,
+            "reason": "normal_variation"
+          }
+        },
+        "Bern_Packs": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 0.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "normal_variation"
+          }
+        },
+        "Bern_Poles": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 0.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "normal_variation"
+          }
+        },
+        "Bern_Protection": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 0.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "normal_variation"
+          }
+        },
+        "Bern_Skis": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 0.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "normal_variation"
+          }
+        },
+        "Christy Sports_Bindings": {
+          "count": 7,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 6.5,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.5,
+            "actual_count": 7,
+            "percentage_change": 7.7,
+            "reason": "normal_variation"
+          }
+        },
+        "Christy Sports_Boots": {
+          "count": 124,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 127.5,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 6.5,
+            "actual_count": 124,
+            "percentage_change": -2.7,
+            "reason": "normal_variation"
+          }
+        },
+        "Christy Sports_Helmets": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 0.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "normal_variation"
+          }
+        },
+        "Christy Sports_Packs": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 0.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "normal_variation"
+          }
+        },
+        "Christy Sports_Poles": {
+          "count": 3,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 3.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 3,
+            "percentage_change": 0.0,
+            "reason": "normal_variation"
+          }
+        },
+        "Christy Sports_Protection": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 0.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "normal_variation"
+          }
+        },
+        "Christy Sports_Skis": {
+          "count": 64,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 68.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 3.5,
+            "actual_count": 64,
+            "percentage_change": -5.9,
+            "reason": "normal_variation"
+          }
+        },
+        "Demon_Bindings": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 0.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "normal_variation"
+          }
+        },
+        "Demon_Boots": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 0.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "normal_variation"
+          }
+        },
+        "Demon_Helmets": {
+          "count": 1,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 1.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 1,
+            "percentage_change": 0.0,
+            "reason": "normal_variation"
+          }
+        },
+        "Demon_Packs": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 0.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "normal_variation"
+          }
+        },
+        "Demon_Poles": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 0.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "normal_variation"
+          }
+        },
+        "Demon_Protection": {
+          "count": 4,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 4.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 4,
+            "percentage_change": 0.0,
+            "reason": "normal_variation"
+          }
+        },
+        "Demon_Skis": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 0.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "normal_variation"
+          }
+        },
+        "EVOC_Bindings": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 0.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "normal_variation"
+          }
+        },
+        "EVOC_Boots": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 0.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "normal_variation"
+          }
+        },
+        "EVOC_Helmets": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 0.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "normal_variation"
+          }
+        },
+        "EVOC_Packs": {
+          "count": 3,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 3.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 3,
+            "percentage_change": 0.0,
+            "reason": "normal_variation"
+          }
+        },
+        "EVOC_Poles": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 0.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "normal_variation"
+          }
+        },
+        "EVOC_Protection": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 0.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "normal_variation"
+          }
+        },
+        "EVOC_Skis": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 0.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "normal_variation"
+          }
+        },
+        "Gear West_Bindings": {
+          "count": 86,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 87.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 3.0,
+            "actual_count": 86,
+            "percentage_change": -1.1,
+            "reason": "normal_variation"
+          }
+        },
+        "Gear West_Boots": {
+          "count": 250,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 252.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 1.0,
+            "actual_count": 250,
+            "percentage_change": -0.8,
+            "reason": "normal_variation"
+          }
+        },
+        "Gear West_Helmets": {
+          "count": 12,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 12.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 1.5,
+            "actual_count": 12,
+            "percentage_change": 0.0,
+            "reason": "normal_variation"
+          }
+        },
+        "Gear West_Packs": {
+          "count": 3,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 4.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 1.0,
+            "actual_count": 3,
+            "percentage_change": -25.0,
+            "reason": "normal_variation"
+          }
+        },
+        "Gear West_Poles": {
+          "count": 17,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 17.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 1.0,
+            "actual_count": 17,
+            "percentage_change": 0.0,
+            "reason": "normal_variation"
+          }
+        },
+        "Gear West_Protection": {
+          "count": 17,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 18.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 17,
+            "percentage_change": -5.6,
+            "reason": "normal_variation"
+          }
+        },
+        "Gear West_Skis": {
+          "count": 152,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 156.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 2.0,
+            "actual_count": 152,
+            "percentage_change": -2.6,
+            "reason": "normal_variation"
+          }
+        },
+        "Peter Glenn_Bindings": {
+          "count": 69,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 69.0,
+            "baseline_samples": 2,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 69,
+            "percentage_change": 0.0,
+            "reason": "insufficient_history"
+          }
+        },
+        "Peter Glenn_Boots": {
+          "count": 156,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 156.5,
+            "baseline_samples": 2,
+            "median_absolute_deviation": 0.5,
+            "actual_count": 156,
+            "percentage_change": -0.3,
+            "reason": "insufficient_history"
+          }
+        },
+        "Peter Glenn_Helmets": {
+          "count": 24,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 24.0,
+            "baseline_samples": 2,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 24,
+            "percentage_change": 0.0,
+            "reason": "insufficient_history"
+          }
+        },
+        "Peter Glenn_Packs": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 0.0,
+            "baseline_samples": 2,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "insufficient_history"
+          }
+        },
+        "Peter Glenn_Poles": {
+          "count": 3,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 3.0,
+            "baseline_samples": 2,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 3,
+            "percentage_change": 0.0,
+            "reason": "insufficient_history"
+          }
+        },
+        "Peter Glenn_Protection": {
+          "count": 14,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 14.0,
+            "baseline_samples": 2,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 14,
+            "percentage_change": 0.0,
+            "reason": "insufficient_history"
+          }
+        },
+        "Peter Glenn_Skis": {
+          "count": 138,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 139.5,
+            "baseline_samples": 2,
+            "median_absolute_deviation": 0.5,
+            "actual_count": 138,
+            "percentage_change": -1.1,
+            "reason": "insufficient_history"
+          }
+        },
+        "Ski Essentials_Bindings": {
+          "count": 18,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 18.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 1.0,
+            "actual_count": 18,
+            "percentage_change": 0.0,
+            "reason": "normal_variation"
+          }
+        },
+        "Ski Essentials_Boots": {
+          "count": 47,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 47.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 47,
+            "percentage_change": 0.0,
+            "reason": "normal_variation"
+          }
+        },
+        "Ski Essentials_Helmets": {
+          "count": 25,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 25.5,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.5,
+            "actual_count": 25,
+            "percentage_change": -2.0,
+            "reason": "normal_variation"
+          }
+        },
+        "Ski Essentials_Packs": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 0.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "normal_variation"
+          }
+        },
+        "Ski Essentials_Poles": {
+          "count": 3,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 3.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 3,
+            "percentage_change": 0.0,
+            "reason": "normal_variation"
+          }
+        },
+        "Ski Essentials_Protection": {
+          "count": 7,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 8.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 7,
+            "percentage_change": -12.5,
+            "reason": "normal_variation"
+          }
+        },
+        "Ski Essentials_Skis": {
+          "count": 128,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 126.5,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 1.0,
+            "actual_count": 128,
+            "percentage_change": 1.2,
+            "reason": "normal_variation"
+          }
+        },
+        "Skipro_Bindings": {
+          "count": 52,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 52.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 1.0,
+            "actual_count": 52,
+            "percentage_change": 0.0,
+            "reason": "normal_variation"
+          }
+        },
+        "Skipro_Boots": {
+          "count": 233,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 237.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 233,
+            "percentage_change": -1.7,
+            "reason": "normal_variation"
+          }
+        },
+        "Skipro_Helmets": {
+          "count": 27,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 28.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 27,
+            "percentage_change": -3.6,
+            "reason": "normal_variation"
+          }
+        },
+        "Skipro_Packs": {
+          "count": 1,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 1.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 1,
+            "percentage_change": 0.0,
+            "reason": "normal_variation"
+          }
+        },
+        "Skipro_Poles": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 0.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "normal_variation"
+          }
+        },
+        "Skipro_Protection": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 0.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "normal_variation"
+          }
+        },
+        "Skipro_Skis": {
+          "count": 165,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 173.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 7.0,
+            "actual_count": 165,
+            "percentage_change": -4.6,
+            "reason": "normal_variation"
+          }
+        },
+        "Smith_Bindings": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 0.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "normal_variation"
+          }
+        },
+        "Smith_Boots": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 0.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "normal_variation"
+          }
+        },
+        "Smith_Helmets": {
+          "count": 6,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 8.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 6,
+            "percentage_change": -25.0,
+            "reason": "normal_variation"
+          }
+        },
+        "Smith_Packs": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 0.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "normal_variation"
+          }
+        },
+        "Smith_Poles": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 0.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "normal_variation"
+          }
+        },
+        "Smith_Protection": {
+          "count": 13,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 15.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.5,
+            "actual_count": 13,
+            "percentage_change": -13.3,
+            "reason": "normal_variation"
+          }
+        },
+        "Smith_Skis": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 0.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "normal_variation"
+          }
+        },
+        "The House_Bindings": {
+          "count": 10,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 9.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 10,
+            "percentage_change": 11.1,
+            "reason": "normal_variation"
+          }
+        },
+        "The House_Boots": {
+          "count": 75,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 76.5,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 1.5,
+            "actual_count": 75,
+            "percentage_change": -2.0,
+            "reason": "normal_variation"
+          }
+        },
+        "The House_Helmets": {
+          "count": 10,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 14.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 1.0,
+            "actual_count": 10,
+            "percentage_change": -28.6,
+            "reason": "normal_variation"
+          }
+        },
+        "The House_Packs": {
+          "count": 13,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 13.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 13,
+            "percentage_change": 0.0,
+            "reason": "normal_variation"
+          }
+        },
+        "The House_Poles": {
+          "count": 9,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 13.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 1.0,
+            "actual_count": 9,
+            "percentage_change": -30.8,
+            "reason": "normal_variation"
+          }
+        },
+        "The House_Protection": {
+          "count": 22,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 26.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 22,
+            "percentage_change": -15.4,
+            "reason": "normal_variation"
+          }
+        },
+        "The House_Skis": {
+          "count": 63,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 66.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 63,
+            "percentage_change": -4.5,
+            "reason": "normal_variation"
+          }
+        },
+        "The Pro Ski and Ride_Bindings": {
+          "count": 2,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 2.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 2,
+            "percentage_change": 0.0,
+            "reason": "normal_variation"
+          }
+        },
+        "The Pro Ski and Ride_Boots": {
+          "count": 29,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 32.5,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.5,
+            "actual_count": 29,
+            "percentage_change": -10.8,
+            "reason": "normal_variation"
+          }
+        },
+        "The Pro Ski and Ride_Helmets": {
+          "count": 11,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 11.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 11,
+            "percentage_change": 0.0,
+            "reason": "normal_variation"
+          }
+        },
+        "The Pro Ski and Ride_Packs": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 0.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "normal_variation"
+          }
+        },
+        "The Pro Ski and Ride_Poles": {
+          "count": 5,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 5.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 5,
+            "percentage_change": 0.0,
+            "reason": "normal_variation"
+          }
+        },
+        "The Pro Ski and Ride_Protection": {
+          "count": 13,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 15.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 13,
+            "percentage_change": -13.3,
+            "reason": "normal_variation"
+          }
+        },
+        "The Pro Ski and Ride_Skis": {
+          "count": 18,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 22.5,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 1.5,
+            "actual_count": 18,
+            "percentage_change": -20.0,
+            "reason": "normal_variation"
+          }
+        },
+        "Triple 8_Bindings": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 0.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "normal_variation"
+          }
+        },
+        "Triple 8_Boots": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 0.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "normal_variation"
+          }
+        },
+        "Triple 8_Helmets": {
+          "count": 2,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 2.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 2,
+            "percentage_change": 0.0,
+            "reason": "normal_variation"
+          }
+        },
+        "Triple 8_Packs": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 0.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "normal_variation"
+          }
+        },
+        "Triple 8_Poles": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 0.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "normal_variation"
+          }
+        },
+        "Triple 8_Protection": {
+          "count": 2,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 2.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 2,
+            "percentage_change": 0.0,
+            "reason": "normal_variation"
+          }
+        },
+        "Triple 8_Skis": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 0.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "normal_variation"
+          }
+        },
+        "Utah Ski_Bindings": {
+          "count": 2,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 3.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 2,
+            "percentage_change": -33.3,
+            "reason": "normal_variation"
+          }
+        },
+        "Utah Ski_Boots": {
+          "count": 27,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 26.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 27,
+            "percentage_change": 3.8,
+            "reason": "normal_variation"
+          }
+        },
+        "Utah Ski_Helmets": {
+          "count": 25,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 25.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.5,
+            "actual_count": 25,
+            "percentage_change": 0.0,
+            "reason": "normal_variation"
+          }
+        },
+        "Utah Ski_Packs": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 0.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "normal_variation"
+          }
+        },
+        "Utah Ski_Poles": {
+          "count": 21,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 23.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 2.0,
+            "actual_count": 21,
+            "percentage_change": -8.7,
+            "reason": "normal_variation"
+          }
+        },
+        "Utah Ski_Protection": {
+          "count": 39,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 41.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 2.0,
+            "actual_count": 39,
+            "percentage_change": -4.9,
+            "reason": "normal_variation"
+          }
+        },
+        "Utah Ski_Skis": {
+          "count": 32,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 36.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 3.0,
+            "actual_count": 32,
+            "percentage_change": -11.1,
+            "reason": "normal_variation"
+          }
+        },
+        "Willis Ski and Board_Bindings": {
+          "count": 23,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 24.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 23,
+            "percentage_change": -4.2,
+            "reason": "normal_variation"
+          }
+        },
+        "Willis Ski and Board_Boots": {
+          "count": 85,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 87.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 1.0,
+            "actual_count": 85,
+            "percentage_change": -2.3,
+            "reason": "normal_variation"
+          }
+        },
+        "Willis Ski and Board_Helmets": {
+          "count": 22,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 22.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 22,
+            "percentage_change": 0.0,
+            "reason": "normal_variation"
+          }
+        },
+        "Willis Ski and Board_Packs": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 0.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "normal_variation"
+          }
+        },
+        "Willis Ski and Board_Poles": {
+          "count": 4,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 4.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 4,
+            "percentage_change": 0.0,
+            "reason": "normal_variation"
+          }
+        },
+        "Willis Ski and Board_Protection": {
+          "count": 15,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 15.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 15,
+            "percentage_change": 0.0,
+            "reason": "normal_variation"
+          }
+        },
+        "Willis Ski and Board_Skis": {
+          "count": 40,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 43.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 2.0,
+            "actual_count": 40,
+            "percentage_change": -7.0,
+            "reason": "normal_variation"
+          }
+        },
+        "Zeitbike_Bindings": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 0.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "normal_variation"
+          }
+        },
+        "Zeitbike_Boots": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 0.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "normal_variation"
+          }
+        },
+        "Zeitbike_Helmets": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 0.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "normal_variation"
+          }
+        },
+        "Zeitbike_Packs": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 0.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "normal_variation"
+          }
+        },
+        "Zeitbike_Poles": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 0.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "normal_variation"
+          }
+        },
+        "Zeitbike_Protection": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 0.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "normal_variation"
+          }
+        },
+        "Zeitbike_Skis": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 0.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "normal_variation"
+          }
+        },
+        "evo_Bindings": {
+          "count": 21,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 21.5,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 1.5,
+            "actual_count": 21,
+            "percentage_change": -2.3,
+            "reason": "normal_variation"
+          }
+        },
+        "evo_Boots": {
+          "count": 209,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 209.5,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 4.0,
+            "actual_count": 209,
+            "percentage_change": -0.2,
+            "reason": "normal_variation"
+          }
+        },
+        "evo_Helmets": {
+          "count": 130,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 149.5,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 21.5,
+            "actual_count": 130,
+            "percentage_change": -13.0,
+            "reason": "normal_variation"
+          }
+        },
+        "evo_Packs": {
+          "count": 60,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 115.5,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 55.5,
+            "actual_count": 60,
+            "percentage_change": -48.1,
+            "reason": "normal_variation"
+          }
+        },
+        "evo_Poles": {
+          "count": 10,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 12,
+            "baseline_samples": 3,
+            "median_absolute_deviation": 1,
+            "actual_count": 10,
+            "percentage_change": -16.7,
+            "reason": "normal_variation"
+          }
+        },
+        "evo_Protection": {
+          "count": 130,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 132,
+            "baseline_samples": 5,
+            "median_absolute_deviation": 2,
+            "actual_count": 130,
+            "percentage_change": -1.5,
+            "reason": "normal_variation"
+          }
+        },
+        "evo_Skis": {
+          "count": 152,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 180.5,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 18.5,
+            "actual_count": 152,
+            "percentage_change": -15.8,
+            "reason": "normal_variation"
+          }
+        }
+      },
+      "scanned_at": "2026-12-07T08:26:22+00:00",
+      "feeds": {
+        "Gear West": 5461,
+        "Utah Ski": 567,
+        "evo": 23791,
+        "Triple 8": 50,
+        "Bern": 10,
+        "Demon": 218,
+        "Zeitbike": 101,
+        "Smith": 698,
+        "Willis Ski and Board": 677,
+        "The Pro Ski and Ride": 155,
+        "Aspen Ski and Board": 921,
+        "Skipro": 2060,
+        "Ski Essentials": 255,
+        "EVOC": 218
+      }
     }
   ],
   "baseline": {
     "Gear West_Boots": {
-      "date": "2026-12-06",
+      "date": "2026-12-07",
       "count": 250
     },
     "Gear West_Skis": {
-      "date": "2026-12-06",
-      "count": 153
+      "date": "2026-12-07",
+      "count": 152
     },
     "Utah Ski_Bindings": {
-      "date": "2026-12-06",
+      "date": "2026-12-07",
       "count": 2
     },
     "Utah Ski_Boots": {
-      "date": "2026-12-06",
+      "date": "2026-12-07",
       "count": 27
     },
     "Utah Ski_Helmets": {
-      "date": "2026-12-06",
+      "date": "2026-12-07",
       "count": 25
     },
     "Utah Ski_Poles": {
-      "date": "2026-12-06",
+      "date": "2026-12-07",
       "count": 21
     },
     "Utah Ski_Skis": {
-      "date": "2026-12-06",
+      "date": "2026-12-07",
       "count": 32
     },
     "evo_Bindings": {
-      "date": "2026-12-06",
-      "count": 20
+      "date": "2026-12-07",
+      "count": 21
     },
     "evo_Poles": {
-      "date": "2026-12-06",
-      "count": 11
+      "date": "2026-12-07",
+      "count": 10
     },
     "evo_Skis": {
-      "date": "2026-12-06",
-      "count": 153
+      "date": "2026-12-07",
+      "count": 152
     },
     "Christy Sports_Bindings": {
-      "date": "2026-12-06",
-      "count": 8
+      "date": "2026-12-07",
+      "count": 7
     },
     "Christy Sports_Boots": {
-      "date": "2026-12-06",
-      "count": 123
+      "date": "2026-12-07",
+      "count": 124
     },
     "Christy Sports_Poles": {
-      "date": "2026-12-06",
+      "date": "2026-12-07",
       "count": 3
     },
     "Christy Sports_Skis": {
-      "date": "2026-12-06",
+      "date": "2026-12-07",
       "count": 64
     },
     "The House_Bindings": {
-      "date": "2026-12-06",
+      "date": "2026-12-07",
       "count": 10
     },
     "The House_Boots": {
-      "date": "2026-12-06",
+      "date": "2026-12-07",
       "count": 75
     },
     "The House_Helmets": {
-      "date": "2026-12-06",
-      "count": 11
+      "date": "2026-12-07",
+      "count": 10
     },
     "The House_Poles": {
-      "date": "2026-12-06",
+      "date": "2026-12-07",
       "count": 9
     },
     "The House_Skis": {
-      "date": "2026-12-06",
+      "date": "2026-12-07",
       "count": 63
     },
     "Gear West_Helmets": {
-      "date": "2026-12-06",
+      "date": "2026-12-07",
       "count": 12
     },
     "Gear West_Protection": {
-      "date": "2026-12-06",
-      "count": 18
+      "date": "2026-12-07",
+      "count": 17
     },
     "The House_Protection": {
-      "date": "2026-12-06",
+      "date": "2026-12-07",
       "count": 22
     },
     "Utah Ski_Protection": {
-      "date": "2026-12-06",
+      "date": "2026-12-07",
       "count": 39
     },
     "evo_Helmets": {
-      "date": "2026-12-06",
-      "count": 129
+      "date": "2026-12-07",
+      "count": 130
     },
     "evo_Protection": {
-      "date": "2026-12-06",
-      "count": 134
+      "date": "2026-12-07",
+      "count": 130
     },
     "Bern_Helmets": {
-      "date": "2026-12-06",
+      "date": "2026-12-07",
       "count": 1
     },
     "Demon_Helmets": {
-      "date": "2026-12-06",
+      "date": "2026-12-07",
       "count": 1
     },
     "Demon_Protection": {
-      "date": "2026-12-06",
+      "date": "2026-12-07",
       "count": 4
     },
     "Triple 8_Helmets": {
-      "date": "2026-12-06",
+      "date": "2026-12-07",
       "count": 2
     },
     "Gear West_Bindings": {
-      "date": "2026-12-06",
+      "date": "2026-12-07",
       "count": 86
     },
     "Smith_Helmets": {
-      "date": "2026-12-06",
+      "date": "2026-12-07",
       "count": 6
     },
     "Smith_Protection": {
-      "date": "2026-12-06",
-      "count": 15
+      "date": "2026-12-07",
+      "count": 13
     },
     "evo_Boots": {
-      "date": "2026-12-06",
-      "count": 205
+      "date": "2026-12-07",
+      "count": 209
     },
     "Aspen Ski and Board_Bindings": {
-      "date": "2026-12-06",
+      "date": "2026-12-07",
       "count": 8
     },
     "Aspen Ski and Board_Boots": {
-      "date": "2026-12-06",
-      "count": 132
+      "date": "2026-12-07",
+      "count": 130
     },
     "Aspen Ski and Board_Helmets": {
-      "date": "2026-12-06",
+      "date": "2026-12-07",
       "count": 19
     },
     "Aspen Ski and Board_Poles": {
-      "date": "2026-12-06",
+      "date": "2026-12-07",
       "count": 23
     },
     "Aspen Ski and Board_Protection": {
-      "date": "2026-12-06",
+      "date": "2026-12-07",
       "count": 27
     },
     "Aspen Ski and Board_Skis": {
-      "date": "2026-12-06",
-      "count": 80
+      "date": "2026-12-07",
+      "count": 79
     },
     "Ski Essentials_Bindings": {
-      "date": "2026-12-06",
+      "date": "2026-12-07",
       "count": 18
     },
     "Ski Essentials_Boots": {
-      "date": "2026-12-06",
+      "date": "2026-12-07",
       "count": 47
     },
     "Ski Essentials_Helmets": {
-      "date": "2026-12-06",
+      "date": "2026-12-07",
       "count": 25
     },
     "Ski Essentials_Poles": {
-      "date": "2026-12-06",
+      "date": "2026-12-07",
       "count": 3
     },
     "Ski Essentials_Protection": {
-      "date": "2026-12-06",
+      "date": "2026-12-07",
       "count": 7
     },
     "Ski Essentials_Skis": {
-      "date": "2026-12-06",
+      "date": "2026-12-07",
       "count": 128
     },
     "Skipro_Bindings": {
-      "date": "2026-12-06",
+      "date": "2026-12-07",
       "count": 52
     },
     "Skipro_Boots": {
-      "date": "2026-12-06",
-      "count": 234
+      "date": "2026-12-07",
+      "count": 233
     },
     "Skipro_Helmets": {
-      "date": "2026-12-06",
+      "date": "2026-12-07",
       "count": 27
     },
     "Skipro_Skis": {
-      "date": "2026-12-06",
+      "date": "2026-12-07",
       "count": 165
     },
     "The Pro Ski and Ride_Bindings": {
-      "date": "2026-12-06",
+      "date": "2026-12-07",
       "count": 2
     },
     "The Pro Ski and Ride_Boots": {
-      "date": "2026-12-06",
-      "count": 31
+      "date": "2026-12-07",
+      "count": 29
     },
     "The Pro Ski and Ride_Helmets": {
-      "date": "2026-12-06",
+      "date": "2026-12-07",
       "count": 11
     },
     "The Pro Ski and Ride_Poles": {
-      "date": "2026-12-06",
+      "date": "2026-12-07",
       "count": 5
     },
     "The Pro Ski and Ride_Protection": {
-      "date": "2026-12-06",
+      "date": "2026-12-07",
       "count": 13
     },
     "The Pro Ski and Ride_Skis": {
-      "date": "2026-12-06",
-      "count": 19
+      "date": "2026-12-07",
+      "count": 18
     },
     "Willis Ski and Board_Bindings": {
-      "date": "2026-12-06",
+      "date": "2026-12-07",
       "count": 23
     },
     "Willis Ski and Board_Boots": {
-      "date": "2026-12-06",
-      "count": 86
+      "date": "2026-12-07",
+      "count": 85
     },
     "Willis Ski and Board_Helmets": {
-      "date": "2026-12-06",
+      "date": "2026-12-07",
       "count": 22
     },
     "Willis Ski and Board_Poles": {
-      "date": "2026-12-06",
+      "date": "2026-12-07",
       "count": 4
     },
     "Willis Ski and Board_Protection": {
-      "date": "2026-12-06",
+      "date": "2026-12-07",
       "count": 15
     },
     "Willis Ski and Board_Skis": {
-      "date": "2026-12-06",
+      "date": "2026-12-07",
       "count": 40
     },
     "Aspen Ski and Board_Packs": {
@@ -38140,64 +38839,60 @@
       "count": 1
     },
     "Skipro_Packs": {
-      "date": "2026-12-06",
+      "date": "2026-12-07",
       "count": 1
     },
     "The House_Packs": {
-      "date": "2026-12-06",
+      "date": "2026-12-07",
       "count": 13
     },
     "evo_Packs": {
-      "date": "2026-12-06",
+      "date": "2026-12-07",
       "count": 60
     },
     "Triple 8_Protection": {
-      "date": "2026-12-06",
+      "date": "2026-12-07",
       "count": 2
     },
     "EVOC_Packs": {
-      "date": "2026-12-06",
+      "date": "2026-12-07",
       "count": 3
     },
     "Gear West_Packs": {
-      "date": "2026-12-06",
+      "date": "2026-12-07",
       "count": 3
     },
     "Gear West_Poles": {
-      "date": "2026-12-06",
+      "date": "2026-12-07",
       "count": 17
     },
     "Peter Glenn_Bindings": {
-      "date": "2026-12-06",
+      "date": "2026-12-07",
       "count": 69
     },
     "Peter Glenn_Boots": {
-      "date": "2026-12-06",
+      "date": "2026-12-07",
       "count": 156
     },
     "Peter Glenn_Helmets": {
-      "date": "2026-12-06",
+      "date": "2026-12-07",
       "count": 24
     },
     "Peter Glenn_Poles": {
-      "date": "2026-12-06",
+      "date": "2026-12-07",
       "count": 3
     },
     "Peter Glenn_Protection": {
-      "date": "2026-12-06",
+      "date": "2026-12-07",
       "count": 14
     },
     "Peter Glenn_Skis": {
-      "date": "2026-12-06",
-      "count": 139
+      "date": "2026-12-07",
+      "count": 138
     }
   },
   "completeness_baseline": {
     "Aspen Ski and Board_Bindings": [
-      {
-        "date": "2026-11-23",
-        "count": 9
-      },
       {
         "date": "2026-11-24",
         "count": 9
@@ -38249,13 +38944,13 @@
       {
         "date": "2026-12-06",
         "count": 8
+      },
+      {
+        "date": "2026-12-07",
+        "count": 8
       }
     ],
     "Aspen Ski and Board_Boots": [
-      {
-        "date": "2026-11-23",
-        "count": 141
-      },
       {
         "date": "2026-11-24",
         "count": 140
@@ -38307,13 +39002,13 @@
       {
         "date": "2026-12-06",
         "count": 132
+      },
+      {
+        "date": "2026-12-07",
+        "count": 130
       }
     ],
     "Aspen Ski and Board_Helmets": [
-      {
-        "date": "2026-11-23",
-        "count": 20
-      },
       {
         "date": "2026-11-24",
         "count": 20
@@ -38364,15 +39059,15 @@
       },
       {
         "date": "2026-12-06",
+        "count": 19
+      },
+      {
+        "date": "2026-12-07",
         "count": 19
       }
     ],
     "Aspen Ski and Board_Packs": [
       {
-        "date": "2026-11-23",
-        "count": 0
-      },
-      {
         "date": "2026-11-24",
         "count": 0
       },
@@ -38422,15 +39117,15 @@
       },
       {
         "date": "2026-12-06",
+        "count": 0
+      },
+      {
+        "date": "2026-12-07",
         "count": 0
       }
     ],
     "Aspen Ski and Board_Poles": [
       {
-        "date": "2026-11-23",
-        "count": 23
-      },
-      {
         "date": "2026-11-24",
         "count": 23
       },
@@ -38481,13 +39176,13 @@
       {
         "date": "2026-12-06",
         "count": 23
+      },
+      {
+        "date": "2026-12-07",
+        "count": 23
       }
     ],
     "Aspen Ski and Board_Protection": [
-      {
-        "date": "2026-11-23",
-        "count": 34
-      },
       {
         "date": "2026-11-24",
         "count": 34
@@ -38539,13 +39234,13 @@
       {
         "date": "2026-12-06",
         "count": 27
+      },
+      {
+        "date": "2026-12-07",
+        "count": 27
       }
     ],
     "Aspen Ski and Board_Skis": [
-      {
-        "date": "2026-11-23",
-        "count": 92
-      },
       {
         "date": "2026-11-24",
         "count": 90
@@ -38597,13 +39292,13 @@
       {
         "date": "2026-12-06",
         "count": 80
+      },
+      {
+        "date": "2026-12-07",
+        "count": 79
       }
     ],
     "Bern_Bindings": [
-      {
-        "date": "2026-11-23",
-        "count": 0
-      },
       {
         "date": "2026-11-24",
         "count": 0
@@ -38654,15 +39349,15 @@
       },
       {
         "date": "2026-12-06",
+        "count": 0
+      },
+      {
+        "date": "2026-12-07",
         "count": 0
       }
     ],
     "Bern_Boots": [
       {
-        "date": "2026-11-23",
-        "count": 0
-      },
-      {
         "date": "2026-11-24",
         "count": 0
       },
@@ -38712,15 +39407,15 @@
       },
       {
         "date": "2026-12-06",
+        "count": 0
+      },
+      {
+        "date": "2026-12-07",
         "count": 0
       }
     ],
     "Bern_Helmets": [
       {
-        "date": "2026-11-23",
-        "count": 1
-      },
-      {
         "date": "2026-11-24",
         "count": 1
       },
@@ -38770,15 +39465,15 @@
       },
       {
         "date": "2026-12-06",
+        "count": 1
+      },
+      {
+        "date": "2026-12-07",
         "count": 1
       }
     ],
     "Bern_Packs": [
       {
-        "date": "2026-11-23",
-        "count": 0
-      },
-      {
         "date": "2026-11-24",
         "count": 0
       },
@@ -38828,15 +39523,15 @@
       },
       {
         "date": "2026-12-06",
+        "count": 0
+      },
+      {
+        "date": "2026-12-07",
         "count": 0
       }
     ],
     "Bern_Poles": [
       {
-        "date": "2026-11-23",
-        "count": 0
-      },
-      {
         "date": "2026-11-24",
         "count": 0
       },
@@ -38886,15 +39581,15 @@
       },
       {
         "date": "2026-12-06",
+        "count": 0
+      },
+      {
+        "date": "2026-12-07",
         "count": 0
       }
     ],
     "Bern_Protection": [
       {
-        "date": "2026-11-23",
-        "count": 0
-      },
-      {
         "date": "2026-11-24",
         "count": 0
       },
@@ -38944,15 +39639,15 @@
       },
       {
         "date": "2026-12-06",
+        "count": 0
+      },
+      {
+        "date": "2026-12-07",
         "count": 0
       }
     ],
     "Bern_Skis": [
       {
-        "date": "2026-11-23",
-        "count": 0
-      },
-      {
         "date": "2026-11-24",
         "count": 0
       },
@@ -39003,13 +39698,13 @@
       {
         "date": "2026-12-06",
         "count": 0
+      },
+      {
+        "date": "2026-12-07",
+        "count": 0
       }
     ],
     "Christy Sports_Bindings": [
-      {
-        "date": "2026-11-23",
-        "count": 8
-      },
       {
         "date": "2026-11-24",
         "count": 8
@@ -39061,13 +39756,13 @@
       {
         "date": "2026-12-06",
         "count": 8
+      },
+      {
+        "date": "2026-12-07",
+        "count": 7
       }
     ],
     "Christy Sports_Boots": [
-      {
-        "date": "2026-11-23",
-        "count": 144
-      },
       {
         "date": "2026-11-24",
         "count": 143
@@ -39119,13 +39814,13 @@
       {
         "date": "2026-12-06",
         "count": 123
+      },
+      {
+        "date": "2026-12-07",
+        "count": 124
       }
     ],
     "Christy Sports_Helmets": [
-      {
-        "date": "2026-11-23",
-        "count": 0
-      },
       {
         "date": "2026-11-24",
         "count": 0
@@ -39176,15 +39871,15 @@
       },
       {
         "date": "2026-12-06",
+        "count": 0
+      },
+      {
+        "date": "2026-12-07",
         "count": 0
       }
     ],
     "Christy Sports_Packs": [
       {
-        "date": "2026-11-23",
-        "count": 0
-      },
-      {
         "date": "2026-11-24",
         "count": 0
       },
@@ -39234,15 +39929,15 @@
       },
       {
         "date": "2026-12-06",
+        "count": 0
+      },
+      {
+        "date": "2026-12-07",
         "count": 0
       }
     ],
     "Christy Sports_Poles": [
       {
-        "date": "2026-11-23",
-        "count": 3
-      },
-      {
         "date": "2026-11-24",
         "count": 3
       },
@@ -39292,15 +39987,15 @@
       },
       {
         "date": "2026-12-06",
+        "count": 3
+      },
+      {
+        "date": "2026-12-07",
         "count": 3
       }
     ],
     "Christy Sports_Protection": [
       {
-        "date": "2026-11-23",
-        "count": 0
-      },
-      {
         "date": "2026-11-24",
         "count": 0
       },
@@ -39351,13 +40046,13 @@
       {
         "date": "2026-12-06",
         "count": 0
+      },
+      {
+        "date": "2026-12-07",
+        "count": 0
       }
     ],
     "Christy Sports_Skis": [
-      {
-        "date": "2026-11-23",
-        "count": 93
-      },
       {
         "date": "2026-11-24",
         "count": 88
@@ -39409,13 +40104,13 @@
       {
         "date": "2026-12-06",
         "count": 64
+      },
+      {
+        "date": "2026-12-07",
+        "count": 64
       }
     ],
     "Demon_Bindings": [
-      {
-        "date": "2026-11-23",
-        "count": 0
-      },
       {
         "date": "2026-11-24",
         "count": 0
@@ -39466,15 +40161,15 @@
       },
       {
         "date": "2026-12-06",
+        "count": 0
+      },
+      {
+        "date": "2026-12-07",
         "count": 0
       }
     ],
     "Demon_Boots": [
       {
-        "date": "2026-11-23",
-        "count": 0
-      },
-      {
         "date": "2026-11-24",
         "count": 0
       },
@@ -39524,15 +40219,15 @@
       },
       {
         "date": "2026-12-06",
+        "count": 0
+      },
+      {
+        "date": "2026-12-07",
         "count": 0
       }
     ],
     "Demon_Helmets": [
       {
-        "date": "2026-11-23",
-        "count": 1
-      },
-      {
         "date": "2026-11-24",
         "count": 1
       },
@@ -39582,15 +40277,15 @@
       },
       {
         "date": "2026-12-06",
+        "count": 1
+      },
+      {
+        "date": "2026-12-07",
         "count": 1
       }
     ],
     "Demon_Packs": [
       {
-        "date": "2026-11-23",
-        "count": 0
-      },
-      {
         "date": "2026-11-24",
         "count": 0
       },
@@ -39640,15 +40335,15 @@
       },
       {
         "date": "2026-12-06",
+        "count": 0
+      },
+      {
+        "date": "2026-12-07",
         "count": 0
       }
     ],
     "Demon_Poles": [
       {
-        "date": "2026-11-23",
-        "count": 0
-      },
-      {
         "date": "2026-11-24",
         "count": 0
       },
@@ -39699,13 +40394,13 @@
       {
         "date": "2026-12-06",
         "count": 0
+      },
+      {
+        "date": "2026-12-07",
+        "count": 0
       }
     ],
     "Demon_Protection": [
-      {
-        "date": "2026-11-23",
-        "count": 3
-      },
       {
         "date": "2026-11-24",
         "count": 3
@@ -39757,13 +40452,13 @@
       {
         "date": "2026-12-06",
         "count": 4
+      },
+      {
+        "date": "2026-12-07",
+        "count": 4
       }
     ],
     "Demon_Skis": [
-      {
-        "date": "2026-11-23",
-        "count": 0
-      },
       {
         "date": "2026-11-24",
         "count": 0
@@ -39814,15 +40509,15 @@
       },
       {
         "date": "2026-12-06",
+        "count": 0
+      },
+      {
+        "date": "2026-12-07",
         "count": 0
       }
     ],
     "EVOC_Bindings": [
       {
-        "date": "2026-11-23",
-        "count": 0
-      },
-      {
         "date": "2026-11-24",
         "count": 0
       },
@@ -39872,15 +40567,15 @@
       },
       {
         "date": "2026-12-06",
+        "count": 0
+      },
+      {
+        "date": "2026-12-07",
         "count": 0
       }
     ],
     "EVOC_Boots": [
       {
-        "date": "2026-11-23",
-        "count": 0
-      },
-      {
         "date": "2026-11-24",
         "count": 0
       },
@@ -39930,15 +40625,15 @@
       },
       {
         "date": "2026-12-06",
+        "count": 0
+      },
+      {
+        "date": "2026-12-07",
         "count": 0
       }
     ],
     "EVOC_Helmets": [
       {
-        "date": "2026-11-23",
-        "count": 0
-      },
-      {
         "date": "2026-11-24",
         "count": 0
       },
@@ -39988,15 +40683,15 @@
       },
       {
         "date": "2026-12-06",
+        "count": 0
+      },
+      {
+        "date": "2026-12-07",
         "count": 0
       }
     ],
     "EVOC_Packs": [
       {
-        "date": "2026-11-23",
-        "count": 3
-      },
-      {
         "date": "2026-11-24",
         "count": 3
       },
@@ -40046,15 +40741,15 @@
       },
       {
         "date": "2026-12-06",
+        "count": 3
+      },
+      {
+        "date": "2026-12-07",
         "count": 3
       }
     ],
     "EVOC_Poles": [
       {
-        "date": "2026-11-23",
-        "count": 0
-      },
-      {
         "date": "2026-11-24",
         "count": 0
       },
@@ -40104,15 +40799,15 @@
       },
       {
         "date": "2026-12-06",
+        "count": 0
+      },
+      {
+        "date": "2026-12-07",
         "count": 0
       }
     ],
     "EVOC_Protection": [
       {
-        "date": "2026-11-23",
-        "count": 0
-      },
-      {
         "date": "2026-11-24",
         "count": 0
       },
@@ -40162,15 +40857,15 @@
       },
       {
         "date": "2026-12-06",
+        "count": 0
+      },
+      {
+        "date": "2026-12-07",
         "count": 0
       }
     ],
     "EVOC_Skis": [
       {
-        "date": "2026-11-23",
-        "count": 0
-      },
-      {
         "date": "2026-11-24",
         "count": 0
       },
@@ -40221,13 +40916,13 @@
       {
         "date": "2026-12-06",
         "count": 0
+      },
+      {
+        "date": "2026-12-07",
+        "count": 0
       }
     ],
     "Gear West_Bindings": [
-      {
-        "date": "2026-11-23",
-        "count": 3
-      },
       {
         "date": "2026-11-24",
         "count": 3
@@ -40279,13 +40974,13 @@
       {
         "date": "2026-12-06",
         "count": 86
+      },
+      {
+        "date": "2026-12-07",
+        "count": 86
       }
     ],
     "Gear West_Boots": [
-      {
-        "date": "2026-11-23",
-        "count": 163
-      },
       {
         "date": "2026-11-24",
         "count": 163
@@ -40337,13 +41032,13 @@
       {
         "date": "2026-12-06",
         "count": 250
+      },
+      {
+        "date": "2026-12-07",
+        "count": 250
       }
     ],
     "Gear West_Helmets": [
-      {
-        "date": "2026-11-23",
-        "count": 6
-      },
       {
         "date": "2026-11-24",
         "count": 6
@@ -40395,13 +41090,13 @@
       {
         "date": "2026-12-06",
         "count": 12
+      },
+      {
+        "date": "2026-12-07",
+        "count": 12
       }
     ],
     "Gear West_Packs": [
-      {
-        "date": "2026-11-23",
-        "count": 0
-      },
       {
         "date": "2026-11-24",
         "count": 0
@@ -40452,15 +41147,15 @@
       },
       {
         "date": "2026-12-06",
+        "count": 3
+      },
+      {
+        "date": "2026-12-07",
         "count": 3
       }
     ],
     "Gear West_Poles": [
       {
-        "date": "2026-11-23",
-        "count": 0
-      },
-      {
         "date": "2026-11-24",
         "count": 0
       },
@@ -40511,13 +41206,13 @@
       {
         "date": "2026-12-06",
         "count": 17
+      },
+      {
+        "date": "2026-12-07",
+        "count": 17
       }
     ],
     "Gear West_Protection": [
-      {
-        "date": "2026-11-23",
-        "count": 6
-      },
       {
         "date": "2026-11-24",
         "count": 6
@@ -40569,13 +41264,13 @@
       {
         "date": "2026-12-06",
         "count": 18
+      },
+      {
+        "date": "2026-12-07",
+        "count": 17
       }
     ],
     "Gear West_Skis": [
-      {
-        "date": "2026-11-23",
-        "count": 133
-      },
       {
         "date": "2026-11-24",
         "count": 133
@@ -40627,6 +41322,10 @@
       {
         "date": "2026-12-06",
         "count": 153
+      },
+      {
+        "date": "2026-12-07",
+        "count": 152
       }
     ],
     "Peter Glenn_Bindings": [
@@ -40636,6 +41335,10 @@
       },
       {
         "date": "2026-12-06",
+        "count": 69
+      },
+      {
+        "date": "2026-12-07",
         "count": 69
       }
     ],
@@ -40647,6 +41350,10 @@
       {
         "date": "2026-12-06",
         "count": 156
+      },
+      {
+        "date": "2026-12-07",
+        "count": 156
       }
     ],
     "Peter Glenn_Helmets": [
@@ -40656,6 +41363,10 @@
       },
       {
         "date": "2026-12-06",
+        "count": 24
+      },
+      {
+        "date": "2026-12-07",
         "count": 24
       }
     ],
@@ -40667,6 +41378,10 @@
       {
         "date": "2026-12-06",
         "count": 0
+      },
+      {
+        "date": "2026-12-07",
+        "count": 0
       }
     ],
     "Peter Glenn_Poles": [
@@ -40676,6 +41391,10 @@
       },
       {
         "date": "2026-12-06",
+        "count": 3
+      },
+      {
+        "date": "2026-12-07",
         "count": 3
       }
     ],
@@ -40687,6 +41406,10 @@
       {
         "date": "2026-12-06",
         "count": 14
+      },
+      {
+        "date": "2026-12-07",
+        "count": 14
       }
     ],
     "Peter Glenn_Skis": [
@@ -40697,6 +41420,10 @@
       {
         "date": "2026-12-06",
         "count": 139
+      },
+      {
+        "date": "2026-12-07",
+        "count": 138
       }
     ],
     "SkatePro_Helmets": [
@@ -40817,10 +41544,6 @@
     ],
     "Ski Essentials_Bindings": [
       {
-        "date": "2026-11-23",
-        "count": 20
-      },
-      {
         "date": "2026-11-24",
         "count": 20
       },
@@ -40871,13 +41594,13 @@
       {
         "date": "2026-12-06",
         "count": 18
+      },
+      {
+        "date": "2026-12-07",
+        "count": 18
       }
     ],
     "Ski Essentials_Boots": [
-      {
-        "date": "2026-11-23",
-        "count": 47
-      },
       {
         "date": "2026-11-24",
         "count": 47
@@ -40929,13 +41652,13 @@
       {
         "date": "2026-12-06",
         "count": 47
+      },
+      {
+        "date": "2026-12-07",
+        "count": 47
       }
     ],
     "Ski Essentials_Helmets": [
-      {
-        "date": "2026-11-23",
-        "count": 31
-      },
       {
         "date": "2026-11-24",
         "count": 31
@@ -40987,13 +41710,13 @@
       {
         "date": "2026-12-06",
         "count": 25
+      },
+      {
+        "date": "2026-12-07",
+        "count": 25
       }
     ],
     "Ski Essentials_Packs": [
-      {
-        "date": "2026-11-23",
-        "count": 0
-      },
       {
         "date": "2026-11-24",
         "count": 0
@@ -41044,15 +41767,15 @@
       },
       {
         "date": "2026-12-06",
+        "count": 0
+      },
+      {
+        "date": "2026-12-07",
         "count": 0
       }
     ],
     "Ski Essentials_Poles": [
       {
-        "date": "2026-11-23",
-        "count": 3
-      },
-      {
         "date": "2026-11-24",
         "count": 3
       },
@@ -41102,15 +41825,15 @@
       },
       {
         "date": "2026-12-06",
+        "count": 3
+      },
+      {
+        "date": "2026-12-07",
         "count": 3
       }
     ],
     "Ski Essentials_Protection": [
       {
-        "date": "2026-11-23",
-        "count": 8
-      },
-      {
         "date": "2026-11-24",
         "count": 8
       },
@@ -41161,13 +41884,13 @@
       {
         "date": "2026-12-06",
         "count": 7
+      },
+      {
+        "date": "2026-12-07",
+        "count": 7
       }
     ],
     "Ski Essentials_Skis": [
-      {
-        "date": "2026-11-23",
-        "count": 129
-      },
       {
         "date": "2026-11-24",
         "count": 129
@@ -41219,13 +41942,13 @@
       {
         "date": "2026-12-06",
         "count": 128
+      },
+      {
+        "date": "2026-12-07",
+        "count": 128
       }
     ],
     "Skipro_Bindings": [
-      {
-        "date": "2026-11-23",
-        "count": 54
-      },
       {
         "date": "2026-11-24",
         "count": 54
@@ -41277,13 +42000,13 @@
       {
         "date": "2026-12-06",
         "count": 52
+      },
+      {
+        "date": "2026-12-07",
+        "count": 52
       }
     ],
     "Skipro_Boots": [
-      {
-        "date": "2026-11-23",
-        "count": 238
-      },
       {
         "date": "2026-11-24",
         "count": 238
@@ -41335,13 +42058,13 @@
       {
         "date": "2026-12-06",
         "count": 234
+      },
+      {
+        "date": "2026-12-07",
+        "count": 233
       }
     ],
     "Skipro_Helmets": [
-      {
-        "date": "2026-11-23",
-        "count": 28
-      },
       {
         "date": "2026-11-24",
         "count": 28
@@ -41392,15 +42115,15 @@
       },
       {
         "date": "2026-12-06",
+        "count": 27
+      },
+      {
+        "date": "2026-12-07",
         "count": 27
       }
     ],
     "Skipro_Packs": [
       {
-        "date": "2026-11-23",
-        "count": 1
-      },
-      {
         "date": "2026-11-24",
         "count": 1
       },
@@ -41450,15 +42173,15 @@
       },
       {
         "date": "2026-12-06",
+        "count": 1
+      },
+      {
+        "date": "2026-12-07",
         "count": 1
       }
     ],
     "Skipro_Poles": [
       {
-        "date": "2026-11-23",
-        "count": 0
-      },
-      {
         "date": "2026-11-24",
         "count": 0
       },
@@ -41508,15 +42231,15 @@
       },
       {
         "date": "2026-12-06",
+        "count": 0
+      },
+      {
+        "date": "2026-12-07",
         "count": 0
       }
     ],
     "Skipro_Protection": [
       {
-        "date": "2026-11-23",
-        "count": 0
-      },
-      {
         "date": "2026-11-24",
         "count": 0
       },
@@ -41567,13 +42290,13 @@
       {
         "date": "2026-12-06",
         "count": 0
+      },
+      {
+        "date": "2026-12-07",
+        "count": 0
       }
     ],
     "Skipro_Skis": [
-      {
-        "date": "2026-11-23",
-        "count": 186
-      },
       {
         "date": "2026-11-24",
         "count": 183
@@ -41625,13 +42348,13 @@
       {
         "date": "2026-12-06",
         "count": 165
+      },
+      {
+        "date": "2026-12-07",
+        "count": 165
       }
     ],
     "Smith_Bindings": [
-      {
-        "date": "2026-11-23",
-        "count": 0
-      },
       {
         "date": "2026-11-24",
         "count": 0
@@ -41682,15 +42405,15 @@
       },
       {
         "date": "2026-12-06",
+        "count": 0
+      },
+      {
+        "date": "2026-12-07",
         "count": 0
       }
     ],
     "Smith_Boots": [
       {
-        "date": "2026-11-23",
-        "count": 0
-      },
-      {
         "date": "2026-11-24",
         "count": 0
       },
@@ -41741,13 +42464,13 @@
       {
         "date": "2026-12-06",
         "count": 0
+      },
+      {
+        "date": "2026-12-07",
+        "count": 0
       }
     ],
     "Smith_Helmets": [
-      {
-        "date": "2026-11-23",
-        "count": 8
-      },
       {
         "date": "2026-11-24",
         "count": 8
@@ -41799,13 +42522,13 @@
       {
         "date": "2026-12-06",
         "count": 6
+      },
+      {
+        "date": "2026-12-07",
+        "count": 6
       }
     ],
     "Smith_Packs": [
-      {
-        "date": "2026-11-23",
-        "count": 0
-      },
       {
         "date": "2026-11-24",
         "count": 0
@@ -41856,15 +42579,15 @@
       },
       {
         "date": "2026-12-06",
+        "count": 0
+      },
+      {
+        "date": "2026-12-07",
         "count": 0
       }
     ],
     "Smith_Poles": [
       {
-        "date": "2026-11-23",
-        "count": 0
-      },
-      {
         "date": "2026-11-24",
         "count": 0
       },
@@ -41915,13 +42638,13 @@
       {
         "date": "2026-12-06",
         "count": 0
+      },
+      {
+        "date": "2026-12-07",
+        "count": 0
       }
     ],
     "Smith_Protection": [
-      {
-        "date": "2026-11-23",
-        "count": 19
-      },
       {
         "date": "2026-11-24",
         "count": 19
@@ -41973,13 +42696,13 @@
       {
         "date": "2026-12-06",
         "count": 15
+      },
+      {
+        "date": "2026-12-07",
+        "count": 13
       }
     ],
     "Smith_Skis": [
-      {
-        "date": "2026-11-23",
-        "count": 0
-      },
       {
         "date": "2026-11-24",
         "count": 0
@@ -42030,15 +42753,15 @@
       },
       {
         "date": "2026-12-06",
+        "count": 0
+      },
+      {
+        "date": "2026-12-07",
         "count": 0
       }
     ],
     "The House_Bindings": [
       {
-        "date": "2026-11-23",
-        "count": 9
-      },
-      {
         "date": "2026-11-24",
         "count": 9
       },
@@ -42089,13 +42812,13 @@
       {
         "date": "2026-12-06",
         "count": 10
+      },
+      {
+        "date": "2026-12-07",
+        "count": 10
       }
     ],
     "The House_Boots": [
-      {
-        "date": "2026-11-23",
-        "count": 80
-      },
       {
         "date": "2026-11-24",
         "count": 79
@@ -42147,13 +42870,13 @@
       {
         "date": "2026-12-06",
         "count": 75
+      },
+      {
+        "date": "2026-12-07",
+        "count": 75
       }
     ],
     "The House_Helmets": [
-      {
-        "date": "2026-11-23",
-        "count": 15
-      },
       {
         "date": "2026-11-24",
         "count": 15
@@ -42205,13 +42928,13 @@
       {
         "date": "2026-12-06",
         "count": 11
+      },
+      {
+        "date": "2026-12-07",
+        "count": 10
       }
     ],
     "The House_Packs": [
-      {
-        "date": "2026-11-23",
-        "count": 12
-      },
       {
         "date": "2026-11-24",
         "count": 12
@@ -42263,13 +42986,13 @@
       {
         "date": "2026-12-06",
         "count": 13
+      },
+      {
+        "date": "2026-12-07",
+        "count": 13
       }
     ],
     "The House_Poles": [
-      {
-        "date": "2026-11-23",
-        "count": 14
-      },
       {
         "date": "2026-11-24",
         "count": 14
@@ -42321,13 +43044,13 @@
       {
         "date": "2026-12-06",
         "count": 9
+      },
+      {
+        "date": "2026-12-07",
+        "count": 9
       }
     ],
     "The House_Protection": [
-      {
-        "date": "2026-11-23",
-        "count": 26
-      },
       {
         "date": "2026-11-24",
         "count": 26
@@ -42379,13 +43102,13 @@
       {
         "date": "2026-12-06",
         "count": 22
+      },
+      {
+        "date": "2026-12-07",
+        "count": 22
       }
     ],
     "The House_Skis": [
-      {
-        "date": "2026-11-23",
-        "count": 66
-      },
       {
         "date": "2026-11-24",
         "count": 66
@@ -42436,15 +43159,15 @@
       },
       {
         "date": "2026-12-06",
+        "count": 63
+      },
+      {
+        "date": "2026-12-07",
         "count": 63
       }
     ],
     "The Pro Ski and Ride_Bindings": [
       {
-        "date": "2026-11-23",
-        "count": 2
-      },
-      {
         "date": "2026-11-24",
         "count": 2
       },
@@ -42495,13 +43218,13 @@
       {
         "date": "2026-12-06",
         "count": 2
+      },
+      {
+        "date": "2026-12-07",
+        "count": 2
       }
     ],
     "The Pro Ski and Ride_Boots": [
-      {
-        "date": "2026-11-23",
-        "count": 33
-      },
       {
         "date": "2026-11-24",
         "count": 33
@@ -42553,13 +43276,13 @@
       {
         "date": "2026-12-06",
         "count": 31
+      },
+      {
+        "date": "2026-12-07",
+        "count": 29
       }
     ],
     "The Pro Ski and Ride_Helmets": [
-      {
-        "date": "2026-11-23",
-        "count": 11
-      },
       {
         "date": "2026-11-24",
         "count": 11
@@ -42610,15 +43333,15 @@
       },
       {
         "date": "2026-12-06",
+        "count": 11
+      },
+      {
+        "date": "2026-12-07",
         "count": 11
       }
     ],
     "The Pro Ski and Ride_Packs": [
       {
-        "date": "2026-11-23",
-        "count": 0
-      },
-      {
         "date": "2026-11-24",
         "count": 0
       },
@@ -42668,15 +43391,15 @@
       },
       {
         "date": "2026-12-06",
+        "count": 0
+      },
+      {
+        "date": "2026-12-07",
         "count": 0
       }
     ],
     "The Pro Ski and Ride_Poles": [
       {
-        "date": "2026-11-23",
-        "count": 5
-      },
-      {
         "date": "2026-11-24",
         "count": 5
       },
@@ -42726,15 +43449,15 @@
       },
       {
         "date": "2026-12-06",
+        "count": 5
+      },
+      {
+        "date": "2026-12-07",
         "count": 5
       }
     ],
     "The Pro Ski and Ride_Protection": [
       {
-        "date": "2026-11-23",
-        "count": 15
-      },
-      {
         "date": "2026-11-24",
         "count": 15
       },
@@ -42785,13 +43508,13 @@
       {
         "date": "2026-12-06",
         "count": 13
+      },
+      {
+        "date": "2026-12-07",
+        "count": 13
       }
     ],
     "The Pro Ski and Ride_Skis": [
-      {
-        "date": "2026-11-23",
-        "count": 27
-      },
       {
         "date": "2026-11-24",
         "count": 27
@@ -42843,13 +43566,13 @@
       {
         "date": "2026-12-06",
         "count": 19
+      },
+      {
+        "date": "2026-12-07",
+        "count": 18
       }
     ],
     "Triple 8_Bindings": [
-      {
-        "date": "2026-11-23",
-        "count": 0
-      },
       {
         "date": "2026-11-24",
         "count": 0
@@ -42900,15 +43623,15 @@
       },
       {
         "date": "2026-12-06",
+        "count": 0
+      },
+      {
+        "date": "2026-12-07",
         "count": 0
       }
     ],
     "Triple 8_Boots": [
       {
-        "date": "2026-11-23",
-        "count": 0
-      },
-      {
         "date": "2026-11-24",
         "count": 0
       },
@@ -42958,15 +43681,15 @@
       },
       {
         "date": "2026-12-06",
+        "count": 0
+      },
+      {
+        "date": "2026-12-07",
         "count": 0
       }
     ],
     "Triple 8_Helmets": [
       {
-        "date": "2026-11-23",
-        "count": 2
-      },
-      {
         "date": "2026-11-24",
         "count": 2
       },
@@ -43016,15 +43739,15 @@
       },
       {
         "date": "2026-12-06",
+        "count": 2
+      },
+      {
+        "date": "2026-12-07",
         "count": 2
       }
     ],
     "Triple 8_Packs": [
       {
-        "date": "2026-11-23",
-        "count": 0
-      },
-      {
         "date": "2026-11-24",
         "count": 0
       },
@@ -43074,15 +43797,15 @@
       },
       {
         "date": "2026-12-06",
+        "count": 0
+      },
+      {
+        "date": "2026-12-07",
         "count": 0
       }
     ],
     "Triple 8_Poles": [
       {
-        "date": "2026-11-23",
-        "count": 0
-      },
-      {
         "date": "2026-11-24",
         "count": 0
       },
@@ -43132,15 +43855,15 @@
       },
       {
         "date": "2026-12-06",
+        "count": 0
+      },
+      {
+        "date": "2026-12-07",
         "count": 0
       }
     ],
     "Triple 8_Protection": [
       {
-        "date": "2026-11-23",
-        "count": 2
-      },
-      {
         "date": "2026-11-24",
         "count": 2
       },
@@ -43190,15 +43913,15 @@
       },
       {
         "date": "2026-12-06",
+        "count": 2
+      },
+      {
+        "date": "2026-12-07",
         "count": 2
       }
     ],
     "Triple 8_Skis": [
       {
-        "date": "2026-11-23",
-        "count": 0
-      },
-      {
         "date": "2026-11-24",
         "count": 0
       },
@@ -43248,15 +43971,15 @@
       },
       {
         "date": "2026-12-06",
+        "count": 0
+      },
+      {
+        "date": "2026-12-07",
         "count": 0
       }
     ],
     "Utah Ski_Bindings": [
       {
-        "date": "2026-11-23",
-        "count": 3
-      },
-      {
         "date": "2026-11-24",
         "count": 3
       },
@@ -43307,13 +44030,13 @@
       {
         "date": "2026-12-06",
         "count": 2
+      },
+      {
+        "date": "2026-12-07",
+        "count": 2
       }
     ],
     "Utah Ski_Boots": [
-      {
-        "date": "2026-11-23",
-        "count": 25
-      },
       {
         "date": "2026-11-24",
         "count": 25
@@ -43365,13 +44088,13 @@
       {
         "date": "2026-12-06",
         "count": 27
+      },
+      {
+        "date": "2026-12-07",
+        "count": 27
       }
     ],
     "Utah Ski_Helmets": [
-      {
-        "date": "2026-11-23",
-        "count": 25
-      },
       {
         "date": "2026-11-24",
         "count": 24
@@ -43423,13 +44146,13 @@
       {
         "date": "2026-12-06",
         "count": 25
+      },
+      {
+        "date": "2026-12-07",
+        "count": 25
       }
     ],
     "Utah Ski_Packs": [
-      {
-        "date": "2026-11-23",
-        "count": 0
-      },
       {
         "date": "2026-11-24",
         "count": 0
@@ -43480,15 +44203,15 @@
       },
       {
         "date": "2026-12-06",
+        "count": 0
+      },
+      {
+        "date": "2026-12-07",
         "count": 0
       }
     ],
     "Utah Ski_Poles": [
       {
-        "date": "2026-11-23",
-        "count": 25
-      },
-      {
         "date": "2026-11-24",
         "count": 24
       },
@@ -43539,13 +44262,13 @@
       {
         "date": "2026-12-06",
         "count": 21
+      },
+      {
+        "date": "2026-12-07",
+        "count": 21
       }
     ],
     "Utah Ski_Protection": [
-      {
-        "date": "2026-11-23",
-        "count": 39
-      },
       {
         "date": "2026-11-24",
         "count": 39
@@ -43597,13 +44320,13 @@
       {
         "date": "2026-12-06",
         "count": 39
+      },
+      {
+        "date": "2026-12-07",
+        "count": 39
       }
     ],
     "Utah Ski_Skis": [
-      {
-        "date": "2026-11-23",
-        "count": 47
-      },
       {
         "date": "2026-11-24",
         "count": 45
@@ -43655,13 +44378,13 @@
       {
         "date": "2026-12-06",
         "count": 32
+      },
+      {
+        "date": "2026-12-07",
+        "count": 32
       }
     ],
     "Willis Ski and Board_Bindings": [
-      {
-        "date": "2026-11-23",
-        "count": 24
-      },
       {
         "date": "2026-11-24",
         "count": 24
@@ -43713,13 +44436,13 @@
       {
         "date": "2026-12-06",
         "count": 23
+      },
+      {
+        "date": "2026-12-07",
+        "count": 23
       }
     ],
     "Willis Ski and Board_Boots": [
-      {
-        "date": "2026-11-23",
-        "count": 92
-      },
       {
         "date": "2026-11-24",
         "count": 92
@@ -43771,13 +44494,13 @@
       {
         "date": "2026-12-06",
         "count": 86
+      },
+      {
+        "date": "2026-12-07",
+        "count": 85
       }
     ],
     "Willis Ski and Board_Helmets": [
-      {
-        "date": "2026-11-23",
-        "count": 22
-      },
       {
         "date": "2026-11-24",
         "count": 22
@@ -43828,15 +44551,15 @@
       },
       {
         "date": "2026-12-06",
+        "count": 22
+      },
+      {
+        "date": "2026-12-07",
         "count": 22
       }
     ],
     "Willis Ski and Board_Packs": [
       {
-        "date": "2026-11-23",
-        "count": 0
-      },
-      {
         "date": "2026-11-24",
         "count": 0
       },
@@ -43886,15 +44609,15 @@
       },
       {
         "date": "2026-12-06",
+        "count": 0
+      },
+      {
+        "date": "2026-12-07",
         "count": 0
       }
     ],
     "Willis Ski and Board_Poles": [
       {
-        "date": "2026-11-23",
-        "count": 4
-      },
-      {
         "date": "2026-11-24",
         "count": 4
       },
@@ -43944,15 +44667,15 @@
       },
       {
         "date": "2026-12-06",
+        "count": 4
+      },
+      {
+        "date": "2026-12-07",
         "count": 4
       }
     ],
     "Willis Ski and Board_Protection": [
       {
-        "date": "2026-11-23",
-        "count": 15
-      },
-      {
         "date": "2026-11-24",
         "count": 15
       },
@@ -44002,15 +44725,15 @@
       },
       {
         "date": "2026-12-06",
+        "count": 15
+      },
+      {
+        "date": "2026-12-07",
         "count": 15
       }
     ],
     "Willis Ski and Board_Skis": [
       {
-        "date": "2026-11-23",
-        "count": 46
-      },
-      {
         "date": "2026-11-24",
         "count": 46
       },
@@ -44060,15 +44783,15 @@
       },
       {
         "date": "2026-12-06",
+        "count": 40
+      },
+      {
+        "date": "2026-12-07",
         "count": 40
       }
     ],
     "Zeitbike_Bindings": [
       {
-        "date": "2026-11-23",
-        "count": 0
-      },
-      {
         "date": "2026-11-24",
         "count": 0
       },
@@ -44118,15 +44841,15 @@
       },
       {
         "date": "2026-12-06",
+        "count": 0
+      },
+      {
+        "date": "2026-12-07",
         "count": 0
       }
     ],
     "Zeitbike_Boots": [
       {
-        "date": "2026-11-23",
-        "count": 0
-      },
-      {
         "date": "2026-11-24",
         "count": 0
       },
@@ -44176,15 +44899,15 @@
       },
       {
         "date": "2026-12-06",
+        "count": 0
+      },
+      {
+        "date": "2026-12-07",
         "count": 0
       }
     ],
     "Zeitbike_Helmets": [
       {
-        "date": "2026-11-23",
-        "count": 0
-      },
-      {
         "date": "2026-11-24",
         "count": 0
       },
@@ -44234,15 +44957,15 @@
       },
       {
         "date": "2026-12-06",
+        "count": 0
+      },
+      {
+        "date": "2026-12-07",
         "count": 0
       }
     ],
     "Zeitbike_Packs": [
       {
-        "date": "2026-11-23",
-        "count": 0
-      },
-      {
         "date": "2026-11-24",
         "count": 0
       },
@@ -44292,15 +45015,15 @@
       },
       {
         "date": "2026-12-06",
+        "count": 0
+      },
+      {
+        "date": "2026-12-07",
         "count": 0
       }
     ],
     "Zeitbike_Poles": [
       {
-        "date": "2026-11-23",
-        "count": 0
-      },
-      {
         "date": "2026-11-24",
         "count": 0
       },
@@ -44350,15 +45073,15 @@
       },
       {
         "date": "2026-12-06",
+        "count": 0
+      },
+      {
+        "date": "2026-12-07",
         "count": 0
       }
     ],
     "Zeitbike_Protection": [
       {
-        "date": "2026-11-23",
-        "count": 0
-      },
-      {
         "date": "2026-11-24",
         "count": 0
       },
@@ -44408,15 +45131,15 @@
       },
       {
         "date": "2026-12-06",
+        "count": 0
+      },
+      {
+        "date": "2026-12-07",
         "count": 0
       }
     ],
     "Zeitbike_Skis": [
       {
-        "date": "2026-11-23",
-        "count": 0
-      },
-      {
         "date": "2026-11-24",
         "count": 0
       },
@@ -44467,13 +45190,13 @@
       {
         "date": "2026-12-06",
         "count": 0
+      },
+      {
+        "date": "2026-12-07",
+        "count": 0
       }
     ],
     "evo_Bindings": [
-      {
-        "date": "2026-11-23",
-        "count": 22
-      },
       {
         "date": "2026-11-24",
         "count": 21
@@ -44525,13 +45248,13 @@
       {
         "date": "2026-12-06",
         "count": 20
+      },
+      {
+        "date": "2026-12-07",
+        "count": 21
       }
     ],
     "evo_Boots": [
-      {
-        "date": "2026-11-23",
-        "count": 210
-      },
       {
         "date": "2026-11-24",
         "count": 209
@@ -44583,13 +45306,13 @@
       {
         "date": "2026-12-06",
         "count": 205
+      },
+      {
+        "date": "2026-12-07",
+        "count": 209
       }
     ],
     "evo_Helmets": [
-      {
-        "date": "2026-11-23",
-        "count": 150
-      },
       {
         "date": "2026-11-24",
         "count": 149
@@ -44641,13 +45364,13 @@
       {
         "date": "2026-12-06",
         "count": 129
+      },
+      {
+        "date": "2026-12-07",
+        "count": 130
       }
     ],
     "evo_Packs": [
-      {
-        "date": "2026-11-23",
-        "count": 117
-      },
       {
         "date": "2026-11-24",
         "count": 114
@@ -44699,6 +45422,10 @@
       {
         "date": "2026-12-06",
         "count": 60
+      },
+      {
+        "date": "2026-12-07",
+        "count": 60
       }
     ],
     "evo_Poles": [
@@ -44713,6 +45440,10 @@
       {
         "date": "2026-12-06",
         "count": 11
+      },
+      {
+        "date": "2026-12-07",
+        "count": 10
       }
     ],
     "evo_Protection": [
@@ -44735,13 +45466,13 @@
       {
         "date": "2026-12-06",
         "count": 134
+      },
+      {
+        "date": "2026-12-07",
+        "count": 130
       }
     ],
     "evo_Skis": [
-      {
-        "date": "2026-11-23",
-        "count": 181
-      },
       {
         "date": "2026-11-24",
         "count": 181
@@ -44793,6 +45524,10 @@
       {
         "date": "2026-12-06",
         "count": 153
+      },
+      {
+        "date": "2026-12-07",
+        "count": 152
       }
     ]
   }
