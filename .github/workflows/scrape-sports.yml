@@ -64,10 +64,27 @@ jobs:
         if: steps.gate.outputs.scrape == 'true'
         run: pip install -r requirements.txt
 
+      - name: Restore subscriber watch journals (not published)
+        if: steps.gate.outputs.scrape == 'true' && (vars.ALERTS_DELIVERY_ENABLED == '1' || vars.ALERTS_DELIVERY_ENABLED == 'true')
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            alerts_state/bmx
+            alerts_state/ski
+            alerts_state/mtb
+          key: alerts-sports-v1-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: alerts-sports-v1-${{ github.ref_name }}-
+
       - name: Scrape
         if: steps.gate.outputs.scrape == 'true'
         env:
           CHOICE: ${{ inputs.sport || 'all' }}
+          # Subscriber product watches (alerts_delivery.py; product watches only on these sports,
+          # owner 2026-12-07). Off unless ALERTS_DELIVERY_ENABLED is set.
+          ALERTS_DELIVERY_ENABLED: ${{ vars.ALERTS_DELIVERY_ENABLED }}
+          ALERTS_ALLOW_BOOTSTRAP: ${{ vars.ALERTS_ALLOW_BOOTSTRAP }}
+          ALERTS_API_URL: ${{ vars.ALERTS_API_URL }}
+          ALERTS_HMAC_SECRET: ${{ secrets.ALERTS_HMAC_SECRET }}
         # One sport at a time; a sport whose scrape fails keeps its previous
         # data and the others still publish.
         run: |
@@ -79,6 +96,16 @@ jobs:
             python scraper.py --sport "$SPORT" || echo "::warning::$SPORT scrape failed; keeping its previous data"
             echo "::endgroup::"
           done
+
+      - name: Save subscriber watch journals (not published)
+        if: always() && steps.gate.outputs.scrape == 'true' && (vars.ALERTS_DELIVERY_ENABLED == '1' || vars.ALERTS_DELIVERY_ENABLED == 'true') && hashFiles('alerts_state/*/manifest.json') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            alerts_state/bmx
+            alerts_state/ski
+            alerts_state/mtb
+          key: alerts-sports-v1-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Drift check
         # What changed at the stores (drift.py), saved in each sport's folder

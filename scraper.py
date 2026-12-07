@@ -384,7 +384,8 @@ def _run(args, sport):
             evidence.update({url: entry["stock"] for url, entry in updates["history"].items()
                              if isinstance(entry, dict) and entry.get("stock") == "out_of_stock"})
             deliver_subscriber_alerts(curr_data, updates["history"], failed_keys, previous=prev_data,
-                                      stock_evidence=evidence, skip_urls=carried, day=scanned_at[:10])
+                                      stock_evidence=evidence, skip_urls=carried, day=scanned_at[:10],
+                                      sport="skate" if sport.is_default else sport.id)
         except Exception as exc:
             logging.error("Subscriber alerts failed (continuing): %s", type(exc).__name__)
 

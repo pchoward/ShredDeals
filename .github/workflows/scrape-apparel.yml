@@ -37,13 +37,45 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
+      - name: Restore subscriber watch journals (not published)
+        if: (vars.ALERTS_DELIVERY_ENABLED == '1' || vars.ALERTS_DELIVERY_ENABLED == 'true')
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            alerts_state/mtb-apparel
+            alerts_state/ski-apparel
+            alerts_state/bmx-apparel
+            alerts_state/skate-apparel
+            alerts_state/snowboard-apparel
+          key: alerts-apparel-v1-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: alerts-apparel-v1-${{ github.ref_name }}-
+
       - name: Scrape apparel
+        env:
+          # Subscriber product watches (alerts_delivery.py; product watches only on these sports,
+          # owner 2026-12-07). Off unless ALERTS_DELIVERY_ENABLED is set.
+          ALERTS_DELIVERY_ENABLED: ${{ vars.ALERTS_DELIVERY_ENABLED }}
+          ALERTS_ALLOW_BOOTSTRAP: ${{ vars.ALERTS_ALLOW_BOOTSTRAP }}
+          ALERTS_API_URL: ${{ vars.ALERTS_API_URL }}
+          ALERTS_HMAC_SECRET: ${{ secrets.ALERTS_HMAC_SECRET }}
         run: |
           for SPORT in mtb ski bmx skate snowboard; do
             echo "::group::Scrape $SPORT apparel"
             python scraper.py --sport "$SPORT-apparel" || echo "::warning::$SPORT apparel scrape failed; keeping its previous data"
             echo "::endgroup::"
           done
+
+      - name: Save subscriber watch journals (not published)
+        if: always() && (vars.ALERTS_DELIVERY_ENABLED == '1' || vars.ALERTS_DELIVERY_ENABLED == 'true') && hashFiles('alerts_state/*/manifest.json') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            alerts_state/mtb-apparel
+            alerts_state/ski-apparel
+            alerts_state/bmx-apparel
+            alerts_state/skate-apparel
+            alerts_state/snowboard-apparel
+          key: alerts-apparel-v1-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Rebuild each sport's page with it
         run: |
