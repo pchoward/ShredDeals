@@ -409,6 +409,9 @@ def run(sport_ids, today=None):
         try:
             with open(summary, "a", encoding="utf-8") as handle:
                 handle.write(text + "\n")
+                if repository := os.environ.get("GITHUB_REPOSITORY"):
+                    handle.write(f"Site rendering metrics: [Performance drift observations]("
+                                 f"https://github.com/{repository}/actions/workflows/performance-drift.yml).\n")
         except OSError:
             pass
     return reports

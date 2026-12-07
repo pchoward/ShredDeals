@@ -1,0 +1,225 @@
+"""Build measurements and observation-only reporting for ShredDeals."""
+import argparse
+import gzip
+import hashlib
+from html.parser import HTMLParser
+import json
+import os
+from pathlib import Path
+import platform
+import statistics
+
+SPORTS = ("skate", "ski", "snowboard", "mtb", "bmx", "top")
+KEEP_RUNS = 21
+SCHEMA = 1
+
+
+class ShellConfig(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.config = None
+        self.reading = False
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "script" and dict(attrs).get("id") == "sportConfig":
+            self.reading = True
+
+    def handle_endtag(self, tag):
+        if tag == "script":
+            self.reading = False
+
+    def handle_data(self, data):
+        if self.reading:
+            self.config = json.loads(data)
+
+
+def size(data):
+    return {"raw_bytes": len(data), "gzip_bytes": len(gzip.compress(data, compresslevel=6, mtime=0))}
+
+
+def measure(site, sha):
+    shell = (site / "index.html").read_bytes()
+    config = ShellConfig()
+    config.feed(shell.decode("utf-8"))
+    cfg = config.config
+    pages = {sport["id"]: sport.get("catalog") for sport in cfg["sports"]}
+    report = {"schema": SCHEMA, "sha": sha, "mode": "observation", "shell": size(shell), "sports": {}}
+    for sport in SPORTS:
+        top = sport == "top"
+        url = cfg["topDealsURL"] if top else cfg["searchIndexes"][sport]
+        index = (site / url.split("?", 1)[0]).read_bytes()
+        content = json.loads(index)
+        count = len(content["deals"] if top else content["rows"])
+        if not count:
+            raise ValueError(f"{sport}: production catalog is empty")
+        html = b"" if top else (site / pages[sport]).read_bytes()
+        catalog_page = size(html)
+        index_size = size(index)
+        total = {key: report["shell"][key] + catalog_page[key] + (index_size[key] if top else 0)
+                 for key in report["shell"]}
+        report["sports"][sport] = {
+            "products": count,
+            "display_limit": content["shown"] if top else None,
+            "catalog_digest": hashlib.sha256(index).hexdigest(),
+            "catalog_json": index_size,
+            "html": catalog_page,
+            "initial_weight": total,
+            "weight_per_product": {key: round(value / count, 2) for key, value in total.items()},
+        }
+    return report
+
+
+def dump(path, value):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(value, indent=2) + "\n")
+
+
+def baseline(value, candidates):
+    if not candidates:
+        return None
+    center = statistics.median(candidates)
+    return {"median": center, "samples": len(candidates),
+            "delta_pct": round((value - center) / center * 100, 1) if center else None,
+            "mad": statistics.median(abs(item - center) for item in candidates)}
+
+
+def size_comparisons(current, previous):
+    """Compare payload growth with catalog count and normalized weight."""
+    paths = (("products",), ("html", "raw_bytes"), ("html", "gzip_bytes"),
+             ("catalog_json", "raw_bytes"), ("catalog_json", "gzip_bytes"),
+             ("weight_per_product", "raw_bytes"), ("weight_per_product", "gzip_bytes"))
+
+    def metric(run, sport, path):
+        result = run["build"]["sports"].get(sport, {})
+        for key in path:
+            result = result.get(key, {}) if isinstance(result, dict) else {}
+        return result if isinstance(result, (int, float)) else None
+
+    rows = []
+    for sport in current["build"]["sports"]:
+        for path in paths:
+            value = metric(current, sport, path)
+            if value is None:
+                continue
+
+            def observations(runs):
+                values = [metric(run, sport, path) for run in runs
+                          if run["build"]["schema"] == current["build"]["schema"]]
+                return baseline(value, [candidate for candidate in values if candidate is not None])
+
+            rows.append({"sport": sport, "metric": ".".join(path), "value": value,
+                         "rolling": observations(previous[-KEEP_RUNS:]),
+                         "earlier_window": observations(previous[-KEEP_RUNS:-7]),
+                         "recent_window": observations(previous[-7:]),
+                         "reference": observations([current["reference"]]) if current["reference"] else None})
+    return rows
+
+
+def compare(current, previous):
+    """Group browser medians only across like environments and workloads."""
+    def compatible(run, case):
+        if run["build"]["schema"] != current["build"]["schema"]:
+            return None
+        if (run["browser"] or {}).get("environment") != current["browser"]["environment"]:
+            return None
+        return next((entry for entry in run["browser"]["cases"]
+                     if (entry["sport"], entry["width"]) == (case["sport"], case["width"])), None)
+
+    rows = []
+    for case in (current["browser"] or {}).get("cases", []):
+        sport = case["sport"]
+        for metric, value in case["metrics"].items():
+            def observations(runs):
+                candidates = []
+                for run in runs:
+                    earlier = compatible(run, case)
+                    if not earlier or metric not in earlier["metrics"]:
+                        continue
+                    if metric == "filter_ms" and earlier.get("filter_target") != case.get("filter_target"):
+                        continue
+                    candidates.append(earlier["metrics"][metric])
+                return baseline(value, candidates)
+            prior = [run for run in previous if run["id"] != current["id"]]
+            matched = [run for run in prior if
+                       run["build"]["sports"][sport]["catalog_digest"] ==
+                       current["build"]["sports"][sport]["catalog_digest"]]
+            rows.append({"sport": sport, "width": case["width"], "metric": metric, "value": value,
+                         "rolling": observations(prior[-KEEP_RUNS:]),
+                         "earlier_window": observations(prior[-KEEP_RUNS:-7]),
+                         "recent_window": observations(prior[-7:]),
+                         "same_catalog": observations(matched[-KEEP_RUNS:]),
+                         "reference": observations([current["reference"]]) if current["reference"] else None})
+    return rows
+
+
+def summarize(output, build, browser, history, reference, run_id):
+    current = {"id": run_id, "build": build, "browser": browser, "reference": reference}
+    rows = compare(current, history)
+    previous = [run for run in history if run["id"] != run_id]
+    sizes = size_comparisons(current, previous)
+    previous.append({**current, "reference": None})
+    dump(output / "history.json", {"runs": previous[-KEEP_RUNS:]})
+    dump(output / "report.json", {**current, "comparisons": rows, "size_comparisons": sizes})
+    def percent(stats):
+        return "—" if stats is None or stats["delta_pct"] is None else f'{stats["delta_pct"]:+g}%'
+    lines = ["## Performance drift · observation only", "",
+             f'Commit `{build["sha"]}` · run `{run_id}`',
+             f'Fixed reference: {reference["build"]["sha"] if reference else "awaiting approval"}', "",
+             "| Sport | Products | HTML bytes | HTML gzip bytes | Catalog JSON bytes | Initial bytes/product |",
+             "|---|---:|---:|---:|---:|---:|"]
+    for sport, data in build["sports"].items():
+        lines.append(f'| {sport} | {data["products"]} | {data["html"]["raw_bytes"]} | '
+                     f'{data["html"]["gzip_bytes"]} | {data["catalog_json"]["raw_bytes"]} | '
+                     f'{data["weight_per_product"]["raw_bytes"]} |')
+    lines.extend(["", "Top deals uses the shell and its feed. Catalog JSON is measured separately for sport pages.", "",
+                  "Reproduce with `python ci/build_preview.py /tmp/sd-perf --label Performance` and "
+                  "`node ci/performance_browser.cjs /tmp/sd-perf /tmp/browser.json 5`.", ""])
+    deltas = [row for row in sizes if row["rolling"] or row["reference"]]
+    if deltas:
+        lines.extend(["", "| Sport | Size metric | Current | Rolling Δ | Fixed Δ |",
+                      "|---|---|---:|---:|---:|"])
+        for row in deltas:
+            lines.append(f'| {row["sport"]} | {row["metric"]} | {row["value"]} | '
+                         f'{percent(row["rolling"])} | {percent(row["reference"])} |')
+    if browser:
+        lines.extend(["| Sport | Width | Complete trials | Filter target |",
+                      "|---|---:|---:|---|"])
+        for case in browser["cases"]:
+            lines.append(f'| {case["sport"]} | {case["width"]} | '
+                         f'{case["completed_trials"]}/{case["attempted_trials"]} | '
+                         f'{case["filter_target"] or "—"} |')
+        lines.extend(["", "Incomplete trials are excluded from all browser medians.", ""])
+        lines.extend([f'Environment: `{json.dumps(browser["environment"], sort_keys=True)}`', "",
+                      "| Sport | Width | Metric | Median | Rolling Δ | Same catalog Δ | Fixed Δ |",
+                      "|---|---:|---|---:|---:|---:|---:|"])
+        for row in rows:
+            lines.append(f'| {row["sport"]} | {row["width"]} | {row["metric"]} | {row["value"]:.2f} | '
+                         f'{percent(row["rolling"])} | {percent(row["same_catalog"])} | {percent(row["reference"])} |')
+        for error in browser["errors"]:
+            lines.append(f'- Incomplete measurement for {error["sport"]}/{error["width"]}, trial '
+                         f'{error["trial"]} ({error.get("stage", "unknown stage")}): {error["message"]}')
+    report = "\n".join(lines) + "\n"
+    (output / "summary.md").write_text(report)
+    if summary := os.getenv("GITHUB_STEP_SUMMARY"):
+        with open(summary, "a") as handle:
+            handle.write(report)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("site", type=Path)
+    parser.add_argument("output", type=Path)
+    parser.add_argument("--sha", default=os.getenv("GITHUB_SHA", "local"))
+    parser.add_argument("--run-id", default=os.getenv("GITHUB_RUN_ID", platform.node()))
+    parser.add_argument("--browser", type=Path)
+    parser.add_argument("--history", type=Path)
+    parser.add_argument("--reference", type=Path)
+    args = parser.parse_args()
+    build = measure(args.site, args.sha)
+    read = lambda path: json.loads(path.read_text()) if path and path.is_file() else None
+    summarize(args.output, build, read(args.browser), (read(args.history) or {}).get("runs", []),
+              read(args.reference), args.run_id)
+
+
+if __name__ == "__main__":
+    main()
