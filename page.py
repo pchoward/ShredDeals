@@ -3620,14 +3620,15 @@ def _replace_text(path, text):
     return True
 
 
-def write_page(html, page_path, history_path=None):
+def write_page(html, page_path, history_path=None, *, external_assets=True):
     """Publish the page and its history.json next to it. True when either changed.
 
     History first, so a published page never asks for a history file that is
     not there yet.
     """
     page, history = split_history(html)
-    page = split_shared_assets(page)
+    if external_assets:
+        page = split_shared_assets(page)
     folder = os.path.dirname(page_path)
     if folder:
         os.makedirs(folder, exist_ok=True)  # a sport's first page (bmx/)
