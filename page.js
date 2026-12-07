@@ -4998,6 +4998,7 @@ function wireTablePaging() {
 // Table rows hydrate their cells the first time the Table layout shows, from
 // #catalogJson (or legacy #tableRows text when present).
 function fillTableRows() {
+    tableShown = TABLE_PAGE_SIZE;
     if (typeof syncTableDomOrder === "function") syncTableDomOrder();
     const source = document.getElementById("tableRows");
     if (source) {
@@ -5020,10 +5021,8 @@ function fillTableRows() {
 function applyLayout(mode) {
     const cards = mode === "cards";
     document.documentElement.classList.toggle("layout-cards", cards);
-    if (!cards) {
-        tableShown = TABLE_PAGE_SIZE;
-        fillTableRows();
-    } else {
+    if (!cards) fillTableRows();
+    if (cards) {
         const moreRows = document.getElementById("showMoreRows");
         if (moreRows) moreRows.hidden = true;
         if (rowList) syncMountedCards();
