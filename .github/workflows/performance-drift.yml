@@ -1,0 +1,144 @@
+name: Performance drift observations
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/performance-drift.yml'
+      - 'ci/performance_*'
+      - 'ci/test_performance_metrics.py'
+      - 'ci/build_preview.py'
+      - 'page.py'
+      - 'page.js'
+      - 'page.css'
+      - 'mobile.css'
+      - 'previews/**'
+      - 'search/**'
+  schedule:
+    - cron: '35 10 * * *'
+  workflow_dispatch:
+    inputs:
+      reference_sha:
+        description: Optional owner-approved 40-character commit to measure for a reference report
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: performance-drift-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  measure:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      PERF_OUT: ${{ runner.temp }}/performance
+      PERF_SITE: ${{ runner.temp }}/performance-site
+      REF_SHA: ${{ inputs.reference_sha }}
+    steps:
+      - name: Measure fresh runner disk
+        run: df -h . && df -i .
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Record checkout and disk footprint
+        run: |
+          mkdir -p "$PERF_OUT"
+          {
+            df -h .
+            df -i .
+            du -sh --exclude=.git .
+            du -sh .git
+            git count-objects -vH
+            git rev-parse --is-shallow-repository
+            for item in "$HOME/.cache/pip" "$HOME/.npm" "$HOME/.cache/ms-playwright"; do
+              if test -d "$item"; then du -sh "$item"; fi
+            done
+          } | tee "$PERF_OUT/disk-checkout.txt"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify metric, baseline and retention logic
+        run: python -m unittest discover -s ci -p test_performance_metrics.py
+      - name: Install existing preview requirements
+        run: pip install -r requirements.txt
+      - name: Validate requested reference
+        if: env.REF_SHA != ''
+        run: |
+          if ! [[ "$REF_SHA" =~ ^[a-fA-F0-9]{40}$ ]]; then
+            echo 'Use the full owner-approved commit SHA.'
+            exit 1
+          fi
+      - uses: actions/checkout@v4
+        if: env.REF_SHA != ''
+        with:
+          ref: ${{ inputs.reference_sha }}
+          path: reference-source
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Build production-scale site and collect sizes
+        run: |
+          if test -n "$REF_SHA"; then
+            (cd reference-source && python ci/build_preview.py "$PERF_SITE" --label Performance)
+            measured_sha="$REF_SHA"
+          else
+            python ci/build_preview.py "$PERF_SITE" --label Performance
+            measured_sha="$GITHUB_SHA"
+          fi
+          echo "MEASURED_SHA=$measured_sha" >> "$GITHUB_ENV"
+          python ci/performance_metrics.py "$PERF_SITE" "$PERF_OUT/build" --sha "$measured_sha"
+          du -sh "$PERF_SITE" | tee "$PERF_OUT/disk-generated.txt"
+
+      - uses: actions/setup-node@v4
+        if: github.event_name != 'pull_request'
+        with:
+          node-version: '22'
+      - uses: actions/cache@v4
+        if: github.event_name != 'pull_request'
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-1.56.1-ubuntu-24.04
+      - name: Install pinned Playwright and Chromium
+        if: github.event_name != 'pull_request'
+        run: |
+          npm install --prefix ci --no-save --no-audit --no-fund playwright@1.56.1
+          ci/node_modules/.bin/playwright install --with-deps chromium
+      - name: Restore observation history
+        if: github.event_name != 'pull_request' && env.REF_SHA == ''
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/performance/history.json
+          key: perf-observations-v1-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: perf-observations-v1-${{ github.ref_name }}-
+      - name: Run browser observations
+        if: github.event_name != 'pull_request'
+        run: |
+          node ci/performance_browser.cjs "$PERF_SITE" "$PERF_OUT/browser.json" 5
+          python ci/performance_metrics.py "$PERF_SITE" "$PERF_OUT" --sha "$MEASURED_SHA" \
+            --browser "$PERF_OUT/browser.json" --history "$PERF_OUT/history.json" \
+            --reference docs/performance-reference.json
+      - name: Record dependency and final disk footprint
+        if: always()
+        run: |
+          mkdir -p "$PERF_OUT"
+          {
+            df -h .
+            df -i .
+            for item in "$HOME/.cache/pip" "$HOME/.npm" "$HOME/.cache/ms-playwright" ci/node_modules reference-source/.git; do
+              if test -d "$item"; then du -sh "$item"; fi
+            done
+          } | tee "$PERF_OUT/disk-final.txt"
+      - name: Save observation history
+        if: github.event_name != 'pull_request' && env.REF_SHA == '' && hashFiles('ci/performance_metrics.py') != '' && success()
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/performance/history.json
+          key: perf-observations-v1-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: performance-observations
+          path: ${{ runner.temp }}/performance
+          retention-days: 45
