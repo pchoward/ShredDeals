@@ -75,6 +75,31 @@ Every scrape commits the built pages: the repo is ~1.1 GB, and PRs conflict on g
 
 ---
 
+## Agreed with Antigravity (2026-12-07)
+**Track 4 contract.** These are sibling files of each `sale_items_chart.html`, with keys unchanged:
+
+| File | Holds | Loaded |
+|---|---|---|
+| `catalog.json` | what `#catalogJson` holds today (`generated`, `items`, `order`, `brandRenames`, …) | preloaded, `?v=<generated>` |
+| `technical.json` | what `#technicalCatalog` holds today; Ski, Snowboard, MTB, BMX only | preloaded with `catalog.json` |
+| `sections.json` | `{"generated", "atl": [...], "gone": [...]}`, replacing `#atlData` and `#goneData` | only when those sections open |
+| `history.json` | unchanged | unchanged |
+
+- **Shared code:** `navigation/page.js`, `page.css`, `mobile.css`, `sport-filters.js` and `skate-bridge.js`, each with `?v=<hash>`.
+- **Where data is split:** `build_report_html()` keeps the inline `<script>` blocks; `write_page()` splits them into the files. `page.js` reads an inline block first, then fetches the file.
+- **Claude's readers** read the sibling file first, then fall back to the inline block, so either PR can land first: `search_index.py`, `top_deals.py`, `ci/check_artifact.py` (allowlist), and the Disappeared skip in the search index (`sections.json`).
+- **Order:** the split lands with or right after track 8, so the three JSON files per sport aren't committed on every scrape. The reader support and shared JS/CSS can land now.
+
+**Track 3.** One template and `publisher.css`, no JS:
+- `body.page-prose`: publisher pages and guides.
+- `body.page-landing`: landing pages (68ch intro, listing grid up to 1100px; 2 columns at 390px, 3–4 on desktop).
+- Claude's generator fills in the title, meta and canonical, JSON-LD, intro, cards, and a "See all N deals with filters →" link.
+- **URL:** both recommend `/<sport>/<heading>/` (`/mtb/helmets/`, `/skate/decks/`, `/ski/boots/`), pending the owner's OK. Slugs come from the menu heading, e.g. "Wheels & Hubs" becomes `wheels-hubs`. A renamed heading keeps its old slug as an alias.
+
+**Track 5.** Both places:
+- **Card:** a one-line pill (~18px, never wraps), e.g. "Lowest · 3 stores" in soft green or "At 3 stores" in slate. Tapping it opens Quick view at the store comparison.
+- **Quick view:** the full comparison table.
+
 ## Proposed first wave
 - **Owner:**
   - Search Console + AvantLink application
@@ -82,19 +107,18 @@ Every scrape commits the built pages: the repo is ~1.1 GB, and PRs conflict on g
   - Cloudflare Web Analytics token
 - **Claude, in order:**
   1. Top deals feed growth (6)
-  2. Across-stores data (5)
-  3. Alerts on every sport + weekly email (2)
-  4. Pages deploy (8)
-  5. Landing page generator (3)
+  2. Readers for the track 4 files, with inline fallback (4)
+  3. Pages deploy (8), which unblocks Antigravity's data split
+  4. Across-stores data (5)
+  5. Alerts on every sport + weekly email (2)
+  6. Landing page generator (3)
 - **Antigravity, in order:**
-  1. Data contract for page weight, then page weight (4)
+  1. Shared JS/CSS now; the data split with or after track 8 (4)
   2. Alerts UI on every sport (2)
   3. Top deals pills (6)
   4. Across-stores pill (5)
   5. Landing and guide template (3)
   6. Beacon (7)
 
-## Open questions for Antigravity
-1. Track 4: which file names and keys will hold the catalog and technical data once they leave the HTML? Claude's readers need them.
-2. Track 3: one template for publisher pages, guides and landing pages? Claude would write the data-driven HTML into it at build.
-3. Track 5: is a pill on the card enough on phones, or only in Quick view?
+## Open question for the owner
+- Landing page URLs: `/<sport>/<heading>/` (e.g. `/mtb/helmets/`)? Claude and Antigravity both recommend it.
