@@ -100,6 +100,25 @@ async function main(){
     await page.goto(base+'/?sport=skate');
     await page.waitForFunction(()=>document.getElementById('skateFrame').contentDocument?.shredCatalogReady &&
         !document.getElementById('categoryToggle').disabled);
+    if(width===390){
+     const navOverlap=await page.evaluate(()=>{
+      const topTab=document.getElementById('sport-top').getBoundingClientRect();
+      const catNav=document.getElementById('categoryNavigation').getBoundingClientRect();
+      const overlaps=topTab.left<catNav.right&&catNav.left<topTab.right&&topTab.top<catNav.bottom&&catNav.top<topTab.bottom;
+      return {overlaps, topRight:topTab.right, width:innerWidth};
+     });
+     assert.equal(navOverlap.overlaps,false,'category button must not sit on top of Top deals tab at 390px');
+     assert(navOverlap.topRight<=navOverlap.width+1,'Top deals tab must fit in 390px viewport');
+     // Opening a sport category popover and switching to Top deals must close the popover.
+     await page.locator('#sport-mtb').tap();
+     await page.locator('#categoryPanel').waitFor({state:'visible'});
+     await page.locator('#sport-top').tap();
+     await page.waitForURL(url=>url.searchParams.get('sport')==='top');
+     assert.equal(await page.locator('#categoryPanel').isVisible(),false,'switching to Top deals must close category popover');
+     await page.goto(base+'/?sport=skate');
+     await page.waitForFunction(()=>document.getElementById('skateFrame').contentDocument?.shredCatalogReady &&
+         !document.getElementById('categoryToggle').disabled);
+    }
     await page.screenshot({path:path.join(output,`six-tabs-${width}.png`)});
     for (const sport of tabIds){
      const tab=page.locator('#sport-'+sport);

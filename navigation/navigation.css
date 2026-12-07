@@ -233,16 +233,22 @@ main { flex:1; min-height:0; overflow:auto; }
   background:#293442; border-bottom-color:transparent; box-shadow:inset 3px 0 #6ca3db;
  }
  .top-row #headerMenu button[data-catalog-control] { border-radius:4px; }
- .browse-nav #sportTabs { min-width:0; flex:0 1 auto; overflow-x:auto; scrollbar-width:none; }
+ .browse-nav { flex-wrap:wrap; row-gap:0; }
+ .browse-nav #sportTabs { min-width:0; flex:1 0 100%; overflow-x:auto; scrollbar-width:none; }
  .browse-nav #sportTabs a { flex:none; }
- #categoryNavigation { flex:1 0 95px; }
+ #categoryNavigation { flex:1 0 100%; border-left:0; border-top:1px solid #e6ebf1; padding-left:0; }
+ #categoryToggle { width:auto; max-width:100%; min-height:32px; padding:0 4px; }
+}
+
+@media (max-width:640px) and (max-height:600px) {
+ .browse-nav #sportTabs a { min-height:34px; }
+ #categoryToggle { min-height:30px; }
 }
 
 @media (max-width:350px) {
  .top-row .shell-search-icon { display:none; }
  .browse-nav #sportTabs a { padding-inline:5px; }
- #categoryNavigation { flex-basis:72px; }
- #categoryToggle { gap:3px; padding-inline:1px; }
+ #categoryToggle { gap:3px; padding-inline:2px; }
 }
 
 .site-tagline { flex:none; margin:0; padding:2px 8px; text-align:center; color:var(--muted); font-size:11px; font-weight:400; line-height:14px; }
