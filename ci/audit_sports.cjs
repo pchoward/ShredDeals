@@ -255,7 +255,7 @@ async function main(){
       await page.locator('#categoryToggle').click();
       await page.locator('#categoryChoices [data-part="Tools & Care"]').click();
       await page.waitForURL(url=>url.searchParams.get('type')==='tools-care'&&url.searchParams.get('sport')===sport);
-      await frame.waitForFunction(()=>document.getElementById('partSelect').value==='Tools & Care');
+      await frame.waitForFunction(()=>document.getElementById('partSelect')?.value==='Tools & Care');
       const shown=await rows(frame);
       assert(shown.length>0&&shown.every(row=>row.part==='Tools & Care'));
      });
