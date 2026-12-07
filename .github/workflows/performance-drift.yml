@@ -23,6 +23,7 @@ on:
 
 permissions:
   contents: read
+  pull-requests: read
 
 concurrency:
   group: performance-drift-${{ github.ref }}
@@ -91,17 +92,31 @@ jobs:
           python ci/performance_metrics.py "$PERF_SITE" "$PERF_OUT/build" --sha "$measured_sha"
           du -sh "$PERF_SITE" | tee "$PERF_OUT/disk-generated.txt"
 
+      - name: Select browser sampling
+        id: trials
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          if test -z "$PR_NUMBER"; then
+            echo 'count=5' >> "$GITHUB_OUTPUT"
+          else
+            changed=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER/files" --jq '.[].filename')
+            if grep -Fxq 'ci/performance_browser.cjs' <<< "$changed"; then
+              echo 'count=1' >> "$GITHUB_OUTPUT"
+            fi
+          fi
       - uses: actions/setup-node@v4
-        if: github.event_name != 'pull_request'
+        if: steps.trials.outputs.count != ''
         with:
           node-version: '22'
       - uses: actions/cache@v4
-        if: github.event_name != 'pull_request'
+        if: steps.trials.outputs.count != ''
         with:
           path: ~/.cache/ms-playwright
           key: playwright-1.56.1-ubuntu-24.04
       - name: Install pinned Playwright and Chromium
-        if: github.event_name != 'pull_request'
+        if: steps.trials.outputs.count != ''
         run: |
           npm install --prefix ci --no-save --no-audit --no-fund playwright@1.56.1
           ci/node_modules/.bin/playwright install --with-deps chromium
@@ -113,9 +128,9 @@ jobs:
           key: perf-observations-v1-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: perf-observations-v1-${{ github.ref_name }}-
       - name: Run browser observations
-        if: github.event_name != 'pull_request'
+        if: steps.trials.outputs.count != ''
         run: |
-          node ci/performance_browser.cjs "$PERF_SITE" "$PERF_OUT/browser.json" 5
+          node ci/performance_browser.cjs "$PERF_SITE" "$PERF_OUT/browser.json" ${{ steps.trials.outputs.count }}
           python ci/performance_metrics.py "$PERF_SITE" "$PERF_OUT" --sha "$MEASURED_SHA" \
             --browser "$PERF_OUT/browser.json" --history "$PERF_OUT/history.json" \
             --reference docs/performance-reference.json
