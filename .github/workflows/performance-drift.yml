@@ -34,12 +34,14 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     env:
-      PERF_OUT: ${{ runner.temp }}/performance
-      PERF_SITE: ${{ runner.temp }}/performance-site
       REF_SHA: ${{ inputs.reference_sha }}
     steps:
       - name: Measure fresh runner disk
-        run: df -h . && df -i .
+        run: |
+          df -h .
+          df -i .
+          echo "PERF_OUT=$RUNNER_TEMP/performance" >> "$GITHUB_ENV"
+          echo "PERF_SITE=$RUNNER_TEMP/performance-site" >> "$GITHUB_ENV"
       - uses: actions/checkout@v4
         with:
           fetch-depth: 1
