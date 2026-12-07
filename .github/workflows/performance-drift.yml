@@ -105,7 +105,7 @@ jobs:
           else
             changed=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER/files" --jq '.[].filename')
             if grep -Fxq 'ci/performance_browser.cjs' <<< "$changed"; then
-              echo 'count=1' >> "$GITHUB_OUTPUT"
+              echo 'count=5' >> "$GITHUB_OUTPUT"
             fi
           fi
       - uses: actions/setup-node@v4
@@ -146,6 +146,8 @@ jobs:
           report = json.loads((Path(os.environ["PERF_OUT"]) / "browser.json").read_text())
           assert len(report["cases"]) == 12, "Expected all six views at both widths"
           assert not report["errors"], report["errors"]
+          assert all(case["completed_trials"] == case["attempted_trials"] == 5 for case in report["cases"])
+          assert all("filter_ms" in case["metrics"] for case in report["cases"])
           PY
       - name: Record dependency and final disk footprint
         if: always()

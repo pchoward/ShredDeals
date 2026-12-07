@@ -135,6 +135,8 @@ def compare(current, previous):
                     earlier = compatible(run, case)
                     if not earlier or metric not in earlier["metrics"]:
                         continue
+                    if metric == "filter_ms" and earlier.get("filter_target") != case.get("filter_target"):
+                        continue
                     candidates.append(earlier["metrics"][metric])
                 return baseline(value, candidates)
             prior = [run for run in previous if run["id"] != current["id"]]
@@ -180,6 +182,13 @@ def summarize(output, build, browser, history, reference, run_id):
             lines.append(f'| {row["sport"]} | {row["metric"]} | {row["value"]} | '
                          f'{percent(row["rolling"])} | {percent(row["reference"])} |')
     if browser:
+        lines.extend(["| Sport | Width | Complete trials | Filter target |",
+                      "|---|---:|---:|---|"])
+        for case in browser["cases"]:
+            lines.append(f'| {case["sport"]} | {case["width"]} | '
+                         f'{case["completed_trials"]}/{case["attempted_trials"]} | '
+                         f'{case["filter_target"] or "—"} |')
+        lines.extend(["", "Incomplete trials are excluded from all browser medians.", ""])
         lines.extend([f'Environment: `{json.dumps(browser["environment"], sort_keys=True)}`', "",
                       "| Sport | Width | Metric | Median | Rolling Δ | Same catalog Δ | Fixed Δ |",
                       "|---|---:|---|---:|---:|---:|---:|"])
@@ -188,7 +197,7 @@ def summarize(output, build, browser, history, reference, run_id):
                          f'{percent(row["rolling"])} | {percent(row["same_catalog"])} | {percent(row["reference"])} |')
         for error in browser["errors"]:
             lines.append(f'- Incomplete measurement for {error["sport"]}/{error["width"]}, trial '
-                         f'{error["trial"]}: {error["message"]}')
+                         f'{error["trial"]} ({error.get("stage", "unknown stage")}): {error["message"]}')
     report = "\n".join(lines) + "\n"
     (output / "summary.md").write_text(report)
     if summary := os.getenv("GITHUB_STEP_SUMMARY"):
