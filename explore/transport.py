@@ -5,7 +5,7 @@ from urllib.parse import urlencode, urlsplit
 from urllib.request import Request, build_opener, HTTPRedirectHandler
 from urllib.robotparser import RobotFileParser
 
-USER_AGENT = 'ShredDealsExplore/1.0 (+https://github.com/pchoward/salesscraper2)'
+USER_AGENT = 'ShredDealsExplore/1.0 (+https://shreddeals.com)'
 MAX_BYTES = 4 * 1024 * 1024
 
 

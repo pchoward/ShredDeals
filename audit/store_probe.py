@@ -32,7 +32,7 @@ from urllib import robotparser
 from urllib.parse import urljoin, urlsplit
 
 CANDIDATES = Path(__file__).with_name("store_candidates.json")
-USER_AGENT = "ShredDealsProbe/1.0 (+https://github.com/pchoward/salesscraper2; read-only deal research)"
+USER_AGENT = "ShredDealsProbe/1.0 (+https://shreddeals.com; read-only deal research)"
 DELAY = 3.0
 TIMEOUT = 20
 SALE_WORDS = re.compile(r"\b(sale|clearance|closeouts?|close-?out|deals?|specials?|outlet|scratch|markdown|discount)\b", re.I)
