@@ -12836,6 +12836,7 @@ function buildWhyElement(item, domId) {
     const p = item.why.p || [0, 0, 0, 0];
     const d = item.why.d || {};
     const notes = item.why.n || [];
+    const hasSize = p.length >= 4;
     const hint = (title, key, generic) => {
         const chosen = d[key] || "";
         return chosen && chosen.toLowerCase() !== title.toLowerCase() ? chosen : generic;
@@ -12844,8 +12845,10 @@ function buildWhyElement(item, domId) {
         ["Discount", p[0] || 0, hint("Discount", "d", "Percent off, max 50")],
         ["Historical low", p[1] || 0, hint("Historical low", "l", "Points from the lowest price since tracking began. Not a price from before tracking.")],
         ["Recent drop", p[2] || 0, hint("Recent drop", "r", "Up to 15, or 4 for a smaller dip")],
-        ["Popular size", p[3] || 0, hint("Popular size", "s", "10 when the deck is 8.25–8.75")],
     ];
+    if (hasSize) {
+        factors.push(["Popular size", p[3] || 0, hint("Popular size", "s", "10 when the deck is 8.25–8.75")]);
+    }
     const div = document.createElement("div");
     div.className = "why";
     if (domId) {
@@ -12859,8 +12862,11 @@ function buildWhyElement(item, domId) {
     for (let i = 0; i < notes.length; i++) {
         rowsHtml += '<li class="why-note"><span>' + escHtml(notes[i]) + "</span><b>not scored</b></li>";
     }
+    const legend = hasSize
+        ? "Discount, historical low, recent drop, and popular size are the whole score. "
+        : "Discount, historical low and recent drop are the whole score. ";
     div.innerHTML = "<strong>Why " + escHtml(score) + "?</strong><ul>" + rowsHtml +
-        '</ul><p class="why-legend">Discount, historical low, recent drop, and popular size are the whole score. ' +
+        '</ul><p class="why-legend">' + legend +
         "Historical low uses only prices tracked here. Days tracked are not added. 70 or above is hot.</p>";
     return div;
 }
@@ -17628,7 +17634,7 @@ function paintDigestSignup(body) {
     } else if (alertsUi.healthUnread) {
         body.appendChild(alertsEl("p", "alerts-banner", "The alerts status check could not be read from this page."));
     }
-    body.appendChild(alertsEl("p", "alerts-copy", "Get general SkateDeals deal emails. This is not a watch on one product."));
+    body.appendChild(alertsEl("p", "alerts-copy", "Get general ShredDeals deal emails. This is not a watch on one product."));
     const form = alertsEl("form", "alerts-form");
     form.id = "alertsForm";
     form.noValidate = true;
@@ -17638,7 +17644,7 @@ function paintDigestSignup(body) {
     email.required = true;
     email.setAttribute("aria-required", "true");
     form.appendChild(fieldWrap("alertsEmail", "Email", email));
-    form.appendChild(checkWrap("alertsConsent", "I agree to receive SkateDeals deal emails. I can unsubscribe at any time.", alertsUi.consent));
+    form.appendChild(checkWrap("alertsConsent", "I agree to receive ShredDeals deal emails. I can unsubscribe at any time.", alertsUi.consent));
     ensureTurnstile(form);
     const actions = alertsEl("div", "alerts-actions");
     const submit = alertsEl("button", "alerts-primary", "Subscribe");
@@ -18294,7 +18300,7 @@ function mountAlertsNav() {
         button.title = "Email alerts are not available for this sport yet";
     }
     button.type = "button";
-    button.setAttribute("aria-label", "Subscribe to SkateDeals deal emails");
+    button.setAttribute("aria-label", "Subscribe to ShredDeals deal emails");
     button.addEventListener("click", () => openAlerts());
     nav.appendChild(button);
 }
