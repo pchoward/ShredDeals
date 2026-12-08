@@ -2766,6 +2766,57 @@ body[data-sport] .deal-card .hero.ph svg {
 }
 .alerts-product-name { margin: 0; font-size: 0.95rem; font-weight: 800; line-height: 1.3; }
 .alerts-product-price { margin: 0.15rem 0 0; font-size: 0.86rem; }
+.alerts-emails {
+    margin: 0;
+    padding: 0.55rem 0.65rem;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: #f8fafc;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+}
+.alerts-emails .alerts-legend { padding: 0 0.2rem; }
+.alerts-weekly-box {
+    margin: 0 0 0.6rem;
+    padding: 0.55rem 0.65rem;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: #f8fafc;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+.alerts-weekly-options {
+    padding-left: 1.55rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+.alerts-weekly-options[hidden] { display: none; }
+.alerts-sport-chips { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.alerts-sport-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.28rem 0.65rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--text-primary);
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    user-select: none;
+}
+.alerts-sport-chip input { width: 0.95rem; height: 0.95rem; margin: 0; flex: 0 0 auto; }
+.alerts-sport-chip.is-selected,
+.alerts-sport-chip:has(input:checked) {
+    background: #eff6ff;
+    border-color: #2563eb;
+    color: #1d4ed8;
+}
+.alerts-sport-chip:has(input:focus-visible) { outline: 2px solid #1d4ed8; outline-offset: 2px; }
 body.alerts-open { overflow: hidden; }
 /* Sidebar and the mobile drawer scroll too. Reserve the gutter so chip
    counts are not under that scrollbar, including in Firefox. */
