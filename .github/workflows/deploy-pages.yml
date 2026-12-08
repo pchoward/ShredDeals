@@ -55,9 +55,19 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
 
       - name: Copy the public files
         run: python ci/assemble_site.py _site
+
+      - name: Landing pages and sitemap
+        # /<sport>/<heading>/ pages from the sport pages' own data, and the
+        # sitemap listing them (landing_pages.py; docs/next-level-plan.md
+        # track 3). Written only into the deployed site, never committed.
+        run: python landing_pages.py _site
 
       - name: Configure Pages
         uses: actions/configure-pages@v5

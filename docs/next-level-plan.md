@@ -32,11 +32,18 @@ Already built: the Worker, double opt-in sign-up, unsubscribe, and the delivery 
 | Antigravity | Enable "Alert me" and Subscribe on all five sports (`SKATEDEALS_ALERTS` config on every page). Add a "weekly Top deals" choice in the form. |
 
 ## 3. Search traffic: landing pages and real guides (Antigravity's #3; unparked 2026-12-07)
+**Landing pages (Claude), done:** `landing_pages.py` runs in **Pages - Deploy** after `ci/assemble_site.py` and writes into the deployed site only (nothing committed):
+- `/<sport>/<heading>/` (owner: "yes use /sport/heading/"), e.g. `/mtb/helmets/`, one per menu heading with at least 3 listings: up to 48 of the heading's best deals in the page's default order, a short intro, "See all N with filters" (`/?sport=mtb&type=helmets`), and Product/Offer JSON-LD with real USD prices;
+- `/<sport>/`: a hub linking the sport's headings;
+- `sitemap.xml`: the fixed pages plus every hub and landing page (72 URLs today).
+
+The listings are each sport page's own catalog data, so their counts match the menus. Slugs come from the heading text ("Wheels & Hubs" → `wheels-hubs`); a renamed heading needs its old slug kept as an alias.
+
 | Who | Step |
 |---|---|
-| Claude | Generate crawlable landing pages at build, one per sport and main heading (pattern: `discover/mtb-dirt-jump/`). Each has real listings (name, store, price, was, % off, photo, link), a short intro, a link into the filtered view, and Product/Offer JSON-LD with real prices. Add them all to `sitemap.xml`, regenerated each build. Draft the evergreen guides' facts from our own data (truck fit, deck width, ski waist/length, MTB tire and protection sizing) for the owner to read before publishing. |
-| Antigravity | A shared template and stylesheet for landing pages and guides, matching the publisher pages. Nav links into them. Keep them light. |
-| Owner | Confirm the URL shape (`/mtb/helmets/`, or under `discover/`) and read the guides before they go live. |
+| Antigravity | Restyle with the shared template (`body.page-landing`, `publisher.css`). The generator's inline `<style>` is a stand-in. Nav links into the hubs. |
+| Claude | Draft the evergreen guides' facts from our own data (truck fit, deck width, ski waist/length, MTB tire and protection sizing) for the owner to read. |
+| Owner | Read the guides before they go live; resubmit the sitemap in Search Console after the first deploy. |
 
 ## 4. Speed: page weight on MTB and Ski (Antigravity's #1)
 MTB is 11 MB, Ski 8.5 MB, Snowboard 4.3 MB and Skate 3.6 MB. `page.js`/`page.css` are inlined into every page, and the full catalog JSON loads before first paint.
