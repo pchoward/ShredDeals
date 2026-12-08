@@ -659,6 +659,12 @@
     #filterDrawer .brand-search { min-height:44px; font-size:16px; }
     #filterDrawer .spec-ranges, #filterDrawer .width-ranges, #filterDrawer .length-ranges, #filterDrawer .wheelbase-ranges { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; }
     #filterDrawer #contextSpecs .spec-chip, #filterDrawer .spec-chip, #filterDrawer .width-chip, #filterDrawer .length-chip, #filterDrawer .wheelbase-chip { min-height:44px; min-width:0; white-space:normal; }
+    #filterDrawer .spec-ranges.spec-grid-dense, #filterDrawer .width-ranges.spec-grid-dense, #filterDrawer .length-ranges.spec-grid-dense { grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; }
+    #filterDrawer .spec-grid-dense .spec-chip, #filterDrawer .spec-grid-dense .width-chip, #filterDrawer .spec-grid-dense .length-chip { min-height:44px; flex-direction:column; align-items:center; justify-content:center; gap:2px; padding:4px 2px; border-radius:6px; font-variant-numeric:tabular-nums; white-space:nowrap; }
+    #filterDrawer .spec-grid-dense .spec-chip[data-value=""], #filterDrawer .spec-grid-dense .spec-chip[data-value="all"], #filterDrawer .spec-grid-dense .length-chip[data-value="all"] { grid-column:1 / -1; flex-direction:row; justify-content:space-between; padding:8px 12px; }
+    #filterDrawer .filter-section.has-tip > .section-toggle { padding-right:48px; }
+    #filterDrawer .section-tip-btn { top:0; right:2px; width:44px; height:44px; min-height:44px; border:0; border-radius:4px; background:transparent; font-size:14px; }
+    #filterDrawer .section-tip-panel { padding:8px 12px; font-size:13px; }
     .deal-card .product-name { -webkit-line-clamp:3; line-clamp:3; flex:0 0 calc(1.25em * 3); height:calc(1.25em * 3); min-height:calc(1.25em * 3); max-height:calc(1.25em * 3); }
 }
 
