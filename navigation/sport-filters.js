@@ -231,7 +231,23 @@
                 const offers=options(url,picked,ranges,part).filter(o=>Number.isFinite(Number(o.price))&&Number(o.price)>0&&Number(o.compare)>Number(o.price));
                 if(!offers.length)return null;
                 const best=offers.reduce((a,b)=>Number(a.price)<=Number(b.price)?a:b);
-                return {price:Number(best.price),compare:Number(best.compare)};
+                const out={price:Number(best.price),compare:Number(best.compare)};
+                if(best.vid)out.vid=String(best.vid);
+                return out;
+            },
+            offerUrl(url,offer){
+                const base=String(url||''),vid=offer&&offer.vid?String(offer.vid).trim():'';
+                if(!vid||!/^\d+$/.test(vid)||!base.includes('/products/')||base.includes('?'))return '';
+                return base+'?variant='+vid;
+            },
+            paintLink(node,offer){
+                const next=this.offerUrl(node&&node.dataset&&node.dataset.url,offer);
+                if(node&&node.dataset)node.dataset.activeLink=next;
+                const link=node&&typeof node.querySelector==='function'&&node.querySelector('.card-store-link, .product-link');
+                if(!link)return;
+                if(link.dataset.baseHref===undefined)link.dataset.baseHref=link.getAttribute('href')||'';
+                const href=next||link.dataset.baseHref;
+                if(href)link.setAttribute('href',href);
             },
             paintCompare(node,offer){
                 if(node.dataset.techCompareBase===undefined)node.dataset.techCompareBase=node.dataset.original||'';

@@ -326,3 +326,100 @@ assert.equal(ctx._specAllowed(deck, facet, ['xs']), true);
         result = subprocess.run(['node', '-e', script, json.dumps(snippet)], cwd=Path(__file__).parent, capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stderr)
 
+    def test_variant_aware_outbound_link_tracks_selected_offer(self):
+        sprocket_url = 'https://us.sourcebmx.com/products/wethepeople-pathfinder-sprocket-guard'
+        single_url = 'https://us.sourcebmx.com/products/single-variant-sprocket'
+        non_shopify_url = 'https://www.peterglenn.com/product/some-sprocket'
+        data = {'Source BMX US_Drivetrain': [
+            {
+                'name': 'Wethepeople Pathfinder Sprocket Guard',
+                'url': sprocket_url,
+                'link': f'{sprocket_url}?variant=43008003407933',
+                'part': 'Drivetrain',
+                'store': 'Source BMX US',
+                'price_new': '$33.99',
+                'price_old': '$72.52',
+                'technical_offers': [
+                    {'variant_id': 43008003375165, 'price': 45.32, 'compare': 62.32, 'available': True,
+                     'specs': {'kind': ['Sprockets'], 'teeth': ['25T']}},
+                    {'variant_id': 43008003407933, 'price': 33.99, 'compare': 72.52, 'available': True,
+                     'specs': {'kind': ['Sprockets'], 'teeth': ['28T']}},
+                ],
+            },
+            {
+                'name': 'Single Variant Sprocket',
+                'url': single_url,
+                'part': 'Drivetrain',
+                'store': 'Source BMX US',
+                'price_new': '$25.00',
+                'price_old': '$40.00',
+                'technical_offers': [
+                    {'variant_id': 111111, 'price': 25.0, 'compare': 40.0, 'available': True,
+                     'specs': {'kind': ['Sprockets'], 'teeth': ['25T']}},
+                ],
+            },
+            {
+                'name': 'Non-Shopify Multi Offer',
+                'url': non_shopify_url,
+                'part': 'Drivetrain',
+                'store': 'Other',
+                'price_new': '$20.00',
+                'price_old': '$40.00',
+                'technical_offers': [
+                    {'variant_id': 101, 'price': 20.0, 'compare': 40.0, 'available': True, 'specs': {'teeth': ['25T']}},
+                    {'variant_id': 102, 'price': 30.0, 'compare': 40.0, 'available': True, 'specs': {'teeth': ['28T']}},
+                ],
+            },
+        ]}
+        from unittest.mock import patch
+        with patch('sports.facets.item_passes_filters', return_value=True):
+            built = payload(data, sports.BMX)
+        sprocket_offers = built['items'][sprocket_url]['offers']
+        self.assertEqual([o.get('vid') for o in sprocket_offers], ['43008003375165', '43008003407933'])
+        self.assertNotIn('vid', built['items'][single_url]['offers'][0])
+        self.assertTrue(all('vid' not in o for o in built['items'][non_shopify_url]['offers']))
+
+        script = r"""
+const assert = require('node:assert/strict');
+const create = require('./previews/sport-filters.js');
+const config = JSON.parse(process.argv[1]);
+const url = process.argv[2];
+const f = create(config);
+
+f.restore({ teeth: ['25T'] });
+const offer25 = f.price(url, undefined, undefined, 'Drivetrain');
+assert.deepEqual(offer25, { price: 45.32, compare: 62.32, vid: '43008003375165' });
+assert.equal(f.offerUrl(url, offer25), url + '?variant=43008003375165');
+
+function makeNode(linkSel) {
+    let href = url + '?variant=43008003407933';
+    const linkEl = {
+        dataset: {},
+        getAttribute(name) { return name === 'href' ? href : ''; },
+        setAttribute(name, val) { if (name === 'href') href = String(val); },
+    };
+    return {
+        linkEl,
+        dataset: { url },
+        querySelector(sel) { return sel.includes(linkSel) ? linkEl : null; },
+    };
+}
+for (const sel of ['.card-store-link', '.product-link']) {
+    const node = makeNode(sel);
+    f.paintLink(node, offer25);
+    assert.equal(node.linkEl.getAttribute('href'), url + '?variant=43008003375165', sel + ' should point to 25T variant');
+    assert.equal(node.dataset.activeLink, url + '?variant=43008003375165');
+    f.paintLink(node, null);
+    assert.equal(node.linkEl.getAttribute('href'), url + '?variant=43008003407933', sel + ' should restore base 28T link');
+    assert.equal(node.dataset.activeLink, '');
+}
+"""
+        result = subprocess.run(
+            ['node', '-e', script, json.dumps(built), sprocket_url],
+            cwd=Path(__file__).parent,
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+
