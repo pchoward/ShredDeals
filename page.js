@@ -8719,6 +8719,8 @@ const ALERTS_SESSION_KEY = "skatedeals.alerts.manage";
 const ALERTS_PARTS = ["Decks", "Wheels", "Trucks", "Bearings"];
 const ALERTS_CATALOG_PARTS = ["Decks", "Trucks", "Wheels", "Bearings", "Sneakers", "Accessories", "Completes", "Protection"];
 const ALERTS_DIGEST_EVENTS = ["new", "drop", "low"];
+const ALERTS_WEEKLY_SPORTS = ["skate", "ski", "snowboard", "mtb", "bmx"];
+const ALERTS_WEEKLY_SPORT_LABELS = { skate: "Skate", ski: "Ski", snowboard: "Snowboard", mtb: "MTB", bmx: "BMX" };
 const ALERTS_STORE_HOSTS = [
     "www.zumiez.com",
     "www.skatewarehouse.com",
@@ -8765,6 +8767,7 @@ const ALERTS_ERRORS = {
     internal_error: "Alerts are unavailable right now.",
     not_for_kind: "Those details don't belong on this alert.",
     one_digest_only: "This address already has a general deals email.",
+    one_weekly_only: "This address already has a weekly Top deals email.",
     store_not_tracked: "That store is not tracked for alerts.",
     invalid_url: "That listing link cannot be used for an exact watch.",
     required: "A required detail is missing."
@@ -8985,6 +8988,16 @@ function cleanRule(rule) {
         if (typeof source.note === "string" && source.note.trim()) out.note = source.note;
         return out;
     }
+    if (source.kind === "weekly") {
+        const out = { kind: "weekly" };
+        if (Array.isArray(source.sports)) {
+            const sports = ALERTS_WEEKLY_SPORTS.filter(sport => source.sports.indexOf(sport) >= 0);
+            if (sports.length && sports.length < ALERTS_WEEKLY_SPORTS.length) out.sports = sports;
+        }
+        copyFinite(source, out, "max_price");
+        if (typeof source.note === "string" && source.note.trim()) out.note = source.note;
+        return out;
+    }
     if (source.kind === "watch") {
         const out = { kind: "watch" };
         if (typeof source.product_url === "string" && source.product_url) out.product_url = source.product_url;
@@ -9064,6 +9077,10 @@ function blankAlertDraft() {
         part: "",
         parts: [],
         events: null,
+        include_digest: true,
+        include_weekly: false,
+        weekly_sports: [],
+        sports: [],
         width: "",
         min_width: "",
         max_width: "",
@@ -9095,6 +9112,10 @@ function alertDraftFromDataset(dataset) {
         part: part,
         parts: [],
         events: null,
+        include_digest: true,
+        include_weekly: false,
+        weekly_sports: [],
+        sports: [],
         width: width == null ? "" : String(width),
         min_width: "",
         max_width: "",
@@ -9163,6 +9184,25 @@ function buildDigestRule(draft) {
     return { ok: true, rule: rule };
 }
 
+function buildWeeklyRule(draft) {
+    draft = draft || {};
+    const rule = { kind: "weekly" };
+    const rawSports = draft.kind === "weekly"
+        ? (Array.isArray(draft.sports) ? draft.sports : [])
+        : (Array.isArray(draft.weekly_sports) ? draft.weekly_sports : (Array.isArray(draft.sports) ? draft.sports : []));
+    const sports = ALERTS_WEEKLY_SPORTS.filter(sport => rawSports.indexOf(sport) >= 0);
+    if (sports.length && sports.length < ALERTS_WEEKLY_SPORTS.length) rule.sports = sports;
+    if (draft.kind === "weekly") {
+        const price = optionalPrice(draft.max_price);
+        if (!price.ok) return price;
+        if (price.value != null) rule.max_price = price.value;
+        const note = cleanText(draft.note, 80);
+        if (!note.ok) return note;
+        if (note.value) rule.note = note.value;
+    }
+    return { ok: true, rule: rule };
+}
+
 function watchUrlError(raw) {
     const url = String(raw == null ? "" : raw);
     if (!url) return "This product has no listing link.";
@@ -9209,7 +9249,7 @@ function buildWatchRule(draft, trigger) {
 
 function draftFromRule(rule) {
     rule = rule || {};
-    const kind = rule.kind === "digest" || rule.kind === "watch" ? rule.kind : "";
+    const kind = rule.kind === "digest" || rule.kind === "weekly" || rule.kind === "watch" ? rule.kind : "";
     return {
         kind: kind,
         brand: rule.brand || "",
@@ -9218,6 +9258,10 @@ function draftFromRule(rule) {
         part: rule.part || "",
         parts: Array.isArray(rule.parts) ? rule.parts.slice() : [],
         events: Array.isArray(rule.events) ? rule.events.slice() : null,
+        include_digest: true,
+        include_weekly: rule.kind === "weekly",
+        weekly_sports: Array.isArray(rule.sports) ? rule.sports.slice() : [],
+        sports: Array.isArray(rule.sports) ? rule.sports.slice() : [],
         width: rule.width == null ? "" : String(rule.width),
         min_width: rule.min_width == null ? "" : String(rule.min_width),
         max_width: rule.max_width == null ? "" : String(rule.max_width),
@@ -9400,6 +9444,7 @@ function setHidden(node, hidden) {
 function ruleTitle(rule) {
     rule = rule || {};
     if (rule.kind === "digest") return "General deal emails";
+    if (rule.kind === "weekly") return "Weekly Top deals (Fridays)";
     if (rule.kind === "watch") return rule.label || "This listing";
     const bits = [];
     if (rule.brand) bits.push(rule.brand);
@@ -9416,6 +9461,17 @@ function ruleDetail(rule) {
         if (Array.isArray(rule.events) && rule.events.length) bits.push(rule.events.map(event => eventNames[event] || event).join(", "));
         else bits.push("New deals, price drops, and tracked lows");
         if (rule.min_width != null || rule.max_width != null) bits.push((rule.min_width == null ? "any" : rule.min_width) + "–" + (rule.max_width == null ? "any" : rule.max_width));
+        if (rule.max_price != null) bits.push("at or under $" + rule.max_price);
+        if (rule.note) bits.push(rule.note);
+        return bits.join(" · ");
+    }
+    if (rule.kind === "weekly") {
+        const bits = [];
+        if (Array.isArray(rule.sports) && rule.sports.length && rule.sports.length < ALERTS_WEEKLY_SPORTS.length) {
+            bits.push(rule.sports.map(sport => ALERTS_WEEKLY_SPORT_LABELS[sport] || sport).join(", "));
+        } else {
+            bits.push("Every sport");
+        }
         if (rule.max_price != null) bits.push("at or under $" + rule.max_price);
         if (rule.note) bits.push(rule.note);
         return bits.join(" · ");
@@ -9531,8 +9587,20 @@ function draftFromForm(base) {
         draft.alert_on_stock = checked("alertsStock");
         return draft;
     }
-    if (document.getElementById("alertsEventnew") || document.getElementById("alertsDigestPrice")) {
+    if (document.getElementById("alertsWeeklyPrice") || document.getElementById("alertsEditWeeklySportskate")) {
+        draft.kind = "weekly";
+        draft.sports = ALERTS_WEEKLY_SPORTS.filter(sport => checked("alertsEditWeeklySport" + sport));
+        draft.max_price = value("alertsWeeklyPrice");
+        draft.note = value("alertsWeeklyNote");
+        return draft;
+    }
+    if (document.getElementById("alertsEventnew") || document.getElementById("alertsDigestPrice") || document.getElementById("alertsIncludeWeekly")) {
         draft.kind = "digest";
+        if (document.getElementById("alertsIncludeDigest")) draft.include_digest = checked("alertsIncludeDigest");
+        if (document.getElementById("alertsIncludeWeekly")) draft.include_weekly = checked("alertsIncludeWeekly");
+        if (document.getElementById("alertsWeeklySportskate")) {
+            draft.weekly_sports = ALERTS_WEEKLY_SPORTS.filter(sport => checked("alertsWeeklySport" + sport));
+        }
         draft.parts = ALERTS_CATALOG_PARTS.filter(part => checked("alertsDigestPart" + part));
         draft.events = ALERTS_DIGEST_EVENTS.filter(event => checked("alertsEvent" + event));
         draft.min_width = value("alertsMinWidth");
@@ -9760,6 +9828,41 @@ function paintDigestAdvanced(parent, draft) {
     parent.appendChild(advanced);
 }
 
+function paintWeeklySportChips(parent, selected, idPrefix, onChange) {
+    const chosen = Array.isArray(selected) ? selected : [];
+    const group = alertsEl("div", "alerts-sport-chips");
+    group.setAttribute("role", "group");
+    group.setAttribute("aria-label", "Sports for weekly Top deals");
+    ALERTS_WEEKLY_SPORTS.forEach(sport => {
+        const isOn = chosen.indexOf(sport) >= 0;
+        const wrap = alertsEl("label", isOn ? "alerts-sport-chip is-selected" : "alerts-sport-chip");
+        const input = document.createElement("input");
+        input.type = "checkbox";
+        input.id = idPrefix + sport;
+        input.checked = isOn;
+        input.addEventListener("change", () => {
+            wrap.className = input.checked ? "alerts-sport-chip is-selected" : "alerts-sport-chip";
+            if (typeof onChange === "function") return onChange();
+        });
+        wrap.append(input, alertsEl("span", "", ALERTS_WEEKLY_SPORT_LABELS[sport] || sport));
+        group.appendChild(wrap);
+    });
+    parent.appendChild(group);
+    parent.appendChild(alertsEl("p", "alerts-hint", "Leave every sport off to include all five sports."));
+}
+
+function paintWeeklyFields(parent, draft) {
+    draft = draft || {};
+    parent.appendChild(alertsEl("p", "alerts-section", "Sports"));
+    paintWeeklySportChips(parent, draft.sports || [], "alertsEditWeeklySport");
+    const price = inputEl("text", draft.max_price);
+    price.inputMode = "decimal";
+    parent.appendChild(fieldWrap("alertsWeeklyPrice", "Max price (optional)", price));
+    const note = inputEl("text", draft.note);
+    note.maxLength = 80;
+    parent.appendChild(fieldWrap("alertsWeeklyNote", "Note (optional)", note));
+}
+
 function paintDigestSignup(body) {
     if (alertsUi.health && alertsUi.health.mode === "mock") {
         body.appendChild(alertsEl("p", "alerts-banner", "This is a local mock. No email is sent."));
@@ -9767,10 +9870,28 @@ function paintDigestSignup(body) {
         body.appendChild(alertsEl("p", "alerts-banner", "The alerts status check could not be read from this page."));
     }
     body.appendChild(alertsEl("p", "alerts-copy", "Get general ShredDeals deal emails. This is not a watch on one product."));
+    const draft = alertsUi.draft || blankAlertDraft();
     const form = alertsEl("form", "alerts-form");
     form.id = "alertsForm";
     form.noValidate = true;
     form.addEventListener("submit", submitSignup);
+    const emails = alertsEl("fieldset", "alerts-emails");
+    emails.appendChild(alertsEl("legend", "alerts-legend", "Emails"));
+    emails.appendChild(checkWrap("alertsIncludeDigest", "Daily deals email", draft.include_digest !== false));
+    const weeklyWrap = checkWrap("alertsIncludeWeekly", "Weekly Top deals (Fridays)", !!draft.include_weekly);
+    emails.appendChild(weeklyWrap);
+    const weeklyOpts = alertsEl("div", "alerts-weekly-options");
+    weeklyOpts.id = "alertsWeeklyOptions";
+    paintWeeklySportChips(weeklyOpts, draft.weekly_sports || [], "alertsWeeklySport");
+    setHidden(weeklyOpts, !draft.include_weekly);
+    const weeklyInput = weeklyWrap.children && weeklyWrap.children[0];
+    if (weeklyInput && weeklyInput.addEventListener) {
+        weeklyInput.addEventListener("change", () => {
+            setHidden(weeklyOpts, !weeklyInput.checked);
+        });
+    }
+    emails.appendChild(weeklyOpts);
+    form.appendChild(emails);
     const email = inputEl("email", alertsUi.email);
     email.autocomplete = "email";
     email.required = true;
@@ -9787,7 +9908,7 @@ function paintDigestSignup(body) {
     actions.appendChild(buttonEl("I already confirmed", "alerts-secondary", "relink"));
     form.appendChild(actions);
     paintVerifyNote(form);
-    paintDigestAdvanced(form, alertsUi.draft || blankAlertDraft());
+    paintDigestAdvanced(form, draft);
     body.appendChild(form);
 }
 
@@ -9934,6 +10055,25 @@ function paintManage(body) {
     body.appendChild(alertsEl("p", "alerts-copy", who));
     const rules = prefs.rules || [];
     const max = prefs.max_rules || 10;
+    const weeklyRule = rules.find(rule => rule && rule.kind === "weekly") || null;
+    const weeklyBox = alertsEl("section", "alerts-weekly-box");
+    const weeklyToggle = checkWrap("alertsManageWeekly", "Weekly Top deals (Fridays)", !!weeklyRule);
+    const weeklyCheck = weeklyToggle.children && weeklyToggle.children[0];
+    if (weeklyCheck && weeklyCheck.addEventListener) {
+        weeklyCheck.addEventListener("change", () => saveManageWeekly());
+    }
+    weeklyBox.appendChild(weeklyToggle);
+    const weeklySportsWrap = alertsEl("div", "alerts-weekly-options");
+    weeklySportsWrap.id = "alertsManageWeeklySports";
+    paintWeeklySportChips(
+        weeklySportsWrap,
+        weeklyRule && Array.isArray(weeklyRule.sports) ? weeklyRule.sports : [],
+        "alertsManageWeeklySport",
+        () => saveManageWeekly()
+    );
+    setHidden(weeklySportsWrap, !weeklyRule);
+    weeklyBox.appendChild(weeklySportsWrap);
+    body.appendChild(weeklyBox);
     rules.forEach(rule => {
         const card = alertsEl("article", "alerts-rule");
         card.appendChild(alertsEl("h3", "", ruleTitle(rule)));
@@ -9970,6 +10110,9 @@ function paintEdit(body) {
     if (draft.kind === "digest") {
         body.appendChild(alertsEl("p", "alerts-copy", "General deal emails. This is not a watch on one product."));
         paintDigestFields(form, draft);
+    } else if (draft.kind === "weekly") {
+        body.appendChild(alertsEl("p", "alerts-copy", "Weekly Top deals (Fridays). The week's best deals across sports."));
+        paintWeeklyFields(form, draft);
     } else if (draft.kind === "watch") {
         body.appendChild(alertsEl("p", "alerts-copy", "This watch follows one listing."));
         paintProductChoices(form, draft);
@@ -10077,7 +10220,9 @@ function readProductTrigger() {
     return alertsUi.trigger === "drop" ? "drop" : "below";
 }
 
-async function saveSignupRule(rule, captcha) {
+async function saveSignupRules(rules, captcha, options) {
+    options = options || {};
+    const list = (Array.isArray(rules) ? rules : [rules]).filter(Boolean);
     const token = readManageToken();
     if (token) {
         const got = await alertsUi.client.getPreferences(token);
@@ -10085,17 +10230,27 @@ async function saveSignupRule(rule, captcha) {
         if (active) {
             const max = got.body.max_rules || 10;
             const current = got.body.rules;
-            const next = current.map(cleanRule);
-            if (rule.kind === "digest") {
-                const index = current.findIndex(item => item && item.kind === "digest");
-                if (index >= 0) next[index] = rule;
-                else if (current.length >= max) return { localError: "This account is at its " + max + " alert limit." };
-                else next.push(rule);
-            } else if (current.length >= max) {
-                return { localError: "This account is at its " + max + " alert limit." };
-            } else {
-                next.push(rule);
+            let next = current.map(cleanRule);
+            if (options.syncDigest && !options.wantDigest) {
+                next = next.filter(item => item && item.kind !== "digest");
             }
+            if (options.syncWeekly && !options.wantWeekly) {
+                next = next.filter(item => item && item.kind !== "weekly");
+            }
+            for (let i = 0; i < list.length; i++) {
+                const rule = list[i];
+                if (rule.kind === "digest" || rule.kind === "weekly") {
+                    const index = next.findIndex(item => item && item.kind === rule.kind);
+                    if (index >= 0) next[index] = rule;
+                    else if (next.length >= max) return { localError: "This account is at its " + max + " alert limit." };
+                    else next.push(rule);
+                } else if (next.length >= max) {
+                    return { localError: "This account is at its " + max + " alert limit." };
+                } else {
+                    next.push(rule);
+                }
+            }
+            if (!next.length) return { localError: "Unsubscribe to remove the last alert." };
             return { put: await alertsUi.client.putPreferences(token, next) };
         }
         if (got.status === 401 || (got.body && got.body.error === "invalid_token")) clearManageToken();
@@ -10103,12 +10258,81 @@ async function saveSignupRule(rule, captcha) {
     return {
         subscribe: await alertsUi.client.subscribe({
             email: normalizeEmail(alertsUi.email),
-            rules: [rule],
+            rules: list,
             consent: true,
             consent_version: alertsUi.config.consentVersion,
             turnstile_token: captcha
         })
     };
+}
+
+async function saveSignupRule(rule, captcha) {
+    return saveSignupRules([rule], captcha);
+}
+
+async function saveManageWeekly() {
+    if (alertsUi.busy || !alertsUi.client) return;
+    const toggle = document.getElementById("alertsManageWeekly");
+    if (!toggle) return;
+    const wantWeekly = !!toggle.checked;
+    const rules = (alertsUi.prefs && alertsUi.prefs.rules) || [];
+    const max = (alertsUi.prefs && alertsUi.prefs.max_rules) || 10;
+    const existingIndex = rules.findIndex(rule => rule && rule.kind === "weekly");
+    const existing = existingIndex >= 0 ? rules[existingIndex] : null;
+    const next = rules.map(cleanRule);
+    if (wantWeekly) {
+        const chosenSports = ALERTS_WEEKLY_SPORTS.filter(sport => {
+            const box = document.getElementById("alertsManageWeeklySport" + sport);
+            return !!(box && box.checked);
+        });
+        const built = buildWeeklyRule({
+            kind: "weekly",
+            sports: chosenSports,
+            max_price: existing && existing.max_price != null ? String(existing.max_price) : "",
+            note: existing && existing.note ? existing.note : ""
+        });
+        if (!built.ok) {
+            alertsUi.error = built.error;
+            paintAlerts();
+            return;
+        }
+        if (existingIndex >= 0) {
+            next[existingIndex] = built.rule;
+        } else if (next.length >= max) {
+            alertsUi.error = "This account is at its " + max + " alert limit.";
+            paintAlerts();
+            return;
+        } else {
+            next.push(built.rule);
+        }
+    } else if (existingIndex >= 0) {
+        if (next.length <= 1) {
+            alertsUi.error = "Unsubscribe to remove the last alert.";
+            alertsUi.view = "manage";
+            paintAlerts("alertsManageWeekly");
+            return;
+        }
+        next.splice(existingIndex, 1);
+    } else {
+        return;
+    }
+    const token = readManageToken();
+    alertsUi.busy = true;
+    toggle.disabled = true;
+    ALERTS_WEEKLY_SPORTS.forEach(sport => {
+        const box = document.getElementById("alertsManageWeeklySport" + sport);
+        if (box) box.disabled = true;
+    });
+    const result = await alertsUi.client.putPreferences(token, next);
+    alertsUi.busy = false;
+    if (!(result.status === 200 && result.body && result.body.status === "active")) {
+        alertsUi.error = alertsFailureMessage(result);
+        alertsUi.view = "manage";
+        paintAlerts();
+        return;
+    }
+    adoptAlerts(alertsApplyResult({ active: false }, "preferences", result));
+    paintAlerts("alertsManageWeekly");
 }
 
 async function submitSignup(event) {
@@ -10131,15 +10355,51 @@ async function submitSignup(event) {
         paintAlerts("alertsConsent");
         return;
     }
-    const built = alertsUi.entry === "product"
-        ? buildWatchRule(alertsUi.draft, alertsUi.trigger)
-        : buildDigestRule(alertsUi.draft);
-    if (!built.ok) {
-        alertsUi.error = built.error + " Nothing was saved.";
-        alertsUi.active = false;
-        alertsUi.view = "signup";
-        paintAlerts();
-        return;
+    const rulesToSave = [];
+    let saveOptions = {};
+    if (alertsUi.entry === "product") {
+        const built = buildWatchRule(alertsUi.draft, alertsUi.trigger);
+        if (!built.ok) {
+            alertsUi.error = built.error + " Nothing was saved.";
+            alertsUi.active = false;
+            alertsUi.view = "signup";
+            paintAlerts();
+            return;
+        }
+        rulesToSave.push(built.rule);
+    } else {
+        const wantDigest = alertsUi.draft.include_digest !== false;
+        const wantWeekly = !!alertsUi.draft.include_weekly;
+        if (!wantDigest && !wantWeekly) {
+            alertsUi.error = "Choose at least one email: daily deals or weekly Top deals. Nothing was saved.";
+            alertsUi.active = false;
+            alertsUi.view = "signup";
+            paintAlerts("alertsIncludeWeekly");
+            return;
+        }
+        if (wantDigest) {
+            const builtDigest = buildDigestRule(alertsUi.draft);
+            if (!builtDigest.ok) {
+                alertsUi.error = builtDigest.error + " Nothing was saved.";
+                alertsUi.active = false;
+                alertsUi.view = "signup";
+                paintAlerts();
+                return;
+            }
+            rulesToSave.push(builtDigest.rule);
+        }
+        if (wantWeekly) {
+            const builtWeekly = buildWeeklyRule(alertsUi.draft);
+            if (!builtWeekly.ok) {
+                alertsUi.error = builtWeekly.error + " Nothing was saved.";
+                alertsUi.active = false;
+                alertsUi.view = "signup";
+                paintAlerts();
+                return;
+            }
+            rulesToSave.push(builtWeekly.rule);
+        }
+        saveOptions = { syncDigest: true, syncWeekly: true, wantDigest: wantDigest, wantWeekly: wantWeekly };
     }
     const unverified = rejectUnverifiedTurnstile();
     if (unverified) {
@@ -10153,7 +10413,7 @@ async function submitSignup(event) {
     markAlertsBusy("Sending…");
     alertsUi.error = "";
     try {
-        const saved = await saveSignupRule(built.rule, captcha);
+        const saved = await saveSignupRules(rulesToSave, captcha, saveOptions);
         if (saved.localError) {
             alertsUi.error = saved.localError;
             alertsUi.active = false;
@@ -10243,6 +10503,7 @@ async function submitEdit(event) {
     alertsUi.draft = draftFromForm(alertsUi.draft);
     let built;
     if (alertsUi.draft.kind === "digest") built = buildDigestRule(alertsUi.draft);
+    else if (alertsUi.draft.kind === "weekly") built = buildWeeklyRule(alertsUi.draft);
     else if (alertsUi.draft.kind === "watch") {
         alertsUi.trigger = readProductTrigger();
         built = buildWatchRule(alertsUi.draft, alertsUi.trigger);
@@ -10361,7 +10622,7 @@ function onAlertsClick(event) {
         alertsUi.editingId = id;
         alertsUi.view = "edit";
         alertsUi.error = "";
-        paintAlerts(rule.kind === "digest" ? "alertsDigestPrice" : (rule.kind === "watch" ? "alertsPrice" : "alertsBrand"));
+        paintAlerts(rule.kind === "digest" ? "alertsDigestPrice" : (rule.kind === "weekly" ? "alertsWeeklyPrice" : (rule.kind === "watch" ? "alertsPrice" : "alertsBrand")));
     } else if (action === "remove") {
         return removeAlert(id);
     } else if (action === "cancel-edit") {
@@ -10486,7 +10747,7 @@ function alertsTabStops(panel) {
         const kids = (node && node.children) || [];
         for (let i = 0; i < kids.length; i++) {
             const child = kids[i];
-            if (!child) continue;
+            if (!child || child.hidden) continue;
             if (alertsIsTabStop(child)) stops.push(child);
             visit(child);
         }

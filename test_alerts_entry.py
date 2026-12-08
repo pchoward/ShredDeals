@@ -27,7 +27,9 @@ class AlertsEntryTests(unittest.TestCase):
         self.assertIn("not on the staging allowlist", block)
         self.assertIn("If this address is already confirmed, we'll email a link to manage its alerts.", block)
         self.assertIn("function buildDigestRule(", block)
+        self.assertIn("function buildWeeklyRule(", block)
         self.assertIn("function buildWatchRule(", block)
+        self.assertIn("Weekly Top deals (Fridays)", block)
         self.assertIn('alertsEl("button", "alerts-close", "×")', block)
         self.assertIn('close.setAttribute("aria-label", "Close")', block)
         self.assertNotIn('alertsEl("button", "alerts-close", "Close")', block)
@@ -53,7 +55,11 @@ class AlertsEntryTests(unittest.TestCase):
         self.assertIn(".alerts-advanced", css)
         self.assertIn(".alerts-product", css)
         self.assertIn(".alerts-soon", css)
+        self.assertIn(".alerts-emails", css)
+        self.assertIn(".alerts-weekly-box", css)
+        self.assertIn(".alerts-sport-chip", css)
         self.assertIn(".alerts-choice { min-height: 2.75rem; align-items: center; }", mobile)
+        self.assertIn(".alerts-sport-chip { min-height: 2.75rem;", mobile)
         phone = mobile[mobile.rindex(".alerts-panel input"):]
         self.assertIn("font-size: 16px", phone)
         self.assertIn("min-height: 2.75rem", phone)
@@ -638,3 +644,317 @@ function press(key, extras) {
 '''
         result = subprocess.run(["node", "-e", script], capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stderr or result.stdout)
+
+    def test_weekly_top_deals_subscribe_and_manage(self):
+        source = (ROOT / "page.js").read_text(encoding="utf-8")
+        block = source[source.index("/* ALERTS_UI_START"):source.index("/* ALERTS_UI_END */")]
+        script = r'''
+const assert = require("node:assert/strict");
+class El {
+    constructor(tag = "div") {
+        this.tag = tag;
+        this.children = [];
+        this.attrs = {};
+        this.className = "";
+        this.hidden = false;
+        this._text = "";
+        this.events = {};
+        this.value = "";
+        this.checked = false;
+        this.disabled = false;
+        this.type = "";
+        this.id = "";
+        this.parent = null;
+        this.tabIndex = 0;
+        this.noValidate = false;
+        this.open = false;
+        this.alt = "";
+        this.src = "";
+    }
+    append(...nodes) {
+        nodes.forEach(node => {
+            if (node) node.parent = this;
+            this.children.push(node);
+        });
+    }
+    appendChild(node) { this.append(node); return node; }
+    replaceChildren(...nodes) { this.children = []; nodes.forEach(node => this.append(node)); }
+    setAttribute(name, value) {
+        this.attrs[name] = String(value);
+        if (name === "id") this.id = String(value);
+        if (name === "class") this.className = String(value);
+    }
+    getAttribute(name) { return Object.prototype.hasOwnProperty.call(this.attrs, name) ? this.attrs[name] : null; }
+    removeAttribute(name) { delete this.attrs[name]; }
+    addEventListener(name, fn) { (this.events[name] = this.events[name] || []).push(fn); }
+    matches(sel) {
+        if (sel === "*") return true;
+        if (sel === "[data-action]") return this.getAttribute("data-action") != null;
+        if (sel.startsWith("#")) return this.id === sel.slice(1);
+        if (sel.startsWith(".")) {
+            const have = this.className.split(/\s+/);
+            return sel.slice(1).split(".").filter(Boolean).every(name => have.includes(name));
+        }
+        if (sel.includes("[") || sel.includes(",")) return false;
+        return this.tag === sel;
+    }
+    querySelectorAll(sel) {
+        const found = [];
+        const visit = node => {
+            (node.children || []).forEach(child => {
+                if (child && (sel === "*" || child.matches(sel))) found.push(child);
+                if (child) visit(child);
+            });
+        };
+        visit(this);
+        return found;
+    }
+    querySelector(sel) { return this.querySelectorAll(sel)[0] || null; }
+    contains(node) {
+        if (node === this) return true;
+        return (this.children || []).some(child => child === node || (child && child.contains && child.contains(node)));
+    }
+    closest(sel) {
+        let node = this;
+        while (node) {
+            if (node.matches && node.matches(sel)) return node;
+            node = node.parent || null;
+        }
+        return null;
+    }
+    focus() { document.activeElement = this; }
+    get textContent() {
+        return this.children.length ? this.children.map(child => child && child.textContent || "").join("") : this._text;
+    }
+    set textContent(value) { this._text = String(value); this.children = []; }
+    get classList() {
+        const el = this;
+        return {
+            contains(name) { return el.className.split(/\s+/).includes(name); },
+            add(name) {
+                if (!el.className.split(/\s+/).includes(name)) el.className = (el.className + " " + name).trim();
+            },
+            remove(name) {
+                el.className = el.className.split(/\s+/).filter(part => part && part !== name).join(" ");
+            }
+        };
+    }
+}
+const location = { hostname: "localhost", pathname: "/sale_items_chart.html", search: "", hash: "" };
+const history = { replaceState() { location.hash = ""; } };
+const memory = {};
+globalThis.sessionStorage = {
+    getItem(key) { return Object.prototype.hasOwnProperty.call(memory, key) ? memory[key] : null; },
+    setItem(key, value) { memory[key] = String(value); },
+    removeItem(key) { delete memory[key]; }
+};
+const window = { SKATEDEALS_ALERTS: { apiBase: "http://127.0.0.1:8787" }, addEventListener() {} };
+const document = {
+    body: new El("body"),
+    activeElement: null,
+    events: {},
+    createElement(tag) { return new El(tag); },
+    addEventListener(name, fn) { (this.events[name] = this.events[name] || []).push(fn); },
+    getElementById(id) {
+        let found = null;
+        const visit = node => {
+            if (found || !node) return;
+            if (node.id === id) { found = node; return; }
+            (node.children || []).forEach(visit);
+        };
+        visit(this.body);
+        return found;
+    },
+    querySelector(sel) { return this.body ? this.body.querySelector(sel) : null; }
+};
+function jsonResponse(status, body) {
+    return { ok: status >= 200 && status < 300, status, headers: { get() { return ""; } }, json: async () => body };
+}
+let serverRules = [{ id: "r_digest", kind: "digest" }];
+const calls = [];
+globalThis.fetch = async (url, options) => {
+    calls.push({ url, options });
+    const path = new URL(url).pathname;
+    if (path === "/v1/health") return jsonResponse(200, { ok: true, api_version: "1", mode: "mock" });
+    if (path === "/v1/subscribe") return jsonResponse(202, { status: "check_email" });
+    if (path === "/v1/preferences" && options && options.method === "GET") {
+        return jsonResponse(200, { status: "active", max_rules: 10, email_masked: "r***@example.com", rules: serverRules });
+    }
+    if (path === "/v1/preferences" && options && options.method === "PUT") {
+        const body = JSON.parse(options.body);
+        serverRules = body.rules.map((rule, i) => Object.assign({ id: "r_" + (i + 1) }, rule));
+        return jsonResponse(200, { status: "active", max_rules: 10, email_masked: "r***@example.com", rules: serverRules });
+    }
+    return jsonResponse(500, { error: "internal_error" });
+};
+function subscribeCalls() { return calls.filter(call => String(call.url).endsWith("/v1/subscribe")); }
+function putCalls() { return calls.filter(call => String(call.url).endsWith("/v1/preferences") && call.options && call.options.method === "PUT"); }
+function fireChange(node) {
+    return Promise.all(((node && node.events && node.events.change) || []).map(fn => fn({ target: node })));
+}
+''' + block + r'''
+(async () => {
+    const nav = new El("div");
+    nav.className = "topnav-links";
+    document.body.appendChild(nav);
+    wireAlerts();
+
+    // 1. cleanRule normalizes weekly rules in canonical sport order and drops unknown keys
+    const cleanedWeekly = cleanRule({
+        id: "r_w", kind: "weekly", sports: ["bmx", "ski", "nope", "ski"], max_price: 250, note: "Friday pick", product_key: "bad"
+    });
+    assert.deepEqual(cleanedWeekly, { kind: "weekly", sports: ["ski", "bmx"], max_price: 250, note: "Friday pick" });
+    const cleanedAll = cleanRule({ kind: "weekly", sports: ["skate", "ski", "snowboard", "mtb", "bmx"] });
+    assert.deepEqual(cleanedAll, { kind: "weekly" });
+
+    // 2. Subscribe form: default shows Weekly unchecked and sport chips hidden & out of tab order
+    await openAlerts();
+    assert.equal(document.getElementById("alertsIncludeDigest").checked, true);
+    assert.equal(document.getElementById("alertsIncludeWeekly").checked, false);
+    assert.equal(document.getElementById("alertsWeeklyOptions").hidden, true);
+    assert.equal(alertsTabStops(alertsPanel()).some(n => n.id === "alertsWeeklySportskate"), false);
+
+    // Check Weekly Top deals (Fridays) alongside Daily deals
+    const incWeekly = document.getElementById("alertsIncludeWeekly");
+    incWeekly.checked = true;
+    await fireChange(incWeekly);
+    assert.equal(document.getElementById("alertsWeeklyOptions").hidden, false);
+    assert.equal(alertsTabStops(alertsPanel()).some(n => n.id === "alertsWeeklySportskate"), true);
+    document.getElementById("alertsEmail").value = "rider@example.com";
+    document.getElementById("alertsConsent").checked = true;
+    await document.getElementById("alertsForm").events.submit[0]({ preventDefault() {} });
+    assert.equal(subscribeCalls().length, 1);
+    assert.deepEqual(JSON.parse(subscribeCalls()[0].options.body).rules, [
+        { kind: "digest" },
+        { kind: "weekly" }
+    ]);
+
+    // Weekly-only with specific sport chips (BMX + Ski -> canonical ["ski", "bmx"])
+    await openAlerts();
+    document.getElementById("alertsIncludeDigest").checked = false;
+    document.getElementById("alertsIncludeWeekly").checked = true;
+    await fireChange(document.getElementById("alertsIncludeWeekly"));
+    document.getElementById("alertsWeeklySportbmx").checked = true;
+    document.getElementById("alertsWeeklySportski").checked = true;
+    document.getElementById("alertsEmail").value = "rider@example.com";
+    document.getElementById("alertsConsent").checked = true;
+    await document.getElementById("alertsForm").events.submit[0]({ preventDefault() {} });
+    assert.equal(subscribeCalls().length, 2);
+    assert.deepEqual(JSON.parse(subscribeCalls()[1].options.body).rules, [
+        { kind: "weekly", sports: ["ski", "bmx"] }
+    ]);
+
+    // Neither Daily nor Weekly checked -> local validation error, no request sent
+    await openAlerts();
+    document.getElementById("alertsIncludeDigest").checked = false;
+    document.getElementById("alertsIncludeWeekly").checked = false;
+    document.getElementById("alertsEmail").value = "rider@example.com";
+    document.getElementById("alertsConsent").checked = true;
+    await document.getElementById("alertsForm").events.submit[0]({ preventDefault() {} });
+    assert.equal(subscribeCalls().length, 2);
+    assert.match(document.getElementById("alertsError").textContent, /at least one email/i);
+    assert.match(document.getElementById("alertsError").textContent, /Nothing was saved/);
+
+    // 3. Subscribe form with saved manage token: checking adds weekly via PUT, unchecking removes it
+    sessionStorage.setItem("skatedeals.alerts.manage", "manage-secret");
+    serverRules = [{ id: "r_digest", kind: "digest" }];
+    await openAlerts();
+    document.getElementById("alertsIncludeWeekly").checked = true;
+    await fireChange(document.getElementById("alertsIncludeWeekly"));
+    document.getElementById("alertsWeeklySportmtb").checked = true;
+    document.getElementById("alertsEmail").value = "rider@example.com";
+    document.getElementById("alertsConsent").checked = true;
+    await document.getElementById("alertsForm").events.submit[0]({ preventDefault() {} });
+    assert.equal(putCalls().length, 1);
+    assert.deepEqual(JSON.parse(putCalls()[0].options.body).rules, [
+        { kind: "digest" },
+        { kind: "weekly", sports: ["mtb"] }
+    ]);
+    assert.equal(document.getElementById("alertsTitle").textContent, "Manage alerts");
+    assert.equal(document.getElementById("alertsManageWeekly").checked, true);
+    assert.equal(document.getElementById("alertsManageWeeklySportmtb").checked, true);
+
+    // Unchecking Weekly on Subscribe with manage token removes the weekly rule via PUT
+    await openAlerts();
+    document.getElementById("alertsIncludeDigest").checked = true;
+    document.getElementById("alertsIncludeWeekly").checked = false;
+    document.getElementById("alertsEmail").value = "rider@example.com";
+    document.getElementById("alertsConsent").checked = true;
+    await document.getElementById("alertsForm").events.submit[0]({ preventDefault() {} });
+    assert.equal(putCalls().length, 2);
+    assert.deepEqual(JSON.parse(putCalls()[1].options.body).rules, [
+        { kind: "digest" }
+    ]);
+
+    // 4. Manage page: check Weekly -> PUT adds weekly; toggle sport chips -> PUT updates in place; Edit -> updates max_price/note; uncheck -> removes weekly
+    assert.equal(document.getElementById("alertsManageWeekly").checked, false);
+    assert.equal(document.getElementById("alertsManageWeeklySports").hidden, true);
+
+    const manageWeekly = document.getElementById("alertsManageWeekly");
+    manageWeekly.checked = true;
+    await fireChange(manageWeekly);
+    assert.equal(putCalls().length, 3);
+    assert.deepEqual(JSON.parse(putCalls()[2].options.body).rules, [
+        { kind: "digest" },
+        { kind: "weekly" }
+    ]);
+    assert.equal(document.getElementById("alertsManageWeekly").checked, true);
+    assert.equal(document.getElementById("alertsManageWeeklySports").hidden, false);
+    assert.match(document.getElementById("alertsBody").textContent, /Weekly Top deals \(Fridays\)/);
+
+    // Pick Ski and MTB sport chips on Manage page -> updates existing weekly rule in place
+    document.getElementById("alertsManageWeeklySportski").checked = true;
+    await fireChange(document.getElementById("alertsManageWeeklySportski"));
+    assert.equal(putCalls().length, 4);
+    assert.deepEqual(JSON.parse(putCalls()[3].options.body).rules, [
+        { kind: "digest" },
+        { kind: "weekly", sports: ["ski"] }
+    ]);
+    document.getElementById("alertsManageWeeklySportmtb").checked = true;
+    await fireChange(document.getElementById("alertsManageWeeklySportmtb"));
+    assert.equal(putCalls().length, 5);
+    assert.deepEqual(JSON.parse(putCalls()[4].options.body).rules, [
+        { kind: "digest" },
+        { kind: "weekly", sports: ["ski", "mtb"] }
+    ]);
+
+    // Edit weekly rule via Edit button to set max_price and note
+    const weeklyServerId = serverRules.find(r => r.kind === "weekly").id;
+    const editButtons = document.body.querySelectorAll("button").filter(b => b.getAttribute("data-action") === "edit" && b.getAttribute("data-rule-id") === weeklyServerId);
+    assert.equal(editButtons.length, 1);
+    document.getElementById("alertsBody").events.click[0]({ target: editButtons[0], preventDefault() {} });
+    assert.equal(document.getElementById("alertsTitle").textContent, "Edit alert");
+    document.getElementById("alertsWeeklyPrice").value = "150";
+    document.getElementById("alertsWeeklyNote").value = "Powder";
+    await document.getElementById("alertsEditForm").events.submit[0]({ preventDefault() {} });
+    assert.equal(putCalls().length, 6);
+    assert.deepEqual(JSON.parse(putCalls()[5].options.body).rules, [
+        { kind: "digest" },
+        { kind: "weekly", sports: ["ski", "mtb"], max_price: 150, note: "Powder" }
+    ]);
+
+    // Unchecking #alertsManageWeekly removes weekly via PUT
+    const manageWeeklyOff = document.getElementById("alertsManageWeekly");
+    manageWeeklyOff.checked = false;
+    await fireChange(manageWeeklyOff);
+    assert.equal(putCalls().length, 7);
+    assert.deepEqual(JSON.parse(putCalls()[6].options.body).rules, [
+        { kind: "digest" }
+    ]);
+    assert.equal(document.getElementById("alertsManageWeekly").checked, false);
+
+    // Unchecking the ONLY remaining alert (weekly-only account) blocks locally without PUT
+    serverRules = [{ id: "r_only_weekly", kind: "weekly" }];
+    await openAlerts({ manage: true });
+    assert.equal(document.getElementById("alertsManageWeekly").checked, true);
+    const beforeLast = putCalls().length;
+    document.getElementById("alertsManageWeekly").checked = false;
+    await fireChange(document.getElementById("alertsManageWeekly"));
+    assert.equal(putCalls().length, beforeLast);
+    assert.match(document.getElementById("alertsError").textContent, /Unsubscribe to remove the last alert/);
+    assert.equal(document.getElementById("alertsManageWeekly").checked, true);
+})().catch(err => { console.error(err); process.exit(1); });
+'''
+        result = subprocess.run(["node", "-e", script], capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr or result.stdout)
+

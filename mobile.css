@@ -455,6 +455,10 @@
     }
     .alerts-close { width: 2.75rem; height: 2.75rem; }
     .alerts-choice { min-height: 2.75rem; align-items: center; }
+    .alerts-emails .alerts-check, .alerts-weekly-box .alerts-check { min-height: 2.75rem; align-items: center; }
+    .alerts-emails .alerts-check input, .alerts-weekly-box .alerts-check input { margin-top: 0; }
+    .alerts-weekly-options { padding-left: 0; }
+    .alerts-sport-chip { min-height: 2.75rem; padding: 0.35rem 0.75rem; font-size: 0.86rem; }
     .alerts-advanced > summary { min-height: 2.75rem; display: flex; align-items: center; }
     .alerts-product-photo { width: 56px; height: 56px; }
     .quick-actions { width: 100%; }
