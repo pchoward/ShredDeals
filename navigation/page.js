@@ -3500,22 +3500,6 @@ function sortBy(key, direction) {
 }
 
 let orderedRows = null;
-let tableOrderDirty = false;
-
-function syncTableDomOrder() {
-    if (!tableOrderDirty || !orderedRows) return;
-    const tbody = document.querySelector("#mainTable tbody");
-    if (!tbody) return;
-    indexDeals();
-    const frag = typeof document.createDocumentFragment === "function" ? document.createDocumentFragment() : null;
-    orderedRows.forEach(row => {
-        const detail = detailById.get(row.dataset.id);
-        (frag || tbody).appendChild(row);
-        if (detail) (frag || tbody).appendChild(detail);
-    });
-    if (frag) tbody.appendChild(frag);
-    tableOrderDirty = false;
-}
 
 // Put every deal row, filtered or not, in the chosen sort. Ties fall back to
 // the page's rank, so the result never depends on the sort before it. Returns
@@ -3526,6 +3510,7 @@ function orderRows() {
     const key = state.sortKey || DEFAULT_SORT;
     const direction = state.sortDir || defaultSortDir(key);
     const rows = orderedRows || Array.from(tbody.querySelectorAll(".deal-row"));
+    if (!orderedRows) orderedRows = rows;
     const numericKey = key === "discount" || key === "price" || key === "price_desc" || key === "score"
         || key === "rank" || key === "days" || key === "daysat" || key === "savings";
     let sorted;
@@ -3560,10 +3545,6 @@ function orderRows() {
     }
     if (sorted.every((row, index) => row === rows[index])) return false;
     orderedRows = sorted;
-    if (document.documentElement && document.documentElement.classList.contains("layout-cards")) {
-        tableOrderDirty = true;
-        return true;
-    }
     // Use the existing index instead of scanning the catalog once per row.
     indexDeals();
     const frag = typeof document.createDocumentFragment === "function" ? document.createDocumentFragment() : null;
@@ -3573,7 +3554,6 @@ function orderRows() {
         if (detail) (frag || tbody).appendChild(detail);
     });
     if (frag) tbody.appendChild(frag);
-    tableOrderDirty = false;
     return true;
 }
 
@@ -5538,7 +5518,6 @@ function wireTablePaging() {
 // #catalogJson (or legacy #tableRows text when present).
 function fillTableRows() {
     tableShown = TABLE_PAGE_SIZE;
-    if (typeof syncTableDomOrder === "function") syncTableDomOrder();
     const source = document.getElementById("tableRows");
     if (source) {
         source.remove();
