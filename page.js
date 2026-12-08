@@ -1411,14 +1411,38 @@ function paintTechnicalCounts() {
     }
     // A field with nothing left under the other filters folds away (Ski boot
     // fields once only Blizzard skis remain); SportSpecFilters.sync still
-    // decides which fields a type shows.
+    // decides which fields a type shows. A single-value field that matches
+    // 100% of 2+ current deals narrows zero items and also folds away unless
+    // actively picked (so narrowing 1-value filters like Tubeless ready, BOA,
+    // Walk mode, or Demo always stay open).
+    let scopeTotal = 0;
+    for (let i = 0; i < rows.length; i++) {
+        if (rowMatches(rows[i].node)) scopeTotal += 1;
+    }
     document.querySelectorAll("[data-technical-field]").forEach(section => {
         const key = section.dataset.technicalField;
         const counts = tally[key];
         if (!counts) return;
         const picked = !!section.querySelector(".tech-chip[aria-pressed='true']:not([data-value='']):not([data-value='all'])");
         const empty = !counts[""] && !picked;
-        if (empty) {
+        let redundant = false;
+        if (!empty && !picked && scopeTotal >= 2) {
+            let nonZero = 0;
+            let singleCount = 0;
+            const keys = Object.keys(counts);
+            for (let i = 0; i < keys.length; i++) {
+                const valKey = keys[i];
+                if (valKey === "" || valKey === "all" || valKey === "main") continue;
+                const valCount = counts[valKey] || 0;
+                if (valCount > 0) {
+                    nonZero += 1;
+                    singleCount = valCount;
+                    if (nonZero > 1) break;
+                }
+            }
+            if (nonZero === 1 && singleCount >= scopeTotal) redundant = true;
+        }
+        if (empty || redundant) {
             section.dataset.techEmpty = "1";
             section.style.display = "none";
         } else if (section.dataset.techEmpty) {
@@ -8139,6 +8163,17 @@ function init() {
     if (filtersClose) filtersClose.addEventListener("click", () => setFilters(false));
     if (filterDrawer) {
         filterDrawer.addEventListener("click", event => {
+            const tipBtn = event.target.closest(".section-tip-btn");
+            if (tipBtn && filterDrawer.contains(tipBtn)) {
+                const panelId = tipBtn.getAttribute("aria-controls");
+                const panel = panelId ? document.getElementById(panelId) : tipBtn.nextElementSibling;
+                if (panel && panel.classList.contains("section-tip-panel")) {
+                    const open = panel.hidden;
+                    panel.hidden = !open;
+                    tipBtn.setAttribute("aria-expanded", open ? "true" : "false");
+                }
+                return;
+            }
             const button = event.target.closest(".section-toggle");
             if (!button || !filterDrawer.contains(button)) return;
             const section = button.closest(".filter-section");

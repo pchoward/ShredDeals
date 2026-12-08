@@ -3586,6 +3586,100 @@ body.alerts-open { overflow: hidden; }
     padding: 8px 10px 10px;
     background: var(--grey-0);
 }
+.sidebar .filter-section.has-tip {
+    position: relative;
+}
+.sidebar .filter-section.has-tip > .section-toggle {
+    padding-right: 30px;
+}
+.section-tip-btn {
+    position: absolute;
+    top: 4px;
+    right: 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    padding: 0;
+    border: 1px solid var(--grey-300, #cbd5e1);
+    border-radius: 999px;
+    background: var(--grey-0);
+    color: var(--grey-600);
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+}
+.section-tip-btn:hover,
+.section-tip-btn[aria-expanded="true"] {
+    border-color: var(--blue);
+    color: var(--blue);
+    background: color-mix(in srgb, var(--blue) 10%, var(--grey-0));
+}
+.section-tip-btn:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 1px;
+}
+.section-tip-panel {
+    margin: 0;
+    padding: 6px 10px;
+    border-bottom: 1px solid var(--grey-200);
+    background: var(--grey-50);
+    color: var(--grey-600);
+    font-size: 0.72rem;
+    line-height: 1.35;
+}
+.section-tip-panel[hidden] {
+    display: none;
+}
+/* 4-column tabular grid for dense compact numeric/size facets (Mondo, board
+   lengths, shoe sizes, tire widths, top tubes, rotors, pad sizes). */
+.sidebar .spec-ranges.spec-grid-dense,
+.sidebar .width-ranges.spec-grid-dense,
+.sidebar .length-ranges.spec-grid-dense {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+}
+.sidebar .spec-grid-dense .chip,
+.sidebar .spec-grid-dense .spec-chip,
+.sidebar .spec-grid-dense .width-chip,
+.sidebar .spec-grid-dense .length-chip {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1px;
+    width: 100%;
+    min-width: 0;
+    padding: 4px 2px;
+    border-radius: 6px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.15;
+}
+.sidebar .spec-grid-dense .chip[data-value=""],
+.sidebar .spec-grid-dense .chip[data-value="all"],
+.sidebar .spec-grid-dense .spec-chip[data-value=""],
+.sidebar .spec-grid-dense .spec-chip[data-value="all"],
+.sidebar .spec-grid-dense .length-chip[data-value="all"] {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 3px 8px;
+}
+.sidebar .spec-grid-dense .spec-label {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 0.69rem;
+}
+.sidebar .spec-grid-dense .spec-count {
+    font-size: 0.6rem;
+    line-height: 1;
+}
 
 /* Color swatches sit in the same bordered section as the other chips.
    The name is the tooltip; the count sits beside the dot. */

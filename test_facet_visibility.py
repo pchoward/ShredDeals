@@ -527,3 +527,108 @@ for (const [key, dir] of [["discount","desc"],["price","asc"],["price_desc","des
         result = subprocess.run(["node", "-e", script, snippet], capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stderr or result.stdout)
 
+    def test_split_section_label_tip_keeps_units_and_moves_notes(self):
+        from page import split_section_label_tip
+        self.assertEqual(
+            split_section_label_tip("Waist width (stated or model number)"),
+            ("Waist width", "Stated or model number"),
+        )
+        self.assertEqual(
+            split_section_label_tip("Flex (stated or model number)"),
+            ("Flex", "Stated or model number"),
+        )
+        self.assertEqual(
+            split_section_label_tip("DIN (stated or model number)"),
+            ("DIN", "Stated or model number"),
+        )
+        # Short unit suffixes stay visible in the 1-line heading.
+        for keep in ("Boot size (Mondo)", "Size (cm)", "Boot size (US)", "Tire width (in)", "Size (liters)"):
+            self.assertEqual(split_section_label_tip(keep), (keep, ""))
+
+    def test_mark_dense_spec_grid_tags_compact_numeric_groups_only(self):
+        from page import mark_dense_spec_grid
+        dense_body = (
+            '<div class="filter-group spec-ranges" id="tech-top_tube">'
+            '<button class="chip spec-chip tech-chip" data-value=""><span class="spec-label">All</span><span class="spec-count">10</span></button>'
+            '<button class="chip spec-chip tech-chip" data-value="20&quot;"><span class="spec-label">20&quot;</span><span class="spec-count">2</span></button>'
+            '<button class="chip spec-chip tech-chip" data-value="20.5&quot;"><span class="spec-label">20.5&quot;</span><span class="spec-count">2</span></button>'
+            '<button class="chip spec-chip tech-chip" data-value="20.75&quot;"><span class="spec-label">20.75&quot;</span><span class="spec-count">2</span></button>'
+            '<button class="chip spec-chip tech-chip" data-value="21&quot;"><span class="spec-label">21&quot;</span><span class="spec-count">2</span></button>'
+            '<button class="chip spec-chip tech-chip" data-value="21.25&quot;"><span class="spec-label">21.25&quot;</span><span class="spec-count">2</span></button>'
+            '</div>'
+        )
+        self.assertIn('class="filter-group spec-ranges spec-grid-dense"', mark_dense_spec_grid(dense_body))
+
+        verbose_body = (
+            '<div class="filter-group spec-ranges" id="tech-ride_style">'
+            '<button class="chip spec-chip tech-chip" data-value=""><span class="spec-label">All</span><span class="spec-count">10</span></button>'
+            '<button class="chip spec-chip tech-chip" data-value="All-Mountain"><span class="spec-label">All-Mountain</span><span class="spec-count">4</span></button>'
+            '<button class="chip spec-chip tech-chip" data-value="Freestyle"><span class="spec-label">Freestyle</span><span class="spec-count">2</span></button>'
+            '<button class="chip spec-chip tech-chip" data-value="Powder"><span class="spec-label">Powder</span><span class="spec-count">2</span></button>'
+            '<button class="chip spec-chip tech-chip" data-value="Park"><span class="spec-label">Park</span><span class="spec-count">1</span></button>'
+            '<button class="chip spec-chip tech-chip" data-value="Carving"><span class="spec-label">Carving</span><span class="spec-count">1</span></button>'
+            '</div>'
+        )
+        self.assertNotIn("spec-grid-dense", mark_dense_spec_grid(verbose_body))
+
+    def test_paint_technical_counts_suppresses_only_100pct_redundant_single_value(self):
+        source = (ROOT / "page.js").read_text(encoding="utf-8")
+        snippet = source[source.index("function paintTechnicalCounts("):source.index("function syncLengthChips(")]
+        script = r"""
+const assert = require("node:assert/strict");
+const vm = require("node:vm");
+function mkSection(key, picked) {
+    return {
+        dataset: { technicalField: key },
+        hidden: false,
+        style: { display: "" },
+        querySelector: sel => (picked && sel.includes("aria-pressed='true'")) ? {} : null,
+    };
+}
+function runCase(scopeCount, tally, pickedMap) {
+    const sections = Object.keys(tally).map(k => mkSection(k, !!(pickedMap && pickedMap[k])));
+    const rows = Array.from({ length: scopeCount }, (_, i) => ({ dataset: { part: "Goggles", url: "u" + i } }));
+    const ctx = vm.createContext({
+        state: { part: "Goggles", search: "" },
+        typedFilters: () => ({}),
+        dealRows: () => rows,
+        rowMatches: () => true,
+        technicalPriceConstraints: () => ({}),
+        syncKindChips() {},
+        markFacetOption() {},
+        SportSpecFilters: {
+            counts: () => tally,
+            paintSelection() {},
+        },
+        document: {
+            getElementById: () => null,
+            querySelectorAll: sel => sel === "[data-technical-field]" ? sections : [],
+        },
+    });
+    vm.runInContext(process.argv[1] + "; paintTechnicalCounts();", ctx);
+    return Object.fromEntries(sections.map(s => [s.dataset.technicalField, { hidden: s.style.display === "none", techEmpty: s.dataset.techEmpty || "" }]));
+}
+// 100%-identical single value across 2+ deals folds away; narrowing single value stays open.
+const multi = runCase(41, {
+    protects: { "": 41, Goggles: 41 },
+    tubeless: { "": 20, "Tubeless ready": 20 },
+    gender: { "": 41, Men: 25, Women: 16 },
+    empty: { "": 0 },
+});
+assert.equal(multi.protects.hidden, true, "41/41 single value should suppress");
+assert.equal(multi.tubeless.hidden, false, "20/41 narrowing single value must stay open");
+assert.equal(multi.gender.hidden, false, "multi-value facet must stay open");
+assert.equal(multi.empty.hidden, true, "0-count facet should suppress");
+
+// Actively picked 100%-identical facet stays visible so the shopper can uncheck it.
+const activePicked = runCase(41, { protects: { "": 41, Goggles: 41 } }, { protects: true });
+assert.equal(activePicked.protects.hidden, false, "picked single-value facet must stay visible");
+
+// Single-deal category/fixture (scopeTotal < 2) must not suppress facets.
+const singleItem = runCase(1, { mondo: { "": 1, "27.5": 1 } });
+assert.equal(singleItem.mondo.hidden, false, "1-item view must keep its facet visible");
+"""
+        result = subprocess.run(["node", "-e", script, snippet], capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr or result.stdout)
+
+

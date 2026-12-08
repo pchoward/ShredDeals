@@ -15,7 +15,7 @@ import os
 import re
 from pathlib import Path
 from urllib.parse import parse_qs, quote, urlsplit
-from html import escape
+from html import escape, unescape
 from zoneinfo import ZoneInfo
 
 import promos
@@ -1741,6 +1741,56 @@ def snowboard_section_owners(key):
     return sport_section_owners(sports.SNOWBOARD, key)
 
 
+_SECTION_PAREN_TIP_RE = re.compile(r"^(.*?)\s*\(([^()]+)\)\s*$")
+_SPEC_RANGES_OPEN_RE = re.compile(r'(<div\b[^>]*\bclass="[^"]*\bspec-ranges\b)([^"]*")')
+_SPEC_CHIP_LABEL_RE = re.compile(
+    r'<button\b[^>]*?(?:\bdata-value="([^"]*)")?[^>]*?>\s*<span class="spec-label">([^<]*)</span>'
+)
+
+
+def split_section_label_tip(label, tip=""):
+    """Move multi-word parenthetical notes out of sidebar headings into the tip.
+
+    Short unit suffixes like ``(Mondo)``, ``(cm)``, ``(US)``, ``(in)``, ``(mm)``,
+    and ``(liters)`` stay in the heading; multi-word explanations like
+    ``Waist width (stated or model number)`` become a concise 1-line heading
+    (``Waist width``) with the explanation surfaced via the ``?`` tooltip.
+    """
+    text = str(label or "").strip()
+    extra = str(tip or "").strip()
+    match = _SECTION_PAREN_TIP_RE.match(text)
+    if match:
+        head = match.group(1).strip()
+        note = match.group(2).strip()
+        if head and " " in note:
+            note_sentence = note[0].upper() + note[1:]
+            if extra:
+                if note.lower() not in extra.lower():
+                    extra = f"{note_sentence}. {extra}"
+            else:
+                extra = note_sentence
+            text = head
+    return text, extra
+
+
+def mark_dense_spec_grid(body):
+    """Add ``spec-grid-dense`` on compact numeric/size chip groups (5+ values, <=6 chars)."""
+    if not body or "spec-ranges" not in body or "spec-grid-dense" in body:
+        return body
+    labels = []
+    for match in _SPEC_CHIP_LABEL_RE.finditer(body):
+        raw_val = match.group(1)
+        if raw_val in ("", "all"):
+            continue
+        rendered = unescape(match.group(2)).strip()
+        if not rendered or rendered.lower() == "all":
+            continue
+        labels.append(rendered)
+    if len(labels) < 5 or any(len(lbl) > 6 for lbl in labels):
+        return body
+    return _SPEC_RANGES_OPEN_RE.sub(r"\1 spec-grid-dense\2", body, count=1)
+
+
 def render_page(data, changes, price_history=None, failed_keys=None, generated_at=None, digest=None, sport=None):
     from report import build_digest
 
@@ -2516,19 +2566,33 @@ def render_page(data, changes, price_history=None, failed_keys=None, generated_a
     def _section(section_id, label, body, open_default=False, for_part="", tip=""):
         if not body:
             return ""
+        label, tip = split_section_label_tip(label, tip)
+        body = mark_dense_spec_grid(body)
         classes = ["filter-section"]
         if open_default:
             classes.append("is-open")
+        if tip:
+            classes.append("has-tip")
         # Decks is the fresh-visit default, so those sections start visible.
         if for_part and for_part != "Decks":
             classes.append("is-type-hidden")
         expanded = "true" if open_default else "false"
         for_attr = f' data-for="{escape(for_part, quote=True)}"' if for_part else ""
         tip_attr = f' title="{escape(tip, quote=True)}"' if tip else ""
+        tip_html = ""
+        if tip:
+            tip_id = f"tip-{escape(str(section_id), quote=True)}"
+            tip_html = (
+                f'<button type="button" class="section-tip-btn" '
+                f'aria-label="About {escape(label, quote=True)}" '
+                f'aria-controls="{tip_id}" aria-expanded="false"{tip_attr}>?</button>'
+                f'<p class="section-tip-panel" id="{tip_id}" hidden>{escape(tip)}</p>'
+            )
         return (
             f'<section class="{" ".join(classes)}" data-section="{section_id}"{for_attr}{tip_attr}>'
             f'<button type="button" class="section-toggle" aria-expanded="{expanded}" '
             f'aria-controls="section-{section_id}"{tip_attr}>{escape(label)}</button>'
+            f'{tip_html}'
             f'<div class="section-body" id="section-{section_id}">{body}</div>'
             "</section>"
         )
@@ -3002,15 +3066,25 @@ def render_page(data, changes, price_history=None, failed_keys=None, generated_a
         + "</div>"
     )
     if sport.facets and not sport.is_default:
-        from sports.facets import sidebar
+        from sports.facets import definitions_for, sidebar
+
+        field_tips = {
+            item.get("key"): item.get("tip", "")
+            for item in definitions_for(sport)
+            if item.get("tip")
+        }
 
         def _sidebar_section(section_id, label, body, open_default=False, for_part="", tip=""):
             # Ski, Snowboard, BMX, and MTB spec sections use the same data-for
             # gate as Skate. All stays Brand plus the generic sections; a
             # heading shows its own specs. BMX Type (`kind`) stays unmarked so
             # All keeps it. Any future sport gets the same gate automatically.
-            if str(section_id).startswith("tech-") and not for_part:
-                for_part = sport_section_owners(sport, section_id[len("tech-"):])
+            if str(section_id).startswith("tech-"):
+                key = section_id[len("tech-"):]
+                if not for_part:
+                    for_part = sport_section_owners(sport, key)
+                if not tip and key in field_tips:
+                    tip = field_tips[key]
             return _section(section_id, label, body, open_default=open_default, for_part=for_part, tip=tip)
 
         context_specs = sidebar(data, _sidebar_section, sport)
