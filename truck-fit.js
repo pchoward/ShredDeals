@@ -2,9 +2,9 @@
 (function(root,factory){const api=factory();root.TruckFit=api;if(typeof module==='object'&&module.exports)module.exports=api;})(typeof globalThis!=='undefined'?globalThis:this,function(){
  'use strict';
  const bands=['7.75','8.0','8.25','8.5','8.75','9.0','9.5+'];
- const brands={independent:'Independent',ace:'Ace',venture:'Venture',thunder:'Thunder',krux:'Krux',royal:'Royal',tensor:'Tensor',slappy:'Slappy'};
+ const brands={independent:'Independent',ace:'Ace',venture:'Venture',thunder:'Thunder',krux:'Krux',royal:'Royal',tensor:'Tensor',slappy:'Slappy',lurpiv:'Lurpiv',bullet:'Bullet'};
  function fits(values){return bands.filter(v=>(values||[]).map(String).includes(v));}
- function natives(values){return [...new Set((values||[]).map(String).filter(v=>/^[a-z]+:(?:\d{2,3}|\d{1,2}\.\d+)$/.test(v)))].sort();}
+ function natives(values){return [...new Set((values||[]).map(String).filter(v=>/^[a-z]+:(?:\d{2,3}|\d{1,2}\.\d+)$/.test(v)))].sort((a,b)=>{const [ab,ac]=a.split(':'),[bb,bc]=b.split(':');return ab.localeCompare(bb)||(Number(ac)-Number(bc))||ac.localeCompare(bc);});}
  function offers(row){const data=row.dataset||row;try{return Array.isArray(data.truckOffers)?data.truckOffers:JSON.parse(data.truckOffers||'[]');}catch(_){return [];}}
  function options(row,picked={},ranges={}){return offers(row).filter(o=>{
   if(o.available===false)return false;

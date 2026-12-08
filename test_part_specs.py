@@ -113,6 +113,7 @@ class TruckAndBearingSpecTests(unittest.TestCase):
         self.assertEqual(truck_specs("Ace 44 AF1 Low Hollow Silver Skateboard Truck")["height"], "low")
         self.assertEqual(truck_specs("Ace Classic Low Skateboard Trucks")["height"], "low")
         self.assertEqual(truck_specs("Some High Truck 149")["height"], "high")
+        self.assertEqual(truck_specs("Venture V-Hollow 5.2 Hi Truck")["height"], "high")
 
     def test_two_hanger_sizes_stay_blank(self):
         self.assertEqual(truck_specs("Independent 139 or 149 Truck")["size"], "")

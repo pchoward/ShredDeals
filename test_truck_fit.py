@@ -90,6 +90,39 @@ class TruckFitTests(unittest.TestCase):
         self.assertIn('data-section="trucknative" data-for="Trucks"', html)
         self.assertIn('data-value="ace:80"', html)
 
+    def test_lurpiv_bullet_and_inch_to_code_deduplication(self):
+        from truck_fit import ordered_natives
+        lurpiv145 = native_size('Lurpiv 3 Hollow 145mm Polished & Red Skateboard Truck', 'Lurpiv')
+        self.assertEqual((lurpiv145['key'], lurpiv145['axle'], lurpiv145['fits']), ('lurpiv:145', 8.3, ['8.25']))
+        lurpiv155 = native_size('Lurpiv 3 155mm Polished Skateboard Truck', 'Lurpiv')
+        self.assertEqual((lurpiv155['key'], lurpiv155['axle'], lurpiv155['fits']), ('lurpiv:155', 8.7, ['8.75']))
+        bullet130 = native_size('Bullet Standard 130mm Trucks 7.75" Silver', 'Bullet')
+        self.assertEqual((bullet130['key'], bullet130['axle'], bullet130['fits']), ('bullet:130', 7.75, ['7.75']))
+        # Exact-inch retailer options map to canonical brand codes to prevent duplicate chips.
+        self.assertEqual(native_size('Thunder Tyshawn Truck', 'Thunder', option='8.0')['key'], 'thunder:147')
+        self.assertEqual(native_size('Venture Wide Awake Truck', 'Venture', option='8.0')['key'], 'venture:5.2')
+        self.assertEqual(native_size('Ace AF1 Low Truck', 'Ace', option='8.75')['key'], 'ace:60')
+        indy129 = native_size('Independent Polished Mid Skateboard trucks', 'Independent', option='7.6"')
+        self.assertEqual((indy129['key'], indy129['fits']), ('independent:129', ['7.75']))
+        # Natural numeric ordering per brand (Slappy 8.25..13.0 instead of 11.0, 13.0, 8.25).
+        self.assertEqual(
+            ordered_natives(['slappy:11.0', 'slappy:8.25', 'slappy:13.0', 'slappy:9.0']),
+            ['slappy:8.25', 'slappy:9.0', 'slappy:11.0', 'slappy:13.0'],
+        )
+
+    def test_fits_deck_renders_as_dense_grid_with_size_guide_tip(self):
+        items = [
+            {'name': 'Independent Stage 11 139 Truck', 'part': 'Trucks', 'store': 'TGM', 'url': 'https://example.test/t1', 'price_new': 50, 'price_old': 65},
+            {'name': 'Independent Stage 11 144 Truck', 'part': 'Trucks', 'store': 'TGM', 'url': 'https://example.test/t2', 'price_new': 50, 'price_old': 65},
+            {'name': 'Independent Stage 11 149 Truck', 'part': 'Trucks', 'store': 'TGM', 'url': 'https://example.test/t3', 'price_new': 50, 'price_old': 65},
+            {'name': 'Ace AF1 44 Truck', 'part': 'Trucks', 'store': 'TGM', 'url': 'https://example.test/t4', 'price_new': 50, 'price_old': 65},
+            {'name': 'Ace AF1 55 Truck', 'part': 'Trucks', 'store': 'TGM', 'url': 'https://example.test/t5', 'price_new': 50, 'price_old': 65},
+        ]
+        html = report.build_report_html({'TGM_Trucks': items}, {}, {}, set(), generated_at='2026-12-08T10:00:00+00:00')
+        self.assertIn('class="filter-group spec-ranges spec-grid-dense" id="truckfitFilters"', html)
+        self.assertIn('aria-controls="tip-truckfit"', html)
+        self.assertNotIn('class="truck-native-note"', html)
+
     def test_browser_independent_matching_and_search_module(self):
         subprocess.run(['node', 'test/truck-fit.test.cjs'], cwd=Path(__file__).parent, check=True, capture_output=True)
 

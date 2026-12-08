@@ -59,7 +59,7 @@ _INCH_RE = re.compile(
     re.IGNORECASE,
 )
 _AXLE_RE = re.compile(r"\b(5\.0|5\.2|5\.6|5\.8|6\.1)\b")
-_HEIGHT_RE = re.compile(r"\b(low|mid|high)\b", re.IGNORECASE)
+_HEIGHT_RE = re.compile(r"\b(low|mid|high|hi)\b", re.IGNORECASE)
 _CONSTRUCTION_RE = re.compile(r"\b(hollows?|standard)\b", re.IGNORECASE)
 _ABEC_RE = re.compile(r"\babec[\s\-]?(\d{1,2})\b", re.IGNORECASE)
 _SIZE_TOKEN = re.compile(r"^(?:\d{2,3}|\d{1,2}\.\d+)$")
@@ -191,7 +191,8 @@ def truck_specs(name):
             if len(axles) == 1:
                 size = format_decimal_size(axles[0])
     found = _HEIGHT_RE.search(text)
-    height = found.group(1).lower() if found else ""
+    raw_height = found.group(1).lower() if found else ""
+    height = "high" if raw_height == "hi" else raw_height
     kinds = []
     for match in _CONSTRUCTION_RE.finditer(text):
         word = match.group(1).lower()
