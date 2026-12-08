@@ -61,9 +61,10 @@ class FakeWorker:
             return 200, json.dumps({"version": 1, "routes": self.routes}).encode()
         results = []
         for delivery in json.loads(body)["deliveries"]:
-            ids = {eid for hit in delivery["hits"] for eid in hit["event_ids"]}
-            if "digest" in delivery:
-                ids.add(delivery["digest"]["event_id"])
+            ids = {eid for hit in delivery.get("hits", []) for eid in hit["event_ids"]}
+            for section in ("digest", "weekly"):
+                if section in delivery:
+                    ids.add(delivery[section]["event_id"])
             status = self.outcome
             if status == "sent":
                 status = "duplicate" if ids <= self.sent_events else "sent"

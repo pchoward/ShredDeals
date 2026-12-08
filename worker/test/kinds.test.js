@@ -180,3 +180,82 @@ test("malformed digest sections are refused", async () => {
   // Neither hits nor a digest: nothing to send.
   assert.equal((await deliver(api, [{ route_id: route, delivery_id: "5".repeat(64), hits: [] }])).status, 400);
 });
+
+// The weekly Top deals email (owner, 2026-12-07).
+const WEEKLY = { kind: "weekly" };
+const MTB_ITEM = {
+  name: "Bell Sixer MIPS Bike Helmet",
+  store: "evo",
+  part: "Helmets",
+  url: "https://www.evo.com/outlet/bell-sixer-mips-bike-helmet",
+  price_new: "46.95",
+  price_old: "149.95",
+};
+
+function weeklySection(overrides = {}) {
+  return {
+    event_id: "a".repeat(64),
+    week: "2026-W50",
+    total: 3,
+    items: [
+      { sport: "mtb", percent: 69, item: MTB_ITEM },
+      { sport: "skate", percent: 44, item: ITEM },
+    ],
+    ...overrides,
+  };
+}
+
+test("the weekly rule: optional sports and a price cap, at most one", () => {
+  assert.deepEqual(validateRule(WEEKLY).rule, { kind: "weekly" });
+  assert.deepEqual(validateRule({ kind: "weekly", sports: ["bmx", "skate"], max_price: 100 }).rule, {
+    kind: "weekly",
+    max_price: 100,
+    sports: ["skate", "bmx"],
+  });
+  assert.deepEqual(errorsOf({ kind: "weekly", sports: ["golf"] }), { sports: "invalid" });
+  assert.deepEqual(errorsOf({ kind: "weekly", parts: ["Decks"] }), { parts: "not_for_kind" });
+  assert.equal(validateRules([WEEKLY, { kind: "weekly", sports: ["ski"] }], 10).errors["rules[1]"], "one_weekly_only");
+  assert.ok(validateRules([WEEKLY, DIGEST, WATCH], 10).rules);
+});
+
+test("the weekly email: grouped by sport, once per week, links to Top deals", async () => {
+  const env = makeEnv();
+  const api = client(env);
+  await activeSubscriber(env, api, "rider@example.com", [WEEKLY]);
+  const route = (await api.signed("GET", "/v1/internal/routes")).data.routes[0];
+  assert.deepEqual(route.rules.map(({ id, ...rule }) => rule), [{ kind: "weekly" }]);
+  const before = (await outbox(env)).length;
+  const sent = await deliver(api, [{ route_id: route.route_id, delivery_id: "6".repeat(64), weekly: weeklySection() }]);
+  assert.equal(sent.data.results[0].status, "sent");
+  const [mail] = (await outbox(env)).slice(before);
+  assert.equal(mail.subject, "ShredDeals weekly: 2 top deals");
+  assert.match(mail.text_body, /MTB: this week's top deals[\s\S]*Bell Sixer[\s\S]*69% off · Helmets[\s\S]*Skate: this week's top deals/);
+  assert.match(mail.text_body, /\(was \$149\.95\)/);
+  assert.match(mail.text_body, /1 more top deals: https:\/\/[^\s]+\/\?sport=top/);
+  assert.match(mail.text_body, /Unsubscribe: /);
+  // The same week never goes out twice.
+  const again = await deliver(api, [{ route_id: route.route_id, delivery_id: "7".repeat(64), weekly: weeklySection() }]);
+  assert.equal(again.data.results[0].status, "duplicate");
+});
+
+test("malformed weekly sections are refused", async () => {
+  const env = makeEnv();
+  const api = client(env);
+  await activeSubscriber(env, api, "rider@example.com", [WEEKLY]);
+  const route = (await api.signed("GET", "/v1/internal/routes")).data.routes[0].route_id;
+  const many = Array.from({ length: 25 }, () => ({ sport: "skate", percent: 40, item: ITEM }));
+  for (const weekly of [
+    weeklySection({ week: "2026-50" }),
+    weeklySection({ event_id: "nope" }),
+    weeklySection({ total: 1 }),
+    weeklySection({ items: [] }),
+    weeklySection({ items: many, total: 25 }),
+    weeklySection({ items: [{ sport: "golf", percent: 40, item: ITEM }] }),
+    weeklySection({ items: [{ sport: "skate", percent: 0, item: ITEM }] }),
+    weeklySection({ items: [{ sport: "skate", percent: 40, item: { ...ITEM, price_old: "" } }] }),
+    weeklySection({ items: [{ sport: "skate", percent: 40, item: { ...ITEM, url: "https://evil.example/deck" } }] }),
+  ]) {
+    const response = await deliver(api, [{ route_id: route, delivery_id: "8".repeat(64), weekly }]);
+    assert.equal(response.status, 400, JSON.stringify(weekly).slice(0, 80));
+  }
+});

@@ -40,6 +40,7 @@ A subscription holds up to `max_rules` rules (10 by default) of three kinds. One
 | Kind | Made by | Emails about |
 | --- | --- | --- |
 | `digest` | the main page's **Subscribe** | today's deals in general: no product chosen |
+| `weekly` | the **Subscribe** form's "weekly Top deals" choice | the week's best deals across sports |
 | `watch` | a product card's **Alert me** | one store listing, by its URL |
 | `search` | (advanced) words in product names | any listing whose name has those words |
 
@@ -65,6 +66,20 @@ Every response adds `"id"` (`r_` + 24 hex characters) and returns keys sorted. E
   These follow the same rules as the owner's own daily digest.
 - **Frequency and size:** at most **one digest email a day**, after the daily scrape, and only when something qualifies. It shows the best 30 listings (new lows first, then the biggest drops, then new listings by discount) and links to the site for the rest. When the subscriber's watches or searches also fire that day, everything arrives in **one email**.
 - **One per subscriber.** A second digest rule is `one_digest_only`.
+
+### `weekly`: the weekly Top deals email (owner, 2026-12-07)
+
+| Field | Type | Rules |
+| --- | --- | --- |
+| `kind` | `"weekly"` | required |
+| `sports` | list of `"skate"`, `"ski"`, `"snowboard"`, `"mtb"`, `"bmx"` | Optional; omitted means every sport. Returned in that order. |
+| `max_price` | number, more than 0 and up to 2000 | Optional. Only deals at or under this price. |
+| `note` | string ≤ 80 | Optional. |
+
+- **Simple mode** is just `{"kind": "weekly"}`.
+- **What it sends:** on Fridays (`weekly_email.py`, "Alerts - Weekly Top deals email"), the best deals of the published Top deals feed in rank order: at most 4 per sport and 12 in all, grouped by sport, with a link to the Top deals tab.
+- **Frequency:** one email per subscriber per ISO week; a re-run in the same week is a duplicate and sends nothing.
+- **One per subscriber.** A second weekly rule is `one_weekly_only`. It can sit next to a `digest` and watches.
 
 ### `watch`: one product
 
