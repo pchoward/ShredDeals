@@ -1194,5 +1194,105 @@ if (showMore.hidden !== true) throw new Error("button should hide when all rows 
         self.assertIn("compare.hidden = filtering && shown === 0;", page_js)
 
 
+    def test_rank_tiers_card_change_tag_and_streamlined_sort_menu(self):
+        from bs4 import BeautifulSoup
+        from page import _default_rank
+        from query_state import decode_query, encode_state
+
+        # Tier ordering: price drops (0) > genuinely fresh new (1) > back in stock (2) > other (3),
+        # even when a back-in-stock item has a higher deal score than a genuinely new item.
+        recs = [
+            {"name": "Regular High Score", "drop_amount": 0.0, "added": False, "fresh": False, "score": {"score": 90}},
+            {"name": "Back In Stock Higher Score", "drop_amount": 0.0, "added": True, "fresh": False, "score": {"score": 58}},
+            {"name": "Fresh New Lower Score", "drop_amount": 0.0, "added": True, "fresh": True, "score": {"score": 45}},
+            {"name": "Price Drop", "drop_amount": 12.0, "added": False, "fresh": False, "score": {"score": 50}},
+        ]
+        ordered_names = [r["name"] for r in sorted(recs, key=_default_rank)]
+        self.assertEqual(
+            ordered_names,
+            ["Price Drop", "Fresh New Lower Score", "Back In Stock Higher Score", "Regular High Score"],
+        )
+
+        # End-to-end build: verify rank tiers, SSR card change tags, and streamlined #sortSelect.
+        drop_item = _deck("35.00", "https://example.com/drop", "Zumiez", "Baker Drop Deck 8.25")
+        fresh_item = _deck("45.00", "https://example.com/fresh", "Zumiez", "Baker Fresh Deck 8.25")
+        back_item = _deck("30.00", "https://example.com/back", "Zumiez", "Baker Back Deck 8.25")
+        steady_item = _deck("25.00", "https://example.com/steady", "Zumiez", "Baker Steady Deck 8.25")
+        changes = {
+            "Zumiez_Decks": [
+                {"type": "price_drop", "item": drop_item, "old": 50.0, "new": 35.0, "delta": 15.0, "percent_vs_prior": 30.0},
+                {"type": "new", "item": fresh_item},
+                {"type": "new", "item": back_item},
+            ]
+        }
+        history = {
+            "https://example.com/drop": {"first_seen": "2026-09-01", "last_seen": "2026-10-15", "prices": {"2026-10-14": 50.0, "2026-10-15": 35.0}},
+            "https://example.com/fresh": {"first_seen": "2026-10-15", "last_seen": "2026-10-15", "prices": {"2026-10-15": 45.0}},
+            "https://example.com/back": {"first_seen": "2026-05-21", "last_seen": "2026-10-15", "prices": {"2026-05-21": 30.0, "2026-10-10": 30.0, "2026-10-15": 30.0}},
+            "https://example.com/steady": {"first_seen": "2026-08-01", "last_seen": "2026-10-15", "prices": {"2026-08-01": 25.0, "2026-10-15": 25.0}},
+        }
+        html = build_report_html(
+            {"Zumiez_Decks": [steady_item, back_item, fresh_item, drop_item]},
+            changes,
+            price_history=history,
+            generated_at="2026-10-15T12:00:00+00:00",
+        )
+        cat = json.loads(html.split('<script type="application/json" id="catalogJson">', 1)[1].split("</script>", 1)[0])
+        by_url = {v["url"]: v for v in cat["items"].values()}
+        self.assertLess(by_url["https://example.com/drop"]["rank"], by_url["https://example.com/fresh"]["rank"])
+        self.assertLess(by_url["https://example.com/fresh"]["rank"], by_url["https://example.com/back"]["rank"])
+        self.assertLess(by_url["https://example.com/back"]["rank"], by_url["https://example.com/steady"]["rank"])
+
+        soup = BeautifulSoup(html, "html.parser")
+        card_tags = {
+            card["data-url"]: (card.select_one(".card-change").get_text(strip=True) if card.select_one(".card-change") else "")
+            for card in soup.select("#cardGrid .deal-card")
+        }
+        self.assertEqual(card_tags["https://example.com/drop"], "\u2212$15 drop")
+        self.assertEqual(card_tags["https://example.com/fresh"], "New")
+        self.assertEqual(card_tags["https://example.com/back"], "Back in stock")
+        self.assertEqual(card_tags["https://example.com/steady"], "")
+
+        opts = [(opt["value"], opt.get_text(strip=True), opt.has_attr("hidden")) for opt in soup.select("#sortSelect option")]
+        self.assertEqual(opts, [
+            ("discount", "% off", False),
+            ("rank", "New & price drops first", False),
+            ("score", "Deal score", False),
+            ("newest", "Newest deals", False),
+            ("price", "Price: low to high", False),
+            ("price-desc", "Price: high to low", False),
+            ("savings", "Biggest $ saved", False),
+            ("relevance", "Best match", True),
+        ])
+
+        # URL query round-trip works for new sorts and preserves legacy ?sort= values.
+        for key in ("newest", "savings", "rank", "brand", "daysat", "original"):
+            decoded = decode_query(f"sort={key}")
+            self.assertEqual(decoded["sort"], key)
+            self.assertEqual(encode_state(decoded), f"sort={key}")
+
+        # Node verification of compareSort for newest, savings, and rank with sold-out items last.
+        source = Path(__file__).with_name("page.js").read_text(encoding="utf-8")
+        cmp_block = source[source.index("const SORT_NUMERIC"):source.index("function sortBy(")]
+        script = r"""
+const assert = require('node:assert/strict');
+function searchScore() { return 0; }
+""" + cmp_block + r"""
+const rows = [
+  { dataset: { id: "old-big-save", first: "2026-05-01", days: "167", price: "200", original: "500", rank: "3", soldout: "0" } },
+  { dataset: { id: "new-small-save", first: "2026-10-15", days: "0", price: "30", original: "40", rank: "1", soldout: "0" } },
+  { dataset: { id: "mid-no-orig", first: "2026-09-10", days: "35", price: "20", original: "", rank: "2", soldout: "0" } },
+  { dataset: { id: "soldout-newest", first: "2026-10-15", days: "0", price: "10", original: "900", rank: "0", soldout: "1" } },
+];
+const order = (k, d) => rows.slice().sort((a, b) => compareSort(a, b, k, d) || (parseFloat(a.dataset.rank) - parseFloat(b.dataset.rank))).map(r => r.dataset.id);
+assert.deepEqual(order("newest", "desc"), ["new-small-save", "mid-no-orig", "old-big-save", "soldout-newest"]);
+assert.deepEqual(order("savings", "desc"), ["old-big-save", "new-small-save", "mid-no-orig", "soldout-newest"]);
+assert.deepEqual(order("rank", "asc"), ["new-small-save", "mid-no-orig", "old-big-save", "soldout-newest"]);
+"""
+        result = subprocess.run(["node", "-e", script], capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr or result.stdout)
+
+
 if __name__ == "__main__":
     unittest.main()
+

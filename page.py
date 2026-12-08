@@ -1613,10 +1613,12 @@ def _stats_html(products, history, intel=None):
 def _default_rank(record):
     score = record["score"]["score"]
     if record["drop_amount"]:
-        return (0, -record["drop_amount"], -score)
-    if record["added"]:
+        return (0, -record["drop_amount"], -score, record["name"])
+    if record["added"] and record.get("fresh"):
         return (1, -score, record["name"])
-    return (2, -score, record["name"])
+    if record["added"]:
+        return (2, -score, record["name"])
+    return (3, -score, record["name"])
 
 
 def _default_sort_key(record):
@@ -2502,17 +2504,13 @@ def render_page(data, changes, price_history=None, failed_keys=None, generated_a
     sort_select = (
         '<label class="field sort-field"><span>Sort</span><select id="sortSelect">'
         '<option value="discount" selected>% off</option>'
-        '<option value="rank">Today\'s drops &amp; new first</option>'
+        '<option value="rank">New &amp; price drops first</option>'
         '<option value="score">Deal score</option>'
-        '<option value="price">Sale price, low to high</option>'
-        '<option value="price-desc">Sale price, high to low</option>'
-        '<option value="original">Original price</option>'
-        '<option value="size">Size</option>'
-        '<option value="store">Store</option>'
-        '<option value="brand">Brand</option>'
-        '<option value="days">Days tracked</option>'
-        '<option value="daysat">Days at this price</option>'
-        '<option value="relevance">Best match (search)</option>'
+        '<option value="newest">Newest deals</option>'
+        '<option value="price">Price: low to high</option>'
+        '<option value="price-desc">Price: high to low</option>'
+        '<option value="savings">Biggest $ saved</option>'
+        '<option value="relevance" hidden>Best match</option>'
         "</select></label>"
     )
     brand_buttons = [
@@ -3738,6 +3736,7 @@ def _deal_attrs(record):
         f'data-original="{_attr(original if original is not None else "")}" '
         f'data-discount="{_attr(round(record["percent"], 1) if record["percent"] is not None else "")}" '
         f'data-days="{record["days"]}" data-daysat="{record["at_days"]}" '
+        f'data-first="{_attr(record.get("first") or "")}" '
         f'data-score="{record["score"]["score"]}" data-rank="{record["rank"]}" '
         f'data-stage="{_attr(record.get("stage") or "")}" '
         f'data-length="{_attr(record["length_key"])}" data-wheelbase="{_attr(record["wheel_key"])}" '
@@ -4061,6 +4060,18 @@ def _card_price_stat(record, symbol):
     return f'<span class="avg-price" data-symbol="{symbol}" hidden></span>'
 
 
+def _card_change_tag(record, symbol):
+    amount = record.get("drop_amount") or 0
+    if record.get("drop") is not None and amount > 0:
+        amt = f"{amount:.0f}" if abs(amount - round(amount)) < 0.005 else f"{amount:.2f}"
+        return f'<span class="pill pill-drop card-change">\u2212{symbol}{amt} drop</span>'
+    if record.get("added") and record.get("fresh"):
+        return '<span class="pill pill-new card-change">New</span>'
+    if record.get("added"):
+        return '<span class="pill pill-back card-change">Back in stock</span>'
+    return ""
+
+
 def _card_html(record):
     item = record["item"]
     percent = calculate_percent_off(item.get("price_new"), item.get("price_old"))
@@ -4095,6 +4106,7 @@ def _card_html(record):
     store = record.get("store") or ""
     name = record["name"]
     meta = f"Found {found} · {store}" if found else store
+    change_tag = _card_change_tag(record, symbol)
     truck_labels = list(dict.fromkeys(o["brand_label"] + " " + (o["native"] or "size not listed") + " · " + truck_fit.range_text(o) for o in record.get("truck_offers", []) if o["available"] is not False))
     truck_label_html = '<p class="truck-fit-label">' + escape('; '.join(truck_labels)) + '</p>' if truck_labels else ''
     return (
@@ -4113,7 +4125,7 @@ def _card_html(record):
         '<p class="card-prices">'
         f'{was_html}<span class="now-price">Now {_money(item.get("price_new"), currency)}</span></p>'
         f'<p class="card-average">{avg_html}</p></div>'
-        f'<p class="card-meta">{escape(meta)}</p>'
+        f'<p class="card-meta">{change_tag}<span>{escape(meta)}</span></p>'
         f'<div class="card-score" hidden>{_why_html(record, dom_id="why-card-" + str(record["id"]))}</div>'
         "</article>"
     )

@@ -98,7 +98,7 @@ function overlaps(a,b){return a.x<b.x+b.width&&b.x<a.x+a.width&&a.y<b.y+b.height
    assert(filter&&filter.height===44,'Filters keeps a comfortable touch target');
    assert(sort.width<=109&&sort.height>=44,'Sort is compact and keeps its touch target');
    const sortControl=frame.locator('#sortSelect');
-   assert.equal(await sortControl.locator('option').count(),12);
+   assert.equal(await sortControl.locator('option').count(),8);
    if(await sortControl.inputValue()==='discount')assert(sort.width<=72,'Short sort label does not reserve unused width');
    assert(Math.abs(sort.y-filter.y)<=1,'browse controls share one row');
    assert(sort.x<=12&&filter.x-sort.x-sort.width<=8&&filter.width<=100,'toolbar controls are compact and left-aligned');
