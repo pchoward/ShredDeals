@@ -676,10 +676,14 @@ const SPEC_FACETS = [
     { stateKey: "abecs", part: "Bearings", attr: "abec", section: "abecFilters" },
     { stateKey: "shoeSizes", part: "Sneakers", attr: "shoesize", section: "shoesizeFilters" },
     { stateKey: "protTypes", part: "Protection", attr: "prottype", section: "prottypeFilters" },
-    { stateKey: "protSizes", part: "Protection", attr: "protsize", section: "protsizeFilters" },
+    { stateKey: "protSizes", part: "Protection", parts: ["Protection", "Helmets"], attr: "protsize", section: "protsizeFilters" },
     { stateKey: "packSizes", part: "Packs", attr: "packsize", section: "packsizeFilters" },
     { stateKey: "packTypes", part: "Packs", attr: "packtype", section: "packtypeFilters" }
 ];
+function facetMatchesPart(facet, part) {
+    if (!facet) return false;
+    return facet.parts ? facet.parts.indexOf(part) >= 0 : part === facet.part;
+}
 const SPEC_OPEN = { width: 1, length: 1, wheelbase: 1, deckcolor: 1, wheelcolor: 1, diameter: 1, duro: 1, shape: 1, deckshape: 1, truckfit: 1, trucknative: 1, trucksize: 1, truckheight: 1, construction: 1, abec: 1, shoesize: 1, prottype: 1, protsize: 1, packsize: 1, packtype: 1 };
 
 function normalizeDuroToken(value) {
@@ -824,7 +828,7 @@ function selectedShoePrice(row, technical, ranges, overrides) {
     }
     if (typeof SportSpecFilters !== "undefined") {
         const offer = SportSpecFilters.price(row.dataset.url, technicalSelection(overrides, technical),
-            ranges || technicalPriceConstraints());
+            ranges || technicalPriceConstraints(), row.dataset.part);
         if (offer) return offer;
     }
     const selected = overrides?.shoeSizes ?? state.shoeSizes ?? [];
@@ -888,6 +892,7 @@ function paintOfferPrices() {
                 label.textContent = offer?.truck ? TruckFit.label(offer) : label.dataset.baseText;
             }
         }
+        if (typeof SportSpecFilters !== "undefined") SportSpecFilters.paintCompare(node, offer);
         if (!offer) {
             node.dataset.price = node.dataset.basePrice;
             node.dataset.discount = node.dataset.baseDiscount;
@@ -922,7 +927,6 @@ function paintOfferPrices() {
             wasNode.hidden = !hasCompare;
             node.querySelector(".price-sep").hidden = !hasCompare;
         }
-        if (typeof SportSpecFilters !== "undefined") SportSpecFilters.paintCompare(node, offer);
         node.querySelectorAll(".discount").forEach(discountNode => {
             if (!discountNode.dataset.baseText) discountNode.dataset.baseText = discountNode.textContent;
             if (!discountNode.dataset.baseTitle) discountNode.dataset.baseTitle = discountNode.title || "";
@@ -958,7 +962,7 @@ function paintOfferPrices() {
 function specAllowed(row, facet, selected) {
     const chosen = selected || [];
     if (!chosen.length) return true;
-    if ((row.dataset.part || "") !== facet.part) return true;
+    if (!facetMatchesPart(facet, row.dataset.part || "")) return true;
     const tokens = specTokens(row, facet.attr);
     if (!tokens.length) return false;
     return chosen.some(value => tokens.indexOf(value) >= 0);
@@ -1277,7 +1281,7 @@ function paintFacetCounts() {
         const sameAsBase = !truckFacet && !(state[facet.stateKey] && state[facet.stateKey].length);
         for (let i = 0; i < rows.length; i++) {
             const row = rows[i];
-            if ((row.dataset.part || "") !== facet.part) continue;
+            if (!facetMatchesPart(facet, row.dataset.part || "")) continue;
             if (sameAsBase ? !rowMatches(row) : !rowMatches(row, override)) continue;
             const tokens = truckFacet ? [...new Set(TruckFit.options(row, truckSelection(override), technicalPriceConstraints(override)).flatMap(o => facet.stateKey === "truckFits" ? o.fits : [o.key]))] : specTokens(row, facet.attr);
             tokens.forEach(token => {
