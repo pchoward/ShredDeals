@@ -108,11 +108,12 @@ def gender(title, product_type="", tags=None):
     """Men's, Women's, Youth or Unisex from the title, type and tags; None when unstated."""
     tag_text = " ".join(tags) if isinstance(tags, (list, tuple)) else str(tags or "")
     text = f"{title or ''} {product_type or ''} {tag_text}"
-    if re.search(r"\b(?:youth|kids?|boys?|girls?|junior|jr\.?|children'?s?|toddler)\b", text, re.I):
+    start = r"(?<![a-z])"
+    if re.search(start + r"(?:youth|kids?|boys?|girls?|junior|jr\.?|children'?s?|toddler)\b", text, re.I):
         return "Youth"
-    women = re.search(r"\b(?:women'?s?|womens|wmns?|ladies|lady|female)\b|\bw'?s\b", text, re.I)
-    men = re.search(r"(?<!wo)\b(?:men'?s?|mens|male)\b", text, re.I)
-    if re.search(r"\bunisex\b", text, re.I) or (women and men):
+    women = re.search(start + r"(?:women'?s?|womens|wmns?|ladies|lady|female)\b|\bw'?s\b", text, re.I)
+    men = re.search(start + r"(?:men'?s?|mens|male)\b", text, re.I)
+    if re.search(start + r"unisex\b", text, re.I) or (women and men):
         return "Unisex"
     if women:
         return "Women's"
@@ -197,15 +198,17 @@ def specs(product, variant, title=""):
     return found
 
 
-def facet_fields(prefix, gender=True):
+def facet_fields(prefix, gender=True, gender_categories=None):
     """Sidebar filters for a sport's Apparel heading. ``gender=False`` for a
     sport whose own Gender filter already covers every heading (Ski's
-    ``ski_gender``, filled from ``sport_gender``)."""
+    ``ski_gender``, filled from ``sport_gender``). ``gender_categories`` lets a
+    sport share the same Gender filter across its wearable categories."""
+    categories = tuple(gender_categories) if gender_categories is not None else (PART,)
     return (
         {"key": "apparel_type", "label": "Type", "param": f"{prefix}_appareltype", "categories": (PART,),
          "order": list(TYPES)},
     ) + ((
-        {"key": "apparel_gender", "label": "Gender", "param": f"{prefix}_gender", "categories": (PART,),
+        {"key": "apparel_gender", "label": "Gender", "param": f"{prefix}_gender", "categories": categories,
          "order": list(GENDERS)},
     ) if gender else ()) + (
         {"key": "apparel_size", "label": "Size", "param": f"{prefix}_appsize", "categories": (PART,),

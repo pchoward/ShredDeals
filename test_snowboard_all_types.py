@@ -46,7 +46,10 @@ class SnowboardOwnerTests(unittest.TestCase):
     def test_snowboard_owners_follow_field_categories(self):
         self.assertEqual(snowboard_section_owners("board_size"), "Snowboards")
         self.assertEqual(snowboard_section_owners("board_width"), "Snowboards")
-        self.assertEqual(snowboard_section_owners("gender"), "Snowboards Bindings Boots")
+        self.assertEqual(
+            snowboard_section_owners("gender"),
+            "Snowboards Bindings Boots Helmets Goggles Gloves Protection Backpacks Packs",
+        )
         self.assertEqual(snowboard_section_owners("ride_style"), "Snowboards Bindings Boots")
         self.assertEqual(snowboard_section_owners("binding_size"), "Bindings")
         self.assertEqual(snowboard_section_owners("boot_size"), "Boots")
