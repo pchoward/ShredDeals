@@ -5128,19 +5128,20 @@
         "SkateWarehouse_Decks": {
           "fields": {
             "image": 1.0,
-            "size": 0.955,
-            "width": 0.977,
-            "widths": 0.977
+            "size": 0.957,
+            "wheelbase": 0.043,
+            "width": 0.978,
+            "widths": 0.978
           },
-          "items": 44
+          "items": 46
         },
         "SkateWarehouse_Trucks": {
           "fields": {
             "image": 1.0,
-            "versions": 0.167,
-            "width": 0.167
+            "versions": 0.154,
+            "width": 0.154
           },
-          "items": 12
+          "items": 13
         },
         "SkateWarehouse_Wheels": {
           "fields": {
@@ -5163,14 +5164,14 @@
         "Sourceboards_Decks": {
           "fields": {
             "image": 1.0,
-            "size": 0.228,
-            "spec_conflicts": 0.088,
-            "wheelbase": 0.825,
-            "wheelbases": 0.088,
+            "size": 0.25,
+            "spec_conflicts": 0.1,
+            "wheelbase": 0.833,
+            "wheelbases": 0.083,
             "width": 1.0,
             "widths": 1.0
           },
-          "items": 57
+          "items": 60
         },
         "TGM_Accessories": {
           "fields": {
@@ -5214,7 +5215,7 @@
             "durometers": 1.0,
             "image": 1.0
           },
-          "items": 29
+          "items": 33
         },
         "Tactics_Completes": {
           "fields": {
@@ -5263,15 +5264,15 @@
             "width": 1.0,
             "widths": 1.0
           },
-          "items": 252
+          "items": 253
         },
         "Zumiez_Packs": {
           "fields": {
             "image": 1.0,
-            "pack_features": 0.023,
-            "width": 0.045
+            "pack_features": 0.044,
+            "width": 0.044
           },
-          "items": 44
+          "items": 45
         },
         "Zumiez_Sneakers": {
           "fields": {
@@ -5283,9 +5284,9 @@
         "Zumiez_Trucks": {
           "fields": {
             "image": 1.0,
-            "width": 0.359
+            "width": 0.375
           },
-          "items": 39
+          "items": 40
         },
         "evo_Trucks": {
           "fields": {
@@ -5373,6 +5374,7 @@
       "Accesories",
       "Apparel",
       "Apparel & Accessories",
+      "Beanie",
       "Bindings",
       "Boots",
       "Default",
