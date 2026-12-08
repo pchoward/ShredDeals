@@ -137,7 +137,7 @@ Standing rules apply: filters stay fully visible (Tactics-inspired and expanded 
 - **Antigravity (`docs/antigravity-backlog.md`, C-A1–C-A4):**
   - **C-A1 (P0):** Unify `section_owners()` in `page.py` so Snowboard stamps `data-for` (fixes `4,690 px` / 25-section `All products` sidebar).
   - **C-A2 (P0):** Fix Skate `Helmets` empty `Size(0)`, `paintCompare` `.was-price` selector, and pass authoritative `row.dataset.part` into `SportSpecFilters`.
-  - **C-A3 (P1):** Optimize MTB/Ski filter click latency (`747–926 ms` → `<120 ms`) with identical production-scale before/after multi-filter benchmarks for Codex's Performance Drift Monitor.
+  - **C-A3 (P1):** Optimize MTB/Ski filter click latency (`-63.9%` MTB 6-step, `-39.5%` Ski 4-step) with identical production-scale before/after multi-filter benchmarks (`ci/bench_filter_latency.cjs`) for Codex's Performance Drift Monitor.
   - **C-A4 (P1):** Visual proposal first before any sidebar usability refinement; never hide useful filters.
 - **Claude (C-C1–C-C4, see `docs/wave-c-filter-audit-report.md` §7):**
   - **C-C1 (P0):** Fix 11 A–Z facet ordering bugs (`sports/facets.py` + `sports/*/facets.py`), dead BMX `Seat Style` (`"Seating"` → `"Seats & Posts"`), Ski `Armada ARV 84 Short Skis` apparel misclassification & `"Women's"` duplicate chip, verbose Ski labels, and lowercase MTB `riding_type`.
@@ -146,6 +146,6 @@ Standing rules apply: filters stay fully visible (Tactics-inspired and expanded 
   - **C-C4 (P1):** MTB `Cockpit` specs (`clamp_mm`, `post_diameter_mm`, `stem_length_mm`), `Tires:compound`, `Brakes:mount`/`pistons`, `Suspension:shock_size`, MTB `tubeless`/`tire_width`/`speed` gaps, BMX specs + `Freestyle`/`Race` discipline, and per-heading `ORDER` on MTB, BMX, and Snowboard.
 - **Codex (`docs/codex-backlog-2026-11-07.md`, C-X1–C-X2):**
   - **C-X1 (P1):** Cross-sport filter invariant test suite (`test_filter_invariants.py`).
-  - **C-X2 (P1):** 5-sport Playwright multi-filter matrix (`ci/check_sport_filters.cjs`) + folding `C-A3`'s MTB/Ski multi-filter latency scenarios into Performance Drift Monitor (`ci/measure.cjs`).
+  - **C-X2 (P1):** 5-sport Playwright multi-filter matrix (`ci/check_sport_filters.cjs`) + folding `C-A3`'s MTB/Ski multi-filter latency scenarios (`ci/bench_filter_latency.cjs`) into Performance Drift Monitor (`ci/performance_browser.cjs` / `ci/performance_metrics.py`).
 
 

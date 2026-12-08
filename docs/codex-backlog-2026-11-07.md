@@ -859,5 +859,5 @@ Remember to add `test_filter_invariants.py` to `_config.yml` `exclude`.
 ### C-X2 (P1). 5-sport browser filter matrix & Performance Drift Monitor scenarios
 **Wanted:**
 1. Add `ci/check_sport_filters.cjs` to the `filters` browser CI shard (`ci/browser_plan.cjs`), running one realistic multi-filter scenario per sport (Skate deck width+discount, BMX 21" frame + Seat Style, MTB 29" tubeless 2.4–2.6" tire, Ski 170–179 cm + waist, Snowboard wide + ride style) and verifying: displayed chip count === actual matched row count, multi-select OR, cross-facet AND, single-chip removal, Clear All, Cards/Table/Across-stores parity, deep-link reload, browser Back/Forward, Saved Views round-trip, and zero cross-sport param bleed.
-2. Incorporate Antigravity's `C-A3` production-scale multi-filter latency scenarios (MTB Tires & Ski Skis click + Clear All timings) into the Performance Drift Monitor (`ci/measure.cjs`) so future regressions above budget are caught automatically.
+2. Incorporate Antigravity's `C-A3` production-scale multi-filter latency scenarios (`ci/bench_filter_latency.cjs` — MTB Tires & Ski Skis click + Clear All timings) into the Performance Drift Monitor (`ci/performance_browser.cjs` / `ci/performance_metrics.py`) so future regressions above budget are caught automatically.
 

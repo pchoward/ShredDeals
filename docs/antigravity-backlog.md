@@ -136,7 +136,7 @@ Full audit and findings: `docs/wave-c-filter-audit-report.md`. Update its Sectio
 ### C-A3 (P1). MTB & Ski filter responsiveness optimization
 **Why:** Single technical filter clicks take `747–926 ms` on MTB Tires (`6,703` rows) and `494–926 ms` on Ski (`5,490` rows); picking 3 MTB widths takes `2,698 ms`, and `Clear All` takes `536–1,137 ms`.
 
-**Wanted:** Partition/index rows by `part` in `page.js` and `previews/sport-filters.js`, eliminate off-category DOM reads/writes during `applyFilters()`, and capture reproducible before-and-after measurements on identical production-scale catalogs and multi-filter combinations (`MTB 29" + Tubeless + 2.4/2.5/2.6" + Clear All`, `Ski 170–179 cm + 85–94/95–104 mm + Clear All`). Keep scenarios reusable so Codex (`C-X2`) can incorporate them into the Performance Drift Monitor (`ci/measure.cjs`).
+**Wanted:** Partition/index rows by `part` in `page.js` and `previews/sport-filters.js`, eliminate off-category DOM reads/writes during `applyFilters()`, and capture reproducible before-and-after measurements on identical production-scale catalogs and multi-filter combinations (`MTB 29" + Tubeless + 2.4/2.5/2.6" + Clear All`, `Ski 170–179 cm + 85–94/95–104 mm + Clear All`). Keep scenarios reusable (`ci/bench_filter_latency.cjs`) so Codex (`C-X2`) can incorporate them into the Performance Drift Monitor (`ci/performance_browser.cjs` / `ci/performance_metrics.py`).
 
 ### C-A4 (P1). Sidebar usability polish (visual proposal first)
 **Rule:** Present visual proposals to the owner **before** implementing code. Comprehensive, visible filters (Tactics-inspired and expanded) are a core ShredDeals differentiator — do **not** hide useful filtering capabilities merely to reduce sidebar height.
