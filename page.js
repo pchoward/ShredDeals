@@ -968,6 +968,23 @@ function specAllowed(row, facet, selected) {
     return chosen.some(value => tokens.indexOf(value) >= 0);
 }
 
+function syncTruckNativeSection(part, expandSpec) {
+    const section = document.querySelector('#contextSpecs .filter-section[data-section="trucknative"]');
+    if (!section) return;
+    const activePart = part || state.part || DEFAULT_PART;
+    const owns = activePart === "Trucks";
+    let anyVisible = false;
+    section.querySelectorAll(".spec-chip").forEach(button => {
+        const key = (button.getAttribute("data-value") || "").split(":")[0];
+        const match = state.brand !== "all" && brandSame((typeof TruckFit !== "undefined" && TruckFit.brands[key]) || key, state.brand);
+        button.hidden = !match;
+        if (match) anyVisible = true;
+    });
+    const show = owns && state.brand !== "all" && anyVisible;
+    section.classList.toggle("is-type-hidden", !show);
+    if (show && expandSpec && SPEC_OPEN.trucknative) paintFilterSection(section, true);
+}
+
 function syncTypeSections(expandSpec) {
     const part = state.part || DEFAULT_PART;
     if (typeof SportSpecFilters !== "undefined") SportSpecFilters.sync(part);
@@ -993,18 +1010,16 @@ function syncTypeSections(expandSpec) {
         // words ("Frames & Forks", and the MTB store category "Forks &
         // Shocks") match as a whole phrase so "Wheels" and "Wheels & Hubs"
         // stay distinct. MTB's menu heading for that category is Suspension.
-        const native = section.getAttribute("data-section") === "trucknative";
+        if (section.getAttribute("data-section") === "trucknative") {
+            syncTruckNativeSection(part, expandSpec);
+            return;
+        }
         const owns = part !== "all" && (part.indexOf(" ") < 0
             ? owner.split(" ").indexOf(part) >= 0
             : (" " + owner + " ").indexOf(" " + part + " ") >= 0);
-        const show = owns && (!native || state.brand !== "all");
-        if (native) section.querySelectorAll(".spec-chip").forEach(button => {
-            const key = (button.getAttribute("data-value") || "").split(":")[0];
-            button.hidden = !brandSame(TruckFit.brands[key] || key, state.brand);
-        });
-        section.classList.toggle("is-type-hidden", !show);
+        section.classList.toggle("is-type-hidden", !owns);
         const id = section.getAttribute("data-section") || "";
-        if (show && expandSpec && SPEC_OPEN[id]) paintFilterSection(section, true);
+        if (owns && expandSpec && SPEC_OPEN[id]) paintFilterSection(section, true);
     });
     if (context && document.querySelector("#contextSpecs > [data-technical-field][data-rank]")) {
         orderTechnicalSections(context, part);
@@ -1110,6 +1125,7 @@ function paintBrandFacet() {
         node.classList.toggle("active", on);
         node.setAttribute("aria-pressed", on ? "true" : "false");
     });
+    syncTruckNativeSection(state.part, true);
 }
 
 function paintSelectCounts(id, counts) {

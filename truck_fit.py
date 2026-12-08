@@ -72,12 +72,15 @@ _rows('ace','af1',[
 # working fit guidance separate so it cannot become a manufacturer ideal claim.
 TRUCK_SIZES[('ace', 'af1', '80')].update(guidance=(9.75, None), hanger_mm=188)
 BRANDS = {'independent':'Independent','ace':'Ace','venture':'Venture','thunder':'Thunder',
-          'krux':'Krux','royal':'Royal','tensor':'Tensor','slappy':'Slappy'}
+          'krux':'Krux','royal':'Royal','tensor':'Tensor','slappy':'Slappy',
+          'lurpiv':'Lurpiv','bullet':'Bullet'}
 CODES = {
     'independent': {'109','129','139','144','146','149','151','159','166','169','215'},
     'ace': {'00','02','03','11','22','33','44','55','60','66','77','80'},
     'venture': {'5.0','5.2','5.6','5.8','6.1'},
     'thunder': {'143','145','147','148','149','151','161'},
+    'lurpiv': {'140','145','155'},
+    'bullet': {'120','130','140','150'},
 }
 # Axle widths for brands sold by code (owner, 2026-12-03: "the fits deck
 # filter only works for indy and ace"). The axle widths agree across
@@ -87,6 +90,18 @@ CODES = {
 AXLES = {
     'venture': {'5.0': 7.625, '5.2': 8.0, '5.6': 8.25, '5.8': 8.5, '6.1': 8.75},
     'thunder': {'143': 7.125, '145': 7.625, '147': 8.0, '148': 8.25, '149': 8.5, '151': 8.75, '161': 9.125},
+    'lurpiv': {'140': 8.1, '145': 8.3, '155': 8.7},
+    'bullet': {'120': 7.6, '130': 7.75, '140': 8.0, '150': 8.5},
+}
+# Unambiguous axle-inch -> canonical code lookup for code-sized brands when a
+# retailer lists an option in inches (e.g. Exodus "8.0" for Thunder 147 / Venture
+# 5.2, "8.75" for Ace 60, "7.6" for Independent 129) so Brand sizes stays deduped.
+_CODE_BY_AXLE = {
+    'thunder': {7.125: '143', 7.6: '145', 7.625: '145', 8.0: '147', 8.25: '148', 8.5: '149', 8.75: '151', 9.125: '161'},
+    'venture': {7.6: '5.0', 7.625: '5.0', 8.0: '5.2', 8.25: '5.6', 8.5: '5.8', 8.75: '6.1'},
+    'independent': {7.0: '109', 7.6: '129', 7.625: '129', 8.0: '139', 8.25: '144', 8.5: '149', 8.75: '159', 9.125: '169', 10.0: '215'},
+    'ace': {6.5: '00', 7.0: '11', 8.75: '60', 9.5: '77', 10.0: '80'},
+    'lurpiv': {8.1: '140', 8.3: '145', 8.7: '155'},
 }
 AXLE_MARGIN = 0.125
 _INCH = re.compile(r'(?<![\d.])(\d{1,2}(?:\.\d+)?)\s*(?:["″”]|inches?\b|in\b)',re.I)
@@ -121,13 +136,14 @@ def native_size(name, brand='', option=None):
     key = brand_key(name,brand)
     text = str(name if option is None else option)
     inches = sorted({float(x) for x in _INCH.findall(text)})
-    tokens = re.findall(r'(?<![\w.])(?:\d{2,3}|\d\.\d+)(?![\w.])', text)
+    tokens = re.findall(r'(?<![\w.])(?:\d{2,3}(?=\s*mm\b|(?![\w.]))|\d\.\d+(?![\w.]))', text, re.I)
     codes = list(dict.fromkeys(token for token in tokens if token in CODES.get(key,set())))
     code = codes[0] if len(codes)==1 else ''
     if not code and len(inches)==1:
-        code = str(inches[0])
+        code = _CODE_BY_AXLE.get(key, {}).get(inches[0], str(inches[0]))
     if not code and key and len(tokens) == 1 and '.' in tokens[0] and 7 <= float(tokens[0]) <= 14:
-        code = tokens[0]  # Printed inch-style size, with no family fit inferred.
+        val = float(tokens[0])
+        code = _CODE_BY_AXLE.get(key, {}).get(val, tokens[0])
     # Unknown suppliers can still expose one explicit option, without a fit claim.
     if not code and option is not None:
         raw = re.fullmatch(r'\s*(\d{2,3}|\d\.\d+)(?:\s+(?:hi|high|low|mid))?\s*',text,re.I)
@@ -198,4 +214,11 @@ def ordered_fits(values):
 
 
 def ordered_natives(values):
-    return sorted({str(v) for v in (values or []) if re.fullmatch(r'[a-z]+:(?:\d{2,3}|\d{1,2}\.\d+)', str(v))})
+    def _sort_key(item):
+        brand, code = item.split(':', 1)
+        try:
+            num = float(code)
+        except ValueError:
+            num = float('inf')
+        return (brand, num, code)
+    return sorted({str(v) for v in (values or []) if re.fullmatch(r'[a-z]+:(?:\d{2,3}|\d{1,2}\.\d+)', str(v))}, key=_sort_key)

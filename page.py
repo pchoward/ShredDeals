@@ -2673,7 +2673,7 @@ def render_page(data, changes, price_history=None, failed_keys=None, generated_a
             f'<span class="facet-count"></span></button>'
         )
 
-    def _gated(section_id, label, part, buttons, note, hits):
+    def _gated(section_id, label, part, buttons, note, hits, tip=""):
         if not section_ready(hits) or not buttons:
             return ""
         return _section(
@@ -2682,6 +2682,7 @@ def render_page(data, changes, price_history=None, failed_keys=None, generated_a
             _spec_body(section_id + "Filters", label, buttons, note),
             open_default=True,
             for_part=part,
+            tip=tip,
         )
 
     diameter_buttons = [
@@ -2747,17 +2748,49 @@ def render_page(data, changes, price_history=None, failed_keys=None, generated_a
     )
     truck_records = [r for r in records if r["part"] == "Trucks"]
     truck_fit_buttons = []
+    fit_guide_lines = []
     for band in truck_fit.FIT_BANDS:
         matching = [r for r in truck_records if any(band in o["fits"] and o["available"] is not False for o in r["truck_offers"])]
         native_labels = sorted({o["brand_label"] + " " + o["native"] for r in matching for o in r["truck_offers"] if band in o["fits"] and o["available"] is not False})
-        truck_fit_buttons.append(_spec_button(band, band + '″', len(matching), "Exact ranges shown on cards", ' · '.join(native_labels)))
-    native_keys = sorted({o["key"] for r in truck_records for o in r["truck_offers"] if o["key"] and o["available"] is not False})
-    native_buttons = [_spec_button(key, truck_fit.BRANDS.get(key.split(":")[0], key.split(":")[0]) + " " + key.split(":")[1],
-                        sum(any(o["key"] == key and o["available"] is not False for o in r["truck_offers"]) for r in truck_records), "Native size, without inferred deck fit") for key in native_keys]
-    truck_size_section = _gated("truckfit", "Fits deck", "Trucks", truck_fit_buttons,
-        "Independent and Ace use the owner-supplied guide; other brands fit decks within 1/8″ of their axle width. 9.5+ groups wider ranges: see exact fit on cards. Unmapped sizes and widths below 7.75 remain in All.", len(truck_records))
-    truck_size_section += _gated("trucknative", "Brand sizes", "Trucks", native_buttons,
-        "Native sizes for the selected brand. Unverified fit stays unmapped.", len(truck_records))
+        band_tip = f'Fits {band}″ deck' + (f': {", ".join(native_labels)}' if native_labels else '')
+        if native_labels:
+            fit_guide_lines.append(f'{band}″: {", ".join(native_labels)}')
+        truck_fit_buttons.append(_spec_button(band, band + '″', len(matching), band_tip))
+    native_keys = truck_fit.ordered_natives(
+        o["key"] for r in truck_records for o in r["truck_offers"] if o["key"] and o["available"] is not False
+    )
+    native_buttons = [
+        _spec_button(
+            key,
+            key.split(":", 1)[1],
+            sum(any(o["key"] == key and o["available"] is not False for o in r["truck_offers"]) for r in truck_records),
+            f'{truck_fit.BRANDS.get(key.split(":")[0], key.split(":")[0])} {key.split(":", 1)[1]} — Native size, without inferred deck fit',
+        )
+        for key in native_keys
+    ]
+    truck_fit_tip = (
+        "Deck-width fit guide (within 1/8″ of axle):\n"
+        + ("\n".join(fit_guide_lines) + "\n" if fit_guide_lines else "")
+        + "Unmapped sizes remain in All."
+    )
+    truck_size_section = _gated(
+        "truckfit",
+        "Fits deck",
+        "Trucks",
+        truck_fit_buttons,
+        "",
+        len(truck_records),
+        tip=truck_fit_tip,
+    )
+    truck_size_section += _gated(
+        "trucknative",
+        "Brand sizes",
+        "Trucks",
+        native_buttons,
+        "",
+        len(truck_records),
+        tip="Native size codes for the selected brand. Pick a brand above to filter by exact model size.",
+    )
     truck_height_section = _gated(
         "truckheight",
         "Truck Height",
