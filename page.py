@@ -1699,59 +1699,46 @@ def _promo_strip(sport_id):
     )
 
 
-def ski_section_owners(key):
-    """Space-separated headings for one Ski spec section's ``data-for``.
+def sport_section_owners(sport, key):
+    """Space-separated headings for one sport spec section's ``data-for``.
 
-    The field's own categories, or every Ski menu heading when the field
-    applies to all of them. ``syncTypeSections`` hides a ``data-for`` section
-    while All is selected. An unknown key returns "" so the section is left
-    unmarked.
+    The field's own categories, or every menu heading of ``sport`` when the
+    field applies to all of them. ``syncTypeSections`` hides a ``data-for``
+    section while All is selected. BMX Type (``kind``) stays unmarked so All
+    keeps that filter. An unknown key returns "" so the section is left unmarked.
     """
+    from sports.facets import definitions_for
     from sports.headings import headings
-    from sports.ski.facets import FIELDS
 
-    field = next((item for item in FIELDS if item.get("key") == key), None)
+    if sport.id == "bmx" and key == "kind":
+        return ""
+    if not sport.facets:
+        return ""
+    field = next((item for item in definitions_for(sport) if item.get("key") == key), None)
     if field is None:
         return ""
-    owners = tuple(field.get("categories") or ()) or headings(sports.SKI)
+    owners = tuple(field.get("categories") or ()) or headings(sport)
     return " ".join(owners)
+
+
+def ski_section_owners(key):
+    """Space-separated headings for one Ski spec section's ``data-for``."""
+    return sport_section_owners(sports.SKI, key)
 
 
 def bmx_section_owners(key):
-    """Space-separated headings for one BMX spec section's ``data-for``.
-
-    The field's own categories, or every BMX menu heading when the category
-    list is empty. Type (`kind`) stays unmarked so All keeps that filter.
-    An unknown key returns "" so the section is left unmarked.
-    """
-    from sports.headings import headings
-    from sports.bmx.facets import FIELDS
-
-    if key == "kind":
-        return ""
-    field = next((item for item in FIELDS if item.get("key") == key), None)
-    if field is None:
-        return ""
-    owners = tuple(field.get("categories") or ()) or headings(sports.BMX)
-    return " ".join(owners)
+    """Space-separated headings for one BMX spec section's ``data-for``."""
+    return sport_section_owners(sports.BMX, key)
 
 
 def mtb_section_owners(key):
-    """Space-separated headings for one MTB spec section's ``data-for``.
+    """Space-separated headings for one MTB spec section's ``data-for``."""
+    return sport_section_owners(sports.MTB, key)
 
-    The field's own categories, or every MTB menu heading when the category
-    list is empty (Condition, Riding type). Type (``kind``, owner 2026-11-26)
-    lists the parts headings, so it shows inside each of them and not on All.
-    An unknown key returns "" so the section is left unmarked.
-    """
-    from sports.headings import headings
-    from sports.mtb.facets import FIELDS
 
-    field = next((item for item in FIELDS if item.get("key") == key), None)
-    if field is None:
-        return ""
-    owners = tuple(field.get("categories") or ()) or headings(sports.MTB)
-    return " ".join(owners)
+def snowboard_section_owners(key):
+    """Space-separated headings for one Snowboard spec section's ``data-for``."""
+    return sport_section_owners(sports.SNOWBOARD, key)
 
 
 def render_page(data, changes, price_history=None, failed_keys=None, generated_at=None, digest=None, sport=None):
@@ -3018,20 +3005,12 @@ def render_page(data, changes, price_history=None, failed_keys=None, generated_a
         from sports.facets import sidebar
 
         def _sidebar_section(section_id, label, body, open_default=False, for_part="", tip=""):
-            # Ski, BMX, and MTB spec sections use the same data-for gate as
-            # Skate. All stays Brand plus the generic sections; a heading
-            # shows its own specs. BMX Type (`kind`) is left unmarked so All
-            # keeps it. MTB Type lists its parts headings. An empty category list
-            # (MTB Condition, Riding type) stamps every menu heading, so the
-            # section hides on All and shows under any heading.
+            # Ski, Snowboard, BMX, and MTB spec sections use the same data-for
+            # gate as Skate. All stays Brand plus the generic sections; a
+            # heading shows its own specs. BMX Type (`kind`) stays unmarked so
+            # All keeps it. Any future sport gets the same gate automatically.
             if str(section_id).startswith("tech-") and not for_part:
-                key = section_id[len("tech-"):]
-                if sport.id == "ski":
-                    for_part = ski_section_owners(key)
-                elif sport.id == "bmx":
-                    for_part = bmx_section_owners(key)
-                elif sport.id == "mtb":
-                    for_part = mtb_section_owners(key)
+                for_part = sport_section_owners(sport, section_id[len("tech-"):])
             return _section(section_id, label, body, open_default=open_default, for_part=for_part, tip=tip)
 
         context_specs = sidebar(data, _sidebar_section, sport)
