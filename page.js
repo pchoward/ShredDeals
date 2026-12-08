@@ -1146,6 +1146,17 @@ function paintSelectCounts(id, counts) {
     if (current && pool.some(option => option.value === current)) select.value = current;
 }
 
+const OVER_BRAND_ALL = { brand: "all" };
+const OVER_STORE_ALL = { store: "all" };
+const OVER_PART_ALL = { part: "all" };
+const OVER_LENGTH_ALL = { length: "all" };
+const OVER_WHEELBASE_ALL = { wheelbase: "all" };
+const OVER_WIDTHS_EMPTY = { widths: [] };
+const OVER_INTERVAL_ALL = { interval: "all" };
+const OVER_KINDS_EMPTY = { kinds: [] };
+const OVER_WATCHING_OFF = { watching: false };
+const OVER_HIGHLIGHTS_OFF = { highlights: false };
+
 function paintFacetCounts() {
     const brandCounts = Object.create(null);
     const storeCounts = Object.create(null);
@@ -1179,11 +1190,11 @@ function paintFacetCounts() {
             const store = row.dataset.store || "";
             if (store) storeCounts[store] = (storeCounts[store] || 0) + 1;
         }
-        if (partAllSame ? baseMatch : rowMatches(row, { part: "all" })) {
+        if (partAllSame ? baseMatch : rowMatches(row, OVER_PART_ALL)) {
             const part = row.dataset.part || "";
             if (part) partCounts[part] = (partCounts[part] || 0) + 1;
         }
-        if (hasLength && (lengthAllSame ? baseMatch : rowMatches(row, { length: "all" }))) {
+        if (hasLength && (lengthAllSame ? baseMatch : rowMatches(row, OVER_LENGTH_ALL))) {
             const length = row.dataset.length || "";
             if (length) {
                 lengthCounts[length] = (lengthCounts[length] || 0) + 1;
@@ -1191,7 +1202,7 @@ function paintFacetCounts() {
                 if (bucketId) lengthCounts[bucketId] = (lengthCounts[bucketId] || 0) + 1;
             }
         }
-        if (hasWheelbase && (wheelAllSame ? baseMatch : rowMatches(row, { wheelbase: "all" }))) {
+        if (hasWheelbase && (wheelAllSame ? baseMatch : rowMatches(row, OVER_WHEELBASE_ALL))) {
             // A deck drilled for two wheelbases counts under each quarter it hits,
             // and once toward All.
             const seen = Object.create(null);
@@ -1311,7 +1322,7 @@ function paintFacetCounts() {
     if (hasWidths) syncFacetEmpty(document.getElementById("sizeFilters"), ".width-chip", "No sizes match");
     syncFacetEmpty(document.getElementById("brandList"), ".facet-value", "No matching brands");
     syncFacetEmpty(document.getElementById("dealTypes"), ".kind-btn", "No deal types match");
-    paintKeepaCounts();
+    paintKeepaCounts(partCounts);
 }
 
 function syncKindChips() {
@@ -1355,8 +1366,25 @@ function syncKindChips() {
 // BMX/Ski/MTB spec chips narrow with the other filters, as Skate's do.
 function paintTechnicalCounts() {
     if (typeof SportSpecFilters === "undefined" || !SportSpecFilters.counts) return;
-    const rows = dealRows().map(node => ({ node, url: node.dataset.url, part: node.dataset.part || "" }));
-    const tally = SportSpecFilters.counts(rows, (row, technical) => rowMatches(row.node, { technical }), technicalPriceConstraints(), state.part, state.search);
+    const typed = state.search ? typedFilters(state.search) : {};
+    const onlyPart = !typed.parts && state.part && state.part !== "all" ? state.part : "";
+    const allRows = dealRows();
+    const rows = [];
+    for (let i = 0; i < allRows.length; i++) {
+        const node = allRows[i];
+        const part = node.dataset.part || "";
+        if (onlyPart && part !== onlyPart) continue;
+        rows.push({ node, url: node.dataset.url, part });
+    }
+    const techOverCache = new Map();
+    const tally = SportSpecFilters.counts(rows, (row, technical) => {
+        let over = techOverCache.get(technical);
+        if (!over) {
+            over = { technical };
+            techOverCache.set(technical, over);
+        }
+        return rowMatches(row.node, over);
+    }, technicalPriceConstraints(), state.part, state.search);
     syncKindChips();
     SportSpecFilters.paintSelection(state.part, state.search);
     document.querySelectorAll(".tech-chip").forEach(node => {
@@ -1365,9 +1393,12 @@ function paintTechnicalCounts() {
         const value = node.dataset.value || "";
         const tallyKey = node.hasAttribute("data-main-items") ? "main" : value === "all" ? "" : value;
         const count = counts[tallyKey] || 0;
-        const slot = node.querySelector(".spec-count");
-        if (slot) slot.textContent = String(count);
-        node.setAttribute("data-count", String(count));
+        const countStr = String(count);
+        if (node.dataset.count !== countStr) {
+            const slot = node.querySelector(".spec-count");
+            if (slot) slot.textContent = countStr;
+            node.setAttribute("data-count", countStr);
+        }
         markFacetOption(node, count, (value === "" || value === "all") || node.getAttribute("aria-pressed") === "true");
     });
     const powerChips = document.getElementById("mtbPowerChips");
@@ -1658,14 +1689,36 @@ function dropInInterval(row, key) {
     return day >= addDays(end, -limit) && day <= end;
 }
 
+function createMatchMemo() {
+    return {
+        base: new Map(),
+        over: new Map(),
+        techSel: new Map(),
+        techRanges: new Map(),
+        baseTechSel: undefined,
+        baseTechHas: false,
+        baseTechRanges: undefined
+    };
+}
+
 function rowMatches(row, overrides) {
     if (!matchMemo) return rowMatchesNow(row, overrides);
-    const memoKey = !overrides
-        ? (row.dataset.id || "")
-        : (row.dataset.id || "") + "\u0000" + JSON.stringify(overrides);
-    if (matchMemo.has(memoKey)) return matchMemo.get(memoKey);
-    const value = rowMatchesNow(row, overrides);
-    matchMemo.set(memoKey, value);
+    if (!overrides) {
+        let value = matchMemo.base.get(row);
+        if (value !== undefined) return value;
+        value = rowMatchesNow(row, overrides);
+        matchMemo.base.set(row, value);
+        return value;
+    }
+    let bucket = matchMemo.over.get(overrides);
+    if (!bucket) {
+        bucket = new Map();
+        matchMemo.over.set(overrides, bucket);
+    }
+    let value = bucket.get(row);
+    if (value !== undefined) return value;
+    value = rowMatchesNow(row, overrides);
+    bucket.set(row, value);
     return value;
 }
 
@@ -1792,6 +1845,46 @@ function typedOr(over, typed, key, fallback) {
     return typed[key] != null ? typed[key] : fallback;
 }
 
+function cachedTechSelection(over) {
+    const useBase = !over || (over.part === undefined && over.search === undefined && over.technical === undefined);
+    if (matchMemo && useBase) {
+        if (matchMemo.baseTechSel === undefined) {
+            const sel = technicalSelection(null, undefined);
+            matchMemo.baseTechSel = sel;
+            matchMemo.baseTechHas = !!(sel && Object.keys(sel).length);
+        }
+        return matchMemo.baseTechHas ? matchMemo.baseTechSel : null;
+    }
+    if (matchMemo && over) {
+        const hit = matchMemo.techSel.get(over);
+        if (hit !== undefined) return hit;
+        const sel = technicalSelection(over, over.technical);
+        const val = sel && Object.keys(sel).length ? sel : null;
+        matchMemo.techSel.set(over, val);
+        return val;
+    }
+    const sel = technicalSelection(over, over ? over.technical : undefined);
+    return sel && Object.keys(sel).length ? sel : null;
+}
+
+function cachedTechRanges(over) {
+    const useBase = !over || (over.search === undefined && over.priceMin === undefined && over.priceMax === undefined && over.discountMin === undefined && over.discountMax === undefined);
+    if (matchMemo && useBase) {
+        if (matchMemo.baseTechRanges === undefined) {
+            matchMemo.baseTechRanges = technicalPriceConstraints(null);
+        }
+        return matchMemo.baseTechRanges;
+    }
+    if (matchMemo && over) {
+        const hit = matchMemo.techRanges.get(over);
+        if (hit !== undefined) return hit;
+        const val = technicalPriceConstraints(over);
+        matchMemo.techRanges.set(over, val);
+        return val;
+    }
+    return technicalPriceConstraints(over);
+}
+
 function rowMatchesNow(row, overrides) {
     const over = overrides || {};
     const change = over.change != null ? over.change : state.change;
@@ -1801,26 +1894,27 @@ function rowMatchesNow(row, overrides) {
     } else if (removedOnly) {
         return false;
     }
-    if (typeof SportSpecFilters !== "undefined") {
-        const techSel = technicalSelection(over, over.technical);
-        if (techSel && Object.keys(techSel).length && !SportSpecFilters.allows(row.dataset.url, row.dataset.part, techSel, technicalPriceConstraints(over))) return false;
-    }
     const store = over.store != null ? over.store : state.store;
     const part = over.part != null ? over.part : state.part;
     const brand = over.brand != null ? over.brand : state.brand;
     const widths = Object.prototype.hasOwnProperty.call(over, "widths") ? over.widths : null;
     const search = Object.prototype.hasOwnProperty.call(over, "search") ? over.search : state.search;
-    if (search && !searchMatches(row, search, over.searchNear || 0)) return false;
     const typed = search ? typedFilters(search) : {};
-    const truck = typeof TruckFit !== "undefined" ? truckSelection(over) : {fits: [], native: []};
-    if ((truck.fits.length || truck.native.length || over._truckOffers) &&
-        (row.dataset.part !== "Trucks" || !TruckFit.options(row, truck, technicalPriceConstraints(over)).length)) return false;
-    if (over.store == null && typed.stores) {
-        if (typed.stores.indexOf(row.dataset.store || "") < 0) return false;
-    } else if (store !== "all" && !storeSelected(row.dataset.store || "", store)) return false;
     if (over.part == null && typed.parts) {
         if (typed.parts.indexOf(row.dataset.part || "") < 0) return false;
     } else if (part !== "all" && (row.dataset.part || "") !== part) return false;
+    if (brand !== "all" && !brandSame(row.dataset.brand, brand)) return false;
+    if (over.store == null && typed.stores) {
+        if (typed.stores.indexOf(row.dataset.store || "") < 0) return false;
+    } else if (store !== "all" && !storeSelected(row.dataset.store || "", store)) return false;
+    if (search && !searchMatches(row, search, over.searchNear || 0)) return false;
+    if (typeof SportSpecFilters !== "undefined") {
+        const techSel = cachedTechSelection(overrides);
+        if (techSel && !SportSpecFilters.allows(row.dataset.url, row.dataset.part, techSel, cachedTechRanges(overrides))) return false;
+    }
+    const truck = typeof TruckFit !== "undefined" ? truckSelection(over) : {fits: [], native: []};
+    if ((truck.fits.length || truck.native.length || over._truckOffers) &&
+        (row.dataset.part !== "Trucks" || !TruckFit.options(row, truck, cachedTechRanges(overrides)).length)) return false;
     // A typed category is the one whose spec filters apply.
     const viewPart = over.part == null && typed.parts && typed.parts.length === 1 ? typed.parts[0] : (part || DEFAULT_PART);
     if (typed.width == null && specKeyActive("widths", viewPart) && !deckWidthAllowed(row, widths)) return false;
@@ -1834,7 +1928,6 @@ function rowMatchesNow(row, overrides) {
         if (facet.stateKey === "duros" && typed.duros) continue;
         if (!specAllowed(row, facet, selected)) return false;
     }
-    if (brand !== "all" && !brandSame(row.dataset.brand, brand)) return false;
     const chosenLengths = selectedLengths(over);
     if (chosenLengths.length && specKeyActive("length", viewPart) && !lengthAllowed(row.dataset.length, chosenLengths)) return false;
     const chosenWheels = selectedWheelbases(over);
@@ -2367,15 +2460,15 @@ function applyGroupVisibility() {
 }
 
 function mirrorCardFlags() {
-    const rows = dealRows();
-    for (let i = 0; i < rows.length; i++) {
-        const row = rows[i];
-        const card = cardById?.get(row.dataset.id);
-        if (!card) continue;
-        const filt = row.classList.contains("filtered-out");
-        if (card.classList.contains("filtered-out") !== filt) card.classList.toggle("filtered-out", filt);
-        const grp = row.classList.contains("grouped-hide");
-        if (card.classList.contains("grouped-hide") !== grp) card.classList.toggle("grouped-hide", grp);
+    if (cardById && rowById) {
+        cardById.forEach((card, id) => {
+            const row = rowById.get(id);
+            if (!row) return;
+            const filt = row.classList.contains("filtered-out");
+            if (card.classList.contains("filtered-out") !== filt) card.classList.toggle("filtered-out", filt);
+            const grp = row.classList.contains("grouped-hide");
+            if (card.classList.contains("grouped-hide") !== grp) card.classList.toggle("grouped-hide", grp);
+        });
     }
     if (lazyCardMarkup || cardPoolNode()) syncMountedCards();
 }
@@ -2393,7 +2486,7 @@ let liveCatalogSearch = null;
 
 function applyFilters() {
     if (crumbBatch) return;
-    matchMemo = new Map();
+    matchMemo = createMatchMemo();
     readControls();
     const rows = dealRows();
     for (let i = 0; i < rows.length; i++) {
@@ -2435,17 +2528,23 @@ function applyFilters() {
     if (typeof liveCatalogSearch !== 'undefined') liveCatalogSearch?.sync();
 }
 
-function paintKeepaCounts() {
+function paintKeepaCounts(precomputedPartCounts) {
     const intervalCounts = { all: 0, day: 0, week: 0, month: 0, quarter: 0 };
     const kindCounts = { new: 0, drop: 0, low: 0, back: 0, hot: 0, watch: 0, highlights: 0 };
     let categoryAll = 0;
-    const categoryCounts = Object.create(null);
+    const categoryCounts = precomputedPartCounts || Object.create(null);
+    if (precomputedPartCounts) {
+        const keys = Object.keys(precomputedPartCounts);
+        for (let i = 0; i < keys.length; i++) categoryAll += precomputedPartCounts[keys[i]] || 0;
+    }
     const typed = state.search ? typedFilters(state.search) : {};
     const intervalAllSame = (state.dropInterval || "all") === "all";
     const kindsAllSame = !(state.kinds && state.kinds.length);
     const watchingAllSame = !state.watching;
     const highlightsAllSame = !state.highlights;
     const partAllSame = state.part === "all" && !typed.parts;
+    const needParts = !precomputedPartCounts;
+    const baseOnly = intervalAllSame && kindsAllSame && watchingAllSame && highlightsAllSame && !needParts;
     const end = scanDay();
     const cutDay = end ? addDays(end, -1) : "";
     const cutWeek = end ? addDays(end, -7) : "";
@@ -2455,7 +2554,8 @@ function paintKeepaCounts() {
     for (let i = 0; i < rows.length; i++) {
         const row = rows[i];
         const baseMatch = rowMatches(row);
-        if (intervalAllSame ? baseMatch : rowMatches(row, { interval: "all" })) {
+        if (baseOnly && !baseMatch) continue;
+        if (intervalAllSame ? baseMatch : rowMatches(row, OVER_INTERVAL_ALL)) {
             intervalCounts.all += 1;
             const day = row.dataset.dropday || "";
             if (day && end && day <= end) {
@@ -2471,16 +2571,16 @@ function paintKeepaCounts() {
                 }
             }
         }
-        if (kindsAllSame ? baseMatch : rowMatches(row, { kinds: [] })) {
+        if (kindsAllSame ? baseMatch : rowMatches(row, OVER_KINDS_EMPTY)) {
             if (row.dataset.fresh === "1") kindCounts.new += 1;
             if (row.dataset.drop === "1") kindCounts.drop += 1;
             if (row.dataset.lowest === "1") kindCounts.low += 1;
             if (row.dataset.back === "1") kindCounts.back += 1;
             if (row.dataset.hot === "1") kindCounts.hot += 1;
         }
-        if (row.dataset.starred === "1" && (watchingAllSame ? baseMatch : rowMatches(row, { watching: false }))) kindCounts.watch += 1;
-        if (row.dataset.highlight === "1" && (highlightsAllSame ? baseMatch : rowMatches(row, { highlights: false }))) kindCounts.highlights += 1;
-        if (partAllSame ? baseMatch : rowMatches(row, { part: "all" })) {
+        if (row.dataset.starred === "1" && (watchingAllSame ? baseMatch : rowMatches(row, OVER_WATCHING_OFF))) kindCounts.watch += 1;
+        if (row.dataset.highlight === "1" && (highlightsAllSame ? baseMatch : rowMatches(row, OVER_HIGHLIGHTS_OFF))) kindCounts.highlights += 1;
+        if (needParts && (partAllSame ? baseMatch : rowMatches(row, OVER_PART_ALL))) {
             categoryAll += 1;
             const part = row.dataset.part || "";
             if (part) categoryCounts[part] = (categoryCounts[part] || 0) + 1;
@@ -3070,22 +3170,6 @@ function sortBy(key, direction) {
 }
 
 let orderedRows = null;
-let tableOrderDirty = false;
-
-function syncTableDomOrder() {
-    if (!tableOrderDirty || !orderedRows) return;
-    const tbody = document.querySelector("#mainTable tbody");
-    if (!tbody) return;
-    indexDeals();
-    const frag = typeof document.createDocumentFragment === "function" ? document.createDocumentFragment() : null;
-    orderedRows.forEach(row => {
-        const detail = detailById.get(row.dataset.id);
-        (frag || tbody).appendChild(row);
-        if (detail) (frag || tbody).appendChild(detail);
-    });
-    if (frag) tbody.appendChild(frag);
-    tableOrderDirty = false;
-}
 
 // Put every deal row, filtered or not, in the chosen sort. Ties fall back to
 // the page's rank, so the result never depends on the sort before it. Returns
@@ -3096,8 +3180,39 @@ function orderRows() {
     const key = state.sortKey || DEFAULT_SORT;
     const direction = state.sortDir || defaultSortDir(key);
     const rows = orderedRows || Array.from(tbody.querySelectorAll(".deal-row"));
-    const sorted = rows.slice().sort((a, b) =>
-        compareSort(a, b, key, direction) || (parseFloat(a.dataset.rank) || 0) - (parseFloat(b.dataset.rank) || 0));
+    if (!orderedRows) orderedRows = rows;
+    const numericKey = key === "discount" || key === "price" || key === "price_desc" || key === "score"
+        || key === "rank" || key === "days" || key === "daysat" || key === "savings";
+    let sorted;
+    if (numericKey) {
+        const dir = key === "rank" ? 1 : (direction === "asc" ? 1 : -1);
+        const keyed = new Array(rows.length);
+        for (let i = 0; i < rows.length; i++) {
+            const row = rows[i];
+            const ds = row.dataset;
+            const sold = ds.soldout === "1" ? 1 : 0;
+            const rank = parseFloat(ds.rank) || 0;
+            let num;
+            if (key === "rank") {
+                num = rank;
+            } else if (key === "savings") {
+                const p = parseFloat(ds.price);
+                const o = parseFloat(ds.original);
+                num = Number.isFinite(p) && Number.isFinite(o) && o > p ? o - p : NaN;
+            } else {
+                const raw = ds[key === "price_desc" ? "price" : key];
+                num = raw === undefined || raw === "" ? NaN : parseFloat(raw);
+            }
+            const miss = Number.isFinite(num) ? 0 : 1;
+            keyed[i] = { row, sold, miss, val: miss ? 0 : num, rank };
+        }
+        keyed.sort((a, b) => (a.sold - b.sold) || (a.miss - b.miss) || ((a.val - b.val) * dir) || (a.rank - b.rank));
+        sorted = new Array(keyed.length);
+        for (let i = 0; i < keyed.length; i++) sorted[i] = keyed[i].row;
+    } else {
+        sorted = rows.slice().sort((a, b) =>
+            compareSort(a, b, key, direction) || (parseFloat(a.dataset.rank) || 0) - (parseFloat(b.dataset.rank) || 0));
+    }
     if (sorted.every((row, index) => row === rows[index])) return false;
     orderedRows = sorted;
     // Use the existing index instead of scanning the catalog once per row.
@@ -3109,7 +3224,6 @@ function orderRows() {
         if (detail) (frag || tbody).appendChild(detail);
     });
     if (frag) tbody.appendChild(frag);
-    tableOrderDirty = false;
     return true;
 }
 
@@ -3331,11 +3445,20 @@ function applySectionFilters() {
             if (filtering) {
                 if (!visibleUrls.size) keep = false;
                 else {
-                    const links = card.querySelectorAll(".compare-offers a[href]");
+                    let offerUrls = card._offerUrls;
+                    if (!offerUrls) {
+                        const links = card.querySelectorAll(".compare-offers a[href]");
+                        offerUrls = [];
+                        for (let j = 0; j < links.length; j++) {
+                            const raw = links[j].getAttribute("href") || "";
+                            if (raw) offerUrls.push(raw);
+                            if (links[j].href && links[j].href !== raw) offerUrls.push(links[j].href);
+                        }
+                        card._offerUrls = offerUrls;
+                    }
                     keep = false;
-                    for (let j = 0; j < links.length; j++) {
-                        const raw = links[j].getAttribute("href") || "";
-                        if (visibleUrls.has(raw) || visibleUrls.has(links[j].href)) {
+                    for (let j = 0; j < offerUrls.length; j++) {
+                        if (visibleUrls.has(offerUrls[j])) {
                             keep = true;
                             break;
                         }
@@ -3421,6 +3544,7 @@ function toggleSection(header) {
         if (section && (section.id === "atlSection" || section.id === "goneSection") && typeof hydrateSection === "function") {
             hydrateSection(section.id);
             applySectionFilters();
+            if (section.id === "goneSection") paintEmptyState();
         }
     }
 }
@@ -3461,6 +3585,11 @@ function plural(count, singular, pluralText) {
     return count + " " + (count === 1 ? singular : pluralText);
 }
 
+let changeRowsSource = null;
+let changeRowsList = null;
+const OVER_CHANGE_REMOVED = { change: "removed" };
+const OVER_CHANGE_ALL = { change: "all" };
+
 function updateChangeLine() {
     const prefix = document.getElementById("changePrefix");
     if (prefix) prefix.textContent = "Since last update";
@@ -3474,13 +3603,23 @@ function updateChangeLine() {
     if (document.querySelectorAll) {
         const rows = dealRows();
         if (rows.length) {
+            if (changeRowsSource !== rows) {
+                changeRowsSource = rows;
+                changeRowsList = [];
+                for (let i = 0; i < rows.length; i++) {
+                    const ds = rows[i].dataset;
+                    if (ds.removed === "1" || ds.added === "1" || ds.drop === "1" || ds.hitlow === "1") {
+                        changeRowsList.push(rows[i]);
+                    }
+                }
+            }
             counts = { new: 0, drop: 0, lowest: 0, removed: 0 };
             const allChange = !state.change || state.change === "all";
-            for (let i = 0; i < rows.length; i++) {
-                const row = rows[i];
+            for (let i = 0; i < changeRowsList.length; i++) {
+                const row = changeRowsList[i];
                 const ds = row.dataset;
                 if (ds.removed === "1") {
-                    if (rowMatches(row, { change: "removed" }) && !(state.change === "removed" && row.classList.contains("grouped-hide"))) {
+                    if (rowMatches(row, OVER_CHANGE_REMOVED) && !(state.change === "removed" && row.classList.contains("grouped-hide"))) {
                         counts.removed += 1;
                     }
                     continue;
@@ -3488,8 +3627,7 @@ function updateChangeLine() {
                 const isNew = ds.added === "1";
                 const isDrop = ds.drop === "1";
                 const isLow = ds.hitlow === "1";
-                if (!isNew && !isDrop && !isLow) continue;
-                const liveMatch = allChange ? rowMatches(row) : rowMatches(row, { change: "all" });
+                const liveMatch = allChange ? rowMatches(row) : rowMatches(row, OVER_CHANGE_ALL);
                 if (!liveMatch) continue;
                 const grpHide = row.classList.contains("grouped-hide");
                 if (isNew && !(state.change === "new" && grpHide)) counts.new += 1;
@@ -5050,7 +5188,6 @@ function wireTablePaging() {
 // #catalogJson (or legacy #tableRows text when present).
 function fillTableRows() {
     tableShown = TABLE_PAGE_SIZE;
-    if (typeof syncTableDomOrder === "function") syncTableDomOrder();
     const source = document.getElementById("tableRows");
     if (source) {
         source.remove();
@@ -5409,6 +5546,9 @@ function paintEmptyState() {
     }
     const gone = document.getElementById("goneEmpty");
     if (!gone) return;
+    const goneSection = document.getElementById("goneSection");
+    const goneContent = goneSection ? goneSection.querySelector(".section-content") : null;
+    if (goneContent && goneContent.classList.contains("collapsed")) return;
     const rows = goneRows();
     let shown = 0;
     rows.forEach(row => { if (goneRowMatches(row)) shown += 1; });

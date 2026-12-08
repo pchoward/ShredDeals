@@ -14,6 +14,8 @@
     'use strict';
     return function(config){
         const fields=config.fields||[];
+        fields.forEach(f=>{f._valueSet=new Set(f.values||[]);});
+        const cleanCache=new WeakMap();
         const kind=fields.find(field=>field.key==='kind');
         const kindByPart=new Map();
         let selected={};
@@ -25,13 +27,20 @@
             return String(value).split(',').map(v=>v.trim()).filter(Boolean);
         }
         function clean(value){
+            if(value&&typeof value==='object'){
+                const hit=cleanCache.get(value);
+                if(hit)return hit;
+            }
             const result={};
             fields.forEach(f=>{
-                const requested=list(value&&value[f.key]);
-                const picked=requested.filter(v=>f.values.includes(v));
+                const raw=value&&value[f.key];
+                if(raw===undefined||raw===null||raw===''||(Array.isArray(raw)&&!raw.length))return;
+                const requested=list(raw);
+                const picked=requested.filter(v=>f._valueSet.has(v));
                 if(f.main&&requested.includes('all'))result[f.key]=['all'];
                 else if(picked.length)result[f.key]=Array.from(new Set(picked));
             });
+            if(value&&typeof value==='object')cleanCache.set(value,result);
             return result;
         }
         function mainValues(part,search){

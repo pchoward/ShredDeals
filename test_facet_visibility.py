@@ -475,3 +475,55 @@ assert.equal(moreMenu.hidden, false, "show-more stays when a visible extra remai
             path = handle.name
         result = subprocess.run(["node", path], capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stderr or result.stdout)
+
+    def test_order_rows_fast_path_matches_compare_sort_exactly(self):
+        source = (ROOT / "page.js").read_text(encoding="utf-8")
+        snippet = (
+            source[source.index("const SORT_NUMERIC"):source.index("function syncCardOrder(")]
+        )
+        script = r"""
+const assert = require("node:assert/strict");
+const vm = require("node:vm");
+const rows = [
+    { dataset: { id: "a", discount: "40", price: "60", original: "100", score: "80", rank: "2", days: "3", daysat: "2", soldout: "0" } },
+    { dataset: { id: "b", discount: "40", price: "60", original: "100", score: "80", rank: "1", days: "1", daysat: "5", soldout: "0" } },
+    { dataset: { id: "c", discount: "", price: "30", original: "", score: "95", rank: "3", days: "10", daysat: "1", soldout: "0" } },
+    { dataset: { id: "d", discount: "70", price: "20", original: "80", score: "99", rank: "0", days: "0", daysat: "0", soldout: "1" } },
+    { dataset: { id: "e", discount: "25", price: "150", original: "200", score: "60", rank: "4", days: "2", daysat: "2", soldout: "0" } },
+];
+const domRows = rows.slice();
+const tbody = {
+    querySelectorAll: () => domRows.slice(),
+    appendChild(row) {
+        const idx = domRows.indexOf(row);
+        if (idx >= 0) domRows.splice(idx, 1);
+        domRows.push(row);
+    },
+};
+const ctx = vm.createContext({
+    DEFAULT_SORT: "discount",
+    state: { sortKey: "discount", sortDir: "desc" },
+    detailById: new Map(),
+    indexDeals() {},
+    document: {
+        documentElement: { classList: { contains: c => c === "layout-cards" } },
+        querySelector: sel => sel === "#mainTable tbody" ? tbody : null,
+    },
+});
+vm.runInContext(process.argv[1] + "; this._orderRows = orderRows; this._compareSort = compareSort; this._defaultSortDir = defaultSortDir; this._getOrdered = () => orderedRows; this._resetOrdered = () => { orderedRows = null; };", ctx);
+for (const [key, dir] of [["discount","desc"],["price","asc"],["price_desc","desc"],["score","desc"],["rank","asc"],["days","asc"],["daysat","desc"],["savings","desc"]]) {
+    ctx.state.sortKey = key;
+    ctx.state.sortDir = dir;
+    ctx._resetOrdered();
+    ctx._orderRows();
+    const fastIds = Array.from(ctx._getOrdered(), r => r.dataset.id);
+    const domIds = domRows.map(r => r.dataset.id);
+    const cmpKey = key === "price_desc" ? "price" : key;
+    const expectedIds = rows.slice().sort((a, b) => ctx._compareSort(a, b, cmpKey, dir) || (parseFloat(a.dataset.rank) || 0) - (parseFloat(b.dataset.rank) || 0)).map(r => r.dataset.id);
+    assert.deepEqual(fastIds, expectedIds, "orderedRows " + key + ":" + dir);
+    assert.deepEqual(domIds, expectedIds, "tbody DOM " + key + ":" + dir);
+}
+"""
+        result = subprocess.run(["node", "-e", script, snippet], capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr or result.stdout)
+
