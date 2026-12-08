@@ -54,10 +54,25 @@ def payload(data, sport):
             raw = item.get('technical_offers', [])
             if packs.PART in (part, item.get('store_part')):
                 raw = packs.technical_offers(item)  # pack size from the title (owner, 2026-11-25)
-            offers = [
-                {k: v for k, v in offer.items() if k != 'variant_id' and not (k == 'available' and v is True)}
-                for offer in raw if offer.get('available') is not False
-            ]
+            live = [offer for offer in raw if offer.get('available') is not False]
+            item_url = str(item.get('url') or '')
+            keep_vid = (
+                '/products/' in item_url and '?' not in item_url
+                and len(live) > 1
+                and (
+                    len({str(o.get('variant_id') or '').strip() for o in live
+                         if str(o.get('variant_id') or '').strip().isdigit()}) > 1
+                    or '?variant=' in str(item.get('link') or '')
+                )
+            )
+            offers = []
+            for offer in live:
+                clean = {k: v for k, v in offer.items() if k != 'variant_id' and not (k == 'available' and v is True)}
+                if keep_vid:
+                    vid = str(offer.get('variant_id') or '').strip()
+                    if vid.isdigit():
+                        clean['vid'] = vid
+                offers.append(clean)
             if not offers:
                 continue
             items[item['url']] = {'part': part, 'offers': offers}

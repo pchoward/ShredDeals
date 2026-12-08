@@ -872,6 +872,15 @@ function rowDiscount(row, technical, ranges, overrides) {
     return ((compare - offer.price) / compare) * 100;
 }
 
+function selectedOfferLink(row, item) {
+    const offer = row ? selectedShoePrice(row) : null;
+    if (offer && offer.vid && typeof SportSpecFilters !== "undefined" && typeof SportSpecFilters.offerUrl === "function") {
+        const next = SportSpecFilters.offerUrl((row.dataset && row.dataset.url) || (item && item.url) || "", offer);
+        if (next) return next;
+    }
+    return (item && item.link) || "";
+}
+
 function paintOfferPrices() {
     document.querySelectorAll(".deal-row, .deal-card").forEach(node => {
         if (node.classList && node.classList.contains("deal-row") && !node.firstChild) return;
@@ -892,7 +901,10 @@ function paintOfferPrices() {
                 label.textContent = offer?.truck ? TruckFit.label(offer) : label.dataset.baseText;
             }
         }
-        if (typeof SportSpecFilters !== "undefined") SportSpecFilters.paintCompare(node, offer);
+        if (typeof SportSpecFilters !== "undefined") {
+            SportSpecFilters.paintCompare(node, offer);
+            if (typeof SportSpecFilters.paintLink === "function") SportSpecFilters.paintLink(node, offer);
+        }
         if (!offer) {
             node.dataset.price = node.dataset.basePrice;
             node.dataset.discount = node.dataset.baseDiscount;
@@ -2154,7 +2166,7 @@ function rowGroupOffer(row) {
         store: storeName,
         price: price,
         url: url,
-        link: item.link || "",
+        link: selectedOfferLink(row, item),
         name: row.dataset.name || item.name || "",
         part: row.dataset.part || item.part || "",
         availability: availability,
@@ -3711,8 +3723,9 @@ function openDrawer(id) {
     });
     const link = document.getElementById("drawerLink");
     if (item.url) {
+        const activeRow = document.querySelector('.deal-row[data-id="' + String(id).replace(/"/g, '\\"') + '"]');
         link.hidden = false;
-        link.href = item.link || item.url;
+        link.href = selectedOfferLink(activeRow, item) || item.url;
         link.textContent = "Open product page";
     } else {
         link.hidden = true;
@@ -6334,7 +6347,7 @@ function quickFacts(dataset, item, generated) {
         if (windowEnd && day > windowEnd) return false;
         return Number.isFinite(Number(marker.price));
     });
-    const viewUrl = item.link || item.url || "";
+    const viewUrl = dataset.activeLink || item.link || item.url || "";
     const storeName = item.store || dataset.store || "the store";
     return {
         symbol: symbol,
