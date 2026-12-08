@@ -1663,20 +1663,6 @@
       ],
       "technical_offers": [
         {
-          "variant_id": 50332586213649,
-          "price": 15.0,
-          "compare": 26.0,
-          "available": true,
-          "specs": {
-            "apparel_type": [
-              "Hats"
-            ],
-            "apparel_size": [
-              "M"
-            ]
-          }
-        },
-        {
           "variant_id": 50332586246417,
           "price": 15.0,
           "compare": 26.0,
@@ -1710,8 +1696,7 @@
           "Hats"
         ],
         "apparel_size": [
-          "L",
-          "M"
+          "L"
         ]
       }
     },
@@ -3033,6 +3018,72 @@
       }
     },
     {
+      "name": "Poets D&G T Shirt",
+      "url": "https://skateparkoftampa.com/products/poets-d-g-t-shirt",
+      "price_new": "25.00",
+      "price_old": "40.00",
+      "availability": "Check store",
+      "part": "Apparel",
+      "store": "SPoT",
+      "product_type": "T Shirt",
+      "brand": "Poets",
+      "image": "https://cdn.shopify.com/s/files/1/0783/8856/0145/files/og.jpg?v=1761671544",
+      "technical_offers": [
+        {
+          "variant_id": 52626277040401,
+          "price": 25.0,
+          "compare": 40.0,
+          "available": true,
+          "specs": {
+            "apparel_type": [
+              "Tees"
+            ],
+            "apparel_size": [
+              "M"
+            ]
+          }
+        },
+        {
+          "variant_id": 52626279891217,
+          "price": 25.0,
+          "compare": 40.0,
+          "available": true,
+          "specs": {
+            "apparel_type": [
+              "Tees"
+            ],
+            "apparel_size": [
+              "L"
+            ]
+          }
+        },
+        {
+          "variant_id": 52626279923985,
+          "price": 25.0,
+          "compare": 40.0,
+          "available": true,
+          "specs": {
+            "apparel_type": [
+              "Tees"
+            ],
+            "apparel_size": [
+              "XL"
+            ]
+          }
+        }
+      ],
+      "technical_specs": {
+        "apparel_type": [
+          "Tees"
+        ],
+        "apparel_size": [
+          "L",
+          "M",
+          "XL"
+        ]
+      }
+    },
+    {
       "name": "Poets Reaper T Shirt",
       "url": "https://skateparkoftampa.com/products/poets-reaper-t-shirt-96181",
       "price_new": "27.00",
@@ -3270,46 +3321,6 @@
         ],
         "apparel_size": [
           "M"
-        ]
-      }
-    },
-    {
-      "name": "Quartersnacks Printed Thermal Long Sleeve T Shirt",
-      "url": "https://skateparkoftampa.com/products/quartersnack-printed-thermal-long-sleeve-t-shirt",
-      "price_new": "36.00",
-      "price_old": "48.00",
-      "availability": "Check store",
-      "part": "Apparel",
-      "store": "SPoT",
-      "product_type": "Longsleeves",
-      "brand": "Quartersnacks",
-      "image": "https://cdn.shopify.com/s/files/1/0783/8856/0145/files/rintedThermalLongsleeveTee2.jpg?v=1777404067",
-      "images": [
-        "https://cdn.shopify.com/s/files/1/0783/8856/0145/files/rintedThermalLongsleeveTee2.jpg?v=1777404067",
-        "https://cdn.shopify.com/s/files/1/0783/8856/0145/files/rintedThermalLongsleeveTee.jpg?v=1777404068"
-      ],
-      "technical_offers": [
-        {
-          "variant_id": 53475649814801,
-          "price": 36.0,
-          "compare": 48.0,
-          "available": true,
-          "specs": {
-            "apparel_type": [
-              "Tees"
-            ],
-            "apparel_size": [
-              "L"
-            ]
-          }
-        }
-      ],
-      "technical_specs": {
-        "apparel_type": [
-          "Tees"
-        ],
-        "apparel_size": [
-          "L"
         ]
       }
     },
@@ -5343,6 +5354,46 @@
           "L"
         ]
       }
+    },
+    {
+      "name": "Quartersnacks Printed Thermal Long Sleeve T Shirt",
+      "url": "https://skateparkoftampa.com/products/quartersnack-printed-thermal-long-sleeve-t-shirt",
+      "price_new": "36.00",
+      "price_old": "48.00",
+      "availability": "Check store",
+      "part": "Apparel",
+      "store": "SPoT",
+      "product_type": "Longsleeves",
+      "brand": "Quartersnacks",
+      "image": "https://cdn.shopify.com/s/files/1/0783/8856/0145/files/rintedThermalLongsleeveTee2.jpg?v=1777404067",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0783/8856/0145/files/rintedThermalLongsleeveTee2.jpg?v=1777404067",
+        "https://cdn.shopify.com/s/files/1/0783/8856/0145/files/rintedThermalLongsleeveTee.jpg?v=1777404068"
+      ],
+      "technical_offers": [
+        {
+          "variant_id": 53475649814801,
+          "price": 36.0,
+          "compare": 48.0,
+          "available": true,
+          "specs": {
+            "apparel_type": [
+              "Tees"
+            ],
+            "apparel_size": [
+              "L"
+            ]
+          }
+        }
+      ],
+      "technical_specs": {
+        "apparel_type": [
+          "Tees"
+        ],
+        "apparel_size": [
+          "L"
+        ]
+      }
     }
   ],
   "Exodus_Apparel": [
@@ -6279,46 +6330,6 @@
       "technical_specs": {
         "apparel_type": [
           "Hoodies"
-        ],
-        "apparel_size": [
-          "L"
-        ]
-      }
-    },
-    {
-      "name": "Welcome x Regular Show Mordecai Boxy Tee - Black",
-      "url": "https://exodusrideshop.com/products/welcome-x-regular-show-mordecai-boxy-tee-black",
-      "price_new": "25.00",
-      "price_old": "45.00",
-      "availability": "Check store",
-      "part": "Apparel",
-      "store": "Exodus",
-      "product_type": "T-Shirts",
-      "brand": "Welcome",
-      "image": "https://cdn.shopify.com/s/files/1/0018/1832/9147/files/RegShw-web8.jpg?v=1785253145",
-      "images": [
-        "https://cdn.shopify.com/s/files/1/0018/1832/9147/files/RegShw-web8.jpg?v=1785253145",
-        "https://cdn.shopify.com/s/files/1/0018/1832/9147/files/RegShw-web9_8dc748ae-71cd-49f2-aa4d-06dce530c19a.jpg?v=1785253149"
-      ],
-      "technical_offers": [
-        {
-          "variant_id": 43919823634550,
-          "price": 25.0,
-          "compare": 45.0,
-          "available": true,
-          "specs": {
-            "apparel_type": [
-              "Tees"
-            ],
-            "apparel_size": [
-              "L"
-            ]
-          }
-        }
-      ],
-      "technical_specs": {
-        "apparel_type": [
-          "Tees"
         ],
         "apparel_size": [
           "L"
@@ -13992,46 +14003,6 @@
       }
     },
     {
-      "name": "Nike SB Fleece Pullover Skate Hoodie - Black/White",
-      "url": "https://exodusrideshop.com/products/nike-sb-fleece-pullover-skate-hoodie-black-white",
-      "price_new": "64.00",
-      "price_old": "80.00",
-      "availability": "Check store",
-      "part": "Apparel",
-      "store": "Exodus",
-      "product_type": "Hoodies & Sweatshirts",
-      "brand": "Nike SB",
-      "image": "https://cdn.shopify.com/s/files/1/0018/1832/9147/files/AURORA_FV7351-010_PHSFM001-2000.jpg?v=1730996007",
-      "images": [
-        "https://cdn.shopify.com/s/files/1/0018/1832/9147/files/AURORA_FV7351-010_PHSFM001-2000.jpg?v=1730996007",
-        "https://cdn.shopify.com/s/files/1/0018/1832/9147/files/AURORA_FV7351-010_PHSBM001-2000.jpg?v=1730996007"
-      ],
-      "technical_offers": [
-        {
-          "variant_id": 41783316283510,
-          "price": 64.0,
-          "compare": 80.0,
-          "available": true,
-          "specs": {
-            "apparel_type": [
-              "Hoodies"
-            ],
-            "apparel_size": [
-              "XL"
-            ]
-          }
-        }
-      ],
-      "technical_specs": {
-        "apparel_type": [
-          "Hoodies"
-        ],
-        "apparel_size": [
-          "XL"
-        ]
-      }
-    },
-    {
       "name": "Nike SB Fleece Pullover Skate Crew Neck - Black/White",
       "url": "https://exodusrideshop.com/products/nike-sb-fleece-pullover-skate-crew-neck-black-white",
       "price_new": "45.00",
@@ -16730,32 +16701,82 @@
       }
     },
     {
-      "name": "Baker Activate Beanie - Black",
-      "url": "https://exodusrideshop.com/products/baker-activate-beanie-black",
-      "price_new": "22.00",
-      "price_old": "29.95",
+      "name": "Welcome x Regular Show Mordecai Boxy Tee - Black",
+      "url": "https://exodusrideshop.com/products/welcome-x-regular-show-mordecai-boxy-tee-black",
+      "price_new": "25.00",
+      "price_old": "45.00",
       "availability": "Check store",
       "part": "Apparel",
       "store": "Exodus",
-      "product_type": "Beanies",
-      "brand": "Baker",
-      "image": "https://cdn.shopify.com/s/files/1/0018/1832/9147/files/000307330955717B_L.jpg?v=1775848963",
+      "product_type": "T-Shirts",
+      "brand": "Welcome",
+      "image": "https://cdn.shopify.com/s/files/1/0018/1832/9147/files/RegShw-web8.jpg?v=1785253145",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0018/1832/9147/files/RegShw-web8.jpg?v=1785253145",
+        "https://cdn.shopify.com/s/files/1/0018/1832/9147/files/RegShw-web9_8dc748ae-71cd-49f2-aa4d-06dce530c19a.jpg?v=1785253149"
+      ],
       "technical_offers": [
         {
-          "variant_id": 43275675304054,
-          "price": 22.0,
-          "compare": 29.95,
+          "variant_id": 43919823634550,
+          "price": 25.0,
+          "compare": 45.0,
           "available": true,
           "specs": {
             "apparel_type": [
-              "Hats"
+              "Tees"
+            ],
+            "apparel_size": [
+              "L"
             ]
           }
         }
       ],
       "technical_specs": {
         "apparel_type": [
-          "Hats"
+          "Tees"
+        ],
+        "apparel_size": [
+          "L"
+        ]
+      }
+    },
+    {
+      "name": "Nike SB Fleece Pullover Skate Hoodie - Black/White",
+      "url": "https://exodusrideshop.com/products/nike-sb-fleece-pullover-skate-hoodie-black-white",
+      "price_new": "64.00",
+      "price_old": "80.00",
+      "availability": "Check store",
+      "part": "Apparel",
+      "store": "Exodus",
+      "product_type": "Hoodies & Sweatshirts",
+      "brand": "Nike SB",
+      "image": "https://cdn.shopify.com/s/files/1/0018/1832/9147/files/AURORA_FV7351-010_PHSFM001-2000.jpg?v=1730996007",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0018/1832/9147/files/AURORA_FV7351-010_PHSFM001-2000.jpg?v=1730996007",
+        "https://cdn.shopify.com/s/files/1/0018/1832/9147/files/AURORA_FV7351-010_PHSBM001-2000.jpg?v=1730996007"
+      ],
+      "technical_offers": [
+        {
+          "variant_id": 41783316283510,
+          "price": 64.0,
+          "compare": 80.0,
+          "available": true,
+          "specs": {
+            "apparel_type": [
+              "Hoodies"
+            ],
+            "apparel_size": [
+              "XL"
+            ]
+          }
+        }
+      ],
+      "technical_specs": {
+        "apparel_type": [
+          "Hoodies"
+        ],
+        "apparel_size": [
+          "XL"
         ]
       }
     }
@@ -20174,152 +20195,6 @@
         ],
         "apparel_size": [
           "XS"
-        ]
-      }
-    },
-    {
-      "name": "Kinetic x Dickies Embroidered Fleece Vest (Brown)",
-      "url": "https://kineticskateboarding.com/products/kinetic-x-dickies-fleece-vest-brown",
-      "price_new": "60.00",
-      "price_old": "90.00",
-      "availability": "Check store",
-      "part": "Apparel",
-      "store": "Kinetic",
-      "product_type": "Vest",
-      "image": "https://cdn.shopify.com/s/files/1/0267/3063/files/Kinetic_x_Dickies_Embroidered_Fleece_Vest_Brown.png?v=1769440873",
-      "images": [
-        "https://cdn.shopify.com/s/files/1/0267/3063/files/Kinetic_x_Dickies_Embroidered_Fleece_Vest_Brown.png?v=1769440873",
-        "https://cdn.shopify.com/s/files/1/0267/3063/files/Kinetic_x_Dickies_Embroidered_Fleece_Vest_Brown_2.jpg?v=1769440873",
-        "https://cdn.shopify.com/s/files/1/0267/3063/files/Kinetic_x_Dickies_Embroidered_Fleece_Vest_Brown_3.jpg?v=1769440873",
-        "https://cdn.shopify.com/s/files/1/0267/3063/files/Kinetic_x_Dickies_Embroidered_Fleece_Vest_Brown_4.jpg?v=1769440873"
-      ],
-      "technical_offers": [
-        {
-          "variant_id": 40862782783590,
-          "price": 60.0,
-          "compare": 90.0,
-          "available": true,
-          "specs": {
-            "apparel_type": [
-              "Vests"
-            ],
-            "apparel_gender": [
-              "Men's"
-            ],
-            "gender": [
-              "Men"
-            ],
-            "apparel_size": [
-              "M"
-            ]
-          }
-        }
-      ],
-      "technical_specs": {
-        "apparel_type": [
-          "Vests"
-        ],
-        "apparel_gender": [
-          "Men's"
-        ],
-        "gender": [
-          "Men"
-        ],
-        "apparel_size": [
-          "M"
-        ]
-      }
-    },
-    {
-      "name": "POETS CEE-LO SCREENED T-SHIRT (Navy)",
-      "url": "https://kineticskateboarding.com/products/poets-cee-lo-screened-t-shirt-navy",
-      "price_new": "21.00",
-      "price_old": "40.00",
-      "availability": "Check store",
-      "part": "Apparel",
-      "store": "Kinetic",
-      "product_type": "Apparel",
-      "brand": "Poets",
-      "image": "https://cdn.shopify.com/s/files/1/0267/3063/files/POETS_CEE-LO_SCREENED_T-SHIRT_Navy.webp?v=1772127845",
-      "images": [
-        "https://cdn.shopify.com/s/files/1/0267/3063/files/POETS_CEE-LO_SCREENED_T-SHIRT_Navy.webp?v=1772127845",
-        "https://cdn.shopify.com/s/files/1/0267/3063/files/CEE-LO_ART_Shopify_NAVY_copy.webp?v=1772127889"
-      ],
-      "technical_offers": [
-        {
-          "variant_id": 44830229332070,
-          "price": 21.0,
-          "compare": 40.0,
-          "available": true,
-          "specs": {
-            "apparel_type": [
-              "Tees"
-            ],
-            "apparel_size": [
-              "M"
-            ]
-          }
-        }
-      ],
-      "technical_specs": {
-        "apparel_type": [
-          "Tees"
-        ],
-        "apparel_size": [
-          "M"
-        ]
-      }
-    },
-    {
-      "name": "Converse Cons Pullover Hoodie (Smoke Realm Grey)",
-      "url": "https://kineticskateboarding.com/products/converse-cons-pullover-hoodie-smoke-realm-grey",
-      "price_new": "40.00",
-      "price_old": "75.00",
-      "availability": "Check store",
-      "part": "Apparel",
-      "store": "Kinetic",
-      "product_type": "Apparel",
-      "brand": "Converse CONS",
-      "image": "https://cdn.shopify.com/s/files/1/0267/3063/files/Converse-Cons-Pullover-Hoodie-_SmokeRealmGrey.jpg?v=1772638917",
-      "images": [
-        "https://cdn.shopify.com/s/files/1/0267/3063/files/Converse-Cons-Pullover-Hoodie-_SmokeRealmGrey.jpg?v=1772638917",
-        "https://cdn.shopify.com/s/files/1/0267/3063/files/sdgsdfg.jpg?v=1703250589",
-        "https://cdn.shopify.com/s/files/1/0267/3063/files/sdgsfg.jpg?v=1703250589"
-      ],
-      "technical_offers": [
-        {
-          "variant_id": 40472347246694,
-          "price": 40.0,
-          "compare": 75.0,
-          "available": true,
-          "specs": {
-            "apparel_type": [
-              "Hoodies"
-            ],
-            "apparel_gender": [
-              "Men's"
-            ],
-            "gender": [
-              "Men"
-            ],
-            "apparel_size": [
-              "S"
-            ]
-          }
-        }
-      ],
-      "technical_specs": {
-        "apparel_type": [
-          "Hoodies"
-        ],
-        "apparel_gender": [
-          "Men's"
-        ],
-        "gender": [
-          "Men"
-        ],
-        "apparel_size": [
-          "S"
         ]
       }
     }
@@ -33940,26 +33815,6 @@
           }
         },
         {
-          "variant_id": 48611175366813,
-          "price": 41.95,
-          "compare": 55.95,
-          "available": true,
-          "specs": {
-            "apparel_type": [
-              "Hoodies"
-            ],
-            "apparel_gender": [
-              "Youth"
-            ],
-            "gender": [
-              "Kids"
-            ],
-            "apparel_size": [
-              "M"
-            ]
-          }
-        },
-        {
           "variant_id": 48611175399581,
           "price": 41.95,
           "compare": 55.95,
@@ -35230,26 +35085,6 @@
               "M"
             ]
           }
-        },
-        {
-          "variant_id": 48610825470109,
-          "price": 51.95,
-          "compare": 69.95,
-          "available": true,
-          "specs": {
-            "apparel_type": [
-              "Hoodies"
-            ],
-            "apparel_gender": [
-              "Men's"
-            ],
-            "gender": [
-              "Men"
-            ],
-            "apparel_size": [
-              "L"
-            ]
-          }
         }
       ],
       "technical_specs": {
@@ -35263,7 +35098,6 @@
           "Men"
         ],
         "apparel_size": [
-          "L",
           "M"
         ]
       }
@@ -39559,26 +39393,6 @@
               "S"
             ]
           }
-        },
-        {
-          "variant_id": 47084820168861,
-          "price": 14.95,
-          "compare": 19.95,
-          "available": true,
-          "specs": {
-            "apparel_type": [
-              "Tees"
-            ],
-            "apparel_gender": [
-              "Men's"
-            ],
-            "gender": [
-              "Men"
-            ],
-            "apparel_size": [
-              "XXL"
-            ]
-          }
         }
       ],
       "technical_specs": {
@@ -39593,8 +39407,7 @@
         ],
         "apparel_size": [
           "M",
-          "S",
-          "XXL"
+          "S"
         ]
       }
     },
@@ -47362,26 +47175,6 @@
               "M"
             ]
           }
-        },
-        {
-          "variant_id": 47796017758365,
-          "price": 16.95,
-          "compare": 22.95,
-          "available": true,
-          "specs": {
-            "apparel_type": [
-              "Tees"
-            ],
-            "apparel_gender": [
-              "Youth"
-            ],
-            "gender": [
-              "Kids"
-            ],
-            "apparel_size": [
-              "M"
-            ]
-          }
         }
       ],
       "technical_specs": {
@@ -49773,26 +49566,6 @@
       ],
       "technical_offers": [
         {
-          "variant_id": 46654386208925,
-          "price": 50.95,
-          "compare": 67.95,
-          "available": true,
-          "specs": {
-            "apparel_type": [
-              "Hoodies"
-            ],
-            "apparel_gender": [
-              "Men's"
-            ],
-            "gender": [
-              "Men"
-            ],
-            "apparel_size": [
-              "S"
-            ]
-          }
-        },
-        {
           "variant_id": 46654386241693,
           "price": 50.95,
           "compare": 67.95,
@@ -51420,26 +51193,6 @@
           }
         },
         {
-          "variant_id": 47245149339805,
-          "price": 66.95,
-          "compare": 89.95,
-          "available": true,
-          "specs": {
-            "apparel_type": [
-              "Jackets"
-            ],
-            "apparel_gender": [
-              "Women's"
-            ],
-            "gender": [
-              "Women"
-            ],
-            "apparel_size": [
-              "M"
-            ]
-          }
-        },
-        {
           "variant_id": 47245149372573,
           "price": 66.95,
           "compare": 89.95,
@@ -51492,7 +51245,6 @@
         ],
         "apparel_size": [
           "L",
-          "M",
           "XL",
           "XS"
         ]
@@ -53541,26 +53293,6 @@
               "M"
             ]
           }
-        },
-        {
-          "variant_id": 47795940917405,
-          "price": 21.95,
-          "compare": 29.95,
-          "available": true,
-          "specs": {
-            "apparel_type": [
-              "Tees"
-            ],
-            "apparel_gender": [
-              "Men's"
-            ],
-            "gender": [
-              "Men"
-            ],
-            "apparel_size": [
-              "L"
-            ]
-          }
         }
       ],
       "technical_specs": {
@@ -53574,7 +53306,6 @@
           "Men"
         ],
         "apparel_size": [
-          "L",
           "M"
         ]
       }
