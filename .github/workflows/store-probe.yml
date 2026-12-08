@@ -29,6 +29,10 @@ on:
         description: Optional, "<store> <sport>" (e.g. "peterglenn ski") to run a store's reader and print what it would list; nothing is saved
         required: false
         type: string
+      catalog_scan:
+        description: Optional, one Shopify store URL; reads its whole catalog and counts markdowns by sport (nothing is saved)
+        required: false
+        type: string
 
 permissions:
   contents: read
@@ -55,8 +59,15 @@ jobs:
           SAMPLE: ${{ inputs.sample }}
           TILE: ${{ inputs.tile }}
           TRY_STORE: ${{ inputs.try_store }}
+          CATALOG_SCAN: ${{ inputs.catalog_scan }}
         run: |
           set -euo pipefail
+          if [ -n "$CATALOG_SCAN" ]; then
+            [[ "$CATALOG_SCAN" =~ ^https://[a-z0-9.-]+/?$ ]] || { echo "catalog_scan must be https://<host>"; exit 1; }
+            python -m audit.catalog_scan "$CATALOG_SCAN" --summary "$GITHUB_STEP_SUMMARY"
+            echo '[]' > probe.json
+            exit 0
+          fi
           if [ -n "$TRY_STORE" ]; then
             [[ "$TRY_STORE" =~ ^[a-z]+\ [a-z]+$ ]] || { echo "try_store must be '<store> <sport>'"; exit 1; }
             pip install -q -r requirements.txt
