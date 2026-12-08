@@ -56,7 +56,7 @@
         function restore(value){selected=clean(value);paint();}
         function applies(field,part){return !(field.categories||[]).length||field.categories.includes(part);}
         function narrowed(field,picked){return picked[field.key]&&!(field.main&&picked[field.key].includes('all'));}
-        function active(url,picked=selected){const item=(config.items||{})[url];return fields.filter(f=>narrowed(f,picked)&&(!item||applies(f,item.part)));}
+        function active(url,picked=selected,part){const item=(config.items||{})[url];const effectivePart=part!==undefined?part:item&&item.part;return fields.filter(f=>narrowed(f,picked)&&(effectivePart===undefined||applies(f,effectivePart)));}
         function inRange(offer,ranges){
             if(!ranges)return true;
             const pMin=ranges.priceMin,pMax=ranges.priceMax,dMin=ranges.discountMin,dMax=ranges.discountMax;
@@ -68,10 +68,10 @@
                 (dMin==null||(discount!=null&&discount>=dMin))&&
                 (dMax==null||(discount!=null&&discount<=dMax));
         }
-        function options(url,picked=selected,ranges){
+        function options(url,picked=selected,ranges,part){
             const item=(config.items||{})[url];
             if(!item||!item.offers||!item.offers.length)return [];
-            const act=active(url,picked);
+            const act=active(url,picked,part);
             const out=[];
             for(let i=0;i<item.offers.length;i++){
                 const offer=item.offers[i];
@@ -99,8 +99,9 @@
             encode(params,value){const result=clean(value);fields.forEach(f=>{if(result[f.key])params.set(f.param,result[f.key].join(','));});},
             allows(url,part,value,ranges){
                 const picked=value===undefined?selected:clean(value);
-                const applicable=fields.some(f=>narrowed(f,picked)&&applies(f,part===undefined?((config.items||{})[url]||{}).part:part));
-                return !applicable||options(url,picked,ranges).length>0;
+                const effectivePart=part===undefined?((config.items||{})[url]||{}).part:part;
+                const applicable=fields.some(f=>narrowed(f,picked)&&applies(f,effectivePart));
+                return !applicable||options(url,picked,ranges,effectivePart).length>0;
             },
             // Metadata for the existing active-filter/zero-result UI. Facet
             // labels and values remain owned by each sport's configuration.
@@ -178,7 +179,7 @@
                         if(!applies(f,row.part))continue;
                         const offers=offersFor(row.url);
                         if(!offers)continue;
-                        const itemPart=itemsMap[row.url].part;
+                        const itemPart=row.part||itemsMap[row.url].part;
                         let values=null;
                         for(let oi=0;oi<offers.length;oi++){
                             const offer=offers[oi];
@@ -215,10 +216,10 @@
                 }
                 return out;
             },
-            price(url,value,ranges){
+            price(url,value,ranges,part){
                 const picked=value===undefined?selected:clean(value);
-                if(!active(url,picked).length)return null;
-                const offers=options(url,picked,ranges).filter(o=>Number.isFinite(Number(o.price))&&Number(o.price)>0&&Number(o.compare)>Number(o.price));
+                if(!active(url,picked,part).length)return null;
+                const offers=options(url,picked,ranges,part).filter(o=>Number.isFinite(Number(o.price))&&Number(o.price)>0&&Number(o.compare)>Number(o.price));
                 if(!offers.length)return null;
                 const best=offers.reduce((a,b)=>Number(a.price)<=Number(b.price)?a:b);
                 return {price:Number(best.price),compare:Number(best.compare)};
@@ -226,7 +227,7 @@
             paintCompare(node,offer){
                 if(node.dataset.techCompareBase===undefined)node.dataset.techCompareBase=node.dataset.original||'';
                 node.dataset.original=offer&&Number.isFinite(offer.compare)?String(offer.compare):node.dataset.techCompareBase;
-                const was=node.querySelector('.avg-price');
+                const was=node.querySelector('.was-price, .avg-price');
                 if(!was||!/^Was\s/.test(was.dataset.techBaseText||was.textContent))return;
                 if(!was.dataset.techBaseText)was.dataset.techBaseText=was.textContent;
                 const symbol=was.dataset.techBaseText.includes('€')?'€':'$';

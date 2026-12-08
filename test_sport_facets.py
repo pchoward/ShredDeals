@@ -236,3 +236,93 @@ class ExpandedStoreRowTests(unittest.TestCase):
             root = Path(directory)
             publish(root)
             self.assertEqual((root/'index.html').read_bytes(), (SOURCE/'index.html').read_bytes())
+
+
+class WaveCFrontendFilterFixTests(unittest.TestCase):
+    def test_authoritative_part_blocks_mistyped_technical_entry_and_paint_compare_updates_was_price(self):
+        script = r"""
+const assert = require('node:assert/strict');
+const create = require('./previews/sport-filters.js');
+const config = {
+    fields: [
+        { key: 'length', label: 'Ski length', param: 'ski_length', values: ['170–179 cm'], categories: ['Skis'] },
+        { key: 'apparel_type', label: 'Apparel type', param: 'ski_atype', values: ['Shorts'], categories: ['Apparel'] },
+    ],
+    items: {
+        'https://example.test/good-ski': {
+            part: 'Skis',
+            offers: [
+                { price: 300, compare: 600, available: true, specs: { length: ['170–179 cm'] } },
+                { price: 250, compare: 550, available: true, specs: { length: ['160–169 cm'] } },
+            ],
+        },
+        // Mis-typed in technicalCatalog as Apparel while displayed row is Skis (Armada ARV 84 Short Skis case).
+        'https://example.test/short-ski': {
+            part: 'Apparel',
+            offers: [
+                { price: 220, compare: 400, available: true, specs: { apparel_type: ['Shorts'] } },
+            ],
+        },
+    },
+};
+const f = create(config);
+f.restore({ length: ['170–179 cm'] });
+assert.equal(f.allows('https://example.test/good-ski', 'Skis'), true);
+assert.equal(f.allows('https://example.test/short-ski', 'Skis'), false, 'mistyped technicalCatalog.part must not bypass Skis filter');
+assert.deepEqual(f.price('https://example.test/good-ski', undefined, undefined, 'Skis'), { price: 300, compare: 600 });
+assert.equal(f.price('https://example.test/short-ski', undefined, undefined, 'Skis'), null);
+
+// paintCompare must update and restore .was-price on cards (and still support legacy .avg-price).
+function makeNode(wasSelector) {
+    const wasEl = { textContent: 'Was $500.00', dataset: {} };
+    return {
+        wasEl,
+        dataset: { original: '500.00' },
+        querySelector(sel) {
+            return sel.includes(wasSelector) ? wasEl : null;
+        },
+    };
+}
+for (const sel of ['.was-price', '.avg-price']) {
+    const node = makeNode(sel);
+    f.paintCompare(node, { price: 300, compare: 600 });
+    assert.equal(node.dataset.original, '600');
+    assert.equal(node.wasEl.textContent, 'Was $600.00', sel + ' should update compare price');
+    f.paintCompare(node, null);
+    assert.equal(node.dataset.original, '500.00');
+    assert.equal(node.wasEl.textContent, 'Was $500.00', sel + ' should restore base compare price');
+}
+"""
+        result = subprocess.run(['node', '-e', script], cwd=Path(__file__).parent, capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_skate_helmets_match_protsizes_facet(self):
+        source = Path(__file__).with_name('page.js').read_text(encoding='utf-8')
+        self.assertIn('parts: ["Protection", "Helmets"]', source)
+        self.assertIn('function facetMatchesPart(', source)
+        snippet = (
+            source[source.index('const SPEC_FACETS = ['):source.index('const SPEC_OPEN =')]
+            + source[source.index('function specTokens('):source.index('function shoeOfferMap(')]
+            + source[source.index('function specAllowed('):source.index('function syncTypeSections(')]
+        )
+        script = r"""
+const assert = require('node:assert/strict');
+const vm = require('node:vm');
+const ctx = vm.createContext({});
+vm.runInContext(JSON.parse(process.argv[1]) + '; this._SPEC_FACETS = SPEC_FACETS; this._facetMatchesPart = facetMatchesPart; this._specAllowed = specAllowed;', ctx);
+const facet = ctx._SPEC_FACETS.find(f => f.stateKey === 'protSizes');
+assert.equal(ctx._facetMatchesPart(facet, 'Protection'), true);
+assert.equal(ctx._facetMatchesPart(facet, 'Helmets'), true);
+assert.equal(ctx._facetMatchesPart(facet, 'Decks'), false);
+const helmetXs = { dataset: { part: 'Helmets', protsize: 'xs,s' } };
+const helmetLg = { dataset: { part: 'Helmets', protsize: 'l' } };
+const helmetNone = { dataset: { part: 'Helmets', protsize: '' } };
+const deck = { dataset: { part: 'Decks', protsize: '' } };
+assert.equal(ctx._specAllowed(helmetXs, facet, ['xs']), true);
+assert.equal(ctx._specAllowed(helmetLg, facet, ['xs']), false);
+assert.equal(ctx._specAllowed(helmetNone, facet, ['xs']), false);
+assert.equal(ctx._specAllowed(deck, facet, ['xs']), true);
+"""
+        result = subprocess.run(['node', '-e', script, json.dumps(snippet)], cwd=Path(__file__).parent, capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+
