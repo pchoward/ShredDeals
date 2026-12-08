@@ -5,11 +5,12 @@ from sports.snowboard import specs
 
 BOARD = ("Snowboards",)
 GEAR = ("Snowboards", "Bindings", "Boots")
+WEARABLE = GEAR + ("Helmets", "Goggles", "Gloves", "Protection", "Backpacks", "Packs")
 
 FIELDS = (
     {"key": "board_size", "label": "Size (cm)", "param": "snow_size", "categories": BOARD},
     {"key": "board_width", "label": "Width", "param": "snow_width", "categories": BOARD, "order": list(specs.WIDTHS)},
-    {"key": "gender", "label": "Gender", "param": "snow_gender", "categories": GEAR, "order": list(specs.GENDERS)},
+    {"key": "gender", "label": "Gender", "param": "snow_gender", "categories": WEARABLE, "order": list(specs.GENDERS)},
     {"key": "ride_style", "label": "Ride style", "param": "snow_ride", "categories": GEAR,
      "order": list(specs.RIDE_STYLES)},
     {"key": "ability", "label": "Ability level", "param": "snow_ability", "categories": BOARD,

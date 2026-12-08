@@ -130,6 +130,10 @@ def details(item, product, kind_key):
     if item.get("part") == "Protection":
         shared.update(protection.fields(title, product.get("product_type") or "",
                                         shopify._plain(product.get("body_html") or ""), "bmx"))
+        from sports import apparel
+        who = apparel.gender(title, product.get("product_type") or "", product.get("tags"))
+        if who:
+            shared["apparel_gender"] = [who]
     def own(variant):
         found = dans.variant_fields(product, variant, item.get("part"))
         found.update(dans.kind_variant_fields(item.get("kind"), product, variant))

@@ -39,6 +39,56 @@ def definitions_for(sport):
     return fields if sport.is_default else distinct_labels(fields)  # Skate's sidebar is unchanged
 
 
+import re
+
+_GENDER_CANON = {
+    "men": "men", "mens": "men", "male": "men",
+    "women": "women", "womens": "women", "wmns": "women", "ladies": "women", "female": "women",
+    "kids": "kids", "kid": "kids", "youth": "kids", "junior": "kids", "jr": "kids",
+    "unisex": "unisex",
+}
+_GENDER_WORDS = {
+    ("ski", "gender"): {"men": "Men", "women": "Women", "kids": "Kids", "unisex": "Unisex"},
+    ("snowboard", "gender"): {"men": "Men's", "women": "Women's", "kids": "Kids'", "unisex": "Unisex"},
+    "apparel_gender": {"men": "Men's", "women": "Women's", "kids": "Youth", "unisex": "Unisex"},
+}
+
+
+def _canonical_gender(value, sport_id, key):
+    raw = _GENDER_CANON.get(re.sub(r"[^a-z]", "", str(value or "").lower()), "")
+    table = _GENDER_WORDS.get((sport_id, key)) or _GENDER_WORDS.get(key) or {}
+    return table.get(raw, str(value)) if value else ""
+
+
+def _apply_gender_specs(offers, item, applicable, sport):
+    gfield = next((f for f in applicable if f['key'] in ('gender', 'apparel_gender')), None)
+    if not gfield:
+        return offers
+    gkey = gfield['key']
+    from sports import apparel
+    inferred = None
+    inferred_checked = False
+    out = []
+    for offer in offers:
+        specs = offer.get('specs') or {}
+        existing = specs.get(gkey) or (specs.get('gender') if gkey == 'apparel_gender' else None)
+        if existing:
+            mapped = list(dict.fromkeys(
+                _canonical_gender(v, sport.id, gkey) for v in existing if v
+            ))
+            if mapped != specs.get(gkey):
+                offer = dict(offer, specs=dict(specs, **{gkey: mapped}))
+        else:
+            if not inferred_checked:
+                inferred_checked = True
+                who = apparel.gender(item.get('name'), item.get('product_type'))
+                inferred = _canonical_gender(who, sport.id, gkey) if who else None
+            if inferred:
+                offer = dict(offer, specs=dict(specs, **{gkey: [inferred]}))
+        out.append(offer)
+    return out
+
+
 def payload(data, sport):
     definitions = definitions_for(sport)
     values = {field['key']: set() for field in definitions}
@@ -76,6 +126,8 @@ def payload(data, sport):
             if not offers:
                 continue
             items[item['url']] = {'part': part, 'offers': offers}
+            offers = _apply_gender_specs(offers, item, applicable, sport)
+            items[item['url']]['offers'] = offers
             for field in applicable:
                 for offer in offers:
                     values[field['key']].update(str(v) for v in offer.get('specs', {}).get(field['key'], []))
