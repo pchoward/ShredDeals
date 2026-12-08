@@ -127,3 +127,25 @@ Every scrape commits the built pages: the repo is ~1.1 GB, and PRs conflict on g
   5. Landing and guide template (3)
   6. Beacon (7)
 
+---
+
+## Wave C: Comprehensive filter audit & revamp (owner, 2026-12-07)
+Full audit, sport × category maturity matrix, retailer coverage breakdown, specialist benchmark, root causes, and resolution log: **`docs/wave-c-filter-audit-report.md`**.
+
+Standing rules apply: filters stay fully visible (Tactics-inspired and expanded across all 5 sports), URL parameter names / `localStorage` keys / saved-view formats stay unchanged, and all new technical facets reuse `sports/*/facets.py` + `previews/sport-filters.js` (compatible with Track 4 external JSON and Performance Drift Monitor).
+
+- **Antigravity (`docs/antigravity-backlog.md`, C-A1–C-A4):**
+  - **C-A1 (P0):** Unify `section_owners()` in `page.py` so Snowboard stamps `data-for` (fixes `4,690 px` / 25-section `All products` sidebar).
+  - **C-A2 (P0):** Fix Skate `Helmets` empty `Size(0)`, `paintCompare` `.was-price` selector, and pass authoritative `row.dataset.part` into `SportSpecFilters`.
+  - **C-A3 (P1):** Optimize MTB/Ski filter click latency (`747–926 ms` → `<120 ms`) with identical production-scale before/after multi-filter benchmarks for Codex's Performance Drift Monitor.
+  - **C-A4 (P1):** Visual proposal first before any sidebar usability refinement; never hide useful filters.
+- **Claude (C-C1–C-C4, see `docs/wave-c-filter-audit-report.md` §7):**
+  - **C-C1 (P0):** Fix 11 A–Z facet ordering bugs (`sports/facets.py` + `sports/*/facets.py`), dead BMX `Seat Style` (`"Seating"` → `"Seats & Posts"`), Ski `Armada ARV 84 Short Skis` apparel misclassification & `"Women's"` duplicate chip, verbose Ski labels, and lowercase MTB `riding_type`.
+  - **C-C2 (P0):** Wire `sports/protection.py` into Snowboard (Helmets/Gloves/Protection currently `0/57`), expand Snowboard `gender`, and share Ski's 4 goggle facets onto Snowboard `Goggles`.
+  - **C-C3 (P1):** Ski/Snowboard/Skate retailer coverage chasms, `Poles:pole_length`, Gear West road-helmet bleed & `&reg;` unescaping, Skate brand pollution (`9in`, `1/8in`, `1/4in`, `10in`, `Skate`), Skate `Helmets` cert/MIPS, and dead `Bearings:abec`.
+  - **C-C4 (P1):** MTB `Cockpit` specs (`clamp_mm`, `post_diameter_mm`, `stem_length_mm`), `Tires:compound`, `Brakes:mount`/`pistons`, `Suspension:shock_size`, MTB `tubeless`/`tire_width`/`speed` gaps, BMX specs + `Freestyle`/`Race` discipline, and per-heading `ORDER` on MTB, BMX, and Snowboard.
+- **Codex (`docs/codex-backlog-2026-11-07.md`, C-X1–C-X2):**
+  - **C-X1 (P1):** Cross-sport filter invariant test suite (`test_filter_invariants.py`).
+  - **C-X2 (P1):** 5-sport Playwright multi-filter matrix (`ci/check_sport_filters.cjs`) + folding `C-A3`'s MTB/Ski multi-filter latency scenarios into Performance Drift Monitor (`ci/measure.cjs`).
+
+

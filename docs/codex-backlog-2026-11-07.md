@@ -839,3 +839,25 @@ Brand stays first, as it is today. Open/closed state and counts are unchanged.
 **Keep:** URL parameters, `localStorage` keys, the saved-view format and the catalog's load path. No new analytics or tracking: Cloudflare Web Analytics only, as now.
 
 **After merging:** the owner closes #332, verifies the site in Search Console and submits the sitemap, then applies to AvantLink. Affiliate links come later, from Claude, once approved: link rewriting for participating stores, `rel="sponsored"`, and a label near paid links.
+
+---
+
+## Wave C: Cross-sport filter regression & Performance Drift tasks (owner, 2026-12-07)
+Full audit and findings: `docs/wave-c-filter-audit-report.md`. Update its Section 8 **Resolution Log** as each PR lands. Coordinate with Claude (`C-C1`–`C-C4`) and Antigravity (`C-A1`–`C-A3`) on shared contracts.
+
+### C-X1 (P1). Cross-sport filter invariant test suite (`test_filter_invariants.py`)
+**Wanted:** Automated Python regression suite verifying built production/fixture pages across all 5 sports:
+1. Zero alphabetical ordering inversions on numeric, range, or size facets (`waist`, `length`, `radius`, `flex`, `last`, `din`, `brake`, `ability`, `boot_size`, `frame_size`, `driver`, `apparel_size`).
+2. Every category-scoped technical facet stamps `data-for` (no `All products` sidebar explosion on Snowboard or future sports).
+3. `catalogJson.part === technicalCatalog.part` for every URL present in both payloads.
+4. Zero duplicate normalized chips (e.g., Ski `"Women"` vs `"Women's"`).
+5. Zero unescaped HTML entities (e.g., `&reg;`) in rendered deal titles.
+6. Zero dimension-token brand pollution (e.g., `9in`, `1/8in`, `1/4in`, `10in`).
+
+Remember to add `test_filter_invariants.py` to `_config.yml` `exclude`.
+
+### C-X2 (P1). 5-sport browser filter matrix & Performance Drift Monitor scenarios
+**Wanted:**
+1. Add `ci/check_sport_filters.cjs` to the `filters` browser CI shard (`ci/browser_plan.cjs`), running one realistic multi-filter scenario per sport (Skate deck width+discount, BMX 21" frame + Seat Style, MTB 29" tubeless 2.4–2.6" tire, Ski 170–179 cm + waist, Snowboard wide + ride style) and verifying: displayed chip count === actual matched row count, multi-select OR, cross-facet AND, single-chip removal, Clear All, Cards/Table/Across-stores parity, deep-link reload, browser Back/Forward, Saved Views round-trip, and zero cross-sport param bleed.
+2. Incorporate Antigravity's `C-A3` production-scale multi-filter latency scenarios (MTB Tires & Ski Skis click + Clear All timings) into the Performance Drift Monitor (`ci/measure.cjs`) so future regressions above budget are caught automatically.
+

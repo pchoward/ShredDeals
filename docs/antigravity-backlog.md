@@ -115,3 +115,30 @@ The Worker endpoint is live in code (`POST /v1/promo-report`; migration 0003 nee
 
 **Tests:** a mocked `PUT /v1/preferences` gets the weekly rule; unchecking removes it; it works at 390 px.
 
+---
+
+## Wave C: Filter revamp (owner, 2026-12-07)
+Full audit and findings: `docs/wave-c-filter-audit-report.md`. Update its Section 8 **Resolution Log** as each PR lands.
+
+### C-A1 (P0). Snowboard `All products` `data-for` gating
+**Why:** `page.py` stamps `data-for` on Ski, BMX, and MTB technical sections (`ski_section_owners`, `bmx_section_owners`, `mtb_section_owners`) but omits Snowboard (`0/18`), dumping all 25 filter sections (`4,690 px` tall sidebar) onto Snowboard `All products` vs `651 px` on Ski/MTB.
+
+**Wanted:** Replace the 3 sport-specific helpers in `page.py` with one generic `sport_section_owners(sport, key)` driven from `sports.facets.definitions_for(sport)` and `sports.headings.headings(sport)` (keeping backwards-compatible aliases and BMX's intentional `kind` unmarked). Add regression tests covering Snowboard and all non-default sports.
+
+### C-A2 (P0). Frontend filter correctness bundle (Skate Helmets, `paintCompare`, `part` guard)
+**Why:** Three verified live UI filter defects:
+1. Skate `Helmets` opens an empty `Size(0)` section because `SPEC_FACETS` (`page.js:679`) hardcodes `part: "Protection"`, skipping `Helmets` rows.
+2. `SportSpecFilters.paintCompare` (`previews/sport-filters.js:229`) queries `.avg-price` instead of `.was-price`, so variant compare prices never update on cards.
+3. Passing `undefined` instead of `row.dataset.part` into `SportSpecFilters.allows()` lets a mis-typed `technicalCatalog.part` (like Ski's `Armada ARV 84 Short Skis 2025`) bypass every category filter and skew chip counts by +1.
+
+**Wanted:** Support multi-part `parts: ["Protection", "Helmets"]` in `SPEC_FACETS`, query `.was-price, .avg-price` in `paintCompare`, pass authoritative `row.dataset.part` into `SportSpecFilters.allows()` / `counts()`, refresh published `navigation/` assets, and add Python + JS regression tests.
+
+### C-A3 (P1). MTB & Ski filter responsiveness optimization
+**Why:** Single technical filter clicks take `747–926 ms` on MTB Tires (`6,703` rows) and `494–926 ms` on Ski (`5,490` rows); picking 3 MTB widths takes `2,698 ms`, and `Clear All` takes `536–1,137 ms`.
+
+**Wanted:** Partition/index rows by `part` in `page.js` and `previews/sport-filters.js`, eliminate off-category DOM reads/writes during `applyFilters()`, and capture reproducible before-and-after measurements on identical production-scale catalogs and multi-filter combinations (`MTB 29" + Tubeless + 2.4/2.5/2.6" + Clear All`, `Ski 170–179 cm + 85–94/95–104 mm + Clear All`). Keep scenarios reusable so Codex (`C-X2`) can incorporate them into the Performance Drift Monitor (`ci/measure.cjs`).
+
+### C-A4 (P1). Sidebar usability polish (visual proposal first)
+**Rule:** Present visual proposals to the owner **before** implementing code. Comprehensive, visible filters (Tactics-inspired and expanded) are a core ShredDeals differentiator — do **not** hide useful filtering capabilities merely to reduce sidebar height.
+
+
