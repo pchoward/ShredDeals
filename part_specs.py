@@ -27,7 +27,8 @@ SHAPE_LABELS = {"conical": "Conical", "radial": "Radial", "sidecut": "Sidecut"}
 
 # Independent / Thunder hanger sizes printed as whole millimeters.
 MM_SIZES = frozenset(
-    {"109", "129", "136", "139", "144", "145", "147", "148", "149", "151", "159", "169", "215"}
+    {"109", "129", "136", "139", "143", "144", "145", "146", "147", "148", "149", "151", "155", "159", "161", "166",
+     "169", "215"}
 )
 # Ace size codes. They are not millimeter hangers. 60 is an Ace code and is
 # not in the millimeter list. Accepted only when the name also says Ace.
@@ -49,8 +50,10 @@ _DURO_RE = re.compile(r"\b(\d{2,3})\s*([aAbBdD])\b")
 _DURO_TOKEN = re.compile(r"^\d{2,3}[abd]$")
 # "Classic" is a Spitfire model name, not a wheel shape.
 _SHAPE_RE = re.compile(r"\b(conical|radial|sidecut|side[\s\-]?cut)\b", re.IGNORECASE)
+# Stage 4 146/166, Thunder 143/161 and Lurpiv 155 (Wave C audit H7: "Independent
+# 166 Stage 4", "Lurpiv 3 155mm" had no size). "155mm" counts as 155.
 _MM_SIZE_RE = re.compile(
-    r"\b(109|129|136|139|144|145|147|148|149|151|159|169|215)\b"
+    r"\b(109|129|136|139|143|144|145|146|147|148|149|151|155|159|161|166|169|215)(?:\s*mm)?\b"
 )
 _ACE_NAME_RE = re.compile(r"\bace\b", re.IGNORECASE)
 _ACE_SIZE_RE = re.compile(r"\b(22|33|44|55|60|66|77)\b")
@@ -207,6 +210,29 @@ def bearing_specs(name):
     """ABEC rating digits from ``ABEC-7``, ``ABEC 7``, or ``ABEC7``."""
     match = _ABEC_RE.search(str(name or ""))
     return {"abec": match.group(1) if match else ""}
+
+
+# What skate bearings are sold as now; almost none print ABEC (Wave C audit
+# M3, 2026-12-07: the ABEC filter matched 0 of 25). In this order on the page.
+BEARING_TYPES = ("Ceramic", "Swiss", "Skate Rated", "Bronson G3", "Bronson G2", "ABEC rated")
+_BEARING_TYPE_RES = (
+    ("Ceramic", re.compile(r"\bceramics?\b", re.I)),
+    ("Swiss", re.compile(r"\bswiss\b", re.I)),
+    ("Skate Rated", re.compile(r"\b(?:skate|pro)\s*rated\b|\breds\b|\bgp-?[a-z]\b", re.I)),
+    ("Bronson G3", re.compile(r"\bG3\b")),
+    ("Bronson G2", re.compile(r"\bG2\b")),
+    ("ABEC rated", _ABEC_RE),
+)
+
+
+def bearing_types(name):
+    """Every type a bearing's name states: "Bones Ceramic Super Reds" is
+    Ceramic and Skate Rated. G2/G3 count only on Bronson's own bearings."""
+    text = str(name or "")
+    found = [label for label, pattern in _BEARING_TYPE_RES if pattern.search(text)]
+    if not re.search(r"\bbronson\b", text, re.I):
+        found = [label for label in found if not label.startswith("Bronson")]
+    return found
 
 
 def normalize_duro(value):

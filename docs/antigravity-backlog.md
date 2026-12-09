@@ -142,3 +142,15 @@ Full audit and findings: `docs/wave-c-filter-audit-report.md`. Update its Sectio
 **Rule:** Present visual proposals to the owner **before** implementing code. Comprehensive, visible filters (Tactics-inspired and expanded) are a core ShredDeals differentiator — do **not** hide useful filtering capabilities merely to reduce sidebar height.
 
 
+
+### C-A5 (P2). Skate: Bearing type filter, helmet Certification and MIPS
+**Why:** Skate's ABEC filter matches 0 of 25 bearings; today's bearings are sold as Skate Rated, Swiss, Ceramic or Bronson G2/G3 (audit M3). Skate Helmets also has no Certification or MIPS filters, unlike MTB, BMX and Ski (audit H3).
+
+**Data (Claude, Wave C C-C3 Skate PR):**
+- `part_specs.bearing_types(name)` returns every type a bearing's name states, in `part_specs.BEARING_TYPES` order: `Ceramic`, `Swiss`, `Skate Rated`, `Bronson G3`, `Bronson G2`, `ABEC rated`. "Bones Ceramic Super Reds" is Ceramic and Skate Rated. It covers 24 of the 25 stored bearings; the miss is a bearings-and-wax bundle.
+- `sports.protection.fields(name, sport="skate", default="Helmets")` gives `certification` and `rotational` for helmets, as on the other sports. Stored helmets today: 8 of 25 state a certification, 1 states MIPS. That's sparse, so this filter is lower value.
+
+**Wanted:**
+- **Bearing type:** add a Skate Bearings section from `bearing_types` (several values per listing, like deck shape). Keep the `abec` URL parameter and `abecs` state working: old `abec=7` links still select the ABEC-rated bearings that print 7. Hide the ABEC section while it has no listings, which `_gated` may already do.
+- **Helmets:** add Certification and MIPS sections on Skate Helmets, from the protection fields. Per the standing rule, use new URL parameters and leave existing ones unrenamed.
+- **Tests:** chip counts match the results at 1280 px and 390 px.
