@@ -1,337 +1,3 @@
-/* Phone-only presentation and transient-sheet history. The catalog still owns
- * every filter, count, URL parameter and saved-view value. */
-(function(root,factory){
-    const api=factory();
-    if(typeof module==='object'&&module.exports)module.exports=api;
-    else root.ShredPhoneFilters=api;
-})(typeof window==='undefined'?globalThis:window,function(){
-    'use strict';
-    function topBrands(rows, limit=8){
-        return rows.filter(row=>row.count>0).sort((a,b)=>b.count-a.count||a.order-b.order).slice(0,limit).map(row=>row.key);
-    }
-    function mount(win, hooks){
-        const doc=win.document, drawer=doc.getElementById('filterDrawer');
-        if(!drawer)return null;
-        const media=win.matchMedia('(max-width: 640px)');
-        const head=drawer.querySelector('.drawer-head'), close=doc.getElementById('filtersClose');
-        const clear=doc.getElementById('clearAll'), clearHome=clear.parentNode;
-        const show=drawer.querySelector('.show-results'), filters=doc.getElementById('filtersOpen');
-        const filterHome={parent:filters.parentNode,next:filters.nextSibling};
-        const group=doc.getElementById('groupToggle');
-        const groupHome={parent:group.parentNode,next:group.nextSibling,label:group.getAttribute('aria-label')};
-        const dealStatus=doc.getElementById('changeLine');
-        const dealStatusHome=dealStatus.parentNode;
-        const dealStatusNext=dealStatus.nextSibling;
-        const dealStatusSection=doc.createElement('fieldset');
-        dealStatusSection.className='phone-deal-status';
-        const dealStatusLabel=doc.createElement('legend');
-        dealStatusLabel.textContent='Deal status';
-        dealStatusSection.append(dealStatusLabel);
-        const body=doc.createElement('div');body.className='phone-filter-body';
-        [...drawer.children].filter(node=>node!==head&&node!==show).forEach(node=>body.appendChild(node));
-        const footer=doc.createElement('div');footer.className='phone-filter-footer';
-        const hint=doc.createElement('p');hint.id='phoneFilterHint';hint.hidden=true;
-        hint.textContent='No deals match. Clear a filter or use Clear all.';hint.setAttribute('role','status');
-        show.setAttribute('aria-describedby',hint.id);footer.append(hint,show);drawer.append(body,footer);
-        const brands=doc.getElementById('brandList'), search=doc.getElementById('brandSearch');
-        const originalBrands=[...brands.querySelectorAll('.facet-value')];
-        const more=doc.createElement('button');more.type='button';more.className='phone-brands-more';more.hidden=true;
-        more.setAttribute('aria-controls','brandList');more.setAttribute('aria-expanded','false');brands.after(more);
-        let expanded=false, opened=false, closing=false, savedY=0, originalPosition='', originalTop='', originalWidth='';
-        let sectionState=[], inertState=[], titleState=new Map();
-        let openedQuery='';
-        let host=null;
-        try{if(win.parent!==win&&win.parent.location.origin===win.location.origin)host=win.parent.shredApp;}catch(_){}
-        function activeSection(section){
-            return [...section.querySelectorAll('[aria-pressed="true"]')].some(node=>{
-                const value=node.dataset.value??node.dataset.brand??node.dataset.store??node.dataset.kind??node.dataset.interval;
-                return value!==''&&value!=='all';
-            })||[...section.querySelectorAll('input[type=number],select')].some(node=>node.value!==''&&node.value!=='all');
-        }
-        function inertBackground(on){
-            if(on){let node=drawer;
-                while(node.parentElement&&node.parentElement!==doc.documentElement){
-                    [...node.parentElement.children].filter(sibling=>sibling!==node&&sibling.tagName!=='SCRIPT').forEach(sibling=>{
-                        inertState.push([sibling,sibling.inert]);sibling.inert=true;
-                    });node=node.parentElement;
-                }
-            }else{inertState.forEach(([node,value])=>node.inert=value);inertState=[];}
-        }
-        function rankBrands(){
-            const phone=media.matches, query=(search.value||'').trim();
-            const rows=originalBrands.filter(n=>n.dataset.brand!=='all').map((node,order)=>({key:node.dataset.brand,count:Number(node.dataset.count)||0,order,node}));
-            const top=new Set(topBrands(rows));let hidden=0;
-            rows.forEach(({node,key,count})=>{
-                const active=node.getAttribute('aria-pressed')==='true';
-                const collapse=phone&&!expanded&&!query&&!top.has(key)&&!active&&count>0;
-                node.classList.toggle('phone-brand-hidden',collapse);
-                // Keep a selected brand visible even while its name is not the search.
-                if(phone&&active){node.classList.remove('is-search-hide');const note=brands.querySelector('.filter-empty');if(note){note.hidden=true;note.style.display='none';}}
-                if(collapse)hidden++;
-            });
-            const ordered=phone?[originalBrands.find(n=>n.dataset.brand==='all'),...rows.sort((a,b)=>b.count-a.count||a.order-b.order).map(r=>r.node)].filter(Boolean):originalBrands;
-            const focus=doc.activeElement;
-            ordered.forEach((node,index)=>{if(brands.querySelectorAll('.facet-value')[index]!==node)brands.insertBefore(node,brands.querySelectorAll('.facet-value')[index]||null);});
-            if(focus?.isConnected&&focus!==doc.activeElement&&brands.contains(focus))focus.focus({preventScroll:true});
-            more.hidden=!phone||!!query||(!hidden&&!expanded);
-            more.textContent=expanded?'Fewer brands −':'More brands ('+hidden+') +';
-            more.setAttribute('aria-expanded',String(expanded));
-        }
-        function sync(){
-            const phone=media.matches;
-            if(!phone&&opened&&!closing)requestClose(false);
-            if(phone){
-                if(group.parentNode!==body){
-                    body.prepend(group);
-                    group.setAttribute('aria-label',group.querySelector('.group-phone-label').textContent);
-                }
-                if(dealStatus.parentNode!==dealStatusSection){
-                    group.after(dealStatusSection);
-                    dealStatusSection.append(dealStatus);
-                }
-                if(clear.parentNode!==head)head.appendChild(clear);
-                close.textContent='←';
-                const tools=doc.querySelector('.tool-display');if(tools&&filters.parentNode!==tools)tools.appendChild(filters);
-                const count=hooks.count();show.textContent='Show '+count+' '+(count===1?'deal':'deals');
-                show.disabled=count===0;hint.hidden=count!==0;
-                doc.querySelectorAll('.deal-card .card-store-link').forEach(link=>{
-                    if(!titleState.has(link))titleState.set(link,link.getAttribute('title'));
-                    link.title=link.closest('.deal-card').dataset.name||link.textContent.trim();
-                });
-            }else{
-                if(group.parentNode!==groupHome.parent){
-                    groupHome.parent.insertBefore(group,groupHome.next);
-                    group.setAttribute('aria-label',groupHome.label);
-                }
-                if(dealStatus.parentNode!==dealStatusHome){
-                    dealStatusHome.insertBefore(dealStatus,dealStatusNext);
-                    dealStatusSection.remove();
-                }
-                if(clear.parentNode!==clearHome)clearHome.appendChild(clear);
-                close.textContent='×';more.hidden=true;show.disabled=false;show.textContent='Show results';hint.hidden=true;
-                if(!doc.documentElement.classList.contains('shred-embedded')&&filters.parentNode!==filterHome.parent)filterHome.parent.insertBefore(filters,filterHome.next?.parentNode===filterHome.parent?filterHome.next:null);
-                titleState.forEach((title,link)=>{if(title===null)link.removeAttribute('title');else link.setAttribute('title',title);});titleState.clear();
-            }
-            rankBrands();
-        }
-        function openVisual(){
-            if(opened||!media.matches)return;
-            opened=true;closing=false;savedY=win.scrollY;
-            originalPosition=doc.body.style.position;originalTop=doc.body.style.top;originalWidth=doc.body.style.width;
-            doc.body.style.position='fixed';doc.body.style.top=-savedY+'px';doc.body.style.width='100%';
-            doc.body.classList.add('filters-open','phone-filters-open');drawer.classList.add('is-open');
-            drawer.setAttribute('role','dialog');drawer.setAttribute('aria-modal','true');drawer.setAttribute('aria-label','Filters');
-            sectionState=[...drawer.querySelectorAll('.filter-section')].map(node=>[node,node.classList.contains('is-open')]);
-            const visible=sectionState.filter(([node])=>!node.hidden&&!node.classList.contains('is-type-hidden')&&node.style.display!=='none'&&node.getClientRects().length);
-            sectionState.forEach(([node])=>hooks.section(node,visible.slice(0,2).some(([n])=>n===node)||activeSection(node)));
-            inertBackground(true);sync();close.focus({preventScroll:true});
-        }
-        function closeVisual(scroll){
-            if(!opened)return;
-            opened=false;closing=false;drawer.classList.remove('is-open');doc.body.classList.remove('filters-open','phone-filters-open');
-            drawer.removeAttribute('role');drawer.removeAttribute('aria-modal');drawer.removeAttribute('aria-label');
-            inertBackground(false);sectionState.forEach(([node,value])=>hooks.section(node,value));sectionState=[];
-            doc.body.style.position=originalPosition;doc.body.style.top=originalTop;doc.body.style.width=originalWidth;
-            win.requestAnimationFrame(()=>{win.scrollTo(0,savedY);if(scroll)hooks.results();else filters.focus({preventScroll:true});});
-        }
-        function open(){
-            if(opened)return;
-            openedQuery=hooks.query();
-            if(host?.openPhoneFilters)host.openPhoneFilters();
-            else win.history.pushState({...win.history.state,phoneFilters:1},'',win.location.href);
-            openVisual();
-        }
-        function requestClose(scroll=false){
-            if(!opened||closing)return;closing=true;
-            if(host?.closePhoneFilters)host.closePhoneFilters(scroll);
-            else if(hooks.query()!==openedQuery){
-                // The live picks become one ordinary browse entry. Consuming
-                // the overlay with Back here would overwrite the pre-sheet view.
-                win.history.replaceState({view:hooks.query()},'',win.location.href);
-                closeVisual(scroll);
-            }else {pendingScroll=scroll;win.history.back();}
-        }
-        let pendingScroll=false;
-        function pop(event){
-            if(host)return false; // The shell owns embedded history.
-            if(opened){const query=hooks.query();closeVisual(pendingScroll);pendingScroll=false;
-                const target=new URL(win.location.href);target.search=query;
-                const method=query===openedQuery?'replaceState':'pushState';
-                win.history[method]({view:query},'',target);return true;}
-            if(event?.state?.phoneFilters&&media.matches){hooks.restore();openVisual();return true;}
-            return false;
-        }
-        more.addEventListener('click',()=>{expanded=!expanded;rankBrands();});
-        search.addEventListener('input',()=>win.queueMicrotask(sync));
-        doc.addEventListener('keydown',event=>{
-            if(!opened)return;
-            if(event.key==='Escape'){event.preventDefault();event.stopImmediatePropagation();requestClose();}
-            if(event.key==='Tab'){
-                const stops=[...drawer.querySelectorAll('button,input,select,[tabindex="0"]')].filter(n=>!n.disabled&&n.getClientRects().length);
-                if(event.shiftKey&&doc.activeElement===stops[0]){event.preventDefault();stops[stops.length-1]?.focus();}
-                else if(!event.shiftKey&&doc.activeElement===stops[stops.length-1]){event.preventDefault();stops[0]?.focus();}
-            }
-        },true);
-        win.addEventListener('phonefiltersclose',event=>closeVisual(!!event.detail?.scroll));
-        win.addEventListener('phonefiltersopen',openVisual);
-        media.addEventListener('change',sync);
-        const count=doc.getElementById('statusCounts');if(count)new MutationObserver(sync).observe(count,{childList:true,subtree:true,characterData:true});
-        sync();
-        return {open,close:requestClose,pop,isOpen:()=>opened,isPhone:()=>media.matches,sync};
-    }
-    return {topBrands,mount};
-});
-
-/* Ephemeral, shopper-triggered results. This module never touches catalog data,
- * URL state, saved views or browser storage. */
-(function(root, factory) {
-    const api = factory();
-    if (typeof module === 'object' && module.exports) module.exports = api;
-    else root.ShredCatalogSearch = api;
-})(typeof window === 'undefined' ? globalThis : window, function() {
-    'use strict';
-    const MAX_AGE = 600000;
-    function safeURL(value) {
-        if (typeof value !== 'string') return '';
-        try { const u = new URL(value); return u.protocol === 'https:' && !u.username && !u.password ? value : ''; }
-        catch (_) { return ''; }
-    }
-    function formatMoney(money) {
-        if (!money || !Number.isSafeInteger(money.amount) || money.amount < 0 || !/^[A-Z]{3}$/.test(money.currency)) return '';
-        try {
-            const fmt = new Intl.NumberFormat('en-US', {style:'currency',currency:money.currency});
-            return fmt.format(money.amount / 10 ** fmt.resolvedOptions().maximumFractionDigits);
-        } catch (_) { return ''; }
-    }
-    function mount(win, hooks) {
-        const doc = win.document;
-        let config;
-        try { config = JSON.parse(doc.getElementById('liveCatalogSettings')?.textContent || '{}'); } catch (_) { return null; }
-        if (config.enabled !== true || !config.apiBase) return null;
-        let endpoint;
-        try {
-            const base = new URL(config.apiBase);
-            if (base.protocol !== 'https:' && !(base.protocol === 'http:' && ['localhost','127.0.0.1'].includes(base.hostname))) return null;
-            endpoint = new URL('/v1/catalog-search', base);
-        } catch (_) { return null; }
-        const section = doc.getElementById('liveCatalogDeals'), grid = doc.getElementById('liveCatalogGrid');
-        const input = doc.getElementById('searchInput');
-        if (!section || !grid || !input) return null;
-        let timer = 0, expiryTimer = 0, controller = null, generation = 0, activeQuery = '', expires = 0;
-        const query = () => input.value.trim().replace(/\s+/g,' ');
-        function clear() {
-            clearTimeout(timer); clearTimeout(expiryTimer); controller?.abort(); controller = null;
-            generation++; activeQuery = ''; expires = 0; section.hidden = true; grid.replaceChildren();
-        }
-        function sync() {
-            // Restored bookmarks, saved views, Clear all and view switches may
-            // change the query without input. They may hide results, never fetch.
-            if (activeQuery && (query() !== activeQuery || !hooks.allowed() || Date.now() >= expires)) clear();
-        }
-        function card(item) {
-            const url = safeURL(item?.url), now = formatMoney(item?.price), list = formatMoney(item?.list_price);
-            if (!url || !now || !list || item.price.currency !== item.list_price.currency ||
-                item.list_price.amount <= item.price.amount || item.price.amount > item.list_price.amount * .95 || !item.title) return null;
-            const node = doc.createElement('article'); node.className = 'catalog-live-card';
-            const link = doc.createElement('a'); link.href = url; link.rel = 'noopener'; link.className = 'catalog-live-link';
-            const image = safeURL(item.image);
-            if (image) { const img = doc.createElement('img'); img.src = image; img.alt = ''; img.loading = 'lazy'; link.appendChild(img); }
-            const title = doc.createElement('span'); title.className = 'catalog-live-title'; title.textContent = item.title; link.appendChild(title); node.appendChild(link);
-            const shop = doc.createElement('p'); shop.className = 'catalog-live-shop'; shop.textContent = item.seller?.name || new URL(url).hostname;
-            const domain = item.seller?.domain;
-            if (domain && domain !== item.seller?.name) { const small = doc.createElement('small'); small.textContent = domain; shop.appendChild(small); }
-            node.appendChild(shop);
-            const price = doc.createElement('p'); price.className = 'catalog-live-price';
-            const strong = doc.createElement('strong'); strong.textContent = now;
-            const was = doc.createElement('s'); was.textContent = list;
-            const discount = doc.createElement('span'); discount.textContent = Math.floor((item.list_price.amount-item.price.amount)*100/item.list_price.amount)+'% off';
-            price.append(strong, was, discount); node.appendChild(price); return node;
-        }
-        input.addEventListener('input', () => {
-            clear(); const text = query();
-            if (text.length < 3 || text.length > 200 || !hooks.allowed()) return;
-            const current = generation;
-            timer = win.setTimeout(async () => {
-                if (current !== generation || query() !== text || !hooks.allowed()) return;
-                const request = new URL(endpoint); request.searchParams.set('q', text); request.searchParams.set('sport', hooks.sport());
-                controller = new AbortController(); const ownController = controller;
-                const timeout = win.setTimeout(() => ownController.abort(), 10000);
-                const startedAt = Date.now();
-                try {
-                    const response = await win.fetch(request.href, {signal:ownController.signal,credentials:'omit',cache:'no-store'});
-                    if (!response.ok) throw new Error('unavailable');
-                    const data = await response.json();
-                    if (current !== generation || query() !== text || !hooks.allowed()) return;
-                    // Remaining server TTL, reduced by round-trip time, avoids extending
-                    // cached prices on phones whose clock differs from the server.
-                    const remaining = Number(data.max_age_ms);
-                    const until = Date.now() + Math.min(MAX_AGE, Number.isFinite(remaining) ? remaining : 0) - (Date.now()-startedAt);
-                    if (until <= Date.now()) return;
-                    const nodes = (Array.isArray(data.items) ? data.items.slice(0,12) : []).map(card).filter(Boolean);
-                    if (!nodes.length) return;
-                    grid.replaceChildren(...nodes); section.hidden = false; activeQuery = text; expires = until;
-                    expiryTimer = win.setTimeout(clear, Math.max(0, until-Date.now()));
-                } catch (_) { if (current === generation) clear(); }
-                finally { clearTimeout(timeout); }
-            }, 400);
-        });
-        doc.addEventListener('visibilitychange', sync);
-        win.addEventListener('pagehide', clear);
-        win.addEventListener('pageshow', sync);
-        return {sync, clear};
-    }
-    return {mount, formatMoney};
-});
-
-/* Report settled misses without adding UI, cookies, or persistent state. */
-(function (root, mount) {
-    if (typeof module === "object" && module.exports) module.exports = mount;
-    else root.mountSearchMisses = mount;
-})(typeof window === "undefined" ? globalThis : window, function (win, input, options) {
-    const { apiBase, sport, isMiss } = options;
-    if (!apiBase || !input) return;
-    // The shell keeps this set when navigating between its catalog frames.
-    let visit = win;
-    try {
-        if (win.parent.location.origin === win.location.origin) visit = win.parent;
-    } catch (_) { /* A standalone or cross-origin catalog has its own visit. */ }
-    const sent = visit.shredSearchMisses ||= new Set();
-    let edited = false;
-    let timer;
-    let generation = 0;
-    function schedule(delay) {
-        win.clearTimeout(timer);
-        const current = ++generation;
-        const query = input.value.trim();
-        const key = query.toLowerCase().replace(/\s+/g, " ");
-        if (!edited || query.length < 2 || sent.has(key)) return;
-        timer = win.setTimeout(async () => {
-            if (input.value.trim() !== query || sent.has(key)) return;
-            let miss;
-            try { miss = await isMiss(query); } catch (_) { return; }
-            if (!miss || current !== generation || input.value.trim() !== query || sent.has(key)) return;
-            sent.add(key);
-            win.fetch(apiBase.replace(/\/+$/, "") + "/v1/search-miss", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ sport, query }),
-                keepalive: true,
-                credentials: "omit"
-            }).catch(() => {});
-        }, delay);
-    }
-    input.addEventListener("input", event => {
-        edited = true;
-        if (event.isComposing) win.clearTimeout(timer);
-        else schedule(1500);
-    });
-    input.addEventListener("compositionend", () => schedule(1500));
-    input.addEventListener("keydown", event => {
-        if (event.key === "Enter" && !event.isComposing) schedule(0);
-    });
-    win.addEventListener("pagehide", () => { generation++; win.clearTimeout(timer); });
-});
-
 // The sort a fresh visit opens on, and the one a link without ?sort= means.
 // Keep in step with query_state.DEFAULT_SORT.
 const DEFAULT_SORT = "discount";
@@ -544,6 +210,12 @@ function indexDeals() {
     cardById = new Map();
     document.querySelectorAll("#cardGrid .deal-card").forEach(card => {
         cardById.set(card.dataset.id, card);
+        const item = cat && cat.items ? cat.items[card.dataset.id] : null;
+        if (item && Array.isArray(item.sw) && item.sw.length >= 2 && !card.querySelector(".card-swatches")) {
+            const sym = String(item.currency || "USD").toUpperCase() === "EUR" ? "€" : "$";
+            const media = card.querySelector(".media");
+            if (media) media.insertAdjacentHTML("afterend", cardSwatchesHtml(item, sym));
+        }
     });
     const pool = cardPoolNode();
     if (pool?.tagName === "SCRIPT") {
@@ -5322,12 +4994,14 @@ function buildDealCard(id, item, row) {
             cmpHtml = '<div class="card-compare"><button type="button" class="card-cmp' + (isLow ? " is-lowest" : "") +
                 '" aria-label="Compare prices across ' + cmpN + ' stores">' + escHtml(cmpLabel) + "</button></div>";
         }
+        const swatchesHtml = cardSwatchesHtml(item, sym);
         card.className = "deal-card" + (item.listed ? " on-list" : "") + (item.soldout ? " sold-out" : "");
         card.innerHTML = storeLink +
             '<button type="button" class="star" aria-pressed="false" aria-label="Watch this item">☆</button>' +
             '<button type="button" class="card-alert">Alert me</button>' +
             '<div class="media"><div class="card-photo">' + thumbMarkup(item.image, name, true) + "</div>" +
             '<span class="store-mark">' + escHtml(store) + "</span>" + quickBtn + "</div>" +
+            swatchesHtml +
             '<h3 class="product-name">' + escHtml(name) + "</h3>" +
             truckHtml +
             '<div class="card-pricing"><div class="card-trend">' +
@@ -5344,6 +5018,124 @@ function buildDealCard(id, item, row) {
         populateDealDataset(card.dataset, id, item);
     }
     return card;
+}
+
+function swatchThumbUrl(url) {
+    const text = String(url || "");
+    if (!text) return "";
+    const lower = text.toLowerCase();
+    if ((lower.indexOf("cdn.shopify.com") >= 0 || lower.indexOf("/cdn/shop/") >= 0) && lower.indexOf("width=") < 0) {
+        return text + (text.indexOf("?") >= 0 ? "&width=96" : "?width=96");
+    }
+    return text;
+}
+
+function initialSwatchIndex(item, sw, card) {
+    if (!Array.isArray(sw) || !sw.length) return 0;
+    if (card && card.dataset && card.dataset.swatchIndex != null && card.dataset.swatchIndex !== "") {
+        const saved = Number(card.dataset.swatchIndex);
+        if (Number.isInteger(saved) && saved >= 0 && saved < sw.length) return saved;
+    }
+    const img = String((item && item.image) || "");
+    if (img) {
+        const match = sw.findIndex(entry => entry && String(entry[1] || "") === img);
+        if (match >= 0) return match;
+    }
+    const price = Number(item && item.price);
+    if (Number.isFinite(price)) {
+        const match = sw.findIndex(entry => entry && Number.isFinite(Number(entry[2])) && Math.abs(Number(entry[2]) - price) < 0.005);
+        if (match >= 0) return match;
+    }
+    return 0;
+}
+
+function cardSwatchesHtml(item, sym) {
+    const sw = item && Array.isArray(item.sw) ? item.sw : null;
+    if (!sw || sw.length < 2) return "";
+    const active = initialSwatchIndex(item, sw, null);
+    let html = '<div class="card-swatches" role="group" aria-label="Sale colors">';
+    const shown = Math.min(4, sw.length);
+    for (let i = 0; i < shown; i++) {
+        const entry = sw[i];
+        if (!entry) continue;
+        const colorName = String(entry[0] || "");
+        const imgUrl = String(entry[1] || "");
+        const swPrice = Number(entry[2]);
+        const selected = i === active;
+        const label = colorName + ", " + sym + (Number.isFinite(swPrice) ? swPrice.toFixed(2) : "");
+        html += '<button type="button" class="card-swatch' + (selected ? " is-selected" : "") +
+            '" data-swatch="' + i + '" aria-pressed="' + (selected ? "true" : "false") +
+            '" aria-label="' + escHtml(label) + '" title="' + escHtml(colorName) + '">' +
+            '<img src="' + escHtml(swatchThumbUrl(imgUrl)) + '" alt="" loading="lazy" decoding="async"></button>';
+    }
+    const extra = sw.length - 4;
+    if (extra > 0) {
+        const moreLabel = extra === 1 ? "1 more color" : extra + " more colors";
+        html += '<button type="button" class="card-swatch-more" aria-label="' + escHtml(moreLabel) + '">+' + extra + "</button>";
+    }
+    html += "</div>";
+    return html;
+}
+
+function applyCardSwatch(card, item, idx) {
+    if (!card || !item || !Array.isArray(item.sw)) return null;
+    const entry = item.sw[idx];
+    if (!entry) return null;
+    const colorName = String(entry[0] || "");
+    const imgUrl = String(entry[1] || "");
+    const swPrice = Number(entry[2]);
+    const swWas = Number(entry[3]);
+    const sym = String(item.currency || "USD").toUpperCase() === "EUR" ? "€" : "$";
+    card.dataset.swatchIndex = String(idx);
+    if (imgUrl) {
+        const photo = card.querySelector(".card-photo");
+        if (photo) {
+            let img = photo.querySelector("img");
+            if (!img) {
+                img = document.createElement("img");
+                img.className = "thumb thumb-lg";
+                img.alt = item.name || "";
+                img.loading = "lazy";
+                img.decoding = "async";
+                photo.replaceChildren(img);
+            }
+            img.src = imgUrl;
+        }
+    }
+    if (Number.isFinite(swPrice)) {
+        const now = card.querySelector(".now-price");
+        if (now) now.textContent = "Now " + moneyFmt(swPrice, item.currency);
+    }
+    const wasEl = card.querySelector(".was-price");
+    const sepEl = card.querySelector(".price-sep");
+    if (wasEl) {
+        if (Number.isFinite(swWas) && swWas > 0) {
+            wasEl.textContent = "Was " + sym + swWas.toFixed(2);
+            wasEl.hidden = false;
+            if (sepEl) sepEl.hidden = false;
+        } else {
+            wasEl.textContent = "";
+            wasEl.hidden = true;
+            if (sepEl) sepEl.hidden = true;
+        }
+    }
+    const offEl = card.querySelector(".card-off");
+    if (offEl && Number.isFinite(swPrice) && Number.isFinite(swWas) && swWas > swPrice && swWas > 0) {
+        const pct = Math.round(100 * (1 - swPrice / swWas));
+        offEl.className = "discount card-off " + discountBand(pct) + " card-drop";
+        offEl.textContent = "↓ " + pct + "%";
+    }
+    const productHref = item.url || item.link || "";
+    if (productHref) {
+        const hit = card.querySelector("a.card-store-link");
+        if (hit) hit.href = productHref;
+    }
+    card.querySelectorAll(".card-swatch").forEach(btn => {
+        const on = Number(btn.dataset.swatch) === idx;
+        btn.classList.toggle("is-selected", on);
+        btn.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    return { color: colorName, image: imgUrl, price: swPrice, was: swWas, url: productHref };
 }
 
 function buildRowCells(row, item) {
@@ -6958,18 +6750,37 @@ function fillQuickView(card) {
         badge.textContent = badgeText;
         identity.appendChild(badge);
     }
+    const sw = Array.isArray(item.sw) && item.sw.length >= 2 ? item.sw : null;
+    let quickSwatchBox = null;
+    let quickSwatchName = null;
+    if (sw) {
+        quickSwatchBox = document.createElement("div");
+        quickSwatchBox.className = "quick-swatches";
+        const label = document.createElement("p");
+        label.className = "quick-swatch-label";
+        label.append("Color: ");
+        quickSwatchName = document.createElement("strong");
+        label.appendChild(quickSwatchName);
+        const rowEl = document.createElement("div");
+        rowEl.className = "quick-swatch-row";
+        rowEl.setAttribute("role", "group");
+        rowEl.setAttribute("aria-label", "Sale colors");
+        quickSwatchBox.append(label, rowEl);
+        identity.appendChild(quickSwatchBox);
+    }
     appendQuickSpecTable(identity, facts.specs);
     const actions = document.createElement("div");
     actions.className = "quick-actions";
+    let viewLink = null;
     if (facts.viewUrl) {
-        const link = document.createElement("a");
-        link.className = "quick-view-link";
-        link.href = facts.viewUrl;
-        link.target = "_blank";
-        link.rel = "noopener";
-        link.textContent = "View Deal";
-        link.setAttribute("aria-label", facts.viewLabel ? facts.viewLabel.replace(/^View at /, "View Deal at ") : "View Deal");
-        actions.appendChild(link);
+        viewLink = document.createElement("a");
+        viewLink.className = "quick-view-link";
+        viewLink.href = facts.viewUrl;
+        viewLink.target = "_blank";
+        viewLink.rel = "noopener";
+        viewLink.textContent = "View Deal";
+        viewLink.setAttribute("aria-label", facts.viewLabel ? facts.viewLabel.replace(/^View at /, "View Deal at ") : "View Deal");
+        actions.appendChild(viewLink);
     }
     const secondary = document.createElement("div");
     secondary.className = "quick-secondary";
@@ -6984,6 +6795,77 @@ function fillQuickView(card) {
     identity.appendChild(actions);
     product.appendChild(identity);
     body.appendChild(product);
+    if (sw && quickSwatchBox) {
+        const rowEl = quickSwatchBox.querySelector(".quick-swatch-row");
+        const initialIdx = initialSwatchIndex(item, sw, card);
+        const sym = facts.symbol || "$";
+        function selectQuickSwatch(idx, syncCard) {
+            const entry = sw[idx];
+            if (!entry) return;
+            const colorName = String(entry[0] || "");
+            const imgUrl = String(entry[1] || "");
+            const swPrice = Number(entry[2]);
+            const swWas = Number(entry[3]);
+            if (quickSwatchName) quickSwatchName.textContent = colorName;
+            if (Number.isFinite(swPrice)) amount.textContent = quickMoney(sym, swPrice);
+            const listWrap = identity.querySelector(".quick-list");
+            if (listWrap) {
+                const origVal = listWrap.querySelector(".is-original strong");
+                if (origVal && Number.isFinite(swWas) && swWas > 0) origVal.textContent = quickMoney(sym, swWas);
+                const discBadge = listWrap.querySelector(".quick-discount");
+                if (discBadge && Number.isFinite(swPrice) && Number.isFinite(swWas) && swWas > swPrice && swWas > 0) {
+                    discBadge.textContent = Math.round(100 * (1 - swPrice / swWas)) + "% off";
+                }
+            }
+            const qFrame = product.querySelector(".quick-image-frame");
+            const qImg = qFrame && qFrame.querySelector("img");
+            const qFallback = qFrame && qFrame.querySelector(".quick-image-missing");
+            if (imgUrl && qImg) {
+                qImg.hidden = false;
+                if (qFallback) qFallback.hidden = true;
+                clearQuickCrop(qImg, qFrame);
+                qImg.alt = (item.name || "Product photo") + (colorName ? " — " + colorName : "");
+                qImg.src = imgUrl;
+                scheduleQuickCrop(qImg, qFrame);
+            }
+            if (syncCard && viewLink && (item.url || item.link)) {
+                viewLink.href = item.url || item.link;
+            }
+            rowEl.querySelectorAll(".quick-swatch").forEach(btn => {
+                const on = Number(btn.dataset.swatch) === idx;
+                btn.classList.toggle("is-selected", on);
+                btn.setAttribute("aria-pressed", on ? "true" : "false");
+            });
+            if (syncCard) applyCardSwatch(card, item, idx);
+        }
+        sw.forEach((entry, idx) => {
+            if (!entry) return;
+            const colorName = String(entry[0] || "");
+            const imgUrl = String(entry[1] || "");
+            const swPrice = Number(entry[2]);
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "quick-swatch" + (idx === initialIdx ? " is-selected" : "");
+            btn.dataset.swatch = String(idx);
+            btn.setAttribute("aria-pressed", idx === initialIdx ? "true" : "false");
+            btn.setAttribute("aria-label", colorName + ", " + sym + (Number.isFinite(swPrice) ? swPrice.toFixed(2) : ""));
+            btn.title = colorName;
+            const thumb = document.createElement("img");
+            thumb.src = swatchThumbUrl(imgUrl);
+            thumb.alt = "";
+            thumb.loading = "lazy";
+            thumb.decoding = "async";
+            btn.appendChild(thumb);
+            btn.addEventListener("click", event => {
+                event.preventDefault();
+                event.stopPropagation();
+                selectQuickSwatch(idx, true);
+            });
+            rowEl.appendChild(btn);
+        });
+        const cardWasSwapped = card.dataset && card.dataset.swatchIndex != null && card.dataset.swatchIndex !== "";
+        selectQuickSwatch(initialIdx, cardWasSwapped);
+    }
     syncQuickStar(card);
     appendQuickMore(body, card, item, facts);
 }
@@ -7914,7 +7796,7 @@ function wireQuickView() {
     });
     document.addEventListener("click", event => {
         if (!isQuickOpen()) return;
-        if (event.target.closest("#quickView, .card-more, .card-quick, .card-cmp, .row-quick, .card-alert, .group-quick, .group-chart, .price-btn, #alertsRoot, #navAlerts")) return;
+        if (event.target.closest("#quickView, .card-more, .card-quick, .card-cmp, .card-swatch-more, .row-quick, .card-alert, .group-quick, .group-chart, .price-btn, #alertsRoot, #navAlerts")) return;
         closeQuickView();
     });
     document.addEventListener("keydown", trapQuickFocus);
@@ -7955,6 +7837,27 @@ function closeScoreFloats(dismiss) {
 
 function wireDealEvents() {
     document.addEventListener("click", event => {
+        const swatchBtn = event.target.closest(".card-swatch");
+        if (swatchBtn) {
+            event.preventDefault();
+            event.stopPropagation();
+            const card = swatchBtn.closest(".deal-card");
+            if (!card || !card.dataset || !card.dataset.id) return;
+            const item = (catalog().items || {})[card.dataset.id];
+            const idx = Number(swatchBtn.dataset.swatch);
+            if (item && Number.isInteger(idx)) applyCardSwatch(card, item, idx);
+            return;
+        }
+        const swatchMore = event.target.closest(".card-swatch-more");
+        if (swatchMore) {
+            event.preventDefault();
+            event.stopPropagation();
+            const card = swatchMore.closest(".deal-card");
+            if (!card) return;
+            quickTrigger = swatchMore;
+            openQuickView(card, true);
+            return;
+        }
         const spark = event.target.closest(".spark-hit");
         if (spark) {
             event.preventDefault();
@@ -11286,450 +11189,3 @@ if (typeof document !== "undefined") document.addEventListener("DOMContentLoaded
 
 
 
-
-/*
- * The search box: suggestions, chips for filters read from the query,
- * highlighted matches, keyboard use, recent searches, and help when nothing
- * matches. Inlined by page.py after page.js, whose state, filters and rows it
- * uses (typedSearch, ensureSearchIndex, applyFilters, rowMatches...).
- */
-(function () {
-    "use strict";
-    if (typeof SkateSearch === "undefined") return;
-
-    const RECENT_KEY = "salesscraper2.recentSearches";
-    const RECENT_MAX = 5;
-    const SUGGEST_MAX = 8;
-    let input = null;
-    let list = null;
-    let chips = null;
-    let options = [];
-    let active = -1;
-    let suggestionQuery = null;
-
-    // ---- Recent searches (this browser only; fine without storage) -------
-
-    function recent() {
-        try {
-            const saved = JSON.parse(localStorage.getItem(RECENT_KEY) || "[]");
-            return Array.isArray(saved) ? saved.filter(item => typeof item === "string").slice(0, RECENT_MAX) : [];
-        } catch (err) {
-            return [];
-        }
-    }
-
-    function remember(query) {
-        const text = String(query || "").trim();
-        if (text.length < 2) return;
-        try {
-            const next = [text].concat(recent().filter(item => item.toLowerCase() !== text.toLowerCase())).slice(0, RECENT_MAX);
-            localStorage.setItem(RECENT_KEY, JSON.stringify(next));
-        } catch (err) {
-            /* private mode: no recent searches */
-        }
-    }
-
-    // ---- Highlighting --------------------------------------------------
-
-    // ``text`` into ``node`` with the query's matches in <mark>. Text nodes
-    // only, never HTML from data.
-    function writeHighlighted(node, text, query) {
-        const ranges = query ? SkateSearch.highlightRanges(text, query) : [];
-        node.replaceChildren();
-        let at = 0;
-        ranges.forEach(([start, end]) => {
-            if (start > at) node.appendChild(document.createTextNode(text.slice(at, start)));
-            const mark = document.createElement("mark");
-            mark.className = "search-hit";
-            mark.textContent = text.slice(start, end);
-            node.appendChild(mark);
-            at = end;
-        });
-        if (at < text.length) node.appendChild(document.createTextNode(text.slice(at)));
-    }
-
-    function paintTitle(node) {
-        if (node.dataset.plain == null) node.dataset.plain = node.textContent;
-        const query = input ? input.value.trim() : "";
-        if (node.dataset.marked === query) return;
-        node.dataset.marked = query;
-        writeHighlighted(node, node.dataset.plain, query);
-    }
-
-    function highlightCards(root) {
-        (root || document).querySelectorAll("#cardGrid .deal-card .product-name").forEach(paintTitle);
-    }
-
-    // ---- Suggestions ---------------------------------------------------
-
-    function close() {
-        if (!list) return;
-        list.hidden = true;
-        list.replaceChildren();
-        options = [];
-        active = -1;
-        input.setAttribute("aria-expanded", "false");
-        input.removeAttribute("aria-activedescendant");
-    }
-
-    function setActive(index) {
-        const nodes = list.querySelectorAll(".search-option");
-        if (!nodes.length) return;
-        active = (index + nodes.length) % nodes.length;
-        nodes.forEach((node, i) => node.setAttribute("aria-selected", i === active ? "true" : "false"));
-        input.setAttribute("aria-activedescendant", nodes[active].id);
-        nodes[active].scrollIntoView({ block: "nearest" });
-    }
-
-    function headerInput() {
-        try { return window.shredBridgeInstalled ? window.parent.document.getElementById('shellSearch') : null; }
-        catch (_) { return null; }
-    }
-    function focusSearch() {
-        (headerInput() || input).focus();
-    }
-    function searchFocused() {
-        const header = headerInput();
-        return document.activeElement === input || (header && header.ownerDocument.activeElement === header);
-    }
-
-    function render() {
-        if (!input || !list) return;
-        const text = input.value;
-        suggestionQuery = text;
-        let entries;
-        if (!text.trim()) {
-            entries = recent().map(query => ({ group: "Recent searches", kind: "recent", label: query, value: query }));
-        } else {
-            entries = SkateSearch.suggest(ensureSearchIndex(), text, SUGGEST_MAX);
-        }
-        if (!entries.length || !searchFocused()) {
-            close();
-            return;
-        }
-        options = entries;
-        active = -1;
-        list.replaceChildren();
-        let group = null;
-        let groupNode = null;
-        entries.forEach((entry, index) => {
-            if (entry.group !== group) {
-                group = entry.group;
-                groupNode = document.createElement("div");
-                groupNode.setAttribute("role", "group");
-                const head = document.createElement("div");
-                head.className = "search-suggest-head";
-                head.id = "searchGroup" + index;
-                head.setAttribute("role", "presentation");
-                head.textContent = group;
-                groupNode.setAttribute("aria-labelledby", head.id);
-                groupNode.appendChild(head);
-                list.appendChild(groupNode);
-            }
-            const option = document.createElement("div");
-            option.className = "search-option search-option-" + entry.kind;
-            option.id = "searchOption" + index;
-            option.setAttribute("role", "option");
-            option.setAttribute("aria-selected", "false");
-            const label = document.createElement("span");
-            label.className = "search-option-label";
-            writeHighlighted(label, entry.label, entry.kind === "recent" ? "" : text);
-            option.appendChild(label);
-            if (entry.count) {
-                const count = document.createElement("span");
-                count.className = "search-option-count";
-                count.textContent = String(entry.count);
-                count.setAttribute("aria-label", entry.count + (entry.count === 1 ? " deal" : " deals"));
-                option.appendChild(count);
-            }
-            // mousedown, so the input keeps focus and blur does not close first.
-            option.addEventListener("mousedown", event => {
-                event.preventDefault();
-                choose(index);
-            });
-            groupNode.appendChild(option);
-        });
-        list.hidden = false;
-        input.setAttribute("aria-expanded", "true");
-    }
-
-    // The query without its free text: what the parser read stays.
-    function filtersOnly(text) {
-        return SkateSearch.parseQuery(text).tokens.map(token => token.raw).join(" ");
-    }
-
-    function run(text) {
-        input.value = text;
-        clearTimeout(filterTimer);
-        syncSearchSort();
-        applyFilters();
-    }
-
-    function choose(index) {
-        const entry = options[index];
-        if (!entry) return;
-        const text = input.value;
-        if (entry.kind === "brand") {
-            // A brand applies the sidebar's brand filter; its typed words go.
-            // A brand with nothing in this category opens the one it has
-            // (or all of them), instead of an empty page.
-            setSelect("brandSelect", entry.value);
-            const parts = {};
-            dealRows().forEach(row => {
-                if (brandSame(row.dataset.brand, entry.value)) parts[row.dataset.part || ""] = true;
-            });
-            const current = state.part || "all";
-            const found = Object.keys(parts).filter(Boolean);
-            if (current !== "all" && !parts[current] && found.length) filterByPart(found.length === 1 ? found[0] : "all");
-            run(filtersOnly(text));
-        } else if (entry.kind === "size") {
-            run(text.replace(/(\d{1,3}(?:\.\d{0,3})?)\s*$/, "") + entry.value);
-        } else if (entry.kind === "model") {
-            const words = text.trim().split(/\s+/);
-            words.pop();
-            run((words.join(" ") + " " + entry.value).trim());
-        } else {
-            run(entry.value);
-        }
-        remember(input.value);
-        close();
-        focusSearch();
-    }
-
-    function onKeydown(event) {
-        const open = !list.hidden;
-        if (event.key === "ArrowDown") {
-            event.preventDefault();
-            if (!open) render();
-            setActive(active + 1);
-        } else if (event.key === "ArrowUp") {
-            event.preventDefault();
-            if (!open) render();
-            setActive(active < 0 ? -1 : active - 1);
-        } else if (event.key === "Enter") {
-            if (open && active >= 0) {
-                event.preventDefault();
-                choose(active);
-                return;
-            }
-            close();
-            remember(input.value);
-            clearTimeout(filterTimer);
-            applyFilters();
-        } else if (event.key === "Escape") {
-            if (open) {
-                event.preventDefault();
-                event.stopPropagation();
-                close();
-            }
-        }
-    }
-
-    // "/" searches from anywhere, unless typing somewhere else.
-    function onDocumentKeydown(event) {
-        if (event.key !== "/" || event.ctrlKey || event.metaKey || event.altKey) return;
-        const target = event.target;
-        const tag = target && target.tagName ? target.tagName.toLowerCase() : "";
-        if (tag === "input" || tag === "textarea" || tag === "select" || (target && target.isContentEditable)) return;
-        event.preventDefault();
-        focusSearch();
-        (headerInput() || input).select();
-    }
-
-    // ---- Chips ---------------------------------------------------------
-
-    function paintChips() {
-        if (!chips) return;
-        const text = input.value;
-        const parsed = SkateSearch.parseQuery(text);
-        chips.replaceChildren();
-        parsed.tokens.forEach(token => {
-            const chip = document.createElement("button");
-            chip.type = "button";
-            chip.className = "search-chip";
-            chip.setAttribute("aria-label", "Remove " + token.label + " from the search");
-            chip.textContent = token.label + " ";
-            const x = document.createElement("span");
-            x.setAttribute("aria-hidden", "true");
-            x.textContent = "×";
-            chip.appendChild(x);
-            chip.addEventListener("click", () => {
-                run(SkateSearch.queryWithout(input.value, token));
-                focusSearch();
-            });
-            chips.appendChild(chip);
-        });
-        const typed = typedSearch(state.search);
-        if (typed && typed.filters.partsInferred) {
-            const note = document.createElement("span");
-            note.className = "search-chip is-inferred";
-            note.textContent = "Showing " + typed.filters.parts.join(", ");
-            note.title = "Nothing in " + state.part + " matches this search, so it covers the categories that do.";
-            chips.appendChild(note);
-        }
-        chips.hidden = !chips.children.length;
-    }
-
-    // ---- Nothing matches: a suggestion, then close matches ---------------
-
-    function rowsMatching(over) {
-        return dealRows().filter(row => rowMatches(row, over));
-    }
-
-    function dealLink(row) {
-        const item = document.createElement("li");
-        const link = document.createElement("a");
-        link.href = row.dataset.url || "#";
-        link.target = "_blank";
-        link.rel = "noopener";
-        link.textContent = row.dataset.name || "Deal";
-        item.appendChild(link);
-        const price = parseFloat(row.dataset.price);
-        const meta = document.createElement("span");
-        meta.className = "search-rescue-meta";
-        meta.textContent = " · " + (row.dataset.store || "") + (Number.isFinite(price) ? " · $" + price.toFixed(2) : "");
-        item.appendChild(meta);
-        return item;
-    }
-
-    // The first relaxation that finds something: a wheel size within 2mm,
-    // then each typed filter left out in turn (price cap first).
-    function closeMatches() {
-        const query = state.search;
-        const parsed = SkateSearch.parseQuery(query);
-        if (parsed.filters.diameter != null) {
-            const rows = rowsMatching({ searchNear: 2 });
-            if (rows.length) return { label: "Close matches: within 2mm of " + parsed.filters.diameter + "mm", rows: rows };
-        }
-        const order = ["priceMax", "priceMin", "discountMin", "duros", "width", "diameter", "store", "part"];
-        for (let i = 0; i < order.length; i++) {
-            const token = parsed.tokens.find(entry => entry.kind === order[i]);
-            if (!token) continue;
-            const rows = rowsMatching({ search: SkateSearch.queryWithout(query, token) });
-            if (rows.length) return { label: "Close matches without " + token.label, rows: rows, drop: token };
-        }
-        return null;
-    }
-
-    function paintRescue() {
-        const empty = document.getElementById("emptyState");
-        const old = document.getElementById("searchRescue");
-        if (old) old.remove();
-        if (!empty || empty.hidden || !input.value.trim()) return;
-        const block = document.createElement("div");
-        block.id = "searchRescue";
-        block.className = "search-rescue";
-        const parsed = SkateSearch.parseQuery(input.value);
-        const guess = parsed.remainingText ? SkateSearch.didYouMean(ensureSearchIndex(), parsed.remainingText) : null;
-        if (guess) {
-            const line = document.createElement("p");
-            line.append("Did you mean ");
-            const button = document.createElement("button");
-            button.type = "button";
-            button.className = "text-btn search-rescue-fix";
-            button.textContent = guess.label;
-            button.addEventListener("click", () => {
-                const pattern = new RegExp("\\b" + guess.word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b", "i");
-                run(input.value.replace(pattern, guess.label));
-            });
-            line.append(button, "?");
-            block.appendChild(line);
-        }
-        const nearby = closeMatches();
-        if (nearby) {
-            const head = document.createElement("p");
-            head.className = "search-rescue-head";
-            head.textContent = nearby.label + " (" + nearby.rows.length + ")";
-            block.appendChild(head);
-            const items = document.createElement("ul");
-            items.className = "search-rescue-list";
-            nearby.rows.slice(0, 5).forEach(row => items.appendChild(dealLink(row)));
-            block.appendChild(items);
-            if (nearby.drop) {
-                const drop = nearby.drop;
-                const button = document.createElement("button");
-                button.type = "button";
-                button.className = "text-btn";
-                button.textContent = "Show all " + nearby.rows.length + " without " + drop.label;
-                button.addEventListener("click", () => {
-                    const token = SkateSearch.parseQuery(input.value).tokens.find(entry => entry.kind === drop.kind);
-                    if (token) run(SkateSearch.queryWithout(input.value, token));
-                });
-                block.appendChild(button);
-            }
-        }
-        if (!block.children.length) return;
-        const heading = empty.querySelector("h3");
-        if (heading) heading.after(block);
-        else empty.prepend(block);
-    }
-
-    let countedQuery = null;
-    let otherGroups = null;
-    function paintOtherSports() {
-        const app = shellSearchApp();
-        const node = document.getElementById("otherSportMatches");
-        if (!app?.crossSport || !node) return;
-        const query = navMode === "deals" ? input.value.trim() : "";
-        const sport = typeof SPORT_SETTINGS === "undefined" ? "skate" : SPORT_SETTINGS.id;
-        function paint() {
-            app.paintSearchCounts(node, otherGroups, query, sport, visibleDealCount());
-        }
-        if (countedQuery === query) {
-            if (otherGroups) paint();
-            return;
-        }
-        countedQuery = query;
-        otherGroups = null;
-        node.hidden = true;
-        if (!query) return;
-        app.crossSport.matches(query, sport).then(groups => {
-            if (countedQuery !== query || input.value.trim() !== query) return;
-            otherGroups = groups;
-            paint();
-        });
-    }
-
-    // page.js calls this after every filter pass.
-    window.afterSearchFilters = function () {
-        if (!input) return;
-        // Clear/history/other controls can change the query without an input event.
-        if (input.value !== suggestionQuery) close();
-        paintChips();
-        highlightCards();
-        paintRescue();
-        paintOtherSports();
-        if (window.shredBridgeInstalled) window.dispatchEvent(new Event("shreddeals:search-rendered"));
-    };
-
-    function init() {
-        input = document.getElementById("searchInput");
-        list = document.getElementById("searchSuggest");
-        chips = document.getElementById("searchChips");
-        if (!input || !list) return;
-        input.addEventListener("input", render);
-        input.addEventListener("focus", render);
-        input.addEventListener("keydown", onKeydown);
-        input.addEventListener("blur", () => {
-            setTimeout(close, 120);
-            if (visibleDealCount() > 0) remember(input.value);
-        });
-        document.addEventListener("keydown", onDocumentKeydown);
-        const grid = document.getElementById("cardGrid");
-        if (grid && typeof MutationObserver === "function") {
-            new MutationObserver(records => {
-                if (!input.value.trim() && !grid.querySelector("mark.search-hit")) return;
-                records.forEach(record => record.addedNodes.forEach(node => {
-                    if (node.nodeType === 1 && node.classList.contains("deal-card")) {
-                        const title = node.querySelector(".product-name");
-                        if (title) paintTitle(title);
-                    }
-                }));
-            }).observe(grid, { childList: true });
-        }
-        window.afterSearchFilters();
-    }
-
-    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
-    else init();
-})();
