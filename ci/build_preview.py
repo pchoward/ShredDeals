@@ -124,7 +124,8 @@ def build(out_dir, label="", data_root=None):
     catalogs = build_sport_pages(out, label, data_root)
     from previews.publish import publish
     publish(out, catalogs=catalogs, search_misses=False)
-    for slug in ("about", "how-it-works", "guides", "contact", "privacy", "terms", "affiliate-disclosure"):
+    from ci.check_artifact import GUIDE_DIRS, PUBLISHER_DIRS
+    for slug in sorted(PUBLISHER_DIRS | GUIDE_DIRS):
         source = ROOT / slug / "index.html"
         if source.is_file():
             target = out / slug / "index.html"

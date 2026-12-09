@@ -43,10 +43,17 @@ class ProductionNavigationTests(unittest.TestCase):
         from urllib.parse import urlsplit
         from xml.etree import ElementTree
 
-        pages = {
-            "/", "/about/", "/how-it-works/", "/guides/",
+        footer_pages = {
+            "/about/", "/how-it-works/", "/guides/",
             "/contact/", "/privacy/", "/terms/", "/affiliate-disclosure/",
         }
+        guide_pages = {
+            "/guides/skateboard-truck-sizing/",
+            "/guides/spotting-real-gear-sales/",
+            "/guides/ski-and-snowboard-sizing/",
+            "/guides/bmx-and-mtb-sizing/",
+        }
+        pages = {"/"} | footer_pages | guide_pages
         urls = ElementTree.parse(SOURCE / "sitemap.xml").findall(".//{*}loc")
         self.assertEqual({node.text for node in urls},
                          {"https://shreddeals.com" + path for path in pages})
@@ -63,7 +70,7 @@ class ProductionNavigationTests(unittest.TestCase):
             self.assertTrue(soup.select_one('meta[property="og:description"]')["content"])
             titles.add(soup.title.string)
             selector = ".publisher-links a" if path == "/" else "footer nav a"
-            self.assertTrue(pages - {"/"} <= {a["href"] for a in soup.select(selector)}, path)
+            self.assertTrue(footer_pages <= {a["href"] for a in soup.select(selector)}, path)
             if path == "/":
                 ld = [json.loads(node.string) for node in soup.select('script[type="application/ld+json"]')]
                 self.assertEqual(ld, [{"@context": "https://schema.org", "@type": "WebSite",
@@ -87,7 +94,7 @@ class ProductionNavigationTests(unittest.TestCase):
         self.assertIn("Sitemap: https://shreddeals.com/sitemap.xml", robots)
         missing = BeautifulSoup((SOURCE / "404.html").read_text(encoding="utf-8"), "html.parser")
         self.assertIn("noindex", missing.select_one('meta[name="robots"]')["content"])
-        self.assertTrue(pages - {"/"} <= {a["href"] for a in missing.select("footer nav a")})
+        self.assertTrue(footer_pages <= {a["href"] for a in missing.select("footer nav a")})
         self.assertIn('  - "docs"', (SOURCE / "_config.yml").read_text(encoding="utf-8"))
 
     def test_shared_link_metadata_and_static_navigation(self):
