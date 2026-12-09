@@ -29,13 +29,12 @@ on:
         description: Optional, "<store> <sport>" (e.g. "peterglenn ski") to run a store's reader and print what it would list; nothing is saved
         required: false
         type: string
-<<<<<<< HEAD
-      turnstile:
-        description: Optional, "yes" renders the alerts Turnstile widget on our hostnames and prints Cloudflare's answer (nothing is submitted)
-=======
       variants:
         description: Optional, space-separated Shopify product URLs; prints each one's options and variant values (nothing is saved)
->>>>>>> origin/main
+        required: false
+        type: string
+      turnstile:
+        description: Optional, "yes" renders the alerts Turnstile widget on our hostnames and prints Cloudflare's answer (nothing is submitted)
         required: false
         type: string
 
