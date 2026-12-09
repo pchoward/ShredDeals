@@ -42,6 +42,11 @@ class LandingPageTests(unittest.TestCase):
         self.assertEqual((offer["priceCurrency"], offer["availability"]), ("USD", "https://schema.org/InStock"))
         self.assertTrue(offer["url"].startswith("https://"))
         self.assertNotIn("noindex", page)
+        self.assertNotIn("<style>", page)
+        self.assertIn('<link rel="stylesheet" href="/publisher.css">', page)
+        self.assertIn('<a href="/mtb/" aria-current="page">MTB</a>', page)
+        self.assertIn('<a href="/snowboard/">Snowboard</a>', page)
+        self.assertIn("https://static.cloudflareinsights.com/beacon.min.js", page)
 
     def test_sitemap_lists_fixed_pages_hubs_and_landing_pages(self):
         sitemap = (self.out / "sitemap.xml").read_text(encoding="utf-8")
