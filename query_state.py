@@ -49,6 +49,7 @@ Those filters apply only to their own part.
 from urllib.parse import parse_qsl, urlencode
 
 from part_specs import (
+    BEARING_TYPES,
     ordered_abecs,
     ordered_constructions,
     ordered_shoe_sizes,
@@ -61,6 +62,9 @@ from part_specs import (
 from truck_fit import ordered_fits, ordered_natives
 from protection import ordered_size_tokens, ordered_type_tokens
 from sports.packs import PACK_TYPES, VOLUME_SIZES
+from sports.protection import CERTIFICATION_ORDER as HELMET_CERTS, ROTATIONAL as _HELMET_ROTATIONAL
+
+HELMET_ROTS = tuple(label for label, _ in _HELMET_ROTATIONAL)
 
 
 class WidthRange(object):
@@ -242,10 +246,13 @@ def empty_state():
         "truck_native": [],
         "truck_heights": [],
         "constructions": [],
+        "bearing_types": [],
         "abecs": [],
         "shoe_sizes": [],
         "prot_types": [],
         "prot_sizes": [],
+        "helmet_certs": [],
+        "helmet_rots": [],
         "pack_sizes": [],
         "pack_types": [],
     }
@@ -454,6 +461,8 @@ def decode_query(query):
             state["truck_heights"] = ordered_heights(str(value or "").split(","))
         elif key == "construction":
             state["constructions"] = ordered_constructions(str(value or "").split(","))
+        elif key == "bearingtype":
+            state["bearing_types"] = _ordered_pack_values(str(value or "").split(","), BEARING_TYPES)
         elif key == "abec":
             state["abecs"] = ordered_abecs(str(value or "").split(","))
         elif key == "shoesize":
@@ -466,6 +475,10 @@ def decode_query(query):
             state["pack_types"] = _ordered_pack_values(value.split(","), PACK_TYPES)
         elif key == "protsize":
             state["prot_sizes"] = ordered_size_tokens(str(value or "").split(","))
+        elif key == "helmetcert":
+            state["helmet_certs"] = _ordered_pack_values(str(value or "").split(","), HELMET_CERTS)
+        elif key == "helmetrot":
+            state["helmet_rots"] = _ordered_pack_values(str(value or "").split(","), HELMET_ROTS)
     return state
 
 
@@ -560,6 +573,9 @@ def encode_state(state):
     constructions = ordered_constructions(state.get("constructions"))
     if constructions:
         add("construction", ",".join(constructions))
+    bearing_types = _ordered_pack_values(state.get("bearing_types"), BEARING_TYPES)
+    if bearing_types:
+        add("bearingtype", ",".join(bearing_types))
     abecs = ordered_abecs(state.get("abecs"))
     if abecs:
         add("abec", ",".join(abecs))
@@ -572,6 +588,12 @@ def encode_state(state):
     prot_sizes = ordered_size_tokens(state.get("prot_sizes"))
     if prot_sizes:
         add("protsize", ",".join(prot_sizes))
+    helmet_certs = _ordered_pack_values(state.get("helmet_certs"), HELMET_CERTS)
+    if helmet_certs:
+        add("helmetcert", ",".join(helmet_certs))
+    helmet_rots = _ordered_pack_values(state.get("helmet_rots"), HELMET_ROTS)
+    if helmet_rots:
+        add("helmetrot", ",".join(helmet_rots))
     pack_sizes = _ordered_pack_values(state.get("pack_sizes"), VOLUME_SIZES)
     pack_types = _ordered_pack_values(state.get("pack_types"), PACK_TYPES)
     if pack_sizes:

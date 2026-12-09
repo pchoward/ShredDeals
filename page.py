@@ -51,6 +51,7 @@ from history import (
 from intel import intelligence_summary
 from matching import cross_store_groups
 from part_specs import (
+    BEARING_TYPES,
     CONSTRUCTION_LABELS,
     CONSTRUCTIONS,
     DIAMETER_BANDS,
@@ -59,6 +60,7 @@ from part_specs import (
     SHAPE_LABELS,
     SHAPES,
     bearing_specs,
+    bearing_types,
     diameter_band,
     diameter_tip,
     ordered_shoe_sizes,
@@ -76,7 +78,7 @@ from query_state import STARTER_VIEWS, WIDTH_RANGES, bucket_for_width
 from score import FORMULA, GEAR_FORMULA, GEAR_LEGEND, SCORE_LEGEND, deal_score, score_band
 from site_sales import activity_line, describe_sales, display_name, load_state
 import sale_events
-from sports import headings as sport_headings, packs
+from sports import headings as sport_headings, packs, protection as sport_protection
 from watchlist import load_watchlist, rule_matches
 
 logger = logging.getLogger("page")
@@ -1980,6 +1982,7 @@ def render_page(data, changes, price_history=None, failed_keys=None, generated_a
             truck_height = ""
             construction = ""
             abec = ""
+            b_types = []
             raw_name = item.get("name") or ""
             if item.get("part") == "Wheels":
                 enriched_specs = item
@@ -2002,6 +2005,7 @@ def render_page(data, changes, price_history=None, failed_keys=None, generated_a
                 construction = parsed.get("construction") or ""
             elif item.get("part") == "Bearings":
                 abec = bearing_specs(raw_name).get("abec") or ""
+                b_types = bearing_types(raw_name)
             shoe_sizes = []
             if item.get("part") == "Sneakers":
                 # A scraper size list is the in-stock sizes. Name and description
@@ -2021,6 +2025,18 @@ def render_page(data, changes, price_history=None, failed_keys=None, generated_a
                 # A store's size list is what it sells; else sizes printed in the name.
                 sizes = item.get("protection_sizes") if "protection_sizes" in item else protection_sizes_in(raw_name)
                 prot_sizes = [size.casefold() for size in ordered_protection_sizes(sizes)]
+            helmet_certs = []
+            helmet_rots = []
+            if sport.is_default and item.get("part") == "Helmets":
+                helmet_fields = sport_protection.fields(
+                    raw_name,
+                    item.get("product_type") or "",
+                    item.get("description") or "",
+                    sport="skate",
+                    default="Helmets",
+                )
+                helmet_certs = helmet_fields.get("certification") or []
+                helmet_rots = helmet_fields.get("rotational") or []
             pack_size = pack_kind = ""
             if sport.is_default and item.get("part") == packs.PART:
                 pack_size = packs.volume_size(packs.volume_litres(raw_name, item.get("description"))) or ""
@@ -2090,10 +2106,13 @@ def render_page(data, changes, price_history=None, failed_keys=None, generated_a
                 "truck_size": truck_size,
                 "truck_height": truck_height,
                 "construction": construction,
+                "bearing_types": b_types,
                 "abec": abec,
                 "shoe_sizes": shoe_sizes,
                 "prot_type": prot_type,
                 "prot_sizes": prot_sizes,
+                "helmet_certs": helmet_certs,
+                "helmet_rots": helmet_rots,
                 "pack_size": pack_size,
                 "pack_kind": pack_kind,
                 "percent": percent,
@@ -2210,8 +2229,14 @@ def render_page(data, changes, price_history=None, failed_keys=None, generated_a
                 encoded = [f"{s}:{mapping[s]}" for s in shoe_sizes if mapping.get(s) not in (None, "")]
                 if encoded:
                     entry[dst_key] = ",".join(encoded)
+        if record.get("bearing_types"):
+            entry["bearingtype"] = ",".join(record["bearing_types"])
         if record.get("prot_sizes"):
             entry["protsize"] = ",".join(record["prot_sizes"])
+        if record.get("helmet_certs"):
+            entry["helmetcert"] = ",".join(record["helmet_certs"])
+        if record.get("helmet_rots"):
+            entry["helmetrot"] = ",".join(record["helmet_rots"])
         for flag_key, cond in (
             ("soldout", record.get("sold_out")),
             ("added", record.get("added")),
@@ -2357,11 +2382,14 @@ def render_page(data, changes, price_history=None, failed_keys=None, generated_a
     truck_height_counts = {}
     construction_counts = {}
     abec_counts = {}
+    bearing_type_counts = {}
     shoe_size_counts = {}
     shoe_hits = 0
     prot_type_counts = {}
     prot_size_counts = {}
     prot_size_hits = 0
+    helmet_cert_counts = {}
+    helmet_rot_counts = {}
     wheels_with_duro = 0
     for record in records:
         store_counts[record["store"]] = store_counts.get(record["store"], 0) + 1
@@ -2404,8 +2432,11 @@ def render_page(data, changes, price_history=None, failed_keys=None, generated_a
             if record.get("construction"):
                 token = record["construction"]
                 construction_counts[token] = construction_counts.get(token, 0) + 1
-        elif record["part"] == "Bearings" and record["abec"]:
-            abec_counts[record["abec"]] = abec_counts.get(record["abec"], 0) + 1
+        elif record["part"] == "Bearings":
+            if record["abec"]:
+                abec_counts[record["abec"]] = abec_counts.get(record["abec"], 0) + 1
+            for token in record.get("bearing_types") or ():
+                bearing_type_counts[token] = bearing_type_counts.get(token, 0) + 1
         elif record["part"] == "Sneakers" and record.get("shoe_sizes"):
             shoe_hits += 1
             for token in record["shoe_sizes"]:
@@ -2418,6 +2449,11 @@ def render_page(data, changes, price_history=None, failed_keys=None, generated_a
                 prot_size_hits += 1
                 for token in record["prot_sizes"]:
                     prot_size_counts[token] = prot_size_counts.get(token, 0) + 1
+            if record["part"] == "Helmets":
+                for token in record.get("helmet_certs") or ():
+                    helmet_cert_counts[token] = helmet_cert_counts.get(token, 0) + 1
+                for token in record.get("helmet_rots") or ():
+                    helmet_rot_counts[token] = helmet_rot_counts.get(token, 0) + 1
 
     low_items = []
     try:
@@ -2845,6 +2881,22 @@ def render_page(data, changes, price_history=None, failed_keys=None, generated_a
         "Only when the name says low, mid, or high.",
         sum(truck_height_counts.values()),
     )
+    bearing_type_buttons = [
+        _spec_button(token, token, bearing_type_counts[token], f"{token} stated in the name")
+        for token in BEARING_TYPES
+        if bearing_type_counts.get(token)
+    ]
+    bearing_type_section = (
+        _section(
+            "bearingtype",
+            "Bearing Type",
+            _spec_body("bearingtypeFilters", "Bearing Type", bearing_type_buttons, "Only types stated in the name."),
+            open_default=True,
+            for_part="Bearings",
+        )
+        if bearing_type_buttons
+        else ""
+    )
     abec_section = _gated(
         "abec",
         "ABEC",
@@ -2889,6 +2941,38 @@ def render_page(data, changes, price_history=None, failed_keys=None, generated_a
         ],
         "Only when the store lists the size.",
         prot_size_hits,
+    )
+    helmet_cert_buttons = [
+        _spec_button(token, token, helmet_cert_counts[token], f"{token} stated in the listing")
+        for token in sport_protection.CERTIFICATION_ORDER
+        if helmet_cert_counts.get(token)
+    ]
+    helmet_cert_section = (
+        _section(
+            "helmetcert",
+            "Certification",
+            _spec_body("helmetcertFilters", "Certification", helmet_cert_buttons, "Only standards stated in the listing."),
+            open_default=True,
+            for_part="Helmets",
+        )
+        if helmet_cert_buttons
+        else ""
+    )
+    helmet_rot_buttons = [
+        _spec_button(token, token, helmet_rot_counts[token], f"{token} rotational protection")
+        for token, _pattern in sport_protection.ROTATIONAL
+        if helmet_rot_counts.get(token)
+    ]
+    helmet_rot_section = (
+        _section(
+            "helmetrot",
+            "MIPS / Rotational",
+            _spec_body("helmetrotFilters", "MIPS / Rotational", helmet_rot_buttons, "Only systems stated in the listing."),
+            open_default=True,
+            for_part="Helmets",
+        )
+        if helmet_rot_buttons
+        else ""
     )
     construction_buttons = [
         _spec_button(
@@ -3119,7 +3203,10 @@ def render_page(data, changes, price_history=None, failed_keys=None, generated_a
         + _color_section("wheelcolor", "wheelColorFilters", "Wheels", wheel_color_counts, wheel_color_hits)
         + shoe_section
         + prot_size_section
+        + helmet_cert_section
+        + helmet_rot_section
         + "".join(pack_sections)
+        + bearing_type_section
         + abec_section
         + _section(
             "length",
@@ -3858,6 +3945,13 @@ def _deal_attrs(record):
             f'data-packsize="{_attr(record["pack_size"])}" '
             f'data-packtype="{_attr(record["pack_kind"])}" '
         )
+    extra_spec_attrs = ""
+    if record.get("bearing_types"):
+        extra_spec_attrs += f'data-bearingtype="{_attr(",".join(record["bearing_types"]))}" '
+    if record.get("helmet_certs"):
+        extra_spec_attrs += f'data-helmetcert="{_attr(",".join(record["helmet_certs"]))}" '
+    if record.get("helmet_rots"):
+        extra_spec_attrs += f'data-helmetrot="{_attr(",".join(record["helmet_rots"]))}" '
     return (
         f'data-id="{record["id"]}" data-url="{_attr(record["url"])}" '
         f'data-soldout="{1 if record.get("sold_out") else 0}" '
@@ -3888,6 +3982,7 @@ def _deal_attrs(record):
         f'data-shoesize="{_attr(",".join(record.get("shoe_sizes") or []))}"{_offer_gap(record)} '
         f'data-prottype="{_attr(record.get("prot_type") or "")}" '
         f'{pack_attrs}'
+        f'{extra_spec_attrs}'
         f'data-protsize="{_attr(",".join(record.get("prot_sizes") or []))}" '
         f'data-added="{1 if record["added"] else 0}" data-drop="{1 if record["drop"] is not None else 0}" '
         f'data-lowest="{1 if record["lowest"] else 0}" data-hitlow="{1 if record["hit_low"] else 0}" '

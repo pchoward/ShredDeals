@@ -54,5 +54,102 @@ class BearingTypes(unittest.TestCase):
         self.assertEqual(part_specs.bearing_types("Some Brand G3 Bearings"), [])
 
 
+class BearingTypeAndHelmetFilterTests(unittest.TestCase):
+    """Wave C C-A5: Bearing type + Helmet Certification & MIPS filters on Skate."""
+
+    def test_query_state_round_trips_and_shell_forwards_new_params(self):
+        from previews.shreddeals import skate_query_keys
+        from query_state import decode_query, encode_state
+
+        bearing = decode_query("type=bearings&bearingtype=Bronson+G3,Ceramic,bogus&abec=7")
+        self.assertEqual(bearing["part"], "Bearings")
+        self.assertEqual(bearing["bearing_types"], ["Ceramic", "Bronson G3"])
+        self.assertEqual(bearing["abecs"], ["7"])
+        self.assertEqual(decode_query(encode_state(bearing)), bearing)
+
+        helmet = decode_query(
+            "type=helmets&helmetcert=Certified+(standard+not+named),CPSC+(US+bike),bogus&helmetrot=MIPS,bogus"
+        )
+        self.assertEqual(helmet["part"], "Helmets")
+        self.assertEqual(helmet["helmet_certs"], ["CPSC (US bike)", "Certified (standard not named)"])
+        self.assertEqual(helmet["helmet_rots"], ["MIPS"])
+        self.assertEqual(decode_query(encode_state(helmet)), helmet)
+
+        self.assertTrue({"bearingtype", "helmetcert", "helmetrot", "abec"}.issubset(skate_query_keys()))
+
+    def test_sidebar_sections_and_catalog_payload(self):
+        import json
+        from bs4 import BeautifulSoup
+        from report import build_report_html
+
+        bearings = [
+            {"name": "Bones Ceramic Super Reds Skateboard Bearings", "url": "https://example.test/ceramic-reds",
+             "part": "Bearings", "store": "Tactics", "price_new": "89.95", "price_old": "119.95"},
+            {"name": "Bones Swiss Skateboard Bearings", "url": "https://example.test/swiss",
+             "part": "Bearings", "store": "Tactics", "price_new": "49.95", "price_old": "64.95"},
+            {"name": "Bronson Speed Co. G3 Skateboard Bearings", "url": "https://example.test/g3",
+             "part": "Bearings", "store": "Tactics", "price_new": "24.95", "price_old": "32.95"},
+        ]
+        helmets = [
+            {"name": "Triple 8 Certified Sweatsaver MIPS Helmet", "url": "https://example.test/mips",
+             "part": "Protection", "store": "Tactics", "price_new": "64.95", "price_old": "89.95",
+             "description": "Dual certified CPSC and ASTM F1492 skate helmet with MIPS."},
+            {"name": "Triple 8 Certified Sweatsaver Helmet", "url": "https://example.test/cert",
+             "part": "Protection", "store": "Tactics", "price_new": "44.95", "price_old": "64.95"},
+            {"name": "Pro-Tec Classic Skate Helmet", "url": "https://example.test/plain",
+             "part": "Protection", "store": "Tactics", "price_new": "39.95", "price_old": "54.95"},
+        ]
+        html = build_report_html({"Tactics_Bearings": bearings, "Tactics_Protection": helmets}, {}, {})
+        soup = BeautifulSoup(html, "html.parser")
+        items = list(json.loads(soup.find("script", id="catalogJson").string)["items"].values())
+        by_url = {item["url"]: item for item in items}
+
+        self.assertEqual(by_url["https://example.test/mips"]["part"], "Helmets")
+
+        self.assertEqual(by_url["https://example.test/ceramic-reds"].get("bearingtype"), "Ceramic,Skate Rated")
+        self.assertEqual(by_url["https://example.test/swiss"].get("bearingtype"), "Swiss")
+        self.assertEqual(by_url["https://example.test/g3"].get("bearingtype"), "Bronson G3")
+        self.assertEqual(
+            by_url["https://example.test/mips"].get("helmetcert"),
+            "Dual certified (CPSC + ASTM F1492),CPSC (US bike),ASTM F1492 (skate)",
+        )
+        self.assertEqual(by_url["https://example.test/mips"].get("helmetrot"), "MIPS")
+        self.assertEqual(by_url["https://example.test/cert"].get("helmetcert"), "Certified (standard not named)")
+        self.assertNotIn("helmetrot", by_url["https://example.test/cert"])
+        self.assertNotIn("helmetcert", by_url["https://example.test/plain"])
+
+        # ABEC section hides when 0 listings print ABEC.
+        self.assertIsNone(soup.select_one('[data-section="abec"]'))
+
+        bt_group = soup.select_one("#bearingtypeFilters")
+        self.assertIsNotNone(bt_group)
+        self.assertEqual(bt_group.find_parent("section")["data-for"], "Bearings")
+        self.assertEqual(
+            [(btn["data-value"], btn["data-count"]) for btn in bt_group.select("button[data-value]")],
+            [("Ceramic", "1"), ("Swiss", "1"), ("Skate Rated", "1"), ("Bronson G3", "1")],
+        )
+
+        cert_group = soup.select_one("#helmetcertFilters")
+        self.assertIsNotNone(cert_group)
+        self.assertEqual(cert_group.find_parent("section")["data-for"], "Helmets")
+        self.assertEqual(
+            [(btn["data-value"], btn["data-count"]) for btn in cert_group.select("button[data-value]")],
+            [
+                ("Dual certified (CPSC + ASTM F1492)", "1"),
+                ("CPSC (US bike)", "1"),
+                ("ASTM F1492 (skate)", "1"),
+                ("Certified (standard not named)", "1"),
+            ],
+        )
+
+        rot_group = soup.select_one("#helmetrotFilters")
+        self.assertIsNotNone(rot_group)
+        self.assertEqual(rot_group.find_parent("section")["data-for"], "Helmets")
+        self.assertEqual(
+            [(btn["data-value"], btn["data-count"]) for btn in rot_group.select("button[data-value]")],
+            [("MIPS", "1")],
+        )
+
+
 if __name__ == "__main__":
     unittest.main()
