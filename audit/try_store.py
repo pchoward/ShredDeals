@@ -35,7 +35,10 @@ def run(store, sport_id):
             brands = collections.Counter(item.get("brand") or "?" for item in items)
             lines.append(f"{scraper.part}: {len(items)} listings; brands {dict(brands.most_common(6))}")
             for item in items[:6]:
-                off = 100 * (1 - float(item["price_new"]) / float(item["price_old"]))
+                try:
+                    off = 100 * (1 - float(item["price_new"]) / float(item["price_old"]))
+                except (TypeError, ValueError, ZeroDivisionError):
+                    off = 0.0  # no regular price yet; the listing rules decide later
                 lines.append(f"    {item['name'][:70]} | ${item['price_new']} was ${item['price_old']} ({off:.0f}%)"
                              f" | {item.get('technical_specs') or {}}"
                              f"{' | shoe sizes ' + str(item['shoe_sizes']) if 'shoe_sizes' in item else ''}"
