@@ -1,27 +1,19 @@
 {
-  "checked_at": "2026-12-08T20:10:51+00:00",
+  "checked_at": "2026-12-09T22:56:34+00:00",
   "counts": {
-    "action": 0,
-    "watch": 2
+    "action": 1,
+    "watch": 0
   },
-  "date": "2026-12-08",
+  "date": "2026-12-09",
   "findings": [
-    {
-      "key": "CCS_Decks",
-      "kind": "held",
-      "level": "watch",
-      "reason": "partial_catalog_drop",
-      "runs": 1,
-      "store": "CCS"
-    },
     {
       "key": "CCS_Wheels",
       "kind": "held",
-      "level": "watch",
+      "level": "action",
       "reason": "empty_catalog_drop",
-      "runs": 1,
+      "runs": 2,
       "store": "CCS"
     }
   ],
-  "last_scrape": "2026-12-08T19:41:26+00:00"
+  "last_scrape": "2026-12-09T22:24:01+00:00"
 }
