@@ -962,9 +962,33 @@ def listing_brand(name, part):
     brands = _BRANDS.get((part or "").strip().casefold(), ())
     found = find_brand(name, brands) if brands else None
     if not found:
-        tokens = normalize_product_name(name).split()
-        found = tokens[0] if tokens else ""
+        found = _title_brand(name)
     return _BRAND_ALIAS.get(found.casefold(), found)
+
+
+# A size in front of the name isn't a brand ("9in ... Mob Grip Tape", "1/8in
+# Krux Risers": Brand showed "9in", "1/8in"; Wave C audit M3, 2026-12-07).
+_LEADING_SIZE = re.compile(r'^(?:\s*\d+(?:\.\d+)?(?:/\d+)?\s*(?:in\b|inch(?:es)?\b|["\u201d]))+\s*', re.I)
+# Brands the per-part lists don't hold, found anywhere in the name.
+_TITLE_BRANDS = ("Mini Logo", "Mob", "Jessup", "Shake Junt", "Skate Wagon", "The North Face", "The Heated Wheel", "The Killing Floor")
+_ALL_BRANDS = tuple(sorted({brand for found in _BRANDS.values() for brand in found}))
+
+
+def _title_brand(name):
+    """Brand for a name whose part has no brand list: a known brand in it,
+    else its first word (two when it starts with "The")."""
+    found = find_brand(name, _TITLE_BRANDS)
+    if found:
+        return found
+    rest = _LEADING_SIZE.sub("", str(name or ""))
+    if rest != name:
+        found = find_brand(rest, _ALL_BRANDS)
+        if found:
+            return found
+    tokens = normalize_product_name(rest).split()
+    if len(tokens) > 1 and tokens[0].casefold() == "the":
+        return " ".join(tokens[:2])
+    return tokens[0] if tokens else ""
 
 
 def _discount_class(price_new, price_old):
