@@ -71,6 +71,8 @@ def details(item, product, type_key):
                                           (specs.variant_length(product, variant) or title_cm)]}
     elif item.get("part") == "Boots":
         own = lambda variant: {"mondo": specs.variant_mondo(product, variant)}
+    elif item.get("part") == "Poles":
+        own = lambda variant: {"pole_length": specs.pole_lengths(product, [variant])}
     elif item.get("part") == "Bindings":
         # Brake width is the binding's variant (owner, 2026-11-21: 4 of 154 had one).
         own = lambda variant: {"brake": specs.variant_brake(product, variant)}

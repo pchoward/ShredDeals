@@ -105,7 +105,27 @@ def ski(name, part, url="", price_new=None, price_old=None, description="", prod
         return apparel
     if part != "Packs" and _BIKE_WORDS.search(name or ""):
         return "bike gear"
+    if _SWIM.search(name or ""):
+        return "swim gear"
+    if part in ("Helmets", "Protection") and _bike_only_helmet(name, part, description):
+        return "bike helmet"
     return _basic(sports.SKI, name, part)
+
+
+_SWIM = re.compile(r"\bswim(?:ming)?\b", re.I)
+_BIKE_CERTS = {"CPSC (US bike)", "EN 1078 (EU bike / skate)", "ASTM F1492 (skate)", "Dual certified (CPSC + ASTM F1492)"}
+_SNOW_CERTS = {"ASTM F2040 (snow)", "EN 1077 (EU snow)"}
+
+
+def _bike_only_helmet(name, part, description):
+    """A helmet whose stated standards are all bike or skate ones (Wave C
+    audit M2: Gear West's Smith Ignite, Network, Trace and Triad road
+    helmets on Ski). A helmet that also states a snow standard stays."""
+    from sports import protection
+    if part != "Helmets" and "Helmets" not in protection.protects(name or ""):
+        return False
+    certs = set(protection.certifications(name or "", description or ""))
+    return bool(certs & _BIKE_CERTS) and not certs & _SNOW_CERTS
 
 
 # Ski gear isn't snowboard gear: skis, ski boots and bindings, poles.

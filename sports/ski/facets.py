@@ -6,7 +6,9 @@ from sports.ski import evo
 FIELDS = (
     {"key": "condition", "label": "Condition", "param": "ski_condition", "categories": ("Skis", "Boots", "Bindings")},  # Demo (2026-11-12)
     {"key": "ski_type", "label": "Type", "param": "ski_type", "categories": ("Skis", "Boots", "Bindings")},
-    {"key": "length", "label": "Ski length", "param": "ski_length", "categories": ("Skis", "Poles")},
+    {"key": "length", "label": "Ski length", "param": "ski_length", "categories": ("Skis",)},
+    # Poles get their own (Wave C audit M1: "Ski length" on Poles was empty).
+    {"key": "pole_length", "label": "Pole length", "param": "ski_plength", "categories": ("Poles",)},
     {"key": "waist", "label": "Waist width (stated or model number)", "param": "ski_waist", "categories": ("Skis",)},
     {"key": "radius", "label": "Turn radius", "param": "ski_radius", "categories": ("Skis",),
      "order": list(evo.RADII)},
@@ -46,7 +48,7 @@ ORDER = {
     "Skis": ("length", "gender", "waist", "ski_type", "ability", "rocker", "bindings", "radius", "condition"),
     "Boots": ("mondo", "gender", "flex", "last", "ski_type", "ability", "sole", "walk", "closure", "condition"),
     "Bindings": ("din", "brake", "gender", "sole", "ability", "ski_type", "condition"),
-    "Poles": ("length", "gender"),
+    "Poles": ("pole_length", "gender"),
     "Goggles": ("gender", "goggle_size", "goggle_fit", "goggle_lens", "lens_shape"),
     "Helmets": ("prot_size", "gender", "rotational", "certification", "age", "helmet_shell", "helmet_style", "protects"),
     "Protection": ("prot_size", "gender", "protects", "certification", "age", "helmet_style", "rotational"),
