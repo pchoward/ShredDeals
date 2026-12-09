@@ -58,7 +58,10 @@ _NOT_APPAREL = re.compile(
     r"|\bheadbands?\b|\bwristbands?\b|\bbelts?\b|\bsuspenders?\b|\bchamois\s*cream\b|\bcreams?\b|\bpatch(?:es)?\b|\bpins?\b"
     r"|\bsamples?\b|\bbundle\b|\bkits?\b|\bwraps?\b|\bframe\s*protect"
     # Bike parts named "cap" (Worldwide's "Stemcap - Headset Top Cap").
-    r"|\b(?:top|stem|end|valve|bar|headset|dust|bolt|axle|hub)\s*caps?\b|\bstemcaps?\b|\bheadsets?\b",
+    r"|\b(?:top|stem|end|valve|bar|headset|dust|bolt|axle|hub)\s*caps?\b|\bstemcaps?\b|\bheadsets?\b"
+    # Skis themselves: "Armada ARV 84 Short Skis 2025" read as shorts (Wave C
+    # audit C2). "Ski Pant" and "Line ... Beanie Skis Adult" (the brand) stay.
+    r"|\bshort\s+skis\b|\bskis\s+(?:19|20)\d\d\b",
     re.I)
 # Another sport's clothing, per sport. Every sport leaves out moto, team
 # sports and the rest; snow clothing belongs on Ski only, and bike-only

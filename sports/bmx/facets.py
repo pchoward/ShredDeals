@@ -20,7 +20,9 @@ FIELDS = (
     {"key": "tire_width", "label": "Tire Width", "param": "bmx_tirewidth", "categories": ("Tires", "Tires & Tubes")},
     {"key": "hub_holes", "label": "Holes", "param": "bmx_holes", "categories": ("Wheels", "Wheel Parts", "Wheels & Hubs")},
     {"key": "driver", "label": "Driver", "param": "bmx_driver", "categories": ("Bikes", "Wheels", "Wheel Parts", "Wheels & Hubs")},
-    {"key": "seat_style", "label": "Seat Style", "param": "bmx_seat", "categories": ("Seating",),
+    # "Seats & Posts" is the heading's current name (Wave C audit H2: the
+    # filter stayed scoped to the old "Seating" and never showed).
+    {"key": "seat_style", "label": "Seat Style", "param": "bmx_seat", "categories": ("Seating", "Seats & Posts"),
      "order": ["Pivotal", "Railed", "Tripod"]},
     {"key": "stem_type", "label": "Stem Type", "param": "bmx_stem", "categories": ("Steering", "Bars & Steering"),
      "order": ["Top load", "Front load"]},
