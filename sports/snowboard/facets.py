@@ -24,5 +24,13 @@ FIELDS = (
      "order": list(specs.BINDING_TYPES)},
     {"key": "boot_size", "label": "Boot size (US)", "param": "snow_bootsize", "categories": ("Boots",)},
     {"key": "lacing", "label": "Lacing", "param": "snow_lacing", "categories": ("Boots",), "order": list(specs.LACING)},
+    # Ski's goggle filters (Wave C audit C3, 2026-12-07), with Snowboard's
+    # own URL parameters.
+    {"key": "goggle_size", "label": "Frame size", "param": "snow_gsize", "categories": ("Goggles",),
+     "order": ["Small", "Medium", "Large", "XL"]},
+    {"key": "goggle_fit", "label": "Fit", "param": "snow_gfit", "categories": ("Goggles",)},
+    {"key": "goggle_lens", "label": "Lens", "param": "snow_glens", "categories": ("Goggles",)},
+    {"key": "lens_shape", "label": "Lens shape", "param": "snow_lshape", "categories": ("Goggles",),
+     "order": ["Cylindrical", "Spherical", "Toric"]},
 ) + protection.facet_fields("snowboard", ("Helmets", "Protection", "Gloves")) + packs.facet_fields("snowboard") \
   + apparel.facet_fields("snowboard")

@@ -173,7 +173,31 @@ def from_text(part, text):
         add("flex", flex_value(text))
         add("lacing", _one(text, _LACING))
         add("ride_style", _one(text, _RIDE))
+    elif part in PROTECTION_PARTS:
+        found.update(protection_specs(part, text))
     return found
+
+
+# Helmets, goggles, gloves and armor (Wave C audit C3, 2026-12-07: these had
+# filters on the page but no values, so every section stayed empty). Stores
+# file goggles and gloves under Protection; the page's headings split them.
+PROTECTION_PARTS = ("Helmets", "Goggles", "Gloves", "Protection")
+
+
+def protection_specs(part, text):
+    """Ski's readers for the same gear: goggle frame size, fit, lens and
+    lens shape; for the rest what it protects, certification, MIPS-style
+    systems and youth/kids."""
+    from sports import protection
+    from sports.ski import evo
+    text = str(text or "")
+    if re.search(r"\bgoggles?\b", text, re.I) and not re.search(r"\bhelmets?\b", text, re.I):
+        found = evo.goggle_fields(text)
+        shape = evo.lens_shape(text, "")
+        if shape:
+            found["lens_shape"] = [shape]
+        return found
+    return protection.fields(text, sport="snowboard", default="Helmets" if part == "Helmets" else None)
 
 
 # Tactics' spec icon names -> our keys; values are normalised by the same rules.
