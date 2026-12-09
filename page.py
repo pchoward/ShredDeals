@@ -2281,6 +2281,7 @@ def render_page(data, changes, price_history=None, failed_keys=None, generated_a
         compare = _store_compare(record, members)
         if compare:
             catalog_json[record["id"]]["cmp"] = compare
+            record["cmp"] = compare
         gallery = product_image_urls(record["item"], record["image"])
         hist_entry = {
             "series": record["chain"],
@@ -4195,6 +4196,18 @@ def _card_html(record):
     change_tag = _card_change_tag(record, symbol)
     truck_labels = list(dict.fromkeys(o["brand_label"] + " " + (o["native"] or "size not listed") + " · " + truck_fit.range_text(o) for o in record.get("truck_offers", []) if o["available"] is not False))
     truck_label_html = '<p class="truck-fit-label">' + escape('; '.join(truck_labels)) + '</p>' if truck_labels else ''
+    cmp_info = record.get("cmp") if isinstance(record.get("cmp"), dict) else None
+    cmp_n = int(cmp_info.get("n") or 0) if cmp_info else 0
+    if cmp_n >= 2:
+        is_low = bool(cmp_info.get("low"))
+        cmp_label = f"Lowest · {cmp_n} stores" if is_low else f"At {cmp_n} stores"
+        cmp_cls = "card-cmp is-lowest" if is_low else "card-cmp"
+        cmp_html = (
+            f'<div class="card-compare"><button type="button" class="{cmp_cls}" '
+            f'aria-label="Compare prices across {cmp_n} stores">{escape(cmp_label)}</button></div>'
+        )
+    else:
+        cmp_html = ""
     return (
         f'<article class="deal-card{listed}" {_deal_attrs(record)}>'
         f'{_card_store_link(record.get("link") or record["url"], name, store)}'
@@ -4211,6 +4224,7 @@ def _card_html(record):
         '<p class="card-prices">'
         f'{was_html}<span class="now-price">Now {_money(item.get("price_new"), currency)}</span></p>'
         f'<p class="card-average">{avg_html}</p></div>'
+        f'{cmp_html}'
         f'<p class="card-meta">{change_tag}<span>{escape(meta)}</span></p>'
         f'<div class="card-score" hidden>{_why_html(record, dom_id="why-card-" + str(record["id"]))}</div>'
         "</article>"
