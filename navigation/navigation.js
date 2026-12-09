@@ -479,13 +479,16 @@
             if(focused&&!stuffPanel.hidden)list.querySelector('[data-view-key='+JSON.stringify(focused)+']')?.focus({preventScroll:true});
         }
         let instantPreview = null;
-        function syncSearch(url) {
+        let searchSeq = 0;
+        function syncSearch(url, { skipValue = false } = {}) {
             const current = state(url, config);
             const params = new URL(url).searchParams;
             const query = (hasCatalog(current.sport) || (crossSport && current.sport.id === "top")) ?
                 params.get(current.scope ? 'ex_query' : 'q') || '' : '';
-            if (shellSearch.value !== query) instantPreview?.close();
-            shellSearch.value = query;
+            if (!skipValue) {
+                if (shellSearch.value !== query) instantPreview?.close();
+                shellSearch.value = query;
+            }
             shellSearch.disabled = !(hasCatalog(current.sport) || (crossSport && current.sport.id === "top")) || frame.hasAttribute("data-loading");
         }
         const topMatches = doc.getElementById("topSearchMatches");
@@ -594,7 +597,7 @@
                 return;
             }
             if (frame.hidden || !frame.contentWindow) return;
-            frame.contentWindow.postMessage({ type:"shreddeals:search-query", query:shellSearch.value }, win.location.origin);
+            frame.contentWindow.postMessage({ type:"shreddeals:search-query", query:shellSearch.value, seq:++searchSeq }, win.location.origin);
         }
         shellSearch.addEventListener("input", sendSearch);
         if (crossSport && win.mountSearchMisses) win.mountSearchMisses(win, shellSearch, {
@@ -1020,6 +1023,7 @@
                 const target = catalogURL(win.location.href, config, current.sport.id).href;
                 if (frame.dataset.currentURL !== target) {
                     delete frame.dataset.ready;
+                    searchSeq = 0;
                     const loaded = frame.dataset.currentURL;
                     departingDocument = frame.contentDocument;
                     frame.dataset.currentURL = target;
@@ -1065,6 +1069,8 @@
             }
             if (event.data.type === "shreddeals:search-sync") {
                 if (!hasCatalog(current) || typeof event.data.query !== 'string') return;
+                const seq = event.data.seq;
+                if (searchSeq > 0 && (typeof seq !== "number" || seq < searchSeq)) return;
                 try {
                     // Reject messages still queued from the previous sport/view.
                     mergeSkateURL(win.location.href, event.data.href, config, currentSport);
@@ -1083,7 +1089,9 @@
                 }
                 // Throws for a late load of another sport's catalog: ignored.
                 const next = mergeSkateURL(win.location.href, event.data.href, config, currentSport);
-                syncSearch(next.href);
+                const seq = event.data.seq;
+                const staleSearch = searchSeq > 0 && (typeof seq !== "number" || seq < searchSeq);
+                syncSearch(next.href, { skipValue: staleSearch || doc.activeElement === shellSearch });
                 frame.dataset.ready = "true";
                 // Cache the shell's logical URL, including retained unknown keys,
                 // rather than reloading whenever the embedded normalizer drops one.
