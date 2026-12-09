@@ -68,9 +68,11 @@ class ProductionNavigationTests(unittest.TestCase):
                 ld = [json.loads(node.string) for node in soup.select('script[type="application/ld+json"]')]
                 self.assertEqual(ld, [{"@context": "https://schema.org", "@type": "WebSite",
                                        "name": "ShredDeals", "url": "https://shreddeals.com/"}])
+                self.assertIsNotNone(soup.select_one('script[src="https://static.cloudflareinsights.com/beacon.min.js"]'))
             else:
                 self.assertEqual(len(soup.select("main h1")), 1, path)
-                self.assertEqual(soup.select("script"), [], path)
+                scripts = [node.get("src") for node in soup.select("script")]
+                self.assertEqual(scripts, ["https://static.cloudflareinsights.com/beacon.min.js"], path)
                 self.assertNotIn("deals@", raw.lower(), path)
                 for link in soup.select("a[href]"):
                     href = link["href"]

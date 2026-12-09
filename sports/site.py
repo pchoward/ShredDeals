@@ -4,6 +4,12 @@ from html import escape
 from sports import SPORTS
 
 SITE_URL = "https://shreddeals.com"
+CLOUDFLARE_BEACON = (
+    '<!-- Cloudflare Web Analytics -->'
+    '<script defer src="https://static.cloudflareinsights.com/beacon.min.js" '
+    'data-cf-beacon=\'{"token": "542cbf4d24534b70be3715cefe0e6a8e"}\'></script>'
+    '<!-- End Cloudflare Web Analytics -->'
+)
 TAGLINE = "Sale racks for skate, ski, snowboard, bike and BMX."
 DESCRIPTIONS = {
     "skate": "Skate decks, wheels, trucks, shoes and more on sale at skate shops, updated daily.",

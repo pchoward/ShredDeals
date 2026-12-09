@@ -28,31 +28,19 @@ import re
 import sys
 from pathlib import Path
 
+from sports.site import CLOUDFLARE_BEACON
+
 ROOT = Path(__file__).resolve().parent
 ORIGIN = "https://shreddeals.com"
 PER_PAGE = 48
 MIN_LISTINGS = 3
 STATIC_PAGES = ("", "about/", "how-it-works/", "guides/", "contact/", "privacy/", "terms/", "affiliate-disclosure/")
-FOOTER = (("About", "/about/"), ("How it works", "/how-it-works/"), ("Guides", "/guides/"), ("Contact", "/contact/"),
-          ("Privacy", "/privacy/"), ("Terms", "/terms/"), ("Affiliate disclosure", "/affiliate-disclosure/"))
+FOOTER = (("Deals", "/"), ("About", "/about/"), ("How it works", "/how-it-works/"), ("Guides", "/guides/"),
+          ("Contact", "/contact/"), ("Privacy", "/privacy/"), ("Terms", "/terms/"),
+          ("Affiliate disclosure", "/affiliate-disclosure/"))
 SPORT_NAMES = {"skate": "Skate", "ski": "Ski", "snowboard": "Snowboard", "mtb": "MTB", "bmx": "BMX"}
-STYLE = """<style>
-body.page-landing main { padding-left: max(16px, calc((100% - 1100px) / 2)); padding-right: max(16px, calc((100% - 1100px) / 2)); }
-.intro { max-width: 68ch; }
-.deals { list-style: none; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-@media (min-width: 720px) { .deals { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (min-width: 1000px) { .deals { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-.deal { background: #fff; border: 1px solid #d5dbe3; border-radius: 8px; padding: 10px; margin: 0; }
-.deal img { width: 100%; aspect-ratio: 1; object-fit: contain; background: #fff; }
-.deal h3 { font-size: 0.95rem; line-height: 1.3; margin: 6px 0; }
-.deal .price { font-weight: 700; color: #15803d; }
-.deal .was { color: #526074; text-decoration: line-through; margin-left: 4px; }
-.deal .off { color: #b45309; font-weight: 700; margin-left: 4px; white-space: nowrap; }
-.deal .was, .deal .price { white-space: nowrap; }
-.deal .store { color: #526074; font-size: 0.85rem; }
-.see-all { font-weight: 700; }
-.headings { columns: 2 14rem; }
-</style>"""
+SPORT_HUBS = (("skate", "Skate", "/skate/"), ("ski", "Ski", "/ski/"), ("snowboard", "Snowboard", "/snowboard/"),
+              ("mtb", "MTB", "/mtb/"), ("bmx", "BMX", "/bmx/"))
 
 
 def words(heading):
@@ -132,17 +120,24 @@ def _json_ld(name, page_url, deals):
     return json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 
 
-def _shell(title, description, canonical, body, json_ld=""):
+def _shell(title, description, canonical, body, json_ld="", current_sport=""):
     footer = "".join(f'<a href="{href}">{esc(label)}</a>' for label, href in FOOTER)
+    hub_links = "".join(
+        f'<a href="{href}"' + (' aria-current="page"' if sid == current_sport else '') + f'>{esc(label)}</a>'
+        for sid, label, href in SPORT_HUBS
+    ) + '<a href="/guides/">Guides</a>'
     ld = f'<script type="application/ld+json">{json_ld}</script>' if json_ld else ""
     return (f'<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
             f'<meta name="viewport" content="width=device-width,initial-scale=1">\n<title>{esc(title)}</title>\n'
             f'<meta name="description" content="{esc(description)}">\n<link rel="canonical" href="{esc(canonical)}">\n'
             f'<meta property="og:type" content="website">\n<meta property="og:title" content="{esc(title)}">\n'
             f'<meta property="og:description" content="{esc(description)}">\n<meta property="og:url" content="{esc(canonical)}">\n'
-            f'<link rel="stylesheet" href="/publisher.css">\n{STYLE}\n{ld}\n</head>\n<body class="page-landing">\n'
-            f'<header><a href="/">ShredDeals</a></header>\n<main>\n{body}\n</main>\n'
-            f'<footer><nav aria-label="ShredDeals pages">{footer}</nav></footer>\n</body>\n</html>\n')
+            f'<link rel="stylesheet" href="/publisher.css">\n{ld}\n</head>\n<body class="page-landing">\n'
+            f'<header><div class="header-inner"><a class="brand-link" href="/">ShredDeals</a>'
+            f'<nav class="sport-nav" aria-label="Sports">{hub_links}</nav></div></header>\n'
+            f'<main>\n{body}\n</main>\n'
+            f'<footer><nav aria-label="ShredDeals pages">{footer}</nav></footer>\n'
+            f'{CLOUDFLARE_BEACON}\n</body>\n</html>\n')
 
 
 def heading_page(sport, heading, type_slug, deals, total, stores, updated):
@@ -157,21 +152,29 @@ def heading_page(sport, heading, type_slug, deals, total, stores, updated):
     see_all = f"/?sport={sport.id}&amp;type={esc(type_slug)}"
     cards = []
     for deal in deals:
-        image = (f'<img src="{esc(deal["image"])}" alt="{esc(deal["name"])}" loading="lazy" width="300" height="300">'
-                 if deal["image"] else "")
+        image = (f'<div class="deal-media"><img src="{esc(deal["image"])}" alt="{esc(deal["name"])}" loading="lazy" width="300" height="300"></div>'
+                 if deal["image"] else '<div class="deal-media" aria-hidden="true"></div>')
         was = f'<span class="was">${deal["was"]:.2f}</span>' if deal["was"] else ""
         off = f'<span class="off">{deal["percent"]}% off</span>' if deal["percent"] else ""
-        cards.append(f'<li class="deal"><a href="{esc(deal["url"])}" rel="nofollow noopener" target="_blank">{image}'
-                     f'<h3>{esc(deal["name"])}</h3></a><div><span class="price">${deal["price"]:.2f}</span>{was}{off}</div>'
+        cards.append(f'<li class="deal">{image}'
+                     f'<h3><a class="deal-link" href="{esc(deal["url"])}" rel="nofollow noopener" target="_blank">{esc(deal["name"])}</a></h3>'
+                     f'<div class="deal-prices"><span class="price">${deal["price"]:.2f}</span>{was}{off}</div>'
                      f'<div class="store">{esc(deal["store"])}</div></li>')
-    body = (f'<nav aria-label="Breadcrumb" class="meta-note"><a href="/">Home</a> › <a href="/{sport.id}/">{esc(sport_name)}</a> › '
-            f'{esc(heading)}</nav>\n<h1>{esc(sport_name)} {esc(words(heading))} on sale</h1>\n'
+    pills = [f'<span class="stat-pill">{total:,} deals</span>',
+             f'<span class="stat-pill">{stores} {"store" if stores == 1 else "stores"}</span>']
+    if best:
+        pills.append(f'<span class="stat-pill is-accent">Up to {best}% off</span>')
+    pills.append(f'<span class="stat-pill">Updated {esc(updated)}</span>')
+    body = (f'<nav aria-label="Breadcrumb" class="meta-note breadcrumb"><a href="/">Home</a><span aria-hidden="true">›</span>'
+            f'<a href="/{sport.id}/">{esc(sport_name)}</a><span aria-hidden="true">›</span><span>{esc(heading)}</span></nav>\n'
+            f'<h1>{esc(sport_name)} {esc(words(heading))} on sale</h1>\n'
+            f'<div class="landing-stats">{"".join(pills)}</div>\n'
             f'<p class="intro">{esc(description)} These are the best of them right now, from the stores\' own sale pages; '
             f'every link goes straight to the store.</p>\n'
-            f'<p><a class="see-all" href="{see_all}">See all {total} with filters →</a></p>\n'
+            f'<p class="cta-row"><a class="see-all" href="{see_all}">See all {total:,} with filters →</a></p>\n'
             f'<ul class="deals">{"".join(cards)}</ul>\n'
-            f'<p><a class="see-all" href="{see_all}">See all {total} {esc(words(heading))} deals with filters →</a></p>')
-    return path, _shell(title, description, canonical, body, _json_ld(title, canonical, deals))
+            f'<p class="cta-row"><a class="see-all" href="{see_all}">See all {total:,} {esc(words(heading))} deals with filters →</a></p>')
+    return path, _shell(title, description, canonical, body, _json_ld(title, canonical, deals), current_sport=sport.id)
 
 
 def hub_page(sport, entries, updated):
@@ -179,15 +182,22 @@ def hub_page(sport, entries, updated):
     path = f"/{sport.id}/"
     total = sum(count for _, _, count in entries)
     title = f"{sport_name} gear on sale | ShredDeals"
-    description = (f"{total} marked-down {sport_name if sport_name.isupper() else sport_name.lower()} deals "
+    description = (f"{total:,} marked-down {sport_name if sport_name.isupper() else sport_name.lower()} deals "
                    f"across {len(entries)} categories. Updated {updated}.")
-    links = "".join(f'<li><a href="{href}">{esc(heading)}</a> <span class="meta-note">({count})</span></li>'
-                    for heading, href, count in entries)
-    body = (f'<nav aria-label="Breadcrumb" class="meta-note"><a href="/">Home</a> › {esc(sport_name)}</nav>\n'
-            f'<h1>{esc(sport_name)} gear on sale</h1>\n<p class="intro">{esc(description)}</p>\n'
-            f'<p><a class="see-all" href="/?sport={sport.id}">Browse every {esc(sport_name)} deal with filters →</a></p>\n'
+    links = "".join(
+        f'<li><a href="{href}"><span>{esc(heading)}</span><span class="hub-count">{count:,}</span></a></li>'
+        for heading, href, count in entries
+    )
+    pills = (f'<span class="stat-pill">{total:,} deals</span>'
+             f'<span class="stat-pill">{len(entries)} categories</span>'
+             f'<span class="stat-pill">Updated {esc(updated)}</span>')
+    body = (f'<nav aria-label="Breadcrumb" class="meta-note breadcrumb"><a href="/">Home</a><span aria-hidden="true">›</span><span>{esc(sport_name)}</span></nav>\n'
+            f'<h1>{esc(sport_name)} gear on sale</h1>\n'
+            f'<div class="landing-stats">{pills}</div>\n'
+            f'<p class="intro">{esc(description)} Pick a category below or open the full interactive filter view.</p>\n'
+            f'<p class="cta-row"><a class="see-all" href="/?sport={sport.id}">Browse every {esc(sport_name)} deal with filters →</a></p>\n'
             f'<ul class="headings">{links}</ul>')
-    return path, _shell(title, description, ORIGIN + path, body)
+    return path, _shell(title, description, ORIGIN + path, body, current_sport=sport.id)
 
 
 def build(out_dir, root=ROOT):
