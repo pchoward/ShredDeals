@@ -1,29 +1,151 @@
 {
  "changes": {
-  "Exodus_Bindings": [
+  "Aspen Ski and Board_Snowboards": [
    {
     "item": {
      "availability": "Check store",
-     "brand": "Rome",
-     "image": "https://cdn.shopify.com/s/files/1/0018/1832/9147/files/Rome2026HydraHWWhite.jpg?v=1760154392",
-     "images": [
-      "https://cdn.shopify.com/s/files/1/0018/1832/9147/files/Rome2026HydraHWWhite.jpg?v=1760154392",
-      "https://cdn.shopify.com/s/files/1/0018/1832/9147/files/Rome2026HydraHWWhiteFront.jpg?v=1760154392"
-     ],
-     "name": "Rome Women's Hydra HW 2026 Snowboard Bindings - White",
-     "part": "Bindings",
-     "price_new": "155.95",
-     "price_old": "260.00",
-     "product_type": "Women's Bindings",
-     "store": "Exodus",
+     "brand": "CAPiTA",
+     "image": "https://cdn.shopify.com/s/files/1/0965/4642/files/FRD05_MERCURY_147_f704d6fe-b943-47ea-a52c-f2474d32c864.webp?v=1749838754",
+     "name": "Capita Mercury Mens Snowboard 2026",
+     "part": "Snowboards",
+     "price_new": "503.95",
+     "price_old": "629.95",
+     "product_type": "Snowboards",
+     "store": "Aspen Ski and Board",
      "technical_offers": [
       {
        "available": true,
-       "compare": 260.0,
-       "price": 155.95,
+       "compare": 629.95,
+       "price": 503.95,
+       "specs": {
+        "board_size": [
+         "147"
+        ],
+        "gender": [
+         "Men's"
+        ]
+       },
+       "variant_id": 51112448524576
+      }
+     ],
+     "technical_specs": {
+      "board_size": [
+       "147"
+      ],
+      "gender": [
+       "Men's"
+      ]
+     },
+     "url": "https://aspenskiandboard.com/products/capita-mercury-mens-snowboard-2026"
+    },
+    "type": "removed"
+   }
+  ],
+  "Peter Glenn_Bindings": [
+   {
+    "item": {
+     "at_all_time_low": false,
+     "availability": "Check store",
+     "brand": "Burton",
+     "image": "https://cdn11.bigcommerce.com/s-gvjzgt2kex/images/stencil/500x659/products/4691/93634/129094_001_BLACK_LG__99563.1766156922.jpg?c=1",
+     "name": "Burton Smalls Step On Re:Flex Snowboard Bindings (Kids') - 2026 WINTER",
+     "part": "Bindings",
+     "price_new": "159.99",
+     "price_old": "189.95",
+     "store": "Peter Glenn",
+     "technical_offers": [
+      {
+       "available": null,
+       "compare": 189.95,
+       "price": 159.99,
+       "specs": {
+        "binding_type": [
+         "Step On"
+        ],
+        "gender": [
+         "Kids'"
+        ]
+       },
+       "variant_id": "4691"
+      }
+     ],
+     "technical_specs": {
+      "binding_type": [
+       "Step On"
+      ],
+      "gender": [
+       "Kids'"
+      ]
+     },
+     "url": "https://www.peterglenn.com/burton-smalls-step-on-re-flex-snowboard-bindings-kids-2026-winter/"
+    },
+    "type": "new"
+   }
+  ],
+  "Peter Glenn_Boots": [
+   {
+    "item": {
+     "availability": "Check store",
+     "brand": "Burton",
+     "image": "https://cdn11.bigcommerce.com/s-gvjzgt2kex/images/stencil/500x659/products/10576/201337/146507_A02_BLACK_LG__55064.1762265890.jpg?c=1",
+     "name": "Burton Mint Step On BOA Snowboard Package (Women's) - 2026 WINTER",
+     "part": "Boots",
+     "price_new": "399.99",
+     "price_old": "499.95",
+     "store": "Peter Glenn",
+     "technical_offers": [
+      {
+       "available": null,
+       "compare": 499.95,
+       "price": 399.99,
+       "specs": {
+        "gender": [
+         "Women's"
+        ],
+        "lacing": [
+         "Step On"
+        ]
+       },
+       "variant_id": "10576"
+      }
+     ],
+     "technical_specs": {
+      "gender": [
+       "Women's"
+      ],
+      "lacing": [
+       "Step On"
+      ]
+     },
+     "url": "https://www.peterglenn.com/burton-mint-step-on-boa-snowboard-package-women-s-2026-winter/"
+    },
+    "type": "removed"
+   }
+  ],
+  "Skipro_Bindings": [
+   {
+    "item": {
+     "availability": "Check store",
+     "brand": "Nitro",
+     "image": "https://cdn.shopify.com/s/files/1/0568/2020/3697/files/nitro_ladies_ivy_snowboard_binding_2024_ski_pro_725377282.jpg?v=1711489928",
+     "images": [
+      "https://cdn.shopify.com/s/files/1/0568/2020/3697/files/nitro_ladies_ivy_snowboard_binding_2024_ski_pro_725377282.jpg?v=1711489928",
+      "https://cdn.shopify.com/s/files/1/0568/2020/3697/files/nitro_ladies_ivy_snowboard_binding_2024_ski_pro_701789470.jpg?v=1711489928"
+     ],
+     "name": "Nitro Women's Ivy Snowboard Binding 2024",
+     "part": "Bindings",
+     "price_new": "199.95",
+     "price_old": "319.95",
+     "product_type": "Snowboard Bindings",
+     "store": "Skipro",
+     "technical_offers": [
+      {
+       "available": true,
+       "compare": 319.95,
+       "price": 199.95,
        "specs": {
         "binding_size": [
-         "S"
+         "S/M"
         ],
         "binding_type": [
          "Strap"
@@ -32,12 +154,12 @@
          "Women's"
         ]
        },
-       "variant_id": 42630628671606
+       "variant_id": 43577234129073
       }
      ],
      "technical_specs": {
       "binding_size": [
-       "S"
+       "S/M"
       ],
       "binding_type": [
        "Strap"
@@ -46,85 +168,7 @@
        "Women's"
       ]
      },
-     "url": "https://exodusrideshop.com/products/rome-womens-hydra-2026-snowboard-bindings-white"
-    },
-    "type": "removed"
-   }
-  ],
-  "Peter Glenn_Snowboards": [
-   {
-    "item": {
-     "availability": "Check store",
-     "brand": "Arbor",
-     "image": "https://cdn11.bigcommerce.com/s-gvjzgt2kex/images/stencil/500x659/products/8967/174927/144861_151_LG__34265.1796158135.jpg?c=1",
-     "name": "Arbor Cadence Snowboard (Women's) - 2026 WINTER",
-     "part": "Snowboards",
-     "price_new": "294.99",
-     "price_old": "419.95",
-     "store": "Peter Glenn",
-     "technical_offers": [
-      {
-       "available": null,
-       "compare": 419.95,
-       "price": 294.99,
-       "specs": {
-        "gender": [
-         "Women's"
-        ]
-       },
-       "variant_id": "8967"
-      }
-     ],
-     "technical_specs": {
-      "gender": [
-       "Women's"
-      ]
-     },
-     "url": "https://www.peterglenn.com/arbor-cadence-snowboard-womens-2026-winter/"
-    },
-    "type": "removed"
-   },
-   {
-    "item": {
-     "availability": "Check store",
-     "brand": "Burton",
-     "image": "https://cdn11.bigcommerce.com/s-gvjzgt2kex/images/stencil/500x659/products/8924/178134/144721_154_LG__72240.1777957868.jpg?c=1",
-     "name": "Burton Counterbalance Camber Wide Snowboard (Adults') - 2026 WINTER",
-     "part": "Snowboards",
-     "price_new": "459.99",
-     "price_old": "659.95",
-     "store": "Peter Glenn",
-     "technical_offers": [
-      {
-       "available": null,
-       "compare": 659.95,
-       "price": 459.99,
-       "specs": {
-        "board_width": [
-         "Wide"
-        ],
-        "gender": [
-         "Men's"
-        ],
-        "profile": [
-         "Camber"
-        ]
-       },
-       "variant_id": "8924"
-      }
-     ],
-     "technical_specs": {
-      "board_width": [
-       "Wide"
-      ],
-      "gender": [
-       "Men's"
-      ],
-      "profile": [
-       "Camber"
-      ]
-     },
-     "url": "https://www.peterglenn.com/burton-counterbalance-camber-wide-snowboard-adults-2026-winter/"
+     "url": "https://skipro.com/products/ivy-w-binding-34w"
     },
     "type": "removed"
    }
@@ -132,46 +176,194 @@
   "Skipro_Snowboards": [
    {
     "item": {
+     "at_all_time_low": false,
      "availability": "Check store",
-     "brand": "Ride",
-     "image": "https://cdn.shopify.com/s/files/1/0568/2020/3697/products/ride_junior_lowride_2024_ski_pro_340952236.jpg?v=1689798758",
-     "name": "Ride Junior Lowride Snowboard 2024",
+     "brand": "Nitro",
+     "image": "https://cdn.shopify.com/s/files/1/0568/2020/3697/files/833136-001_Optisym-Womens_138_Product-1_jpg.webp?v=1729884960",
+     "images": [
+      "https://cdn.shopify.com/s/files/1/0568/2020/3697/files/833136-001_Optisym-Womens_138_Product-1_jpg.webp?v=1729884960",
+      "https://cdn.shopify.com/s/files/1/0568/2020/3697/files/833136-001_Optisym-Womens_Detail-1_jpg.webp?v=1729884972",
+      "https://cdn.shopify.com/s/files/1/0568/2020/3697/files/833136-001_Optisym-Womens_Detail-2_jpg.webp?v=1729884985",
+      "https://cdn.shopify.com/s/files/1/0568/2020/3697/files/833136-001_Optisym-Womens_Detail-4_jpg.webp?v=1729884998",
+      "https://cdn.shopify.com/s/files/1/0568/2020/3697/files/833136-001_Optisym-Womens_Detail-5_jpg.webp?v=1729885039"
+     ],
+     "name": "Nitro Women's Optisym Snowboard 2025",
      "part": "Snowboards",
-     "price_new": "199.95",
-     "price_old": "249.95",
+     "price_new": "319.95",
+     "price_old": "499.99",
      "product_type": "Snowboards",
      "store": "Skipro",
      "technical_offers": [
       {
        "available": true,
-       "compare": 249.95,
-       "price": 199.95,
+       "compare": 499.99,
+       "price": 319.95,
        "specs": {
+        "board_size": [
+         "142"
+        ],
         "gender": [
-         "Kids'"
-        ],
-        "ride_style": [
-         "Freestyle / Park"
-        ],
-        "shape": [
-         "True Twin"
+         "Women's"
         ]
        },
-       "variant_id": 42788792074417
+       "variant_id": 44464934256817
+      },
+      {
+       "available": true,
+       "compare": 499.99,
+       "price": 319.95,
+       "specs": {
+        "board_size": [
+         "146"
+        ],
+        "gender": [
+         "Women's"
+        ]
+       },
+       "variant_id": 44464934289585
       }
      ],
      "technical_specs": {
+      "board_size": [
+       "142",
+       "146"
+      ],
       "gender": [
-       "Kids'"
-      ],
-      "ride_style": [
-       "Freestyle / Park"
-      ],
-      "shape": [
-       "True Twin"
+       "Women's"
       ]
      },
-     "url": "https://skipro.com/products/ride_junior_lowride_snowboard"
+     "url": "https://skipro.com/products/optisym-ladies-45w"
+    },
+    "type": "new"
+   },
+   {
+    "item": {
+     "at_all_time_low": false,
+     "availability": "Check store",
+     "brand": "Ride",
+     "image": "https://cdn.shopify.com/s/files/1/0568/2020/3697/files/ride_2425_algorhythm_RD240273_1398_P_1.jpg?v=1732213570",
+     "images": [
+      "https://cdn.shopify.com/s/files/1/0568/2020/3697/files/ride_2425_algorhythm_RD240273_1398_P_1.jpg?v=1732213570",
+      "https://cdn.shopify.com/s/files/1/0568/2020/3697/files/ride_2425_algorhythm_RD240273_1398_A_5.jpg?v=1715208961",
+      "https://cdn.shopify.com/s/files/1/0568/2020/3697/files/ride_2425_algorhythm_RD240273_1398_A_1.jpg?v=1715208961",
+      "https://cdn.shopify.com/s/files/1/0568/2020/3697/files/ride_2425_algorhythm_RD240273_1398_A_4.jpg?v=1715208961",
+      "https://cdn.shopify.com/s/files/1/0568/2020/3697/files/ride_2425_algorhythm_RD240273_1398_A_3.jpg?v=1715208946",
+      "https://cdn.shopify.com/s/files/1/0568/2020/3697/files/ride_2425_algorhythm_RD240273_1398_A_2.jpg?v=1715208945"
+     ],
+     "name": "Ride Algorhythm Snowboard 2025",
+     "part": "Snowboards",
+     "price_new": "504.95",
+     "price_old": "629.95",
+     "product_type": "Snowboards",
+     "store": "Skipro",
+     "technical_offers": [
+      {
+       "available": true,
+       "compare": 629.95,
+       "price": 504.95,
+       "specs": {
+        "board_size": [
+         "154"
+        ]
+       },
+       "variant_id": 44001537196209
+      }
+     ],
+     "technical_specs": {
+      "board_size": [
+       "154"
+      ]
+     },
+     "url": "https://skipro.com/products/algorythm-45w"
+    },
+    "type": "new"
+   },
+   {
+    "item": {
+     "availability": "Check store",
+     "brand": "Head",
+     "image": "https://cdn.shopify.com/s/files/1/0568/2020/3697/files/Presentation-331614_TRUE2.0ice_1_DL.jpg?v=1724785686",
+     "images": [
+      "https://cdn.shopify.com/s/files/1/0568/2020/3697/files/Presentation-331614_TRUE2.0ice_1_DL.jpg?v=1724785686",
+      "https://cdn.shopify.com/s/files/1/0568/2020/3697/files/Presentation-331614_TRUE2.0ice_2-1.jpg?v=1724785686",
+      "https://cdn.shopify.com/s/files/1/0568/2020/3697/files/Presentation-331614_TRUE2.0ice_3_DL.jpg?v=1724785686",
+      "https://cdn.shopify.com/s/files/1/0568/2020/3697/files/Presentation-331614_TRUE2.0ice_2_DL-1.jpg?v=1724785686",
+      "https://cdn.shopify.com/s/files/1/0568/2020/3697/files/Presentation-331614_TRUE2.0ice_4_DL.jpg?v=1724785686",
+      "https://cdn.shopify.com/s/files/1/0568/2020/3697/files/Presentation-331614_TRUE_2.0_ice_3.jpg?v=1724785686"
+     ],
+     "name": "Head True 2.0 Ice Snowboard 2025",
+     "part": "Snowboards",
+     "price_new": "269.95",
+     "price_old": "379.00",
+     "product_type": "Snowboards",
+     "store": "Skipro",
+     "technical_offers": [
+      {
+       "available": true,
+       "compare": 379.0,
+       "price": 269.95,
+       "specs": {
+        "board_size": [
+         "154"
+        ]
+       },
+       "variant_id": 44541021061297
+      }
+     ],
+     "technical_specs": {
+      "board_size": [
+       "154"
+      ]
+     },
+     "url": "https://skipro.com/products/true-2-0-ice-45w",
+     "width": 2.0
+    },
+    "type": "removed"
+   },
+   {
+    "item": {
+     "availability": "Check store",
+     "brand": "GNU",
+     "image": "https://cdn.shopify.com/s/files/1/0568/2020/3697/files/2024-2025-Gnu-B-Nice-Snowboard-Orange-Base.jpg?v=1718134196",
+     "images": [
+      "https://cdn.shopify.com/s/files/1/0568/2020/3697/files/2024-2025-Gnu-B-Nice-Snowboard-Orange-Base.jpg?v=1718134196",
+      "https://cdn.shopify.com/s/files/1/0568/2020/3697/files/2024-2025-Gnu-B-Nice-Snowboard-White-Base.jpg?v=1718134612",
+      "https://cdn.shopify.com/s/files/1/0568/2020/3697/files/GNU-2425-B-NICE-SLIDERS.jpg?v=1718134612",
+      "https://cdn.shopify.com/s/files/1/0568/2020/3697/files/OriginalBananaContour_1020x1360_d9ad3cc8-cfa6-45b5-94b3-43ede63108fc.png?v=1718134612",
+      "https://cdn.shopify.com/s/files/1/0568/2020/3697/files/MagneTraction_GNU_2400x2400_9ecf0380-4c02-4f23-96b8-2da4cd93facc.jpg?v=1718134612",
+      "https://cdn.shopify.com/s/files/1/0568/2020/3697/files/MervinMade_environMENTAL_1020x1360_ENG_64553881-0934-4814-aeef-bf33008feb09.jpg?v=1718134612"
+     ],
+     "name": "GNU Women's B-Nice Snowboard 2025",
+     "part": "Snowboards",
+     "price_new": "349.95",
+     "price_old": "459.99",
+     "product_type": "Snowboards",
+     "store": "Skipro",
+     "technical_offers": [
+      {
+       "available": true,
+       "compare": 459.99,
+       "price": 349.95,
+       "specs": {
+        "board_size": [
+         "142"
+        ],
+        "gender": [
+         "Women's"
+        ]
+       },
+       "variant_id": 44237843398833
+      }
+     ],
+     "technical_specs": {
+      "board_size": [
+       "142"
+      ],
+      "gender": [
+       "Women's"
+      ]
+     },
+     "url": "https://skipro.com/products/b-nice-45w"
     },
     "type": "removed"
    }
@@ -179,20 +371,69 @@
   "Tactics_Boots": [
    {
     "item": {
-     "at_all_time_low": true,
      "availability": "Check store",
-     "brand": "ThirtyTwo",
-     "image": "https://www.tactics.com/a/gh5l/1a/thirtytwo-lashed-snowboard-boots-pat-fava-black-blue.jpg",
-     "name": "Thirtytwo Lashed Snowboard Boots 2026 - (pat fava) black/blue",
+     "brand": "Vans",
+     "image": "https://www.tactics.com/a/gfu6/1a/vans-womens-encore-pro-snowboard-boots-30th-anniversary-white-gray.jpg",
+     "name": "Vans Women's Encore Pro Snowboard Boots 2026 - 30th anniversary white/gray olive",
      "part": "Boots",
-     "price_new": "174.95",
-     "price_old": "349.9",
+     "price_new": "154.95",
+     "price_old": "309.9",
      "store": "Tactics",
      "technical_offers": [
       {
        "available": null,
-       "compare": 349.9,
-       "price": 174.95,
+       "compare": 309.9,
+       "price": 154.95,
+       "specs": {
+        "flex": [
+         "Medium"
+        ],
+        "gender": [
+         "Women's"
+        ],
+        "lacing": [
+         "BOA"
+        ],
+        "ride_style": [
+         "All-Mountain"
+        ]
+       }
+      }
+     ],
+     "technical_specs": {
+      "flex": [
+       "Medium"
+      ],
+      "gender": [
+       "Women's"
+      ],
+      "lacing": [
+       "BOA"
+      ],
+      "ride_style": [
+       "All-Mountain"
+      ]
+     },
+     "url": "https://www.tactics.com/vans/womens-encore-pro-snowboard-boots/30th-anniversary-white-gray-olive"
+    },
+    "type": "removed"
+   },
+   {
+    "item": {
+     "availability": "Check store",
+     "brand": "Vans",
+     "image": "https://www.tactics.com/a/gg7c/1a/vans-hi-standard-og-snowboard-boots-dillon-ojo-white.jpg",
+     "length": 99.95,
+     "name": "Vans Hi-Standard OG Snowboard Boots 2026 - (dillon ojo) white",
+     "part": "Boots",
+     "price_new": "99.95",
+     "price_old": "199.9",
+     "store": "Tactics",
+     "technical_offers": [
+      {
+       "available": null,
+       "compare": 199.9,
+       "price": 99.95,
        "specs": {
         "flex": [
          "Medium"
@@ -217,100 +458,57 @@
        "All-Mountain"
       ]
      },
-     "url": "https://www.tactics.com/thirtytwo/lashed-snowboard-boots/pat-fava-black-blue"
+     "url": "https://www.tactics.com/vans/hi-standard-og-snowboard-boots/dillon-ojo-white"
     },
-    "type": "new"
-   },
-   {
-    "item": {
-     "at_all_time_low": true,
-     "availability": "Check store",
-     "brand": "Ride",
-     "image": "https://www.tactics.com/a/g95c/1a/ride-octave-snowboard-boots-brown.jpg",
-     "name": "Ride Octave Snowboard Boots 2026 - brown",
-     "part": "Boots",
-     "price_new": "174.95",
-     "price_old": "349.9",
-     "store": "Tactics",
-     "technical_offers": [
-      {
-       "available": null,
-       "compare": 349.9,
-       "price": 174.95,
-       "specs": {
-        "flex": [
-         "Medium"
-        ],
-        "lacing": [
-         "BOA"
-        ],
-        "ride_style": [
-         "All-Mountain"
-        ]
-       }
-      }
-     ],
-     "technical_specs": {
-      "flex": [
-       "Medium"
-      ],
-      "lacing": [
-       "BOA"
-      ],
-      "ride_style": [
-       "All-Mountain"
-      ]
-     },
-     "url": "https://www.tactics.com/ride/octave-snowboard-boots/brown"
-    },
-    "type": "new"
+    "type": "removed"
    }
   ],
   "Tactics_Protection": [
    {
     "item": {
      "availability": "Check store",
-     "brand": "Anon",
-     "image": "https://www.tactics.com/a/e0fi/1a/anon-sync-replacement-lenses-perceive-cloudy-night-lens.jpg",
-     "length": 59.95,
-     "name": "Anon Sync Replacement Lenses - perceive cloudy night lens",
+     "brand": "Dragon",
+     "image": "https://www.tactics.com/a/em93/1a/dragon-dx3-l-otg-goggles-black-lumalens-red-ion-lens.jpg",
+     "length": 37.95,
+     "name": "Dragon DX3 L OTG Goggles - black/lumalens red ion lens",
      "part": "Protection",
-     "price_new": "59.95",
-     "price_old": "119.9",
+     "price_new": "37.95",
+     "price_old": "74.41",
      "store": "Tactics",
      "technical_offers": [
       {
        "available": null,
-       "compare": 119.9,
-       "price": 59.95,
+       "compare": 74.41,
+       "price": 37.95,
        "specs": {}
       }
      ],
      "technical_specs": {},
-     "url": "https://www.tactics.com/anon/sync-replacement-lenses/perceive-cloudy-night-lens"
+     "url": "https://www.tactics.com/dragon/dx3-l-otg-goggles/black-lumalens-red-ion-lens"
     },
     "type": "removed"
    },
    {
     "item": {
      "availability": "Check store",
-     "image": "https://www.tactics.com/a/gdu1/1a/protec-old-school-mips-snowboard-helmet-stealth-black.jpg",
-     "length": 72.95,
-     "name": "ProTec Old School MIPS Snowboard Helmet - stealth black",
+     "brand": "Dragon",
+     "image": "https://www.tactics.com/a/em94/1a/dragon-dx3-l-otg-goggles-blackout-lumalens-dark-smoke-lens.jpg",
+     "length": 37.95,
+     "name": "Dragon DX3 L OTG Goggles - blackout/lumalens dark smoke lens",
      "part": "Protection",
-     "price_new": "72.95",
-     "price_old": "145.9",
+     "price_new": "37.95",
+     "price_old": "74.41",
      "store": "Tactics",
      "technical_offers": [
       {
        "available": null,
-       "compare": 145.9,
-       "price": 72.95,
+       "compare": 74.41,
+       "price": 37.95,
        "specs": {}
       }
      ],
      "technical_specs": {},
-     "url": "https://www.tactics.com/protec/old-school-mips-snowboard-helmet/stealth-black"
+     "url": "https://www.tactics.com/dragon/dx3-l-otg-goggles/blackout-lumalens-dark-smoke-lens"
     },
     "type": "removed"
    }
@@ -318,34 +516,31 @@
   "Tactics_Snowboards": [
    {
     "item": {
-     "at_all_time_low": false,
      "availability": "Check store",
-     "image": "https://www.tactics.com/a/gir4/1a/snoplanks-snowboards-asym-twin-snowboard.jpg",
-     "name": "Snoplanks ASYM Twin Snowboard 2026",
+     "brand": "K2",
+     "image": "https://www.tactics.com/a/ei97/1a/k2-medium-snowboard-yellow.jpg",
+     "name": "K2 Medium Snowboard 2024",
      "part": "Snowboards",
-     "price_new": "325.00",
-     "price_old": "650.0",
+     "price_new": "274.95",
+     "price_old": "549.9",
      "store": "Tactics",
      "technical_offers": [
       {
        "available": null,
-       "compare": 650.0,
-       "price": 325.0,
+       "compare": 549.9,
+       "price": 274.95,
        "specs": {
         "board_size": [
-         "154"
-        ],
-        "board_width": [
-         "Regular"
+         "149"
         ],
         "flex": [
-         "Medium-Stiff"
+         "Medium"
         ],
         "profile": [
-         "Hybrid Camber"
+         "Camber"
         ],
         "ride_style": [
-         "All-Mountain"
+         "Freestyle / Park"
         ],
         "shape": [
          "True Twin"
@@ -355,100 +550,54 @@
      ],
      "technical_specs": {
       "board_size": [
-       "154"
-      ],
-      "board_width": [
-       "Regular"
+       "149"
       ],
       "flex": [
-       "Medium-Stiff"
+       "Medium"
       ],
       "profile": [
-       "Hybrid Camber"
+       "Camber"
       ],
       "ride_style": [
-       "All-Mountain"
+       "Freestyle / Park"
       ],
       "shape": [
        "True Twin"
       ]
      },
-     "url": "https://www.tactics.com/snoplanks-snowboards/asym-twin-snowboard"
-    },
-    "type": "new"
-   }
-  ],
-  "The Pro Ski and Ride_Boots": [
-   {
-    "item": {
-     "availability": "Check store",
-     "brand": "Nidecker",
-     "image": "https://cdn.shopify.com/s/files/1/0274/7731/1577/products/NideckerAltaiW.jpg?v=1657304014",
-     "images": [
-      "https://cdn.shopify.com/s/files/1/0274/7731/1577/products/NideckerAltaiW.jpg?v=1657304014",
-      "https://cdn.shopify.com/s/files/1/0274/7731/1577/files/altai-w_1.jpg?v=1719884900",
-      "https://cdn.shopify.com/s/files/1/0274/7731/1577/files/altai-w_2.jpg?v=1719884900",
-      "https://cdn.shopify.com/s/files/1/0274/7731/1577/files/altai-w.jpg?v=1719884900"
-     ],
-     "name": "Nidecker Altai W Snowboard Boots 2025",
-     "part": "Boots",
-     "price_new": "150.00",
-     "price_old": "319.95",
-     "product_type": "Snowboard Boots",
-     "store": "The Pro Ski and Ride",
-     "technical_offers": [
-      {
-       "available": true,
-       "compare": 319.95,
-       "price": 150.0,
-       "specs": {
-        "boot_size": [
-         "9.5"
-        ]
-       },
-       "variant_id": 40046326775897
-      }
-     ],
-     "technical_specs": {
-      "boot_size": [
-       "9.5"
-      ]
-     },
-     "url": "https://theproskiandride.com/products/nidecker-altai-w-snowboard-boots"
+     "url": "https://www.tactics.com/k2/medium-snowboard"
     },
     "type": "removed"
    }
   ],
-  "Utah Ski_Boots": [
+  "Utah Ski_Bindings": [
    {
     "item": {
      "availability": "Check store",
-     "brand": "K2",
-     "image": "https://cdn.shopify.com/s/files/1/0580/7410/3867/files/KB2512941013Large.jpg?v=1763401518",
+     "brand": "Salomon",
+     "image": "https://cdn.shopify.com/s/files/1/0580/7410/3867/files/L47930800_1_GHO_DISTRICT_NIRVANA.jpg?v=1763401300",
      "images": [
-      "https://cdn.shopify.com/s/files/1/0580/7410/3867/files/KB2512941013Large.jpg?v=1763401518",
-      "https://cdn.shopify.com/s/files/1/0580/7410/3867/files/KB2512941013Alternate1.jpg?v=1763401518",
-      "https://cdn.shopify.com/s/files/1/0580/7410/3867/files/KB2512941013Alternate2.jpg?v=1763401518",
-      "https://cdn.shopify.com/s/files/1/0580/7410/3867/files/KB2512941013Alternate3.jpg?v=1763401519",
-      "https://cdn.shopify.com/s/files/1/0580/7410/3867/files/KB2512941272Large.jpg?v=1763401518",
-      "https://cdn.shopify.com/s/files/1/0580/7410/3867/files/KB2512941272Alternate1.jpg?v=1763401518",
-      "https://cdn.shopify.com/s/files/1/0580/7410/3867/files/KB2512941272Alternate2.jpg?v=1763401519",
-      "https://cdn.shopify.com/s/files/1/0580/7410/3867/files/KB2512941272Alternate3.jpg?v=1763401518"
+      "https://cdn.shopify.com/s/files/1/0580/7410/3867/files/L47930800_1_GHO_DISTRICT_NIRVANA.jpg?v=1763401300",
+      "https://cdn.shopify.com/s/files/1/0580/7410/3867/files/L47930800_0_GHO_DISTRICT_NIRVANA.jpg?v=1763401300",
+      "https://cdn.shopify.com/s/files/1/0580/7410/3867/files/L47930800_2_GHO_DISTRICT_NIRVANA.jpg?v=1763401300"
      ],
-     "name": "K2 Maysis Mens Snowboard Boots 2026",
-     "part": "Boots",
-     "price_new": "227.97",
-     "price_old": "379.95",
-     "product_type": "H T M",
+     "name": "Salomon District Mens Snowboard Bindings 2026",
+     "part": "Bindings",
+     "price_new": "173.97",
+     "price_old": "289.95",
+     "product_type": "H D M",
      "store": "Utah Ski",
      "technical_offers": [
       {
        "available": true,
-       "compare": 379.95,
-       "price": 227.97,
+       "compare": 289.95,
+       "price": 173.97,
        "specs": {
-        "boot_size": [
-         "8"
+        "binding_size": [
+         "L"
+        ],
+        "binding_type": [
+         "Strap"
         ],
         "flex": [
          "Medium"
@@ -457,15 +606,18 @@
          "Men's"
         ],
         "ride_style": [
-         "All-Mountain"
+         "Freestyle / Park"
         ]
        },
-       "variant_id": 42517580873787
+       "variant_id": 42554935869499
       }
      ],
      "technical_specs": {
-      "boot_size": [
-       "8"
+      "binding_size": [
+       "L"
+      ],
+      "binding_type": [
+       "Strap"
       ],
       "flex": [
        "Medium"
@@ -474,10 +626,10 @@
        "Men's"
       ],
       "ride_style": [
-       "All-Mountain"
+       "Freestyle / Park"
       ]
      },
-     "url": "https://www.utahskis.com/products/k2-maysis-mens-snowboard-boots-2026"
+     "url": "https://www.utahskis.com/products/0198720051706-0198720051713-hardgoods-l47930800-men-purple-sboard-binding-season-2026-snowboard-bindings-type-strap-in-skill-level-advanced-skill-level-intermediate-snowboard-bindings-best-use-all-mountain-freestyle-flex-medium-snowboard-bindings-channel"
     },
     "type": "removed"
    }
@@ -485,6 +637,7 @@
   "Utah Ski_Snowboards": [
    {
     "item": {
+     "at_all_time_low": true,
      "availability": "Check store",
      "brand": "K2",
      "image": "https://cdn.shopify.com/s/files/1/0580/7410/3867/files/KB2510811398Large.jpg?v=1763401517",
@@ -538,7 +691,542 @@
      },
      "url": "https://www.utahskis.com/products/k2-almanac-mens-snowboard-2026"
     },
+    "type": "new"
+   },
+   {
+    "item": {
+     "availability": "Check store",
+     "brand": "Ride",
+     "image": "https://cdn.shopify.com/s/files/1/0580/7410/3867/files/RD2510411398Large.jpg?v=1763401310",
+     "images": [
+      "https://cdn.shopify.com/s/files/1/0580/7410/3867/files/RD2510411398Large.jpg?v=1763401310",
+      "https://cdn.shopify.com/s/files/1/0580/7410/3867/files/RD2510411398Alternate2.jpg?v=1763401310",
+      "https://cdn.shopify.com/s/files/1/0580/7410/3867/files/RD2510411398Alternate1.jpg?v=1763401310",
+      "https://cdn.shopify.com/s/files/1/0580/7410/3867/files/RD2510411398Alternate3.jpg?v=1763401310",
+      "https://cdn.shopify.com/s/files/1/0580/7410/3867/files/RD2510411398Alternate5.jpg?v=1763401310",
+      "https://cdn.shopify.com/s/files/1/0580/7410/3867/files/RD2510411398Alternate4.jpg?v=1763401310",
+      "https://cdn.shopify.com/s/files/1/0580/7410/3867/files/RD2510411398Alternate6.jpg?v=1761322215"
+     ],
+     "name": "Ride Smokescreen Mens Snowboard 2026",
+     "part": "Snowboards",
+     "price_new": "319.97",
+     "price_old": "539.95",
+     "product_type": "H B M",
+     "store": "Utah Ski",
+     "technical_offers": [
+      {
+       "available": true,
+       "compare": 539.95,
+       "price": 319.97,
+       "specs": {
+        "ability": [
+         "Advanced"
+        ],
+        "board_size": [
+         "158"
+        ],
+        "board_width": [
+         "Regular"
+        ],
+        "flex": [
+         "Medium"
+        ],
+        "gender": [
+         "Men's"
+        ],
+        "profile": [
+         "Rocker"
+        ],
+        "ride_style": [
+         "All-Mountain"
+        ],
+        "shape": [
+         "Directional"
+        ]
+       },
+       "variant_id": 42553839124539
+      }
+     ],
+     "technical_specs": {
+      "ability": [
+       "Advanced"
+      ],
+      "board_size": [
+       "158"
+      ],
+      "board_width": [
+       "Regular"
+      ],
+      "flex": [
+       "Medium"
+      ],
+      "gender": [
+       "Men's"
+      ],
+      "profile": [
+       "Rocker"
+      ],
+      "ride_style": [
+       "All-Mountain"
+      ],
+      "shape": [
+       "Directional"
+      ]
+     },
+     "url": "https://www.utahskis.com/products/ride-smokescreen-mens-snowboard-2026"
+    },
     "type": "removed"
+   }
+  ],
+  "Willis Ski and Board_Bindings": [
+   {
+    "at_all_time_low": true,
+    "delta": 40.0,
+    "item": {
+     "at_all_time_low": true,
+     "availability": "Check store",
+     "brand": "Rossignol",
+     "image": "https://cdn.shopify.com/s/files/1/0621/6001/1469/files/Rossignol_Battle_Snowboard_Bindings-H.webp?v=1792115293",
+     "images": [
+      "https://cdn.shopify.com/s/files/1/0621/6001/1469/files/Rossignol_Battle_Snowboard_Bindings-H.webp?v=1792115293",
+      "https://cdn.shopify.com/s/files/1/0621/6001/1469/files/Rossignol_20Battle_20Snowboard_20Bindings-H.webp?v=1791816735",
+      "https://cdn.shopify.com/s/files/1/0621/6001/1469/files/Rossignol_20Battle_20Snowboard_20Bindings_20Black_20BLue-Med-Lg-H.webp?v=1791816735",
+      "https://cdn.shopify.com/s/files/1/0621/6001/1469/files/Rossignol_20Battle_20Snowboard_20Bindings_20Black_20BLue-Sm-Med-H.webp?v=1791816735",
+      "https://cdn.shopify.com/s/files/1/0621/6001/1469/files/Rossignol_Battle_Snowboard_Bindings_Black_BLue-Sm-Med-H.webp?v=1792115293",
+      "https://cdn.shopify.com/s/files/1/0621/6001/1469/files/Rossignol_Battle_Snowboard_Bindings_Black_BLue-Med-Lg-H.webp?v=1792115293"
+     ],
+     "name": "Rossignol Battle Snowboard Bindings",
+     "part": "Bindings",
+     "price_new": "89.99",
+     "price_old": "179.95",
+     "product_type": "Snowboard Bindings",
+     "store": "Willis Ski and Board",
+     "technical_offers": [
+      {
+       "available": true,
+       "compare": 179.95,
+       "price": 89.99,
+       "specs": {
+        "binding_type": [
+         "Strap"
+        ],
+        "gender": [
+         "Men's"
+        ]
+       },
+       "variant_id": 48839239008461
+      }
+     ],
+     "technical_specs": {
+      "binding_type": [
+       "Strap"
+      ],
+      "gender": [
+       "Men's"
+      ]
+     },
+     "url": "https://www.willisskiandboard.com/products/rossignol-battle-snowboard-bindings"
+    },
+    "name": "Rossignol Battle Snowboard Bindings",
+    "new": "89.99",
+    "old": "129.99",
+    "percent_vs_prior": 30.8,
+    "type": "price_drop",
+    "url": "https://www.willisskiandboard.com/products/rossignol-battle-snowboard-bindings"
+   },
+   {
+    "at_all_time_low": true,
+    "delta": 45.97,
+    "item": {
+     "at_all_time_low": true,
+     "availability": "Check store",
+     "brand": "Bent Metal",
+     "image": "https://cdn.shopify.com/s/files/1/0621/6001/1469/files/Bent_Metal_Joint_Snowboard_Bindings_2024-H.webp?v=1792104609",
+     "images": [
+      "https://cdn.shopify.com/s/files/1/0621/6001/1469/files/Bent_Metal_Joint_Snowboard_Bindings_2024-H.webp?v=1792104609",
+      "https://cdn.shopify.com/s/files/1/0621/6001/1469/files/Bent_20Metal_20Joint_20Snowboard_20Bindings_202024-H.webp?v=1791816212",
+      "https://cdn.shopify.com/s/files/1/0621/6001/1469/files/Bent_20Metal_20Joint_20Snowboard_20Bindings_202024_20Blue_20Black-Large-H.webp?v=1791816212",
+      "https://cdn.shopify.com/s/files/1/0621/6001/1469/files/Bent_20Metal_20Joint_20Snowboard_20Bindings_202024_20Blue_20Black-Med-H.webp?v=1791816212",
+      "https://cdn.shopify.com/s/files/1/0621/6001/1469/files/Bent_20Metal_20Joint_20Snowboard_20Bindings_202024_20Gray-Med-H.webp?v=1791816212",
+      "https://cdn.shopify.com/s/files/1/0621/6001/1469/files/Bent_Metal_Joint_Snowboard_Bindings_2024_Blue_Black-Med-H.webp?v=1792104609",
+      "https://cdn.shopify.com/s/files/1/0621/6001/1469/files/Bent_Metal_Joint_Snowboard_Bindings_2024_Blue_Black-Large-H.webp?v=1792104609",
+      "https://cdn.shopify.com/s/files/1/0621/6001/1469/files/Bent_Metal_Joint_Snowboard_Bindings_2024_Gray-Med-H.webp?v=1792104609"
+     ],
+     "name": "Bent Metal Joint Snowboard Bindings",
+     "part": "Bindings",
+     "price_new": "129.99",
+     "price_old": "219.95",
+     "product_type": "Snowboard Bindings",
+     "store": "Willis Ski and Board",
+     "technical_offers": [
+      {
+       "available": true,
+       "compare": 219.95,
+       "price": 129.99,
+       "specs": {
+        "binding_type": [
+         "Strap"
+        ],
+        "gender": [
+         "Men's"
+        ]
+       },
+       "variant_id": 48839204667597
+      }
+     ],
+     "technical_specs": {
+      "binding_type": [
+       "Strap"
+      ],
+      "gender": [
+       "Men's"
+      ]
+     },
+     "url": "https://www.willisskiandboard.com/products/bent-metal-joint-snowboard-bindings-2024"
+    },
+    "name": "Bent Metal Joint Snowboard Bindings",
+    "new": "129.99",
+    "old": "175.96",
+    "percent_vs_prior": 26.1,
+    "type": "price_drop",
+    "url": "https://www.willisskiandboard.com/products/bent-metal-joint-snowboard-bindings-2024"
+   },
+   {
+    "at_all_time_low": true,
+    "delta": 61.97,
+    "item": {
+     "at_all_time_low": true,
+     "availability": "Check store",
+     "brand": "Bent Metal",
+     "image": "https://cdn.shopify.com/s/files/1/0621/6001/1469/files/Bent_Metal_Axtion_Snowboard_Bindings_2024_Black-Large-H.webp?v=1793455184",
+     "images": [
+      "https://cdn.shopify.com/s/files/1/0621/6001/1469/files/Bent_Metal_Axtion_Snowboard_Bindings_2024_Black-Large-H.webp?v=1793455184",
+      "https://cdn.shopify.com/s/files/1/0621/6001/1469/files/Bent_20Metal_20Axtion_20Snowboard_20Bindings_202024_20Black-Large-H.webp?v=1791816204"
+     ],
+     "name": "Bent Metal Axtion Snowboard Bindings",
+     "part": "Bindings",
+     "price_new": "169.99",
+     "price_old": "289.95",
+     "product_type": "Snowboard Bindings",
+     "store": "Willis Ski and Board",
+     "technical_offers": [
+      {
+       "available": true,
+       "compare": 289.95,
+       "price": 169.99,
+       "specs": {
+        "binding_type": [
+         "Strap"
+        ],
+        "gender": [
+         "Men's"
+        ]
+       },
+       "variant_id": 48839204405453
+      },
+      {
+       "available": true,
+       "compare": 289.95,
+       "price": 169.99,
+       "specs": {
+        "binding_size": [
+         "L"
+        ],
+        "binding_type": [
+         "Strap"
+        ],
+        "gender": [
+         "Men's"
+        ]
+       },
+       "variant_id": 48839204438221
+      }
+     ],
+     "technical_specs": {
+      "binding_size": [
+       "L"
+      ],
+      "binding_type": [
+       "Strap"
+      ],
+      "gender": [
+       "Men's"
+      ]
+     },
+     "url": "https://www.willisskiandboard.com/products/bent-metal-axtion-snowboard-bindings-2024"
+    },
+    "name": "Bent Metal Axtion Snowboard Bindings",
+    "new": "169.99",
+    "old": "231.96",
+    "percent_vs_prior": 26.7,
+    "type": "price_drop",
+    "url": "https://www.willisskiandboard.com/products/bent-metal-axtion-snowboard-bindings-2024"
+   },
+   {
+    "at_all_time_low": true,
+    "delta": 87.97,
+    "item": {
+     "at_all_time_low": true,
+     "availability": "Check store",
+     "brand": "Bent Metal",
+     "image": "https://cdn.shopify.com/s/files/1/0621/6001/1469/files/Bent_Metal_Cor-Pro_Snowboard_Bindings_2024-H.webp?v=1792104604",
+     "images": [
+      "https://cdn.shopify.com/s/files/1/0621/6001/1469/files/Bent_Metal_Cor-Pro_Snowboard_Bindings_2024-H.webp?v=1792104604",
+      "https://cdn.shopify.com/s/files/1/0621/6001/1469/files/Bent_20Metal_20Cor-Pro_20Snowboard_20Bindings_202024-H.webp?v=1791816207"
+     ],
+     "name": "Bent Metal Cor-pro Snowboard Bindings",
+     "part": "Bindings",
+     "price_new": "199.99",
+     "price_old": "359.95",
+     "product_type": "Snowboard Bindings",
+     "store": "Willis Ski and Board",
+     "technical_offers": [
+      {
+       "available": true,
+       "compare": 359.95,
+       "price": 199.99,
+       "specs": {
+        "binding_type": [
+         "Strap"
+        ],
+        "gender": [
+         "Men's"
+        ]
+       },
+       "variant_id": 48839204503757
+      },
+      {
+       "available": true,
+       "compare": 359.95,
+       "price": 199.99,
+       "specs": {
+        "binding_type": [
+         "Strap"
+        ],
+        "gender": [
+         "Men's"
+        ]
+       },
+       "variant_id": 48839204536525
+      }
+     ],
+     "technical_specs": {
+      "binding_type": [
+       "Strap"
+      ],
+      "gender": [
+       "Men's"
+      ]
+     },
+     "url": "https://www.willisskiandboard.com/products/bent-metal-cor-pro-snowboard-bindings"
+    },
+    "name": "Bent Metal Cor-pro Snowboard Bindings",
+    "new": "199.99",
+    "old": "287.96",
+    "percent_vs_prior": 30.5,
+    "type": "price_drop",
+    "url": "https://www.willisskiandboard.com/products/bent-metal-cor-pro-snowboard-bindings"
+   },
+   {
+    "at_all_time_low": true,
+    "delta": 30.0,
+    "item": {
+     "at_all_time_low": true,
+     "availability": "Check store",
+     "brand": "Bent Metal",
+     "image": "https://cdn.shopify.com/s/files/1/0621/6001/1469/files/Bent_Metal_Stylist_Snowboard_Bindings_2024-H.webp?v=1792104600",
+     "images": [
+      "https://cdn.shopify.com/s/files/1/0621/6001/1469/files/Bent_Metal_Stylist_Snowboard_Bindings_2024-H.webp?v=1792104600",
+      "https://cdn.shopify.com/s/files/1/0621/6001/1469/files/Bent_20Metal_20Stylist_20Snowboard_20Bindings_202024-H.webp?v=1791816218",
+      "https://cdn.shopify.com/s/files/1/0621/6001/1469/files/Bent_20Metal_20Stylist_20Snowboard_20Bindings_202024_20Orange_20Blue-Med-H.webp?v=1791816219",
+      "https://cdn.shopify.com/s/files/1/0621/6001/1469/files/Bent_Metal_Stylist_Snowboard_Bindings_2024_Orange_Blue-Med-H.webp?v=1792104600"
+     ],
+     "name": "Bent Metal Stylist Snowboard Bindings",
+     "part": "Bindings",
+     "price_new": "169.99",
+     "price_old": "289.95",
+     "product_type": "Snowboard Bindings",
+     "store": "Willis Ski and Board",
+     "technical_offers": [
+      {
+       "available": true,
+       "compare": 289.95,
+       "price": 169.99,
+       "specs": {
+        "binding_type": [
+         "Strap"
+        ],
+        "gender": [
+         "Women's"
+        ]
+       },
+       "variant_id": 48839204864205
+      }
+     ],
+     "technical_specs": {
+      "binding_type": [
+       "Strap"
+      ],
+      "gender": [
+       "Women's"
+      ]
+     },
+     "url": "https://www.willisskiandboard.com/products/bent-metal-stylist-snowboard-bindings"
+    },
+    "name": "Bent Metal Stylist Snowboard Bindings",
+    "new": "169.99",
+    "old": "199.99",
+    "percent_vs_prior": 15.0,
+    "type": "price_drop",
+    "url": "https://www.willisskiandboard.com/products/bent-metal-stylist-snowboard-bindings"
+   }
+  ],
+  "Willis Ski and Board_Boots": [
+   {
+    "at_all_time_low": true,
+    "delta": 20.0,
+    "item": {
+     "at_all_time_low": true,
+     "availability": "Check store",
+     "brand": "Salomon",
+     "image": "https://cdn.shopify.com/s/files/1/0621/6001/1469/files/Salomon_Ivy_Boa_SJ_Snowboard_Boots_2024-H.webp?v=1792116163",
+     "images": [
+      "https://cdn.shopify.com/s/files/1/0621/6001/1469/files/Salomon_Ivy_Boa_SJ_Snowboard_Boots_2024-H.webp?v=1792116163",
+      "https://cdn.shopify.com/s/files/1/0621/6001/1469/files/Salomon_20Ivy_20Boa_20SJ_20Snowboard_20Boots_202024-H.webp?v=1791816823",
+      "https://cdn.shopify.com/s/files/1/0621/6001/1469/files/Salomon_20Ivy_20Boa_20SJ_20Snowboard_20Boots_202024_20Copen_20Blue-7-H.webp?v=1791816823",
+      "https://cdn.shopify.com/s/files/1/0621/6001/1469/files/Salomon_20Ivy_20Boa_20SJ_20Snowboard_20Boots_202024_20Copen_20Blue-7-5-H.webp?v=1791816823",
+      "https://cdn.shopify.com/s/files/1/0621/6001/1469/files/Salomon_20Ivy_20Boa_20SJ_20Snowboard_20Boots_202024_20Copen_20Blue-8-H.webp?v=1791816823",
+      "https://cdn.shopify.com/s/files/1/0621/6001/1469/files/Salomon_Ivy_Boa_SJ_Snowboard_Boots_2024_Copen_Blue-7-5-H.webp?v=1792116163",
+      "https://cdn.shopify.com/s/files/1/0621/6001/1469/files/Salomon_Ivy_Boa_SJ_Snowboard_Boots_2024_Copen_Blue-7-H.webp?v=1792116163",
+      "https://cdn.shopify.com/s/files/1/0621/6001/1469/files/Salomon_Ivy_Boa_SJ_Snowboard_Boots_2024_Copen_Blue-8-H.webp?v=1792116163"
+     ],
+     "name": "Salomon Ivy Boa Sj Snowboard Boots",
+     "part": "Boots",
+     "price_new": "219.99",
+     "price_old": "339.95",
+     "product_type": "Womens Snowboard Boots",
+     "store": "Willis Ski and Board",
+     "technical_offers": [
+      {
+       "available": true,
+       "compare": 339.95,
+       "price": 219.99,
+       "specs": {
+        "boot_size": [
+         "7"
+        ],
+        "gender": [
+         "Women's"
+        ],
+        "lacing": [
+         "BOA"
+        ]
+       },
+       "variant_id": 48839246282957
+      },
+      {
+       "available": true,
+       "compare": 359.95,
+       "price": 229.99,
+       "specs": {
+        "boot_size": [
+         "6"
+        ],
+        "gender": [
+         "Women's"
+        ],
+        "lacing": [
+         "BOA"
+        ]
+       },
+       "variant_id": 48839246020813
+      }
+     ],
+     "technical_specs": {
+      "boot_size": [
+       "7",
+       "6"
+      ],
+      "gender": [
+       "Women's"
+      ],
+      "lacing": [
+       "BOA"
+      ]
+     },
+     "url": "https://www.willisskiandboard.com/products/salomon-ivy-boa-sj-snowboard-boots-2024",
+     "versions": [
+      {
+       "image": "https://cdn.shopify.com/s/files/1/0621/6001/1469/files/Salomon_Ivy_Boa_SJ_Snowboard_Boots_2025-H.webp?v=1792116170",
+       "price_new": "229.99",
+       "price_old": "359.95",
+       "url": "https://www.willisskiandboard.com/products/salomon-ivy-boa-sj-snowboard-boots"
+      }
+     ]
+    },
+    "name": "Salomon Ivy Boa Sj Snowboard Boots",
+    "new": "219.99",
+    "old": "239.99",
+    "percent_vs_prior": 8.3,
+    "type": "price_drop",
+    "url": "https://www.willisskiandboard.com/products/salomon-ivy-boa-sj-snowboard-boots-2024"
+   }
+  ],
+  "Willis Ski and Board_Snowboards": [
+   {
+    "at_all_time_low": true,
+    "delta": 80.0,
+    "item": {
+     "at_all_time_low": true,
+     "availability": "Check store",
+     "brand": "Never Summer",
+     "image": "https://cdn.shopify.com/s/files/1/0621/6001/1469/files/Never_Summer_Lady_FR_Snowboards_2025-H.webp?v=1792112529",
+     "images": [
+      "https://cdn.shopify.com/s/files/1/0621/6001/1469/files/Never_Summer_Lady_FR_Snowboards_2025-H.webp?v=1792112529",
+      "https://cdn.shopify.com/s/files/1/0621/6001/1469/files/Never_20Summer_20Lady_20FR_20Snowboards_202025-H.webp?v=1791816519",
+      "https://cdn.shopify.com/s/files/1/0621/6001/1469/files/Never_20Summer_20Lady_20FR_20Snowboards_202025_20Womens-144-H.webp?v=1791816519",
+      "https://cdn.shopify.com/s/files/1/0621/6001/1469/files/Never_20Summer_20Lady_20FR_20Snowboards_202025_20Womens-147-H.webp?v=1791816519",
+      "https://cdn.shopify.com/s/files/1/0621/6001/1469/files/Never_Summer_Lady_FR_Snowboards_2025_Womens-144-H.webp?v=1792112529",
+      "https://cdn.shopify.com/s/files/1/0621/6001/1469/files/Never_Summer_Lady_FR_Snowboards_2025_Womens-147-H.webp?v=1792112529"
+     ],
+     "name": "Never Summer Lady Fr Snowboards",
+     "part": "Snowboards",
+     "price_new": "399.99",
+     "price_old": "649.95",
+     "product_type": "Womens Snowboard Boards",
+     "store": "Willis Ski and Board",
+     "technical_offers": [
+      {
+       "available": true,
+       "compare": 649.95,
+       "price": 399.99,
+       "specs": {
+        "board_size": [
+         "147"
+        ],
+        "gender": [
+         "Women's"
+        ]
+       },
+       "variant_id": 48839227408589
+      }
+     ],
+     "technical_specs": {
+      "board_size": [
+       "147"
+      ],
+      "gender": [
+       "Women's"
+      ]
+     },
+     "url": "https://www.willisskiandboard.com/products/never-summer-lady-fr-snowboards"
+    },
+    "name": "Never Summer Lady Fr Snowboards",
+    "new": "399.99",
+    "old": "479.99",
+    "percent_vs_prior": 16.7,
+    "type": "price_drop",
+    "url": "https://www.willisskiandboard.com/products/never-summer-lady-fr-snowboards"
    }
   ]
  },
@@ -565,21 +1253,21 @@
     "part": "Bindings"
    },
    {
-    "cheapest_price": 143.96,
-    "key": "sport|Bindings|nitro|ivy|snowboard",
-    "label": "Nitro ivy snowboard",
+    "cheapest_price": 159.95,
+    "key": "sport|Bindings|salomon|district|snowboard",
+    "label": "Salomon district snowboard",
     "offers": [
      {
-      "name": "Nitro Ivy Snowboard Binding Womens 2023",
-      "price": 143.96,
-      "store": "Aspen Ski and Board",
-      "url": "https://aspenskiandboard.com/products/nitro-ivy-snowboard-binding-womens-2023"
+      "name": "Salomon District Snowboard Binding 2022-2023",
+      "price": 159.95,
+      "store": "Skipro",
+      "url": "https://skipro.com/products/salomon_district_snowboard_binding"
      },
      {
-      "name": "Nitro Women's Ivy Snowboard Binding 2024",
-      "price": 199.95,
-      "store": "Skipro",
-      "url": "https://skipro.com/products/ivy-w-binding-34w"
+      "name": "Salomon District Snowboard Bindings 2025",
+      "price": 215.96,
+      "store": "Utah Ski",
+      "url": "https://www.utahskis.com/products/salomon-district-snowboard-bindings-2025"
      }
     ],
     "part": "Bindings"
@@ -720,26 +1408,6 @@
       "price": 139.97,
       "store": "Utah Ski",
       "url": "https://www.utahskis.com/products/arbor-acacia-snowboard-bindings-2026"
-     }
-    ],
-    "part": "Bindings"
-   },
-   {
-    "cheapest_price": 159.95,
-    "key": "sport|Bindings|salomon|district|snowboard",
-    "label": "Salomon district snowboard",
-    "offers": [
-     {
-      "name": "Salomon District Snowboard Binding 2022-2023",
-      "price": 159.95,
-      "store": "Skipro",
-      "url": "https://skipro.com/products/salomon_district_snowboard_binding"
-     },
-     {
-      "name": "Salomon District Mens Snowboard Bindings 2026",
-      "price": 173.97,
-      "store": "Utah Ski",
-      "url": "https://www.utahskis.com/products/0198720051706-0198720051713-hardgoods-l47930800-men-purple-sboard-binding-season-2026-snowboard-bindings-type-strap-in-skill-level-advanced-skill-level-intermediate-snowboard-bindings-best-use-all-mountain-freestyle-flex-medium-snowboard-bindings-channel"
      }
     ],
     "part": "Bindings"
@@ -1577,26 +2245,6 @@
     "part": "Snowboards"
    },
    {
-    "cheapest_price": 319.97,
-    "key": "sport|Snowboards|ride|smokescreen|snowboard",
-    "label": "Ride smokescreen snowboard",
-    "offers": [
-     {
-      "name": "Ride Smokescreen Snowboard (Men's) - 2026 WINTER",
-      "price": 349.99,
-      "store": "Peter Glenn",
-      "url": "https://www.peterglenn.com/ride-smokescreen-snowboard-mens-2026-winter/"
-     },
-     {
-      "name": "Ride Smokescreen Mens Snowboard 2026",
-      "price": 319.97,
-      "store": "Utah Ski",
-      "url": "https://www.utahskis.com/products/ride-smokescreen-mens-snowboard-2026"
-     }
-    ],
-    "part": "Snowboards"
-   },
-   {
     "cheapest_price": 299.97,
     "key": "sport|Snowboards|salomon|bliss|snowboard",
     "label": "Salomon bliss snowboard",
@@ -1697,217 +2345,670 @@
     "part": "Snowboards"
    }
   ],
-  "drops": [],
+  "drops": [
+   {
+    "at_all_time_low": true,
+    "delta": 80.0,
+    "item": {
+     "at_all_time_low": true,
+     "availability": "Check store",
+     "brand": "Never Summer",
+     "image": "https://cdn.shopify.com/s/files/1/0621/6001/1469/files/Never_Summer_Lady_FR_Snowboards_2025-H.webp?v=1792112529",
+     "images": [
+      "https://cdn.shopify.com/s/files/1/0621/6001/1469/files/Never_Summer_Lady_FR_Snowboards_2025-H.webp?v=1792112529",
+      "https://cdn.shopify.com/s/files/1/0621/6001/1469/files/Never_20Summer_20Lady_20FR_20Snowboards_202025-H.webp?v=1791816519",
+      "https://cdn.shopify.com/s/files/1/0621/6001/1469/files/Never_20Summer_20Lady_20FR_20Snowboards_202025_20Womens-144-H.webp?v=1791816519",
+      "https://cdn.shopify.com/s/files/1/0621/6001/1469/files/Never_20Summer_20Lady_20FR_20Snowboards_202025_20Womens-147-H.webp?v=1791816519",
+      "https://cdn.shopify.com/s/files/1/0621/6001/1469/files/Never_Summer_Lady_FR_Snowboards_2025_Womens-144-H.webp?v=1792112529",
+      "https://cdn.shopify.com/s/files/1/0621/6001/1469/files/Never_Summer_Lady_FR_Snowboards_2025_Womens-147-H.webp?v=1792112529"
+     ],
+     "name": "Never Summer Lady Fr Snowboards",
+     "part": "Snowboards",
+     "price_new": "399.99",
+     "price_old": "649.95",
+     "product_type": "Womens Snowboard Boards",
+     "store": "Willis Ski and Board",
+     "technical_offers": [
+      {
+       "available": true,
+       "compare": 649.95,
+       "price": 399.99,
+       "specs": {
+        "board_size": [
+         "147"
+        ],
+        "gender": [
+         "Women's"
+        ]
+       },
+       "variant_id": 48839227408589
+      }
+     ],
+     "technical_specs": {
+      "board_size": [
+       "147"
+      ],
+      "gender": [
+       "Women's"
+      ]
+     },
+     "url": "https://www.willisskiandboard.com/products/never-summer-lady-fr-snowboards"
+    },
+    "name": "Never Summer Lady Fr Snowboards",
+    "new": "399.99",
+    "old": "479.99",
+    "percent_vs_prior": 16.7,
+    "type": "price_drop",
+    "url": "https://www.willisskiandboard.com/products/never-summer-lady-fr-snowboards"
+   },
+   {
+    "at_all_time_low": true,
+    "delta": 40.0,
+    "item": {
+     "at_all_time_low": true,
+     "availability": "Check store",
+     "brand": "Rossignol",
+     "image": "https://cdn.shopify.com/s/files/1/0621/6001/1469/files/Rossignol_Battle_Snowboard_Bindings-H.webp?v=1792115293",
+     "images": [
+      "https://cdn.shopify.com/s/files/1/0621/6001/1469/files/Rossignol_Battle_Snowboard_Bindings-H.webp?v=1792115293",
+      "https://cdn.shopify.com/s/files/1/0621/6001/1469/files/Rossignol_20Battle_20Snowboard_20Bindings-H.webp?v=1791816735",
+      "https://cdn.shopify.com/s/files/1/0621/6001/1469/files/Rossignol_20Battle_20Snowboard_20Bindings_20Black_20BLue-Med-Lg-H.webp?v=1791816735",
+      "https://cdn.shopify.com/s/files/1/0621/6001/1469/files/Rossignol_20Battle_20Snowboard_20Bindings_20Black_20BLue-Sm-Med-H.webp?v=1791816735",
+      "https://cdn.shopify.com/s/files/1/0621/6001/1469/files/Rossignol_Battle_Snowboard_Bindings_Black_BLue-Sm-Med-H.webp?v=1792115293",
+      "https://cdn.shopify.com/s/files/1/0621/6001/1469/files/Rossignol_Battle_Snowboard_Bindings_Black_BLue-Med-Lg-H.webp?v=1792115293"
+     ],
+     "name": "Rossignol Battle Snowboard Bindings",
+     "part": "Bindings",
+     "price_new": "89.99",
+     "price_old": "179.95",
+     "product_type": "Snowboard Bindings",
+     "store": "Willis Ski and Board",
+     "technical_offers": [
+      {
+       "available": true,
+       "compare": 179.95,
+       "price": 89.99,
+       "specs": {
+        "binding_type": [
+         "Strap"
+        ],
+        "gender": [
+         "Men's"
+        ]
+       },
+       "variant_id": 48839239008461
+      }
+     ],
+     "technical_specs": {
+      "binding_type": [
+       "Strap"
+      ],
+      "gender": [
+       "Men's"
+      ]
+     },
+     "url": "https://www.willisskiandboard.com/products/rossignol-battle-snowboard-bindings"
+    },
+    "name": "Rossignol Battle Snowboard Bindings",
+    "new": "89.99",
+    "old": "129.99",
+    "percent_vs_prior": 30.8,
+    "type": "price_drop",
+    "url": "https://www.willisskiandboard.com/products/rossignol-battle-snowboard-bindings"
+   },
+   {
+    "at_all_time_low": true,
+    "delta": 45.97,
+    "item": {
+     "at_all_time_low": true,
+     "availability": "Check store",
+     "brand": "Bent Metal",
+     "image": "https://cdn.shopify.com/s/files/1/0621/6001/1469/files/Bent_Metal_Joint_Snowboard_Bindings_2024-H.webp?v=1792104609",
+     "images": [
+      "https://cdn.shopify.com/s/files/1/0621/6001/1469/files/Bent_Metal_Joint_Snowboard_Bindings_2024-H.webp?v=1792104609",
+      "https://cdn.shopify.com/s/files/1/0621/6001/1469/files/Bent_20Metal_20Joint_20Snowboard_20Bindings_202024-H.webp?v=1791816212",
+      "https://cdn.shopify.com/s/files/1/0621/6001/1469/files/Bent_20Metal_20Joint_20Snowboard_20Bindings_202024_20Blue_20Black-Large-H.webp?v=1791816212",
+      "https://cdn.shopify.com/s/files/1/0621/6001/1469/files/Bent_20Metal_20Joint_20Snowboard_20Bindings_202024_20Blue_20Black-Med-H.webp?v=1791816212",
+      "https://cdn.shopify.com/s/files/1/0621/6001/1469/files/Bent_20Metal_20Joint_20Snowboard_20Bindings_202024_20Gray-Med-H.webp?v=1791816212",
+      "https://cdn.shopify.com/s/files/1/0621/6001/1469/files/Bent_Metal_Joint_Snowboard_Bindings_2024_Blue_Black-Med-H.webp?v=1792104609",
+      "https://cdn.shopify.com/s/files/1/0621/6001/1469/files/Bent_Metal_Joint_Snowboard_Bindings_2024_Blue_Black-Large-H.webp?v=1792104609",
+      "https://cdn.shopify.com/s/files/1/0621/6001/1469/files/Bent_Metal_Joint_Snowboard_Bindings_2024_Gray-Med-H.webp?v=1792104609"
+     ],
+     "name": "Bent Metal Joint Snowboard Bindings",
+     "part": "Bindings",
+     "price_new": "129.99",
+     "price_old": "219.95",
+     "product_type": "Snowboard Bindings",
+     "store": "Willis Ski and Board",
+     "technical_offers": [
+      {
+       "available": true,
+       "compare": 219.95,
+       "price": 129.99,
+       "specs": {
+        "binding_type": [
+         "Strap"
+        ],
+        "gender": [
+         "Men's"
+        ]
+       },
+       "variant_id": 48839204667597
+      }
+     ],
+     "technical_specs": {
+      "binding_type": [
+       "Strap"
+      ],
+      "gender": [
+       "Men's"
+      ]
+     },
+     "url": "https://www.willisskiandboard.com/products/bent-metal-joint-snowboard-bindings-2024"
+    },
+    "name": "Bent Metal Joint Snowboard Bindings",
+    "new": "129.99",
+    "old": "175.96",
+    "percent_vs_prior": 26.1,
+    "type": "price_drop",
+    "url": "https://www.willisskiandboard.com/products/bent-metal-joint-snowboard-bindings-2024"
+   },
+   {
+    "at_all_time_low": true,
+    "delta": 61.97,
+    "item": {
+     "at_all_time_low": true,
+     "availability": "Check store",
+     "brand": "Bent Metal",
+     "image": "https://cdn.shopify.com/s/files/1/0621/6001/1469/files/Bent_Metal_Axtion_Snowboard_Bindings_2024_Black-Large-H.webp?v=1793455184",
+     "images": [
+      "https://cdn.shopify.com/s/files/1/0621/6001/1469/files/Bent_Metal_Axtion_Snowboard_Bindings_2024_Black-Large-H.webp?v=1793455184",
+      "https://cdn.shopify.com/s/files/1/0621/6001/1469/files/Bent_20Metal_20Axtion_20Snowboard_20Bindings_202024_20Black-Large-H.webp?v=1791816204"
+     ],
+     "name": "Bent Metal Axtion Snowboard Bindings",
+     "part": "Bindings",
+     "price_new": "169.99",
+     "price_old": "289.95",
+     "product_type": "Snowboard Bindings",
+     "store": "Willis Ski and Board",
+     "technical_offers": [
+      {
+       "available": true,
+       "compare": 289.95,
+       "price": 169.99,
+       "specs": {
+        "binding_type": [
+         "Strap"
+        ],
+        "gender": [
+         "Men's"
+        ]
+       },
+       "variant_id": 48839204405453
+      },
+      {
+       "available": true,
+       "compare": 289.95,
+       "price": 169.99,
+       "specs": {
+        "binding_size": [
+         "L"
+        ],
+        "binding_type": [
+         "Strap"
+        ],
+        "gender": [
+         "Men's"
+        ]
+       },
+       "variant_id": 48839204438221
+      }
+     ],
+     "technical_specs": {
+      "binding_size": [
+       "L"
+      ],
+      "binding_type": [
+       "Strap"
+      ],
+      "gender": [
+       "Men's"
+      ]
+     },
+     "url": "https://www.willisskiandboard.com/products/bent-metal-axtion-snowboard-bindings-2024"
+    },
+    "name": "Bent Metal Axtion Snowboard Bindings",
+    "new": "169.99",
+    "old": "231.96",
+    "percent_vs_prior": 26.7,
+    "type": "price_drop",
+    "url": "https://www.willisskiandboard.com/products/bent-metal-axtion-snowboard-bindings-2024"
+   },
+   {
+    "at_all_time_low": true,
+    "delta": 87.97,
+    "item": {
+     "at_all_time_low": true,
+     "availability": "Check store",
+     "brand": "Bent Metal",
+     "image": "https://cdn.shopify.com/s/files/1/0621/6001/1469/files/Bent_Metal_Cor-Pro_Snowboard_Bindings_2024-H.webp?v=1792104604",
+     "images": [
+      "https://cdn.shopify.com/s/files/1/0621/6001/1469/files/Bent_Metal_Cor-Pro_Snowboard_Bindings_2024-H.webp?v=1792104604",
+      "https://cdn.shopify.com/s/files/1/0621/6001/1469/files/Bent_20Metal_20Cor-Pro_20Snowboard_20Bindings_202024-H.webp?v=1791816207"
+     ],
+     "name": "Bent Metal Cor-pro Snowboard Bindings",
+     "part": "Bindings",
+     "price_new": "199.99",
+     "price_old": "359.95",
+     "product_type": "Snowboard Bindings",
+     "store": "Willis Ski and Board",
+     "technical_offers": [
+      {
+       "available": true,
+       "compare": 359.95,
+       "price": 199.99,
+       "specs": {
+        "binding_type": [
+         "Strap"
+        ],
+        "gender": [
+         "Men's"
+        ]
+       },
+       "variant_id": 48839204503757
+      },
+      {
+       "available": true,
+       "compare": 359.95,
+       "price": 199.99,
+       "specs": {
+        "binding_type": [
+         "Strap"
+        ],
+        "gender": [
+         "Men's"
+        ]
+       },
+       "variant_id": 48839204536525
+      }
+     ],
+     "technical_specs": {
+      "binding_type": [
+       "Strap"
+      ],
+      "gender": [
+       "Men's"
+      ]
+     },
+     "url": "https://www.willisskiandboard.com/products/bent-metal-cor-pro-snowboard-bindings"
+    },
+    "name": "Bent Metal Cor-pro Snowboard Bindings",
+    "new": "199.99",
+    "old": "287.96",
+    "percent_vs_prior": 30.5,
+    "type": "price_drop",
+    "url": "https://www.willisskiandboard.com/products/bent-metal-cor-pro-snowboard-bindings"
+   },
+   {
+    "at_all_time_low": true,
+    "delta": 30.0,
+    "item": {
+     "at_all_time_low": true,
+     "availability": "Check store",
+     "brand": "Bent Metal",
+     "image": "https://cdn.shopify.com/s/files/1/0621/6001/1469/files/Bent_Metal_Stylist_Snowboard_Bindings_2024-H.webp?v=1792104600",
+     "images": [
+      "https://cdn.shopify.com/s/files/1/0621/6001/1469/files/Bent_Metal_Stylist_Snowboard_Bindings_2024-H.webp?v=1792104600",
+      "https://cdn.shopify.com/s/files/1/0621/6001/1469/files/Bent_20Metal_20Stylist_20Snowboard_20Bindings_202024-H.webp?v=1791816218",
+      "https://cdn.shopify.com/s/files/1/0621/6001/1469/files/Bent_20Metal_20Stylist_20Snowboard_20Bindings_202024_20Orange_20Blue-Med-H.webp?v=1791816219",
+      "https://cdn.shopify.com/s/files/1/0621/6001/1469/files/Bent_Metal_Stylist_Snowboard_Bindings_2024_Orange_Blue-Med-H.webp?v=1792104600"
+     ],
+     "name": "Bent Metal Stylist Snowboard Bindings",
+     "part": "Bindings",
+     "price_new": "169.99",
+     "price_old": "289.95",
+     "product_type": "Snowboard Bindings",
+     "store": "Willis Ski and Board",
+     "technical_offers": [
+      {
+       "available": true,
+       "compare": 289.95,
+       "price": 169.99,
+       "specs": {
+        "binding_type": [
+         "Strap"
+        ],
+        "gender": [
+         "Women's"
+        ]
+       },
+       "variant_id": 48839204864205
+      }
+     ],
+     "technical_specs": {
+      "binding_type": [
+       "Strap"
+      ],
+      "gender": [
+       "Women's"
+      ]
+     },
+     "url": "https://www.willisskiandboard.com/products/bent-metal-stylist-snowboard-bindings"
+    },
+    "name": "Bent Metal Stylist Snowboard Bindings",
+    "new": "169.99",
+    "old": "199.99",
+    "percent_vs_prior": 15.0,
+    "type": "price_drop",
+    "url": "https://www.willisskiandboard.com/products/bent-metal-stylist-snowboard-bindings"
+   },
+   {
+    "at_all_time_low": true,
+    "delta": 20.0,
+    "item": {
+     "at_all_time_low": true,
+     "availability": "Check store",
+     "brand": "Salomon",
+     "image": "https://cdn.shopify.com/s/files/1/0621/6001/1469/files/Salomon_Ivy_Boa_SJ_Snowboard_Boots_2024-H.webp?v=1792116163",
+     "images": [
+      "https://cdn.shopify.com/s/files/1/0621/6001/1469/files/Salomon_Ivy_Boa_SJ_Snowboard_Boots_2024-H.webp?v=1792116163",
+      "https://cdn.shopify.com/s/files/1/0621/6001/1469/files/Salomon_20Ivy_20Boa_20SJ_20Snowboard_20Boots_202024-H.webp?v=1791816823",
+      "https://cdn.shopify.com/s/files/1/0621/6001/1469/files/Salomon_20Ivy_20Boa_20SJ_20Snowboard_20Boots_202024_20Copen_20Blue-7-H.webp?v=1791816823",
+      "https://cdn.shopify.com/s/files/1/0621/6001/1469/files/Salomon_20Ivy_20Boa_20SJ_20Snowboard_20Boots_202024_20Copen_20Blue-7-5-H.webp?v=1791816823",
+      "https://cdn.shopify.com/s/files/1/0621/6001/1469/files/Salomon_20Ivy_20Boa_20SJ_20Snowboard_20Boots_202024_20Copen_20Blue-8-H.webp?v=1791816823",
+      "https://cdn.shopify.com/s/files/1/0621/6001/1469/files/Salomon_Ivy_Boa_SJ_Snowboard_Boots_2024_Copen_Blue-7-5-H.webp?v=1792116163",
+      "https://cdn.shopify.com/s/files/1/0621/6001/1469/files/Salomon_Ivy_Boa_SJ_Snowboard_Boots_2024_Copen_Blue-7-H.webp?v=1792116163",
+      "https://cdn.shopify.com/s/files/1/0621/6001/1469/files/Salomon_Ivy_Boa_SJ_Snowboard_Boots_2024_Copen_Blue-8-H.webp?v=1792116163"
+     ],
+     "name": "Salomon Ivy Boa Sj Snowboard Boots",
+     "part": "Boots",
+     "price_new": "219.99",
+     "price_old": "339.95",
+     "product_type": "Womens Snowboard Boots",
+     "store": "Willis Ski and Board",
+     "technical_offers": [
+      {
+       "available": true,
+       "compare": 339.95,
+       "price": 219.99,
+       "specs": {
+        "boot_size": [
+         "7"
+        ],
+        "gender": [
+         "Women's"
+        ],
+        "lacing": [
+         "BOA"
+        ]
+       },
+       "variant_id": 48839246282957
+      },
+      {
+       "available": true,
+       "compare": 359.95,
+       "price": 229.99,
+       "specs": {
+        "boot_size": [
+         "6"
+        ],
+        "gender": [
+         "Women's"
+        ],
+        "lacing": [
+         "BOA"
+        ]
+       },
+       "variant_id": 48839246020813
+      }
+     ],
+     "technical_specs": {
+      "boot_size": [
+       "7",
+       "6"
+      ],
+      "gender": [
+       "Women's"
+      ],
+      "lacing": [
+       "BOA"
+      ]
+     },
+     "url": "https://www.willisskiandboard.com/products/salomon-ivy-boa-sj-snowboard-boots-2024",
+     "versions": [
+      {
+       "image": "https://cdn.shopify.com/s/files/1/0621/6001/1469/files/Salomon_Ivy_Boa_SJ_Snowboard_Boots_2025-H.webp?v=1792116170",
+       "price_new": "229.99",
+       "price_old": "359.95",
+       "url": "https://www.willisskiandboard.com/products/salomon-ivy-boa-sj-snowboard-boots"
+      }
+     ]
+    },
+    "name": "Salomon Ivy Boa Sj Snowboard Boots",
+    "new": "219.99",
+    "old": "239.99",
+    "percent_vs_prior": 8.3,
+    "type": "price_drop",
+    "url": "https://www.willisskiandboard.com/products/salomon-ivy-boa-sj-snowboard-boots-2024"
+   }
+  ],
   "new_items": [
    {
     "at_all_time_low": false,
     "availability": "Check store",
-    "image": "https://www.tactics.com/a/gir4/1a/snoplanks-snowboards-asym-twin-snowboard.jpg",
-    "name": "Snoplanks ASYM Twin Snowboard 2026",
+    "brand": "Nitro",
+    "image": "https://cdn.shopify.com/s/files/1/0568/2020/3697/files/833136-001_Optisym-Womens_138_Product-1_jpg.webp?v=1729884960",
+    "images": [
+     "https://cdn.shopify.com/s/files/1/0568/2020/3697/files/833136-001_Optisym-Womens_138_Product-1_jpg.webp?v=1729884960",
+     "https://cdn.shopify.com/s/files/1/0568/2020/3697/files/833136-001_Optisym-Womens_Detail-1_jpg.webp?v=1729884972",
+     "https://cdn.shopify.com/s/files/1/0568/2020/3697/files/833136-001_Optisym-Womens_Detail-2_jpg.webp?v=1729884985",
+     "https://cdn.shopify.com/s/files/1/0568/2020/3697/files/833136-001_Optisym-Womens_Detail-4_jpg.webp?v=1729884998",
+     "https://cdn.shopify.com/s/files/1/0568/2020/3697/files/833136-001_Optisym-Womens_Detail-5_jpg.webp?v=1729885039"
+    ],
+    "name": "Nitro Women's Optisym Snowboard 2025",
     "part": "Snowboards",
-    "price_new": "325.00",
-    "price_old": "650.0",
-    "store": "Tactics",
+    "price_new": "319.95",
+    "price_old": "499.99",
+    "product_type": "Snowboards",
+    "store": "Skipro",
     "technical_offers": [
      {
-      "available": null,
-      "compare": 650.0,
-      "price": 325.0,
+      "available": true,
+      "compare": 499.99,
+      "price": 319.95,
+      "specs": {
+       "board_size": [
+        "142"
+       ],
+       "gender": [
+        "Women's"
+       ]
+      },
+      "variant_id": 44464934256817
+     },
+     {
+      "available": true,
+      "compare": 499.99,
+      "price": 319.95,
+      "specs": {
+       "board_size": [
+        "146"
+       ],
+       "gender": [
+        "Women's"
+       ]
+      },
+      "variant_id": 44464934289585
+     }
+    ],
+    "technical_specs": {
+     "board_size": [
+      "142",
+      "146"
+     ],
+     "gender": [
+      "Women's"
+     ]
+    },
+    "url": "https://skipro.com/products/optisym-ladies-45w"
+   },
+   {
+    "at_all_time_low": false,
+    "availability": "Check store",
+    "brand": "Ride",
+    "image": "https://cdn.shopify.com/s/files/1/0568/2020/3697/files/ride_2425_algorhythm_RD240273_1398_P_1.jpg?v=1732213570",
+    "images": [
+     "https://cdn.shopify.com/s/files/1/0568/2020/3697/files/ride_2425_algorhythm_RD240273_1398_P_1.jpg?v=1732213570",
+     "https://cdn.shopify.com/s/files/1/0568/2020/3697/files/ride_2425_algorhythm_RD240273_1398_A_5.jpg?v=1715208961",
+     "https://cdn.shopify.com/s/files/1/0568/2020/3697/files/ride_2425_algorhythm_RD240273_1398_A_1.jpg?v=1715208961",
+     "https://cdn.shopify.com/s/files/1/0568/2020/3697/files/ride_2425_algorhythm_RD240273_1398_A_4.jpg?v=1715208961",
+     "https://cdn.shopify.com/s/files/1/0568/2020/3697/files/ride_2425_algorhythm_RD240273_1398_A_3.jpg?v=1715208946",
+     "https://cdn.shopify.com/s/files/1/0568/2020/3697/files/ride_2425_algorhythm_RD240273_1398_A_2.jpg?v=1715208945"
+    ],
+    "name": "Ride Algorhythm Snowboard 2025",
+    "part": "Snowboards",
+    "price_new": "504.95",
+    "price_old": "629.95",
+    "product_type": "Snowboards",
+    "store": "Skipro",
+    "technical_offers": [
+     {
+      "available": true,
+      "compare": 629.95,
+      "price": 504.95,
       "specs": {
        "board_size": [
         "154"
-       ],
-       "board_width": [
-        "Regular"
-       ],
-       "flex": [
-        "Medium-Stiff"
-       ],
-       "profile": [
-        "Hybrid Camber"
-       ],
-       "ride_style": [
-        "All-Mountain"
-       ],
-       "shape": [
-        "True Twin"
        ]
-      }
+      },
+      "variant_id": 44001537196209
      }
     ],
     "technical_specs": {
      "board_size": [
       "154"
-     ],
-     "board_width": [
-      "Regular"
-     ],
-     "flex": [
-      "Medium-Stiff"
-     ],
-     "profile": [
-      "Hybrid Camber"
-     ],
-     "ride_style": [
-      "All-Mountain"
-     ],
-     "shape": [
-      "True Twin"
      ]
     },
-    "url": "https://www.tactics.com/snoplanks-snowboards/asym-twin-snowboard"
+    "url": "https://skipro.com/products/algorythm-45w"
    },
    {
     "at_all_time_low": true,
     "availability": "Check store",
-    "brand": "ThirtyTwo",
-    "image": "https://www.tactics.com/a/gh5l/1a/thirtytwo-lashed-snowboard-boots-pat-fava-black-blue.jpg",
-    "name": "Thirtytwo Lashed Snowboard Boots 2026 - (pat fava) black/blue",
-    "part": "Boots",
-    "price_new": "174.95",
-    "price_old": "349.9",
-    "store": "Tactics",
+    "brand": "K2",
+    "image": "https://cdn.shopify.com/s/files/1/0580/7410/3867/files/KB2510811398Large.jpg?v=1763401517",
+    "images": [
+     "https://cdn.shopify.com/s/files/1/0580/7410/3867/files/KB2510811398Large.jpg?v=1763401517",
+     "https://cdn.shopify.com/s/files/1/0580/7410/3867/files/KB2510811398Alternate1.jpg?v=1763401517",
+     "https://cdn.shopify.com/s/files/1/0580/7410/3867/files/KB2510811398Alternate2.jpg?v=1763401517",
+     "https://cdn.shopify.com/s/files/1/0580/7410/3867/files/KB2510811398Alternate3.jpg?v=1763401518"
+    ],
+    "name": "K2 Almanac Mens Snowboard 2026",
+    "part": "Snowboards",
+    "price_new": "335.97",
+    "price_old": "559.95",
+    "product_type": "H B M",
+    "store": "Utah Ski",
     "technical_offers": [
      {
-      "available": null,
-      "compare": 349.9,
-      "price": 174.95,
+      "available": true,
+      "compare": 559.95,
+      "price": 335.97,
       "specs": {
+       "ability": [
+        "Advanced"
+       ],
+       "board_size": [
+        "149"
+       ],
        "flex": [
         "Medium"
        ],
-       "lacing": [
-        "Traditional"
-       ],
-       "ride_style": [
-        "All-Mountain"
+       "gender": [
+        "Men's"
        ]
-      }
+      },
+      "variant_id": 42517495742523
      }
     ],
     "technical_specs": {
+     "ability": [
+      "Advanced"
+     ],
+     "board_size": [
+      "149"
+     ],
      "flex": [
       "Medium"
      ],
-     "lacing": [
-      "Traditional"
-     ],
-     "ride_style": [
-      "All-Mountain"
+     "gender": [
+      "Men's"
      ]
     },
-    "url": "https://www.tactics.com/thirtytwo/lashed-snowboard-boots/pat-fava-black-blue"
+    "url": "https://www.utahskis.com/products/k2-almanac-mens-snowboard-2026"
    },
    {
-    "at_all_time_low": true,
+    "at_all_time_low": false,
     "availability": "Check store",
-    "brand": "Ride",
-    "image": "https://www.tactics.com/a/g95c/1a/ride-octave-snowboard-boots-brown.jpg",
-    "name": "Ride Octave Snowboard Boots 2026 - brown",
-    "part": "Boots",
-    "price_new": "174.95",
-    "price_old": "349.9",
-    "store": "Tactics",
+    "brand": "Burton",
+    "image": "https://cdn11.bigcommerce.com/s-gvjzgt2kex/images/stencil/500x659/products/4691/93634/129094_001_BLACK_LG__99563.1766156922.jpg?c=1",
+    "name": "Burton Smalls Step On Re:Flex Snowboard Bindings (Kids') - 2026 WINTER",
+    "part": "Bindings",
+    "price_new": "159.99",
+    "price_old": "189.95",
+    "store": "Peter Glenn",
     "technical_offers": [
      {
       "available": null,
-      "compare": 349.9,
-      "price": 174.95,
+      "compare": 189.95,
+      "price": 159.99,
       "specs": {
-       "flex": [
-        "Medium"
+       "binding_type": [
+        "Step On"
        ],
-       "lacing": [
-        "BOA"
-       ],
-       "ride_style": [
-        "All-Mountain"
+       "gender": [
+        "Kids'"
        ]
-      }
+      },
+      "variant_id": "4691"
      }
     ],
     "technical_specs": {
-     "flex": [
-      "Medium"
+     "binding_type": [
+      "Step On"
      ],
-     "lacing": [
-      "BOA"
-     ],
-     "ride_style": [
-      "All-Mountain"
+     "gender": [
+      "Kids'"
      ]
     },
-    "url": "https://www.tactics.com/ride/octave-snowboard-boots/brown"
+    "url": "https://www.peterglenn.com/burton-smalls-step-on-re-flex-snowboard-bindings-kids-2026-winter/"
    }
   ],
   "removed": [
    [
-    "Tactics_Protection",
+    "Tactics_Snowboards",
     {
      "availability": "Check store",
-     "brand": "Anon",
-     "image": "https://www.tactics.com/a/e0fi/1a/anon-sync-replacement-lenses-perceive-cloudy-night-lens.jpg",
-     "length": 59.95,
-     "name": "Anon Sync Replacement Lenses - perceive cloudy night lens",
-     "part": "Protection",
-     "price_new": "59.95",
-     "price_old": "119.9",
-     "store": "Tactics",
-     "technical_offers": [
-      {
-       "available": null,
-       "compare": 119.9,
-       "price": 59.95,
-       "specs": {}
-      }
-     ],
-     "technical_specs": {},
-     "url": "https://www.tactics.com/anon/sync-replacement-lenses/perceive-cloudy-night-lens"
-    }
-   ],
-   [
-    "Tactics_Protection",
-    {
-     "availability": "Check store",
-     "image": "https://www.tactics.com/a/gdu1/1a/protec-old-school-mips-snowboard-helmet-stealth-black.jpg",
-     "length": 72.95,
-     "name": "ProTec Old School MIPS Snowboard Helmet - stealth black",
-     "part": "Protection",
-     "price_new": "72.95",
-     "price_old": "145.9",
-     "store": "Tactics",
-     "technical_offers": [
-      {
-       "available": null,
-       "compare": 145.9,
-       "price": 72.95,
-       "specs": {}
-      }
-     ],
-     "technical_specs": {},
-     "url": "https://www.tactics.com/protec/old-school-mips-snowboard-helmet/stealth-black"
-    }
-   ],
-   [
-    "Skipro_Snowboards",
-    {
-     "availability": "Check store",
-     "brand": "Ride",
-     "image": "https://cdn.shopify.com/s/files/1/0568/2020/3697/products/ride_junior_lowride_2024_ski_pro_340952236.jpg?v=1689798758",
-     "name": "Ride Junior Lowride Snowboard 2024",
+     "brand": "K2",
+     "image": "https://www.tactics.com/a/ei97/1a/k2-medium-snowboard-yellow.jpg",
+     "name": "K2 Medium Snowboard 2024",
      "part": "Snowboards",
-     "price_new": "199.95",
-     "price_old": "249.95",
-     "product_type": "Snowboards",
-     "store": "Skipro",
+     "price_new": "274.95",
+     "price_old": "549.9",
+     "store": "Tactics",
      "technical_offers": [
       {
-       "available": true,
-       "compare": 249.95,
-       "price": 199.95,
+       "available": null,
+       "compare": 549.9,
+       "price": 274.95,
        "specs": {
-        "gender": [
-         "Kids'"
+        "board_size": [
+         "149"
+        ],
+        "flex": [
+         "Medium"
+        ],
+        "profile": [
+         "Camber"
         ],
         "ride_style": [
          "Freestyle / Park"
@@ -1915,13 +3016,18 @@
         "shape": [
          "True Twin"
         ]
-       },
-       "variant_id": 42788792074417
+       }
       }
      ],
      "technical_specs": {
-      "gender": [
-       "Kids'"
+      "board_size": [
+       "149"
+      ],
+      "flex": [
+       "Medium"
+      ],
+      "profile": [
+       "Camber"
       ],
       "ride_style": [
        "Freestyle / Park"
@@ -1930,190 +3036,302 @@
        "True Twin"
       ]
      },
-     "url": "https://skipro.com/products/ride_junior_lowride_snowboard"
+     "url": "https://www.tactics.com/k2/medium-snowboard"
     }
    ],
    [
-    "The Pro Ski and Ride_Boots",
+    "Tactics_Boots",
     {
      "availability": "Check store",
-     "brand": "Nidecker",
-     "image": "https://cdn.shopify.com/s/files/1/0274/7731/1577/products/NideckerAltaiW.jpg?v=1657304014",
-     "images": [
-      "https://cdn.shopify.com/s/files/1/0274/7731/1577/products/NideckerAltaiW.jpg?v=1657304014",
-      "https://cdn.shopify.com/s/files/1/0274/7731/1577/files/altai-w_1.jpg?v=1719884900",
-      "https://cdn.shopify.com/s/files/1/0274/7731/1577/files/altai-w_2.jpg?v=1719884900",
-      "https://cdn.shopify.com/s/files/1/0274/7731/1577/files/altai-w.jpg?v=1719884900"
-     ],
-     "name": "Nidecker Altai W Snowboard Boots 2025",
+     "brand": "Vans",
+     "image": "https://www.tactics.com/a/gfu6/1a/vans-womens-encore-pro-snowboard-boots-30th-anniversary-white-gray.jpg",
+     "name": "Vans Women's Encore Pro Snowboard Boots 2026 - 30th anniversary white/gray olive",
      "part": "Boots",
-     "price_new": "150.00",
-     "price_old": "319.95",
-     "product_type": "Snowboard Boots",
-     "store": "The Pro Ski and Ride",
+     "price_new": "154.95",
+     "price_old": "309.9",
+     "store": "Tactics",
      "technical_offers": [
       {
-       "available": true,
-       "compare": 319.95,
-       "price": 150.0,
+       "available": null,
+       "compare": 309.9,
+       "price": 154.95,
        "specs": {
-        "boot_size": [
-         "9.5"
-        ]
-       },
-       "variant_id": 40046326775897
-      }
-     ],
-     "technical_specs": {
-      "boot_size": [
-       "9.5"
-      ]
-     },
-     "url": "https://theproskiandride.com/products/nidecker-altai-w-snowboard-boots"
-    }
-   ],
-   [
-    "Utah Ski_Snowboards",
-    {
-     "availability": "Check store",
-     "brand": "K2",
-     "image": "https://cdn.shopify.com/s/files/1/0580/7410/3867/files/KB2510811398Large.jpg?v=1763401517",
-     "images": [
-      "https://cdn.shopify.com/s/files/1/0580/7410/3867/files/KB2510811398Large.jpg?v=1763401517",
-      "https://cdn.shopify.com/s/files/1/0580/7410/3867/files/KB2510811398Alternate1.jpg?v=1763401517",
-      "https://cdn.shopify.com/s/files/1/0580/7410/3867/files/KB2510811398Alternate2.jpg?v=1763401517",
-      "https://cdn.shopify.com/s/files/1/0580/7410/3867/files/KB2510811398Alternate3.jpg?v=1763401518"
-     ],
-     "name": "K2 Almanac Mens Snowboard 2026",
-     "part": "Snowboards",
-     "price_new": "335.97",
-     "price_old": "559.95",
-     "product_type": "H B M",
-     "store": "Utah Ski",
-     "technical_offers": [
-      {
-       "available": true,
-       "compare": 559.95,
-       "price": 335.97,
-       "specs": {
-        "ability": [
-         "Advanced"
-        ],
-        "board_size": [
-         "149"
-        ],
         "flex": [
          "Medium"
         ],
         "gender": [
-         "Men's"
-        ]
-       },
-       "variant_id": 42517495742523
-      }
-     ],
-     "technical_specs": {
-      "ability": [
-       "Advanced"
-      ],
-      "board_size": [
-       "149"
-      ],
-      "flex": [
-       "Medium"
-      ],
-      "gender": [
-       "Men's"
-      ]
-     },
-     "url": "https://www.utahskis.com/products/k2-almanac-mens-snowboard-2026"
-    }
-   ],
-   [
-    "Utah Ski_Boots",
-    {
-     "availability": "Check store",
-     "brand": "K2",
-     "image": "https://cdn.shopify.com/s/files/1/0580/7410/3867/files/KB2512941013Large.jpg?v=1763401518",
-     "images": [
-      "https://cdn.shopify.com/s/files/1/0580/7410/3867/files/KB2512941013Large.jpg?v=1763401518",
-      "https://cdn.shopify.com/s/files/1/0580/7410/3867/files/KB2512941013Alternate1.jpg?v=1763401518",
-      "https://cdn.shopify.com/s/files/1/0580/7410/3867/files/KB2512941013Alternate2.jpg?v=1763401518",
-      "https://cdn.shopify.com/s/files/1/0580/7410/3867/files/KB2512941013Alternate3.jpg?v=1763401519",
-      "https://cdn.shopify.com/s/files/1/0580/7410/3867/files/KB2512941272Large.jpg?v=1763401518",
-      "https://cdn.shopify.com/s/files/1/0580/7410/3867/files/KB2512941272Alternate1.jpg?v=1763401518",
-      "https://cdn.shopify.com/s/files/1/0580/7410/3867/files/KB2512941272Alternate2.jpg?v=1763401519",
-      "https://cdn.shopify.com/s/files/1/0580/7410/3867/files/KB2512941272Alternate3.jpg?v=1763401518"
-     ],
-     "name": "K2 Maysis Mens Snowboard Boots 2026",
-     "part": "Boots",
-     "price_new": "227.97",
-     "price_old": "379.95",
-     "product_type": "H T M",
-     "store": "Utah Ski",
-     "technical_offers": [
-      {
-       "available": true,
-       "compare": 379.95,
-       "price": 227.97,
-       "specs": {
-        "boot_size": [
-         "8"
+         "Women's"
         ],
-        "flex": [
-         "Medium"
-        ],
-        "gender": [
-         "Men's"
+        "lacing": [
+         "BOA"
         ],
         "ride_style": [
          "All-Mountain"
         ]
-       },
-       "variant_id": 42517580873787
+       }
       }
      ],
      "technical_specs": {
-      "boot_size": [
-       "8"
-      ],
       "flex": [
        "Medium"
       ],
       "gender": [
-       "Men's"
+       "Women's"
+      ],
+      "lacing": [
+       "BOA"
       ],
       "ride_style": [
        "All-Mountain"
       ]
      },
-     "url": "https://www.utahskis.com/products/k2-maysis-mens-snowboard-boots-2026"
+     "url": "https://www.tactics.com/vans/womens-encore-pro-snowboard-boots/30th-anniversary-white-gray-olive"
     }
    ],
    [
-    "Exodus_Bindings",
+    "Tactics_Boots",
     {
      "availability": "Check store",
-     "brand": "Rome",
-     "image": "https://cdn.shopify.com/s/files/1/0018/1832/9147/files/Rome2026HydraHWWhite.jpg?v=1760154392",
-     "images": [
-      "https://cdn.shopify.com/s/files/1/0018/1832/9147/files/Rome2026HydraHWWhite.jpg?v=1760154392",
-      "https://cdn.shopify.com/s/files/1/0018/1832/9147/files/Rome2026HydraHWWhiteFront.jpg?v=1760154392"
+     "brand": "Vans",
+     "image": "https://www.tactics.com/a/gg7c/1a/vans-hi-standard-og-snowboard-boots-dillon-ojo-white.jpg",
+     "length": 99.95,
+     "name": "Vans Hi-Standard OG Snowboard Boots 2026 - (dillon ojo) white",
+     "part": "Boots",
+     "price_new": "99.95",
+     "price_old": "199.9",
+     "store": "Tactics",
+     "technical_offers": [
+      {
+       "available": null,
+       "compare": 199.9,
+       "price": 99.95,
+       "specs": {
+        "flex": [
+         "Medium"
+        ],
+        "lacing": [
+         "Traditional"
+        ],
+        "ride_style": [
+         "All-Mountain"
+        ]
+       }
+      }
      ],
-     "name": "Rome Women's Hydra HW 2026 Snowboard Bindings - White",
-     "part": "Bindings",
-     "price_new": "155.95",
-     "price_old": "260.00",
-     "product_type": "Women's Bindings",
-     "store": "Exodus",
+     "technical_specs": {
+      "flex": [
+       "Medium"
+      ],
+      "lacing": [
+       "Traditional"
+      ],
+      "ride_style": [
+       "All-Mountain"
+      ]
+     },
+     "url": "https://www.tactics.com/vans/hi-standard-og-snowboard-boots/dillon-ojo-white"
+    }
+   ],
+   [
+    "Tactics_Protection",
+    {
+     "availability": "Check store",
+     "brand": "Dragon",
+     "image": "https://www.tactics.com/a/em93/1a/dragon-dx3-l-otg-goggles-black-lumalens-red-ion-lens.jpg",
+     "length": 37.95,
+     "name": "Dragon DX3 L OTG Goggles - black/lumalens red ion lens",
+     "part": "Protection",
+     "price_new": "37.95",
+     "price_old": "74.41",
+     "store": "Tactics",
+     "technical_offers": [
+      {
+       "available": null,
+       "compare": 74.41,
+       "price": 37.95,
+       "specs": {}
+      }
+     ],
+     "technical_specs": {},
+     "url": "https://www.tactics.com/dragon/dx3-l-otg-goggles/black-lumalens-red-ion-lens"
+    }
+   ],
+   [
+    "Tactics_Protection",
+    {
+     "availability": "Check store",
+     "brand": "Dragon",
+     "image": "https://www.tactics.com/a/em94/1a/dragon-dx3-l-otg-goggles-blackout-lumalens-dark-smoke-lens.jpg",
+     "length": 37.95,
+     "name": "Dragon DX3 L OTG Goggles - blackout/lumalens dark smoke lens",
+     "part": "Protection",
+     "price_new": "37.95",
+     "price_old": "74.41",
+     "store": "Tactics",
+     "technical_offers": [
+      {
+       "available": null,
+       "compare": 74.41,
+       "price": 37.95,
+       "specs": {}
+      }
+     ],
+     "technical_specs": {},
+     "url": "https://www.tactics.com/dragon/dx3-l-otg-goggles/blackout-lumalens-dark-smoke-lens"
+    }
+   ],
+   [
+    "Aspen Ski and Board_Snowboards",
+    {
+     "availability": "Check store",
+     "brand": "CAPiTA",
+     "image": "https://cdn.shopify.com/s/files/1/0965/4642/files/FRD05_MERCURY_147_f704d6fe-b943-47ea-a52c-f2474d32c864.webp?v=1749838754",
+     "name": "Capita Mercury Mens Snowboard 2026",
+     "part": "Snowboards",
+     "price_new": "503.95",
+     "price_old": "629.95",
+     "product_type": "Snowboards",
+     "store": "Aspen Ski and Board",
      "technical_offers": [
       {
        "available": true,
-       "compare": 260.0,
-       "price": 155.95,
+       "compare": 629.95,
+       "price": 503.95,
+       "specs": {
+        "board_size": [
+         "147"
+        ],
+        "gender": [
+         "Men's"
+        ]
+       },
+       "variant_id": 51112448524576
+      }
+     ],
+     "technical_specs": {
+      "board_size": [
+       "147"
+      ],
+      "gender": [
+       "Men's"
+      ]
+     },
+     "url": "https://aspenskiandboard.com/products/capita-mercury-mens-snowboard-2026"
+    }
+   ],
+   [
+    "Skipro_Snowboards",
+    {
+     "availability": "Check store",
+     "brand": "Head",
+     "image": "https://cdn.shopify.com/s/files/1/0568/2020/3697/files/Presentation-331614_TRUE2.0ice_1_DL.jpg?v=1724785686",
+     "images": [
+      "https://cdn.shopify.com/s/files/1/0568/2020/3697/files/Presentation-331614_TRUE2.0ice_1_DL.jpg?v=1724785686",
+      "https://cdn.shopify.com/s/files/1/0568/2020/3697/files/Presentation-331614_TRUE2.0ice_2-1.jpg?v=1724785686",
+      "https://cdn.shopify.com/s/files/1/0568/2020/3697/files/Presentation-331614_TRUE2.0ice_3_DL.jpg?v=1724785686",
+      "https://cdn.shopify.com/s/files/1/0568/2020/3697/files/Presentation-331614_TRUE2.0ice_2_DL-1.jpg?v=1724785686",
+      "https://cdn.shopify.com/s/files/1/0568/2020/3697/files/Presentation-331614_TRUE2.0ice_4_DL.jpg?v=1724785686",
+      "https://cdn.shopify.com/s/files/1/0568/2020/3697/files/Presentation-331614_TRUE_2.0_ice_3.jpg?v=1724785686"
+     ],
+     "name": "Head True 2.0 Ice Snowboard 2025",
+     "part": "Snowboards",
+     "price_new": "269.95",
+     "price_old": "379.00",
+     "product_type": "Snowboards",
+     "store": "Skipro",
+     "technical_offers": [
+      {
+       "available": true,
+       "compare": 379.0,
+       "price": 269.95,
+       "specs": {
+        "board_size": [
+         "154"
+        ]
+       },
+       "variant_id": 44541021061297
+      }
+     ],
+     "technical_specs": {
+      "board_size": [
+       "154"
+      ]
+     },
+     "url": "https://skipro.com/products/true-2-0-ice-45w",
+     "width": 2.0
+    }
+   ],
+   [
+    "Skipro_Snowboards",
+    {
+     "availability": "Check store",
+     "brand": "GNU",
+     "image": "https://cdn.shopify.com/s/files/1/0568/2020/3697/files/2024-2025-Gnu-B-Nice-Snowboard-Orange-Base.jpg?v=1718134196",
+     "images": [
+      "https://cdn.shopify.com/s/files/1/0568/2020/3697/files/2024-2025-Gnu-B-Nice-Snowboard-Orange-Base.jpg?v=1718134196",
+      "https://cdn.shopify.com/s/files/1/0568/2020/3697/files/2024-2025-Gnu-B-Nice-Snowboard-White-Base.jpg?v=1718134612",
+      "https://cdn.shopify.com/s/files/1/0568/2020/3697/files/GNU-2425-B-NICE-SLIDERS.jpg?v=1718134612",
+      "https://cdn.shopify.com/s/files/1/0568/2020/3697/files/OriginalBananaContour_1020x1360_d9ad3cc8-cfa6-45b5-94b3-43ede63108fc.png?v=1718134612",
+      "https://cdn.shopify.com/s/files/1/0568/2020/3697/files/MagneTraction_GNU_2400x2400_9ecf0380-4c02-4f23-96b8-2da4cd93facc.jpg?v=1718134612",
+      "https://cdn.shopify.com/s/files/1/0568/2020/3697/files/MervinMade_environMENTAL_1020x1360_ENG_64553881-0934-4814-aeef-bf33008feb09.jpg?v=1718134612"
+     ],
+     "name": "GNU Women's B-Nice Snowboard 2025",
+     "part": "Snowboards",
+     "price_new": "349.95",
+     "price_old": "459.99",
+     "product_type": "Snowboards",
+     "store": "Skipro",
+     "technical_offers": [
+      {
+       "available": true,
+       "compare": 459.99,
+       "price": 349.95,
+       "specs": {
+        "board_size": [
+         "142"
+        ],
+        "gender": [
+         "Women's"
+        ]
+       },
+       "variant_id": 44237843398833
+      }
+     ],
+     "technical_specs": {
+      "board_size": [
+       "142"
+      ],
+      "gender": [
+       "Women's"
+      ]
+     },
+     "url": "https://skipro.com/products/b-nice-45w"
+    }
+   ],
+   [
+    "Skipro_Bindings",
+    {
+     "availability": "Check store",
+     "brand": "Nitro",
+     "image": "https://cdn.shopify.com/s/files/1/0568/2020/3697/files/nitro_ladies_ivy_snowboard_binding_2024_ski_pro_725377282.jpg?v=1711489928",
+     "images": [
+      "https://cdn.shopify.com/s/files/1/0568/2020/3697/files/nitro_ladies_ivy_snowboard_binding_2024_ski_pro_725377282.jpg?v=1711489928",
+      "https://cdn.shopify.com/s/files/1/0568/2020/3697/files/nitro_ladies_ivy_snowboard_binding_2024_ski_pro_701789470.jpg?v=1711489928"
+     ],
+     "name": "Nitro Women's Ivy Snowboard Binding 2024",
+     "part": "Bindings",
+     "price_new": "199.95",
+     "price_old": "319.95",
+     "product_type": "Snowboard Bindings",
+     "store": "Skipro",
+     "technical_offers": [
+      {
+       "available": true,
+       "compare": 319.95,
+       "price": 199.95,
        "specs": {
         "binding_size": [
-         "S"
+         "S/M"
         ],
         "binding_type": [
          "Strap"
@@ -2122,12 +3340,12 @@
          "Women's"
         ]
        },
-       "variant_id": 42630628671606
+       "variant_id": 43577234129073
       }
      ],
      "technical_specs": {
       "binding_size": [
-       "S"
+       "S/M"
       ],
       "binding_type": [
        "Strap"
@@ -2136,93 +3354,201 @@
        "Women's"
       ]
      },
-     "url": "https://exodusrideshop.com/products/rome-womens-hydra-2026-snowboard-bindings-white"
+     "url": "https://skipro.com/products/ivy-w-binding-34w"
     }
    ],
    [
-    "Peter Glenn_Snowboards",
+    "Utah Ski_Snowboards",
     {
      "availability": "Check store",
-     "brand": "Arbor",
-     "image": "https://cdn11.bigcommerce.com/s-gvjzgt2kex/images/stencil/500x659/products/8967/174927/144861_151_LG__34265.1796158135.jpg?c=1",
-     "name": "Arbor Cadence Snowboard (Women's) - 2026 WINTER",
-     "part": "Snowboards",
-     "price_new": "294.99",
-     "price_old": "419.95",
-     "store": "Peter Glenn",
-     "technical_offers": [
-      {
-       "available": null,
-       "compare": 419.95,
-       "price": 294.99,
-       "specs": {
-        "gender": [
-         "Women's"
-        ]
-       },
-       "variant_id": "8967"
-      }
+     "brand": "Ride",
+     "image": "https://cdn.shopify.com/s/files/1/0580/7410/3867/files/RD2510411398Large.jpg?v=1763401310",
+     "images": [
+      "https://cdn.shopify.com/s/files/1/0580/7410/3867/files/RD2510411398Large.jpg?v=1763401310",
+      "https://cdn.shopify.com/s/files/1/0580/7410/3867/files/RD2510411398Alternate2.jpg?v=1763401310",
+      "https://cdn.shopify.com/s/files/1/0580/7410/3867/files/RD2510411398Alternate1.jpg?v=1763401310",
+      "https://cdn.shopify.com/s/files/1/0580/7410/3867/files/RD2510411398Alternate3.jpg?v=1763401310",
+      "https://cdn.shopify.com/s/files/1/0580/7410/3867/files/RD2510411398Alternate5.jpg?v=1763401310",
+      "https://cdn.shopify.com/s/files/1/0580/7410/3867/files/RD2510411398Alternate4.jpg?v=1763401310",
+      "https://cdn.shopify.com/s/files/1/0580/7410/3867/files/RD2510411398Alternate6.jpg?v=1761322215"
      ],
-     "technical_specs": {
-      "gender": [
-       "Women's"
-      ]
-     },
-     "url": "https://www.peterglenn.com/arbor-cadence-snowboard-womens-2026-winter/"
-    }
-   ],
-   [
-    "Peter Glenn_Snowboards",
-    {
-     "availability": "Check store",
-     "brand": "Burton",
-     "image": "https://cdn11.bigcommerce.com/s-gvjzgt2kex/images/stencil/500x659/products/8924/178134/144721_154_LG__72240.1777957868.jpg?c=1",
-     "name": "Burton Counterbalance Camber Wide Snowboard (Adults') - 2026 WINTER",
+     "name": "Ride Smokescreen Mens Snowboard 2026",
      "part": "Snowboards",
-     "price_new": "459.99",
-     "price_old": "659.95",
-     "store": "Peter Glenn",
+     "price_new": "319.97",
+     "price_old": "539.95",
+     "product_type": "H B M",
+     "store": "Utah Ski",
      "technical_offers": [
       {
-       "available": null,
-       "compare": 659.95,
-       "price": 459.99,
+       "available": true,
+       "compare": 539.95,
+       "price": 319.97,
        "specs": {
+        "ability": [
+         "Advanced"
+        ],
+        "board_size": [
+         "158"
+        ],
         "board_width": [
-         "Wide"
+         "Regular"
+        ],
+        "flex": [
+         "Medium"
         ],
         "gender": [
          "Men's"
         ],
         "profile": [
-         "Camber"
+         "Rocker"
+        ],
+        "ride_style": [
+         "All-Mountain"
+        ],
+        "shape": [
+         "Directional"
         ]
        },
-       "variant_id": "8924"
+       "variant_id": 42553839124539
       }
      ],
      "technical_specs": {
+      "ability": [
+       "Advanced"
+      ],
+      "board_size": [
+       "158"
+      ],
       "board_width": [
-       "Wide"
+       "Regular"
+      ],
+      "flex": [
+       "Medium"
       ],
       "gender": [
        "Men's"
       ],
       "profile": [
-       "Camber"
+       "Rocker"
+      ],
+      "ride_style": [
+       "All-Mountain"
+      ],
+      "shape": [
+       "Directional"
       ]
      },
-     "url": "https://www.peterglenn.com/burton-counterbalance-camber-wide-snowboard-adults-2026-winter/"
+     "url": "https://www.utahskis.com/products/ride-smokescreen-mens-snowboard-2026"
+    }
+   ],
+   [
+    "Utah Ski_Bindings",
+    {
+     "availability": "Check store",
+     "brand": "Salomon",
+     "image": "https://cdn.shopify.com/s/files/1/0580/7410/3867/files/L47930800_1_GHO_DISTRICT_NIRVANA.jpg?v=1763401300",
+     "images": [
+      "https://cdn.shopify.com/s/files/1/0580/7410/3867/files/L47930800_1_GHO_DISTRICT_NIRVANA.jpg?v=1763401300",
+      "https://cdn.shopify.com/s/files/1/0580/7410/3867/files/L47930800_0_GHO_DISTRICT_NIRVANA.jpg?v=1763401300",
+      "https://cdn.shopify.com/s/files/1/0580/7410/3867/files/L47930800_2_GHO_DISTRICT_NIRVANA.jpg?v=1763401300"
+     ],
+     "name": "Salomon District Mens Snowboard Bindings 2026",
+     "part": "Bindings",
+     "price_new": "173.97",
+     "price_old": "289.95",
+     "product_type": "H D M",
+     "store": "Utah Ski",
+     "technical_offers": [
+      {
+       "available": true,
+       "compare": 289.95,
+       "price": 173.97,
+       "specs": {
+        "binding_size": [
+         "L"
+        ],
+        "binding_type": [
+         "Strap"
+        ],
+        "flex": [
+         "Medium"
+        ],
+        "gender": [
+         "Men's"
+        ],
+        "ride_style": [
+         "Freestyle / Park"
+        ]
+       },
+       "variant_id": 42554935869499
+      }
+     ],
+     "technical_specs": {
+      "binding_size": [
+       "L"
+      ],
+      "binding_type": [
+       "Strap"
+      ],
+      "flex": [
+       "Medium"
+      ],
+      "gender": [
+       "Men's"
+      ],
+      "ride_style": [
+       "Freestyle / Park"
+      ]
+     },
+     "url": "https://www.utahskis.com/products/0198720051706-0198720051713-hardgoods-l47930800-men-purple-sboard-binding-season-2026-snowboard-bindings-type-strap-in-skill-level-advanced-skill-level-intermediate-snowboard-bindings-best-use-all-mountain-freestyle-flex-medium-snowboard-bindings-channel"
+    }
+   ],
+   [
+    "Peter Glenn_Boots",
+    {
+     "availability": "Check store",
+     "brand": "Burton",
+     "image": "https://cdn11.bigcommerce.com/s-gvjzgt2kex/images/stencil/500x659/products/10576/201337/146507_A02_BLACK_LG__55064.1762265890.jpg?c=1",
+     "name": "Burton Mint Step On BOA Snowboard Package (Women's) - 2026 WINTER",
+     "part": "Boots",
+     "price_new": "399.99",
+     "price_old": "499.95",
+     "store": "Peter Glenn",
+     "technical_offers": [
+      {
+       "available": null,
+       "compare": 499.95,
+       "price": 399.99,
+       "specs": {
+        "gender": [
+         "Women's"
+        ],
+        "lacing": [
+         "Step On"
+        ]
+       },
+       "variant_id": "10576"
+      }
+     ],
+     "technical_specs": {
+      "gender": [
+       "Women's"
+      ],
+      "lacing": [
+       "Step On"
+      ]
+     },
+     "url": "https://www.peterglenn.com/burton-mint-step-on-boa-snowboard-package-women-s-2026-winter/"
     }
    ]
   ]
  },
  "failed_keys": [],
  "fingerprints": {
-  "data": "0d32099785da71a4956636f00c670b0ecccc33e9b5846470d26ac65fe05674c4",
-  "history": "d59db6876b5c1d6cab6297cd8e035e48383e1a9066b18dc49665bf177fd4c345"
+  "data": "a444de2ca34c039fd4940e443501f88ba02ace80c8e280b99da8ba3e5d817afa",
+  "history": "c15d4445636d92702e0a0dcfe69092e402ec67b68e64c22451bad59194122f10"
  },
- "generated_at": "2026-12-08T17:02:38+00:00",
+ "generated_at": "2026-12-09T19:19:23+00:00",
  "history": "file",
  "version": 1
 }
