@@ -37,6 +37,10 @@ on:
         description: Optional, "yes" renders the alerts Turnstile widget on our hostnames and prints Cloudflare's answer (nothing is submitted)
         required: false
         type: string
+      swatches:
+        description: Optional, "yes" counts sale listings with 2+ sale colors and a photo per color across the Shopify stores (nothing is saved)
+        required: false
+        type: string
 
 permissions:
   contents: read
@@ -73,8 +77,15 @@ jobs:
           TILE: ${{ inputs.tile }}
           TRY_STORE: ${{ inputs.try_store }}
           VARIANTS: ${{ inputs.variants }}
+          SWATCHES: ${{ inputs.swatches }}
         run: |
           set -euo pipefail
+          if [ "$SWATCHES" = "yes" ]; then
+            pip install -q -r requirements.txt
+            python -m audit.color_swatches --summary "$GITHUB_STEP_SUMMARY"
+            echo '[]' > probe.json
+            exit 0
+          fi
           if [ -n "$VARIANTS" ]; then
             for url in $VARIANTS; do
               [[ "$url" =~ ^https://[a-z0-9.-]+/[A-Za-z0-9/_.-]*products/[A-Za-z0-9_.-]+/?$ ]] || { echo "not a product URL: $url"; exit 1; }
