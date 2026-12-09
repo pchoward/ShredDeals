@@ -83890,14 +83890,14 @@
           }
         },
         "7iDP_Protection": {
-          "count": 10,
+          "count": 9,
           "failed": false,
           "diagnostics": {
             "expected_count": 10.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 0.0,
-            "actual_count": 10,
-            "percentage_change": 0.0,
+            "actual_count": 9,
+            "percentage_change": -10.0,
             "reason": "normal_variation"
           }
         },
@@ -85235,14 +85235,14 @@
           }
         },
         "Haro_Seating": {
-          "count": 15,
+          "count": 14,
           "failed": false,
           "diagnostics": {
             "expected_count": 15.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 0.0,
-            "actual_count": 15,
-            "percentage_change": 0.0,
+            "actual_count": 14,
+            "percentage_change": -6.7,
             "reason": "normal_variation"
           }
         },
@@ -85283,14 +85283,14 @@
           }
         },
         "Haro_Wheel Parts": {
-          "count": 8,
+          "count": 7,
           "failed": false,
           "diagnostics": {
             "expected_count": 8.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 0.0,
-            "actual_count": 8,
-            "percentage_change": 0.0,
+            "actual_count": 7,
+            "percentage_change": -12.5,
             "reason": "normal_variation"
           }
         },
@@ -85823,14 +85823,14 @@
           }
         },
         "Powers BMX_Seating": {
-          "count": 23,
+          "count": 22,
           "failed": false,
           "diagnostics": {
             "expected_count": 22.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 0.0,
-            "actual_count": 23,
-            "percentage_change": 4.5,
+            "actual_count": 22,
+            "percentage_change": 0.0,
             "reason": "normal_variation"
           }
         },
@@ -85871,14 +85871,14 @@
           }
         },
         "Powers BMX_Wheel Parts": {
-          "count": 39,
+          "count": 42,
           "failed": false,
           "diagnostics": {
             "expected_count": 40.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 0.0,
-            "actual_count": 39,
-            "percentage_change": -2.5,
+            "actual_count": 42,
+            "percentage_change": 5.0,
             "reason": "normal_variation"
           }
         },
@@ -86665,13 +86665,13 @@
           }
         }
       },
-      "scanned_at": "2026-12-09T06:04:19+00:00",
+      "scanned_at": "2026-12-09T21:39:05+00:00",
       "feeds": {
         "Albe's BMX": 3454,
         "Circuit BMX": 73,
-        "Powers BMX": 314,
+        "Powers BMX": 316,
         "Source BMX US": 2685,
-        "Empire BMX": 1700,
+        "Empire BMX": 1701,
         "Meseroll": 52,
         "Triple 8": 50,
         "187 Killer Pads": 74,
@@ -86681,16 +86681,16 @@
         "Zeitbike": 101,
         "Colorado Cyclist": 496,
         "Cambria": 1617,
-        "7iDP": 20,
+        "7iDP": 19,
         "Troy Lee Designs": 165,
         "Bikes Online": 60,
         "Kink": 19,
         "Haro": 34,
         "Sparky's Brands": 346,
         "TGM": 25051,
-        "Kinetic": 2190,
-        "SPoT": 10749,
-        "Exodus": 13783
+        "Kinetic": 2181,
+        "SPoT": 10748,
+        "Exodus": 13785
       }
     }
   ],
@@ -86749,7 +86749,7 @@
     },
     "Powers BMX_Seating": {
       "date": "2026-12-09",
-      "count": 23
+      "count": 22
     },
     "Powers BMX_Steering": {
       "date": "2026-12-09",
@@ -86761,7 +86761,7 @@
     },
     "Powers BMX_Wheel Parts": {
       "date": "2026-12-09",
-      "count": 39
+      "count": 42
     },
     "Powers BMX_Wheels": {
       "date": "2026-12-09",
@@ -86837,7 +86837,7 @@
     },
     "7iDP_Protection": {
       "date": "2026-12-09",
-      "count": 10
+      "count": 9
     },
     "Bikes Online_Protection": {
       "date": "2026-12-09",
@@ -86873,7 +86873,7 @@
     },
     "Haro_Seating": {
       "date": "2026-12-09",
-      "count": 15
+      "count": 14
     },
     "Haro_Steering": {
       "date": "2026-11-30",
@@ -86881,7 +86881,7 @@
     },
     "Haro_Wheel Parts": {
       "date": "2026-12-09",
-      "count": 8
+      "count": 7
     },
     "Haro_Wheels": {
       "date": "2026-12-09",
@@ -88062,7 +88062,7 @@
       },
       {
         "date": "2026-12-09",
-        "count": 10
+        "count": 9
       }
     ],
     "7iDP_Seating": [
@@ -95262,7 +95262,7 @@
       },
       {
         "date": "2026-12-09",
-        "count": 15
+        "count": 14
       }
     ],
     "Haro_Steering": [
@@ -95494,7 +95494,7 @@
       },
       {
         "date": "2026-12-09",
-        "count": 8
+        "count": 7
       }
     ],
     "Haro_Wheels": [
@@ -97912,7 +97912,7 @@
       },
       {
         "date": "2026-12-09",
-        "count": 23
+        "count": 22
       }
     ],
     "Powers BMX_Steering": [
@@ -98144,7 +98144,7 @@
       },
       {
         "date": "2026-12-09",
-        "count": 39
+        "count": 42
       }
     ],
     "Powers BMX_Wheels": [
