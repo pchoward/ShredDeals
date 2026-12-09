@@ -70,7 +70,7 @@ NEW_UNMAPPED_MIN = 3  # listings of a new uncategorized type worth a mention
 # a filter value.
 _PLAIN_KEYS = {"name", "url", "price_new", "price_old", "availability", "part", "store", "images",
                "product_type", "description", "technical_offers", "technical_specs", "spec_offers",
-               "spec_warnings", "first_seen", "last_seen", "length"}
+               "spec_warnings", "first_seen", "last_seen", "length", "colors"}
 
 
 def _read(path, default):

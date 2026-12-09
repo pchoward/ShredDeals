@@ -591,6 +591,49 @@ def _images(product):
     return [photo["src"] for photo in (product or {}).get("images") or [] if isinstance(photo, dict) and photo.get("src")]
 
 
+_COLOR_OPTION = re.compile(r"colou?r|colorway", re.I)
+MAX_COLORS = 12
+
+
+def sale_colors(product, variants):
+    """Each color on sale, for the card's swatches (owner, 2026-12-09: evo's
+    "tap a color, the picture changes"): ``[{"name", "image", "price",
+    "compare"}]``, cheapest variant per color, in the store's order.
+
+    Only when 2+ colors are on sale and every one has its own photo (a
+    variant image, or a product image tied to that variant); otherwise
+    nothing, and the card stays as it is.
+    """
+    options = (product or {}).get("options") or []
+    index = next((i for i, option in enumerate(options, start=1)
+                  if _COLOR_OPTION.search(str(option.get("name") if isinstance(option, dict) else option))), None)
+    if not index:
+        return []
+    photo_of = {}
+    for image in (product or {}).get("images") or []:
+        if isinstance(image, dict) and image.get("src"):
+            for vid in image.get("variant_ids") or []:
+                photo_of.setdefault(vid, image["src"])
+    colors = {}
+    for variant in variants or []:
+        name = str(variant.get(f"option{index}") or "").strip()
+        price, compare = _amount(variant.get("price")), _amount(variant.get("compare_at_price"))
+        if not name or price is None or compare is None:
+            continue
+        image = (variant.get("featured_image") or {}).get("src") if isinstance(variant.get("featured_image"), dict) else None
+        image = image or photo_of.get(variant.get("id"))
+        current = colors.get(name)
+        if current is None or price < current["amount"]:
+            colors[name] = {"amount": price, "name": name, "image": image or (current or {}).get("image"),
+                            "price": _money(price), "compare": _money(compare)}
+        elif image and not current["image"]:
+            current["image"] = image
+    found = list(colors.values())
+    if len(found) < 2 or not all(color["image"] for color in found) or len({c["image"] for c in found}) < len(found):
+        return []
+    return [{key: color[key] for key in ("name", "image", "price", "compare")} for color in found[:MAX_COLORS]]
+
+
 class ShopifyScraper(Scraper):
     """One part from a Shopify store's shared sale feed."""
 
@@ -685,6 +728,9 @@ class ShopifyScraper(Scraper):
             item["image"] = images[0]
             if len(images) > 1:
                 item["images"] = images
+        colors = sale_colors(product, variants)
+        if colors:
+            item["colors"] = colors
         if self.part in ("Decks", "Completes"):
             size = extract_deck_size(name)
             if size:
