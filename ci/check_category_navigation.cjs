@@ -13,10 +13,12 @@ const tabIds = [...Object.keys(sportPaths), 'top'];
 async function checkTopDeals(page, base, width) {
  const deals = Array.from({length:66}, (_,id)=>({
   sport: id<62 ? 'skate' : 'ski', heading: 'Boots', name: 'Deal '+id, store: 'Fixture Shop',
-  url: 'https://example.test/deal/'+id, price: 40, was:80, percent:50,
+  url: 'https://example.test/deal/'+id, price: id%4===0 ? 35 : id%4===1 ? 75 : 140, was:200, percent:50,
   all_time_low:id%2===0, price_drop:id%3===0, rank:66-id,
+  found: id===0 ? '2026-12-09' : '2026-11-20',
+  dropped: id===1 ? '2026-12-09' : '',
  }));
- await page.route('**/navigation/top-deals.json*',route=>route.fulfill({json:{shown:60,deals}}));
+ await page.route('**/navigation/top-deals.json*',route=>route.fulfill({json:{date:'2026-12-09',shown:60,deals}}));
  await page.goto(base+'/?sport=top');
  const panel=page.locator('#topDeals');
  const cards=panel.locator('.top-deal-card');
@@ -33,6 +35,7 @@ async function checkTopDeals(page, base, width) {
  assert.equal(await cards.first().getAttribute('target'),'_blank');
  assert.match(await cards.first().innerText(),/All-time low/);
  assert.match(await cards.first().innerText(),/Just dropped/);
+ assert.match(await cards.first().innerText(),/New today/);
  if (width<=640) {
   const first=await cards.nth(0).boundingBox(),second=await cards.nth(1).boundingBox();
   assert.equal(first.y,second.y);
@@ -43,15 +46,31 @@ async function checkTopDeals(page, base, width) {
   ['Hot',deal=>deal.all_time_low||deal.price_drop],
   ['All-time lows',deal=>deal.all_time_low],
   ['Just dropped',deal=>deal.price_drop],
+  ['New today',deal=>deal.found==='2026-12-09'||deal.dropped==='2026-12-09'],
   ['All',()=>true],
  ]){
   await panel.getByRole('button',{name:label,exact:true}).click();
   await expectDeals(deals.filter(predicate).slice(0,60));
  }
+ for(const [label, predicate] of [
+  ['Under $50',deal=>deal.price<=50],
+  ['Under $100',deal=>deal.price<=100],
+  ['Any price',()=>true],
+ ]){
+  await panel.getByRole('button',{name:label,exact:true}).click();
+  await expectDeals(deals.filter(predicate).slice(0,60));
+ }
+ await panel.getByRole('button',{name:'All-time lows',exact:true}).click();
+ await panel.getByRole('button',{name:'Under $50',exact:true}).click();
+ await expectDeals(deals.filter(deal=>deal.all_time_low&&deal.price<=50).slice(0,60));
+ await panel.getByRole('button',{name:'Reset filters',exact:true}).click();
+ await expectDeals(deals.slice(0,60));
  await panel.getByRole('checkbox',{name:'Skate',exact:true}).uncheck();
  await expectDeals(deals.filter(deal=>deal.sport==='ski'));
  await panel.getByRole('checkbox',{name:'Ski',exact:true}).uncheck();
  await expectDeals([]);
+ await panel.getByRole('button',{name:'All sports',exact:true}).click();
+ await expectDeals(deals.slice(0,60));
 }
 async function checkStaticSportLinks(browser, base, site) {
  const page = await browser.newPage({javaScriptEnabled:false, viewport:{width:390,height:844}});
