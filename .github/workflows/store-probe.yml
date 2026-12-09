@@ -29,6 +29,10 @@ on:
         description: Optional, "<store> <sport>" (e.g. "peterglenn ski") to run a store's reader and print what it would list; nothing is saved
         required: false
         type: string
+      variants:
+        description: Optional, space-separated Shopify product URLs; prints each one's options and variant values (nothing is saved)
+        required: false
+        type: string
 
 permissions:
   contents: read
@@ -55,8 +59,17 @@ jobs:
           SAMPLE: ${{ inputs.sample }}
           TILE: ${{ inputs.tile }}
           TRY_STORE: ${{ inputs.try_store }}
+          VARIANTS: ${{ inputs.variants }}
         run: |
           set -euo pipefail
+          if [ -n "$VARIANTS" ]; then
+            for url in $VARIANTS; do
+              [[ "$url" =~ ^https://[a-z0-9.-]+/[A-Za-z0-9/_.-]*products/[A-Za-z0-9_.-]+/?$ ]] || { echo "not a product URL: $url"; exit 1; }
+            done
+            python -m audit.variant_options $VARIANTS --summary "$GITHUB_STEP_SUMMARY"
+            echo '[]' > probe.json
+            exit 0
+          fi
           if [ -n "$TRY_STORE" ]; then
             [[ "$TRY_STORE" =~ ^[a-z]+\ [a-z]+$ ]] || { echo "try_store must be '<store> <sport>'"; exit 1; }
             pip install -q -r requirements.txt
