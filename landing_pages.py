@@ -34,7 +34,14 @@ ROOT = Path(__file__).resolve().parent
 ORIGIN = "https://shreddeals.com"
 PER_PAGE = 48
 MIN_LISTINGS = 3
-STATIC_PAGES = ("", "about/", "how-it-works/", "guides/", "contact/", "privacy/", "terms/", "affiliate-disclosure/")
+STATIC_PAGES = (
+    "", "about/", "how-it-works/", "guides/",
+    "guides/skateboard-truck-sizing/",
+    "guides/spotting-real-gear-sales/",
+    "guides/ski-and-snowboard-sizing/",
+    "guides/bmx-and-mtb-sizing/",
+    "contact/", "privacy/", "terms/", "affiliate-disclosure/",
+)
 FOOTER = (("Deals", "/"), ("About", "/about/"), ("How it works", "/how-it-works/"), ("Guides", "/guides/"),
           ("Contact", "/contact/"), ("Privacy", "/privacy/"), ("Terms", "/terms/"),
           ("Affiliate disclosure", "/affiliate-disclosure/"))

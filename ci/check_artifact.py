@@ -35,8 +35,14 @@ SITE_FILES |= {f'navigation/search-{sport}.json' for sport in ('skate','ski','mt
 SITE_FILES |= {f'navigation/cards-{sport}.json' for sport in ('skate','ski','mtb','bmx','snowboard')}  # search preview
 SITE_FILES.add('navigation/top-deals.json')  # top_deals.py (owner, 2026-12-05)
 PUBLISHER_DIRS = {'about', 'how-it-works', 'guides', 'contact', 'privacy', 'terms', 'affiliate-disclosure'}
-SITE_FILES |= {f'{slug}/index.html' for slug in PUBLISHER_DIRS} | {'404.html', 'publisher.css', 'robots.txt', 'sitemap.xml'}
-SITE_DIRS = {'navigation', 'discover', 'discover/mtb-dirt-jump', 'bmx', 'ski', 'mtb', 'snowboard'} | PUBLISHER_DIRS
+GUIDE_DIRS = {
+    'guides/skateboard-truck-sizing',
+    'guides/spotting-real-gear-sales',
+    'guides/ski-and-snowboard-sizing',
+    'guides/bmx-and-mtb-sizing',
+}
+SITE_FILES |= {f'{slug}/index.html' for slug in PUBLISHER_DIRS | GUIDE_DIRS} | {'404.html', 'publisher.css', 'robots.txt', 'sitemap.xml'}
+SITE_DIRS = {'navigation', 'discover', 'discover/mtb-dirt-jump', 'bmx', 'ski', 'mtb', 'snowboard'} | PUBLISHER_DIRS | GUIDE_DIRS
 PNG = b"\x89PNG\r\n\x1a\n"
 MAX_SHOT = 3 * 1024 * 1024
 # Expanded four-sport preview is ~113 MiB (2026-11-12). Keep a bounded
