@@ -39,7 +39,7 @@ permissions:
 
 jobs:
   probe:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04  # Playwright 1.56 has no Chromium for 26.04 (Turnstile check)
     timeout-minutes: 20
     steps:
       - name: Check out repository
