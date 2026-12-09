@@ -154,3 +154,25 @@ Full audit and findings: `docs/wave-c-filter-audit-report.md`. Update its Sectio
 - **Bearing type:** add a Skate Bearings section from `bearing_types` (several values per listing, like deck shape). Keep the `abec` URL parameter and `abecs` state working: old `abec=7` links still select the ABEC-rated bearings that print 7. Hide the ABEC section while it has no listings, which `_gated` may already do.
 - **Helmets:** add Certification and MIPS sections on Skate Helmets, from the protection fields. Per the standing rule, use new URL parameters and leave existing ones unrenamed.
 - **Tests:** chip counts match the results at 1280 px and 390 px.
+
+### C-A6 (P1). Make the header search instant-preview check reliable
+**Why:** `ci/check_header_search.cjs` → `checkInstantPreview` sometimes times out with `waiting for locator('#shellSuggestions').locator('.search-preview-result').nth(4) to be visible`. It runs on fixture indexes routed inside the test, so data changes can't cause it, but it has failed once and passed on re-run on #465, #466 and #483. A red run that only means "re-run me" hides real failures.
+
+**Wanted:**
+- Find why the 5th preview result sometimes doesn't render within 30 s. Candidates:
+  - a race between the `fill('prime')` debounce and the lazy `cards-<sport>.json` fetch;
+  - the popup closing on a focus or blur change;
+  - the routed fixture arriving after the render pass.
+- Fix the page or the test's waiting, not the timeout. For example, wait for the request to `cards-*.json` to finish, or for a "results ready" signal from the page.
+- Don't skip or loosen the assertions: 5 results, their prices, one cards fetch per sport.
+- Prove it by running the check 20 times in a row green in CI or locally, and note that in the PR.
+
+### C-A7 (P1). Show Cloudflare's error code when the captcha fails
+**Why:** On 2026-12-09, Subscribe on the owner's phone showed only "Unable to connect to website" in the widget and "The captcha check failed. Try again." in the form. The real cause was Turnstile error **110200** (domain not authorized). It was found only by rendering the widget from CI (Store probe → `turnstile: yes`). The widget's `error-callback` receives that code, but `renderTurnstileWidget` in `page.js` drops it.
+
+**Wanted:**
+- Pass the code into the message, e.g. "The captcha check failed (Cloudflare error 110200). Try again."
+- For 110200 only, add: "This is a site setup problem, not your browser."
+- For the 600xxx/300xxx client-side codes, add a short hint: "Try turning off Private Relay or a content blocker."
+- Keep the existing messages' wording otherwise.
+- **Tests:** mock `turnstile.render` to call `error-callback("110200")` and check the message, at 390 px too.

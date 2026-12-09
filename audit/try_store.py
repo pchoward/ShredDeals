@@ -8,6 +8,9 @@ import logging
 import sys
 
 
+SKATE_SIZES = {"skatewarehouse": ("Trucks", "Sneakers"), "exodus": ("Trucks", "Sneakers"), "kinetic": ("Sneakers",)}
+
+
 def run(store, sport_id):
     import sports
     from sports import apparel
@@ -15,6 +18,11 @@ def run(store, sport_id):
     if store == "peterglenn":
         from sports import peterglenn
         scrapers = peterglenn.scrapers(sport_id) + peterglenn.apparel_scrapers(sport_id)
+    elif sport_id == "skate" and store in SKATE_SIZES:
+        # Wave C C-C3: check shoe and truck sizes on the live pages.
+        import importlib
+        scrapers = [scraper for scraper in importlib.import_module(f"stores.{store}").scrapers()
+                    if scraper.part in SKATE_SIZES[store]]
     else:
         raise SystemExit(f"unknown store {store}")
     lines = []
@@ -27,9 +35,17 @@ def run(store, sport_id):
             brands = collections.Counter(item.get("brand") or "?" for item in items)
             lines.append(f"{scraper.part}: {len(items)} listings; brands {dict(brands.most_common(6))}")
             for item in items[:6]:
-                off = 100 * (1 - float(item["price_new"]) / float(item["price_old"]))
+                try:
+                    off = 100 * (1 - float(item["price_new"]) / float(item["price_old"]))
+                except (TypeError, ValueError, ZeroDivisionError):
+                    off = 0.0  # no regular price yet; the listing rules decide later
                 lines.append(f"    {item['name'][:70]} | ${item['price_new']} was ${item['price_old']} ({off:.0f}%)"
-                             f" | {item.get('technical_specs') or {}}")
+                             f" | {item.get('technical_specs') or {}}"
+                             f"{' | shoe sizes ' + str(item['shoe_sizes']) if 'shoe_sizes' in item else ''}"
+                             f"{' | truck sizes ' + str(item.get('truck_sizes')) if item.get('part') == 'Trucks' else ''}")
+            if items and items[0].get("part") in ("Sneakers", "Trucks"):
+                key = "shoe_sizes" if items[0]["part"] == "Sneakers" else "truck_sizes"
+                lines.append(f"    with sizes: {sum(1 for item in items if item.get(key))} of {len(items)}")
     return "\n".join(lines)
 
 
