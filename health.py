@@ -92,6 +92,11 @@ ACCEPTED_DROPS = {
     # Store monitor, 2026-12-01: Sourceboards' Cyber Monday deck sale ended
     # (285 -> ~60, its usual count; 248 of the 285 were 15-24% off).
     "Sourceboards_Decks": "2026-12-01",
+    # Store monitor, 2026-12-09: CCS's clearance wheels page is empty. It
+    # loads normally (the same page template gave 10 clearance decks that
+    # run) but shows no product links and no prices; the guard was holding
+    # 4 OJ wheels from before.
+    "CCS_Wheels": "2026-12-10",
 }
 # A sale that ends is not a broken read (owner, 2026-12-04: "Yes" to letting
 # the guard spot ended sales itself, after three nights of accepting Black
