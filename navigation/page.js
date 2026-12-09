@@ -5313,6 +5313,15 @@ function buildDealCard(id, item, row) {
         const truckHtml = Array.isArray(item.truckLabels) && item.truckLabels.length
             ? '<p class="truck-fit-label">' + escHtml(item.truckLabels.join("; ")) + "</p>"
             : "";
+        const cmpInfo = item.cmp && typeof item.cmp === "object" ? item.cmp : null;
+        const cmpN = cmpInfo ? Number(cmpInfo.n) : 0;
+        let cmpHtml = "";
+        if (Number.isFinite(cmpN) && cmpN >= 2) {
+            const isLow = !!cmpInfo.low;
+            const cmpLabel = isLow ? "Lowest · " + cmpN + " stores" : "At " + cmpN + " stores";
+            cmpHtml = '<div class="card-compare"><button type="button" class="card-cmp' + (isLow ? " is-lowest" : "") +
+                '" aria-label="Compare prices across ' + cmpN + ' stores">' + escHtml(cmpLabel) + "</button></div>";
+        }
         card.className = "deal-card" + (item.listed ? " on-list" : "") + (item.soldout ? " sold-out" : "");
         card.innerHTML = storeLink +
             '<button type="button" class="star" aria-pressed="false" aria-label="Watch this item">☆</button>' +
@@ -5326,6 +5335,7 @@ function buildDealCard(id, item, row) {
             '<p class="card-offer">' + offHtml + soldPill + "</p></div>" +
             '<p class="card-prices">' + wasHtml + '<span class="now-price">Now ' + escHtml(moneyFmt(item.price, item.currency)) + "</span></p>" +
             '<p class="card-average">' + avgHtml + "</p></div>" +
+            cmpHtml +
             '<p class="card-meta">' + changeTag + "<span>" + escHtml(meta) + "</span></p>";
     }
     if (row && row.dataset) {
@@ -7667,6 +7677,16 @@ function appendQuickOffers(parent, item) {
     const kicker = document.createElement("p");
     kicker.className = "quick-kicker";
     kicker.textContent = "Across stores";
+    block.appendChild(kicker);
+    const cmp = item && item.cmp && typeof item.cmp === "object" ? item.cmp : null;
+    const gap = cmp ? Number(cmp.gap) : 0;
+    if (cmp && Number.isFinite(gap) && gap > 0) {
+        const note = document.createElement("p");
+        note.className = "quick-cmp-note" + (cmp.low ? " is-lowest" : "");
+        const sym = quickSymbol(item);
+        note.textContent = quickMoney(sym, gap) + (cmp.low ? " less than next store" : " less elsewhere");
+        block.appendChild(note);
+    }
     const list = document.createElement("ul");
     rows.forEach(row => {
         const li = document.createElement("li");
@@ -7681,7 +7701,7 @@ function appendQuickOffers(parent, item) {
         li.append(link, meta);
         list.appendChild(li);
     });
-    block.append(kicker, list);
+    block.appendChild(list);
     parent.appendChild(block);
 }
 
@@ -7894,7 +7914,7 @@ function wireQuickView() {
     });
     document.addEventListener("click", event => {
         if (!isQuickOpen()) return;
-        if (event.target.closest("#quickView, .card-more, .card-quick, .row-quick, .card-alert, .group-quick, .group-chart, .price-btn, #alertsRoot, #navAlerts")) return;
+        if (event.target.closest("#quickView, .card-more, .card-quick, .card-cmp, .row-quick, .card-alert, .group-quick, .group-chart, .price-btn, #alertsRoot, #navAlerts")) return;
         closeQuickView();
     });
     document.addEventListener("keydown", trapQuickFocus);
@@ -7990,6 +8010,29 @@ function wireDealEvents() {
             if (!row) return;
             if (isQuickOpen() && quickCard === row && quickPinned) closeQuickView();
             else openQuickView(row, true);
+            return;
+        }
+        const cmpBtn = event.target.closest(".card-cmp");
+        if (cmpBtn) {
+            event.preventDefault();
+            event.stopPropagation();
+            const card = cmpBtn.closest(".deal-card");
+            if (!card) return;
+            if (isQuickOpen() && quickCard === card && quickPinned) {
+                closeQuickView();
+                return;
+            }
+            quickTrigger = cmpBtn;
+            openQuickView(card, true);
+            const stores = document.querySelector("#quickView .quick-stores");
+            if (stores) {
+                const details = stores.closest && stores.closest("details");
+                if (details && !details.open) {
+                    details.open = true;
+                    if (typeof placeQuickView === "function") placeQuickView(card);
+                }
+                if (typeof stores.scrollIntoView === "function") stores.scrollIntoView({ block: "nearest" });
+            }
             return;
         }
         const more = event.target.closest(".card-more");
