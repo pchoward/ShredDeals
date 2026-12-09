@@ -289,7 +289,8 @@ _GOGGLE_SIZE = (("Small", re.compile(r"\b(?:S|small)\b(?!\s*/)", re.I)), ("Mediu
 _GOGGLE_FIT = (("Low bridge fit", re.compile(r"\blow\s*bridge\b|\basian\s*fit\b|\bLBF\b", re.I)),
                ("Over glasses (OTG)", re.compile(r"\bOTG\b|\bover\s+the\s+glass(?:es)?\b", re.I)),
                ("Kids", re.compile(r"\bkids?\b|\byouth\b|\bjunior\b|\bgrom\b", re.I)))
-_GOGGLE_LENS = (("Bonus lens included", re.compile(r"\b(?:bonus|spare|extra|second)\s+lens\b|\+\s*bonus\b", re.I)),
+_GOGGLE_LENS = (("Bonus lens included", re.compile(r"\b(?:bonus|spare|extra|second)\s+lens\b|\+\s*bonus\b"
+                                                    r"|\blens\s*\+\s*[\w -]{0,20}\blens\b", re.I)),  # "smoke lens + yellow lens"
                 ("Magnetic lens change", re.compile(r"\bMAG\b|\bmagnetic\b", re.I)),
                 ("Photochromic", re.compile(r"\bphotochromic\b|\bphoto\b|\btransitions?\b", re.I)))
 

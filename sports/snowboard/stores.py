@@ -82,6 +82,11 @@ def details(item, product, type_key):
             size = next((snow_specs.binding_size(value) for value in values if snow_specs.binding_size(value)), None)
             if size:
                 specs["binding_size"] = [size]
+        elif part in snow_specs.PROTECTION_PARTS and specs.get("protects"):
+            from sports import protection
+            size = protection.variant_size(product, variant)
+            if size:
+                specs["prot_size"] = size
         try:
             price, compare = float(shopify._amount(variant["price"])), float(shopify._amount(variant["compare_at_price"]))
         except (TypeError, ValueError, KeyError):
