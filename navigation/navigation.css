@@ -257,13 +257,47 @@ main { flex:1; min-height:0; overflow:auto; }
 #topDeals { width:min(100%, 1500px); margin:0 auto; padding:16px; color:#243447; }
 #topDealsTitle { margin:0; font-size:clamp(20px,3vw,28px); }
 .top-intro { color:var(--muted); font-size:13px; margin:6px 0 12px; }
-#topDealModes, #topDealSports { display:flex; flex-wrap:wrap; gap:4px 8px; }
-#topDealModes button { min-height:38px; padding:4px 10px; border:1px solid var(--line); border-radius:4px; background:white; font-size:12px; }
-#topDealModes [aria-pressed=true] { background:#e7eff9; border-color:#6788ad; color:#1e3a5f; font-weight:650; }
-#topDealSports { min-width:0; margin:4px 0 0; padding:0; border:0; }
-#topDealSports label { display:flex; align-items:center; gap:4px; min-height:38px; font-size:12px; cursor:pointer; }
-#topDealSports input { margin:0; }
-#topDealStatus { color:var(--muted); font-size:12px; margin:4px 0 8px; }
+.top-deal-controls {
+ display:grid; gap:8px; padding:10px 12px; margin-bottom:10px;
+ border:1px solid #d8e1eb; border-radius:8px; background:#f7f9fc;
+}
+.top-deal-row { display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; }
+.top-deal-label {
+ min-width:52px; font-size:11px; font-weight:700; text-transform:uppercase;
+ letter-spacing:.04em; color:#526275;
+}
+.top-deal-pills { display:flex; flex-wrap:wrap; align-items:center; gap:6px; min-width:0; }
+#topDealModes button, #topDealBudget button, .top-deal-all-sports {
+ min-height:36px; padding:4px 12px; border:1px solid var(--line); border-radius:999px;
+ background:white; color:#243447; font-size:12px; font-weight:600; cursor:pointer;
+}
+#topDealModes button:hover, #topDealBudget button:hover, .top-deal-all-sports:hover {
+ background:#f0f5fb; border-color:#8aa4c2;
+}
+#topDealModes [aria-pressed=true], #topDealBudget [aria-pressed=true], .top-deal-all-sports[aria-pressed=true] {
+ background:#e7eff9; border-color:#5378a3; color:#183456; font-weight:700;
+}
+#topDealSports { min-width:0; margin:0; padding:0; border:0; }
+.top-deal-sport-pill {
+ display:inline-flex; align-items:center; gap:5px; min-height:36px; padding:4px 11px;
+ border:1px solid var(--line); border-radius:999px; background:white;
+ color:#46576b; font-size:12px; font-weight:600; cursor:pointer; user-select:none;
+}
+.top-deal-sport-pill:hover { border-color:#8aa4c2; }
+.top-deal-sport-pill input { margin:0; accent-color:#1e4d7b; }
+.top-deal-sport-pill.is-selected[data-sport=skate] { background:#fce8de; border-color:#e4b39c; color:#7c3015; }
+.top-deal-sport-pill.is-selected[data-sport=ski] { background:#e1effc; border-color:#a9cdf0; color:#1e4969; }
+.top-deal-sport-pill.is-selected[data-sport=snowboard] { background:#eee8fa; border-color:#c8b8ea; color:#4b3275; }
+.top-deal-sport-pill.is-selected[data-sport=mtb] { background:#deefe5; border-color:#a5d3b8; color:#1d5234; }
+.top-deal-sport-pill.is-selected[data-sport=bmx] { background:#f8eed8; border-color:#dfc694; color:#694711; }
+.top-deal-bar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px 12px; margin:2px 0 8px; }
+#topDealStatus { color:var(--muted); font-size:12px; margin:0; }
+.top-deal-reset {
+ min-height:32px; padding:4px 10px; border:1px solid #c5d3e3; border-radius:999px;
+ background:white; color:#1e3a5f; font-size:12px; font-weight:600; cursor:pointer;
+}
+.top-deal-reset:hover { background:#e7eff9; border-color:#6788ad; }
+.top-deal-reset[hidden] { display:none; }
 #topDealGrid { display:grid; grid-template-columns:repeat(auto-fill,minmax(175px,1fr)); gap:8px; }
 .top-deal-card { display:block; overflow:hidden; border:1px solid var(--line); border-radius:5px; background:white; color:inherit; text-decoration:none; }
 .top-deal-card:hover .top-deal-name { text-decoration:underline; }
@@ -282,9 +316,16 @@ main { flex:1; min-height:0; overflow:auto; }
 .top-deal-percent { font-size:15px; color:#096244; }
 .top-deal-price { font-size:12px; }
 .top-deal-badge { margin:4px 4px 0 0; }
+.top-deal-badge-low { background:#e3f3ea; color:#0f5c3e; }
+.top-deal-badge-drop { background:#e6f0fb; color:#1c4b7a; }
+.top-deal-badge-new { background:#fff1d6; color:#7a4b09; }
 
 @media (max-width:640px) {
  #topDeals { padding:8px; }
+ .top-deal-controls { padding:8px 10px; gap:8px; }
+ .top-deal-row { flex-direction:column; align-items:flex-start; gap:4px; }
+ .top-deal-label { min-width:0; }
+ #topDealModes button, #topDealBudget button, .top-deal-all-sports, .top-deal-sport-pill, .top-deal-reset { min-height:44px; }
  #topDealGrid { grid-template-columns:repeat(2,minmax(0,1fr)); }
 }
 

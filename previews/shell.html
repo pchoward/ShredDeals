@@ -29,14 +29,34 @@ __TAGLINE__
 <h2 id="topDealsTitle">Top deals across all sports</h2>
 <p class="top-intro">The best deals right now from every sport: biggest markdowns, all-time lows and fresh price drops.</p>
 <div id="topSearchMatches" class="search-other top-search-matches" aria-live="polite" hidden></div>
-<div id="topDealModes" role="group" aria-label="Deal type">
+<div class="top-deal-controls">
+<div class="top-deal-row">
+<span class="top-deal-label">Signal</span>
+<div id="topDealModes" class="top-deal-pills" role="group" aria-label="Deal type">
 <button type="button" data-mode="all" aria-pressed="true">All</button>
 <button type="button" data-mode="hot" aria-pressed="false">Hot</button>
 <button type="button" data-mode="low" aria-pressed="false">All-time lows</button>
 <button type="button" data-mode="drop" aria-pressed="false">Just dropped</button>
+<button type="button" data-mode="new" aria-pressed="false">New today</button>
 </div>
-<fieldset id="topDealSports"><legend class="sr-only">Sports</legend></fieldset>
+</div>
+<div class="top-deal-row">
+<span class="top-deal-label">Budget</span>
+<div id="topDealBudget" class="top-deal-pills" role="group" aria-label="Budget">
+<button type="button" data-budget="all" aria-pressed="true">Any price</button>
+<button type="button" data-budget="50" aria-pressed="false">Under $50</button>
+<button type="button" data-budget="100" aria-pressed="false">Under $100</button>
+</div>
+</div>
+<div class="top-deal-row">
+<span class="top-deal-label">Sport</span>
+<fieldset id="topDealSports" class="top-deal-pills"><legend class="sr-only">Sports</legend></fieldset>
+</div>
+</div>
+<div class="top-deal-bar">
 <p id="topDealStatus" role="status"></p>
+<button id="topDealReset" type="button" class="top-deal-reset" hidden>Reset filters</button>
+</div>
 <div id="topDealGrid"></div>
 </section>
 <p id="catalogUnavailable" role="status" hidden></p>

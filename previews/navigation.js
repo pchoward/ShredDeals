@@ -100,12 +100,16 @@
         const grid = doc.getElementById("topDealGrid");
         const status = doc.getElementById("topDealStatus");
         const modes = doc.getElementById("topDealModes");
+        const budgets = doc.getElementById("topDealBudget");
+        const sportsField = doc.getElementById("topDealSports");
+        const resetButton = doc.getElementById("topDealReset");
         const sports = new Map(config.sports.filter(sport => sport.id !== "top")
             .map(sport => [sport.id, sport.label]));
         const selected = new Set(sports.keys());
+        const sportControls = [];
         const money = new Intl.NumberFormat("en-US", { style:"currency", currency:"USD" });
         const normKey = (name, store) => String(name || "").trim().toLowerCase() + "\0" + String(store || "").trim().toLowerCase();
-        let mode = "all", feed, loading;
+        let mode = "all", budget = "all", feed, loading;
         let searchQuery = "", searchKeys = null, searchTotal = 0, searchPending = false;
         function element(tag, className, content) {
             const node = doc.createElement(tag);
@@ -118,6 +122,16 @@
                 const url = new URL(value);
                 return ["https:", "http:"].includes(url.protocol) ? url.href : null;
             } catch (_) { return null; }
+        }
+        function isNewToday(deal) {
+            const day = feed && typeof feed.date === "string" ? feed.date : "";
+            return Boolean(day) && (deal.found === day || deal.dropped === day);
+        }
+        function matchesBudget(deal) {
+            if (budget === "all") return true;
+            const max = Number(budget);
+            const price = Number(deal.price);
+            return Number.isFinite(max) && Number.isFinite(price) && price <= max;
         }
         function card(deal) {
             const link = element("a", "top-deal-card");
@@ -146,34 +160,78 @@
                 element("span", "top-deal-price",
                     "Was " + money.format(deal.was) + " · Now " + money.format(deal.price)));
             details.append(price);
-            if (deal.all_time_low) details.append(element("span", "top-deal-badge", "All-time low"));
-            if (deal.price_drop) details.append(element("span", "top-deal-badge", "Just dropped"));
+            if (deal.all_time_low) details.append(element("span", "top-deal-badge top-deal-badge-low", "All-time low"));
+            if (deal.price_drop) details.append(element("span", "top-deal-badge top-deal-badge-drop", "Just dropped"));
+            if (feed && feed.date && deal.found === feed.date) {
+                details.append(element("span", "top-deal-badge top-deal-badge-new", "New today"));
+            } else if (feed && feed.date && deal.dropped === feed.date && !deal.price_drop) {
+                details.append(element("span", "top-deal-badge top-deal-badge-drop", "Dropped today"));
+            }
             link.append(photo, details);
             return link;
         }
+        const allSportsButton = element("button", "top-deal-all-sports", "All sports");
+        allSportsButton.id = "topDealAllSports";
+        allSportsButton.type = "button";
+        allSportsButton.setAttribute("aria-pressed", "true");
+        function syncControlState() {
+            const allChecked = selected.size === sports.size;
+            allSportsButton.setAttribute("aria-pressed", String(allChecked));
+            for (const item of sportControls) {
+                const checked = selected.has(item.id);
+                item.input.checked = checked;
+                item.label.classList.toggle("is-selected", checked);
+            }
+            if (modes) {
+                for (const chip of modes.querySelectorAll("button[data-mode]")) {
+                    chip.setAttribute("aria-pressed", String(chip.dataset.mode === mode));
+                }
+            }
+            if (budgets) {
+                for (const chip of budgets.querySelectorAll("button[data-budget]")) {
+                    chip.setAttribute("aria-pressed", String(chip.dataset.budget === budget));
+                }
+            }
+            if (resetButton) {
+                resetButton.hidden = mode === "all" && budget === "all" && allChecked;
+            }
+        }
         function paint() {
+            syncControlState();
             if (!feed) return;
             if (searchQuery && searchPending) {
                 grid.replaceChildren();
                 status.textContent = "Searching top deals…";
                 return;
             }
-            const deals = feed.deals.filter(deal => selected.has(deal.sport) && webURL(deal.url) &&
+            const matching = feed.deals.filter(deal => selected.has(deal.sport) && webURL(deal.url) &&
+                matchesBudget(deal) &&
                 (mode === "all" || (mode === "hot" && (deal.all_time_low || deal.price_drop)) ||
-                 (mode === "low" && deal.all_time_low) || (mode === "drop" && deal.price_drop)) &&
-                (!searchQuery || Boolean(searchKeys?.get(deal.sport)?.has(normKey(deal.name, deal.store)))))
-                .slice(0, feed.shown);
+                 (mode === "low" && deal.all_time_low) || (mode === "drop" && deal.price_drop) ||
+                 (mode === "new" && isNewToday(deal))) &&
+                (!searchQuery || Boolean(searchKeys?.get(deal.sport)?.has(normKey(deal.name, deal.store)))));
+            const deals = matching.slice(0, feed.shown);
             grid.replaceChildren(...deals.map(card));
             if (searchQuery) {
                 if (deals.length) status.textContent = deals.length + (deals.length === 1 ? " top deal" : " top deals") + ' matching "' + searchQuery + '"';
                 else if (searchTotal > 0) status.textContent = 'No top deals match "' + searchQuery + '". Open a sport above for all ' + searchTotal + (searchTotal === 1 ? " result." : " results.");
                 else status.textContent = '0 deals match "' + searchQuery + '".';
+            } else if (!deals.length) {
+                status.textContent = "0 deals match these filters.";
+            } else if (matching.length > deals.length) {
+                status.textContent = deals.length + " deals (top " + deals.length + " of " + matching.length + " matching)";
             } else {
-                status.textContent = deals.length ? deals.length + (deals.length === 1 ? " deal" : " deals") : "0 deals match these filters.";
+                status.textContent = deals.length + (deals.length === 1 ? " deal" : " deals");
             }
         }
+        allSportsButton.addEventListener("click", () => {
+            for (const id of sports.keys()) selected.add(id);
+            paint();
+        });
+        sportsField.append(allSportsButton);
         for (const [id, name] of sports) {
-            const label = element("label", "");
+            const label = element("label", "top-deal-sport-pill is-selected");
+            label.dataset.sport = id;
             const input = element("input", "");
             input.type = "checkbox";
             input.checked = true;
@@ -183,15 +241,31 @@
                 paint();
             });
             label.append(input, name);
-            doc.getElementById("topDealSports").append(label);
+            sportControls.push({ id, label, input });
+            sportsField.append(label);
         }
         modes.addEventListener("click", event => {
             const button = event.target.closest("button[data-mode]");
             if (!button) return;
             mode = button.dataset.mode;
-            for (const chip of modes.children) chip.setAttribute("aria-pressed", String(chip === button));
             paint();
         });
+        if (budgets) {
+            budgets.addEventListener("click", event => {
+                const button = event.target.closest("button[data-budget]");
+                if (!button) return;
+                budget = button.dataset.budget;
+                paint();
+            });
+        }
+        if (resetButton) {
+            resetButton.addEventListener("click", () => {
+                mode = "all";
+                budget = "all";
+                for (const id of sports.keys()) selected.add(id);
+                paint();
+            });
+        }
         function setActive(active) {
             panel.hidden = !active;
             if (!active || feed || loading) return;
