@@ -176,3 +176,30 @@ Full audit and findings: `docs/wave-c-filter-audit-report.md`. Update its Sectio
 - For the 600xxx/300xxx client-side codes, add a short hint: "Try turning off Private Relay or a content blocker."
 - Keep the existing messages' wording otherwise.
 - **Tests:** mock `turnstile.render` to call `error-callback("110200")` and check the message, at 390 px too.
+
+### C-A8 (P1). Color swatches on cards (owner, 2026-12-09)
+**Why:** The owner saw evo's swatch rows, where tapping a color changes the card's photo, even on phones, and wants them here. A probe of the Shopify sale feeds (2026-12-09, Store probe → `swatches: yes`) found:
+- **Coverage:** about 9% of sale products have 2+ colors on sale, and 90% of those have a photo per color. That's mostly Ski, Snowboard and MTB shops: Utah Ski, Aspen, Willis, Mike's Bikes, Powers BMX, Race Face, G-Form.
+
+**Data (Claude, in this PR):** a listing's `#catalogJson` entry (later `catalog.json`) can carry `sw`:
+- **Format:** `[[color, image_url, price, was], ...]`, in the store's order, 2 to 12 entries.
+- **What's in it:**
+  - only colors on sale that pass the sport's own listing rules at their own price;
+  - every color has its own photo;
+  - price is that color's cheapest on-sale variant.
+- **No `sw` means no swatches.** Skip a card without it.
+
+**Wanted:**
+- **Swatch row:** under the photo, show up to 4 small thumbnails (the color's own image), then "+N". At 390 px it should look like evo's: 36–44 px tap targets, and the selected swatch outlined.
+- **Tapping a swatch:**
+  - swaps the card photo to that image;
+  - swaps the price and was-price to that color's;
+  - sets the card's link to the product page.
+  - This is page state only: no new URL parameter, and no change to saved views or `localStorage` keys.
+- **Quick view:** show the same row, with the color name as text.
+- **Page weight:** load swatch images lazily (`loading="lazy"`), small. Shopify CDN URLs take a `width=` parameter, e.g. `&width=96`.
+- **Accessibility:** buttons with `aria-label="<color>, $<price>"` and `aria-pressed` on the selected one.
+- **Tests:**
+  - a fixture listing with `sw` shows the row;
+  - a tap swaps the image and price;
+  - a listing without `sw` is unchanged, at 1280 px and 390 px.

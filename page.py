@@ -991,6 +991,24 @@ def _title_brand(name):
     return tokens[0] if tokens else ""
 
 
+def _swatches(item):
+    """Card swatches (owner, 2026-12-09): ``[[color, image, price, was], ...]``
+    for each sale color the scraper kept (stores/shopify.sale_colors) that
+    still passes this sport's listing rules on its own price, so a color
+    only 3% off never shows. Fewer than two left: none."""
+    out = []
+    for color in item.get("colors") or []:
+        if not isinstance(color, dict) or not color.get("name") or not color.get("image"):
+            continue
+        price, was = _price(color.get("price")), _price(color.get("compare"))
+        if price is None or was is None:
+            continue
+        if not item_passes_filters(dict(item, price_new=color["price"], price_old=color["compare"])):
+            continue
+        out.append([str(color["name"]), str(color["image"]), round(price, 2), round(was, 2)])
+    return out if len(out) >= 2 else []
+
+
 def _discount_class(price_new, price_old):
     percent = percent_off_value(price_new, price_old)
     if percent is None:
@@ -2306,6 +2324,9 @@ def render_page(data, changes, price_history=None, failed_keys=None, generated_a
         if compare:
             catalog_json[record["id"]]["cmp"] = compare
             record["cmp"] = compare
+        swatches = _swatches(record["item"])
+        if swatches:
+            catalog_json[record["id"]]["sw"] = swatches
         gallery = product_image_urls(record["item"], record["image"])
         hist_entry = {
             "series": record["chain"],
