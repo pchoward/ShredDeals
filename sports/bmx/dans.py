@@ -231,7 +231,7 @@ def kind_fields(kind, title, text=""):
         value = stated([w for _, w in _TIRE_SIZE.findall(title)], [w for _, w in _TIRE_SIZE.findall(text)])
         if value:
             fields["tire_width"] = [_width(value)]
-    elif kind == "Seats":
+    elif kind in ("Seats", "Seat Posts"):  # posts are pivotal or railed too (Wave C H2)
         style = stated([label for label, p in SEAT_STYLES if p.search(title)],
                        [label for label, p in SEAT_STYLES if p.search(text)])
         if style:

@@ -65,6 +65,11 @@ def _with_sections(sport, data, changes, history, failed_keys, root=None):
     data, changes = dict(data or {}), dict(changes or {})
     history = dict(history or {}) if isinstance(history, dict) else history
     failed = list(failed_keys or [])
+    # A listing the sport's own scrape already has stays the sport's: the
+    # apparel copy would file it under Apparel on the page's spec data and
+    # let it skip the gear filters (Wave C audit C2, 2026-12-07: Armada ARV
+    # 84 Short Skis counted on Ski length but not filtered by it).
+    own_urls = {item.get("url") for items in data.values() for item in (items or []) if item.get("url")}
     for section in sections:
         found = section_inputs(section, root)
         if found is None:
@@ -74,7 +79,11 @@ def _with_sections(sport, data, changes, history, failed_keys, root=None):
             if key in data:
                 logger.warning("%s: %s is in both %s and %s; the sport's own is kept", section.id, key, sport.id, section.id)
                 continue
-            data[key] = items
+            kept = [item for item in (items or []) if item.get("url") not in own_urls]
+            if len(kept) < len(items or []):
+                logger.info("%s: %s listings in %s are already on %s's own page", section.id,
+                            len(items) - len(kept), key, sport.id)
+            data[key] = kept
         for key, value in section_changes.items():
             changes.setdefault(key, value)
         if isinstance(history, dict):

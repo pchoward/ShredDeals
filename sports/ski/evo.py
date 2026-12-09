@@ -146,6 +146,9 @@ def turn_radii(text):
     return sorted(radius for radius in found if 5 <= radius <= 40)
 
 
+RADII = ("Short (under 16 m)", "Medium (16–20 m)", "Long (over 20 m)")
+
+
 def radius_range(metres):
     if metres < 16:
         return "Short (under 16 m)"
@@ -204,6 +207,9 @@ def last_widths(text):
     return sorted(width for width in found if 90 <= width <= 110)
 
 
+LASTS = ("Narrow (98 mm and under)", "Medium (99–101 mm)", "Wide (102 mm and over)")
+
+
 def last_range(mm):
     if mm <= 98:
         return "Narrow (98 mm and under)"
@@ -230,6 +236,9 @@ def flex(title, text):
     if len(numbers) == 1:
         return numbers[0], "model"
     return None, None
+
+
+FLEXES = ("Soft (under 80)", "Medium (80–100)", "Stiff (105–120)", "Very stiff (over 120)")
 
 
 def flex_range(value):

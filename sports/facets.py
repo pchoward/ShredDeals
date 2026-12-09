@@ -132,12 +132,34 @@ def payload(data, sport):
                 for offer in offers:
                     values[field['key']].update(str(v) for v in offer.get('specs', {}).get(field['key'], []))
     def ordered(field, found):
-        # A field's own order ("XS".."XXL", Adult/Youth/Kids), then the rest A-Z.
+        # A field's own order ("XS".."XXL", Adult/Youth/Kids), then the rest
+        # in natural order: sizes small to large, numbers by value.
         order = list(field.get('order') or ())
-        return sorted(found, key=lambda value: (order.index(value) if value in order else len(order), value))
+        return sorted(found, key=lambda value: (order.index(value) if value in order else len(order), natural_key(value)))
     fields = [dict(field, values=ordered(field, values[field['key']]))
               for field in definitions if values[field['key']]]
     return {'fields': fields, 'items': items}
+
+
+_LETTER_SIZES = ("XXS", "XS", "S", "M", "L", "XL", "XXL", "2XL", "XXXL", "3XL")
+_FIRST = re.compile(r"^(?:under|up to|less than|below)\b", re.I)
+_LAST = re.compile(r"\b(?:and|or) (?:up|over|wider|longer|more|above)\b|\+$|^over\b", re.I)
+_NUMBER = re.compile(r"\d+(?:\.\d+)?")
+
+
+def natural_key(value):
+    """Sort key for filter values with no order of their own (Wave C audit
+    H1, 2026-12-07): "Under 85 mm" first and "115 mm and wider" last,
+    numbers by value ("9T" before "10T", boot size 3.5 before 10), letter
+    sizes XS..XXL, then numbered sizes (S1..S6), then words A-Z."""
+    text = str(value).strip()
+    edge = 0 if _FIRST.search(text) else 2 if _LAST.search(text) else 1
+    if text.upper() in _LETTER_SIZES:
+        return (edge, 0, _LETTER_SIZES.index(text.upper()), text.lower())
+    number = _NUMBER.search(text)
+    if number:
+        return (edge, 1, float(number.group()), text.lower())
+    return (edge, 2, 0.0, text.lower())
 
 
 def counts(config):
