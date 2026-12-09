@@ -296,6 +296,78 @@ class SkateWarehouseSneakersScraper(SkateWarehouseScraper):
         return add_shoe_sizes(items)
 
 
+_TRUCK_CODE = re.compile(r"\b(\d{3})\s*mm\b", re.I)
+
+
+def truck_offers_from_html(html):
+    """One row per truck size on a product page, like the Shopify stores'
+    ``spec_offers``: the size ("129mm", else the printed '7.75"'), stock,
+    price and the row's code (Wave C audit H7: no size for 13 of 13).
+
+    A row is ``tr.subproduct`` with a ``data-styleabbrev="SIZE"`` style;
+    its name ("Independent Mid 129mm Truck 7.75\"") also carries the
+    maker's code, which wins over the inches.
+    """
+    soup = BeautifulSoup(html or "", "html.parser")
+    offers = []
+    for row in soup.select("tr.subproduct"):
+        size = ""
+        for entry in row.select(".stylelist li"):
+            style = entry.select_one(".style")
+            value = entry.select_one(".styleitem")
+            if style is not None and value is not None and str(style.get("data-styleabbrev") or "").upper() == "SIZE":
+                size = value.get_text(strip=True)
+        if not size:
+            continue
+        name = row.select_one(".name")
+        code = _TRUCK_CODE.search(name.get_text(" ", strip=True) if name is not None else "")
+        available = row.select_one(".available")
+        stock = available.get_text(strip=True).casefold() if available is not None else ""
+        price = row.select_one(".price")
+        try:
+            amount = float(price.get_text(strip=True).replace(",", "")) if price is not None else None
+        except ValueError:
+            amount = None
+        offers.append({"truck_size": f"{code.group(1)}mm" if code else size,
+                       "variant_id": row.get("data-code") or "",
+                       "available": bool(stock) and stock not in ("no", "0", "out of stock"),
+                       "price": amount})
+    return offers
+
+
+def add_truck_sizes(items, fetch=None, sleep=time.sleep, limit=MAX_SIZE_READS):
+    """Set ``spec_offers`` (one row per size) from each truck's product page,
+    for the Trucks filter's brand sizes and deck fit. An unreadable page
+    changes nothing."""
+    if fetch is None:
+        from stores.stock import _fetch_static as fetch
+    for index, item in enumerate(items[:limit]):
+        if index:
+            sleep(SIZE_READ_DELAY)
+        offers = truck_offers_from_html(fetch(item["url"]))
+        if not offers:
+            continue
+        try:
+            compare = float(item.get("price_old"))
+        except (TypeError, ValueError):
+            compare = None
+        item["spec_offers"] = [dict(offer, compare_at_price=compare) for offer in offers]
+        item["truck_sizes"] = list(dict.fromkeys(offer["truck_size"] for offer in offers if offer["available"]))
+    if len(items) > limit:
+        logging.warning("Skate Warehouse sizes read for only the first %s of %s trucks", limit, len(items))
+    return items
+
+
+class SkateWarehouseTrucksScraper(SkateWarehouseScraper):
+    """Clearance trucks, with each size from the product page."""
+
+    def scrape(self):
+        items = super().scrape()
+        if items is None:
+            return None
+        return add_truck_sizes(items)
+
+
 class SkateWarehouseMultiScraper(SkateWarehouseScraper):
     """One part spread across several category pages. A failed page fails the part."""
 
@@ -352,8 +424,8 @@ def scrapers():
                                   promo_urls=PROMO_URLS["Packs"]),
         SkateWarehouseScraper("SkateWarehouse", "https://www.skatewarehouse.com/Clearance_Skateboard_Wheels/catpage-SALEWHEELS.html", "Wheels",
                               promo_urls=PROMO_URLS["Wheels"]),
-        SkateWarehouseScraper("SkateWarehouse", "https://www.skatewarehouse.com/Clearance_Skateboard_Trucks/catpage-SALETRUCKS.html", "Trucks",
-                              promo_urls=PROMO_URLS["Trucks"]),
+        SkateWarehouseTrucksScraper("SkateWarehouse", "https://www.skatewarehouse.com/Clearance_Skateboard_Trucks/catpage-SALETRUCKS.html",
+                                    "Trucks", promo_urls=PROMO_URLS["Trucks"]),
         SkateWarehouseScraper(
             "SkateWarehouse",
             "https://www.skatewarehouse.com/bearings.html",

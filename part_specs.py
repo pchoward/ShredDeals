@@ -329,7 +329,13 @@ _SHOE_SIZE_MARKED = re.compile(
     r"|\bsize\s*(\d{1,2}(?:\.5)?)\b",
     re.IGNORECASE,
 )
-_SHOE_SIZE_EXACT = re.compile(r"^\s*(\d{1,2}(?:\.\d+)?)\s*(?:us)?\s*$", re.IGNORECASE)
+# A whole variant value: "9", "9 US", Kinetic's "8.0 M", Exodus's "M 3.5 / W 5"
+# (men's first, then women's; Wave C audit H7: both read as no size).
+_SHOE_SIZE_EXACT = re.compile(
+    r"^\s*(?:m(?:en'?s)?\.?\s+)?(\d{1,2}(?:\.\d+)?)\s*(?:us|m|men'?s)?\.?\s*"
+    r"(?:/\s*w(?:omen'?s)?\.?\s*\d{1,2}(?:\.\d+)?\s*)?$",
+    re.IGNORECASE,
+)
 
 
 def format_shoe_size(value):
