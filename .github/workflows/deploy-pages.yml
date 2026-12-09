@@ -44,7 +44,7 @@ jobs:
     timeout-minutes: 15
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.deployment_retry.outputs.page_url }}
     steps:
       - name: Checkout main as it is now
         uses: actions/checkout@v4
@@ -77,6 +77,20 @@ jobs:
         with:
           path: _site
 
+      # deploy-pages sometimes can't find the artifact just uploaded
+      # ("Fetching artifact metadata failed", about 1 run in 8 on
+      # 2026-12-08). It says to re-run later, and a re-run can't reuse the
+      # artifact, so wait and try once more in the same run.
       - name: Deploy
         id: deployment
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+
+      - name: Wait before retrying the deploy
+        if: steps.deployment.outcome == 'failure'
+        run: timeout 45 tail -f /dev/null || true
+
+      - name: Deploy (retry)
+        id: deployment_retry
+        if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v4
