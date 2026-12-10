@@ -277,11 +277,12 @@ class SoldOutTests(unittest.TestCase):
         self.assertEqual(asked, [items[0]["url"]])
         self.assertEqual([item.get("stock") for item in items], ["out_of_stock", None, None])
 
-    def test_zumiez_and_tactics_protection_scrapers_mark_sold_out_gear(self):
+    def test_zumiez_drops_and_tactics_marks_sold_out_gear(self):
         z = next(s for s in zumiez.scrapers() if s.part == "Protection")
         with mock.patch.object(zumiez.ZumiezMultiScraper, "scrape", return_value=self.items()), \
                 mock.patch("stores.stock._fetch_rendered", side_effect=lambda urls: {u: self.PAGES[u] for u in urls}):
-            self.assertEqual([item.get("stock") for item in z.scrape()], ["out_of_stock", "in_stock", None])
+            # Owner, 2026-12-10: Zumiez's sold-out gear is dropped, not shown as sold out.
+            self.assertEqual([item.get("stock") for item in z.scrape()], ["in_stock", None])
         t = next(s for s in tactics.scrapers() if s.part == "Protection")
         tactics_items = [{"name": "Pro-Tec Helmet", "url": "https://www.tactics.com/pro-tec/helmet"}]
         with mock.patch.object(tactics.TacticsScraper, "scrape", return_value=tactics_items), \
