@@ -8,7 +8,7 @@
     window.shredBridgeInstalled = true;
     const replace = history.replaceState.bind(history);
     function send(action) {
-        window.parent.postMessage({ type: "shreddeals:skate-url", href: location.href, action, state: history.state }, location.origin);
+        window.parent.postMessage({ type: "shreddeals:skate-url", href: location.href, action, state: history.state, seq: window.__shredSearchSeq || 0 }, location.origin);
     }
     // One history owner: use replace inside the iframe, and mirror pushes once
     // in the shell so Back does not encounter duplicate parent/iframe entries.
@@ -123,6 +123,9 @@
             if (event.source !== window.parent || event.origin !== location.origin) return;
             const data = event.data;
             if (data?.type === 'shreddeals:search-query' && typeof data.query === 'string') {
+                if (typeof data.seq === 'number' && data.seq > (window.__shredSearchSeq || 0)) {
+                    window.__shredSearchSeq = data.seq;
+                }
                 if (input.value === data.query) return;
                 input.value = data.query;
                 input.dispatchEvent(new Event('input',{bubbles:true}));
@@ -169,7 +172,7 @@
         function sync() {
             if (input.value === lastQuery) return;
             lastQuery = input.value;
-            window.parent.postMessage({type:"shreddeals:search-sync", href:location.href, query:input.value}, location.origin);
+            window.parent.postMessage({type:"shreddeals:search-sync", href:location.href, query:input.value, seq:window.__shredSearchSeq || 0}, location.origin);
         }
         input.addEventListener("input", sync);
         // Clearing a query before its history timer fires may leave the same

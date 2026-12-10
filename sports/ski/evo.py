@@ -109,7 +109,11 @@ def waist_widths(text):
 # the filter's label says so (owner approved 2026-11-21: on stored skis the
 # model number matched the stated waist on 259 of 261).
 _NAME_WAIST = re.compile(r"(?<![\d./-])(\d{2,3})(?:\s?(?:ti|c|w|ct|cti|tm|ca)\b|w\b)?(?![\d.]|\s*(?:cm|mm|in|\"|-|/|x\b|m\b|%|\+))", re.I)
-_NOT_A_WAIST_NAME = re.compile(r"\b(?:kids?|junior|jr|youth|boys?|girls?|team|binding|bindings|pole|poles|boot|boots)\b", re.I)
+# "Team" is a kids' line (Nordica Team G), but not Dynastar's "F-Team".
+_NOT_A_WAIST_NAME = re.compile(r"\b(?:kids?|junior|jr|youth|boys?|girls?|(?<!-)team|binding|bindings|pole|poles|boot|boots)\b", re.I)
+# Bundled bindings named after the ski (Wave C audit H7: 18 skis' model
+# numbers were missed): "+ EM10 Binding", "(Bindings Included)".
+_BUNDLE = re.compile(r"\s+\+\s+.*$|\s*\((?:[^)]*\bbindings?\b[^)]*)\)", re.I)
 
 
 def name_waist(title):
@@ -119,6 +123,8 @@ def name_waist(title):
     skis are left out, since their numbers are often lengths."""
     title = re.sub(r"\b(?:19|20)\d{2}\b", " ", str(title or ""))     # model years
     title = re.split(r"\s+(?:w/|with)\s+", title, maxsplit=1, flags=re.I)[0]  # bundled bindings
+    title = _BUNDLE.sub(" ", title)
+    title = re.sub(r"\bTi\.(\d)", r"Ti \1", title, flags=re.I)  # Salomon "S/Force Ti.76"
     if _NOT_A_WAIST_NAME.search(title):
         return None
     numbers = {int(m.group(1)) for m in _NAME_WAIST.finditer(title) if 65 <= int(m.group(1)) <= 125}

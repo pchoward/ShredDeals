@@ -14,6 +14,10 @@ import re
 
 _LENGTH = re.compile(r"^\s*(\d{2,3})(?:\s*cm)?\s*$", re.I)
 _MONDO = re.compile(r"^\s*(\d{2}(?:\.5)?)(?:\s*mondo)?\s*$", re.I)
+# Option names some shops use (Wave C audit H7: Willis's "Ski Size cm" and
+# "Mondo Size" read as no length or size on 40 skis and 84 boots).
+_LENGTH_OPTION = re.compile(r"\blength\b|\bski size\b|\bsize\s*\(?cm\b", re.I)
+_MONDO_OPTION = re.compile(r"\bmondo\b", re.I)
 _STYLES = (
     ("Park", re.compile(r"\bpark\b|\bfreestyle\b|\btwin ?tip\b", re.I)),
     ("Race", re.compile(r"\brace\b|\bracing\b", re.I)),
@@ -31,12 +35,14 @@ _GENDERS = (
 _UNISEX = re.compile(_W + r"unisex\b", re.I)
 
 
-def _option_values(product, variant, names):
-    """This variant's values for options whose name is one of ``names``."""
+def _option_values(product, variant, names, pattern=None):
+    """This variant's values for options whose name is one of ``names``, or
+    matches ``pattern`` (Willis's "Ski Size cm", "Mondo Size")."""
     values = []
     for index, option in enumerate(product.get("options") or [], start=1):
         name = option.get("name") if isinstance(option, dict) else option
-        if str(name or "").strip().casefold() in names:
+        name = str(name or "").strip().casefold()
+        if name in names or (pattern is not None and pattern.search(name)):
             value = variant.get(f"option{index}")
             if value:
                 values.append(str(value))
@@ -80,7 +86,7 @@ def variant_mondo(product, variant):
 def lengths(product, variants):
     found = set()
     for variant in variants:
-        for value in _option_values(product, variant, {"size", "ski length", "length"}):
+        for value in _option_values(product, variant, {"size", "ski length", "length"}, _LENGTH_OPTION):
             match = _LENGTH.match(value)
             if match and 60 <= int(match.group(1)) <= 210:
                 found.add(match.group(1))
@@ -99,11 +105,33 @@ def title_length(title):
 def boot_sizes(product, variants):
     found = set()
     for variant in variants:
-        for value in _option_values(product, variant, {"size", "mondo boot size", "mondo", "boot size"}):
+        for value in _option_values(product, variant, {"size", "mondo boot size", "mondo", "boot size"}, _MONDO_OPTION):
             match = _MONDO.match(value)
             if match and 15 <= float(match.group(1)) <= 33:
                 found.add(match.group(1))
     return sorted(found, key=float)
+
+
+_POLE = re.compile(r"^\s*(\d{2,3}(?:\.\d)?)\s*(cm|in|\"|inch(?:es)?)?\s*$", re.I)
+_POLE_OPTION = re.compile(r"\blength\b|\bsize\b", re.I)
+
+
+def pole_lengths(product, variants):
+    """Pole lengths on sale, as "115 cm" (Wave C audit M1: Poles showed an
+    empty "Ski length"). Shops write "115", "110cm" or inches ("46", 38-58
+    in), which are converted and rounded to the 5 cm steps poles come in."""
+    found = set()
+    for variant in variants:
+        for value in _option_values(product, variant, set(), _POLE_OPTION):
+            match = _POLE.match(value)
+            if not match:
+                continue
+            number, unit = float(match.group(1)), (match.group(2) or "").lower()
+            if unit not in ("cm",) and 30 <= number <= 60:
+                number = round(number * 2.54 / 5) * 5
+            if 70 <= number <= 160:
+                found.add(int(round(number)))
+    return [f"{cm} cm" for cm in sorted(found)]
 
 
 def style(product_type, tags):

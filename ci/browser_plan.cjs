@@ -7,6 +7,7 @@ const PLAN={
   task('catalog-readiness','check_catalog_readiness.cjs','category-navigation-results/catalog-readiness'),
   task('sidebar','check_sidebar.cjs','category-navigation-results/sidebar'),task('my-stuff','check_my_stuff.cjs','category-navigation-results/my-stuff'),
   task('publisher-pages','check_publisher_pages.cjs','publisher-pages-results'),
+  task('color-swatches','check_color_swatches.cjs','color-swatches-results'),
   task('explore','check_explore.cjs','public-explore-results',{},['--public'])],
  filters:[task('truck-fit','check_truck_fit.cjs','category-navigation-results/truck-fit'),
   task('multi-store','check_multi_store.cjs','category-navigation-results/multi-store'),

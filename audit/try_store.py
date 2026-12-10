@@ -24,7 +24,12 @@ def run(store, sport_id):
         scrapers = [scraper for scraper in importlib.import_module(f"stores.{store}").scrapers()
                     if scraper.part in SKATE_SIZES[store]]
     else:
-        raise SystemExit(f"unknown store {store}")
+        # Any store of the sport, by its name without spaces ("skiessentials",
+        # "willisskiandboard"), e.g. to check new size readers (Wave C C-C3).
+        key = lambda name: "".join(ch for ch in str(name).casefold() if ch.isalnum())
+        scrapers = [scraper for scraper in sport.build_scrapers() if key(getattr(scraper, "name", "")) == store]
+        if not scrapers:
+            raise SystemExit(f"unknown store {store}")
     lines = []
     with sport.active():
         for scraper in scrapers:
@@ -43,6 +48,11 @@ def run(store, sport_id):
                              f" | {item.get('technical_specs') or {}}"
                              f"{' | shoe sizes ' + str(item['shoe_sizes']) if 'shoe_sizes' in item else ''}"
                              f"{' | truck sizes ' + str(item.get('truck_sizes')) if item.get('part') == 'Trucks' else ''}")
+            for key in ("length", "mondo", "brake", "pole_length", "boot_size"):
+                have = sum(1 for item in items if any((offer.get("specs") or {}).get(key)
+                                                      for offer in item.get("technical_offers") or []))
+                if have:
+                    lines.append(f"    with {key}: {have} of {len(items)}")
             if items and items[0].get("part") in ("Sneakers", "Trucks"):
                 key = "shoe_sizes" if items[0]["part"] == "Sneakers" else "truck_sizes"
                 lines.append(f"    with sizes: {sum(1 for item in items if item.get(key))} of {len(items)}")

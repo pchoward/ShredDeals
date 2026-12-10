@@ -42,7 +42,9 @@ def _tech(html):
 
 class OwnerTests(unittest.TestCase):
     def test_owners_follow_the_field_categories(self):
-        self.assertEqual(ski_section_owners("length"), "Skis Poles")
+        # Poles have their own Pole length (Wave C audit M1).
+        self.assertEqual(ski_section_owners("length"), "Skis")
+        self.assertEqual(ski_section_owners("pole_length"), "Poles")
         self.assertEqual(ski_section_owners("ski_type"), "Skis Boots Bindings")
         self.assertEqual(ski_section_owners("mondo"), "Boots")
         # Empty categories apply to every Ski heading, including ones the
@@ -87,7 +89,7 @@ class MarkupTests(unittest.TestCase):
             self.assertIsNone(node.get("data-for"), generic)
             self.assertNotIn("is-type-hidden", node["class"])
         length = soup.select_one('[data-section="tech-length"]')
-        self.assertEqual(length["data-for"], "Skis Poles")
+        self.assertEqual(length["data-for"], "Skis")
         self.assertIn('class="filter-section is-open is-type-hidden"', str(length))
 
 

@@ -4,6 +4,7 @@ Keep rules here so a store-specific scraper cannot quietly reintroduce
 cruiser, apparel, or off-brand noise into the HTML report.
 """
 
+import html
 import re
 import unicodedata
 
@@ -191,6 +192,9 @@ _FULL_COMPLETE_RE = re.compile(
 )
 
 
+_ENTITY = re.compile(r"&(?:#\d+|#x[0-9a-f]+|[a-z]+);", re.I)
+
+
 def normalize_product_name(name):
     """Strip Skate Warehouse clearance prefixes glued onto the product name.
 
@@ -201,6 +205,8 @@ def normalize_product_name(name):
     if not name:
         return ""
     text = str(name).replace("\xa0", " ").replace("\u200b", "")
+    if "&" in text and _ENTITY.search(text):
+        text = html.unescape(text)  # Gear West's "Smith Ignite MIPS&reg;" (Wave C audit M2)
     text = re.sub(r"\s+", " ", text).strip()
     while True:
         updated = _PREFIX_WORDS.sub("", text).strip()
