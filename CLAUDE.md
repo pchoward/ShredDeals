@@ -53,7 +53,7 @@ ShredDeals (shreddeals.com) lists marked-down gear from many shops, on sport tab
 - **Store newsletters are live (2026-11-28):** `docs/newsletter-inbox.md`.
   - **Routing:** Cloudflare Email Routing is on for shreddeals.com. The catch-all forwards to the owner's Gmail, and `deals@shreddeals.com` goes to the Worker.
   - **Resend:** its receiving MX was removed; nothing used it. Sending is unchanged.
-  - **Subscriptions:** the inbox is subscribed to Jenson USA (`hello@jensonusa.com`), Dan's Comp, Competitive Cyclist (`orders.competitivecyclist.com`), Universal Cycles and 45NRTH (2026-11-29). Skate Warehouse approved 2026-12-10 (owner signs `deals@` up on its site; Worker redeploy needed for its sender).
+  - **Subscriptions:** the inbox is subscribed to Jenson USA (`hello@jensonusa.com`), Dan's Comp, Competitive Cyclist (`orders.competitivecyclist.com`), Universal Cycles and 45NRTH (2026-11-29). Skate Warehouse approved 2026-12-10, then every store we read (2026-12-10: Grok signed `deals@` up to most lists; checklist `docs/newsletter-signups.md`). All stores' domains are in the Worker's `SENDERS` and `promos.NEWSLETTER_STORES`.
   - **Monitor:** watch per-store mail counts and new `"source": "email"` offers for the first weeks.
 - **Worker `skatedeals-alerts`:** deployed from main via the deploy workflow on 2026-11-28.
   - **Settings:** staging; `PUBLIC_ORIGIN`/`MANAGE_PAGE_URL` on shreddeals.com; `EMAIL_FROM` `ShredDeals <alerts@shreddeals.com>`; `NEWSLETTER_INBOX`. They come from `worker/write_wrangler_toml.py`, and are overridden with `WORKER_<NAME>` repository variables.

@@ -22,10 +22,70 @@ export const SENDERS = {
   "universalcycles.com": "Universal Cycles", // weekly "Special Sheet" (owner, 2026-11-29)
   "45nrth.com": "45NRTH", // owner, 2026-11-29
   "skatewarehouse.com": "SkateWarehouse", // owner, 2026-12-10: its 20% sitewide sale came by email
+  // Every store we read (owner, 2026-12-10: deals@ signed up to their lists;
+  // docs/newsletter-signups.md). Only DMARC-passing mail from these is kept.
+  "187killerpads.com": "187 Killer Pads",
+  "7idp.com": "7iDP",
+  "7mesh.com": "7mesh",
+  "albes.com": "Albe's BMX",
+  "alpinestars.com": "Alpinestars",
+  "aspenskiandboard.com": "Aspen Ski and Board",
+  "bernunlimited.com": "Bern",
+  "bicyclewarehouse.com": "Bicycle Warehouse",
+  "bikemart.com": "Bike Mart",
+  "bikesonline.com": "Bikes Online",
+  "cambriabike.com": "Cambria",
+  "ccs.com": "CCS",
+  "christysports.com": "Christy Sports",
+  "circuitbmx.com": "Circuit BMX",
+  "coloradocyclist.com": "Colorado Cyclist",
+  "dakine.com": "Dakine",
+  "deathgearproducts.com": "Deathgear",
+  "demonunited.com": "Demon",
+  "empirebmx.com": "Empire BMX",
+  "endurasport.com": "Endura",
+  "evo.com": "evo",
+  "evocsports.us": "EVOC",
+  "exodusrideshop.com": "Exodus",
+  "fanatikbike.com": "Fanatik",
+  "fasthouse.com": "Fasthouse",
+  "g-form.com": "G-Form",
+  "gearwest.com": "Gear West",
+  "harobikes.com": "Haro",
+  "kaliprotectives.com": "Kali",
+  "kineticskateboarding.com": "Kinetic",
+  "kinkbmx.com": "Kink",
+  "meserollshop.com": "Meseroll",
+  "mikesbikes.com": "Mike's Bikes",
+  "nhsskatedirect.com": "NHS",
+  "peterglenn.com": "Peter Glenn",
+  "powersbmx.com": "Powers BMX",
+  "raceface.com": "Race Face",
+  "shredly.com": "Shredly",
+  "skiessentials.com": "Ski Essentials",
+  "skipro.com": "Skipro",
+  "smithoptics.com": "Smith",
+  "socalskateshop.com": "SoCal",
+  "sourcebmx.com": "Source BMX US",
+  "sourceboards.com": "Sourceboards",
+  "sparkysbrands.com": "Sparky's Brands",
+  "skateparkoftampa.com": "SPoT",
+  "tactics.com": "Tactics",
+  "tgmskateboards.com": "TGM",
+  "the-house.com": "The House",
+  "thelostco.com": "The Lost Co.",
+  "theproskiandride.com": "The Pro Ski and Ride",
+  "triple8.com": "Triple 8",
+  "troyleedesigns.com": "Troy Lee Designs",
+  "utahskis.com": "Utah Ski",
+  "willisskiandboard.com": "Willis Ski and Board",
+  "worldwidecyclery.com": "Worldwide Cyclery",
+  "zeitbike.com": "Zeitbike",
+  "zumiez.com": "Zumiez",
 };
 export const MAX_RAW = 1_000_000; // bytes; bigger mail is dropped
 export const MAX_TEXT = 20_000; // characters of text kept per mail
-const MAX_LIST = 200;
+const MAX_LIST = 600; // ~60 stores mailing near daily (2026-12-10)
 export const KEEP_SECONDS = 45 * 86400;
 const CLOCK_SKEW = 300;
 
