@@ -432,23 +432,35 @@ class ZumiezSneakersScraper(ZumiezMultiScraper):
             catalog = load_tracked()
         self.urls = choose_sneaker_urls(catalog, robots_text)
         logging.info("Zumiez sneakers queries: %s", self.urls)
-        return super().scrape()
+        return drop_sold_out(super().scrape())
+
+
+def drop_sold_out(items):
+    """Listings minus those whose product page says "Out of stock" (owner,
+    2026-12-10: Zumiez's sale grids keep items sold out in every size, like
+    the Vans Skate Zahba Mid at $7.96 of $109.95, listed 16 days while
+    unavailable). Each page is read in a browser; an unreadable page, or one
+    past the check limit, keeps its listing. None (a failed grid) stays None."""
+    from stores.stock import mark_sold_out
+
+    if items is None:
+        return None
+    checked = mark_sold_out(items, "Zumiez", rendered=True)
+    kept = [item for item in checked if item.get("stock") != "out_of_stock"]
+    if len(kept) < len(checked):
+        logging.info("Zumiez: dropped %s sold-out listings", len(checked) - len(kept))
+    return kept
 
 
 class ZumiezProtectionScraper(ZumiezMultiScraper):
     """Helmets and pads on sale. The sale grid also lists items sold out in
-    every size, so each product page is checked and those are marked sold out."""
+    every size, so each product page is checked and those are dropped."""
 
     def __init__(self, urls):
         super().__init__("Protection", urls)
 
     def scrape(self):
-        from stores.stock import mark_sold_out
-
-        items = super().scrape()
-        if items is None:
-            return None
-        return mark_sold_out(items, "Zumiez", rendered=True)
+        return drop_sold_out(super().scrape())
 
 
 # Sale listings of protective gear (helmets, pads, wrist guards), confirmed
