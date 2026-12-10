@@ -9991,6 +9991,16 @@ function loadTurnstileApi() {
     return alertsUi.turnstileLoading;
 }
 
+function turnstileErrorMessage(errorCode) {
+    const raw = errorCode == null ? "" : String(errorCode).trim();
+    const code = /^[0-9A-Za-z_-]{1,32}$/.test(raw) ? raw : "";
+    if (!code) return "The captcha check failed. Try again.";
+    const base = "The captcha check failed (Cloudflare error " + code + "). Try again.";
+    if (code === "110200") return base + " This is a site setup problem, not your browser.";
+    if (/^(?:300|600)\d{3}$/.test(code)) return base + " Try turning off Private Relay or a content blocker.";
+    return base;
+}
+
 function renderTurnstileWidget(slot) {
     if (!slot || !turnstileApiReady()) return;
     removeTurnstileWidget();
@@ -9998,14 +10008,14 @@ function renderTurnstileWidget(slot) {
         alertsUi.turnstileWidget = turnstile.render(slot, {
             sitekey: alertsUi.config.turnstileSiteKey,
             callback: function() {
-                if (alertsUi.error && alertsUi.error.indexOf("verification check") >= 0) {
+                if (alertsUi.error && (alertsUi.error.indexOf("verification check") >= 0 || alertsUi.error.indexOf("captcha check") >= 0)) {
                     alertsUi.error = "";
                     const error = document.getElementById("alertsError");
                     if (error) error.textContent = "";
                 }
             },
-            "error-callback": function() {
-                alertsUi.error = "The captcha check failed. Try again.";
+            "error-callback": function(errorCode) {
+                alertsUi.error = turnstileErrorMessage(errorCode);
                 const error = document.getElementById("alertsError");
                 if (error) error.textContent = alertsUi.error;
             },

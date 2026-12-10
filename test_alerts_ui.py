@@ -494,6 +494,49 @@ function jsonResponse(status, body, headers) {
     assert.match(document.getElementById("alertsBody").textContent, /not a watch on one product/);
     assert.equal(document.getElementById("alertsAdvanced").open, false);
     assert.equal(document.getElementById("alertsConsent").checked, false);
+
+    // C-A7: Turnstile error-callback surfaces Cloudflare error codes and targeted hints.
+    assert.equal(turnstileErrorMessage(), "The captcha check failed. Try again.");
+    assert.equal(
+        turnstileErrorMessage("110200"),
+        "The captcha check failed (Cloudflare error 110200). Try again. This is a site setup problem, not your browser."
+    );
+    assert.equal(
+        turnstileErrorMessage("600010"),
+        "The captcha check failed (Cloudflare error 600010). Try again. Try turning off Private Relay or a content blocker."
+    );
+    assert.equal(
+        turnstileErrorMessage("300030"),
+        "The captcha check failed (Cloudflare error 300030). Try again. Try turning off Private Relay or a content blocker."
+    );
+    assert.equal(
+        turnstileErrorMessage("200100"),
+        "The captcha check failed (Cloudflare error 200100). Try again."
+    );
+    let capturedOpts = null;
+    globalThis.turnstile = {
+        render(slot, opts) {
+            capturedOpts = opts;
+            opts["error-callback"]("110200");
+            return "widget-110200";
+        },
+        remove() {},
+        reset() {},
+        getResponse() { return ""; }
+    };
+    alertsUi.config = { apiBase: "https://alerts.example.com", turnstileSiteKey: "site-key-test" };
+    renderTurnstileWidget(document.createElement("div"));
+    assert.equal(
+        document.getElementById("alertsError").textContent,
+        "The captcha check failed (Cloudflare error 110200). Try again. This is a site setup problem, not your browser."
+    );
+    capturedOpts["error-callback"]("600010");
+    assert.equal(
+        document.getElementById("alertsError").textContent,
+        "The captcha check failed (Cloudflare error 600010). Try again. Try turning off Private Relay or a content blocker."
+    );
+    capturedOpts.callback();
+    assert.equal(document.getElementById("alertsError").textContent, "");
 })().catch(err => { console.error(err); process.exit(1); });
 '''
         result = subprocess.run(["node", "-e", script], capture_output=True, text=True)
