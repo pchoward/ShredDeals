@@ -1,0 +1,41 @@
+"""Subscriber alerts run on every sport (owner, 2026-12-07). Until
+2026-12-10 the scraper returned before them on any sport without the
+owner's digest, so only Skate could ever deliver."""
+import inspect
+import os
+import unittest
+from types import SimpleNamespace
+from unittest import mock
+
+import scraper
+
+
+class SubscriberAlertsEverySport(unittest.TestCase):
+    def call(self, sport_id, env, dry_run=None):
+        sport = SimpleNamespace(id=sport_id, is_default=sport_id == "skate")
+        with mock.patch.dict(os.environ, env, clear=False), \
+                mock.patch("alerts_delivery.deliver_subscriber_alerts") as deliver:
+            scraper._deliver_subscriber_alerts(sport, {}, {"history": {}}, [], {}, {}, set(),
+                                               "2026-12-10T21:37:00+00:00", dry_run)
+        return deliver
+
+    def test_each_sport_delivers_with_its_own_id(self):
+        for sport in ("bmx", "ski", "mtb", "snowboard"):
+            deliver = self.call(sport, {"ALERTS_DELIVERY_ENABLED": "1"})
+            deliver.assert_called_once()
+            self.assertEqual(deliver.call_args.kwargs["sport"], sport)
+        self.assertEqual(self.call("skate", {"ALERTS_DELIVERY_ENABLED": "1"}).call_args.kwargs["sport"], "skate")
+
+    def test_off_unless_enabled_and_never_on_a_dry_run(self):
+        self.call("ski", {"ALERTS_DELIVERY_ENABLED": ""}).assert_not_called()
+        self.call("ski", {"ALERTS_DELIVERY_ENABLED": "1"}, dry_run=True).assert_not_called()
+
+    def test_the_no_digest_branch_still_delivers(self):
+        source = inspect.getsource(scraper._run)
+        branch = source[source.index("if not sport.delivery:"):]
+        branch = branch[:branch.index("return")]
+        self.assertIn("_deliver_subscriber_alerts(", branch)
+
+
+if __name__ == "__main__":
+    unittest.main()
