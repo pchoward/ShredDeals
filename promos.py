@@ -205,7 +205,12 @@ def _scope(text):
 # off decks, completes and parts, applied in cart"). Only a page that says
 # the discount is applied for you counts: "up to 60% off" banners are
 # markdowns, already in the listings.
+# A store-wide banner with no code is a sale too (owner, 2026-12-10: Skate
+# Warehouse's homepage said only "20% Off Sidewide *exclusions apply", their
+# typo, while the email said "discount applied in cart"). A code next to it
+# still makes it that code's; "up to" percents are markdowns.
 _AUTO = re.compile(
+    r"\b\d{1,2}\s?%\s*off\s+(?:si[td]e|store)[\s-]?wide\b|"
     r"\bapplied\s+(?:automatically\s+)?(?:in|at)\s+(?:the\s+)?(?:cart|checkout|bag|basket)\b|"
     r"\bauto(?:matically)?[\s-]+applied\b|\bapplied\s+automatically\b|"
     r"\bno\s+(?:promo\s+|discount\s+|coupon\s+)?code\s+(?:is\s+)?(?:needed|required|necessary)\b", re.I)
@@ -228,7 +233,7 @@ _TIER_WORDS = (
     ("boots", r"boots?"),
     ("goggles", r"goggles?"),
     ("outerwear", r"outerwear|jackets?"),
-    ("sitewide", r"site[\s-]?wide|store[\s-]?wide|everything"),
+    ("sitewide", r"si[td]e[\s-]?wide|store[\s-]?wide|everything"),
 )
 _TIER_WORD = re.compile(r"\b(" + "|".join(f"(?:{pattern})" for _, pattern in _TIER_WORDS) + r")\b", re.I)
 
@@ -580,6 +585,9 @@ NEWSLETTER_STORES = {
     "Competitive Cyclist": ("https://www.competitivecyclist.com/", ["mtb"]),
     "Universal Cycles": ("https://www.universalcycles.com/", ["mtb"]),
     "45NRTH": ("https://www.45nrth.com/", ["mtb"]),
+    # Owner, 2026-12-10: its "20% Off Sitewide, discount applied in cart"
+    # sale (Dec 8) came by email; the homepage banner said only "20% Off".
+    "SkateWarehouse": ("https://www.skatewarehouse.com/", ["skate"]),
 }
 NEWSLETTER_DAYS = 7  # a mailed code with no end date shows this long
 NEWSLETTER_LOOKBACK = 45  # days of mail read (the Worker keeps 45)

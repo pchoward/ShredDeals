@@ -391,3 +391,26 @@ class PromoStripTests(unittest.TestCase):
             sorted(("A Alpine", "Z Zebra", "Code High", "Code Low"), key=markup.index),
             ["A Alpine", "Z Zebra", "Code High", "Code Low"],
         )
+
+
+class SitewideBannerTests(unittest.TestCase):
+    """Owner, 2026-12-10: Skate Warehouse's "20% Off Sidewide" (no code)."""
+
+    def test_banner_is_a_sale(self):
+        import datetime
+        import promos
+        day = datetime.date(2026, 12, 10)
+        for text in ("20% Off Sidewide *exclusions apply", "20% Off Sitewide! Discount applied in cart.",
+                     "Take 15% off store-wide this weekend"):
+            found = promos.find(text, today=day)
+            self.assertEqual(len(found), 1, text)
+            self.assertTrue(found[0]["auto"])
+            self.assertEqual(found[0]["tiers"][0]["on"], "sitewide")
+
+    def test_markdowns_and_codes_unchanged(self):
+        import datetime
+        import promos
+        day = datetime.date(2026, 12, 10)
+        self.assertEqual(promos.find("Up to 50% off sitewide", today=day), [])
+        found = promos.find("Use code SAVE20 for 20% off sitewide", today=day)
+        self.assertEqual(found[0]["code"], "SAVE20")
