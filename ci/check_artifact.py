@@ -41,7 +41,7 @@ GUIDE_DIRS = {
     'guides/ski-and-snowboard-sizing',
     'guides/bmx-and-mtb-sizing',
 }
-SITE_FILES |= {f'{slug}/index.html' for slug in PUBLISHER_DIRS | GUIDE_DIRS} | {'404.html', 'publisher.css', 'robots.txt', 'sitemap.xml'}
+SITE_FILES |= {f'{slug}/index.html' for slug in PUBLISHER_DIRS | GUIDE_DIRS} | {'404.html', 'favicon.ico', 'favicon.svg', 'favicon-48.png', 'publisher.css', 'robots.txt', 'sitemap.xml'}
 SITE_DIRS = {'navigation', 'discover', 'discover/mtb-dirt-jump', 'bmx', 'ski', 'mtb', 'snowboard'} | PUBLISHER_DIRS | GUIDE_DIRS
 PNG = b"\x89PNG\r\n\x1a\n"
 MAX_SHOT = 3 * 1024 * 1024

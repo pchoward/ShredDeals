@@ -133,7 +133,7 @@ def build(out_dir, label="", data_root=None):
             target.write_text(mark_preview(source.read_text(encoding="utf-8"), label), encoding="utf-8")
     if (ROOT / "404.html").is_file():
         (out / "404.html").write_text(mark_preview((ROOT / "404.html").read_text(encoding="utf-8"), label), encoding="utf-8")
-    for asset in ("publisher.css", "robots.txt", "sitemap.xml"):
+    for asset in ("favicon.ico", "favicon.svg", "favicon-48.png", "publisher.css", "robots.txt", "sitemap.xml"):
         if (ROOT / asset).is_file():
             shutil.copyfile(ROOT / asset, out / asset)
     homepage = out / "index.html"

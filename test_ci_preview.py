@@ -51,7 +51,7 @@ class PreviewBuildTests(unittest.TestCase):
             files = build_preview.build(directory, "PR #1 test", data_root=data_root)
             self.assertEqual(files, [
                 ".well-known", "404.html", "_headers", "about", "affiliate-disclosure",
-                "contact", "guides", "history.json", "how-it-works", "index.html",
+                "contact", "favicon-48.png", "favicon.ico", "favicon.svg", "guides", "history.json", "how-it-works", "index.html",
                 "navigation", "privacy", "publisher.css", "robots.txt",
                 "sale_items_chart.html", "sitemap.xml", "terms",
             ])

@@ -85,7 +85,7 @@ class AudienceTests(unittest.TestCase):
         public = {'.well-known', '_config.yml', 'CNAME', 'index.html', 'navigation', 'discover', 'bmx', 'ski', 'mtb', 'snowboard', 'sale_items_chart.html', 'history.json', 'page.css', 'mobile.css', 'page.js'}
         from ci.check_artifact import GUIDE_DIRS, PUBLISHER_DIRS
         publisher_pages = set(PUBLISHER_DIRS)
-        public.update(publisher_pages | {'404.html', 'publisher.css', 'robots.txt', 'sitemap.xml'})
+        public.update(publisher_pages | {'404.html', 'favicon.ico', 'favicon.svg', 'favicon-48.png', 'publisher.css', 'robots.txt', 'sitemap.xml'})
         tracked_files = subprocess.check_output(['git', 'ls-files'], text=True).splitlines()
         roots = {path.split('/')[0] for path in tracked_files}
         self.assertEqual({path for path in tracked_files if path.split('/')[0] in publisher_pages},

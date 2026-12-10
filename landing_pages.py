@@ -139,11 +139,14 @@ def _shell(title, description, canonical, body, json_ld="", current_sport=""):
             f'<meta name="description" content="{esc(description)}">\n<link rel="canonical" href="{esc(canonical)}">\n'
             f'<meta property="og:type" content="website">\n<meta property="og:title" content="{esc(title)}">\n'
             f'<meta property="og:description" content="{esc(description)}">\n<meta property="og:url" content="{esc(canonical)}">\n'
+            f'<link rel="icon" href="/favicon.svg" type="image/svg+xml">\n'
+            f'<link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png">\n'
+            f'<link rel="icon" href="/favicon.ico" sizes="any">\n'
             f'<link rel="stylesheet" href="/publisher.css">\n{ld}\n</head>\n<body class="page-landing">\n'
-            f'<header><div class="header-inner"><a class="brand-link" href="/">ShredDeals</a>'
+            f'<header data-nosnippet><div class="header-inner"><a class="brand-link" href="/">ShredDeals</a>'
             f'<nav class="sport-nav" aria-label="Sports">{hub_links}</nav></div></header>\n'
             f'<main>\n{body}\n</main>\n'
-            f'<footer><nav aria-label="ShredDeals pages">{footer}</nav></footer>\n'
+            f'<footer data-nosnippet><nav aria-label="ShredDeals pages">{footer}</nav></footer>\n'
             f'{CLOUDFLARE_BEACON}\n</body>\n</html>\n')
 
 

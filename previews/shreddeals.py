@@ -86,9 +86,21 @@ def render_shell(config, asset_prefix='', *, publisher_pages=True):
     template = template.replace('<!-- publisher-navigation -->', '')
     template = template.replace('__TAGLINE__', f'<h1 class="site-tagline">{escape(TAGLINE)}</h1>' if production
                                 else '<h1 class="sr-only">ShredDeals</h1>')
+    home_description = (
+        'ShredDeals tracks daily deals, price history, and all-time lows across '
+        'specialty skate, ski, snowboard, MTB, and BMX shops — filtered by real gear specs.'
+    )
     home_metadata = (
-        metadata() + '\n'
+        '<title>ShredDeals · Gear on sale</title>\n'
+        f'<meta name="description" content="{escape(home_description)}">\n'
+        '<meta property="og:title" content="ShredDeals · Gear on sale">\n'
+        f'<meta property="og:description" content="{escape(home_description)}">\n'
+        '<meta property="og:type" content="website">\n'
+        '<meta property="og:url" content="https://shreddeals.com/">\n'
         '<link rel="canonical" href="https://shreddeals.com/">\n'
+        '<link rel="icon" href="/favicon.svg" type="image/svg+xml">\n'
+        '<link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png">\n'
+        '<link rel="icon" href="/favicon.ico" sizes="any">\n'
         '<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite",'
         '"name":"ShredDeals","url":"https://shreddeals.com/"}</script>'
     )

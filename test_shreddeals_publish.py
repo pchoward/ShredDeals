@@ -68,10 +68,17 @@ class ProductionNavigationTests(unittest.TestCase):
                              "https://shreddeals.com" + path)
             self.assertTrue(soup.select_one('meta[property="og:title"]')["content"])
             self.assertTrue(soup.select_one('meta[property="og:description"]')["content"])
+            icons = {node["href"] for node in soup.select('link[rel="icon"]')}
+            self.assertEqual(icons, {"/favicon.svg", "/favicon-48.png", "/favicon.ico"}, path)
             titles.add(soup.title.string)
             selector = ".publisher-links a" if path == "/" else "footer nav a"
             self.assertTrue(footer_pages <= {a["href"] for a in soup.select(selector)}, path)
             if path == "/":
+                desc = soup.select_one('meta[name="description"]')["content"]
+                self.assertIn("ShredDeals", desc)
+                self.assertGreaterEqual(len(desc), 110)
+                self.assertIsNotNone(soup.select_one("header.shell-header[data-nosnippet]"))
+                self.assertIsNotNone(soup.select_one("#closedPanels[data-nosnippet]"))
                 ld = [json.loads(node.string) for node in soup.select('script[type="application/ld+json"]')]
                 self.assertEqual(ld, [{"@context": "https://schema.org", "@type": "WebSite",
                                        "name": "ShredDeals", "url": "https://shreddeals.com/"}])
