@@ -3,8 +3,8 @@
 <meta http-equiv="Content-Security-Policy" content="script-src 'self'; connect-src 'self'; frame-src 'self'; form-action 'none'; object-src 'none'; base-uri 'none'">
 __METADATA__<link rel="stylesheet" href="navigation.css">
 <script type="application/json" id="sportConfig">__CONFIG__</script><script src="navigation.js" defer></script></head>
-<body class="catalog-loading"><a class="skip" href="#sportPanel">Skip navigation</a>
-<header class="shell-header"><div class="top-row"><button id="brandHome" class="brand" type="button">ShredDeals</button>
+<body class="catalog-loading"><a class="skip" href="#sportPanel" data-nosnippet>Skip navigation</a>
+<header class="shell-header" data-nosnippet><div class="top-row"><button id="brandHome" class="brand" type="button">ShredDeals</button>
 <div class="shell-search" role="search"><span class="shell-search-icon" aria-hidden="true"></span><input id="shellSearch" type="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="shellSuggestions" autocomplete="off" spellcheck="false" placeholder="Search…" aria-label="Search deals"><div id="shellSuggestions" class="shell-suggestions" role="listbox" aria-label="Search suggestions" hidden></div></div>
 <button id="headerMenuToggle" type="button" aria-label="Site navigation" aria-expanded="false" aria-controls="headerMenu"><span aria-hidden="true"></span></button>
 <div id="headerMenu"><div class="my-stuff"><button id="myStuffToggle" type="button" aria-expanded="false" aria-controls="myStuffPanel">My stuff</button>
@@ -25,7 +25,7 @@ __TAGLINE__
 </div>
 <iframe id="skateFrame" title="Deals catalog" hidden></iframe>
 </div>
-<section id="topDeals" aria-labelledby="topDealsTitle" hidden>
+<section id="topDeals" aria-labelledby="topDealsTitle" data-nosnippet hidden>
 <h2 id="topDealsTitle">Top deals across all sports</h2>
 <p class="top-intro">The best deals right now from every sport: biggest markdowns, all-time lows and fresh price drops.</p>
 <div id="topSearchMatches" class="search-other top-search-matches" aria-live="polite" hidden></div>
@@ -62,7 +62,7 @@ __TAGLINE__
 <p id="catalogUnavailable" role="status" hidden></p>
 <noscript><p class="no-script-links">Browse deals by sport: __NOSCRIPT_LINKS__</p></noscript>
 </section></main>
-<div id="closedPanels">
+<div id="closedPanels" data-nosnippet>
 <section id="myStuffPanel" role="dialog" aria-modal="true" aria-labelledby="myStuffTitle" hidden><div class="category-heading"><h2 id="myStuffTitle">My stuff</h2><button id="myStuffClose" type="button" aria-label="Close My stuff">×</button></div>
 <h3>Saved views</h3><p class="my-stuff-note">Shared views can be applied to any sport.</p><div id="myStuffViews"></div>
 <form id="myStuffSaveForm"><label for="myStuffName">View name</label><input id="myStuffName" maxlength="80" required autocomplete="off"><button id="myStuffSave" type="submit" disabled>Save current view</button><button id="myStuffCancel" type="button" hidden>Cancel rename</button></form>
