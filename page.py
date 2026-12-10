@@ -1009,6 +1009,62 @@ def _swatches(item):
     return out if len(out) >= 2 else []
 
 
+def _swatch_thumb_url(url):
+    text = str(url or "")
+    if not text:
+        return ""
+    lower = text.lower()
+    if ("cdn.shopify.com" in lower or "/cdn/shop/" in lower) and "width=" not in lower:
+        sep = "&" if "?" in text else "?"
+        return f"{text}{sep}width=96"
+    return text
+
+
+def _initial_swatch_index(swatches, image, price):
+    if not swatches:
+        return 0
+    img = str(image or "")
+    if img:
+        for idx, entry in enumerate(swatches):
+            if str(entry[1]) == img:
+                return idx
+    num = _price(price)
+    if num is not None:
+        for idx, entry in enumerate(swatches):
+            sw_price = _price(entry[2])
+            if sw_price is not None and abs(sw_price - num) < 0.005:
+                return idx
+    return 0
+
+
+def _card_swatches_html(swatches, image, price, currency):
+    if not swatches or len(swatches) < 2:
+        return ""
+    symbol = "€" if str(currency or "USD").upper() == "EUR" else "$"
+    active = _initial_swatch_index(swatches, image, price)
+    parts = ['<div class="card-swatches" role="group" aria-label="Sale colors">']
+    for idx, entry in enumerate(swatches[:4]):
+        color_name, img_url, sw_price = entry[0], entry[1], entry[2]
+        selected = idx == active
+        cls = "card-swatch is-selected" if selected else "card-swatch"
+        pressed = "true" if selected else "false"
+        label = f"{color_name}, {symbol}{float(sw_price):.2f}"
+        thumb = _swatch_thumb_url(img_url)
+        parts.append(
+            f'<button type="button" class="{cls}" data-swatch="{idx}" '
+            f'aria-pressed="{pressed}" aria-label="{escape(label)}" title="{escape(color_name)}">'
+            f'<img src="{escape(thumb)}" alt="" loading="lazy" decoding="async"></button>'
+        )
+    extra = len(swatches) - 4
+    if extra > 0:
+        more_label = f"{extra} more color" if extra == 1 else f"{extra} more colors"
+        parts.append(
+            f'<button type="button" class="card-swatch-more" aria-label="{escape(more_label)}">+{extra}</button>'
+        )
+    parts.append("</div>")
+    return "".join(parts)
+
+
 def _discount_class(price_new, price_old):
     percent = percent_off_value(price_new, price_old)
     if percent is None:
@@ -2327,6 +2383,7 @@ def render_page(data, changes, price_history=None, failed_keys=None, generated_a
         swatches = _swatches(record["item"])
         if swatches:
             catalog_json[record["id"]]["sw"] = swatches
+            record["sw"] = swatches
         gallery = product_image_urls(record["item"], record["image"])
         hist_entry = {
             "series": record["chain"],
@@ -4253,6 +4310,7 @@ def _card_html(record):
         )
     else:
         cmp_html = ""
+    swatches_html = _card_swatches_html(record.get("sw"), record.get("image"), item.get("price_new"), currency)
     return (
         f'<article class="deal-card{listed}" {_deal_attrs(record)}>'
         f'{_card_store_link(record.get("link") or record["url"], name, store)}'
@@ -4261,6 +4319,7 @@ def _card_html(record):
         f'<div class="media"><div class="card-photo">{_thumb(record["image"], name, large=True)}</div>'
         f'<span class="store-mark">{escape(store)}</span>'
         f'{_card_quick_button(name)}</div>'
+        f'{swatches_html}'
         f'<h3 class="product-name">{escape(name)}</h3>'
         f'{truck_label_html}'
         '<div class="card-pricing"><div class="card-trend">'

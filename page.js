@@ -210,6 +210,12 @@ function indexDeals() {
     cardById = new Map();
     document.querySelectorAll("#cardGrid .deal-card").forEach(card => {
         cardById.set(card.dataset.id, card);
+        const item = cat && cat.items ? cat.items[card.dataset.id] : null;
+        if (item && Array.isArray(item.sw) && item.sw.length >= 2 && !card.querySelector(".card-swatches")) {
+            const sym = String(item.currency || "USD").toUpperCase() === "EUR" ? "€" : "$";
+            const media = card.querySelector(".media");
+            if (media) media.insertAdjacentHTML("afterend", cardSwatchesHtml(item, sym));
+        }
     });
     const pool = cardPoolNode();
     if (pool?.tagName === "SCRIPT") {
@@ -4988,12 +4994,14 @@ function buildDealCard(id, item, row) {
             cmpHtml = '<div class="card-compare"><button type="button" class="card-cmp' + (isLow ? " is-lowest" : "") +
                 '" aria-label="Compare prices across ' + cmpN + ' stores">' + escHtml(cmpLabel) + "</button></div>";
         }
+        const swatchesHtml = cardSwatchesHtml(item, sym);
         card.className = "deal-card" + (item.listed ? " on-list" : "") + (item.soldout ? " sold-out" : "");
         card.innerHTML = storeLink +
             '<button type="button" class="star" aria-pressed="false" aria-label="Watch this item">☆</button>' +
             '<button type="button" class="card-alert">Alert me</button>' +
             '<div class="media"><div class="card-photo">' + thumbMarkup(item.image, name, true) + "</div>" +
             '<span class="store-mark">' + escHtml(store) + "</span>" + quickBtn + "</div>" +
+            swatchesHtml +
             '<h3 class="product-name">' + escHtml(name) + "</h3>" +
             truckHtml +
             '<div class="card-pricing"><div class="card-trend">' +
@@ -5010,6 +5018,124 @@ function buildDealCard(id, item, row) {
         populateDealDataset(card.dataset, id, item);
     }
     return card;
+}
+
+function swatchThumbUrl(url) {
+    const text = String(url || "");
+    if (!text) return "";
+    const lower = text.toLowerCase();
+    if ((lower.indexOf("cdn.shopify.com") >= 0 || lower.indexOf("/cdn/shop/") >= 0) && lower.indexOf("width=") < 0) {
+        return text + (text.indexOf("?") >= 0 ? "&width=96" : "?width=96");
+    }
+    return text;
+}
+
+function initialSwatchIndex(item, sw, card) {
+    if (!Array.isArray(sw) || !sw.length) return 0;
+    if (card && card.dataset && card.dataset.swatchIndex != null && card.dataset.swatchIndex !== "") {
+        const saved = Number(card.dataset.swatchIndex);
+        if (Number.isInteger(saved) && saved >= 0 && saved < sw.length) return saved;
+    }
+    const img = String((item && item.image) || "");
+    if (img) {
+        const match = sw.findIndex(entry => entry && String(entry[1] || "") === img);
+        if (match >= 0) return match;
+    }
+    const price = Number(item && item.price);
+    if (Number.isFinite(price)) {
+        const match = sw.findIndex(entry => entry && Number.isFinite(Number(entry[2])) && Math.abs(Number(entry[2]) - price) < 0.005);
+        if (match >= 0) return match;
+    }
+    return 0;
+}
+
+function cardSwatchesHtml(item, sym) {
+    const sw = item && Array.isArray(item.sw) ? item.sw : null;
+    if (!sw || sw.length < 2) return "";
+    const active = initialSwatchIndex(item, sw, null);
+    let html = '<div class="card-swatches" role="group" aria-label="Sale colors">';
+    const shown = Math.min(4, sw.length);
+    for (let i = 0; i < shown; i++) {
+        const entry = sw[i];
+        if (!entry) continue;
+        const colorName = String(entry[0] || "");
+        const imgUrl = String(entry[1] || "");
+        const swPrice = Number(entry[2]);
+        const selected = i === active;
+        const label = colorName + ", " + sym + (Number.isFinite(swPrice) ? swPrice.toFixed(2) : "");
+        html += '<button type="button" class="card-swatch' + (selected ? " is-selected" : "") +
+            '" data-swatch="' + i + '" aria-pressed="' + (selected ? "true" : "false") +
+            '" aria-label="' + escHtml(label) + '" title="' + escHtml(colorName) + '">' +
+            '<img src="' + escHtml(swatchThumbUrl(imgUrl)) + '" alt="" loading="lazy" decoding="async"></button>';
+    }
+    const extra = sw.length - 4;
+    if (extra > 0) {
+        const moreLabel = extra === 1 ? "1 more color" : extra + " more colors";
+        html += '<button type="button" class="card-swatch-more" aria-label="' + escHtml(moreLabel) + '">+' + extra + "</button>";
+    }
+    html += "</div>";
+    return html;
+}
+
+function applyCardSwatch(card, item, idx) {
+    if (!card || !item || !Array.isArray(item.sw)) return null;
+    const entry = item.sw[idx];
+    if (!entry) return null;
+    const colorName = String(entry[0] || "");
+    const imgUrl = String(entry[1] || "");
+    const swPrice = Number(entry[2]);
+    const swWas = Number(entry[3]);
+    const sym = String(item.currency || "USD").toUpperCase() === "EUR" ? "€" : "$";
+    card.dataset.swatchIndex = String(idx);
+    if (imgUrl) {
+        const photo = card.querySelector(".card-photo");
+        if (photo) {
+            let img = photo.querySelector("img");
+            if (!img) {
+                img = document.createElement("img");
+                img.className = "thumb thumb-lg";
+                img.alt = item.name || "";
+                img.loading = "lazy";
+                img.decoding = "async";
+                photo.replaceChildren(img);
+            }
+            img.src = imgUrl;
+        }
+    }
+    if (Number.isFinite(swPrice)) {
+        const now = card.querySelector(".now-price");
+        if (now) now.textContent = "Now " + moneyFmt(swPrice, item.currency);
+    }
+    const wasEl = card.querySelector(".was-price");
+    const sepEl = card.querySelector(".price-sep");
+    if (wasEl) {
+        if (Number.isFinite(swWas) && swWas > 0) {
+            wasEl.textContent = "Was " + sym + swWas.toFixed(2);
+            wasEl.hidden = false;
+            if (sepEl) sepEl.hidden = false;
+        } else {
+            wasEl.textContent = "";
+            wasEl.hidden = true;
+            if (sepEl) sepEl.hidden = true;
+        }
+    }
+    const offEl = card.querySelector(".card-off");
+    if (offEl && Number.isFinite(swPrice) && Number.isFinite(swWas) && swWas > swPrice && swWas > 0) {
+        const pct = Math.round(100 * (1 - swPrice / swWas));
+        offEl.className = "discount card-off " + discountBand(pct) + " card-drop";
+        offEl.textContent = "↓ " + pct + "%";
+    }
+    const productHref = item.url || item.link || "";
+    if (productHref) {
+        const hit = card.querySelector("a.card-store-link");
+        if (hit) hit.href = productHref;
+    }
+    card.querySelectorAll(".card-swatch").forEach(btn => {
+        const on = Number(btn.dataset.swatch) === idx;
+        btn.classList.toggle("is-selected", on);
+        btn.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    return { color: colorName, image: imgUrl, price: swPrice, was: swWas, url: productHref };
 }
 
 function buildRowCells(row, item) {
@@ -6624,18 +6750,37 @@ function fillQuickView(card) {
         badge.textContent = badgeText;
         identity.appendChild(badge);
     }
+    const sw = Array.isArray(item.sw) && item.sw.length >= 2 ? item.sw : null;
+    let quickSwatchBox = null;
+    let quickSwatchName = null;
+    if (sw) {
+        quickSwatchBox = document.createElement("div");
+        quickSwatchBox.className = "quick-swatches";
+        const label = document.createElement("p");
+        label.className = "quick-swatch-label";
+        label.append("Color: ");
+        quickSwatchName = document.createElement("strong");
+        label.appendChild(quickSwatchName);
+        const rowEl = document.createElement("div");
+        rowEl.className = "quick-swatch-row";
+        rowEl.setAttribute("role", "group");
+        rowEl.setAttribute("aria-label", "Sale colors");
+        quickSwatchBox.append(label, rowEl);
+        identity.appendChild(quickSwatchBox);
+    }
     appendQuickSpecTable(identity, facts.specs);
     const actions = document.createElement("div");
     actions.className = "quick-actions";
+    let viewLink = null;
     if (facts.viewUrl) {
-        const link = document.createElement("a");
-        link.className = "quick-view-link";
-        link.href = facts.viewUrl;
-        link.target = "_blank";
-        link.rel = "noopener";
-        link.textContent = "View Deal";
-        link.setAttribute("aria-label", facts.viewLabel ? facts.viewLabel.replace(/^View at /, "View Deal at ") : "View Deal");
-        actions.appendChild(link);
+        viewLink = document.createElement("a");
+        viewLink.className = "quick-view-link";
+        viewLink.href = facts.viewUrl;
+        viewLink.target = "_blank";
+        viewLink.rel = "noopener";
+        viewLink.textContent = "View Deal";
+        viewLink.setAttribute("aria-label", facts.viewLabel ? facts.viewLabel.replace(/^View at /, "View Deal at ") : "View Deal");
+        actions.appendChild(viewLink);
     }
     const secondary = document.createElement("div");
     secondary.className = "quick-secondary";
@@ -6650,6 +6795,77 @@ function fillQuickView(card) {
     identity.appendChild(actions);
     product.appendChild(identity);
     body.appendChild(product);
+    if (sw && quickSwatchBox) {
+        const rowEl = quickSwatchBox.querySelector(".quick-swatch-row");
+        const initialIdx = initialSwatchIndex(item, sw, card);
+        const sym = facts.symbol || "$";
+        function selectQuickSwatch(idx, syncCard) {
+            const entry = sw[idx];
+            if (!entry) return;
+            const colorName = String(entry[0] || "");
+            const imgUrl = String(entry[1] || "");
+            const swPrice = Number(entry[2]);
+            const swWas = Number(entry[3]);
+            if (quickSwatchName) quickSwatchName.textContent = colorName;
+            if (Number.isFinite(swPrice)) amount.textContent = quickMoney(sym, swPrice);
+            const listWrap = identity.querySelector(".quick-list");
+            if (listWrap) {
+                const origVal = listWrap.querySelector(".is-original strong");
+                if (origVal && Number.isFinite(swWas) && swWas > 0) origVal.textContent = quickMoney(sym, swWas);
+                const discBadge = listWrap.querySelector(".quick-discount");
+                if (discBadge && Number.isFinite(swPrice) && Number.isFinite(swWas) && swWas > swPrice && swWas > 0) {
+                    discBadge.textContent = Math.round(100 * (1 - swPrice / swWas)) + "% off";
+                }
+            }
+            const qFrame = product.querySelector(".quick-image-frame");
+            const qImg = qFrame && qFrame.querySelector("img");
+            const qFallback = qFrame && qFrame.querySelector(".quick-image-missing");
+            if (imgUrl && qImg) {
+                qImg.hidden = false;
+                if (qFallback) qFallback.hidden = true;
+                clearQuickCrop(qImg, qFrame);
+                qImg.alt = (item.name || "Product photo") + (colorName ? " — " + colorName : "");
+                qImg.src = imgUrl;
+                scheduleQuickCrop(qImg, qFrame);
+            }
+            if (syncCard && viewLink && (item.url || item.link)) {
+                viewLink.href = item.url || item.link;
+            }
+            rowEl.querySelectorAll(".quick-swatch").forEach(btn => {
+                const on = Number(btn.dataset.swatch) === idx;
+                btn.classList.toggle("is-selected", on);
+                btn.setAttribute("aria-pressed", on ? "true" : "false");
+            });
+            if (syncCard) applyCardSwatch(card, item, idx);
+        }
+        sw.forEach((entry, idx) => {
+            if (!entry) return;
+            const colorName = String(entry[0] || "");
+            const imgUrl = String(entry[1] || "");
+            const swPrice = Number(entry[2]);
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "quick-swatch" + (idx === initialIdx ? " is-selected" : "");
+            btn.dataset.swatch = String(idx);
+            btn.setAttribute("aria-pressed", idx === initialIdx ? "true" : "false");
+            btn.setAttribute("aria-label", colorName + ", " + sym + (Number.isFinite(swPrice) ? swPrice.toFixed(2) : ""));
+            btn.title = colorName;
+            const thumb = document.createElement("img");
+            thumb.src = swatchThumbUrl(imgUrl);
+            thumb.alt = "";
+            thumb.loading = "lazy";
+            thumb.decoding = "async";
+            btn.appendChild(thumb);
+            btn.addEventListener("click", event => {
+                event.preventDefault();
+                event.stopPropagation();
+                selectQuickSwatch(idx, true);
+            });
+            rowEl.appendChild(btn);
+        });
+        const cardWasSwapped = card.dataset && card.dataset.swatchIndex != null && card.dataset.swatchIndex !== "";
+        selectQuickSwatch(initialIdx, cardWasSwapped);
+    }
     syncQuickStar(card);
     appendQuickMore(body, card, item, facts);
 }
@@ -7580,7 +7796,7 @@ function wireQuickView() {
     });
     document.addEventListener("click", event => {
         if (!isQuickOpen()) return;
-        if (event.target.closest("#quickView, .card-more, .card-quick, .card-cmp, .row-quick, .card-alert, .group-quick, .group-chart, .price-btn, #alertsRoot, #navAlerts")) return;
+        if (event.target.closest("#quickView, .card-more, .card-quick, .card-cmp, .card-swatch-more, .row-quick, .card-alert, .group-quick, .group-chart, .price-btn, #alertsRoot, #navAlerts")) return;
         closeQuickView();
     });
     document.addEventListener("keydown", trapQuickFocus);
@@ -7621,6 +7837,27 @@ function closeScoreFloats(dismiss) {
 
 function wireDealEvents() {
     document.addEventListener("click", event => {
+        const swatchBtn = event.target.closest(".card-swatch");
+        if (swatchBtn) {
+            event.preventDefault();
+            event.stopPropagation();
+            const card = swatchBtn.closest(".deal-card");
+            if (!card || !card.dataset || !card.dataset.id) return;
+            const item = (catalog().items || {})[card.dataset.id];
+            const idx = Number(swatchBtn.dataset.swatch);
+            if (item && Number.isInteger(idx)) applyCardSwatch(card, item, idx);
+            return;
+        }
+        const swatchMore = event.target.closest(".card-swatch-more");
+        if (swatchMore) {
+            event.preventDefault();
+            event.stopPropagation();
+            const card = swatchMore.closest(".deal-card");
+            if (!card) return;
+            quickTrigger = swatchMore;
+            openQuickView(card, true);
+            return;
+        }
         const spark = event.target.closest(".spark-hit");
         if (spark) {
             event.preventDefault();
