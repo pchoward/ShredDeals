@@ -576,7 +576,8 @@ if (!same(activeSpecKeys("Decks"), ["widths", "deckShapes", "length", "wheelbase
 if (!same(activeSpecKeys(), ["widths", "deckShapes", "length", "wheelbase", "colors"])) throw new Error("default decks");
 if (!same(activeSpecKeys("Wheels"), ["diameters", "duros", "shapes", "colors"])) throw new Error("wheels");
 if (!same(activeSpecKeys("Trucks"), ["truckFits", "truckNatives", "truckSizes", "truckHeights", "constructions"])) throw new Error("trucks");
-if (!same(activeSpecKeys("Bearings"), ["abecs"])) throw new Error("bearings");
+if (!same(activeSpecKeys("Bearings"), ["bearingTypes", "abecs"])) throw new Error("bearings");
+if (!same(activeSpecKeys("Helmets"), ["protSizes", "helmetCerts", "helmetRots"])) throw new Error("helmets");
 if (!same(activeSpecKeys("Sneakers"), ["shoeSizes"])) throw new Error("sneakers");
 if (activeSpecKeys("Accessories").length) throw new Error("accessories hide specs");
 if (activeSpecKeys("all").length) throw new Error("all types hide category specs");

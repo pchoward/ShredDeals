@@ -374,10 +374,13 @@ let state = {
         truckNatives: [],
     truckHeights: [],
     constructions: [],
+    bearingTypes: [],
     abecs: [],
     shoeSizes: [],
     protTypes: [],
     protSizes: [],
+    helmetCerts: [],
+    helmetRots: [],
     packSizes: [],
     packTypes: [],
     sortKey: DEFAULT_SORT,
@@ -624,12 +627,15 @@ function populateDealDataset(ds, id, item) {
     if (item.trucksize) ds.trucksize = item.trucksize;
     if (item.truckheight) ds.truckheight = item.truckheight;
     if (item.construction) ds.construction = item.construction;
+    if (item.bearingtype) ds.bearingtype = item.bearingtype;
     if (item.abec) ds.abec = item.abec;
     if (item.shoesize) ds.shoesize = item.shoesize;
     if (item.shoeprices) ds.shoeprices = item.shoeprices;
     if (item.shoecompares) ds.shoecompares = item.shoecompares;
     if (item.prottype) ds.prottype = item.prottype;
     if (item.protsize) ds.protsize = item.protsize;
+    if (item.helmetcert) ds.helmetcert = item.helmetcert;
+    if (item.helmetrot) ds.helmetrot = item.helmetrot;
     if (item.packsize) ds.packsize = item.packsize;
     if (item.packtype) ds.packtype = item.packtype;
     ds.added = item.added ? "1" : "0";
@@ -1003,6 +1009,22 @@ const PROT_TYPE_ORDER = ["helmet", "knee", "elbow", "wrist", "hip", "ankle", "sh
 const PROT_TYPE_LABELS = { helmet: "Helmet", knee: "Knee Pads", elbow: "Elbow Pads", wrist: "Wrist Guards", hip: "Hip & Tailbone",
     ankle: "Ankle Guards", shin: "Shin Guards", set: "Pad Set", other: "Other" };
 const PROT_SIZE_ORDER = ["xs", "s", "m", "l", "xl", "xxl"];
+// Keep in sync with part_specs.BEARING_TYPES and sports.protection.CERTIFICATION_ORDER / ROTATIONAL.
+const BEARING_TYPE_ORDER = ["Ceramic", "Swiss", "Skate Rated", "Bronson G3", "Bronson G2", "ABEC rated"];
+const HELMET_CERT_ORDER = [
+    "Dual certified (CPSC + ASTM F1492)",
+    "CPSC (US bike)",
+    "ASTM F1492 (skate)",
+    "ASTM F2032 (BMX)",
+    "ASTM F1952 (downhill)",
+    "ASTM F2040 (snow)",
+    "EN 1078 (EU bike / skate)",
+    "EN 1077 (EU snow)",
+    "EN 1621 (CE impact armor)",
+    "EN 14120 (roller sports pads)",
+    "Certified (standard not named)"
+];
+const HELMET_ROT_ORDER = ["MIPS", "Spherical", "WaveCel", "Kineticore", "SPIN", "FLAD / 6D ODS"];
 const SPEC_FACETS = [
     { stateKey: "diameters", part: "Wheels", attr: "diameter", section: "diameterFilters" },
     { stateKey: "duros", part: "Wheels", attr: "duros", section: "duroFilters" },
@@ -1013,10 +1035,13 @@ const SPEC_FACETS = [
     { stateKey: "truckSizes", part: "Trucks", attr: "trucksize", section: "trucksizeFilters" },
     { stateKey: "truckHeights", part: "Trucks", attr: "truckheight", section: "truckheightFilters" },
     { stateKey: "constructions", part: "Trucks", attr: "construction", section: "constructionFilters" },
+    { stateKey: "bearingTypes", part: "Bearings", attr: "bearingtype", section: "bearingtypeFilters" },
     { stateKey: "abecs", part: "Bearings", attr: "abec", section: "abecFilters" },
     { stateKey: "shoeSizes", part: "Sneakers", attr: "shoesize", section: "shoesizeFilters" },
     { stateKey: "protTypes", part: "Protection", attr: "prottype", section: "prottypeFilters" },
     { stateKey: "protSizes", part: "Protection", parts: ["Protection", "Helmets"], attr: "protsize", section: "protsizeFilters" },
+    { stateKey: "helmetCerts", part: "Helmets", attr: "helmetcert", section: "helmetcertFilters" },
+    { stateKey: "helmetRots", part: "Helmets", attr: "helmetrot", section: "helmetrotFilters" },
     { stateKey: "packSizes", part: "Packs", attr: "packsize", section: "packsizeFilters" },
     { stateKey: "packTypes", part: "Packs", attr: "packtype", section: "packtypeFilters" }
 ];
@@ -1024,7 +1049,7 @@ function facetMatchesPart(facet, part) {
     if (!facet) return false;
     return facet.parts ? facet.parts.indexOf(part) >= 0 : part === facet.part;
 }
-const SPEC_OPEN = { width: 1, length: 1, wheelbase: 1, deckcolor: 1, wheelcolor: 1, diameter: 1, duro: 1, shape: 1, deckshape: 1, truckfit: 1, trucknative: 1, trucksize: 1, truckheight: 1, construction: 1, abec: 1, shoesize: 1, prottype: 1, protsize: 1, packsize: 1, packtype: 1 };
+const SPEC_OPEN = { width: 1, length: 1, wheelbase: 1, deckcolor: 1, wheelcolor: 1, diameter: 1, duro: 1, shape: 1, deckshape: 1, truckfit: 1, trucknative: 1, trucksize: 1, truckheight: 1, construction: 1, bearingtype: 1, abec: 1, shoesize: 1, prottype: 1, protsize: 1, helmetcert: 1, helmetrot: 1, packsize: 1, packtype: 1 };
 
 function normalizeDuroToken(value) {
     const match = String(value || "").trim().toLowerCase().match(/^(\d{2,3})([abd])$/);
@@ -1077,8 +1102,11 @@ function orderSpecValues(stateKey, values) {
     if (stateKey === "deckShapes") return DECK_SHAPE_ORDER.filter(id => chosen[id]);
     if (stateKey === "truckHeights") return HEIGHT_ORDER.filter(id => chosen[id]);
     if (stateKey === "constructions") return CONSTRUCTION_ORDER.filter(id => chosen[id]);
+    if (stateKey === "bearingTypes") return keys.length ? BEARING_TYPE_ORDER.filter(value => chosen[value.toLowerCase()]) : [];
     if (stateKey === "protTypes") return PROT_TYPE_ORDER.filter(id => chosen[id]);
     if (stateKey === "protSizes") return PROT_SIZE_ORDER.filter(id => chosen[id]);
+    if (stateKey === "helmetCerts") return keys.length ? HELMET_CERT_ORDER.filter(value => chosen[value.toLowerCase()]) : [];
+    if (stateKey === "helmetRots") return keys.length ? HELMET_ROT_ORDER.filter(value => chosen[value.toLowerCase()]) : [];
     if (stateKey === "packSizes" || stateKey === "packTypes") {
         return keys.length ? PACK_FILTER_VALUES[stateKey].filter(value => chosen[value.toLowerCase()]) : [];
     }
@@ -1100,10 +1128,10 @@ function activeSpecKeys(part) {
     if (current === "Decks") return ["widths", "deckShapes", "length", "wheelbase", "colors"];
     if (current === "Wheels") return ["diameters", "duros", "shapes", "colors"];
     if (current === "Trucks") return ["truckFits", "truckNatives", "truckSizes", "truckHeights", "constructions"];
-    if (current === "Bearings") return ["abecs"];
+    if (current === "Bearings") return ["bearingTypes", "abecs"];
     if (current === "Sneakers") return ["shoeSizes"];
     if (current === "Protection") return ["protTypes", "protSizes"];
-    if (current === "Helmets") return ["protSizes"];
+    if (current === "Helmets") return ["protSizes", "helmetCerts", "helmetRots"];
     if (current === "Packs") return ["packSizes", "packTypes"];
     return [];
 }
@@ -4131,10 +4159,13 @@ function clearFilters(keepHeading = true) {
         truckNatives: [],
         truckHeights: [],
         constructions: [],
+        bearingTypes: [],
         abecs: [],
         shoeSizes: [],
         protTypes: [],
         protSizes: [],
+        helmetCerts: [],
+        helmetRots: [],
         packSizes: [],
         packTypes: [],
         sortKey: DEFAULT_SORT,
@@ -4393,10 +4424,13 @@ function decodeQuery(query) {
         truckNatives: [],
         truckHeights: [],
         constructions: [],
+        bearingTypes: [],
         abecs: [],
         shoeSizes: [],
         protTypes: [],
         protSizes: [],
+        helmetCerts: [],
+        helmetRots: [],
         packSizes: [],
         packTypes: []
     };
@@ -4452,12 +4486,15 @@ function decodeQuery(query) {
         else if (key === "trucksize") stateOut.truckSizes = orderSpecValues("truckSizes", String(value || "").split(","));
         else if (key === "truckheight") stateOut.truckHeights = orderSpecValues("truckHeights", String(value || "").split(","));
         else if (key === "construction") stateOut.constructions = orderSpecValues("constructions", String(value || "").split(","));
+        else if (key === "bearingtype") stateOut.bearingTypes = orderSpecValues("bearingTypes", String(value || "").split(","));
         else if (key === "abec") stateOut.abecs = orderSpecValues("abecs", String(value || "").split(","));
         else if (key === "shoesize") stateOut.shoeSizes = orderSpecValues("shoeSizes", String(value || "").split(","));
         else if (key === "prottype") stateOut.protTypes = orderSpecValues("protTypes", String(value || "").split(","));
         else if (key === "packsize") stateOut.packSizes = orderSpecValues("packSizes", value.split(","));
         else if (key === "packtype") stateOut.packTypes = orderSpecValues("packTypes", value.split(","));
         else if (key === "protsize") stateOut.protSizes = orderSpecValues("protSizes", String(value || "").split(","));
+        else if (key === "helmetcert") stateOut.helmetCerts = orderSpecValues("helmetCerts", String(value || "").split(","));
+        else if (key === "helmetrot") stateOut.helmetRots = orderSpecValues("helmetRots", String(value || "").split(","));
         else if (RETIRED_VISIT_PARAMS[key]) {
             /* Old last-visit links. Ignore the param and keep the rest. */
         }
@@ -4528,6 +4565,8 @@ function encodeState(snapshot) {
     if (truckHeights.length) add("truckheight", truckHeights.join(","));
     const constructions = orderSpecValues("constructions", snapshot.constructions || []);
     if (constructions.length) add("construction", constructions.join(","));
+    const bearingTypes = orderSpecValues("bearingTypes", snapshot.bearingTypes || []);
+    if (bearingTypes.length) add("bearingtype", bearingTypes.join(","));
     const abecs = orderSpecValues("abecs", snapshot.abecs || []);
     if (abecs.length) add("abec", abecs.join(","));
     const shoeSizes = orderSpecValues("shoeSizes", snapshot.shoeSizes || []);
@@ -4536,6 +4575,10 @@ function encodeState(snapshot) {
     if (protTypes.length) add("prottype", protTypes.join(","));
     const protSizes = orderSpecValues("protSizes", snapshot.protSizes || []);
     if (protSizes.length) add("protsize", protSizes.join(","));
+    const helmetCerts = orderSpecValues("helmetCerts", snapshot.helmetCerts || []);
+    if (helmetCerts.length) add("helmetcert", helmetCerts.join(","));
+    const helmetRots = orderSpecValues("helmetRots", snapshot.helmetRots || []);
+    if (helmetRots.length) add("helmetrot", helmetRots.join(","));
     const packSizes = orderSpecValues("packSizes", snapshot.packSizes);
     const packTypes = orderSpecValues("packTypes", snapshot.packTypes);
     if (packSizes.length) add("packsize", packSizes.join(","));
@@ -4582,10 +4625,13 @@ function captureState() {
         truckNatives: (state.truckNatives || []).slice(),
         truckHeights: (state.truckHeights || []).slice(),
         constructions: (state.constructions || []).slice(),
+        bearingTypes: (state.bearingTypes || []).slice(),
         abecs: (state.abecs || []).slice(),
         shoeSizes: (state.shoeSizes || []).slice(),
         protTypes: (state.protTypes || []).slice(),
         protSizes: (state.protSizes || []).slice(),
+        helmetCerts: (state.helmetCerts || []).slice(),
+        helmetRots: (state.helmetRots || []).slice(),
         packSizes: (state.packSizes || []).slice(),
         packTypes: (state.packTypes || []).slice()
     };
@@ -4683,10 +4729,13 @@ function writeControls(snapshot) {
     state.truckSizes = orderSpecValues("truckSizes", snapshot.truckSizes || []);
     state.truckHeights = orderSpecValues("truckHeights", snapshot.truckHeights || []);
     state.constructions = orderSpecValues("constructions", snapshot.constructions || []);
+    state.bearingTypes = orderSpecValues("bearingTypes", snapshot.bearingTypes || []);
     state.abecs = orderSpecValues("abecs", snapshot.abecs || []);
     state.shoeSizes = orderSpecValues("shoeSizes", snapshot.shoeSizes || []);
     state.protTypes = orderSpecValues("protTypes", snapshot.protTypes || []);
     state.protSizes = orderSpecValues("protSizes", snapshot.protSizes || []);
+    state.helmetCerts = orderSpecValues("helmetCerts", snapshot.helmetCerts || []);
+    state.helmetRots = orderSpecValues("helmetRots", snapshot.helmetRots || []);
     state.packSizes = orderSpecValues("packSizes", snapshot.packSizes);
     state.packTypes = orderSpecValues("packTypes", snapshot.packTypes);
     if (partChanged) syncTypeSections(true);
@@ -5873,10 +5922,13 @@ function collectFilterActions() {
         truckNatives: value => TruckFit.nativeLabel(value),
         truckHeights: value => "Height: " + value.charAt(0).toUpperCase() + value.slice(1),
         constructions: value => "Construction: " + value.charAt(0).toUpperCase() + value.slice(1),
+        bearingTypes: value => value,
         abecs: value => "ABEC " + value,
         shoeSizes: value => "Size " + value,
         protTypes: value => PROT_TYPE_LABELS[value] || value,
         protSizes: value => "Size " + value.toUpperCase(),
+        helmetCerts: value => value,
+        helmetRots: value => value,
         packSizes: value => value,
         packTypes: value => value
     };
@@ -6792,12 +6844,21 @@ function quickFacts(dataset, item, generated) {
     }
     addSpec("Truck height", dataset.truckheight);
     addSpec("Construction", dataset.construction);
+    if (String(dataset.bearingtype || "").trim()) {
+        addSpec("Bearing type", String(dataset.bearingtype).split(",").map(v => v.trim()).filter(Boolean).join(", "));
+    }
     addSpec("ABEC", dataset.abec);
     // Labels inline: protection.SUBTYPE_TOKENS (PROT_TYPE_LABELS above).
     addSpec("Type", ({ helmet: "Helmet", knee: "Knee Pads", elbow: "Elbow Pads", wrist: "Wrist Guards", hip: "Hip & Tailbone",
         ankle: "Ankle Guards", shin: "Shin Guards", set: "Pad Set", other: "Other" })[dataset.prottype] || "");
     if (String(dataset.protsize || "").trim()) {
         addSpec("Sizes", String(dataset.protsize).split(",").map(size => size.trim().toUpperCase()).filter(Boolean).join(", "));
+    }
+    if (String(dataset.helmetcert || "").trim()) {
+        addSpec("Certification", String(dataset.helmetcert).split(",").map(v => v.trim()).filter(Boolean).join(", "));
+    }
+    if (String(dataset.helmetrot || "").trim()) {
+        addSpec("Rotational", String(dataset.helmetrot).split(",").map(v => v.trim()).filter(Boolean).join(", "));
     }
     const stores = [];
     (item.offers || []).forEach(offer => {
