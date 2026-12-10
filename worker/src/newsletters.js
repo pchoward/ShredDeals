@@ -21,6 +21,7 @@ export const SENDERS = {
   "competitivecyclist.com": "Competitive Cyclist",
   "universalcycles.com": "Universal Cycles", // weekly "Special Sheet" (owner, 2026-11-29)
   "45nrth.com": "45NRTH", // owner, 2026-11-29
+  "skatewarehouse.com": "SkateWarehouse", // owner, 2026-12-10: its 20% sitewide sale came by email
 };
 export const MAX_RAW = 1_000_000; // bytes; bigger mail is dropped
 export const MAX_TEXT = 20_000; // characters of text kept per mail

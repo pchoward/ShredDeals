@@ -46,6 +46,7 @@ test("parts of a mail", () => {
   assert.equal(fromDomain("Jenson USA <deals@email.jensonusa.com>"), "email.jensonusa.com");
   assert.deepEqual(storeFor("email.jensonusa.com"), { domain: "jensonusa.com", store: "Jenson USA" });
   assert.equal(storeFor("jensonusa.com.evil.example"), null);
+  assert.deepEqual(storeFor("e.skatewarehouse.com"), { domain: "skatewarehouse.com", store: "SkateWarehouse" });
   assert.equal(dmarcPassed("x; dmarc=pass (p=reject) header.from=jensonusa.com", "jensonusa.com"), true);
   assert.equal(dmarcPassed("x; dmarc=fail header.from=jensonusa.com", "jensonusa.com"), false);
   const html = mailText('Content-Type: text/html\r\n\r\n<style>.x{}</style><p>Save 15% &amp; more</p>');
