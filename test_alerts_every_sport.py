@@ -33,7 +33,7 @@ class SubscriberAlertsEverySport(unittest.TestCase):
     def test_the_no_digest_branch_still_delivers(self):
         source = inspect.getsource(scraper._run)
         branch = source[source.index("if not sport.delivery:"):]
-        branch = branch[:branch.index("return")]
+        branch = branch[:branch.index("\n        return\n")]
         self.assertIn("_deliver_subscriber_alerts(", branch)
 
 
