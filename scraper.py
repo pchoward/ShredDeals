@@ -349,14 +349,19 @@ def _run(args, sport):
         logging.error("Could not save report inputs (continuing): %s", exc)
         discard_report_inputs()
 
+    dry_run = True if args.email_dry_run else None
     if not sport.delivery:
-        logging.info("Sport %s: no email or alerts yet (not enabled for this sport).", sport.id)
+        # The owner's digest is Skate's only, but subscriber alerts run on
+        # every sport (owner, 2026-12-07; this early return used to skip them
+        # for BMX, Ski, MTB and Snowboard, found 2026-12-10).
+        logging.info("Sport %s: no owner digest for this sport; subscriber alerts only.", sport.id)
+        _deliver_subscriber_alerts(sport, curr_data, updates, failed_keys, prev_data, stock_before, carried,
+                                   scanned_at, dry_run)
         logging.info("Scraping complete!")
         return
 
     # Operational warnings have a separate administrator-only delivery route.
     # Logged SMTP problems stay here so the workflow can still commit.
-    dry_run = True if args.email_dry_run else None
     send_admin_warnings(updates["warnings"], dry_run=dry_run)
     # Store-wide promo codes (promos.py, checked by promo-check.yml).
     try:
@@ -374,22 +379,28 @@ def _run(args, sport):
     else:
         send_digest(digest, dry_run=dry_run)
 
-    # Opt-in subscriber alerts through the alerts Worker. Off unless
-    # ALERTS_DELIVERY_ENABLED is set; never affects the owner's digest above.
-    if os.environ.get("ALERTS_DELIVERY_ENABLED", "").lower() in {"1", "true"} and not dry_run:
-        try:
-            from alerts_delivery import deliver_subscriber_alerts
-
-            evidence = dict(stock_before)
-            evidence.update({url: entry["stock"] for url, entry in updates["history"].items()
-                             if isinstance(entry, dict) and entry.get("stock") == "out_of_stock"})
-            deliver_subscriber_alerts(curr_data, updates["history"], failed_keys, previous=prev_data,
-                                      stock_evidence=evidence, skip_urls=carried, day=scanned_at[:10],
-                                      sport="skate" if sport.is_default else sport.id)
-        except Exception as exc:
-            logging.error("Subscriber alerts failed (continuing): %s", type(exc).__name__)
-
+    _deliver_subscriber_alerts(sport, curr_data, updates, failed_keys, prev_data, stock_before, carried,
+                               scanned_at, dry_run)
     logging.info("Scraping complete!")
+
+
+def _deliver_subscriber_alerts(sport, curr_data, updates, failed_keys, prev_data, stock_before, carried,
+                               scanned_at, dry_run):
+    """Opt-in subscriber alerts through the alerts Worker. Off unless
+    ALERTS_DELIVERY_ENABLED is set; never affects the owner's digest."""
+    if os.environ.get("ALERTS_DELIVERY_ENABLED", "").lower() not in {"1", "true"} or dry_run:
+        return
+    try:
+        from alerts_delivery import deliver_subscriber_alerts
+
+        evidence = dict(stock_before)
+        evidence.update({url: entry["stock"] for url, entry in updates["history"].items()
+                         if isinstance(entry, dict) and entry.get("stock") == "out_of_stock"})
+        deliver_subscriber_alerts(curr_data, updates["history"], failed_keys, previous=prev_data,
+                                  stock_evidence=evidence, skip_urls=carried, day=scanned_at[:10],
+                                  sport="skate" if sport.is_default else sport.id)
+    except Exception as exc:
+        logging.error("Subscriber alerts failed (continuing): %s", type(exc).__name__)
 
 
 if __name__ == "__main__":
