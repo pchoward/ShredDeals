@@ -1,11 +1,83 @@
 {
-  "checked_at": "2026-12-10T10:30:33+00:00",
+  "checked_at": "2026-12-11T11:40:58+00:00",
   "counts": {
     "action": 0,
-    "watch": 1
+    "watch": 10
   },
-  "date": "2026-12-10",
+  "date": "2026-12-11",
   "findings": [
+    {
+      "key": "Fanatik_Bikes",
+      "kind": "held",
+      "level": "watch",
+      "reason": "partial_catalog_drop",
+      "runs": 1,
+      "store": "Fanatik"
+    },
+    {
+      "key": "Fanatik_Brakes",
+      "kind": "held",
+      "level": "watch",
+      "reason": "empty_catalog_drop",
+      "runs": 1,
+      "store": "Fanatik"
+    },
+    {
+      "key": "Fanatik_Cockpit",
+      "kind": "held",
+      "level": "watch",
+      "reason": "partial_catalog_drop",
+      "runs": 1,
+      "store": "Fanatik"
+    },
+    {
+      "key": "Fanatik_Drivetrain",
+      "kind": "held",
+      "level": "watch",
+      "reason": "partial_catalog_drop",
+      "runs": 1,
+      "store": "Fanatik"
+    },
+    {
+      "key": "Fanatik_Forks & Shocks",
+      "kind": "held",
+      "level": "watch",
+      "reason": "partial_catalog_drop",
+      "runs": 1,
+      "store": "Fanatik"
+    },
+    {
+      "key": "Fanatik_Pedals",
+      "kind": "held",
+      "level": "watch",
+      "reason": "empty_catalog_drop",
+      "runs": 1,
+      "store": "Fanatik"
+    },
+    {
+      "key": "Fanatik_Tires",
+      "kind": "held",
+      "level": "watch",
+      "reason": "empty_catalog_drop",
+      "runs": 1,
+      "store": "Fanatik"
+    },
+    {
+      "key": "Fanatik_Tools & Care",
+      "kind": "held",
+      "level": "watch",
+      "reason": "empty_catalog_drop",
+      "runs": 1,
+      "store": "Fanatik"
+    },
+    {
+      "key": "Fanatik_Wheels",
+      "kind": "held",
+      "level": "watch",
+      "reason": "partial_catalog_drop",
+      "runs": 1,
+      "store": "Fanatik"
+    },
     {
       "change": "drop",
       "count": 8,
@@ -15,5 +87,5 @@
       "store": "Worldwide Cyclery"
     }
   ],
-  "last_scrape": "2026-12-10T10:19:03+00:00"
+  "last_scrape": "2026-12-11T11:30:00+00:00"
 }
