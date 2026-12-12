@@ -166,10 +166,20 @@ def load_config(env=None):
         enabled=enabled,
         api_url=api_url,
         secret=secret,
-        state_dir=Path(env.get("ALERTS_STATE_DIR") or DEFAULT_STATE_DIR),
+        state_dir=_state_dir(env.get("ALERTS_STATE_DIR") or DEFAULT_STATE_DIR),
         allow_bootstrap=str(env.get("ALERTS_ALLOW_BOOTSTRAP") or "") == "1",
         problems=problems,
     )
+
+
+def _state_dir(value):
+    """The journals' folder, from the repo root. A sport's run works inside
+    catalogs/<sport> (sports.Sport.session), so a relative path landed in
+    catalogs/<sport>/alerts_state/<sport>, where the workflow's cache step
+    never looked: the state was lost after every run (found 2026-12-12, the
+    first run with delivery on)."""
+    path = Path(value)
+    return path if path.is_absolute() else Path(__file__).resolve().parent / path
 
 
 def signature(secret, method, path_and_query, timestamp, nonce, body):
