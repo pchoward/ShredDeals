@@ -783,6 +783,72 @@
         "Powers BMX": 245,
         "Sparky's Brands": 0
       }
+    },
+    {
+      "date": "2026-12-12",
+      "results": {
+        "Circuit BMX_Apparel": {
+          "count": 0,
+          "failed": true,
+          "diagnostics": {
+            "expected_count": 0,
+            "baseline_samples": 11,
+            "median_absolute_deviation": 0,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "scrape_failed"
+          }
+        },
+        "Empire BMX_Apparel": {
+          "count": 0,
+          "failed": true,
+          "diagnostics": {
+            "expected_count": 0,
+            "baseline_samples": 11,
+            "median_absolute_deviation": 0,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "scrape_failed"
+          }
+        },
+        "Kink_Apparel": {
+          "count": 0,
+          "failed": true,
+          "diagnostics": {
+            "expected_count": 3,
+            "baseline_samples": 11,
+            "median_absolute_deviation": 0,
+            "actual_count": 0,
+            "percentage_change": -100.0,
+            "reason": "scrape_failed"
+          }
+        },
+        "Powers BMX_Apparel": {
+          "count": 0,
+          "failed": true,
+          "diagnostics": {
+            "expected_count": 14,
+            "baseline_samples": 11,
+            "median_absolute_deviation": 0,
+            "actual_count": 0,
+            "percentage_change": -100.0,
+            "reason": "scrape_failed"
+          }
+        },
+        "Sparky's Brands_Apparel": {
+          "count": 0,
+          "failed": true,
+          "diagnostics": {
+            "expected_count": 5.0,
+            "baseline_samples": 2,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 0,
+            "percentage_change": -100.0,
+            "reason": "scrape_failed"
+          }
+        }
+      },
+      "scanned_at": "2026-12-12T06:34:31+00:00"
     }
   ],
   "baseline": {
