@@ -436,3 +436,22 @@ class SitewideBannerNextToOtherOffers(unittest.TestCase):
                      "Members get 20% off sitewide, applied in cart.",
                      "Download our app: 20% off sitewide, applied at checkout."):
             self.assertEqual(promos.find(text, today=datetime.date(2026, 12, 12)), [], text)
+
+
+class NotGearWeList(unittest.TestCase):
+    """Owner, 2026-12-12: Christy's SEASON25 was a season-rental code and
+    Smith's GRX30 prescription eyewear; the "$275+" was a free-gift banner."""
+
+    def test_rental_codes_are_left_out(self):
+        page = ("<div>Rent Now Daily: Ski, Snowboard Book in advance to save 20% Rental Delivery: Ski, Snowboard "
+                "Book in advance to save 20% Season: Ski, Snowboard 25% off with code SEASON25</div>")
+        self.assertEqual(promos.find(page), [])
+
+    def test_prescription_codes_are_left_out(self):
+        page = ("<div>Unlock 30% off prescription eyewear when you buy the GRX Prescription Adapter. "
+                "Enter code GRX30 at checkout.</div>")
+        self.assertEqual(promos.find(page), [])
+
+    def test_a_free_gift_threshold_is_not_the_code_minimum(self):
+        found = promos.find("<div>Use code GEAR20 for 20% off ski boots. Free gift with orders $275+.</div>")
+        self.assertEqual([(p["code"], p.get("minimum")) for p in found], [("GEAR20", None)])
