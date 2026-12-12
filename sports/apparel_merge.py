@@ -97,4 +97,8 @@ def _with_sections(sport, data, changes, history, failed_keys, root=None):
         # Bluebird chain was only on MTB).
         from sports import bmx_from_bike_shops
         data, history = bmx_from_bike_shops.merged(data, history, root)
+    if sport.id in ("snowboard", "ski"):
+        # Snow armor the bike and skate shops sell (owner, 2026-12-11).
+        from sports import snow_armor
+        data, history = snow_armor.merged(sport.id, data, history, root)
     return data, changes, history, failed
