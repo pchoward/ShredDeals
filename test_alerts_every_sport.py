@@ -39,3 +39,25 @@ class SubscriberAlertsEverySport(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class StateDirFromRepoRoot(unittest.TestCase):
+    """2026-12-12: a sport's run works inside catalogs/<sport>, so the
+    relative alerts_state folder was written where the cache never looked."""
+
+    def test_relative_state_dir_is_anchored_to_the_repo(self):
+        import tempfile
+        from pathlib import Path
+        import alerts_delivery
+
+        root = Path(alerts_delivery.__file__).resolve().parent
+        before = os.getcwd()
+        with tempfile.TemporaryDirectory() as elsewhere:
+            os.chdir(elsewhere)
+            try:
+                config = alerts_delivery.load_config({"ALERTS_DELIVERY_ENABLED": "1"})
+            finally:
+                os.chdir(before)
+        self.assertEqual(config.state_dir, root / alerts_delivery.DEFAULT_STATE_DIR)
+        absolute = alerts_delivery.load_config({"ALERTS_STATE_DIR": "/tmp/x"})
+        self.assertEqual(str(absolute.state_dir), "/tmp/x")
