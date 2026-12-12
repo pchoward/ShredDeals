@@ -1,10 +1,627 @@
 {
-  "checked_at": "2026-12-11T11:40:57+00:00",
+  "checked_at": "2026-12-12T11:54:03+00:00",
   "counts": {
     "action": 0,
-    "watch": 0
+    "watch": 77
   },
-  "date": "2026-12-11",
-  "findings": [],
-  "last_scrape": "2026-12-11T11:17:49+00:00"
+  "date": "2026-12-12",
+  "findings": [
+    {
+      "key": "Aspen Ski and Board_Bindings",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "Aspen Ski and Board"
+    },
+    {
+      "key": "Aspen Ski and Board_Boots",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "Aspen Ski and Board"
+    },
+    {
+      "key": "Aspen Ski and Board_Helmets",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "Aspen Ski and Board"
+    },
+    {
+      "key": "Aspen Ski and Board_Packs",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "Aspen Ski and Board"
+    },
+    {
+      "key": "Aspen Ski and Board_Poles",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "Aspen Ski and Board"
+    },
+    {
+      "key": "Aspen Ski and Board_Protection",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "Aspen Ski and Board"
+    },
+    {
+      "key": "Aspen Ski and Board_Skis",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "Aspen Ski and Board"
+    },
+    {
+      "key": "Bern_Bindings",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "Bern"
+    },
+    {
+      "key": "Bern_Boots",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "Bern"
+    },
+    {
+      "key": "Bern_Helmets",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "Bern"
+    },
+    {
+      "key": "Bern_Packs",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "Bern"
+    },
+    {
+      "key": "Bern_Poles",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "Bern"
+    },
+    {
+      "key": "Bern_Protection",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "Bern"
+    },
+    {
+      "key": "Bern_Skis",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "Bern"
+    },
+    {
+      "key": "Demon_Bindings",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "Demon"
+    },
+    {
+      "key": "Demon_Boots",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "Demon"
+    },
+    {
+      "key": "Demon_Helmets",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "Demon"
+    },
+    {
+      "key": "Demon_Packs",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "Demon"
+    },
+    {
+      "key": "Demon_Poles",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "Demon"
+    },
+    {
+      "key": "Demon_Protection",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "Demon"
+    },
+    {
+      "key": "Demon_Skis",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "Demon"
+    },
+    {
+      "key": "EVOC_Bindings",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "EVOC"
+    },
+    {
+      "key": "EVOC_Boots",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "EVOC"
+    },
+    {
+      "key": "EVOC_Helmets",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "EVOC"
+    },
+    {
+      "key": "EVOC_Packs",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "EVOC"
+    },
+    {
+      "key": "EVOC_Poles",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "EVOC"
+    },
+    {
+      "key": "EVOC_Protection",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "EVOC"
+    },
+    {
+      "key": "EVOC_Skis",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "EVOC"
+    },
+    {
+      "key": "Gear West_Bindings",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "Gear West"
+    },
+    {
+      "key": "Gear West_Boots",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "Gear West"
+    },
+    {
+      "key": "Gear West_Helmets",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "Gear West"
+    },
+    {
+      "key": "Gear West_Packs",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "Gear West"
+    },
+    {
+      "key": "Gear West_Poles",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "Gear West"
+    },
+    {
+      "key": "Gear West_Protection",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "Gear West"
+    },
+    {
+      "key": "Gear West_Skis",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "Gear West"
+    },
+    {
+      "key": "Skipro_Bindings",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "Skipro"
+    },
+    {
+      "key": "Skipro_Boots",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "Skipro"
+    },
+    {
+      "key": "Skipro_Helmets",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "Skipro"
+    },
+    {
+      "key": "Skipro_Packs",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "Skipro"
+    },
+    {
+      "key": "Skipro_Poles",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "Skipro"
+    },
+    {
+      "key": "Skipro_Protection",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "Skipro"
+    },
+    {
+      "key": "Skipro_Skis",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "Skipro"
+    },
+    {
+      "key": "The Pro Ski and Ride_Bindings",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "The Pro Ski and Ride"
+    },
+    {
+      "key": "The Pro Ski and Ride_Boots",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "The Pro Ski and Ride"
+    },
+    {
+      "key": "The Pro Ski and Ride_Helmets",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "The Pro Ski and Ride"
+    },
+    {
+      "key": "The Pro Ski and Ride_Packs",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "The Pro Ski and Ride"
+    },
+    {
+      "key": "The Pro Ski and Ride_Poles",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "The Pro Ski and Ride"
+    },
+    {
+      "key": "The Pro Ski and Ride_Protection",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "The Pro Ski and Ride"
+    },
+    {
+      "key": "The Pro Ski and Ride_Skis",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "The Pro Ski and Ride"
+    },
+    {
+      "key": "Triple 8_Bindings",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "Triple 8"
+    },
+    {
+      "key": "Triple 8_Boots",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "Triple 8"
+    },
+    {
+      "key": "Triple 8_Helmets",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "Triple 8"
+    },
+    {
+      "key": "Triple 8_Packs",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "Triple 8"
+    },
+    {
+      "key": "Triple 8_Poles",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "Triple 8"
+    },
+    {
+      "key": "Triple 8_Protection",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "Triple 8"
+    },
+    {
+      "key": "Triple 8_Skis",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "Triple 8"
+    },
+    {
+      "key": "Utah Ski_Bindings",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "Utah Ski"
+    },
+    {
+      "key": "Utah Ski_Boots",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "Utah Ski"
+    },
+    {
+      "key": "Utah Ski_Helmets",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "Utah Ski"
+    },
+    {
+      "key": "Utah Ski_Packs",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "Utah Ski"
+    },
+    {
+      "key": "Utah Ski_Poles",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "Utah Ski"
+    },
+    {
+      "key": "Utah Ski_Protection",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "Utah Ski"
+    },
+    {
+      "key": "Utah Ski_Skis",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "Utah Ski"
+    },
+    {
+      "key": "Willis Ski and Board_Bindings",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "Willis Ski and Board"
+    },
+    {
+      "key": "Willis Ski and Board_Boots",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "Willis Ski and Board"
+    },
+    {
+      "key": "Willis Ski and Board_Helmets",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "Willis Ski and Board"
+    },
+    {
+      "key": "Willis Ski and Board_Packs",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "Willis Ski and Board"
+    },
+    {
+      "key": "Willis Ski and Board_Poles",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "Willis Ski and Board"
+    },
+    {
+      "key": "Willis Ski and Board_Protection",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "Willis Ski and Board"
+    },
+    {
+      "key": "Willis Ski and Board_Skis",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "Willis Ski and Board"
+    },
+    {
+      "key": "Zeitbike_Bindings",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "Zeitbike"
+    },
+    {
+      "key": "Zeitbike_Boots",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "Zeitbike"
+    },
+    {
+      "key": "Zeitbike_Helmets",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "Zeitbike"
+    },
+    {
+      "key": "Zeitbike_Packs",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "Zeitbike"
+    },
+    {
+      "key": "Zeitbike_Poles",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "Zeitbike"
+    },
+    {
+      "key": "Zeitbike_Protection",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "Zeitbike"
+    },
+    {
+      "key": "Zeitbike_Skis",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "Zeitbike"
+    }
+  ],
+  "last_scrape": "2026-12-12T11:37:37+00:00"
 }
