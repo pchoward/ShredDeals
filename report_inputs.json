@@ -1,5 +1,41 @@
 {
- "changes": {},
+ "changes": {
+  "Sourceboards_Decks": [
+   {
+    "item": {
+     "availability": "Check store",
+     "image": "https://cdn.shopify.com/s/files/1/0238/9304/9424/files/Jacuzzi-Berry-Ko-Ex7-Deck_5eab6d87-0afd-48b8-a42e-6ae519b2a3c3.jpg?v=1759177048",
+     "images": [
+      "https://cdn.shopify.com/s/files/1/0238/9304/9424/files/Jacuzzi-Berry-Ko-Ex7-Deck_5eab6d87-0afd-48b8-a42e-6ae519b2a3c3.jpg?v=1759177048",
+      "https://cdn.shopify.com/s/files/1/0238/9304/9424/files/Jacuzzi-Berry-Ko-Ex7-Deck-2_5fa214d2-ed25-49bc-b734-6cd5644d722e.jpg?v=1759177048"
+     ],
+     "name": "Jacuzzi Berry Ko Ex7 Deck",
+     "part": "Decks",
+     "price_new": "50.00",
+     "price_old": "70.00",
+     "product_type": "Skateboards - Skate Decks - Sale Skate Decks $70",
+     "spec_offers": [
+      {
+       "available": true,
+       "compare_at_price": 70.0,
+       "durometers": [],
+       "price": 50.0,
+       "variant_id": "41364063354960",
+       "width": 8.25
+      }
+     ],
+     "store": "Sourceboards",
+     "url": "https://www.sourceboards.com/en-us/products/jacuzzi-berry-ko-ex7-deck",
+     "wheelbase": 14.25,
+     "width": 8.25,
+     "widths": [
+      8.25
+     ]
+    },
+    "type": "removed"
+   }
+  ]
+ },
  "digest": {
   "cross_store": [
    {
@@ -445,62 +481,52 @@
   ],
   "drops": [],
   "new_items": [],
-  "removed": []
+  "removed": [
+   [
+    "Sourceboards_Decks",
+    {
+     "availability": "Check store",
+     "image": "https://cdn.shopify.com/s/files/1/0238/9304/9424/files/Jacuzzi-Berry-Ko-Ex7-Deck_5eab6d87-0afd-48b8-a42e-6ae519b2a3c3.jpg?v=1759177048",
+     "images": [
+      "https://cdn.shopify.com/s/files/1/0238/9304/9424/files/Jacuzzi-Berry-Ko-Ex7-Deck_5eab6d87-0afd-48b8-a42e-6ae519b2a3c3.jpg?v=1759177048",
+      "https://cdn.shopify.com/s/files/1/0238/9304/9424/files/Jacuzzi-Berry-Ko-Ex7-Deck-2_5fa214d2-ed25-49bc-b734-6cd5644d722e.jpg?v=1759177048"
+     ],
+     "name": "Jacuzzi Berry Ko Ex7 Deck",
+     "part": "Decks",
+     "price_new": "50.00",
+     "price_old": "70.00",
+     "product_type": "Skateboards - Skate Decks - Sale Skate Decks $70",
+     "spec_offers": [
+      {
+       "available": true,
+       "compare_at_price": 70.0,
+       "durometers": [],
+       "price": 50.0,
+       "variant_id": "41364063354960",
+       "width": 8.25
+      }
+     ],
+     "store": "Sourceboards",
+     "url": "https://www.sourceboards.com/en-us/products/jacuzzi-berry-ko-ex7-deck",
+     "wheelbase": 14.25,
+     "width": 8.25,
+     "widths": [
+      8.25
+     ]
+    }
+   ]
+  ]
  },
  "failed_keys": [
-  "187 Killer Pads_Protection",
   "CCS_Accessories",
   "CCS_Bearings",
   "CCS_Completes",
   "CCS_Protection",
   "CCS_Sneakers",
-  "Demon_Protection",
-  "Exodus_Accessories",
-  "Exodus_Bearings",
-  "Exodus_Completes",
-  "Exodus_Decks",
-  "Exodus_Packs",
-  "Exodus_Protection",
-  "Exodus_Sneakers",
-  "Exodus_Trucks",
-  "Exodus_Wheels",
-  "G-Form_Protection",
-  "Kinetic_Accessories",
-  "Kinetic_Bearings",
-  "Kinetic_Completes",
   "Kinetic_Decks",
-  "Kinetic_Packs",
-  "Kinetic_Protection",
-  "Kinetic_Sneakers",
-  "Kinetic_Trucks",
-  "Kinetic_Wheels",
-  "NHS_Accessories",
-  "NHS_Bearings",
-  "NHS_Completes",
   "NHS_Decks",
-  "NHS_Packs",
-  "NHS_Protection",
-  "NHS_Sneakers",
   "NHS_Trucks",
   "NHS_Wheels",
-  "SPoT_Accessories",
-  "SPoT_Bearings",
-  "SPoT_Completes",
-  "SPoT_Decks",
-  "SPoT_Packs",
-  "SPoT_Protection",
-  "SPoT_Sneakers",
-  "SPoT_Trucks",
-  "SPoT_Wheels",
-  "Sourceboards_Accessories",
-  "Sourceboards_Bearings",
-  "Sourceboards_Completes",
-  "Sourceboards_Decks",
-  "Sourceboards_Packs",
-  "Sourceboards_Protection",
-  "Sourceboards_Sneakers",
-  "Sourceboards_Trucks",
-  "Sourceboards_Wheels",
   "TGM_Accessories",
   "TGM_Bearings",
   "TGM_Completes",
@@ -509,15 +535,13 @@
   "TGM_Protection",
   "TGM_Sneakers",
   "TGM_Trucks",
-  "TGM_Wheels",
-  "Triple 8_Protection",
-  "Zeitbike_Protection"
+  "TGM_Wheels"
  ],
  "fingerprints": {
-  "data": "1c45cbd4aed7083b4b82f34ee35e58033abcd4c76d6cbf09f7f0bbafd6c2001c",
-  "history": "4c0a6d1c9e95804e702e812b8e1d446927b86f47cd5d19a26cd83d0bca3948be"
+  "data": "b6a0537afc107131c34fd95ee402e6721aea0b64bcea7df28ffc50c7b0b1e57c",
+  "history": "40cbfd0e62efa685cd0cea3672ad898075f1da17c25fda3a363912a4cb70eef1"
  },
- "generated_at": "2026-12-12T06:06:59+00:00",
+ "generated_at": "2026-12-12T14:57:35+00:00",
  "history": "file",
  "version": 1
 }
