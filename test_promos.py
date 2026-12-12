@@ -455,3 +455,32 @@ class NotGearWeList(unittest.TestCase):
     def test_a_free_gift_threshold_is_not_the_code_minimum(self):
         found = promos.find("<div>Use code GEAR20 for 20% off ski boots. Free gift with orders $275+.</div>")
         self.assertEqual([(p["code"], p.get("minimum")) for p in found], [("GEAR20", None)])
+class ExtraPercentMail(unittest.TestCase):
+    """Owner, 2026-12-12: show "extra 20% off" sale mails too, with no code."""
+
+    DAY = datetime.date(2026, 12, 4)
+
+    def test_extra_sales_from_subjects(self):
+        cases = [
+            ("EXTRA 10% off select gear‼️", ["mtb"], "Extra 10% off select items, no code needed"),
+            ("Troy Lee's extra 20% ends tonight", ["mtb"], "Extra 20% off Troy Lee Designs, no code needed, until Dec 4"),
+            ("Extra 20% off helmets this weekend", ["bmx"], "Extra 20% off helmets, no code needed"),
+            ("Take an extra 15% off sale items", ["skate"], "Extra 15% off sale items, no code needed"),
+        ]
+        for subject, sport_ids, text in cases:
+            extra = promos.find_extra(subject, sport_ids, self.DAY, self.DAY)
+            self.assertIsNotNone(extra, subject)
+            self.assertEqual(promos.describe(extra), text)
+
+    def test_vague_or_markdown_subjects_are_left_out(self):
+        for subject in ("Extra 25% off", "Up to 50% off top brands", "GOREWEAR jackets from $99"):
+            self.assertIsNone(promos.find_extra(subject, ["mtb"], self.DAY, self.DAY), subject)
+
+    def test_newsletter_promos_lists_it(self):
+        import calendar
+        received = calendar.timegm(datetime.datetime(2026, 12, 4, 15, 0).timetuple())
+        mail = [{"store": "Competitive Cyclist", "received_at": received,
+                 "subject": "EXTRA 10% off select gear", "text": "Shop the sale. View this email in your browser."}]
+        found = promos.newsletter_promos(mail, today=self.DAY)
+        self.assertEqual([(p["store"], p["code"], p["percent"], p["source"]) for p in found],
+                         [("Competitive Cyclist", "", 10, "email")])
