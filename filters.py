@@ -443,10 +443,18 @@ def _minimum_markdown_reason(price_new, price_old):
 _USED = re.compile(r"\b(?:used|pre-?owned|second[- ]?hand|refurb(?:ished)?)\b", re.I)
 
 
+# Pre-orders and deposits aren't markdowns (owner, 2026-12-12: Powers BMX's
+# "Profile Racing x native cory collab Seats *pre order deposit*", a $50
+# deposit against a $300 seat, read as 83% off). Not buyable now, either.
+_PREORDER = re.compile(r"\bpre[\s-]?orders?\b|\bdeposits?\b", re.I)
+
+
 def filter_reason(name, part, url="", price_new=None, price_old=None, description="", product_type=""):
     """Return None if the listing should be kept, else a short reason."""
     if _USED.search(normalize_product_name(name)):
         return "catalog scope: used"
+    if _PREORDER.search(normalize_product_name(name)):
+        return "catalog scope: pre-order deposit"
     reason = _rule_reason(name, part, url, price_new, price_old, description, product_type)
     return reason or _minimum_markdown_reason(price_new, price_old)
 
