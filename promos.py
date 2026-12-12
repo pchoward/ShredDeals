@@ -739,6 +739,54 @@ _WELCOME_MAIL = re.compile(r"\bwelcome\b|\bthanks?\s+(?:you\s+)?for\s+(?:signing
                            r"\byou(?:'re|\s+are)\s+(?:in|subscribed|on\s+the\s+list)\b|\bconfirm\s+your\b", re.I)
 
 
+# "EXTRA 10% off select gear", "Troy Lee's extra 20% ends tonight" (owner,
+# 2026-12-12: show these too). An extra discount on top of sale prices, taken
+# off with no code. What it covers is named in our own words only: a
+# category (_TIER_WORDS), "select items", or a brand from the store's sports'
+# brand lists. Anything vaguer is left out.
+_EXTRA = re.compile(r"\bextra\s+(\d{1,2})\s?%(?:\s*off)?", re.I)
+
+
+def _brand_in(text, sport_ids):
+    import sports
+    from sports import brands
+    words = re.sub(r"(?i)'s\b|’s\b", "", str(text or "")).split()
+    for sport_id in sport_ids:
+        try:
+            aliases = sports.get(sport_id).aliases_file()
+        except Exception:
+            continue
+        for start in range(len(words)):
+            brand = brands.from_title(" ".join(words[start:]), aliases)
+            if brand:
+                return brand
+    return ""
+
+
+def find_extra(subject, sport_ids, received, today=None):
+    """An "extra N% off" sale from a store mail's subject, or None."""
+    today = today or datetime.date.today()
+    match = _EXTRA.search(subject or "")
+    if not match:
+        return None
+    percent = int(match.group(1))
+    if not 5 <= percent <= 80:
+        return None
+    after = re.split(r"[.!?|]|\bends?\b|\bthrough\b|\buntil\b|\bwith\b", subject[match.end():], maxsplit=1, flags=re.I)[0]
+    label = _tier_label(after)
+    if not label:
+        label = _brand_in(after, sport_ids) or _brand_in(subject[:match.start()], sport_ids)
+    if not label and re.search(r"\bselect\b", after, re.I):
+        label = "select items"
+    if not label and re.search(r"\bsale\b", after, re.I):
+        label = "sale items"
+    if not label:
+        return None
+    ends = _end_date(subject, received) or (received.isoformat() if _ENDS_TODAY.search(subject) else "")
+    return {"code": "", "auto": True, "ends": ends, "percent": percent,
+            "tiers": [{"percent": percent, "on": label, "extra": True}]}
+
+
 def newsletter_promos(mail, today=None):
     """Current promos from stored store mail, newest mail first per code."""
     today = today or datetime.date.today()
@@ -758,7 +806,12 @@ def newsletter_promos(mail, today=None):
         home, sport_ids = NEWSLETTER_STORES[store]
         text = html_lib.escape(f"{entry.get('subject') or ''}\n{entry.get('text') or ''}", quote=False)
         found = find(text, received, sentences=True)
-        _log_mail(received, store, subject, ", ".join(promo["code"] for promo in found) or "no code")
+        if not any(not promo["code"] for promo in found):
+            extra = find_extra(str(entry.get("subject") or ""), sport_ids, received, today)
+            if extra:
+                found.append(extra)
+        _log_mail(received, store, subject, ", ".join(promo["code"] or describe(promo, code=False) for promo in found)
+                  or "no code")
         for promo in found:
             ends = promo.get("ends") or ""
             if ends and ends < today.isoformat():
@@ -865,7 +918,9 @@ def describe(promo, code=True):
     sitewide", "$25 off, orders $100+" when the page says so. A sale with no
     code: "25% off shoes & clothing, 15% off decks, no code needed, until Dec 2"."""
     if promo.get("auto") and promo.get("tiers"):
-        text = ", ".join(f"{tier['percent']}% off {tier.get('on') or ''}".strip() for tier in promo["tiers"])
+        text = ", ".join(f"{'extra ' if tier.get('extra') else ''}{tier['percent']}% off {tier.get('on') or ''}".strip()
+                         for tier in promo["tiers"])
+        text = text[:1].upper() + text[1:]
         if code:
             text += ", no code needed"
         if promo.get("ends"):
