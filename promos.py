@@ -256,6 +256,29 @@ def _tier_label(segment):
     return " & ".join(labels)
 
 
+# Who a codeless sale is for: words just before it that make it a sign-up,
+# member or first-order offer ("Sign up and get 20% off sitewide"). Free
+# shipping and gift cards are other offers that often sit next to a sale
+# banner, or in the menu right before it (Skate Warehouse, 2026-12-12: "Gift
+# Cards Wish Lists Mailing List 20% Off Sitewide Sale! Discount applied in
+# cart", then "20% Off Sidewide *exclusions apply Free Shipping Over $60"),
+# so they only count when they follow the percent ("20% off gift cards").
+_AUTO_FOR_WHOM = re.compile(
+    r"first\s+(?:order|purchase|time)|sign\s*-?\s*up|subscribe|newsletter|e-?mail|\bsms\b|\btexts?\b|"
+    r"\bapp\b|members?\b|student|military|teacher|nurse|first\s+responder|birthday|refer|loyalty|rewards?", re.I)
+_AUTO_ON_WHAT = re.compile(r"^\W*(?:on\s+)?(?:gift\s*cards?|shipping)\b", re.I)
+
+
+def _auto_not_a_sale(text, marker):
+    before = text[max(0, marker.start() - 60):marker.start()]
+    after = text[marker.end():marker.end() + 40]
+    if _AUTO_FOR_WHOM.search(before + marker.group(0) + after[:20]):
+        return True
+    # "20% off gift cards": the percent's own object.
+    percent = re.search(r"%\s*off\s*$", text[max(0, marker.start() - 20):marker.start()], re.I)
+    return bool(percent and _AUTO_ON_WHAT.search(text[marker.start():marker.end() + 30]))
+
+
 def find_automatic(text, code_spots=(), today=None):
     """A sale applied without a code: {"code": "", "auto": True, "tiers":
     [{"percent", "on"}], "ends"} or None. ``code_spots``: where codes sit in
@@ -265,7 +288,7 @@ def find_automatic(text, code_spots=(), today=None):
         start, end = max(0, marker.start() - 260), min(len(text), marker.end() + 120)
         if any(start - 60 <= spot <= end + 60 for spot in code_spots):
             continue
-        if _NOT_A_SALE.search(text[max(0, marker.start() - 90):marker.end() + 60]):
+        if _auto_not_a_sale(text, marker):
             continue
         window = text[start:end]
         here = marker.start() - start
