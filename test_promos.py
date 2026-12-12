@@ -414,3 +414,25 @@ class SitewideBannerTests(unittest.TestCase):
         self.assertEqual(promos.find("Up to 50% off sitewide", today=day), [])
         found = promos.find("Use code SAVE20 for 20% off sitewide", today=day)
         self.assertEqual(found[0]["code"], "SAVE20")
+
+
+class SitewideBannerNextToOtherOffers(unittest.TestCase):
+    """Skate Warehouse, 2026-12-12: its 20% sitewide sale sat next to "Free
+    Shipping Over $60" and after the menu's "Gift Cards ... Mailing List",
+    and was dropped as a shipping or gift-card offer."""
+
+    PAGE = ("<nav>Gift Cards Wish Lists Mailing List</nav>"
+            "<div>20% Off Sitewide Sale! Discount applied in cart. Some exclusions apply. Limited time offer.</div>"
+            "<div>20% Off Sidewide *exclusions apply</div><div>Free Shipping Over $60</div>"
+            "<div>Up to 60% Off</div>")
+
+    def test_the_sale_is_found(self):
+        found = promos.find(self.PAGE, today=datetime.date(2026, 12, 12))
+        self.assertEqual(found, [{"code": "", "auto": True, "ends": "", "percent": 20,
+                                  "tiers": [{"percent": 20, "on": "sitewide"}]}])
+
+    def test_offers_for_some_people_are_still_not_sales(self):
+        for text in ("Sign up for our newsletter and get 20% off sitewide!",
+                     "Members get 20% off sitewide, applied in cart.",
+                     "Download our app: 20% off sitewide, applied at checkout."):
+            self.assertEqual(promos.find(text, today=datetime.date(2026, 12, 12)), [], text)
