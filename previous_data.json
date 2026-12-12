@@ -4393,7 +4393,8 @@
       "part": "Sneakers",
       "store": "Zumiez",
       "image": "https://scene7.zumiez.com/is/image/zumiez/398160-US",
-      "length": 34.96
+      "length": 34.96,
+      "stock": "in_stock"
     },
     {
       "name": "Vans Skate Curren Caples Dark Brown Skate Shoes",
@@ -4440,8 +4441,7 @@
       "part": "Sneakers",
       "store": "Zumiez",
       "image": "https://scene7.zumiez.com/is/image/zumiez/339910-US",
-      "length": 44.96,
-      "stock": "in_stock"
+      "length": 44.96
     },
     {
       "name": "Vans Skate Rowley Red Skate Shoes",
@@ -15110,17 +15110,6 @@
   ],
   "Tactics_Protection": [
     {
-      "name": "ProTec JR Classic Fit Certified Skate Helmet - gloss white",
-      "url": "https://www.tactics.com/protec/jr-classic-fit-certified-skate-helmet/gloss-white",
-      "price_new": "54.95",
-      "price_old": "67.84",
-      "availability": "Check store",
-      "part": "Protection",
-      "store": "Tactics",
-      "image": "https://www.tactics.com/a/gus1/1a/protec-jr-classic-fit-certified-skate-helmet-gloss-white.jpg",
-      "length": 54.95
-    },
-    {
       "name": "Triple Eight Deep Cover Skate Helmet - navy matte",
       "url": "https://www.tactics.com/triple-8/deep-cover-skate-helmet/navy-matte",
       "price_new": "80.95",
@@ -15154,6 +15143,17 @@
       "length": 80.95
     },
     {
+      "name": "ProTec Street Knee & Elbow Open Back Skate Pad Set - black",
+      "url": "https://www.tactics.com/protec/street-knee-elbow-open-back-skate-pad-set/black",
+      "price_new": "51.95",
+      "price_old": "64.94",
+      "availability": "Check store",
+      "part": "Protection",
+      "store": "Tactics",
+      "image": "https://www.tactics.com/a/fgta/1a/protec-street-knee-elbow-open-back-skate-pad-set-black.jpg",
+      "length": 51.95
+    },
+    {
       "name": "Triple Eight THE Certified Sweatsaver Skate Helmet - carbon matte",
       "url": "https://www.tactics.com/triple-8/the-certified-sweatsaver-skate-helmet/carbon-matte",
       "price_new": "59.95",
@@ -15165,15 +15165,15 @@
       "length": 59.95
     },
     {
-      "name": "ProTec Street Knee & Elbow Open Back Skate Pad Set - black",
-      "url": "https://www.tactics.com/protec/street-knee-elbow-open-back-skate-pad-set/black",
-      "price_new": "51.95",
-      "price_old": "64.94",
+      "name": "ProTec JR Classic Fit Certified Skate Helmet - gloss white",
+      "url": "https://www.tactics.com/protec/jr-classic-fit-certified-skate-helmet/gloss-white",
+      "price_new": "54.95",
+      "price_old": "67.84",
       "availability": "Check store",
       "part": "Protection",
       "store": "Tactics",
-      "image": "https://www.tactics.com/a/fgta/1a/protec-street-knee-elbow-open-back-skate-pad-set-black.jpg",
-      "length": 51.95
+      "image": "https://www.tactics.com/a/gus1/1a/protec-jr-classic-fit-certified-skate-helmet-gloss-white.jpg",
+      "length": 54.95
     }
   ],
   "TGM_Decks": [
