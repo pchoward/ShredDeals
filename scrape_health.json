@@ -38493,14 +38493,14 @@
           }
         },
         "SkateWarehouse_Decks": {
-          "count": 54,
+          "count": 53,
           "failed": false,
           "diagnostics": {
             "expected_count": 45.5,
             "baseline_samples": 14,
             "median_absolute_deviation": 1.5,
-            "actual_count": 54,
-            "percentage_change": 18.7,
+            "actual_count": 53,
+            "percentage_change": 16.5,
             "reason": "normal_variation"
           }
         },
@@ -39022,14 +39022,14 @@
           }
         },
         "Zumiez_Decks": {
-          "count": 199,
+          "count": 243,
           "failed": false,
           "diagnostics": {
             "expected_count": 255.5,
             "baseline_samples": 14,
             "median_absolute_deviation": 7.5,
-            "actual_count": 199,
-            "percentage_change": -22.1,
+            "actual_count": 243,
+            "percentage_change": -4.9,
             "reason": "normal_variation"
           }
         },
@@ -39203,7 +39203,7 @@
           }
         }
       },
-      "scanned_at": "2026-12-12T00:27:04+00:00",
+      "scanned_at": "2026-12-12T01:03:27+00:00",
       "feeds": {
         "evo": 4240
       }
@@ -39212,7 +39212,7 @@
   "baseline": {
     "SkateWarehouse_Decks": {
       "date": "2026-12-12",
-      "count": 54
+      "count": 53
     },
     "SkateWarehouse_Wheels": {
       "date": "2026-12-12",
@@ -39384,7 +39384,7 @@
     },
     "Zumiez_Decks": {
       "date": "2026-12-12",
-      "count": 199
+      "count": 243
     },
     "Exodus_Bearings": {
       "date": "2026-11-27",
@@ -42843,7 +42843,7 @@
       },
       {
         "date": "2026-12-12",
-        "count": 54
+        "count": 53
       }
     ],
     "SkateWarehouse_Packs": [
@@ -45343,7 +45343,7 @@
       },
       {
         "date": "2026-12-12",
-        "count": 199
+        "count": 243
       }
     ],
     "Zumiez_Packs": [
