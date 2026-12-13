@@ -1,10 +1,19 @@
 {
-  "checked_at": "2026-12-12T23:33:17+00:00",
+  "checked_at": "2026-12-13T06:35:20+00:00",
   "counts": {
     "action": 0,
-    "watch": 0
+    "watch": 1
   },
-  "date": "2026-12-12",
-  "findings": [],
-  "last_scrape": "2026-12-12T23:03:46+00:00"
+  "date": "2026-12-13",
+  "findings": [
+    {
+      "key": "CCS_Decks",
+      "kind": "held",
+      "level": "watch",
+      "reason": "partial_catalog_drop",
+      "runs": 1,
+      "store": "CCS"
+    }
+  ],
+  "last_scrape": "2026-12-13T06:06:19+00:00"
 }

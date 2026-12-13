@@ -1,1200 +1,6 @@
 {
   "runs": [
     {
-      "date": "2026-11-13",
-      "results": {
-        "187 Killer Pads_Protection": {
-          "count": 8,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 9.5,
-            "baseline_samples": 10,
-            "median_absolute_deviation": 0.5,
-            "actual_count": 8,
-            "percentage_change": -15.8,
-            "reason": "normal_variation"
-          }
-        },
-        "CCS_Accessories": {
-          "count": 39,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 39.0,
-            "baseline_samples": 14,
-            "median_absolute_deviation": 0.0,
-            "actual_count": 39,
-            "percentage_change": 0.0,
-            "reason": "normal_variation"
-          }
-        },
-        "CCS_Bearings": {
-          "count": 1,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 1.0,
-            "baseline_samples": 14,
-            "median_absolute_deviation": 0.0,
-            "actual_count": 1,
-            "percentage_change": 0.0,
-            "reason": "normal_variation"
-          }
-        },
-        "CCS_Completes": {
-          "count": 275,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 283,
-            "baseline_samples": 9,
-            "median_absolute_deviation": 3,
-            "actual_count": 275,
-            "percentage_change": -2.8,
-            "reason": "normal_variation"
-          }
-        },
-        "CCS_Decks": {
-          "count": 32,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 36.0,
-            "baseline_samples": 14,
-            "median_absolute_deviation": 0.0,
-            "actual_count": 32,
-            "percentage_change": -11.1,
-            "reason": "normal_variation"
-          }
-        },
-        "CCS_Protection": {
-          "count": 13,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 14.0,
-            "baseline_samples": 14,
-            "median_absolute_deviation": 0.0,
-            "actual_count": 13,
-            "percentage_change": -7.1,
-            "reason": "normal_variation"
-          }
-        },
-        "CCS_Sneakers": {
-          "count": 45,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 46.0,
-            "baseline_samples": 14,
-            "median_absolute_deviation": 1.0,
-            "actual_count": 45,
-            "percentage_change": -2.2,
-            "reason": "normal_variation"
-          }
-        },
-        "CCS_Trucks": {
-          "count": 5,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 5.0,
-            "baseline_samples": 14,
-            "median_absolute_deviation": 0.0,
-            "actual_count": 5,
-            "percentage_change": 0.0,
-            "reason": "normal_variation"
-          }
-        },
-        "CCS_Wheels": {
-          "count": 7,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 6.0,
-            "baseline_samples": 14,
-            "median_absolute_deviation": 0.0,
-            "actual_count": 7,
-            "percentage_change": 16.7,
-            "reason": "normal_variation"
-          }
-        },
-        "Deathgear_Accessories": {
-          "count": 0,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 0.0,
-            "baseline_samples": 14,
-            "median_absolute_deviation": 0.0,
-            "actual_count": 0,
-            "percentage_change": null,
-            "reason": "normal_variation"
-          }
-        },
-        "Deathgear_Bearings": {
-          "count": 0,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 0.0,
-            "baseline_samples": 14,
-            "median_absolute_deviation": 0.0,
-            "actual_count": 0,
-            "percentage_change": null,
-            "reason": "normal_variation"
-          }
-        },
-        "Deathgear_Completes": {
-          "count": 0,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 0.0,
-            "baseline_samples": 14,
-            "median_absolute_deviation": 0.0,
-            "actual_count": 0,
-            "percentage_change": null,
-            "reason": "normal_variation"
-          }
-        },
-        "Deathgear_Decks": {
-          "count": 46,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 40.0,
-            "baseline_samples": 14,
-            "median_absolute_deviation": 0.0,
-            "actual_count": 46,
-            "percentage_change": 15.0,
-            "reason": "normal_variation"
-          }
-        },
-        "Deathgear_Protection": {
-          "count": 0,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 0.0,
-            "baseline_samples": 14,
-            "median_absolute_deviation": 0.0,
-            "actual_count": 0,
-            "percentage_change": null,
-            "reason": "normal_variation"
-          }
-        },
-        "Deathgear_Trucks": {
-          "count": 0,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 0.0,
-            "baseline_samples": 14,
-            "median_absolute_deviation": 0.0,
-            "actual_count": 0,
-            "percentage_change": null,
-            "reason": "normal_variation"
-          }
-        },
-        "Deathgear_Wheels": {
-          "count": 0,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 0.0,
-            "baseline_samples": 14,
-            "median_absolute_deviation": 0.0,
-            "actual_count": 0,
-            "percentage_change": null,
-            "reason": "normal_variation"
-          }
-        },
-        "Demon_Protection": {
-          "count": 15,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 15,
-            "baseline_samples": 9,
-            "median_absolute_deviation": 0,
-            "actual_count": 15,
-            "percentage_change": 0.0,
-            "reason": "normal_variation"
-          }
-        },
-        "Exodus_Accessories": {
-          "count": 6,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 6.0,
-            "baseline_samples": 14,
-            "median_absolute_deviation": 0.0,
-            "actual_count": 6,
-            "percentage_change": 0.0,
-            "reason": "normal_variation"
-          }
-        },
-        "Exodus_Bearings": {
-          "count": 1,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 0.0,
-            "baseline_samples": 14,
-            "median_absolute_deviation": 0.0,
-            "actual_count": 1,
-            "percentage_change": null,
-            "reason": "normal_variation"
-          }
-        },
-        "Exodus_Completes": {
-          "count": 0,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 0.0,
-            "baseline_samples": 14,
-            "median_absolute_deviation": 0.0,
-            "actual_count": 0,
-            "percentage_change": null,
-            "reason": "normal_variation"
-          }
-        },
-        "Exodus_Decks": {
-          "count": 19,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 19.0,
-            "baseline_samples": 14,
-            "median_absolute_deviation": 0.0,
-            "actual_count": 19,
-            "percentage_change": 0.0,
-            "reason": "normal_variation"
-          }
-        },
-        "Exodus_Packs": {
-          "count": 2,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 2,
-            "baseline_samples": 1,
-            "median_absolute_deviation": 0,
-            "actual_count": 2,
-            "percentage_change": 0.0,
-            "reason": "insufficient_history"
-          }
-        },
-        "Exodus_Protection": {
-          "count": 2,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 2.0,
-            "baseline_samples": 14,
-            "median_absolute_deviation": 0.0,
-            "actual_count": 2,
-            "percentage_change": 0.0,
-            "reason": "normal_variation"
-          }
-        },
-        "Exodus_Sneakers": {
-          "count": 35,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 35.0,
-            "baseline_samples": 14,
-            "median_absolute_deviation": 0.0,
-            "actual_count": 35,
-            "percentage_change": 0.0,
-            "reason": "normal_variation"
-          }
-        },
-        "Exodus_Trucks": {
-          "count": 10,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 7.0,
-            "baseline_samples": 14,
-            "median_absolute_deviation": 0.0,
-            "actual_count": 10,
-            "percentage_change": 42.9,
-            "reason": "normal_variation"
-          }
-        },
-        "Exodus_Wheels": {
-          "count": 8,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 8.0,
-            "baseline_samples": 14,
-            "median_absolute_deviation": 0.0,
-            "actual_count": 8,
-            "percentage_change": 0.0,
-            "reason": "normal_variation"
-          }
-        },
-        "G-Form_Protection": {
-          "count": 0,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 0.0,
-            "baseline_samples": 10,
-            "median_absolute_deviation": 0.0,
-            "actual_count": 0,
-            "percentage_change": null,
-            "reason": "normal_variation"
-          }
-        },
-        "Kinetic_Accessories": {
-          "count": 0,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 0.0,
-            "baseline_samples": 14,
-            "median_absolute_deviation": 0.0,
-            "actual_count": 0,
-            "percentage_change": null,
-            "reason": "normal_variation"
-          }
-        },
-        "Kinetic_Bearings": {
-          "count": 0,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 0.0,
-            "baseline_samples": 14,
-            "median_absolute_deviation": 0.0,
-            "actual_count": 0,
-            "percentage_change": null,
-            "reason": "normal_variation"
-          }
-        },
-        "Kinetic_Completes": {
-          "count": 0,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 0.0,
-            "baseline_samples": 14,
-            "median_absolute_deviation": 0.0,
-            "actual_count": 0,
-            "percentage_change": null,
-            "reason": "normal_variation"
-          }
-        },
-        "Kinetic_Decks": {
-          "count": 0,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 0.0,
-            "baseline_samples": 14,
-            "median_absolute_deviation": 0.0,
-            "actual_count": 0,
-            "percentage_change": null,
-            "reason": "normal_variation"
-          }
-        },
-        "Kinetic_Packs": {
-          "count": 0,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 0,
-            "baseline_samples": 1,
-            "median_absolute_deviation": 0,
-            "actual_count": 0,
-            "percentage_change": null,
-            "reason": "insufficient_history"
-          }
-        },
-        "Kinetic_Protection": {
-          "count": 0,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 0.0,
-            "baseline_samples": 14,
-            "median_absolute_deviation": 0.0,
-            "actual_count": 0,
-            "percentage_change": null,
-            "reason": "normal_variation"
-          }
-        },
-        "Kinetic_Sneakers": {
-          "count": 13,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 11.0,
-            "baseline_samples": 14,
-            "median_absolute_deviation": 0.5,
-            "actual_count": 13,
-            "percentage_change": 18.2,
-            "reason": "normal_variation"
-          }
-        },
-        "Kinetic_Trucks": {
-          "count": 0,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 0.0,
-            "baseline_samples": 14,
-            "median_absolute_deviation": 0.0,
-            "actual_count": 0,
-            "percentage_change": null,
-            "reason": "normal_variation"
-          }
-        },
-        "Kinetic_Wheels": {
-          "count": 0,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 0.0,
-            "baseline_samples": 14,
-            "median_absolute_deviation": 0.0,
-            "actual_count": 0,
-            "percentage_change": null,
-            "reason": "normal_variation"
-          }
-        },
-        "SPoT_Accessories": {
-          "count": 0,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 0.0,
-            "baseline_samples": 14,
-            "median_absolute_deviation": 0.0,
-            "actual_count": 0,
-            "percentage_change": null,
-            "reason": "normal_variation"
-          }
-        },
-        "SPoT_Bearings": {
-          "count": 0,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 0.0,
-            "baseline_samples": 14,
-            "median_absolute_deviation": 0.0,
-            "actual_count": 0,
-            "percentage_change": null,
-            "reason": "normal_variation"
-          }
-        },
-        "SPoT_Completes": {
-          "count": 0,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 0.0,
-            "baseline_samples": 14,
-            "median_absolute_deviation": 0.0,
-            "actual_count": 0,
-            "percentage_change": null,
-            "reason": "normal_variation"
-          }
-        },
-        "SPoT_Decks": {
-          "count": 6,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 5.0,
-            "baseline_samples": 14,
-            "median_absolute_deviation": 0.0,
-            "actual_count": 6,
-            "percentage_change": 20.0,
-            "reason": "normal_variation"
-          }
-        },
-        "SPoT_Packs": {
-          "count": 1,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 1,
-            "baseline_samples": 1,
-            "median_absolute_deviation": 0,
-            "actual_count": 1,
-            "percentage_change": 0.0,
-            "reason": "insufficient_history"
-          }
-        },
-        "SPoT_Protection": {
-          "count": 0,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 0.0,
-            "baseline_samples": 14,
-            "median_absolute_deviation": 0.0,
-            "actual_count": 0,
-            "percentage_change": null,
-            "reason": "normal_variation"
-          }
-        },
-        "SPoT_Sneakers": {
-          "count": 8,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 8.0,
-            "baseline_samples": 14,
-            "median_absolute_deviation": 0.0,
-            "actual_count": 8,
-            "percentage_change": 0.0,
-            "reason": "normal_variation"
-          }
-        },
-        "SPoT_Trucks": {
-          "count": 0,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 0.0,
-            "baseline_samples": 14,
-            "median_absolute_deviation": 0.0,
-            "actual_count": 0,
-            "percentage_change": null,
-            "reason": "normal_variation"
-          }
-        },
-        "SPoT_Wheels": {
-          "count": 0,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 0.0,
-            "baseline_samples": 14,
-            "median_absolute_deviation": 0.0,
-            "actual_count": 0,
-            "percentage_change": null,
-            "reason": "normal_variation"
-          }
-        },
-        "SkatePro_Protection": {
-          "count": 2,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 2.0,
-            "baseline_samples": 10,
-            "median_absolute_deviation": 0.0,
-            "actual_count": 2,
-            "percentage_change": 0.0,
-            "reason": "normal_variation"
-          }
-        },
-        "SkateWarehouse_Accessories": {
-          "count": 7,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 6.0,
-            "baseline_samples": 14,
-            "median_absolute_deviation": 0.0,
-            "actual_count": 7,
-            "percentage_change": 16.7,
-            "reason": "normal_variation"
-          }
-        },
-        "SkateWarehouse_Bearings": {
-          "count": 5,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 3.0,
-            "baseline_samples": 14,
-            "median_absolute_deviation": 0.5,
-            "actual_count": 5,
-            "percentage_change": 66.7,
-            "reason": "normal_variation"
-          }
-        },
-        "SkateWarehouse_Completes": {
-          "count": 33,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 33.0,
-            "baseline_samples": 2,
-            "median_absolute_deviation": 0.0,
-            "actual_count": 33,
-            "percentage_change": 0.0,
-            "reason": "insufficient_history"
-          }
-        },
-        "SkateWarehouse_Decks": {
-          "count": 74,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 73.5,
-            "baseline_samples": 14,
-            "median_absolute_deviation": 1.5,
-            "actual_count": 74,
-            "percentage_change": 0.7,
-            "reason": "normal_variation"
-          }
-        },
-        "SkateWarehouse_Packs": {
-          "count": 2,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 2,
-            "baseline_samples": 1,
-            "median_absolute_deviation": 0,
-            "actual_count": 2,
-            "percentage_change": 0.0,
-            "reason": "insufficient_history"
-          }
-        },
-        "SkateWarehouse_Protection": {
-          "count": 5,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 5.0,
-            "baseline_samples": 14,
-            "median_absolute_deviation": 0.0,
-            "actual_count": 5,
-            "percentage_change": 0.0,
-            "reason": "normal_variation"
-          }
-        },
-        "SkateWarehouse_Sneakers": {
-          "count": 0,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 0.0,
-            "baseline_samples": 14,
-            "median_absolute_deviation": 0.0,
-            "actual_count": 0,
-            "percentage_change": null,
-            "reason": "normal_variation"
-          }
-        },
-        "SkateWarehouse_Trucks": {
-          "count": 18,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 6.0,
-            "baseline_samples": 14,
-            "median_absolute_deviation": 0.0,
-            "actual_count": 18,
-            "percentage_change": 200.0,
-            "reason": "normal_variation"
-          }
-        },
-        "SkateWarehouse_Wheels": {
-          "count": 24,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 4.0,
-            "baseline_samples": 14,
-            "median_absolute_deviation": 0.0,
-            "actual_count": 24,
-            "percentage_change": 500.0,
-            "reason": "normal_variation"
-          }
-        },
-        "SoCal_Accessories": {
-          "count": 0,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 0.0,
-            "baseline_samples": 14,
-            "median_absolute_deviation": 0.0,
-            "actual_count": 0,
-            "percentage_change": null,
-            "reason": "normal_variation"
-          }
-        },
-        "SoCal_Bearings": {
-          "count": 0,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 0.0,
-            "baseline_samples": 14,
-            "median_absolute_deviation": 0.0,
-            "actual_count": 0,
-            "percentage_change": null,
-            "reason": "normal_variation"
-          }
-        },
-        "SoCal_Completes": {
-          "count": 0,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 0.0,
-            "baseline_samples": 14,
-            "median_absolute_deviation": 0.0,
-            "actual_count": 0,
-            "percentage_change": null,
-            "reason": "normal_variation"
-          }
-        },
-        "SoCal_Decks": {
-          "count": 1,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 1.0,
-            "baseline_samples": 14,
-            "median_absolute_deviation": 0.0,
-            "actual_count": 1,
-            "percentage_change": 0.0,
-            "reason": "normal_variation"
-          }
-        },
-        "SoCal_Protection": {
-          "count": 14,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 14.0,
-            "baseline_samples": 14,
-            "median_absolute_deviation": 0.0,
-            "actual_count": 14,
-            "percentage_change": 0.0,
-            "reason": "normal_variation"
-          }
-        },
-        "SoCal_Trucks": {
-          "count": 0,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 0.0,
-            "baseline_samples": 14,
-            "median_absolute_deviation": 0.0,
-            "actual_count": 0,
-            "percentage_change": null,
-            "reason": "normal_variation"
-          }
-        },
-        "SoCal_Wheels": {
-          "count": 0,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 0.0,
-            "baseline_samples": 14,
-            "median_absolute_deviation": 0.0,
-            "actual_count": 0,
-            "percentage_change": null,
-            "reason": "normal_variation"
-          }
-        },
-        "Sourceboards_Accessories": {
-          "count": 0,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 0,
-            "baseline_samples": 1,
-            "median_absolute_deviation": 0,
-            "actual_count": 0,
-            "percentage_change": null,
-            "reason": "insufficient_history"
-          }
-        },
-        "Sourceboards_Bearings": {
-          "count": 0,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 0,
-            "baseline_samples": 1,
-            "median_absolute_deviation": 0,
-            "actual_count": 0,
-            "percentage_change": null,
-            "reason": "insufficient_history"
-          }
-        },
-        "Sourceboards_Completes": {
-          "count": 0,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 0,
-            "baseline_samples": 1,
-            "median_absolute_deviation": 0,
-            "actual_count": 0,
-            "percentage_change": null,
-            "reason": "insufficient_history"
-          }
-        },
-        "Sourceboards_Decks": {
-          "count": 40,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 40,
-            "baseline_samples": 1,
-            "median_absolute_deviation": 0,
-            "actual_count": 40,
-            "percentage_change": 0.0,
-            "reason": "insufficient_history"
-          }
-        },
-        "Sourceboards_Packs": {
-          "count": 0,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 0,
-            "baseline_samples": 1,
-            "median_absolute_deviation": 0,
-            "actual_count": 0,
-            "percentage_change": null,
-            "reason": "insufficient_history"
-          }
-        },
-        "Sourceboards_Protection": {
-          "count": 0,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 0,
-            "baseline_samples": 1,
-            "median_absolute_deviation": 0,
-            "actual_count": 0,
-            "percentage_change": null,
-            "reason": "insufficient_history"
-          }
-        },
-        "Sourceboards_Sneakers": {
-          "count": 0,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 0,
-            "baseline_samples": 1,
-            "median_absolute_deviation": 0,
-            "actual_count": 0,
-            "percentage_change": null,
-            "reason": "insufficient_history"
-          }
-        },
-        "Sourceboards_Trucks": {
-          "count": 0,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 0,
-            "baseline_samples": 1,
-            "median_absolute_deviation": 0,
-            "actual_count": 0,
-            "percentage_change": null,
-            "reason": "insufficient_history"
-          }
-        },
-        "Sourceboards_Wheels": {
-          "count": 0,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 0,
-            "baseline_samples": 1,
-            "median_absolute_deviation": 0,
-            "actual_count": 0,
-            "percentage_change": null,
-            "reason": "insufficient_history"
-          }
-        },
-        "TGM_Accessories": {
-          "count": 13,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 14.0,
-            "baseline_samples": 14,
-            "median_absolute_deviation": 0.0,
-            "actual_count": 13,
-            "percentage_change": -7.1,
-            "reason": "normal_variation"
-          }
-        },
-        "TGM_Bearings": {
-          "count": 6,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 7.0,
-            "baseline_samples": 14,
-            "median_absolute_deviation": 1.0,
-            "actual_count": 6,
-            "percentage_change": -14.3,
-            "reason": "normal_variation"
-          }
-        },
-        "TGM_Completes": {
-          "count": 75,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 61.5,
-            "baseline_samples": 14,
-            "median_absolute_deviation": 3.0,
-            "actual_count": 75,
-            "percentage_change": 22.0,
-            "reason": "normal_variation"
-          }
-        },
-        "TGM_Decks": {
-          "count": 145,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 133.0,
-            "baseline_samples": 14,
-            "median_absolute_deviation": 3.0,
-            "actual_count": 145,
-            "percentage_change": 9.0,
-            "reason": "normal_variation"
-          }
-        },
-        "TGM_Packs": {
-          "count": 3,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 3,
-            "baseline_samples": 1,
-            "median_absolute_deviation": 0,
-            "actual_count": 3,
-            "percentage_change": 0.0,
-            "reason": "insufficient_history"
-          }
-        },
-        "TGM_Protection": {
-          "count": 9,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 9.0,
-            "baseline_samples": 14,
-            "median_absolute_deviation": 0.0,
-            "actual_count": 9,
-            "percentage_change": 0.0,
-            "reason": "normal_variation"
-          }
-        },
-        "TGM_Sneakers": {
-          "count": 0,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 0.0,
-            "baseline_samples": 14,
-            "median_absolute_deviation": 0.0,
-            "actual_count": 0,
-            "percentage_change": null,
-            "reason": "normal_variation"
-          }
-        },
-        "TGM_Trucks": {
-          "count": 19,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 14.0,
-            "baseline_samples": 14,
-            "median_absolute_deviation": 0.5,
-            "actual_count": 19,
-            "percentage_change": 35.7,
-            "reason": "normal_variation"
-          }
-        },
-        "TGM_Wheels": {
-          "count": 32,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 8.0,
-            "baseline_samples": 14,
-            "median_absolute_deviation": 1.0,
-            "actual_count": 32,
-            "percentage_change": 300.0,
-            "reason": "normal_variation"
-          }
-        },
-        "Tactics_Accessories": {
-          "count": 0,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 0.0,
-            "baseline_samples": 14,
-            "median_absolute_deviation": 0.0,
-            "actual_count": 0,
-            "percentage_change": null,
-            "reason": "normal_variation"
-          }
-        },
-        "Tactics_Bearings": {
-          "count": 8,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 8.0,
-            "baseline_samples": 14,
-            "median_absolute_deviation": 0.0,
-            "actual_count": 8,
-            "percentage_change": 0.0,
-            "reason": "normal_variation"
-          }
-        },
-        "Tactics_Completes": {
-          "count": 31,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 31,
-            "baseline_samples": 9,
-            "median_absolute_deviation": 0,
-            "actual_count": 31,
-            "percentage_change": 0.0,
-            "reason": "normal_variation"
-          }
-        },
-        "Tactics_Decks": {
-          "count": 39,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 46.0,
-            "baseline_samples": 14,
-            "median_absolute_deviation": 2.0,
-            "actual_count": 39,
-            "percentage_change": -15.2,
-            "reason": "normal_variation"
-          }
-        },
-        "Tactics_Packs": {
-          "count": 27,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 28,
-            "baseline_samples": 1,
-            "median_absolute_deviation": 0,
-            "actual_count": 27,
-            "percentage_change": -3.6,
-            "reason": "insufficient_history"
-          }
-        },
-        "Tactics_Protection": {
-          "count": 4,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 4.0,
-            "baseline_samples": 14,
-            "median_absolute_deviation": 0.0,
-            "actual_count": 4,
-            "percentage_change": 0.0,
-            "reason": "normal_variation"
-          }
-        },
-        "Tactics_Sneakers": {
-          "count": 4,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 4.0,
-            "baseline_samples": 14,
-            "median_absolute_deviation": 0.0,
-            "actual_count": 4,
-            "percentage_change": 0.0,
-            "reason": "normal_variation"
-          }
-        },
-        "Tactics_Trucks": {
-          "count": 11,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 8.0,
-            "baseline_samples": 14,
-            "median_absolute_deviation": 0.5,
-            "actual_count": 11,
-            "percentage_change": 37.5,
-            "reason": "normal_variation"
-          }
-        },
-        "Tactics_Wheels": {
-          "count": 2,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 2.0,
-            "baseline_samples": 14,
-            "median_absolute_deviation": 0.0,
-            "actual_count": 2,
-            "percentage_change": 0.0,
-            "reason": "normal_variation"
-          }
-        },
-        "Triple 8_Protection": {
-          "count": 10,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 8.5,
-            "baseline_samples": 10,
-            "median_absolute_deviation": 0.5,
-            "actual_count": 10,
-            "percentage_change": 17.6,
-            "reason": "normal_variation"
-          }
-        },
-        "Zeitbike_Protection": {
-          "count": 0,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 0.0,
-            "baseline_samples": 6,
-            "median_absolute_deviation": 0.0,
-            "actual_count": 0,
-            "percentage_change": null,
-            "reason": "normal_variation"
-          }
-        },
-        "Zumiez_Accessories": {
-          "count": 10,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 11.5,
-            "baseline_samples": 14,
-            "median_absolute_deviation": 1.5,
-            "actual_count": 10,
-            "percentage_change": -13.0,
-            "reason": "normal_variation"
-          }
-        },
-        "Zumiez_Bearings": {
-          "count": 0,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 0.0,
-            "baseline_samples": 14,
-            "median_absolute_deviation": 0.0,
-            "actual_count": 0,
-            "percentage_change": null,
-            "reason": "normal_variation"
-          }
-        },
-        "Zumiez_Decks": {
-          "count": 266,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 274.5,
-            "baseline_samples": 14,
-            "median_absolute_deviation": 4.0,
-            "actual_count": 266,
-            "percentage_change": -3.1,
-            "reason": "normal_variation"
-          }
-        },
-        "Zumiez_Packs": {
-          "count": 49,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 49,
-            "baseline_samples": 1,
-            "median_absolute_deviation": 0,
-            "actual_count": 49,
-            "percentage_change": 0.0,
-            "reason": "insufficient_history"
-          }
-        },
-        "Zumiez_Protection": {
-          "count": 8,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 8.0,
-            "baseline_samples": 14,
-            "median_absolute_deviation": 0.0,
-            "actual_count": 8,
-            "percentage_change": 0.0,
-            "reason": "normal_variation"
-          }
-        },
-        "Zumiez_Sneakers": {
-          "count": 0,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 0.0,
-            "baseline_samples": 14,
-            "median_absolute_deviation": 0.0,
-            "actual_count": 0,
-            "percentage_change": null,
-            "reason": "normal_variation"
-          }
-        },
-        "Zumiez_Trucks": {
-          "count": 41,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 38.0,
-            "baseline_samples": 14,
-            "median_absolute_deviation": 1.0,
-            "actual_count": 41,
-            "percentage_change": 7.9,
-            "reason": "normal_variation"
-          }
-        },
-        "Zumiez_Wheels": {
-          "count": 13,
-          "failed": false,
-          "diagnostics": {
-            "expected_count": 12.0,
-            "baseline_samples": 14,
-            "median_absolute_deviation": 0.5,
-            "actual_count": 13,
-            "percentage_change": 8.3,
-            "reason": "normal_variation"
-          }
-        }
-      },
-      "scanned_at": "2026-11-13T15:20:55+00:00"
-    },
-    {
       "date": "2026-11-14",
       "results": {
         "187 Killer Pads_Protection": {
@@ -39218,23 +38024,1442 @@
         "G-Form": 77,
         "Zeitbike": 101
       }
+    },
+    {
+      "date": "2026-12-13",
+      "results": {
+        "187 Killer Pads_Protection": {
+          "count": 8,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 8.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 8,
+            "percentage_change": 0.0,
+            "reason": "normal_variation"
+          }
+        },
+        "CCS_Accessories": {
+          "count": 34,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 35.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 1.0,
+            "actual_count": 34,
+            "percentage_change": -2.9,
+            "reason": "normal_variation"
+          }
+        },
+        "CCS_Bearings": {
+          "count": 1,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 1.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 1,
+            "percentage_change": 0.0,
+            "reason": "normal_variation"
+          }
+        },
+        "CCS_Completes": {
+          "count": 203,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 222.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 8.5,
+            "actual_count": 203,
+            "percentage_change": -8.6,
+            "reason": "normal_variation"
+          }
+        },
+        "CCS_Decks": {
+          "count": 0,
+          "failed": true,
+          "suspect": true,
+          "diagnostics": {
+            "expected_count": 18.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 1.0,
+            "actual_count": 8,
+            "percentage_change": -55.6,
+            "reason": "partial_catalog_drop"
+          }
+        },
+        "CCS_Protection": {
+          "count": 11,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 10.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "rule_excluded": 1,
+            "actual_count": 11,
+            "percentage_change": 10.0,
+            "reason": "normal_variation"
+          }
+        },
+        "CCS_Sneakers": {
+          "count": 47,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 45.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 2.0,
+            "rule_excluded": 7,
+            "actual_count": 47,
+            "percentage_change": 4.4,
+            "reason": "normal_variation"
+          }
+        },
+        "CCS_Trucks": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 3.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 0,
+            "percentage_change": -100.0,
+            "reason": "normal_variation"
+          }
+        },
+        "CCS_Wheels": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 0,
+            "baseline_samples": 3,
+            "median_absolute_deviation": 0,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "normal_variation"
+          }
+        },
+        "Deathgear_Accessories": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 0.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "normal_variation"
+          }
+        },
+        "Deathgear_Bearings": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 0.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "normal_variation"
+          }
+        },
+        "Deathgear_Completes": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 0.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "normal_variation"
+          }
+        },
+        "Deathgear_Decks": {
+          "count": 52,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 45.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 52,
+            "percentage_change": 15.6,
+            "reason": "normal_variation"
+          }
+        },
+        "Deathgear_Protection": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 0.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "normal_variation"
+          }
+        },
+        "Deathgear_Trucks": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 0.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "normal_variation"
+          }
+        },
+        "Deathgear_Wheels": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 0.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "normal_variation"
+          }
+        },
+        "Demon_Protection": {
+          "count": 14,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 13.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 14,
+            "percentage_change": 7.7,
+            "reason": "normal_variation"
+          }
+        },
+        "Exodus_Accessories": {
+          "count": 5,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 5.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 5,
+            "percentage_change": 0.0,
+            "reason": "normal_variation"
+          }
+        },
+        "Exodus_Bearings": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 0.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "normal_variation"
+          }
+        },
+        "Exodus_Completes": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 0.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "normal_variation"
+          }
+        },
+        "Exodus_Decks": {
+          "count": 13,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 13.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 13,
+            "percentage_change": 0.0,
+            "reason": "normal_variation"
+          }
+        },
+        "Exodus_Packs": {
+          "count": 2,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 2.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 2,
+            "percentage_change": 0.0,
+            "reason": "normal_variation"
+          }
+        },
+        "Exodus_Protection": {
+          "count": 2,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 2.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 2,
+            "percentage_change": 0.0,
+            "reason": "normal_variation"
+          }
+        },
+        "Exodus_Sneakers": {
+          "count": 35,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 35.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 35,
+            "percentage_change": 0.0,
+            "reason": "normal_variation"
+          }
+        },
+        "Exodus_Trucks": {
+          "count": 9,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 9.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 9,
+            "percentage_change": 0.0,
+            "reason": "normal_variation"
+          }
+        },
+        "Exodus_Wheels": {
+          "count": 5,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 5.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 5,
+            "percentage_change": 0.0,
+            "reason": "normal_variation"
+          }
+        },
+        "G-Form_Protection": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 0.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "normal_variation"
+          }
+        },
+        "Kinetic_Accessories": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 0.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "normal_variation"
+          }
+        },
+        "Kinetic_Bearings": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 0.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "normal_variation"
+          }
+        },
+        "Kinetic_Completes": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 0.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "normal_variation"
+          }
+        },
+        "Kinetic_Decks": {
+          "count": 3,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 2.5,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.5,
+            "actual_count": 3,
+            "percentage_change": 20.0,
+            "reason": "normal_variation"
+          }
+        },
+        "Kinetic_Packs": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 0.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "normal_variation"
+          }
+        },
+        "Kinetic_Protection": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 0.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "normal_variation"
+          }
+        },
+        "Kinetic_Sneakers": {
+          "count": 19,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 16.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "rule_excluded": 2,
+            "actual_count": 19,
+            "percentage_change": 18.8,
+            "reason": "normal_variation"
+          }
+        },
+        "Kinetic_Trucks": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 0.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "normal_variation"
+          }
+        },
+        "Kinetic_Wheels": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 0.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "normal_variation"
+          }
+        },
+        "NHS_Accessories": {
+          "count": 10,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 10.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 10,
+            "percentage_change": 0.0,
+            "reason": "normal_variation"
+          }
+        },
+        "NHS_Bearings": {
+          "count": 2,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 2.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 2,
+            "percentage_change": 0.0,
+            "reason": "normal_variation"
+          }
+        },
+        "NHS_Completes": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 0.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "normal_variation"
+          }
+        },
+        "NHS_Decks": {
+          "count": 1,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 1.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 1,
+            "percentage_change": 0.0,
+            "reason": "normal_variation"
+          }
+        },
+        "NHS_Packs": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 0.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "normal_variation"
+          }
+        },
+        "NHS_Protection": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 0.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "normal_variation"
+          }
+        },
+        "NHS_Sneakers": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 0.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "normal_variation"
+          }
+        },
+        "NHS_Trucks": {
+          "count": 12,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 12.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 12,
+            "percentage_change": 0.0,
+            "reason": "normal_variation"
+          }
+        },
+        "NHS_Wheels": {
+          "count": 13,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 13.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 13,
+            "percentage_change": 0.0,
+            "reason": "normal_variation"
+          }
+        },
+        "SPoT_Accessories": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 0.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "normal_variation"
+          }
+        },
+        "SPoT_Bearings": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 0.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "normal_variation"
+          }
+        },
+        "SPoT_Completes": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 0.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "normal_variation"
+          }
+        },
+        "SPoT_Decks": {
+          "count": 5,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 2.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 5,
+            "percentage_change": 150.0,
+            "reason": "normal_variation"
+          }
+        },
+        "SPoT_Packs": {
+          "count": 1,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 1.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 1,
+            "percentage_change": 0.0,
+            "reason": "normal_variation"
+          }
+        },
+        "SPoT_Protection": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 0.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "normal_variation"
+          }
+        },
+        "SPoT_Sneakers": {
+          "count": 18,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 17.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "rule_excluded": 1,
+            "actual_count": 18,
+            "percentage_change": 5.9,
+            "reason": "normal_variation"
+          }
+        },
+        "SPoT_Trucks": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 0.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "normal_variation"
+          }
+        },
+        "SPoT_Wheels": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 0.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "normal_variation"
+          }
+        },
+        "SkateWarehouse_Accessories": {
+          "count": 8,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 7.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 8,
+            "percentage_change": 14.3,
+            "reason": "normal_variation"
+          }
+        },
+        "SkateWarehouse_Bearings": {
+          "count": 4,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 4.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 4,
+            "percentage_change": 0.0,
+            "reason": "normal_variation"
+          }
+        },
+        "SkateWarehouse_Completes": {
+          "count": 4,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 5.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 1.0,
+            "actual_count": 4,
+            "percentage_change": -20.0,
+            "reason": "normal_variation"
+          }
+        },
+        "SkateWarehouse_Decks": {
+          "count": 53,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 45.5,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 1.5,
+            "actual_count": 53,
+            "percentage_change": 16.5,
+            "reason": "normal_variation"
+          }
+        },
+        "SkateWarehouse_Packs": {
+          "count": 2,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 4.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 1.0,
+            "actual_count": 2,
+            "percentage_change": -50.0,
+            "reason": "normal_variation"
+          }
+        },
+        "SkateWarehouse_Protection": {
+          "count": 1,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 1.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 1,
+            "percentage_change": 0.0,
+            "reason": "normal_variation"
+          }
+        },
+        "SkateWarehouse_Sneakers": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 0.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "normal_variation"
+          }
+        },
+        "SkateWarehouse_Trucks": {
+          "count": 14,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 14.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 14,
+            "percentage_change": 0.0,
+            "reason": "normal_variation"
+          }
+        },
+        "SkateWarehouse_Wheels": {
+          "count": 16,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 17.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 1.0,
+            "actual_count": 16,
+            "percentage_change": -5.9,
+            "reason": "normal_variation"
+          }
+        },
+        "SoCal_Accessories": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 0.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "normal_variation"
+          }
+        },
+        "SoCal_Bearings": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 0.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "normal_variation"
+          }
+        },
+        "SoCal_Completes": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 0.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "normal_variation"
+          }
+        },
+        "SoCal_Decks": {
+          "count": 1,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 1.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 1,
+            "percentage_change": 0.0,
+            "reason": "normal_variation"
+          }
+        },
+        "SoCal_Protection": {
+          "count": 12,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 13.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 12,
+            "percentage_change": -7.7,
+            "reason": "normal_variation"
+          }
+        },
+        "SoCal_Trucks": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 0.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "normal_variation"
+          }
+        },
+        "SoCal_Wheels": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 0.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "normal_variation"
+          }
+        },
+        "Sourceboards_Accessories": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 0.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "normal_variation"
+          }
+        },
+        "Sourceboards_Bearings": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 0.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "normal_variation"
+          }
+        },
+        "Sourceboards_Completes": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 0.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "normal_variation"
+          }
+        },
+        "Sourceboards_Decks": {
+          "count": 54,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 57.5,
+            "baseline_samples": 12,
+            "median_absolute_deviation": 1.0,
+            "actual_count": 54,
+            "percentage_change": -6.1,
+            "reason": "normal_variation"
+          }
+        },
+        "Sourceboards_Packs": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 0.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "normal_variation"
+          }
+        },
+        "Sourceboards_Protection": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 0.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "normal_variation"
+          }
+        },
+        "Sourceboards_Sneakers": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 0.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "normal_variation"
+          }
+        },
+        "Sourceboards_Trucks": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 0.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "normal_variation"
+          }
+        },
+        "Sourceboards_Wheels": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 0.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "normal_variation"
+          }
+        },
+        "TGM_Accessories": {
+          "count": 12,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 11.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 12,
+            "percentage_change": 9.1,
+            "reason": "normal_variation"
+          }
+        },
+        "TGM_Bearings": {
+          "count": 7,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 8.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 7,
+            "percentage_change": -12.5,
+            "reason": "normal_variation"
+          }
+        },
+        "TGM_Completes": {
+          "count": 59,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 72.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 1.5,
+            "actual_count": 59,
+            "percentage_change": -18.1,
+            "reason": "normal_variation"
+          }
+        },
+        "TGM_Decks": {
+          "count": 140,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 153.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 3.5,
+            "actual_count": 140,
+            "percentage_change": -8.5,
+            "reason": "normal_variation"
+          }
+        },
+        "TGM_Packs": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "rule_excluded": 3,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "normal_variation"
+          }
+        },
+        "TGM_Protection": {
+          "count": 8,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 8.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 8,
+            "percentage_change": 0.0,
+            "reason": "normal_variation"
+          }
+        },
+        "TGM_Sneakers": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 0.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "normal_variation"
+          }
+        },
+        "TGM_Trucks": {
+          "count": 14,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 13.5,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.5,
+            "actual_count": 14,
+            "percentage_change": 3.7,
+            "reason": "normal_variation"
+          }
+        },
+        "TGM_Wheels": {
+          "count": 32,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 31.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 2.0,
+            "actual_count": 32,
+            "percentage_change": 3.2,
+            "reason": "normal_variation"
+          }
+        },
+        "Tactics_Accessories": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 0.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "normal_variation"
+          }
+        },
+        "Tactics_Bearings": {
+          "count": 8,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 8.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 8,
+            "percentage_change": 0.0,
+            "reason": "normal_variation"
+          }
+        },
+        "Tactics_Completes": {
+          "count": 31,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 32.5,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 2.5,
+            "actual_count": 31,
+            "percentage_change": -4.6,
+            "reason": "normal_variation"
+          }
+        },
+        "Tactics_Decks": {
+          "count": 38,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 42.5,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 4.0,
+            "actual_count": 38,
+            "percentage_change": -10.6,
+            "reason": "normal_variation"
+          }
+        },
+        "Tactics_Packs": {
+          "count": 15,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 19.5,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 1.5,
+            "actual_count": 15,
+            "percentage_change": -23.1,
+            "reason": "normal_variation"
+          }
+        },
+        "Tactics_Protection": {
+          "count": 4,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 7,
+            "baseline_samples": 9,
+            "median_absolute_deviation": 0,
+            "actual_count": 4,
+            "percentage_change": -42.9,
+            "reason": "normal_variation"
+          }
+        },
+        "Tactics_Sneakers": {
+          "count": 29,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 30.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.5,
+            "actual_count": 29,
+            "percentage_change": -3.3,
+            "reason": "normal_variation"
+          }
+        },
+        "Tactics_Trucks": {
+          "count": 7,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 7,
+            "baseline_samples": 9,
+            "median_absolute_deviation": 0,
+            "actual_count": 7,
+            "percentage_change": 0.0,
+            "reason": "normal_variation"
+          }
+        },
+        "Tactics_Wheels": {
+          "count": 1,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 1.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 1.0,
+            "actual_count": 1,
+            "percentage_change": 0.0,
+            "reason": "normal_variation"
+          }
+        },
+        "Triple 8_Protection": {
+          "count": 10,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 10.5,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.5,
+            "actual_count": 10,
+            "percentage_change": -4.8,
+            "reason": "normal_variation"
+          }
+        },
+        "Zeitbike_Protection": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 0.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "normal_variation"
+          }
+        },
+        "Zumiez_Accessories": {
+          "count": 8,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 8.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 8,
+            "percentage_change": 0.0,
+            "reason": "normal_variation"
+          }
+        },
+        "Zumiez_Bearings": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 0.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "normal_variation"
+          }
+        },
+        "Zumiez_Decks": {
+          "count": 208,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 253.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 6.0,
+            "actual_count": 208,
+            "percentage_change": -17.8,
+            "reason": "normal_variation"
+          }
+        },
+        "Zumiez_Packs": {
+          "count": 44,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 43.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.5,
+            "rule_excluded": 1,
+            "actual_count": 44,
+            "percentage_change": 2.3,
+            "reason": "normal_variation"
+          }
+        },
+        "Zumiez_Protection": {
+          "count": 3,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 6.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 3,
+            "percentage_change": -50.0,
+            "reason": "normal_variation"
+          }
+        },
+        "Zumiez_Sneakers": {
+          "count": 8,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 11.5,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.5,
+            "actual_count": 8,
+            "percentage_change": -30.4,
+            "reason": "normal_variation"
+          }
+        },
+        "Zumiez_Trucks": {
+          "count": 39,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 40.5,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 2.5,
+            "actual_count": 39,
+            "percentage_change": -3.7,
+            "reason": "normal_variation"
+          }
+        },
+        "Zumiez_Wheels": {
+          "count": 9,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 9.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 9,
+            "percentage_change": 0.0,
+            "reason": "normal_variation"
+          }
+        },
+        "evo_Accessories": {
+          "count": 3,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 4,
+            "baseline_samples": 11,
+            "median_absolute_deviation": 0,
+            "actual_count": 3,
+            "percentage_change": -25.0,
+            "reason": "normal_variation"
+          }
+        },
+        "evo_Bearings": {
+          "count": 1,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 2.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 1,
+            "percentage_change": -50.0,
+            "reason": "normal_variation"
+          }
+        },
+        "evo_Completes": {
+          "count": 4,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 4.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 4,
+            "percentage_change": 0.0,
+            "reason": "normal_variation"
+          }
+        },
+        "evo_Decks": {
+          "count": 2,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 5,
+            "baseline_samples": 11,
+            "median_absolute_deviation": 0,
+            "actual_count": 2,
+            "percentage_change": -60.0,
+            "reason": "normal_variation"
+          }
+        },
+        "evo_Packs": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 0.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "normal_variation"
+          }
+        },
+        "evo_Protection": {
+          "count": 6,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 6,
+            "baseline_samples": 11,
+            "median_absolute_deviation": 0,
+            "actual_count": 6,
+            "percentage_change": 0.0,
+            "reason": "normal_variation"
+          }
+        },
+        "evo_Sneakers": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 0.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "normal_variation"
+          }
+        },
+        "evo_Trucks": {
+          "count": 12,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 13,
+            "baseline_samples": 11,
+            "median_absolute_deviation": 0,
+            "actual_count": 12,
+            "percentage_change": -7.7,
+            "reason": "normal_variation"
+          }
+        },
+        "evo_Wheels": {
+          "count": 4,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 4,
+            "baseline_samples": 11,
+            "median_absolute_deviation": 0,
+            "actual_count": 4,
+            "percentage_change": 0.0,
+            "reason": "normal_variation"
+          }
+        }
+      },
+      "scanned_at": "2026-12-13T06:06:19+00:00",
+      "feeds": {
+        "TGM": 25051,
+        "Kinetic": 2200,
+        "NHS": 1284,
+        "SPoT": 10769,
+        "Exodus": 13798,
+        "evo": 4240,
+        "Sourceboards": 96,
+        "Triple 8": 50,
+        "187 Killer Pads": 74,
+        "Demon": 217,
+        "G-Form": 77,
+        "Zeitbike": 101
+      }
     }
   ],
   "baseline": {
     "SkateWarehouse_Decks": {
-      "date": "2026-12-12",
+      "date": "2026-12-13",
       "count": 53
     },
     "SkateWarehouse_Wheels": {
-      "date": "2026-12-12",
+      "date": "2026-12-13",
       "count": 16
     },
     "SkateWarehouse_Trucks": {
-      "date": "2026-12-12",
+      "date": "2026-12-13",
       "count": 14
     },
     "SkateWarehouse_Bearings": {
-      "date": "2026-12-12",
+      "date": "2026-12-13",
       "count": 4
     },
     "SkateWarehouse_Sneakers": {
@@ -39242,23 +39467,23 @@
       "count": 1
     },
     "SkateWarehouse_Accessories": {
-      "date": "2026-12-12",
+      "date": "2026-12-13",
       "count": 8
     },
     "CCS_Sneakers": {
-      "date": "2026-12-12",
+      "date": "2026-12-13",
       "count": 47
     },
     "CCS_Accessories": {
-      "date": "2026-12-12",
+      "date": "2026-12-13",
       "count": 34
     },
     "Tactics_Sneakers": {
-      "date": "2026-12-12",
+      "date": "2026-12-13",
       "count": 29
     },
     "CCS_Bearings": {
-      "date": "2026-12-12",
+      "date": "2026-12-13",
       "count": 1
     },
     "Tactics_Accessories": {
@@ -39266,83 +39491,83 @@
       "count": 1
     },
     "TGM_Accessories": {
-      "date": "2026-12-12",
+      "date": "2026-12-13",
       "count": 12
     },
     "TGM_Bearings": {
-      "date": "2026-12-12",
+      "date": "2026-12-13",
       "count": 7
     },
     "TGM_Completes": {
-      "date": "2026-12-12",
-      "count": 62
+      "date": "2026-12-13",
+      "count": 59
     },
     "TGM_Decks": {
-      "date": "2026-12-12",
-      "count": 144
+      "date": "2026-12-13",
+      "count": 140
     },
     "TGM_Trucks": {
-      "date": "2026-12-12",
+      "date": "2026-12-13",
       "count": 14
     },
     "TGM_Wheels": {
-      "date": "2026-12-12",
-      "count": 33
+      "date": "2026-12-13",
+      "count": 32
     },
     "CCS_Protection": {
-      "date": "2026-12-12",
+      "date": "2026-12-13",
       "count": 11
     },
     "TGM_Protection": {
-      "date": "2026-12-12",
+      "date": "2026-12-13",
       "count": 8
     },
     "SkateWarehouse_Protection": {
-      "date": "2026-12-12",
+      "date": "2026-12-13",
       "count": 1
     },
     "Deathgear_Decks": {
-      "date": "2026-12-12",
+      "date": "2026-12-13",
       "count": 52
     },
     "Kinetic_Sneakers": {
-      "date": "2026-12-12",
+      "date": "2026-12-13",
       "count": 19
     },
     "SPoT_Decks": {
-      "date": "2026-12-12",
+      "date": "2026-12-13",
       "count": 5
     },
     "SPoT_Sneakers": {
-      "date": "2026-12-12",
+      "date": "2026-12-13",
       "count": 18
     },
     "Exodus_Accessories": {
-      "date": "2026-12-12",
+      "date": "2026-12-13",
       "count": 5
     },
     "Exodus_Protection": {
-      "date": "2026-12-12",
+      "date": "2026-12-13",
       "count": 2
     },
     "Exodus_Sneakers": {
-      "date": "2026-12-12",
+      "date": "2026-12-13",
       "count": 35
     },
     "Exodus_Trucks": {
-      "date": "2026-12-12",
+      "date": "2026-12-13",
       "count": 9
     },
     "Exodus_Wheels": {
-      "date": "2026-12-12",
+      "date": "2026-12-13",
       "count": 5
     },
     "SoCal_Decks": {
-      "date": "2026-12-12",
+      "date": "2026-12-13",
       "count": 1
     },
     "SoCal_Protection": {
-      "date": "2026-12-12",
+      "date": "2026-12-13",
       "count": 12
     },
     "SoCal_Trucks": {
@@ -39350,19 +39575,19 @@
       "count": 2
     },
     "187 Killer Pads_Protection": {
-      "date": "2026-12-12",
+      "date": "2026-12-13",
       "count": 8
     },
     "Demon_Protection": {
-      "date": "2026-12-12",
+      "date": "2026-12-13",
       "count": 14
     },
     "Triple 8_Protection": {
-      "date": "2026-12-12",
+      "date": "2026-12-13",
       "count": 10
     },
     "Exodus_Decks": {
-      "date": "2026-12-12",
+      "date": "2026-12-13",
       "count": 13
     },
     "SkatePro_Protection": {
@@ -39370,47 +39595,47 @@
       "count": 2
     },
     "Zumiez_Accessories": {
-      "date": "2026-12-12",
+      "date": "2026-12-13",
       "count": 8
     },
     "Zumiez_Protection": {
-      "date": "2026-12-12",
-      "count": 4
+      "date": "2026-12-13",
+      "count": 3
     },
     "Zumiez_Trucks": {
-      "date": "2026-12-12",
+      "date": "2026-12-13",
       "count": 39
     },
     "Zumiez_Wheels": {
-      "date": "2026-12-12",
+      "date": "2026-12-13",
       "count": 9
     },
     "CCS_Completes": {
-      "date": "2026-12-12",
-      "count": 205
+      "date": "2026-12-13",
+      "count": 203
     },
     "Tactics_Completes": {
-      "date": "2026-12-12",
+      "date": "2026-12-13",
       "count": 31
     },
     "Zumiez_Decks": {
-      "date": "2026-12-12",
-      "count": 244
+      "date": "2026-12-13",
+      "count": 208
     },
     "Exodus_Bearings": {
       "date": "2026-11-27",
       "count": 1
     },
     "Exodus_Packs": {
-      "date": "2026-12-12",
+      "date": "2026-12-13",
       "count": 2
     },
     "SPoT_Packs": {
-      "date": "2026-12-12",
+      "date": "2026-12-13",
       "count": 1
     },
     "Sourceboards_Decks": {
-      "date": "2026-12-12",
+      "date": "2026-12-13",
       "count": 54
     },
     "TGM_Packs": {
@@ -39418,95 +39643,95 @@
       "count": 3
     },
     "SkateWarehouse_Packs": {
-      "date": "2026-12-12",
+      "date": "2026-12-13",
       "count": 2
     },
     "Tactics_Packs": {
-      "date": "2026-12-12",
+      "date": "2026-12-13",
       "count": 15
     },
     "Zumiez_Packs": {
-      "date": "2026-12-12",
+      "date": "2026-12-13",
       "count": 44
     },
     "Kinetic_Decks": {
-      "date": "2026-12-12",
+      "date": "2026-12-13",
       "count": 3
     },
     "Zumiez_Sneakers": {
-      "date": "2026-12-12",
+      "date": "2026-12-13",
       "count": 8
     },
     "Tactics_Decks": {
-      "date": "2026-12-12",
+      "date": "2026-12-13",
       "count": 38
     },
     "Tactics_Wheels": {
-      "date": "2026-12-12",
+      "date": "2026-12-13",
       "count": 1
     },
     "evo_Accessories": {
-      "date": "2026-12-12",
+      "date": "2026-12-13",
       "count": 3
     },
     "evo_Bearings": {
-      "date": "2026-12-12",
+      "date": "2026-12-13",
       "count": 1
     },
     "evo_Completes": {
-      "date": "2026-12-12",
+      "date": "2026-12-13",
       "count": 4
     },
     "evo_Decks": {
-      "date": "2026-12-12",
+      "date": "2026-12-13",
       "count": 2
     },
     "evo_Protection": {
-      "date": "2026-12-12",
+      "date": "2026-12-13",
       "count": 6
     },
     "evo_Trucks": {
-      "date": "2026-12-12",
+      "date": "2026-12-13",
       "count": 12
     },
     "evo_Wheels": {
-      "date": "2026-12-12",
+      "date": "2026-12-13",
       "count": 4
     },
     "SkateWarehouse_Completes": {
-      "date": "2026-12-12",
+      "date": "2026-12-13",
       "count": 4
     },
     "Tactics_Bearings": {
-      "date": "2026-12-12",
+      "date": "2026-12-13",
       "count": 8
     },
     "NHS_Accessories": {
-      "date": "2026-12-12",
+      "date": "2026-12-13",
       "count": 10
     },
     "NHS_Bearings": {
-      "date": "2026-12-12",
+      "date": "2026-12-13",
       "count": 2
     },
     "NHS_Decks": {
-      "date": "2026-12-12",
+      "date": "2026-12-13",
       "count": 1
     },
     "NHS_Trucks": {
-      "date": "2026-12-12",
+      "date": "2026-12-13",
       "count": 12
     },
     "NHS_Wheels": {
-      "date": "2026-12-12",
+      "date": "2026-12-13",
       "count": 13
     },
     "Tactics_Protection": {
-      "date": "2026-12-12",
-      "count": 5
+      "date": "2026-12-13",
+      "count": 4
     },
     "Tactics_Trucks": {
-      "date": "2026-12-12",
+      "date": "2026-12-13",
       "count": 7
     },
     "CCS_Decks": {
@@ -39517,10 +39742,6 @@
   "completeness_baseline": {
     "187 Killer Pads_Protection": [
       {
-        "date": "2026-11-29",
-        "count": 8
-      },
-      {
         "date": "2026-11-30",
         "count": 8
       },
@@ -39570,15 +39791,15 @@
       },
       {
         "date": "2026-12-12",
+        "count": 8
+      },
+      {
+        "date": "2026-12-13",
         "count": 8
       }
     ],
     "CCS_Accessories": [
       {
-        "date": "2026-11-29",
-        "count": 36
-      },
-      {
         "date": "2026-11-30",
         "count": 36
       },
@@ -39628,15 +39849,15 @@
       },
       {
         "date": "2026-12-12",
+        "count": 34
+      },
+      {
+        "date": "2026-12-13",
         "count": 34
       }
     ],
     "CCS_Bearings": [
       {
-        "date": "2026-11-29",
-        "count": 1
-      },
-      {
         "date": "2026-11-30",
         "count": 1
       },
@@ -39687,13 +39908,13 @@
       {
         "date": "2026-12-12",
         "count": 1
+      },
+      {
+        "date": "2026-12-13",
+        "count": 1
       }
     ],
     "CCS_Completes": [
-      {
-        "date": "2026-11-29",
-        "count": 237
-      },
       {
         "date": "2026-11-30",
         "count": 236
@@ -39745,6 +39966,10 @@
       {
         "date": "2026-12-12",
         "count": 205
+      },
+      {
+        "date": "2026-12-13",
+        "count": 203
       }
     ],
     "CCS_Decks": [
@@ -39807,10 +40032,6 @@
     ],
     "CCS_Protection": [
       {
-        "date": "2026-11-29",
-        "count": 11
-      },
-      {
         "date": "2026-11-30",
         "count": 11
       },
@@ -39861,13 +40082,13 @@
       {
         "date": "2026-12-12",
         "count": 11
+      },
+      {
+        "date": "2026-12-13",
+        "count": 11
       }
     ],
     "CCS_Sneakers": [
-      {
-        "date": "2026-11-29",
-        "count": 54
-      },
       {
         "date": "2026-11-30",
         "count": 54
@@ -39919,13 +40140,13 @@
       {
         "date": "2026-12-12",
         "count": 47
+      },
+      {
+        "date": "2026-12-13",
+        "count": 47
       }
     ],
     "CCS_Trucks": [
-      {
-        "date": "2026-11-29",
-        "count": 4
-      },
       {
         "date": "2026-11-30",
         "count": 3
@@ -39976,6 +40197,10 @@
       },
       {
         "date": "2026-12-12",
+        "count": 0
+      },
+      {
+        "date": "2026-12-13",
         "count": 0
       }
     ],
@@ -39991,13 +40216,13 @@
       {
         "date": "2026-12-12",
         "count": 0
+      },
+      {
+        "date": "2026-12-13",
+        "count": 0
       }
     ],
     "Deathgear_Accessories": [
-      {
-        "date": "2026-11-29",
-        "count": 0
-      },
       {
         "date": "2026-11-30",
         "count": 0
@@ -40048,15 +40273,15 @@
       },
       {
         "date": "2026-12-12",
+        "count": 0
+      },
+      {
+        "date": "2026-12-13",
         "count": 0
       }
     ],
     "Deathgear_Bearings": [
       {
-        "date": "2026-11-29",
-        "count": 0
-      },
-      {
         "date": "2026-11-30",
         "count": 0
       },
@@ -40106,15 +40331,15 @@
       },
       {
         "date": "2026-12-12",
+        "count": 0
+      },
+      {
+        "date": "2026-12-13",
         "count": 0
       }
     ],
     "Deathgear_Completes": [
       {
-        "date": "2026-11-29",
-        "count": 0
-      },
-      {
         "date": "2026-11-30",
         "count": 0
       },
@@ -40164,15 +40389,15 @@
       },
       {
         "date": "2026-12-12",
+        "count": 0
+      },
+      {
+        "date": "2026-12-13",
         "count": 0
       }
     ],
     "Deathgear_Decks": [
       {
-        "date": "2026-11-29",
-        "count": 45
-      },
-      {
         "date": "2026-11-30",
         "count": 45
       },
@@ -40222,15 +40447,15 @@
       },
       {
         "date": "2026-12-12",
+        "count": 52
+      },
+      {
+        "date": "2026-12-13",
         "count": 52
       }
     ],
     "Deathgear_Protection": [
       {
-        "date": "2026-11-29",
-        "count": 0
-      },
-      {
         "date": "2026-11-30",
         "count": 0
       },
@@ -40280,15 +40505,15 @@
       },
       {
         "date": "2026-12-12",
+        "count": 0
+      },
+      {
+        "date": "2026-12-13",
         "count": 0
       }
     ],
     "Deathgear_Trucks": [
       {
-        "date": "2026-11-29",
-        "count": 0
-      },
-      {
         "date": "2026-11-30",
         "count": 0
       },
@@ -40338,15 +40563,15 @@
       },
       {
         "date": "2026-12-12",
+        "count": 0
+      },
+      {
+        "date": "2026-12-13",
         "count": 0
       }
     ],
     "Deathgear_Wheels": [
       {
-        "date": "2026-11-29",
-        "count": 0
-      },
-      {
         "date": "2026-11-30",
         "count": 0
       },
@@ -40396,15 +40621,15 @@
       },
       {
         "date": "2026-12-12",
+        "count": 0
+      },
+      {
+        "date": "2026-12-13",
         "count": 0
       }
     ],
     "Demon_Protection": [
       {
-        "date": "2026-11-29",
-        "count": 13
-      },
-      {
         "date": "2026-11-30",
         "count": 13
       },
@@ -40454,15 +40679,15 @@
       },
       {
         "date": "2026-12-12",
+        "count": 14
+      },
+      {
+        "date": "2026-12-13",
         "count": 14
       }
     ],
     "Exodus_Accessories": [
       {
-        "date": "2026-11-29",
-        "count": 6
-      },
-      {
         "date": "2026-11-30",
         "count": 6
       },
@@ -40512,15 +40737,15 @@
       },
       {
         "date": "2026-12-12",
+        "count": 5
+      },
+      {
+        "date": "2026-12-13",
         "count": 5
       }
     ],
     "Exodus_Bearings": [
       {
-        "date": "2026-11-29",
-        "count": 0
-      },
-      {
         "date": "2026-11-30",
         "count": 0
       },
@@ -40570,15 +40795,15 @@
       },
       {
         "date": "2026-12-12",
+        "count": 0
+      },
+      {
+        "date": "2026-12-13",
         "count": 0
       }
     ],
     "Exodus_Completes": [
       {
-        "date": "2026-11-29",
-        "count": 0
-      },
-      {
         "date": "2026-11-30",
         "count": 0
       },
@@ -40628,15 +40853,15 @@
       },
       {
         "date": "2026-12-12",
+        "count": 0
+      },
+      {
+        "date": "2026-12-13",
         "count": 0
       }
     ],
     "Exodus_Decks": [
       {
-        "date": "2026-11-29",
-        "count": 15
-      },
-      {
         "date": "2026-11-30",
         "count": 14
       },
@@ -40686,15 +40911,15 @@
       },
       {
         "date": "2026-12-12",
+        "count": 13
+      },
+      {
+        "date": "2026-12-13",
         "count": 13
       }
     ],
     "Exodus_Packs": [
       {
-        "date": "2026-11-29",
-        "count": 2
-      },
-      {
         "date": "2026-11-30",
         "count": 2
       },
@@ -40744,15 +40969,15 @@
       },
       {
         "date": "2026-12-12",
+        "count": 2
+      },
+      {
+        "date": "2026-12-13",
         "count": 2
       }
     ],
     "Exodus_Protection": [
       {
-        "date": "2026-11-29",
-        "count": 2
-      },
-      {
         "date": "2026-11-30",
         "count": 2
       },
@@ -40802,15 +41027,15 @@
       },
       {
         "date": "2026-12-12",
+        "count": 2
+      },
+      {
+        "date": "2026-12-13",
         "count": 2
       }
     ],
     "Exodus_Sneakers": [
       {
-        "date": "2026-11-29",
-        "count": 35
-      },
-      {
         "date": "2026-11-30",
         "count": 35
       },
@@ -40861,13 +41086,13 @@
       {
         "date": "2026-12-12",
         "count": 35
+      },
+      {
+        "date": "2026-12-13",
+        "count": 35
       }
     ],
     "Exodus_Trucks": [
-      {
-        "date": "2026-11-29",
-        "count": 9
-      },
       {
         "date": "2026-11-30",
         "count": 9
@@ -40919,13 +41144,13 @@
       {
         "date": "2026-12-12",
         "count": 9
+      },
+      {
+        "date": "2026-12-13",
+        "count": 9
       }
     ],
     "Exodus_Wheels": [
-      {
-        "date": "2026-11-29",
-        "count": 5
-      },
       {
         "date": "2026-11-30",
         "count": 5
@@ -40976,15 +41201,15 @@
       },
       {
         "date": "2026-12-12",
+        "count": 5
+      },
+      {
+        "date": "2026-12-13",
         "count": 5
       }
     ],
     "G-Form_Protection": [
       {
-        "date": "2026-11-29",
-        "count": 0
-      },
-      {
         "date": "2026-11-30",
         "count": 0
       },
@@ -41034,15 +41259,15 @@
       },
       {
         "date": "2026-12-12",
+        "count": 0
+      },
+      {
+        "date": "2026-12-13",
         "count": 0
       }
     ],
     "Kinetic_Accessories": [
       {
-        "date": "2026-11-29",
-        "count": 0
-      },
-      {
         "date": "2026-11-30",
         "count": 0
       },
@@ -41092,15 +41317,15 @@
       },
       {
         "date": "2026-12-12",
+        "count": 0
+      },
+      {
+        "date": "2026-12-13",
         "count": 0
       }
     ],
     "Kinetic_Bearings": [
       {
-        "date": "2026-11-29",
-        "count": 0
-      },
-      {
         "date": "2026-11-30",
         "count": 0
       },
@@ -41150,15 +41375,15 @@
       },
       {
         "date": "2026-12-12",
+        "count": 0
+      },
+      {
+        "date": "2026-12-13",
         "count": 0
       }
     ],
     "Kinetic_Completes": [
       {
-        "date": "2026-11-29",
-        "count": 0
-      },
-      {
         "date": "2026-11-30",
         "count": 0
       },
@@ -41208,15 +41433,15 @@
       },
       {
         "date": "2026-12-12",
+        "count": 0
+      },
+      {
+        "date": "2026-12-13",
         "count": 0
       }
     ],
     "Kinetic_Decks": [
       {
-        "date": "2026-11-29",
-        "count": 4
-      },
-      {
         "date": "2026-11-30",
         "count": 4
       },
@@ -41266,15 +41491,15 @@
       },
       {
         "date": "2026-12-12",
+        "count": 3
+      },
+      {
+        "date": "2026-12-13",
         "count": 3
       }
     ],
     "Kinetic_Packs": [
       {
-        "date": "2026-11-29",
-        "count": 0
-      },
-      {
         "date": "2026-11-30",
         "count": 0
       },
@@ -41324,15 +41549,15 @@
       },
       {
         "date": "2026-12-12",
+        "count": 0
+      },
+      {
+        "date": "2026-12-13",
         "count": 0
       }
     ],
     "Kinetic_Protection": [
       {
-        "date": "2026-11-29",
-        "count": 0
-      },
-      {
         "date": "2026-11-30",
         "count": 0
       },
@@ -41382,15 +41607,15 @@
       },
       {
         "date": "2026-12-12",
+        "count": 0
+      },
+      {
+        "date": "2026-12-13",
         "count": 0
       }
     ],
     "Kinetic_Sneakers": [
       {
-        "date": "2026-11-29",
-        "count": 18
-      },
-      {
         "date": "2026-11-30",
         "count": 18
       },
@@ -41440,15 +41665,15 @@
       },
       {
         "date": "2026-12-12",
+        "count": 19
+      },
+      {
+        "date": "2026-12-13",
         "count": 19
       }
     ],
     "Kinetic_Trucks": [
       {
-        "date": "2026-11-29",
-        "count": 0
-      },
-      {
         "date": "2026-11-30",
         "count": 0
       },
@@ -41498,15 +41723,15 @@
       },
       {
         "date": "2026-12-12",
+        "count": 0
+      },
+      {
+        "date": "2026-12-13",
         "count": 0
       }
     ],
     "Kinetic_Wheels": [
       {
-        "date": "2026-11-29",
-        "count": 0
-      },
-      {
         "date": "2026-11-30",
         "count": 0
       },
@@ -41556,15 +41781,15 @@
       },
       {
         "date": "2026-12-12",
+        "count": 0
+      },
+      {
+        "date": "2026-12-13",
         "count": 0
       }
     ],
     "NHS_Accessories": [
       {
-        "date": "2026-11-29",
-        "count": 10
-      },
-      {
         "date": "2026-11-30",
         "count": 10
       },
@@ -41614,15 +41839,15 @@
       },
       {
         "date": "2026-12-12",
+        "count": 10
+      },
+      {
+        "date": "2026-12-13",
         "count": 10
       }
     ],
     "NHS_Bearings": [
       {
-        "date": "2026-11-29",
-        "count": 2
-      },
-      {
         "date": "2026-11-30",
         "count": 2
       },
@@ -41672,15 +41897,15 @@
       },
       {
         "date": "2026-12-12",
+        "count": 2
+      },
+      {
+        "date": "2026-12-13",
         "count": 2
       }
     ],
     "NHS_Completes": [
       {
-        "date": "2026-11-29",
-        "count": 0
-      },
-      {
         "date": "2026-11-30",
         "count": 0
       },
@@ -41730,15 +41955,15 @@
       },
       {
         "date": "2026-12-12",
+        "count": 0
+      },
+      {
+        "date": "2026-12-13",
         "count": 0
       }
     ],
     "NHS_Decks": [
       {
-        "date": "2026-11-29",
-        "count": 3
-      },
-      {
         "date": "2026-11-30",
         "count": 3
       },
@@ -41788,15 +42013,15 @@
       },
       {
         "date": "2026-12-12",
+        "count": 1
+      },
+      {
+        "date": "2026-12-13",
         "count": 1
       }
     ],
     "NHS_Packs": [
       {
-        "date": "2026-11-29",
-        "count": 0
-      },
-      {
         "date": "2026-11-30",
         "count": 0
       },
@@ -41846,15 +42071,15 @@
       },
       {
         "date": "2026-12-12",
+        "count": 0
+      },
+      {
+        "date": "2026-12-13",
         "count": 0
       }
     ],
     "NHS_Protection": [
       {
-        "date": "2026-11-29",
-        "count": 0
-      },
-      {
         "date": "2026-11-30",
         "count": 0
       },
@@ -41904,15 +42129,15 @@
       },
       {
         "date": "2026-12-12",
+        "count": 0
+      },
+      {
+        "date": "2026-12-13",
         "count": 0
       }
     ],
     "NHS_Sneakers": [
       {
-        "date": "2026-11-29",
-        "count": 0
-      },
-      {
         "date": "2026-11-30",
         "count": 0
       },
@@ -41962,15 +42187,15 @@
       },
       {
         "date": "2026-12-12",
+        "count": 0
+      },
+      {
+        "date": "2026-12-13",
         "count": 0
       }
     ],
     "NHS_Trucks": [
       {
-        "date": "2026-11-29",
-        "count": 12
-      },
-      {
         "date": "2026-11-30",
         "count": 12
       },
@@ -42020,15 +42245,15 @@
       },
       {
         "date": "2026-12-12",
+        "count": 12
+      },
+      {
+        "date": "2026-12-13",
         "count": 12
       }
     ],
     "NHS_Wheels": [
       {
-        "date": "2026-11-29",
-        "count": 14
-      },
-      {
         "date": "2026-11-30",
         "count": 13
       },
@@ -42078,15 +42303,15 @@
       },
       {
         "date": "2026-12-12",
+        "count": 13
+      },
+      {
+        "date": "2026-12-13",
         "count": 13
       }
     ],
     "SPoT_Accessories": [
       {
-        "date": "2026-11-29",
-        "count": 0
-      },
-      {
         "date": "2026-11-30",
         "count": 0
       },
@@ -42136,15 +42361,15 @@
       },
       {
         "date": "2026-12-12",
+        "count": 0
+      },
+      {
+        "date": "2026-12-13",
         "count": 0
       }
     ],
     "SPoT_Bearings": [
       {
-        "date": "2026-11-29",
-        "count": 0
-      },
-      {
         "date": "2026-11-30",
         "count": 0
       },
@@ -42194,15 +42419,15 @@
       },
       {
         "date": "2026-12-12",
+        "count": 0
+      },
+      {
+        "date": "2026-12-13",
         "count": 0
       }
     ],
     "SPoT_Completes": [
       {
-        "date": "2026-11-29",
-        "count": 0
-      },
-      {
         "date": "2026-11-30",
         "count": 0
       },
@@ -42253,13 +42478,13 @@
       {
         "date": "2026-12-12",
         "count": 0
+      },
+      {
+        "date": "2026-12-13",
+        "count": 0
       }
     ],
     "SPoT_Decks": [
-      {
-        "date": "2026-11-29",
-        "count": 2
-      },
       {
         "date": "2026-11-30",
         "count": 2
@@ -42311,13 +42536,13 @@
       {
         "date": "2026-12-12",
         "count": 5
+      },
+      {
+        "date": "2026-12-13",
+        "count": 5
       }
     ],
     "SPoT_Packs": [
-      {
-        "date": "2026-11-29",
-        "count": 1
-      },
       {
         "date": "2026-11-30",
         "count": 1
@@ -42368,15 +42593,15 @@
       },
       {
         "date": "2026-12-12",
+        "count": 1
+      },
+      {
+        "date": "2026-12-13",
         "count": 1
       }
     ],
     "SPoT_Protection": [
       {
-        "date": "2026-11-29",
-        "count": 0
-      },
-      {
         "date": "2026-11-30",
         "count": 0
       },
@@ -42426,15 +42651,15 @@
       },
       {
         "date": "2026-12-12",
+        "count": 0
+      },
+      {
+        "date": "2026-12-13",
         "count": 0
       }
     ],
     "SPoT_Sneakers": [
       {
-        "date": "2026-11-29",
-        "count": 19
-      },
-      {
         "date": "2026-11-30",
         "count": 19
       },
@@ -42484,15 +42709,15 @@
       },
       {
         "date": "2026-12-12",
+        "count": 18
+      },
+      {
+        "date": "2026-12-13",
         "count": 18
       }
     ],
     "SPoT_Trucks": [
       {
-        "date": "2026-11-29",
-        "count": 0
-      },
-      {
         "date": "2026-11-30",
         "count": 0
       },
@@ -42542,15 +42767,15 @@
       },
       {
         "date": "2026-12-12",
+        "count": 0
+      },
+      {
+        "date": "2026-12-13",
         "count": 0
       }
     ],
     "SPoT_Wheels": [
       {
-        "date": "2026-11-29",
-        "count": 0
-      },
-      {
         "date": "2026-11-30",
         "count": 0
       },
@@ -42600,6 +42825,10 @@
       },
       {
         "date": "2026-12-12",
+        "count": 0
+      },
+      {
+        "date": "2026-12-13",
         "count": 0
       }
     ],
@@ -42663,10 +42892,6 @@
     ],
     "SkateWarehouse_Accessories": [
       {
-        "date": "2026-11-29",
-        "count": 7
-      },
-      {
         "date": "2026-11-30",
         "count": 7
       },
@@ -42716,15 +42941,15 @@
       },
       {
         "date": "2026-12-12",
+        "count": 8
+      },
+      {
+        "date": "2026-12-13",
         "count": 8
       }
     ],
     "SkateWarehouse_Bearings": [
       {
-        "date": "2026-11-29",
-        "count": 3
-      },
-      {
         "date": "2026-11-30",
         "count": 3
       },
@@ -42774,15 +42999,15 @@
       },
       {
         "date": "2026-12-12",
+        "count": 4
+      },
+      {
+        "date": "2026-12-13",
         "count": 4
       }
     ],
     "SkateWarehouse_Completes": [
       {
-        "date": "2026-11-29",
-        "count": 7
-      },
-      {
         "date": "2026-11-30",
         "count": 7
       },
@@ -42833,13 +43058,13 @@
       {
         "date": "2026-12-12",
         "count": 4
+      },
+      {
+        "date": "2026-12-13",
+        "count": 4
       }
     ],
     "SkateWarehouse_Decks": [
-      {
-        "date": "2026-11-29",
-        "count": 48
-      },
       {
         "date": "2026-11-30",
         "count": 47
@@ -42891,13 +43116,13 @@
       {
         "date": "2026-12-12",
         "count": 53
+      },
+      {
+        "date": "2026-12-13",
+        "count": 53
       }
     ],
     "SkateWarehouse_Packs": [
-      {
-        "date": "2026-11-29",
-        "count": 4
-      },
       {
         "date": "2026-11-30",
         "count": 4
@@ -42949,13 +43174,13 @@
       {
         "date": "2026-12-12",
         "count": 2
+      },
+      {
+        "date": "2026-12-13",
+        "count": 2
       }
     ],
     "SkateWarehouse_Protection": [
-      {
-        "date": "2026-11-29",
-        "count": 1
-      },
       {
         "date": "2026-11-30",
         "count": 1
@@ -43006,15 +43231,15 @@
       },
       {
         "date": "2026-12-12",
+        "count": 1
+      },
+      {
+        "date": "2026-12-13",
         "count": 1
       }
     ],
     "SkateWarehouse_Sneakers": [
       {
-        "date": "2026-11-29",
-        "count": 0
-      },
-      {
         "date": "2026-11-30",
         "count": 0
       },
@@ -43064,15 +43289,15 @@
       },
       {
         "date": "2026-12-12",
+        "count": 0
+      },
+      {
+        "date": "2026-12-13",
         "count": 0
       }
     ],
     "SkateWarehouse_Trucks": [
       {
-        "date": "2026-11-29",
-        "count": 15
-      },
-      {
         "date": "2026-11-30",
         "count": 15
       },
@@ -43122,15 +43347,15 @@
       },
       {
         "date": "2026-12-12",
+        "count": 14
+      },
+      {
+        "date": "2026-12-13",
         "count": 14
       }
     ],
     "SkateWarehouse_Wheels": [
       {
-        "date": "2026-11-29",
-        "count": 18
-      },
-      {
         "date": "2026-11-30",
         "count": 18
       },
@@ -43180,15 +43405,15 @@
       },
       {
         "date": "2026-12-12",
+        "count": 16
+      },
+      {
+        "date": "2026-12-13",
         "count": 16
       }
     ],
     "SoCal_Accessories": [
       {
-        "date": "2026-11-29",
-        "count": 0
-      },
-      {
         "date": "2026-11-30",
         "count": 0
       },
@@ -43238,15 +43463,15 @@
       },
       {
         "date": "2026-12-12",
+        "count": 0
+      },
+      {
+        "date": "2026-12-13",
         "count": 0
       }
     ],
     "SoCal_Bearings": [
       {
-        "date": "2026-11-29",
-        "count": 0
-      },
-      {
         "date": "2026-11-30",
         "count": 0
       },
@@ -43296,15 +43521,15 @@
       },
       {
         "date": "2026-12-12",
+        "count": 0
+      },
+      {
+        "date": "2026-12-13",
         "count": 0
       }
     ],
     "SoCal_Completes": [
       {
-        "date": "2026-11-29",
-        "count": 0
-      },
-      {
         "date": "2026-11-30",
         "count": 0
       },
@@ -43354,15 +43579,15 @@
       },
       {
         "date": "2026-12-12",
+        "count": 0
+      },
+      {
+        "date": "2026-12-13",
         "count": 0
       }
     ],
     "SoCal_Decks": [
       {
-        "date": "2026-11-29",
-        "count": 1
-      },
-      {
         "date": "2026-11-30",
         "count": 1
       },
@@ -43413,13 +43638,13 @@
       {
         "date": "2026-12-12",
         "count": 1
+      },
+      {
+        "date": "2026-12-13",
+        "count": 1
       }
     ],
     "SoCal_Protection": [
-      {
-        "date": "2026-11-29",
-        "count": 14
-      },
       {
         "date": "2026-11-30",
         "count": 13
@@ -43471,13 +43696,13 @@
       {
         "date": "2026-12-12",
         "count": 12
+      },
+      {
+        "date": "2026-12-13",
+        "count": 12
       }
     ],
     "SoCal_Trucks": [
-      {
-        "date": "2026-11-29",
-        "count": 0
-      },
       {
         "date": "2026-11-30",
         "count": 0
@@ -43528,15 +43753,15 @@
       },
       {
         "date": "2026-12-12",
+        "count": 0
+      },
+      {
+        "date": "2026-12-13",
         "count": 0
       }
     ],
     "SoCal_Wheels": [
       {
-        "date": "2026-11-29",
-        "count": 0
-      },
-      {
         "date": "2026-11-30",
         "count": 0
       },
@@ -43586,15 +43811,15 @@
       },
       {
         "date": "2026-12-12",
+        "count": 0
+      },
+      {
+        "date": "2026-12-13",
         "count": 0
       }
     ],
     "Sourceboards_Accessories": [
       {
-        "date": "2026-11-29",
-        "count": 0
-      },
-      {
         "date": "2026-11-30",
         "count": 0
       },
@@ -43644,15 +43869,15 @@
       },
       {
         "date": "2026-12-12",
+        "count": 0
+      },
+      {
+        "date": "2026-12-13",
         "count": 0
       }
     ],
     "Sourceboards_Bearings": [
       {
-        "date": "2026-11-29",
-        "count": 0
-      },
-      {
         "date": "2026-11-30",
         "count": 0
       },
@@ -43702,15 +43927,15 @@
       },
       {
         "date": "2026-12-12",
+        "count": 0
+      },
+      {
+        "date": "2026-12-13",
         "count": 0
       }
     ],
     "Sourceboards_Completes": [
       {
-        "date": "2026-11-29",
-        "count": 0
-      },
-      {
         "date": "2026-11-30",
         "count": 0
       },
@@ -43760,6 +43985,10 @@
       },
       {
         "date": "2026-12-12",
+        "count": 0
+      },
+      {
+        "date": "2026-12-13",
         "count": 0
       }
     ],
@@ -43811,13 +44040,13 @@
       {
         "date": "2026-12-12",
         "count": 54
+      },
+      {
+        "date": "2026-12-13",
+        "count": 54
       }
     ],
     "Sourceboards_Packs": [
-      {
-        "date": "2026-11-29",
-        "count": 0
-      },
       {
         "date": "2026-11-30",
         "count": 0
@@ -43868,15 +44097,15 @@
       },
       {
         "date": "2026-12-12",
+        "count": 0
+      },
+      {
+        "date": "2026-12-13",
         "count": 0
       }
     ],
     "Sourceboards_Protection": [
       {
-        "date": "2026-11-29",
-        "count": 0
-      },
-      {
         "date": "2026-11-30",
         "count": 0
       },
@@ -43926,15 +44155,15 @@
       },
       {
         "date": "2026-12-12",
+        "count": 0
+      },
+      {
+        "date": "2026-12-13",
         "count": 0
       }
     ],
     "Sourceboards_Sneakers": [
       {
-        "date": "2026-11-29",
-        "count": 0
-      },
-      {
         "date": "2026-11-30",
         "count": 0
       },
@@ -43984,15 +44213,15 @@
       },
       {
         "date": "2026-12-12",
+        "count": 0
+      },
+      {
+        "date": "2026-12-13",
         "count": 0
       }
     ],
     "Sourceboards_Trucks": [
       {
-        "date": "2026-11-29",
-        "count": 0
-      },
-      {
         "date": "2026-11-30",
         "count": 0
       },
@@ -44042,15 +44271,15 @@
       },
       {
         "date": "2026-12-12",
+        "count": 0
+      },
+      {
+        "date": "2026-12-13",
         "count": 0
       }
     ],
     "Sourceboards_Wheels": [
       {
-        "date": "2026-11-29",
-        "count": 0
-      },
-      {
         "date": "2026-11-30",
         "count": 0
       },
@@ -44100,15 +44329,15 @@
       },
       {
         "date": "2026-12-12",
+        "count": 0
+      },
+      {
+        "date": "2026-12-13",
         "count": 0
       }
     ],
     "TGM_Accessories": [
       {
-        "date": "2026-11-29",
-        "count": 12
-      },
-      {
         "date": "2026-11-30",
         "count": 11
       },
@@ -44158,15 +44387,15 @@
       },
       {
         "date": "2026-12-12",
+        "count": 12
+      },
+      {
+        "date": "2026-12-13",
         "count": 12
       }
     ],
     "TGM_Bearings": [
       {
-        "date": "2026-11-29",
-        "count": 8
-      },
-      {
         "date": "2026-11-30",
         "count": 8
       },
@@ -44217,13 +44446,13 @@
       {
         "date": "2026-12-12",
         "count": 7
+      },
+      {
+        "date": "2026-12-13",
+        "count": 7
       }
     ],
     "TGM_Completes": [
-      {
-        "date": "2026-11-29",
-        "count": 72
-      },
       {
         "date": "2026-11-30",
         "count": 72
@@ -44275,13 +44504,13 @@
       {
         "date": "2026-12-12",
         "count": 62
+      },
+      {
+        "date": "2026-12-13",
+        "count": 59
       }
     ],
     "TGM_Decks": [
-      {
-        "date": "2026-11-29",
-        "count": 157
-      },
       {
         "date": "2026-11-30",
         "count": 155
@@ -44333,13 +44562,13 @@
       {
         "date": "2026-12-12",
         "count": 144
+      },
+      {
+        "date": "2026-12-13",
+        "count": 140
       }
     ],
     "TGM_Packs": [
-      {
-        "date": "2026-11-29",
-        "count": 0
-      },
       {
         "date": "2026-11-30",
         "count": 0
@@ -44390,15 +44619,15 @@
       },
       {
         "date": "2026-12-12",
+        "count": 0
+      },
+      {
+        "date": "2026-12-13",
         "count": 0
       }
     ],
     "TGM_Protection": [
       {
-        "date": "2026-11-29",
-        "count": 8
-      },
-      {
         "date": "2026-11-30",
         "count": 8
       },
@@ -44448,15 +44677,15 @@
       },
       {
         "date": "2026-12-12",
+        "count": 8
+      },
+      {
+        "date": "2026-12-13",
         "count": 8
       }
     ],
     "TGM_Sneakers": [
       {
-        "date": "2026-11-29",
-        "count": 0
-      },
-      {
         "date": "2026-11-30",
         "count": 0
       },
@@ -44507,13 +44736,13 @@
       {
         "date": "2026-12-12",
         "count": 0
+      },
+      {
+        "date": "2026-12-13",
+        "count": 0
       }
     ],
     "TGM_Trucks": [
-      {
-        "date": "2026-11-29",
-        "count": 14
-      },
       {
         "date": "2026-11-30",
         "count": 14
@@ -44565,13 +44794,13 @@
       {
         "date": "2026-12-12",
         "count": 14
+      },
+      {
+        "date": "2026-12-13",
+        "count": 14
       }
     ],
     "TGM_Wheels": [
-      {
-        "date": "2026-11-29",
-        "count": 31
-      },
       {
         "date": "2026-11-30",
         "count": 31
@@ -44623,13 +44852,13 @@
       {
         "date": "2026-12-12",
         "count": 33
+      },
+      {
+        "date": "2026-12-13",
+        "count": 32
       }
     ],
     "Tactics_Accessories": [
-      {
-        "date": "2026-11-29",
-        "count": 0
-      },
       {
         "date": "2026-11-30",
         "count": 0
@@ -44680,15 +44909,15 @@
       },
       {
         "date": "2026-12-12",
+        "count": 0
+      },
+      {
+        "date": "2026-12-13",
         "count": 0
       }
     ],
     "Tactics_Bearings": [
       {
-        "date": "2026-11-29",
-        "count": 8
-      },
-      {
         "date": "2026-11-30",
         "count": 8
       },
@@ -44739,13 +44968,13 @@
       {
         "date": "2026-12-12",
         "count": 8
+      },
+      {
+        "date": "2026-12-13",
+        "count": 8
       }
     ],
     "Tactics_Completes": [
-      {
-        "date": "2026-11-29",
-        "count": 28
-      },
       {
         "date": "2026-11-30",
         "count": 27
@@ -44797,13 +45026,13 @@
       {
         "date": "2026-12-12",
         "count": 31
+      },
+      {
+        "date": "2026-12-13",
+        "count": 31
       }
     ],
     "Tactics_Decks": [
-      {
-        "date": "2026-11-29",
-        "count": 3
-      },
       {
         "date": "2026-11-30",
         "count": 3
@@ -44855,13 +45084,13 @@
       {
         "date": "2026-12-12",
         "count": 38
+      },
+      {
+        "date": "2026-12-13",
+        "count": 38
       }
     ],
     "Tactics_Packs": [
-      {
-        "date": "2026-11-29",
-        "count": 26
-      },
       {
         "date": "2026-11-30",
         "count": 25
@@ -44913,6 +45142,10 @@
       {
         "date": "2026-12-12",
         "count": 15
+      },
+      {
+        "date": "2026-12-13",
+        "count": 15
       }
     ],
     "Tactics_Protection": [
@@ -44951,13 +45184,13 @@
       {
         "date": "2026-12-12",
         "count": 5
+      },
+      {
+        "date": "2026-12-13",
+        "count": 4
       }
     ],
     "Tactics_Sneakers": [
-      {
-        "date": "2026-11-29",
-        "count": 32
-      },
       {
         "date": "2026-11-30",
         "count": 32
@@ -45008,6 +45241,10 @@
       },
       {
         "date": "2026-12-12",
+        "count": 29
+      },
+      {
+        "date": "2026-12-13",
         "count": 29
       }
     ],
@@ -45047,13 +45284,13 @@
       {
         "date": "2026-12-12",
         "count": 7
+      },
+      {
+        "date": "2026-12-13",
+        "count": 7
       }
     ],
     "Tactics_Wheels": [
-      {
-        "date": "2026-11-29",
-        "count": 0
-      },
       {
         "date": "2026-11-30",
         "count": 0
@@ -45104,15 +45341,15 @@
       },
       {
         "date": "2026-12-12",
+        "count": 1
+      },
+      {
+        "date": "2026-12-13",
         "count": 1
       }
     ],
     "Triple 8_Protection": [
       {
-        "date": "2026-11-29",
-        "count": 12
-      },
-      {
         "date": "2026-11-30",
         "count": 12
       },
@@ -45162,15 +45399,15 @@
       },
       {
         "date": "2026-12-12",
+        "count": 10
+      },
+      {
+        "date": "2026-12-13",
         "count": 10
       }
     ],
     "Zeitbike_Protection": [
       {
-        "date": "2026-11-29",
-        "count": 0
-      },
-      {
         "date": "2026-11-30",
         "count": 0
       },
@@ -45220,15 +45457,15 @@
       },
       {
         "date": "2026-12-12",
+        "count": 0
+      },
+      {
+        "date": "2026-12-13",
         "count": 0
       }
     ],
     "Zumiez_Accessories": [
       {
-        "date": "2026-11-29",
-        "count": 8
-      },
-      {
         "date": "2026-11-30",
         "count": 8
       },
@@ -45278,15 +45515,15 @@
       },
       {
         "date": "2026-12-12",
+        "count": 8
+      },
+      {
+        "date": "2026-12-13",
         "count": 8
       }
     ],
     "Zumiez_Bearings": [
       {
-        "date": "2026-11-29",
-        "count": 0
-      },
-      {
         "date": "2026-11-30",
         "count": 0
       },
@@ -45337,13 +45574,13 @@
       {
         "date": "2026-12-12",
         "count": 0
+      },
+      {
+        "date": "2026-12-13",
+        "count": 0
       }
     ],
     "Zumiez_Decks": [
-      {
-        "date": "2026-11-29",
-        "count": 257
-      },
       {
         "date": "2026-11-30",
         "count": 266
@@ -45395,13 +45632,13 @@
       {
         "date": "2026-12-12",
         "count": 244
+      },
+      {
+        "date": "2026-12-13",
+        "count": 208
       }
     ],
     "Zumiez_Packs": [
-      {
-        "date": "2026-11-29",
-        "count": 42
-      },
       {
         "date": "2026-11-30",
         "count": 41
@@ -45453,13 +45690,13 @@
       {
         "date": "2026-12-12",
         "count": 44
+      },
+      {
+        "date": "2026-12-13",
+        "count": 44
       }
     ],
     "Zumiez_Protection": [
-      {
-        "date": "2026-11-29",
-        "count": 6
-      },
       {
         "date": "2026-11-30",
         "count": 6
@@ -45511,13 +45748,13 @@
       {
         "date": "2026-12-12",
         "count": 4
+      },
+      {
+        "date": "2026-12-13",
+        "count": 3
       }
     ],
     "Zumiez_Sneakers": [
-      {
-        "date": "2026-11-29",
-        "count": 11
-      },
       {
         "date": "2026-11-30",
         "count": 12
@@ -45569,13 +45806,13 @@
       {
         "date": "2026-12-12",
         "count": 8
+      },
+      {
+        "date": "2026-12-13",
+        "count": 8
       }
     ],
     "Zumiez_Trucks": [
-      {
-        "date": "2026-11-29",
-        "count": 43
-      },
       {
         "date": "2026-11-30",
         "count": 43
@@ -45627,13 +45864,13 @@
       {
         "date": "2026-12-12",
         "count": 39
+      },
+      {
+        "date": "2026-12-13",
+        "count": 39
       }
     ],
     "Zumiez_Wheels": [
-      {
-        "date": "2026-11-29",
-        "count": 10
-      },
       {
         "date": "2026-11-30",
         "count": 10
@@ -45684,6 +45921,10 @@
       },
       {
         "date": "2026-12-12",
+        "count": 9
+      },
+      {
+        "date": "2026-12-13",
         "count": 9
       }
     ],
@@ -45731,13 +45972,13 @@
       {
         "date": "2026-12-12",
         "count": 3
+      },
+      {
+        "date": "2026-12-13",
+        "count": 3
       }
     ],
     "evo_Bearings": [
-      {
-        "date": "2026-11-29",
-        "count": 2
-      },
       {
         "date": "2026-11-30",
         "count": 2
@@ -45789,13 +46030,13 @@
       {
         "date": "2026-12-12",
         "count": 1
+      },
+      {
+        "date": "2026-12-13",
+        "count": 1
       }
     ],
     "evo_Completes": [
-      {
-        "date": "2026-11-29",
-        "count": 8
-      },
       {
         "date": "2026-11-30",
         "count": 7
@@ -45847,6 +46088,10 @@
       {
         "date": "2026-12-12",
         "count": 4
+      },
+      {
+        "date": "2026-12-13",
+        "count": 4
       }
     ],
     "evo_Decks": [
@@ -45893,13 +46138,13 @@
       {
         "date": "2026-12-12",
         "count": 2
+      },
+      {
+        "date": "2026-12-13",
+        "count": 2
       }
     ],
     "evo_Packs": [
-      {
-        "date": "2026-11-29",
-        "count": 2
-      },
       {
         "date": "2026-11-30",
         "count": 1
@@ -45950,6 +46195,10 @@
       },
       {
         "date": "2026-12-12",
+        "count": 0
+      },
+      {
+        "date": "2026-12-13",
         "count": 0
       }
     ],
@@ -45997,13 +46246,13 @@
       {
         "date": "2026-12-12",
         "count": 6
+      },
+      {
+        "date": "2026-12-13",
+        "count": 6
       }
     ],
     "evo_Sneakers": [
-      {
-        "date": "2026-11-29",
-        "count": 0
-      },
       {
         "date": "2026-11-30",
         "count": 0
@@ -46055,6 +46304,10 @@
       {
         "date": "2026-12-12",
         "count": 0
+      },
+      {
+        "date": "2026-12-13",
+        "count": 0
       }
     ],
     "evo_Trucks": [
@@ -46101,6 +46354,10 @@
       {
         "date": "2026-12-12",
         "count": 12
+      },
+      {
+        "date": "2026-12-13",
+        "count": 12
       }
     ],
     "evo_Wheels": [
@@ -46146,6 +46403,10 @@
       },
       {
         "date": "2026-12-12",
+        "count": 4
+      },
+      {
+        "date": "2026-12-13",
         "count": 4
       }
     ]
