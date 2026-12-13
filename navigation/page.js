@@ -9171,6 +9171,7 @@ function initPromoStrip() {
     const details = document.getElementById("promoDetails");
     const copied = document.getElementById("promoCopied");
     const offers = Array.from(rail.children);
+    offers.forEach((offer, idx) => { offer._promoOrder = idx; });
     const hover = window.matchMedia("(hover: hover)");
     const reportApiBase = String(
         (typeof window !== "undefined" && (window.SKATEDEALS_ALERTS?.apiBase || window.SHRED_SEARCH_MISS_API_BASE)) || ""
@@ -9180,6 +9181,39 @@ function initPromoStrip() {
     let detailOffer = null;
     let copyTimer;
     let closeTimer;
+
+    function parseIsoDate(raw) {
+        if (!raw || !/^\d{4}-\d{2}-\d{2}$/.test(raw)) return null;
+        const [y, m, d] = raw.split("-").map(Number);
+        const date = new Date(y, m - 1, d);
+        if (date.getFullYear() !== y || date.getMonth() !== m - 1 || date.getDate() !== d) return null;
+        return date;
+    }
+
+    function syncUrgencyTag(offer, todayDate) {
+        const existing = offer.querySelector(".promo-tag-urgent");
+        const endDate = parseIsoDate(offer.dataset.ends || "");
+        if (!endDate) {
+            existing?.remove();
+            return;
+        }
+        const daysLeft = Math.round((endDate.getTime() - todayDate.getTime()) / 86400000);
+        const label = daysLeft === 0 ? "Ends today" : (daysLeft === 1 ? "Ends tomorrow" : "");
+        if (!label) {
+            existing?.remove();
+            return;
+        }
+        if (existing) {
+            if (existing.textContent !== label) existing.textContent = label;
+            return;
+        }
+        const badge = document.createElement("span");
+        badge.className = "promo-tag promo-tag-urgent";
+        badge.textContent = label;
+        const anchor = offer.querySelector("[data-promo-details]") || offer.querySelector("[data-dismiss-promo]");
+        if (anchor) offer.insertBefore(badge, anchor);
+        else offer.appendChild(badge);
+    }
 
     function parsePromoId(offer) {
         if (!offer || !offer.dataset.promoId) return null;
@@ -9276,18 +9310,42 @@ function initPromoStrip() {
 
     repaintPromoStrip = function () {
         const now = new Date();
+        const todayDate = new Date(now.getFullYear(), now.getMonth(), now.getDate());
         const today = [now.getFullYear(), now.getMonth() + 1, now.getDate()]
             .map(value => String(value).padStart(2, "0")).join("-");
         const next = offers.filter(offer => !dismissed.has(offer.dataset.promoId)
             && (!offer.dataset.ends || offer.dataset.ends >= today)
             && (state.store === "all" || storeSelected(offer.dataset.store)));
-        if (next.length !== active.length || next.some((offer, i) => offer !== active[i])) {
+        next.forEach(offer => syncUrgencyTag(offer, todayDate));
+
+        const activePart = state.part && state.part !== "all" ? state.part : "";
+        const hasCatInfo = Boolean(activePart) && next.some(offer => Boolean(offer.dataset.categories));
+        const rankOf = offer => {
+            if (!hasCatInfo) return 0;
+            const raw = offer.dataset.categories || "";
+            if (!raw) return 0;
+            if (raw.split("|").includes(activePart)) return 0;
+            const kind = offer.dataset.kind || "";
+            const isSitewide = kind === "sitewide_auto" || kind === "sitewide_code";
+            if (isSitewide) return (offer.dataset.scope || "") === "narrow" ? 1 : 0;
+            return 2;
+        };
+        next.sort((a, b) => (rankOf(a) - rankOf(b)) || (a._promoOrder - b._promoOrder));
+        const nextSet = new Set(next);
+        offers.forEach(offer => {
+            offer.classList.toggle("promo-off-cat", hasCatInfo && nextSet.has(offer) && rankOf(offer) === 2);
+        });
+
+        const orderChanged = next.length !== active.length || next.some((offer, i) => offer !== active[i]);
+        if (orderChanged) {
+            next.forEach(offer => rail.appendChild(offer));
+            offers.forEach(offer => { if (!nextSet.has(offer)) rail.appendChild(offer); });
             rail.scrollLeft = 0;
             closeDetails();
             hidePopup(copied);
         }
         active = next;
-        offers.forEach(offer => { offer.hidden = !active.includes(offer); });
+        offers.forEach(offer => { offer.hidden = !nextSet.has(offer); });
         strip.hidden = !active.length;
         title.textContent = "Sales & promos (" + active.length + ")";
         row.hidden = collapsed;

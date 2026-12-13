@@ -677,6 +677,13 @@
     --promo-surface: #fff;
     --promo-code-bg: #eff6ff;
     --promo-auto-bg: #fffbeb;
+    --promo-auto-border: #f59e0b;
+    --promo-member-bg: #eef2ff;
+    --promo-member-border: #818cf8;
+    --promo-tag-member-bg: #e0e7ff;
+    --promo-tag-member-fg: #3730a3;
+    --promo-tag-urgent-bg: #fee2e2;
+    --promo-tag-urgent-fg: #991b1b;
     --promo-coupon-border: #60a5fa;
     --promo-text: #1e293b;
     --promo-link: #1d4f91;
@@ -691,6 +698,13 @@
         --promo-surface: #1e293b;
         --promo-code-bg: #172e4a;
         --promo-auto-bg: #39301e;
+        --promo-auto-border: #d97706;
+        --promo-member-bg: #26254a;
+        --promo-member-border: #818cf8;
+        --promo-tag-member-bg: #312e81;
+        --promo-tag-member-fg: #e0e7ff;
+        --promo-tag-urgent-bg: #7f1d1d;
+        --promo-tag-urgent-fg: #fecaca;
         --promo-coupon-border: #93c5fd;
         --promo-text: #f1f5f9;
         --promo-link: #bfdbfe;
@@ -735,11 +749,39 @@
     background: var(--promo-code-bg);
     scroll-snap-align: start;
 }
-.promo-offer.promo-automatic { background: var(--promo-auto-bg); }
-.promo-offer a { color: var(--promo-link); }
+.promo-offer.promo-automatic {
+    background: var(--promo-auto-bg);
+    border-color: color-mix(in srgb, var(--promo-auto-border) 42%, var(--promo-border));
+}
+.promo-offer.promo-member {
+    background: var(--promo-member-bg);
+    border-color: color-mix(in srgb, var(--promo-member-border) 50%, var(--promo-border));
+}
+.promo-offer.promo-off-cat { opacity: 0.78; }
+.promo-offer.promo-off-cat:hover, .promo-offer.promo-off-cat:focus-within { opacity: 1; }
+.promo-offer a { color: var(--promo-link); font-weight: 600; }
 .promo-headline::before, .promo-headline::after { content: " · "; }
 .promo-headline::before { margin-right: 3px; }
 .promo-headline::after { margin-left: 3px; }
+.promo-tag {
+    display: inline-flex;
+    align-items: center;
+    flex: none;
+    padding: 1px 6px;
+    border-radius: 999px;
+    font-size: 10.5px;
+    font-weight: 600;
+    line-height: 1.35;
+    white-space: nowrap;
+}
+.promo-tag-member {
+    background: var(--promo-tag-member-bg);
+    color: var(--promo-tag-member-fg);
+}
+.promo-tag-urgent {
+    background: var(--promo-tag-urgent-bg);
+    color: var(--promo-tag-urgent-fg);
+}
 .promo-strip .promo-offer button { align-self: stretch; min-width: 24px; }
 .promo-offer code {
     padding: 2px 4px;

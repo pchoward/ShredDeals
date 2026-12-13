@@ -203,3 +203,23 @@ Full audit and findings: `docs/wave-c-filter-audit-report.md`. Update its Sectio
   - a fixture listing with `sw` shows the row;
   - a tap swaps the image and price;
   - a listing without `sw` is unchanged, at 1280 px and 390 px.
+
+---
+
+## Wave D: Next-Level Promo & Site-Sale Engine (owner, 2026-12-13)
+Full architecture, additive `promos.json` contract (`kind`, `requirement`, `categories`, `extracted_by`), and resolution log: **`docs/wave-d-promo-engine.md`**.
+
+### D-A1 (P0). Sport promo strip upgrade (scope, tags, urgency, category-aware ranking)
+**Why:** Today's strip hides scope (`sitewide`, `Extra 20% off`, `Free account`, `Ends today/tomorrow`) inside `ⓘ` or omits it, and sorts narrow single-category brands (`G-Form`) ahead of full-line sitewide offers (`SkateWarehouse`) even while browsing `Skate > Decks`.
+
+**Wanted:**
+- **Inline scope & tags:** Surface concise scope right on each chip (`20% off sitewide`, `Extra 15% off`), plus compact semantic pills for `Free account` (`requirement: "free_account"` or `kind: "member_full_price"`) and urgency (`Ends today` / `Ends tomorrow` computed client-side from `data-ends`).
+- **Category-aware ordering:** Stamp `data-categories` (from additive `promo.categories` or inferred from which headings that store actually stocks in the sport's catalog) and `data-kind`; when a category heading is active, order sitewide and matching-category promos ahead of unrelated narrow-category promos while keeping all offers visible in the strip.
+- **Visual hierarchy & layout invariants:** Distinct subtle styling for automatic sitewide, member full-price, and code offers in light & dark mode; preserve single-row `36–40 px` chip height, `0 px` horizontal overflow, and every existing `ci/audit_sports.cjs` assertion (dismissal, copy, "Didn't work?", store filter, expiration, `1280 px` and `390 px`).
+- **Published assets:** Run `python3 -m previews.publish` so `navigation/page.{js,css}`, `navigation/mobile.css`, and `index.html` stay synced.
+
+### D-A2 (P1). Top deals active sitewide promos strip
+**Why:** `Top deals` (`?sport=top`) currently shows 0 active sitewide promos even when major flagship sales are live.
+
+**Wanted:** Once Claude's `D-C4` publishes active sitewide/high-impact promos in the Top deals feed (`navigation/top-deals.json` or sibling feed), render a compact dismissible promo strip above the Top deals grid matching the sport strip's design language at `1280 px` and `390 px`.
+

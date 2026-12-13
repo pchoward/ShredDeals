@@ -861,3 +861,14 @@ Remember to add `test_filter_invariants.py` to `_config.yml` `exclude`.
 1. Add `ci/check_sport_filters.cjs` to the `filters` browser CI shard (`ci/browser_plan.cjs`), running one realistic multi-filter scenario per sport (Skate deck width+discount, BMX 21" frame + Seat Style, MTB 29" tubeless 2.4–2.6" tire, Ski 170–179 cm + waist, Snowboard wide + ride style) and verifying: displayed chip count === actual matched row count, multi-select OR, cross-facet AND, single-chip removal, Clear All, Cards/Table/Across-stores parity, deep-link reload, browser Back/Forward, Saved Views round-trip, and zero cross-sport param bleed.
 2. Incorporate Antigravity's `C-A3` production-scale multi-filter latency scenarios (`ci/bench_filter_latency.cjs` — MTB Tires & Ski Skis click + Clear All timings) into the Performance Drift Monitor (`ci/performance_browser.cjs` / `ci/performance_metrics.py`) so future regressions above budget are caught automatically.
 
+---
+
+## Wave D: Promo & Site-Sale Engine Verification (owner, 2026-12-13)
+Full architecture and additive `promos.json` contract: **`docs/wave-d-promo-engine.md`**. Coordinate with Claude (`D-C1`–`D-C4`) and Antigravity (`D-A1`–`D-A2`).
+
+### D-X1 (P1). Golden promo fixture corpus & promo strip browser regression suite
+**Wanted:**
+1. Maintain an anonymized golden fixture corpus under `tests/fixtures/promos/` covering real newsletter + store-banner captures (sitewide auto like SkateWarehouse 20%, limited-time free-account like evo `MEMBER30`, multi-tier codes like Dan's Comp/NHS, and mandatory exclusions like Tactics `"Up to 75% off"` catalog markdown, Christy `SEASON25` rental, Smith `GRX30` Rx, shipping-only, gift-card, and evergreen welcome codes) with deterministic unit assertions so neither regex tweaks nor Workers AI prompt edits can regress known cases.
+2. Extend browser regression coverage in `ci/` for Wave D promo UX at `1280 px` and `390 px`: inline scope labels, `Free account` badge + details popover text, live `Ends today`/`Ends tomorrow` urgency pills, category-aware promo ordering when switching headings, single-row `36–40 px` chip height invariant, and Top deals (`?sport=top`) promo strip once `D-A2` lands.
+
+

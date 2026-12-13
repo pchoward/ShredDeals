@@ -64,6 +64,7 @@ jobs:
           WORKER_DAILY_EMAILS_PER_SUBSCRIBER: ${{ vars.WORKER_DAILY_EMAILS_PER_SUBSCRIBER }}
           WORKER_CATALOG_SEARCH_ENABLED: ${{ vars.WORKER_CATALOG_SEARCH_ENABLED }}
           WORKER_NEWSLETTER_INBOX: ${{ vars.WORKER_NEWSLETTER_INBOX }}
+          WORKER_CONFIRM_FORWARD_TO: ${{ vars.WORKER_CONFIRM_FORWARD_TO }}
         run: python3 worker/write_wrangler_toml.py
 
       - name: Preview (dry run)

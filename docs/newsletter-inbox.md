@@ -54,6 +54,25 @@ against a strict pattern.
    Warehouse (owner, 2026-12-10). These are owner-approved subscriptions only
    (CLAUDE.md).
 
+## Wave D capture (D-C1, 2026-12-13)
+- **Picture banners:** besides the plain-text part, the Worker keeps the HTML
+  part's image alt text and Shopify `/discount/CODE` links. When the plain
+  part is only a stub ("View in browser"), the whole HTML text is kept.
+- **Dropped mail is counted:** mail from a domain not in `SENDERS`, mail
+  failing DMARC and oversized mail are counted in D1 `newsletter_drops`
+  (migration `0005`): day, sender domain, reason, count and an 80-character
+  subject, kept 30 days. The signed list returns them, and the newsletter job
+  logs one line each: `Newsletter drop: <domain> <reason> xN, last '<subject>'`.
+  A store mailing from a new domain shows up there; add it to `SENDERS`.
+- **Sign-up confirmations are forwarded:** set the repository variable
+  `WORKER_CONFIRM_FORWARD_TO` to the owner's address (it must be a verified
+  destination in Email Routing → Destination addresses) and redeploy. A
+  "confirm your subscription" mail from a known store (DMARC passed) is then
+  forwarded there and also stored. So `deals@` can stay on the Worker; it no
+  longer has to be routed to Gmail for sign-ups. Unknown or unauthenticated
+  senders are never forwarded. A new store's confirmation is only forwarded
+  once its domain is in `SENDERS`.
+
 ## Adding a store
 Add its sending domain to `SENDERS` in `worker/src/newsletters.js` (redeploy),
 and its name, homepage and sports to `NEWSLETTER_STORES` in `promos.py`, with
