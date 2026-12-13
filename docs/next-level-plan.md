@@ -148,4 +148,23 @@ Standing rules apply: filters stay fully visible (Tactics-inspired and expanded 
   - **C-X1 (P1):** Cross-sport filter invariant test suite (`test_filter_invariants.py`).
   - **C-X2 (P1):** 5-sport Playwright multi-filter matrix (`ci/check_sport_filters.cjs`) + folding `C-A3`'s MTB/Ski multi-filter latency scenarios (`ci/bench_filter_latency.cjs`) into Performance Drift Monitor (`ci/performance_browser.cjs` / `ci/performance_metrics.py`).
 
+---
+
+## Wave D: Next-Level Promo & Site-Sale Engine (owner, 2026-12-13)
+Full architecture, root causes, additive `promos.json` contract, and resolution log: **`docs/wave-d-promo-engine.md`**.
+
+Zero-cost 4-layer upgrade so ShredDeals reliably catches sitewide sales, checkout codes, and limited-time free-account promos (like SkateWarehouse 20% sitewide and evo `MEMBER30`) without hallucinations or recurring API spend (Cloudflare Workers AI Free tier 10k Neurons/day + public GitHub Actions Playwright).
+
+- **Antigravity (`docs/antigravity-backlog.md`, D-A1–D-A2):**
+  - **D-A1 (P0):** Upgrade sport promo strip (`page.py`, `page.js`, `mobile.css`): inline scope (`sitewide`, `Extra N% off`), `Free account` & live `Ends today/tomorrow` tags, category-aware ordering (sitewide + matching category ahead of narrow single-category brands like G-Form on Skate Decks), keeping single-row `36–40 px` chips at `1280 px` and `390 px`.
+  - **D-A2 (P1):** Surface active sitewide promos on `Top deals` (`?sport=top`) once `D-C4` publishes the feed.
+- **Claude (`docs/wave-d-promo-engine.md`, D-C1–D-C4):**
+  - **D-C1 (P0):** Worker capture upgrade (`worker/src/newsletters.js`): merge `text/plain` + HTML + `<img alt>` + `/discount/` links; log rejected/unmatched senders in D1 `newsletter_drops`; auto-forward confirmation emails.
+  - **D-C2 (P0):** Store-page capture (`promos.py` + `promo-check.yml`): capture `<img alt>`/`aria-label`, add explicit `PROMO_URLS`, and run targeted headless Playwright banner/modal capture for ~12 flagship retailers.
+  - **D-C3 (P1):** Free Cloudflare Workers AI strict-JSON extractor on new emails & changed banners + hard deterministic verbatim-match validator + `member_full_price` carve-out (`evo MEMBER30`) + additive `promos.json` fields (`kind`, `requirement`, `categories`, `extracted_by`) + regex fallback.
+  - **D-C4 (P1):** Daily `docs/promo-health.md` report (silent stores, `newsletter_drops`, near-miss emails/banners) + Top deals active sitewide promos feed.
+- **Codex (`docs/codex-backlog-2026-11-07.md`, D-X1):**
+  - **D-X1 (P1):** Golden promo fixture corpus (`tests/fixtures/promos/`) + Playwright regression coverage for inline scope, `Free account`, urgency pills, category-aware ordering, and Top deals promo strip.
+
+
 
