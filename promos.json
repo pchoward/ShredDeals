@@ -2,15 +2,18 @@
  "updated": "2026-12-13",
  "promos": [
   {
-   "code": "SEASON25",
-   "ends": "",
-   "percent": 25,
-   "url": "https://www.christysports.com/",
-   "store": "Christy Sports",
+   "code": "WINTERWATTS",
+   "ends": "2026-12-22",
+   "percent": 20,
+   "up_to": true,
+   "reach": "full-price items",
+   "store": "Competitive Cyclist",
+   "url": "https://www.competitivecyclist.com/",
    "sports": [
-    "ski"
+    "mtb"
    ],
-   "first_seen": "2026-12-03",
+   "source": "email",
+   "first_seen": "2026-12-13",
    "last_seen": "2026-12-13"
   },
   {
@@ -133,17 +136,39 @@
    "last_seen": "2026-12-13"
   },
   {
-   "code": "GRX30",
+   "code": "HELLO15",
    "ends": "",
+   "percent": 15,
+   "reach": "full-price items",
+   "minimum": 250,
+   "store": "Tactics",
+   "url": "https://www.tactics.com/",
+   "sports": [
+    "bmx",
+    "skate",
+    "snowboard"
+   ],
+   "source": "email",
+   "first_seen": "2026-12-13",
+   "last_seen": "2026-12-13"
+  },
+  {
+   "code": "",
+   "auto": true,
    "percent": 30,
-   "minimum": 275,
-   "url": "https://www.smithoptics.com/",
-   "store": "Smith",
+   "up_to": true,
+   "reach": "one full-price item",
+   "ends": "2026-12-14",
+   "requirement": "free_account",
+   "kind": "member_full_price",
+   "url": "https://www.evo.com/",
+   "store": "evo",
    "sports": [
     "mtb",
+    "skate",
     "ski"
    ],
-   "first_seen": "2026-12-09",
+   "first_seen": "2026-12-13",
    "last_seen": "2026-12-13"
   }
  ]
