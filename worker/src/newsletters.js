@@ -5,7 +5,11 @@
 // NEWSLETTER_INBOX, its From domain is a known store's (SENDERS), and
 // Cloudflare's own Authentication-Results says DMARC passed for that domain,
 // so a forged "From: jensonusa.com" is dropped. Everything else is dropped
-// silently. The store name comes from SENDERS, never from the mail.
+// (each drop is counted by sender domain in `newsletter_drops`, so the promo
+// check can name stores whose mail is lost). The store name comes from
+// SENDERS, never from the mail. Subscription-confirmation mail from a known
+// store is also forwarded to CONFIRM_FORWARD_TO when that is set (Wave D,
+// D-C1), so the inbox never has to be routed away from this Worker.
 //
 // The promo check (promos.py, GitHub Actions) reads stored mail with a signed
 // GET /v1/internal/newsletters and finds codes with the same rules it uses on
@@ -87,6 +91,9 @@ export const MAX_RAW = 1_000_000; // bytes; bigger mail is dropped
 export const MAX_TEXT = 20_000; // characters of text kept per mail
 const MAX_LIST = 600; // ~60 stores mailing near daily (2026-12-10)
 export const KEEP_SECONDS = 45 * 86400;
+export const DROP_KEEP_SECONDS = 30 * 86400;
+const MAX_DROP_ROWS_PER_DAY = 200; // a spam flood can't fill the table
+const MAX_EXTRAS = 4000; // characters of HTML-only text (image alt, discount links) added to plain text
 const CLOCK_SKEW = 300;
 
 export function storeFor(domain, senders = SENDERS) {
@@ -152,9 +159,38 @@ function decodeBase64(text) {
   }
 }
 
+function attr(tag, name) {
+  const found = tag.match(new RegExp("\\s" + name + "\\s*=\\s*(?:\"([^\"]*)\"|'([^']*)'|([^\\s>]+))", "i"));
+  return found ? (found[1] ?? found[2] ?? found[3] ?? "") : "";
+}
+
+/** A Shopify "/discount/CODE" link's code, or "". */
+export function discountCode(href) {
+  let url = String(href || "").replace(/&amp;/gi, "&");
+  try { url = decodeURIComponent(url); } catch { /* keep as is */ }
+  const found = url.match(/\/discount\/([A-Za-z0-9][A-Za-z0-9_-]{1,22}[A-Za-z0-9])(?:[?"'#/&]|$)/);
+  return found ? found[1] : "";
+}
+
+/** Image alt text and discount-link codes: what a banner says when it is a picture. */
+function htmlExtras(html) {
+  const out = [];
+  for (const tag of String(html).match(/<(?:img|a)\b[^>]*>/gi) || []) {
+    const alt = tag.toLowerCase().startsWith("<img") ? attr(tag, "alt").trim() : "";
+    if (alt.length > 2) out.push(alt);
+    const code = tag.toLowerCase().startsWith("<a") ? discountCode(attr(tag, "href")) : "";
+    if (code) out.push(`/discount/${code}`);
+  }
+  return out;
+}
+
 export function htmlToText(html) {
   return String(html)
     .replace(/<(script|style|head)[\s\S]*?<\/\1>/gi, " ")
+    // A banner that is a picture: its alt text is the offer ("20% OFF SITEWIDE").
+    .replace(/<img\b[^>]*>/gi, (tag) => { const alt = attr(tag, "alt").trim(); return alt.length > 2 ? ` ${alt} ` : " "; })
+    // A Shopify discount link carries the code; promos.py reads "/discount/CODE".
+    .replace(/<a\b[^>]*>/gi, (tag) => { const code = discountCode(attr(tag, "href")); return code ? ` /discount/${code} ` : " "; })
     .replace(/<br\s*\/?>|<\/(p|div|tr|td|li|h\d)>/gi, "\n")
     .replace(/<[^>]+>/g, " ")
     .replace(/&nbsp;/gi, " ").replace(/&amp;/gi, "&").replace(/&lt;/gi, "<").replace(/&gt;/gi, ">")
@@ -164,7 +200,12 @@ export function htmlToText(html) {
     .trim();
 }
 
-/** Plain text and subject of a raw MIME message: text/plain parts, or HTML ones as text. */
+/**
+ * Plain text and subject of a raw MIME message. Plain-text parts come first;
+ * the HTML part adds what plain text leaves out (image alt text, discount
+ * links), or replaces a stub plain part outright (Wave D, D-C1: stores send a
+ * one-line text part next to an image-only HTML banner).
+ */
 export function mailText(raw) {
   const { headers, body } = headerBlock(raw);
   const subject = decodeWords((headers.subject || [""])[0]);
@@ -189,7 +230,15 @@ export function mailText(raw) {
     if (type.startsWith("text/plain")) plain.push(text);
     else if (type.startsWith("text/html")) html.push(text);
   })(headers, body, 0);
-  const text = plain.length ? plain.join("\n") : htmlToText(html.join("\n"));
+  const htmlText = htmlToText(html.join("\n"));
+  const plainText = plain.join("\n").trim();
+  let text;
+  if (!plainText) text = htmlText;
+  else if (htmlText.length > 3 * plainText.length + 200) text = plainText + "\n" + htmlText; // stub plain part
+  else {
+    const extras = [...new Set(htmlExtras(html.join("\n")))].filter((extra) => !plainText.includes(extra));
+    text = extras.length ? plainText + "\n" + extras.join("\n").slice(0, MAX_EXTRAS) : plainText;
+  }
   return { subject: subject.slice(0, 300), text: text.replace(/\r/g, "").slice(0, MAX_TEXT), headers };
 }
 
@@ -217,16 +266,17 @@ export async function receiveEmail(message, env, now = Math.floor(Date.now() / 1
   try {
     if (!newslettersEnabled(env)) return "disabled";
     if (String(message.to || "").toLowerCase() !== String(env.NEWSLETTER_INBOX).toLowerCase()) return "not_inbox";
-    if (Number(message.rawSize || 0) > MAX_RAW) return "too_big";
+    if (Number(message.rawSize || 0) > MAX_RAW) return drop(env, now, fromDomain(message.from), "too_big", "");
     const raw = await new Response(message.raw).text();
-    if (raw.length > MAX_RAW) return "too_big";
+    if (raw.length > MAX_RAW) return drop(env, now, fromDomain(message.from), "too_big", "");
     const mail = mailText(raw);
     const domain = fromDomain((mail.headers.from || [""])[0]);
     const sender = storeFor(domain);
-    if (!sender) return "unknown_sender";
+    if (!sender) return drop(env, now, domain, "unknown_sender", mail.subject);
     const results = (message.headers && message.headers.get && message.headers.get("Authentication-Results")) ||
       mail.headers["authentication-results"] || [];
-    if (!dmarcPassed(results, sender.domain)) return "not_authenticated";
+    if (!dmarcPassed(results, sender.domain)) return drop(env, now, domain, "not_authenticated", mail.subject);
+    if (isConfirmation(mail)) await forwardConfirmation(message, env);
     const key = await sha256((mail.headers["message-id"] || [raw])[0]);
     const stored = await env.DB
       .prepare("INSERT OR IGNORE INTO newsletters (message_key, store, received_at, subject, body) VALUES (?, ?, ?, ?, ?)")
@@ -237,6 +287,50 @@ export async function receiveEmail(message, env, now = Math.floor(Date.now() / 1
     console.log("newsletter dropped:", error && error.name);
     return "error";
   }
+}
+
+/** "Confirm your subscription" mail: the owner has to click its link. */
+const CONFIRM_SUBJECT = /\b(?:confirm|verify|verification|activate)\b.{0,40}\b(?:subscription|e-?mail|sign[\s-]?up|address|account)\b|\bplease\s+confirm\b|\bdouble[\s-]?opt[\s-]?in\b|\bone\s+more\s+step\b/i;
+const CONFIRM_BODY = /\b(?:confirm|verify)\s+(?:your\s+)?(?:subscription|e-?mail(?:\s+address)?|sign[\s-]?up)\b/i;
+
+export function isConfirmation(mail) {
+  return CONFIRM_SUBJECT.test(mail.subject || "") || CONFIRM_BODY.test(String(mail.text || "").slice(0, 3000));
+}
+
+async function forwardConfirmation(message, env) {
+  const to = String(env.CONFIRM_FORWARD_TO || "").trim();
+  if (!to.includes("@") || typeof message.forward !== "function") return;
+  try {
+    await message.forward(to);
+  } catch (error) {
+    console.log("confirmation not forwarded:", error && error.name);
+  }
+}
+
+function printable(text, limit) {
+  return String(text || "").replace(/[^\x20-\x7E\u00A0-\uFFFF]/g, " ").replace(/\s+/g, " ").trim().slice(0, limit);
+}
+
+/** Counts a dropped mail by day, sender domain and reason; returns the reason. Never throws. */
+async function drop(env, now, domain, reason, subject) {
+  try {
+    const day = Math.floor(now / 86400);
+    const host = String(domain || "").toLowerCase().replace(/[^a-z0-9.-]/g, "").slice(0, 120);
+    const updated = await env.DB
+      .prepare("UPDATE newsletter_drops SET count = count + 1, last_subject = ?, last_at = ? WHERE day = ? AND from_domain = ? AND reason = ?")
+      .bind(printable(subject, 80), now, day, host, reason).run();
+    if (!updated.meta || updated.meta.changes !== 1) {
+      const row = await env.DB.prepare("SELECT COUNT(*) AS n FROM newsletter_drops WHERE day = ?").bind(day).first();
+      if (!row || Number(row.n) < MAX_DROP_ROWS_PER_DAY) {
+        await env.DB
+          .prepare("INSERT OR IGNORE INTO newsletter_drops (day, from_domain, reason, count, last_subject, last_at) VALUES (?, ?, ?, 1, ?, ?)")
+          .bind(day, host, reason, printable(subject, 80), now).run();
+      }
+    }
+  } catch (error) {
+    console.log("drop not counted:", error && error.name);
+  }
+  return reason;
 }
 
 /**
@@ -268,9 +362,17 @@ export async function listNewsletters(request, env, now = Math.floor(Date.now() 
     const { results } = await env.DB
       .prepare("SELECT store, received_at, subject, body FROM newsletters WHERE received_at >= ? ORDER BY received_at DESC LIMIT ?")
       .bind(since, MAX_LIST).all();
+    const drops = await env.DB
+      .prepare("SELECT from_domain, reason, SUM(count) AS count, MAX(last_at) AS last_at, last_subject FROM newsletter_drops " +
+        "WHERE last_at >= ? GROUP BY from_domain, reason ORDER BY count DESC LIMIT 100")
+      .bind(since).all();
     return json(200, {
       newsletters: results.map((row) => ({
         store: row.store, received_at: row.received_at, subject: row.subject, text: row.body,
+      })),
+      drops: drops.results.map((row) => ({
+        domain: row.from_domain, reason: row.reason, count: Number(row.count), last_at: row.last_at,
+        subject: row.last_subject,
       })),
     });
   } catch (error) {
@@ -282,6 +384,7 @@ export async function listNewsletters(request, env, now = Math.floor(Date.now() 
 /** Daily: forget mail older than KEEP_SECONDS. */
 export async function pruneNewsletters(db, now = Math.floor(Date.now() / 1000)) {
   const result = await db.prepare("DELETE FROM newsletters WHERE received_at < ?").bind(now - KEEP_SECONDS).run();
+  await db.prepare("DELETE FROM newsletter_drops WHERE last_at < ?").bind(now - DROP_KEEP_SECONDS).run();
   await db.prepare("DELETE FROM nonces WHERE expires_at < ?").bind(now).run();
   return result.meta ? result.meta.changes : 0;
 }
