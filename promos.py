@@ -50,7 +50,16 @@ _UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
 # A homepage link to a sale page worth reading.
 _SALE_LINK = re.compile(
     r"black[\s_-]*(?:friday|november|week)|cyber|bfcm|doorbuster|holiday[\s_-]*sale|flash[\s_-]*sale|"
-    r"(?:^|[/_-])sales?(?:$|[/_-])|promo|deals?(?:$|[/_-])|clearance|warehouse[\s_-]*sale", re.I)
+    r"(?:^|[/_-])sales?(?:$|[/_-])|promo|deals?(?:$|[/_-])|clearance|warehouse[\s_-]*sale|"
+    # A store's own coupon page (Wave D, D-C2: evo's /pages/evo-coupon-codes-current-offers).
+    r"coupons?|(?:^|[/_-])offers?(?:$|[/_-])", re.I)
+_COUPON_LINK = re.compile(r"coupons?|promo[\s_-]*codes?|(?:^|[/_-])offers?(?:$|[/_-])", re.I)
+# Coupon pages a store's homepage doesn't link plainly (Wave D, D-C2), read
+# after the homepage like a sale link, robots.txt permitting. Only pages
+# checked to exist; a stale one just logs "not read".
+PROMO_URLS = {
+    "https://www.evo.com": ("/pages/evo-coupon-codes-current-offers",),  # 200, 2026-12-13
+}
 _CODE = r"([A-Z0-9](?:[A-Z0-9_-]{1,22})[A-Z0-9])"
 _CODE_PHRASES = (
     re.compile(r"(?i:use|with|enter|apply|promo|discount|coupon)\s+(?i:the\s+)?(?i:promo\s+|discount\s+|coupon\s+)?"
@@ -92,6 +101,13 @@ def page_text(raw):
     described = " ".join(m.group(1) for m in re.finditer(
         r'<meta[^>]+(?:name|property)="(?:description|og:description)"[^>]+content="([^"]*)"', raw, re.I))
     body = re.sub(r"(?is)<(script|style|noscript|template)[^>]*>.*?</\1>", " ", raw)
+    # A banner that is a picture says its offer in the alt text, and an icon
+    # button may say it in aria-label (Wave D, D-C2). Labels only when they
+    # name a discount, so "Open menu" doesn't join the text.
+    body = re.sub(r'(?is)<img\b[^>]*?\balt\s*=\s*"([^"]{3,300})"[^>]*>', r" \1 ", body)
+    body = re.sub(r'(?is)<[a-z][^>]*?\baria-label\s*=\s*"([^"]{3,300})"[^>]*>',
+                  lambda m: f" {m.group(1)} " if re.search(r"%|\$\s?\d|\bcode\b|\boff\b", m.group(1), re.I) else " ",
+                  body)
     body = re.sub(r"<[^>]+>", " ", body)
     return re.sub(r"\s+", " ", html_lib.unescape(described + " " + body)).strip()
 
@@ -446,8 +462,10 @@ def sale_links(raw, base):
         url = f"https://{parts.netloc}{parts.path}"
         if url not in links:
             links.append(url)
-    # Seasonal pages first: "black-friday" before a standing "/collections/sale".
-    links.sort(key=lambda url: 0 if re.search(r"black|cyber|bfcm|doorbuster|holiday|flash|promo", url, re.I) else 1)
+    # A coupon page first (it lists the codes), then seasonal pages:
+    # "black-friday" before a standing "/collections/sale".
+    links.sort(key=lambda url: 0 if _COUPON_LINK.search(urllib.parse.urlsplit(url).path)
+               else 1 if re.search(r"black|cyber|bfcm|doorbuster|holiday|flash|promo", url, re.I) else 2)
     return links[:MAX_LINKS]
 
 
@@ -479,7 +497,12 @@ def scan_store(name, base, fetch=None, sleep=time.sleep, today=None):
         logger.info("%s: homepage not read (%s)", name, type(exc).__name__)
         return [], False
     promos = {promo["code"]: dict(promo, url=home_url) for promo in find(home, today)}
-    for url in sale_links(home, base.rstrip("/")):
+    links = sale_links(home, base.rstrip("/"))
+    extra = [base.rstrip("/") + path for path in PROMO_URLS.get(base.rstrip("/"), ())]
+    for url in extra[::-1]:
+        if url not in links:
+            links.insert(0, url)
+    for url in links:
         if not robots.can_fetch(_UA, url):
             continue
         sleep(DELAY)
@@ -709,7 +732,24 @@ def fetch_newsletters(env=None, transport=None, now=None):
         logger.warning("Newsletters not read (%s)", exc)
         return None
     mail = data.get("newsletters") if isinstance(data, dict) else None
+    _log_drops(data.get("drops") if isinstance(data, dict) else None)
     return [entry for entry in mail or [] if isinstance(entry, dict)]
+
+
+def _log_drops(drops):
+    """One line per sender domain whose mail the Worker dropped (Wave D, D-C1),
+    so a store mailing from a new domain, or failing DMARC, shows up in the
+    Actions log. Domain and subject are untrusted mail text: printable only."""
+    for drop in (drops or [])[:100]:
+        if not isinstance(drop, dict):
+            continue
+        domain = "".join(ch for ch in str(drop.get("domain") or "?") if ch.isprintable())[:120]
+        subject = "".join(ch for ch in str(drop.get("subject") or "") if ch.isprintable())[:80]
+        try:
+            count = int(drop.get("count") or 0)
+        except (TypeError, ValueError):
+            count = 0
+        logger.info("Newsletter drop: %s %s x%s, last %r", domain, str(drop.get("reason") or "")[:30], count, subject)
 
 
 # "Didn't work" reports from the promo strip (owner, 2026-12-02): a visitor

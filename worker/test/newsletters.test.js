@@ -94,3 +94,89 @@ test("old mail is forgotten", async () => {
   await receiveEmail(mail(), e, START);
   assert.equal(await pruneNewsletters(e.DB, START + 46 * 86400), 1);
 });
+
+// Wave D, D-C1 (owner, 2026-12-13): image banners, discount links, dropped
+// mail counted by domain, sign-up confirmations forwarded.
+function htmlMail({ plain = "View this email in your browser.", html, from, auth, id = "<w1@jensonusa.com>" } = {}) {
+  return mail({
+    from, auth, id,
+    body: [
+      "--b1", "Content-Type: text/plain; charset=utf-8", "", plain,
+      "--b1", "Content-Type: text/html; charset=utf-8", "", html,
+      "--b1--",
+    ].join("\r\n"),
+  });
+}
+
+test("an image banner's alt text and a discount link survive a stub plain part", async () => {
+  const banner = '<table><tr><td><a href="https://www.jensonusa.com/discount/WINTER20?redirect=%2Fsale">' +
+    '<img src="https://cdn.example/b.png" alt="20% OFF SITEWIDE - ENDS SUNDAY"></a></td></tr>' +
+    "<tr><td><p>Shop the full sale now and save on every bike, part and accessory in the store this weekend.</p></td></tr></table>";
+  const { text } = mailText([
+    'Content-Type: multipart/alternative; boundary="b1"', "",
+    "--b1", "Content-Type: text/plain", "", "View in browser.",
+    "--b1", "Content-Type: text/html", "", banner, "--b1--",
+  ].join("\r\n"));
+  assert.match(text, /20% OFF SITEWIDE - ENDS SUNDAY/);
+  assert.match(text, /\/discount\/WINTER20/);
+  assert.match(text, /^View in browser\./);
+});
+
+test("a full plain part keeps only the extras the HTML adds", () => {
+  const plain = "Take 15% off all helmets with code HELMET15 through Sunday. Free shipping on orders over $50 too.";
+  const { text } = mailText([
+    'Content-Type: multipart/alternative; boundary="b1"', "",
+    "--b1", "Content-Type: text/plain", "", plain,
+    "--b1", "Content-Type: text/html", "",
+    `<p>${plain}</p><img alt="Holiday helmets"><img alt="x"><a href="/discount/HELMET15">Shop</a>`, "--b1--",
+  ].join("\r\n"));
+  assert.equal(text, plain + "\nHoliday helmets\n/discount/HELMET15");
+});
+
+test("dropped mail is counted by day, domain and reason and listed with the mail", async () => {
+  const e = env();
+  assert.equal(await receiveEmail(mail({ from: "Shop <news@mail.newstore.example>", id: "<u1@x>" }), e, START), "unknown_sender");
+  assert.equal(await receiveEmail(mail({ from: "Shop <news@mail.newstore.example>", id: "<u2@x>" }), e, START + 60), "unknown_sender");
+  assert.equal(await receiveEmail(mail({ auth: "dmarc=pass header.from=klaviyomail.example", id: "<d1@x>" }), e, START), "not_authenticated");
+  const listed = await client(e).signed("GET", "/v1/internal/newsletters?since=0");
+  assert.equal(listed.status, 200);
+  const byReason = Object.fromEntries(listed.data.drops.map((d) => [d.reason, d]));
+  assert.equal(byReason.unknown_sender.domain, "mail.newstore.example");
+  assert.equal(byReason.unknown_sender.count, 2);
+  assert.equal(byReason.unknown_sender.subject, "20% Off Everything");
+  assert.equal(byReason.not_authenticated.domain, "email.jensonusa.com");
+  assert.equal(byReason.not_authenticated.count, 1);
+});
+
+test("old drop counts are forgotten", async () => {
+  const e = env();
+  await receiveEmail(mail({ from: "Shop <news@newstore.example>" }), e, START);
+  await pruneNewsletters(e.DB, START + 31 * 86400);
+  const listed = await client(e).signed("GET", "/v1/internal/newsletters?since=0");
+  assert.deepEqual(listed.data.drops, []);
+});
+
+test("a known store's sign-up confirmation is forwarded when CONFIRM_FORWARD_TO is set", async () => {
+  const forwarded = [];
+  const confirm = (overrides, sent = forwarded) => ({
+    ...htmlMail({ plain: "Please confirm your subscription to our emails.", html: "<p>Please confirm your subscription to our emails.</p>", ...overrides }),
+    forward: async (to) => { sent.push(to); },
+  });
+  const e = env({ CONFIRM_FORWARD_TO: "owner@example.com" });
+  assert.equal(await receiveEmail(confirm({ id: "<c1@jensonusa.com>" }), e, START), "stored");
+  assert.deepEqual(forwarded, ["owner@example.com"]);
+  // Not a confirmation: not forwarded.
+  const sale = { ...mail({ id: "<s9@jensonusa.com>" }), forward: async (to) => { forwarded.push(to); } };
+  assert.equal(await receiveEmail(sale, e, START), "stored");
+  assert.equal(forwarded.length, 1);
+  // Unknown or unauthenticated senders are never forwarded.
+  await receiveEmail(confirm({ from: "X <a@phish.example>", id: "<c2@x>" }), e, START);
+  await receiveEmail(confirm({ auth: "dmarc=fail header.from=jensonusa.com", id: "<c3@x>" }), e, START);
+  assert.equal(forwarded.length, 1);
+  // Off unless set; a failing forward never loses the mail.
+  const none = [];
+  assert.equal(await receiveEmail(confirm({ id: "<c4@jensonusa.com>" }, none), env(), START), "stored");
+  assert.deepEqual(none, []);
+  const broken = { ...confirm({ id: "<c5@jensonusa.com>" }), forward: async () => { throw new Error("unverified"); } };
+  assert.equal(await receiveEmail(broken, e, START), "stored");
+});

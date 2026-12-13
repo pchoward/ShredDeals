@@ -29,6 +29,11 @@ DEFAULTS = {
     "DAILY_EMAILS_PER_SUBSCRIBER": "3",
     "CATALOG_SEARCH_ENABLED": "true",
     "NEWSLETTER_INBOX": "deals@shreddeals.com",
+    # Wave D (D-C1): subscription-confirmation mail from a known store is
+    # forwarded here so the owner can click it. Set it with the repository
+    # variable WORKER_CONFIRM_FORWARD_TO (a verified Email Routing
+    # destination); empty means nothing is forwarded. Not in the repo.
+    "CONFIRM_FORWARD_TO": "",
 }
 REQUIRED = {"PUBLIC_API_URL": "ALERTS_API_URL", "D1_DATABASE_ID": "WORKER_D1_ID"}
 
