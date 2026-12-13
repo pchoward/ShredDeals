@@ -1831,11 +1831,15 @@ def _promo_strip(sport_id, store_categories=None, all_categories=None):
 
     def _sort_key(promo):
         automatic = bool(promo.get("auto") and not promo.get("code"))
+        is_sitewide = _promo_is_sitewide(promo)
+        broad_sitewide = 0
         scope_rank = 0
         if any_in_catalog:
             _, scope = _category_info(promo)
+            broad_sitewide = 0 if (is_sitewide and scope != "narrow") else 1
             scope_rank = 0 if scope == "broad" else (1 if scope == "unknown" else 2)
         return (
+            broad_sitewide,
             scope_rank,
             not automatic,
             -(promo.get("percent") or 0),

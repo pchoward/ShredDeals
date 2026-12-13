@@ -100,7 +100,7 @@ function buildFixtureStrip() {
         return route.continue();
       });
 
-      // 1. On Decks: SkateWarehouse, evo, NHS match Decks; G-Form (Helmets|Protection) sorts last & gets .promo-off-cat
+      // 1. On Decks: SkateWarehouse, evo, NHS match Decks (rank 0); G-Form (narrow sitewide) sorts at rank 1 and is NOT muted
       await page.goto(base + '/sale_items_chart.html?type=decks', { waitUntil: 'load' });
       const strip = page.locator('#promoStrip');
       await strip.waitFor({ state: 'visible' });
@@ -115,8 +115,8 @@ function buildFixtureStrip() {
       assert.equal(await strip.locator('[data-store="NHS"] .promo-tag-urgent').textContent(), 'Ends today');
       assert.equal(await strip.locator('[data-store="SkateWarehouse"] .promo-tag-urgent').count(), 0);
 
-      // Narrow mismatch gets .promo-off-cat on Decks
-      assert.equal(await strip.locator('[data-store="G-Form"]').evaluate(n => n.classList.contains('promo-off-cat')), true);
+      // Narrow sitewide (G-Form) is never muted; broad sitewide (SkateWarehouse) is never muted
+      assert.equal(await strip.locator('[data-store="G-Form"]').evaluate(n => n.classList.contains('promo-off-cat')), false);
       assert.equal(await strip.locator('[data-store="SkateWarehouse"]').evaluate(n => n.classList.contains('promo-off-cat')), false);
 
       // Single-row height invariant (36-40px) and zero horizontal page overflow
@@ -140,15 +140,33 @@ function buildFixtureStrip() {
       await page.keyboard.press('Escape');
       await details.waitFor({ state: 'hidden' });
 
-      // 2. Switching to Protection promotes G-Form ahead of NHS (which doesn't stock Protection)
+      // 2. Switching to Protection promotes G-Form (rank 0) ahead of non-sitewide NHS (rank 2, muted)
       await page.evaluate(() => filterByPart('Protection'));
       const storesOnProtection = await offers.locator('a').allTextContents();
       assert.deepEqual(storesOnProtection, ['SkateWarehouse', 'evo', 'G-Form', 'NHS']);
       assert.equal(await strip.locator('[data-store="G-Form"]').evaluate(n => n.classList.contains('promo-off-cat')), false);
       assert.equal(await strip.locator('[data-store="NHS"]').evaluate(n => n.classList.contains('promo-off-cat')), true);
 
+      // 3. Sitewide regression (PR #507 review): SkateWarehouse broad sitewide with NO Wheels listings stays rank 0
+      // ahead of NHS (covers Wheels, rank 0) and G-Form (narrow sitewide Protection-only, rank 1), with none muted;
+      // non-sitewide evo (no Wheels) drops to rank 2 and gets muted.
+      await strip.locator('[data-store="SkateWarehouse"]').evaluate(node => {
+        node.dataset.categories = 'Bearings|Decks|Protection|Trucks';
+      });
+      await page.evaluate(() => filterByPart('Wheels'));
+      const storesOnWheels = await offers.locator('a').allTextContents();
+      assert.deepEqual(storesOnWheels, ['SkateWarehouse', 'NHS', 'G-Form', 'evo']);
+      for (const storeName of ['SkateWarehouse', 'NHS', 'G-Form']) {
+        assert.equal(
+          await strip.locator(`[data-store="${storeName}"]`).evaluate(n => n.classList.contains('promo-off-cat')),
+          false,
+          `${storeName} must not be muted on Wheels`,
+        );
+      }
+      assert.equal(await strip.locator('[data-store="evo"]').evaluate(n => n.classList.contains('promo-off-cat')), true);
+
       assert.deepEqual(errors, [], `page errors at ${width}px: ${errors.join('; ')}`);
-      results.push({ width, status: 'pass', storesOnDecks, storesOnProtection });
+      results.push({ width, status: 'pass', storesOnDecks, storesOnProtection, storesOnWheels });
       await context.close();
     }
   } finally {

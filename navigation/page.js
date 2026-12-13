@@ -9324,12 +9324,16 @@ function initPromoStrip() {
             if (!hasCatInfo) return 0;
             const raw = offer.dataset.categories || "";
             if (!raw) return 0;
-            return raw.split("|").includes(activePart) ? 0 : 1;
+            if (raw.split("|").includes(activePart)) return 0;
+            const kind = offer.dataset.kind || "";
+            const isSitewide = kind === "sitewide_auto" || kind === "sitewide_code";
+            if (isSitewide) return (offer.dataset.scope || "") === "narrow" ? 1 : 0;
+            return 2;
         };
         next.sort((a, b) => (rankOf(a) - rankOf(b)) || (a._promoOrder - b._promoOrder));
         const nextSet = new Set(next);
         offers.forEach(offer => {
-            offer.classList.toggle("promo-off-cat", hasCatInfo && nextSet.has(offer) && rankOf(offer) === 1);
+            offer.classList.toggle("promo-off-cat", hasCatInfo && nextSet.has(offer) && rankOf(offer) === 2);
         });
 
         const orderChanged = next.length !== active.length || next.some((offer, i) => offer !== active[i]);

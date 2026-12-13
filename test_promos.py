@@ -429,6 +429,30 @@ class PromoStripTests(unittest.TestCase):
         self.assertIn('data-scope="narrow"', markup)
         self.assertIn('data-scope="broad"', markup)
 
+    def test_sitewide_broad_and_unknown_rank_ahead_of_non_sitewide_codes(self):
+        offers = [
+            {"store": "NHS", "code": "SAVE30", "percent": 30, "url": "https://nhsskatedirect.com/"},
+            {"store": "G-Form", "code": "", "auto": True, "percent": 30,
+             "tiers": [{"percent": 30, "on": "sitewide"}], "url": "https://www.g-form.com/"},
+            {"store": "Tactics", "code": "SITE20", "percent": 20, "reach": "sitewide",
+             "url": "https://www.tactics.com/"},
+            {"store": "SkateWarehouse", "code": "", "auto": True, "percent": 20,
+             "tiers": [{"percent": 20, "on": "sitewide"}], "url": "https://www.skatewarehouse.com/"},
+        ]
+        store_cats = {
+            "SkateWarehouse": {"Decks", "Trucks", "Protection", "Bearings"},
+            "NHS": {"Decks", "Trucks", "Wheels", "Bearings"},
+            "G-Form": {"Protection", "Helmets"},
+        }
+        all_cats = {"Decks", "Trucks", "Wheels", "Bearings", "Shoes", "Protection", "Helmets", "Apparel"}
+        with mock.patch("promos.for_sport", return_value=offers):
+            markup = _promo_strip("skate", store_categories=store_cats, all_categories=all_cats)
+        # SkateWarehouse (broad sitewide) -> Tactics (unknown-catalog sitewide) -> NHS (broad non-sitewide) -> G-Form (narrow sitewide)
+        self.assertEqual(
+            sorted(("SkateWarehouse", "Tactics", "NHS", "G-Form"), key=markup.index),
+            ["SkateWarehouse", "Tactics", "NHS", "G-Form"],
+        )
+
 
 class SitewideBannerTests(unittest.TestCase):
     """Owner, 2026-12-10: Skate Warehouse's "20% Off Sidewide" (no code)."""
