@@ -89182,26 +89182,26 @@
           }
         },
         "Bicycle Warehouse_Cockpit": {
-          "count": 7,
+          "count": 5,
           "failed": false,
           "diagnostics": {
             "expected_count": 5.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 0.0,
-            "actual_count": 7,
-            "percentage_change": 40.0,
+            "actual_count": 5,
+            "percentage_change": 0.0,
             "reason": "normal_variation"
           }
         },
         "Bicycle Warehouse_Drivetrain": {
-          "count": 2,
+          "count": 1,
           "failed": false,
           "diagnostics": {
             "expected_count": 1.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 0.0,
-            "actual_count": 2,
-            "percentage_change": 100.0,
+            "actual_count": 1,
+            "percentage_change": 0.0,
             "reason": "normal_variation"
           }
         },
@@ -89302,14 +89302,14 @@
           }
         },
         "Bike Mart_Bikes": {
-          "count": 16,
+          "count": 15,
           "failed": false,
           "diagnostics": {
             "expected_count": 14.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 2.0,
-            "actual_count": 16,
-            "percentage_change": 14.3,
+            "actual_count": 15,
+            "percentage_change": 7.1,
             "reason": "normal_variation"
           }
         },
@@ -91925,14 +91925,14 @@
           }
         }
       },
-      "scanned_at": "2026-12-13T07:08:12+00:00",
+      "scanned_at": "2026-12-13T09:38:28+00:00",
       "feeds": {
         "Worldwide Cyclery": 78,
         "Fanatik": 4140,
         "Mike's Bikes": 4553,
         "Cambria": 7905,
         "Bikes Online": 894,
-        "Colorado Cyclist": 3340,
+        "Colorado Cyclist": 3453,
         "Troy Lee Designs": 197,
         "Alpinestars": 450,
         "Demon": 217,
@@ -91946,8 +91946,8 @@
         "EVOC": 218,
         "45NRTH": 56,
         "The Lost Co.": 976,
-        "Bicycle Warehouse": 591,
-        "Bike Mart": 2269,
+        "Bicycle Warehouse": 562,
+        "Bike Mart": 2268,
         "evo": 5515
       }
     }
@@ -92255,7 +92255,7 @@
     },
     "Bicycle Warehouse_Cockpit": {
       "date": "2026-12-13",
-      "count": 7
+      "count": 5
     },
     "Bicycle Warehouse_Frames": {
       "date": "2026-12-13",
@@ -92279,7 +92279,7 @@
     },
     "Bike Mart_Bikes": {
       "date": "2026-12-13",
-      "count": 16
+      "count": 15
     },
     "Bike Mart_Brakes": {
       "date": "2026-12-13",
@@ -92407,7 +92407,7 @@
     },
     "Bicycle Warehouse_Drivetrain": {
       "date": "2026-12-13",
-      "count": 2
+      "count": 1
     },
     "Mike's Bikes_Brakes": {
       "date": "2026-12-13",
@@ -95382,7 +95382,7 @@
       },
       {
         "date": "2026-12-13",
-        "count": 7
+        "count": 5
       }
     ],
     "Bicycle Warehouse_Drivetrain": [
@@ -95440,7 +95440,7 @@
       },
       {
         "date": "2026-12-13",
-        "count": 2
+        "count": 1
       }
     ],
     "Bicycle Warehouse_Forks & Shocks": [
@@ -95962,7 +95962,7 @@
       },
       {
         "date": "2026-12-13",
-        "count": 16
+        "count": 15
       }
     ],
     "Bike Mart_Brakes": [
