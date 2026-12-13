@@ -38029,14 +38029,14 @@
       "date": "2026-12-13",
       "results": {
         "187 Killer Pads_Protection": {
-          "count": 8,
+          "count": 7,
           "failed": false,
           "diagnostics": {
             "expected_count": 8.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 0.0,
-            "actual_count": 8,
-            "percentage_change": 0.0,
+            "actual_count": 7,
+            "percentage_change": -12.5,
             "reason": "normal_variation"
           }
         },
@@ -38065,14 +38065,14 @@
           }
         },
         "CCS_Completes": {
-          "count": 203,
+          "count": 201,
           "failed": false,
           "diagnostics": {
             "expected_count": 222.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 8.5,
-            "actual_count": 203,
-            "percentage_change": -8.6,
+            "actual_count": 201,
+            "percentage_change": -9.5,
             "reason": "normal_variation"
           }
         },
@@ -39006,14 +39006,14 @@
           }
         },
         "TGM_Completes": {
-          "count": 59,
+          "count": 58,
           "failed": false,
           "diagnostics": {
             "expected_count": 72.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 1.5,
-            "actual_count": 59,
-            "percentage_change": -18.1,
+            "actual_count": 58,
+            "percentage_change": -19.4,
             "reason": "normal_variation"
           }
         },
@@ -39115,26 +39115,26 @@
           }
         },
         "Tactics_Completes": {
-          "count": 31,
+          "count": 30,
           "failed": false,
           "diagnostics": {
             "expected_count": 32.5,
             "baseline_samples": 14,
             "median_absolute_deviation": 2.5,
-            "actual_count": 31,
-            "percentage_change": -4.6,
+            "actual_count": 30,
+            "percentage_change": -7.7,
             "reason": "normal_variation"
           }
         },
         "Tactics_Decks": {
-          "count": 38,
+          "count": 37,
           "failed": false,
           "diagnostics": {
             "expected_count": 42.5,
             "baseline_samples": 14,
             "median_absolute_deviation": 4.0,
-            "actual_count": 38,
-            "percentage_change": -10.6,
+            "actual_count": 37,
+            "percentage_change": -12.9,
             "reason": "normal_variation"
           }
         },
@@ -39247,27 +39247,27 @@
           }
         },
         "Zumiez_Decks": {
-          "count": 208,
+          "count": 244,
           "failed": false,
           "diagnostics": {
             "expected_count": 253.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 6.0,
-            "actual_count": 208,
-            "percentage_change": -17.8,
+            "actual_count": 244,
+            "percentage_change": -3.6,
             "reason": "normal_variation"
           }
         },
         "Zumiez_Packs": {
-          "count": 44,
+          "count": 43,
           "failed": false,
           "diagnostics": {
             "expected_count": 43.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 0.5,
             "rule_excluded": 1,
-            "actual_count": 44,
-            "percentage_change": 2.3,
+            "actual_count": 43,
+            "percentage_change": 0.0,
             "reason": "normal_variation"
           }
         },
@@ -39296,26 +39296,26 @@
           }
         },
         "Zumiez_Trucks": {
-          "count": 39,
+          "count": 38,
           "failed": false,
           "diagnostics": {
             "expected_count": 40.5,
             "baseline_samples": 14,
             "median_absolute_deviation": 2.5,
-            "actual_count": 39,
-            "percentage_change": -3.7,
+            "actual_count": 38,
+            "percentage_change": -6.2,
             "reason": "normal_variation"
           }
         },
         "Zumiez_Wheels": {
-          "count": 9,
+          "count": 8,
           "failed": false,
           "diagnostics": {
             "expected_count": 9.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 0.0,
-            "actual_count": 9,
-            "percentage_change": 0.0,
+            "actual_count": 8,
+            "percentage_change": -11.1,
             "reason": "normal_variation"
           }
         },
@@ -39428,9 +39428,9 @@
           }
         }
       },
-      "scanned_at": "2026-12-13T06:06:19+00:00",
+      "scanned_at": "2026-12-13T22:48:54+00:00",
       "feeds": {
-        "TGM": 25051,
+        "TGM": 25050,
         "Kinetic": 2200,
         "NHS": 1284,
         "SPoT": 10769,
@@ -39500,7 +39500,7 @@
     },
     "TGM_Completes": {
       "date": "2026-12-13",
-      "count": 59
+      "count": 58
     },
     "TGM_Decks": {
       "date": "2026-12-13",
@@ -39576,7 +39576,7 @@
     },
     "187 Killer Pads_Protection": {
       "date": "2026-12-13",
-      "count": 8
+      "count": 7
     },
     "Demon_Protection": {
       "date": "2026-12-13",
@@ -39604,23 +39604,23 @@
     },
     "Zumiez_Trucks": {
       "date": "2026-12-13",
-      "count": 39
+      "count": 38
     },
     "Zumiez_Wheels": {
       "date": "2026-12-13",
-      "count": 9
+      "count": 8
     },
     "CCS_Completes": {
       "date": "2026-12-13",
-      "count": 203
+      "count": 201
     },
     "Tactics_Completes": {
       "date": "2026-12-13",
-      "count": 31
+      "count": 30
     },
     "Zumiez_Decks": {
       "date": "2026-12-13",
-      "count": 208
+      "count": 244
     },
     "Exodus_Bearings": {
       "date": "2026-11-27",
@@ -39652,7 +39652,7 @@
     },
     "Zumiez_Packs": {
       "date": "2026-12-13",
-      "count": 44
+      "count": 43
     },
     "Kinetic_Decks": {
       "date": "2026-12-13",
@@ -39664,7 +39664,7 @@
     },
     "Tactics_Decks": {
       "date": "2026-12-13",
-      "count": 38
+      "count": 37
     },
     "Tactics_Wheels": {
       "date": "2026-12-13",
@@ -39795,7 +39795,7 @@
       },
       {
         "date": "2026-12-13",
-        "count": 8
+        "count": 7
       }
     ],
     "CCS_Accessories": [
@@ -39969,7 +39969,7 @@
       },
       {
         "date": "2026-12-13",
-        "count": 203
+        "count": 201
       }
     ],
     "CCS_Decks": [
@@ -44507,7 +44507,7 @@
       },
       {
         "date": "2026-12-13",
-        "count": 59
+        "count": 58
       }
     ],
     "TGM_Decks": [
@@ -45029,7 +45029,7 @@
       },
       {
         "date": "2026-12-13",
-        "count": 31
+        "count": 30
       }
     ],
     "Tactics_Decks": [
@@ -45087,7 +45087,7 @@
       },
       {
         "date": "2026-12-13",
-        "count": 38
+        "count": 37
       }
     ],
     "Tactics_Packs": [
@@ -45635,7 +45635,7 @@
       },
       {
         "date": "2026-12-13",
-        "count": 208
+        "count": 244
       }
     ],
     "Zumiez_Packs": [
@@ -45693,7 +45693,7 @@
       },
       {
         "date": "2026-12-13",
-        "count": 44
+        "count": 43
       }
     ],
     "Zumiez_Protection": [
@@ -45867,7 +45867,7 @@
       },
       {
         "date": "2026-12-13",
-        "count": 39
+        "count": 38
       }
     ],
     "Zumiez_Wheels": [
@@ -45925,7 +45925,7 @@
       },
       {
         "date": "2026-12-13",
-        "count": 9
+        "count": 8
       }
     ],
     "evo_Accessories": [
