@@ -1735,18 +1735,116 @@ def _plural(count, singular, plural):
     return f"{count} {singular if count == 1 else plural}"
 
 
-def _promo_strip(sport_id):
-    today = datetime.date.today().isoformat()
-    rows = []
-    ordered = sorted(
-        promos.for_sport(sport_id),
-        key=lambda promo: (
-            not (promo.get("auto") and not promo.get("code")),
-            -(promo.get("percent") or 0),
-            (promo.get("store") or "").casefold(),
-        ),
+_SITEWIDE_SCOPE_WORDS = frozenset({"sitewide", "storewide", "site-wide", "store-wide"})
+
+
+def _store_categories_from_records(records):
+    """Map each store name to the set of headings it stocks in this sport."""
+    store_cats = {}
+    all_cats = set()
+    for record in records or ():
+        part = (record.get("part") or "").strip()
+        store = (record.get("store") or "").strip()
+        if not part or not store:
+            continue
+        all_cats.add(part)
+        store_cats.setdefault(store, set()).add(part)
+    return store_cats, all_cats
+
+
+def _promo_is_sitewide(promo):
+    kind = (promo.get("kind") or "").strip().lower()
+    if kind in {"sitewide_auto", "sitewide_code"}:
+        return True
+    for field in ("reach", "applies_to"):
+        if (promo.get(field) or "").strip().lower() in _SITEWIDE_SCOPE_WORDS:
+            return True
+    tiers = promo.get("tiers") or ()
+    if len(tiers) == 1 and (tiers[0].get("on") or "").strip().lower() in _SITEWIDE_SCOPE_WORDS:
+        return True
+    return False
+
+
+def _promo_is_extra(promo):
+    if promo.get("extra"):
+        return True
+    if (promo.get("kind") or "").strip().lower() == "extra_on_sale":
+        return True
+    tiers = promo.get("tiers") or ()
+    if len(tiers) == 1 and tiers[0].get("extra"):
+        return True
+    return False
+
+
+def _promo_kind(promo, automatic, is_sitewide, is_extra, is_member):
+    explicit = (promo.get("kind") or "").strip().lower()
+    if explicit:
+        return explicit
+    if is_member:
+        return "member_full_price"
+    if is_sitewide:
+        return "sitewide_auto" if automatic else "sitewide_code"
+    if is_extra or (promo.get("reach") or "").strip().lower() == "sale items":
+        return "extra_on_sale"
+    if promo.get("minimum") and not promo.get("reach") and not promo.get("applies_to"):
+        return "tiered_spend"
+    return "category_or_brand"
+
+
+def _promo_headline(promo, is_sitewide, is_extra):
+    up_to = bool(promo.get("up_to") or len(promo.get("tiers") or ()) > 1)
+    base = promos.describe(
+        dict(percent=promo.get("percent"), amount=promo.get("amount"), up_to=up_to),
+        code=False,
     )
-    for promo in ordered:
+    if is_extra and not up_to and base != "Discount" and not base.lower().startswith("extra "):
+        base = "Extra " + base
+    if is_sitewide and base != "Discount":
+        return f"{base} sitewide"
+    reach = (promo.get("reach") or "").strip().lower()
+    if reach == "sale items" and base != "Discount":
+        return f"{base} sale"
+    if promo.get("minimum") and not promo.get("applies_to") and not promo.get("reach") and base != "Discount":
+        return f"{base} ${promo['minimum']}+"
+    return base
+
+
+def _promo_strip(sport_id, store_categories=None, all_categories=None):
+    today = datetime.date.today().isoformat()
+    raw = promos.for_sport(sport_id)
+    total_parts = len(all_categories or ())
+    any_in_catalog = bool(store_categories) and total_parts >= 4 and any(
+        (promo.get("store") or "") in store_categories for promo in raw
+    )
+
+    def _category_info(promo):
+        explicit = [str(c).strip() for c in (promo.get("categories") or ()) if str(c).strip()]
+        store = (promo.get("store") or "").strip()
+        if explicit:
+            is_narrow = not total_parts or len(explicit) <= 2 or (total_parts >= 5 and len(explicit) < total_parts / 3)
+            return explicit, ("narrow" if is_narrow else "broad")
+        if store_categories and total_parts >= 4 and store in store_categories:
+            st_cats = sorted(store_categories[store])
+            is_narrow = len(st_cats) <= 2 or (total_parts >= 5 and len(st_cats) < total_parts / 3)
+            return st_cats, ("narrow" if is_narrow else "broad")
+        return [], "unknown"
+
+    def _sort_key(promo):
+        automatic = bool(promo.get("auto") and not promo.get("code"))
+        scope_rank = 0
+        if any_in_catalog:
+            _, scope = _category_info(promo)
+            scope_rank = 0 if scope == "broad" else (1 if scope == "unknown" else 2)
+        return (
+            scope_rank,
+            not automatic,
+            -(promo.get("percent") or 0),
+            -(promo.get("amount") or 0),
+            (promo.get("store") or "").casefold(),
+        )
+
+    rows = []
+    for promo in sorted(raw, key=_sort_key):
         ends = promo.get("ends") or ""
         if ends and ends < today:
             continue
@@ -1754,13 +1852,16 @@ def _promo_strip(sport_id):
         automatic = not code and promo.get("auto")
         if not store or not (code or automatic) or urlsplit(url).scheme not in {"http", "https"}:
             continue
+        is_sitewide = _promo_is_sitewide(promo)
+        is_extra = _promo_is_extra(promo)
+        requirement = (promo.get("requirement") or "").strip().lower()
+        is_member = requirement == "free_account" or (promo.get("kind") or "").strip().lower() == "member_full_price"
+        kind = _promo_kind(promo, automatic, is_sitewide, is_extra, is_member)
+        cats, scope = _category_info(promo)
+
         identity = escape(json.dumps([store, code]), quote=True)
         description = promos.describe(promo, code=False)
-        headline = promos.describe(
-            dict(percent=promo.get("percent"), amount=promo.get("amount"),
-                 up_to=promo.get("up_to") or len(promo.get("tiers") or ()) > 1),
-            code=False,
-        )
+        headline = _promo_headline(promo, is_sitewide, is_extra)
         store_attr = escape(store, quote=True)
         if automatic:
             redemption = '<span class="promo-no-code">No code</span>'
@@ -1769,19 +1870,30 @@ def _promo_strip(sport_id):
                 f'<button type="button" data-copy-promo aria-label="Copy code {escape(code, quote=True)}">'
                 f'<code>{escape(code)}</code></button>'
             )
+        member_tag = '<span class="promo-tag promo-tag-member">Free account</span>' if is_member else ""
         details = ""
-        if description != headline:
+        needs_details = description.casefold() != headline.casefold() or is_member
+        if needs_details:
+            parts = [description]
+            if is_member:
+                parts.append("Free store account required")
+            parts.append("Applied at checkout")
             details = (
-                f'<button type="button" data-promo-details="{escape(description + " · Applied at checkout", quote=True)}" '
+                f'<button type="button" data-promo-details="{escape(" · ".join(parts), quote=True)}" '
                 f'aria-label="{store_attr} offer details" aria-expanded="false" aria-controls="promoDetails">ⓘ</button>'
             )
-        tone = "automatic" if automatic else "code"
+        classes = ["promo-offer", "promo-automatic" if automatic else "promo-code"]
+        if is_member:
+            classes.append("promo-member")
+        cats_attr = f' data-categories="{escape("|".join(cats), quote=True)}"' if cats else ""
+        scope_attr = f' data-scope="{scope}"' if store_categories or cats else ""
         rows.append(
-            f'<div class="promo-offer promo-{tone}" data-promo-id="{identity}" '
-            f'data-store="{store_attr}" data-ends="{escape(ends, quote=True)}">'
+            f'<div class="{" ".join(classes)}" data-promo-id="{identity}" '
+            f'data-store="{store_attr}" data-ends="{escape(ends, quote=True)}" '
+            f'data-kind="{escape(kind, quote=True)}"{cats_attr}{scope_attr}>'
             f'<a href="{escape(url, quote=True)}" target="_blank" rel="noopener">{escape(store)}</a>'
             f'<span class="promo-headline">{escape(headline)}</span>'
-            f'{redemption}{details}'
+            f'{redemption}{member_tag}{details}'
             f'<button type="button" data-dismiss-promo aria-label="Hide {store_attr} offer">×</button>'
             '</div>'
         )
@@ -3579,11 +3691,12 @@ def render_page(data, changes, price_history=None, failed_keys=None, generated_a
         )
     if sport.id in {"mtb", "bmx"}:
         chunks.append('<div id="kindChips" class="technical-quick-chips" role="group" aria-label="Type" hidden></div>')
+    store_categories, all_categories = _store_categories_from_records(records)
     chunks.append(
         '<div class="section" id="dealsSection">'
         '<h2 class="sr-only">All Deals</h2>'
         + '<div class="section-content">'
-        + _promo_strip(sport.id)
+        + _promo_strip(sport.id, store_categories=store_categories, all_categories=all_categories)
         + '<div id="emptyState" class="empty-state" hidden></div>'
     )
     chunks.append(
