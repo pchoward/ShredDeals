@@ -70,7 +70,11 @@ _ENDS = re.compile(r"(?:ends?|through|thru|until|till|expires?|valid\s+through|r
 _NOT_A_SALE = re.compile(
     r"first\s+(?:order|purchase|time)|sign\s*-?\s*up|subscribe|newsletter|e-?mail|\bsms\b|\btexts?\b|"
     r"\bapp\b|member|student|military|teacher|nurse|first\s+responder|birthday|refer|loyalty|rewards?|"
-    r"gift\s*card|free\s+shipping|shipping\s+code", re.I)
+    r"gift\s*card|free\s+shipping|shipping\s+code|"
+    # Not gear we list (owner, 2026-12-12): Christy's SEASON25 is 25% off a
+    # season rental; Smith's GRX30 is prescription eyewear.
+    r"\brent(?:al|als|ing)?\b|\bprescription\b|\brx\b", re.I)
+_RENTAL = re.compile(r"\brent(?:al|als|ing)?\b|\brent\s+now\b", re.I)
 # In store mail "View this email in your browser" is everywhere; the other
 # sign-up words still rule a code out.
 _NOT_A_SALE_MAIL = re.compile(_NOT_A_SALE.pattern.replace(r"e-?mail|", ""), re.I)
@@ -176,6 +180,10 @@ def _reach(near):
 def _minimum(near):
     match = _MINIMUM.search(near)
     if not match:
+        return None
+    # "Free Gift with Orders $275+" is another offer's threshold, not the
+    # code's (Smith, 2026-12-12: GRX30 sat beside it).
+    if re.search(r"\bfree\s+(?:gift|shipping|returns?)\b[^.]{0,25}$", near[:match.start()], re.I):
         return None
     value = int(match.group(1) or match.group(2))
     return value if 20 <= value <= 2000 else None
@@ -376,6 +384,11 @@ def find(raw, today=None, sentences=False):
         # The words right around the code decide whether it's a sign-up code.
         near = _sentences_around(text, start, end) if sentences else text[max(0, start - 90):end + 60]
         if (_NOT_A_SALE_MAIL if sentences else _NOT_A_SALE).search(near):
+            continue
+        # A rentals box names "rent" once, at its top (Christy, 2026-12-12:
+        # "Rent Now ... Rental Delivery ... Season: Ski, Snowboard 25% off
+        # with code SEASON25").
+        if _RENTAL.search(text[max(0, start - 200):start]):
             continue
         discount = _discount(window, start - max(0, start - 180))
         if not discount:
