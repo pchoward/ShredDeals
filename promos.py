@@ -358,6 +358,45 @@ def find_automatic(text, code_spots=(), today=None):
     return None
 
 
+# Limited-time member deals (owner, 2026-12-13: "Yes to evo member deals";
+# Wave D's member_full_price). Member and sign-up offers stay left out
+# everywhere else; at these stores a time-limited "Members get N% off ...
+# full-price ..." banner is listed, tagged as needing a free store account.
+# Joining evo is free ("Free to join and open to all").
+MEMBER_DEAL_STORES = {"evo"}
+_MEMBER_DEAL = re.compile(
+    r"\bmembers?\s+(?:get|save|take|enjoy|score)\s+(up\s+to\s+)?(\d{1,2})\s?%\s*off\s+"
+    r"(one\s+full[\s-]price\s+item|(?:any\s+|all\s+)?full[\s-]price\s+(?:items?|gear|products?))", re.I)
+_MEMBER_SOON = re.compile(r"\b(?:ends?|expires?)\s+(tomorrow|today|tonight)\b", re.I)
+_LIMITED = re.compile(r"\bends?\b|\bexpires?\b|\blimited[\s-]time\b|\bthis\s+weekend\b|\bthrough\b|\buntil\b", re.I)
+
+
+def find_member(text, today=None):
+    """A time-limited member deal on full-price items, or None:
+    {"code": "", "auto": True, "percent", "up_to", "reach", "ends",
+    "requirement": "free_account", "kind": "member_full_price"}.
+    An evergreen "members save 10%" (no end in sight) is not one."""
+    today = today or datetime.date.today()
+    for match in _MEMBER_DEAL.finditer(text):
+        percent = int(match.group(2))
+        if not 5 <= percent <= 80:
+            continue
+        around = text[max(0, match.start() - 60):match.end() + 80]
+        if not _LIMITED.search(around):
+            continue
+        soon = _MEMBER_SOON.search(around)
+        if soon:
+            ends = (today + datetime.timedelta(days=1 if soon.group(1).lower() == "tomorrow" else 0)).isoformat()
+        else:
+            ends = _end_date(text[match.end():match.end() + 120], today) or _end_date(around, today)
+        if not ends:
+            continue  # no date: can't tell when to stop showing it
+        reach = re.sub(r"[\s-]+", " ", match.group(3).lower()).replace("full price", "full-price")
+        return {"code": "", "auto": True, "percent": percent, "up_to": bool(match.group(1)), "reach": reach,
+                "ends": ends, "requirement": "free_account", "kind": "member_full_price"}
+    return None
+
+
 _SENTENCE_END = re.compile(r"[.!?](?=\s)|\s\|\s")
 
 
@@ -497,6 +536,15 @@ def scan_store(name, base, fetch=None, sleep=time.sleep, today=None):
         logger.info("%s: homepage not read (%s)", name, type(exc).__name__)
         return [], False
     promos = {promo["code"]: dict(promo, url=home_url) for promo in find(home, today)}
+    members = name in MEMBER_DEAL_STORES
+
+    def member_deal(page, url):
+        if members and "" not in promos:
+            deal = find_member(page_text(page), today)
+            if deal:
+                promos[""] = dict(deal, url=url)
+
+    member_deal(home, home_url)
     links = sale_links(home, base.rstrip("/"))
     extra = [base.rstrip("/") + path for path in PROMO_URLS.get(base.rstrip("/"), ())]
     for url in extra[::-1]:
@@ -511,6 +559,7 @@ def scan_store(name, base, fetch=None, sleep=time.sleep, today=None):
         except Exception as exc:
             logger.info("%s: %s not read (%s)", name, url, type(exc).__name__)
             continue
+        member_deal(page, url)
         for promo in find(page, today):
             known = promos.get(promo["code"])
             if known is None:
@@ -997,7 +1046,14 @@ def describe(promo, code=True):
         offer += f" {promo['reach']}"
     if promo.get("minimum"):
         offer += f", orders ${promo['minimum']}+"
-    text = f"{offer} with code {promo.get('code')}" if code else offer
+    if promo.get("requirement") == "free_account":
+        offer += ", members only (free account)"
+    if code and promo.get("code"):
+        text = f"{offer} with code {promo.get('code')}"
+    elif code and promo.get("auto"):
+        text = f"{offer}, no code needed"  # a member deal: no tiers, no code
+    else:
+        text = offer
     if promo.get("ends"):
         try:
             end = datetime.date.fromisoformat(promo["ends"])
