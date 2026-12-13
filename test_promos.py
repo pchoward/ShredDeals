@@ -392,6 +392,67 @@ class PromoStripTests(unittest.TestCase):
             ["A Alpine", "Z Zebra", "Code High", "Code Low"],
         )
 
+    def test_wave_d_inline_scope_member_and_category_ordering(self):
+        offers = [
+            {"store": "G-Form", "code": "", "auto": True, "percent": 30,
+             "tiers": [{"percent": 30, "on": "sitewide"}], "url": "https://www.g-form.com/"},
+            {"store": "SkateWarehouse", "code": "", "auto": True, "percent": 20,
+             "tiers": [{"percent": 20, "on": "sitewide"}], "url": "https://www.skatewarehouse.com/"},
+            {"store": "evo", "code": "MEMBER30", "percent": 30, "up_to": True,
+             "applies_to": "1 full-price item", "kind": "member_full_price",
+             "requirement": "free_account", "url": "https://www.evo.com/"},
+            {"store": "NHS", "code": "OUT15", "percent": 15, "extra": True,
+             "reach": "sale items", "url": "https://nhsskatedirect.com/"},
+            {"store": "Dan's Comp", "code": "DEC1226", "amount": 12, "minimum": 125,
+             "url": "https://www.danscomp.com/"},
+        ]
+        store_cats = {
+            "SkateWarehouse": {"Decks", "Trucks", "Wheels", "Bearings", "Shoes", "Protection"},
+            "NHS": {"Decks", "Trucks", "Wheels", "Bearings"},
+            "G-Form": {"Protection", "Helmets"},
+        }
+        all_cats = {"Decks", "Trucks", "Wheels", "Bearings", "Shoes", "Protection", "Helmets", "Apparel"}
+        with mock.patch("promos.for_sport", return_value=offers):
+            markup = _promo_strip("skate", store_categories=store_cats, all_categories=all_cats)
+        # Inline scope & Extra & minimum headlines
+        self.assertIn(">20% off sitewide</span>", markup)
+        self.assertIn(">30% off sitewide</span>", markup)
+        self.assertIn(">Extra 15% off sale</span>", markup)
+        self.assertIn(">$12 off $125+</span>", markup)
+        # Member offer keeps promo-code (for "Didn't work?") + promo-member + Free account pill + details
+        self.assertIn('class="promo-offer promo-code promo-member"', markup)
+        self.assertIn('<span class="promo-tag promo-tag-member">Free account</span>', markup)
+        self.assertIn("Free store account required · Applied at checkout", markup)
+        # Broad full-line store (SkateWarehouse) sorts ahead of narrow specialist (G-Form)
+        self.assertLess(markup.index("SkateWarehouse"), markup.index("G-Form"))
+        self.assertIn('data-categories="Helmets|Protection"', markup)
+        self.assertIn('data-scope="narrow"', markup)
+        self.assertIn('data-scope="broad"', markup)
+
+    def test_sitewide_broad_and_unknown_rank_ahead_of_non_sitewide_codes(self):
+        offers = [
+            {"store": "NHS", "code": "SAVE30", "percent": 30, "url": "https://nhsskatedirect.com/"},
+            {"store": "G-Form", "code": "", "auto": True, "percent": 30,
+             "tiers": [{"percent": 30, "on": "sitewide"}], "url": "https://www.g-form.com/"},
+            {"store": "Tactics", "code": "SITE20", "percent": 20, "reach": "sitewide",
+             "url": "https://www.tactics.com/"},
+            {"store": "SkateWarehouse", "code": "", "auto": True, "percent": 20,
+             "tiers": [{"percent": 20, "on": "sitewide"}], "url": "https://www.skatewarehouse.com/"},
+        ]
+        store_cats = {
+            "SkateWarehouse": {"Decks", "Trucks", "Protection", "Bearings"},
+            "NHS": {"Decks", "Trucks", "Wheels", "Bearings"},
+            "G-Form": {"Protection", "Helmets"},
+        }
+        all_cats = {"Decks", "Trucks", "Wheels", "Bearings", "Shoes", "Protection", "Helmets", "Apparel"}
+        with mock.patch("promos.for_sport", return_value=offers):
+            markup = _promo_strip("skate", store_categories=store_cats, all_categories=all_cats)
+        # SkateWarehouse (broad sitewide) -> Tactics (unknown-catalog sitewide) -> NHS (broad non-sitewide) -> G-Form (narrow sitewide)
+        self.assertEqual(
+            sorted(("SkateWarehouse", "Tactics", "NHS", "G-Form"), key=markup.index),
+            ["SkateWarehouse", "Tactics", "NHS", "G-Form"],
+        )
+
 
 class SitewideBannerTests(unittest.TestCase):
     """Owner, 2026-12-10: Skate Warehouse's "20% Off Sidewide" (no code)."""
