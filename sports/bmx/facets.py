@@ -29,7 +29,38 @@ FIELDS = (
     {"key": "stem_reach", "label": "Stem Reach", "param": "bmx_reach", "categories": ("Steering", "Bars & Steering")},
     {"key": "fork_offset", "label": "Fork Offset", "param": "bmx_offset", "categories": ("Frames & Forks",)},
     {"key": "axle", "label": "Axle", "param": "bmx_axle", "categories": ("Bikes", "Frames & Forks", "Wheels", "Wheel Parts", "Wheels & Hubs")},
+    # Race or Freestyle, only where the title says so (Wave C M5, C-C4;
+    # sports/bmx/specs.py discipline).
+    {"key": "discipline", "label": "Discipline", "param": "bmx_discipline",
+     "categories": ("Bikes", "Frames & Forks", "Steering", "Bars & Steering", "Drivetrain", "Wheels", "Wheel Parts",
+                    "Wheels & Hubs", "Tires", "Tires & Tubes", "Seating", "Seats & Posts", "Braking", "Brakes"),
+     "order": ["Race", "Freestyle"]},
     {"key": "material", "label": "Material", "param": "bmx_material", "categories": ()},
     {"key": "color", "label": "Color", "param": "bmx_color", "categories": ()},
 ) + protection.facet_fields("bmx", ("Protection", "Helmets", "Goggles", "Gloves")) + packs.facet_fields("bmx") \
   + apparel.facet_fields("bmx", gender_categories=("Apparel", "Protection", "Helmets", "Gloves"))
+
+
+# Each heading's filters, most asked-for first (Wave C M4, C-C4). Fields a
+# heading doesn't list, Condition included, follow in their usual order.
+_GEAR = ("prot_size", "apparel_gender", "protects", "certification", "rotational", "helmet_style", "age")
+ORDER = {
+    "Bikes": ("wheel_size", "discipline", "top_tube", "hub_type", "driver", "drive_side", "axle", "material", "color"),
+    "Frames & Forks": ("kind", "discipline", "wheel_size", "top_tube", "fork_offset", "axle", "material", "color"),
+    "Bars & Steering": ("kind", "bar_rise", "stem_type", "stem_reach", "discipline", "material", "color"),
+    "Drivetrain": ("kind", "teeth", "crank_length", "drive_side", "discipline", "material", "color"),
+    "Wheels & Hubs": ("kind", "wheel_size", "hub_type", "driver", "drive_side", "hub_holes", "axle", "discipline",
+                      "material", "color"),
+    "Tires & Tubes": ("kind", "wheel_size", "tire_width", "discipline", "color"),
+    "Seats & Posts": ("kind", "seat_style", "discipline", "material", "color"),
+    "Brakes": ("kind", "discipline", "material", "color"),
+    "Helmets": _GEAR,
+    "Protection": _GEAR,
+    "Gloves": _GEAR,
+}
+
+
+def rank(key):
+    """"Bikes:1 Wheels & Hubs:2": a field's position on each heading that
+    orders it, for the sidebar's data-rank (sports/facets.py)."""
+    return " ".join(f"{heading}:{keys.index(key) + 1}" for heading, keys in ORDER.items() if key in keys)
