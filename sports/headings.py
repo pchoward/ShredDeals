@@ -237,21 +237,28 @@ def _title_offers(item):
              "available": None, "specs": specs}]
 
 
-def _with_title_specs(item):
-    """A copy of an MTB listing with the specs its title states (bar clamp,
-    seatpost diameter, tire compound, shock size...; sports/mtb/specs.py
-    title_specs, Wave C C-C4) on every offer that doesn't already have them
-    from its own variant. Every store gets them, Shopify or not."""
-    from sports.mtb import specs as mtb_specs
+def _with_title_specs(item, sport_id="mtb"):
+    """A copy of an MTB or BMX listing with the specs its title states (bar
+    clamp, seatpost diameter, tire compound, shock size, crank length,
+    Race...; title_specs in sports/mtb/specs.py and sports/bmx/specs.py,
+    Wave C C-C4) on every offer that doesn't already have them from its own
+    variant. Every store gets them, Shopify or not."""
     name = item.get("name") or ""
     kind = ((item.get("technical_specs") or {}).get("kind") or [None])[0]
+    drop = set()
     try:
-        found = mtb_specs.title_specs(name, kind)
+        if sport_id == "bmx":
+            from sports.bmx import specs as bmx_specs
+            found = bmx_specs.title_specs(name, kind, item.get("part") or "")
+        else:
+            from sports.mtb import specs as mtb_specs
+            found = mtb_specs.title_specs(name, kind)
+            # A rotor adapter names the rotors it fits, not a size of its
+            # own; data scraped before the reader learned that still
+            # carries one (C-C4, M5).
+            drop = {"rotor_mm"} if mtb_specs.ROTOR_ADAPTER.search(name) else set()
     except Exception:  # a spec reader slip must not break the page
         found = {}
-    # A rotor adapter names the rotors it fits, not a size of its own; data
-    # scraped before the reader learned that still carries one (C-C4, M5).
-    drop = {"rotor_mm"} if mtb_specs.ROTOR_ADAPTER.search(name) else set()
     if not found and not drop:
         return item
 
@@ -274,6 +281,7 @@ def _regrouped(item, sport_id):
         refined = _bmx_place(item)[1]
         if refined:
             shown = dict(_with_kind(shown, refined), kind=refined)
+        shown = _with_title_specs(shown, "bmx")
     return shown
 
 

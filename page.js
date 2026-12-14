@@ -1082,12 +1082,17 @@ function orderTechnicalSections(context, part) {
         builtTechnicalSections.set(context, Array.from(context.children));
     }
     const sections = builtTechnicalSections.get(context);
-    const prefix = part + ":";
+    // data-rank is "Heading:N" entries split by spaces; a heading can hold
+    // spaces itself ("Wheels & Hubs:2"), so each entry runs to its ":N".
+    const position = section => {
+        for (const entry of (section.dataset.rank || "").matchAll(/(?:^| )(.*?):(\d+)(?= |$)/g)) {
+            if (entry[1] === part) return Number(entry[2]);
+        }
+        return Infinity;
+    };
     // Stable sort keeps equal and unranked sections in their built order.
-    const ordered = sections.map(section => {
-        const entry = (section.dataset.rank || "").split(" ").find(value => value.startsWith(prefix));
-        return { section, rank: part === "all" || !entry ? Infinity : Number(entry.slice(prefix.length)) };
-    }).sort((a, b) => a.rank - b.rank);
+    const ordered = sections.map(section => ({ section, rank: part === "all" ? Infinity : position(section) }))
+        .sort((a, b) => a.rank - b.rank);
     ordered.forEach(({ section }, index) => {
         const current = context.children[index];
         if (current !== section) context.insertBefore(section, current);

@@ -34,3 +34,23 @@ FIELDS = (
      "order": ["Cylindrical", "Spherical", "Toric"]},
 ) + protection.facet_fields("snowboard", ("Helmets", "Protection", "Gloves")) + packs.facet_fields("snowboard") \
   + apparel.facet_fields("snowboard")
+
+
+# Each heading's filters, most asked-for first: size before style (Wave C
+# M4, C-C4). Fields a heading doesn't list follow in their usual order.
+_GEAR = ("prot_size", "gender", "protects", "certification", "rotational", "helmet_style", "age")
+ORDER = {
+    "Snowboards": ("board_size", "board_width", "gender", "ride_style", "ability", "profile", "shape", "flex"),
+    "Bindings": ("binding_size", "gender", "binding_type", "flex", "ride_style"),
+    "Boots": ("boot_size", "gender", "flex", "lacing", "ride_style"),
+    "Goggles": ("goggle_size", "gender", "goggle_fit", "goggle_lens", "lens_shape"),
+    "Helmets": _GEAR,
+    "Protection": _GEAR,
+    "Gloves": _GEAR,
+}
+
+
+def rank(key):
+    """"Snowboards:3 Boots:2": a field's position on each heading that
+    orders it, for the sidebar's data-rank (sports/facets.py)."""
+    return " ".join(f"{heading}:{keys.index(key) + 1}" for heading, keys in ORDER.items() if key in keys)
