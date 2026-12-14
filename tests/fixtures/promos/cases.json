@@ -1,0 +1,64 @@
+[
+  {
+    "store": "SkateWarehouse",
+    "banner": "<nav>Gift Cards Wish Lists Mailing List</nav><div>20% Off Sitewide Sale! Discount applied in cart. Some exclusions apply. Limited time offer.</div><div>20% Off Sidewide *exclusions apply</div><div>Free Shipping Over $60</div><div>Up to 60% Off</div>",
+    "expected": [{"code":"","auto":true,"percent":20,"tiers":[{"percent":20,"on":"sitewide"}],"ends":""}]
+  },
+  {
+    "store": "evo",
+    "banner": "Continue Shopping Ends Tomorrow: Members Get Up to 30% Off One Full-Price Item 00 D 00 H 00 M New Members: Join & Get an Extra $20 in Rewards. Ends 12/16. Previous announcement",
+    "expected": [{"code":"","auto":true,"percent":30,"up_to":true,"reach":"one full-price item","ends":"2026-12-14","requirement":"free_account","kind":"member_full_price"}]
+  },
+  {
+    "store": "Dan's Comp",
+    "mail": [
+      {"subject":"December deals","text":"Save $5 on orders $50+ with code DEC526."},
+      {"subject":"December deals","text":"Save $12 on orders $125+ with code DEC1226."},
+      {"subject":"December deals","text":"Save $30 on orders $350+ with code DEC3026."}
+    ],
+    "expected": [
+      {"code":"DEC526","amount":5,"minimum":50,"ends":""},
+      {"code":"DEC1226","amount":12,"minimum":125,"ends":""},
+      {"code":"DEC3026","amount":30,"minimum":350,"ends":""}
+    ]
+  },
+  {
+    "store": "NHS",
+    "banner": "<div>Get 20% off with code SAVE20. Get 30% off with code SAVE30.</div>",
+    "expected": [{"code":"SAVE20","percent":20,"ends":""},{"code":"SAVE30","percent":30,"ends":""}]
+  },
+  {
+    "store": "Tactics",
+    "banner": "<img alt=\"Up to 75% off clearance\">",
+    "expected": []
+  },
+  {
+    "store": "Christy Sports",
+    "banner": "Rent Now Daily: Ski, Snowboard Book in advance to save 20% Rental Delivery: Ski, Snowboard Book in advance to save 20% Season: Ski, Snowboard 25% off with code SEASON25",
+    "expected": []
+  },
+  {
+    "store": "Smith",
+    "banner": "Unlock 30% off prescription eyewear when you buy the GRX Prescription Adapter. Enter code GRX30 at checkout.",
+    "expected": []
+  },
+  {
+    "store": "Tactics",
+    "banner": "Free shipping with code FREESHIP on orders over $50",
+    "expected": []
+  },
+  {
+    "store": "Tactics",
+    "banner": "Get 20% off gift cards with code GIFT20.",
+    "expected": []
+  },
+  {
+    "store": "Tactics",
+    "mail": [
+      {"subject":"Our picks this week (your 15% off code is still active)","text":"Take 15% off full-price items on orders $250+ with code HELLO15."},
+      {"subject":"Gear picks","text":"Take 15% off full-price items on orders $250+ with code HELLO15."},
+      {"subject":"Gear picks","text":"Save 20% with code WINTER20."}
+    ],
+    "expected": [{"code":"WINTER20","percent":20,"ends":""}]
+  }
+]
