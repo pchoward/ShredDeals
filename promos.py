@@ -838,7 +838,14 @@ def _reported(promo, reports):
 # Competitive Cyclist. Use This Coupon On Your Next Purchase"; Jenson's
 # "Welcome... Here's 15% off one full-priced item", 2026-11-28).
 _WELCOME_MAIL = re.compile(r"\bwelcome\b|\bthanks?\s+(?:you\s+)?for\s+(?:signing|joining|subscribing)\b|"
-                           r"\byou(?:'re|\s+are)\s+(?:in|subscribed|on\s+the\s+list)\b|\bconfirm\s+your\b", re.I)
+                           r"\byou(?:'re|\s+are)\s+(?:in|subscribed|on\s+the\s+list)\b|\bconfirm\s+your\b|"
+                           # Tactics, 2026-12-13: "Our picks this week (your 15% off code is
+                           # still active)": the sign-up code it gave the deals inbox.
+                           r"\byour\s+(?:\$?\d{1,3}%?\s+(?:off\s+)?)?(?:code|discount|coupon|offer)\s+(?:is\s+)?"
+                           r"(?:still\s+)?(?:active|waiting|inside|expires?|ending)\b", re.I)
+# A code named for joining is a sign-up code wherever a mail repeats it
+# (Tactics' HELLO15, 2026-12-13).
+_WELCOME_CODE = re.compile(r"^(?:WELCOME|HELLO|JOIN|SIGNUP|FIRST(?:ORDER)?)[-_]?\d{0,3}$")
 
 
 # "EXTRA 10% off select gear", "Troy Lee's extra 20% ends tonight" (owner,
@@ -915,6 +922,8 @@ def newsletter_promos(mail, today=None):
         _log_mail(received, store, subject, ", ".join(promo["code"] or describe(promo, code=False) for promo in found)
                   or "no code")
         for promo in found:
+            if _WELCOME_CODE.match(promo.get("code") or ""):
+                continue
             ends = promo.get("ends") or ""
             if ends and ends < today.isoformat():
                 continue

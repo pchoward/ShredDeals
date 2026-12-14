@@ -348,6 +348,36 @@ class WorkflowTests(unittest.TestCase):
         self.assertNotIn("run: python promos.py\n", newsletters)
 
 
+
+class SignUpCodesInMail(unittest.TestCase):
+    """Tactics, 2026-12-13: "Our picks this week (your 15% off code is still
+    active)" carried HELLO15, the sign-up code it gave the deals inbox."""
+
+    DAY = datetime.date(2026, 12, 13)
+
+    def mail(self, subject, text):
+        import calendar
+        received = calendar.timegm(datetime.datetime(2026, 12, 13, 15, 0).timetuple())
+        return [{"store": "Tactics", "received_at": received, "subject": subject, "text": text}]
+
+    def test_your_code_is_still_active_is_a_welcome_mail(self):
+        found = promos.newsletter_promos(self.mail(
+            "Our picks this week (your 15% off code is still active)",
+            "Take 15% off full-price items on orders $250+ with code HELLO15."), today=self.DAY)
+        self.assertEqual(found, [])
+
+    def test_a_sign_up_code_is_left_out_whatever_the_subject(self):
+        found = promos.newsletter_promos(self.mail(
+            "New snowboards just landed",
+            "Take 15% off full-price items on orders $250+ with code HELLO15."), today=self.DAY)
+        self.assertEqual(found, [])
+
+    def test_other_codes_still_count(self):
+        found = promos.newsletter_promos(self.mail(
+            "Holiday sale", "Take 20% off everything with code HOLIDAY20. Ends 12/20."), today=self.DAY)
+        self.assertEqual([p["code"] for p in found], ["HOLIDAY20"])
+
+
 if __name__ == "__main__":
     unittest.main()
 
