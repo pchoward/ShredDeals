@@ -194,7 +194,7 @@ async function main(){
     });
     if(sport!=='skate') await scenario('Technical combinations and variant price oracle',async()=>{
      await control(frame,'partSelect',category);
-     const config=await frame.locator('#technicalCatalog').evaluate(n=>JSON.parse(n.textContent));
+     const config=await frame.evaluate(()=>{const live=document.shredCatalogReady?.technicalCatalog?.();if(live)return live;const n=document.getElementById('technicalCatalog');return n&&n.textContent.trim()?JSON.parse(n.textContent):null;});
      const preferred={bmx:['wheel_size','22'],ski:['length','170–179 cm'],snowboard:['board_size',config.fields.find(f=>f.key==='board_size')?.values[0]],mtb:['wheel_size','29']}[sport];
      const field=config.fields.find(f=>f.key===preferred[0]);if(sport==='snowboard'&&!field)return 'No board size offers in saved catalog';
      assert(field&&field.values.includes(preferred[1]));
@@ -530,9 +530,10 @@ async function main(){
      try{
       await page.route('**/*',r=>new URL(r.request().url()).origin===base?r.continue():r.abort());
       await page.goto(base+'/'+fixture.path);
+      await page.waitForFunction(()=>Boolean(document.shredCatalogReady));
       const fields='#contextSpecs > [data-technical-field]';
       const order=selector=>page.locator(selector).evaluateAll(nodes=>nodes.map(node=>node.dataset.technicalField));
-      const built=await page.locator('#technicalCatalog').evaluate(node=>JSON.parse(node.textContent).fields.map(field=>field.key));
+      const built=await page.evaluate(()=>{const live=document.shredCatalogReady?.technicalCatalog?.();if(live)return live.fields.map(field=>field.key);const node=document.getElementById('technicalCatalog');return JSON.parse(node.textContent).fields.map(field=>field.key);});
       await page.evaluate(()=>filterByPart('all'));
       assert.deepEqual(await order(fields),built);
       if(sport!=='ski'){
