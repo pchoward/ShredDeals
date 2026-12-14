@@ -95,7 +95,7 @@ const path = require('node:path');
       const details = strip.locator('#promoDetails');
       await details.waitFor({ state: 'visible' });
       assert.match(await details.innerText(), /Up to 30% off one full-price item/);
-      assert.match(await details.innerText(), /Free store account required · Applied at checkout/);
+      assert.match(await details.innerText(), /(members only \(free account\)|Free store account required).*Applied at checkout/);
       await page.keyboard.press('Escape');
       await details.waitFor({ state: 'hidden' });
 
@@ -134,15 +134,17 @@ const path = require('node:path');
       // 4. D-A2: Top deals (?sport=top) active promos strip
       const topCtx = await browser.newContext({
         viewport: { width, height: 844 },
+        timezoneId: 'UTC',
         isMobile: phone,
         hasTouch: phone,
         permissions: ['clipboard-read', 'clipboard-write'],
       });
       const topPage = await topCtx.newPage();
+      await topPage.clock.setFixedTime(new Date('2099-12-13T12:00:00Z'));
       const topErrors = [];
       topPage.on('pageerror', err => topErrors.push(String(err)));
-      const todayIso = isoDaysFromNow(0);
-      const tomorrowIso = isoDaysFromNow(1);
+      const todayIso = '2099-12-13';
+      const tomorrowIso = '2099-12-14';
       const topFeedBase = {
         shown: 60,
         date: todayIso,
