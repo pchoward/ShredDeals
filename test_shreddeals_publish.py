@@ -6,10 +6,25 @@ import unittest
 from unittest.mock import patch
 
 from bs4 import BeautifulSoup
-from previews.publish import publish
+from previews.publish import publish as _publish
 from previews.shreddeals import HERE, SOURCE
 from report import build_report_html
 import sports
+
+
+def site():
+    """The deploy's build (ci/build_site.py): the pages are no longer committed (track 8 step 2)."""
+    from built_site import site as built
+    return built()
+
+
+def publish(output, catalogs=None, **options):
+    """Publish the homepage as the deploy does, with the sport pages it built."""
+    return _publish(output, catalogs, pages=site(), **options)
+
+
+def live_catalogs():
+    return sports.published_catalogs(SOURCE, pages=site())
 
 
 class ProductionNavigationTests(unittest.TestCase):
@@ -22,9 +37,9 @@ class ProductionNavigationTests(unittest.TestCase):
                               'navigation/page.css','navigation/mobile.css','navigation/page.js','navigation/sport-filters.js',
                               'discover/view.js','discover/mtb-dirt-jump/index.html','.well-known/ucp-agent.json',
                               'navigation/top-deals.json',
-                      *{'navigation/'+sport+'-categories.json' for sport in ('skate', *sports.published_catalogs(SOURCE))},
-                      *{'navigation/search-'+sport+'.json' for sport in ('skate', *sports.published_catalogs(SOURCE))},
-                      *{'navigation/cards-'+sport+'.json' for sport in ('skate', *sports.published_catalogs(SOURCE))}})
+                      *{'navigation/'+sport+'-categories.json' for sport in ('skate', *live_catalogs())},
+                      *{'navigation/search-'+sport+'.json' for sport in ('skate', *live_catalogs())},
+                      *{'navigation/cards-'+sport+'.json' for sport in ('skate', *live_catalogs())}})
             html=path.read_text();soup=BeautifulSoup(html,'html.parser')
             config=json.loads(soup.select_one('#sportConfig').string)
             self.assertTrue(config['production'])
@@ -34,7 +49,7 @@ class ProductionNavigationTests(unittest.TestCase):
             self.assertNotIn('live delivery is disabled',html)
             self.assertTrue(soup.select_one('noscript a[href="sale_items_chart.html"]'))
             # Other sports get a tab once their catalog has listings (sports.published_catalogs).
-            live=sports.published_catalogs(SOURCE)
+            live=live_catalogs()
             for sport in config['sports'][1:]:self.assertEqual(sport['catalog'],live.get(sport['id']))
             for name in ('navigation.js','navigation.css','skate-bridge.js'):
                 self.assertEqual((root/'navigation'/name).read_bytes(),(HERE/name).read_bytes())
@@ -59,7 +74,7 @@ class ProductionNavigationTests(unittest.TestCase):
                          {"https://shreddeals.com" + path for path in pages})
         titles = set()
         for path in pages:
-            raw = (SOURCE / path.strip("/") / "index.html").read_text(encoding="utf-8")
+            raw = ((site() if path == "/" else SOURCE) / path.strip("/") / "index.html").read_text(encoding="utf-8")
             soup = BeautifulSoup(raw, "html.parser")
             self.assertEqual(soup.select_one('link[rel="canonical"]')["href"],
                              "https://shreddeals.com" + path)
@@ -134,7 +149,7 @@ class ProductionNavigationTests(unittest.TestCase):
             self.assertEqual([link.text for link in soup.select(selector)], labels)
             # On the homepage, a sport with no catalog yet (Snowboard before its
             # first scrape) links to ?sport=; catalog pages link to its page.
-            live = sports.published_catalogs()
+            live = live_catalogs()
             homepage = selector == '#sportTabs a'
             self.assertEqual([urljoin(url, link['href']) for link in links],
                              ['https://shreddeals.com/' + (sport.page_path if sport.is_default or sport.id in live
@@ -201,14 +216,14 @@ class ProductionNavigationTests(unittest.TestCase):
             for relative in ('index.html','navigation/navigation.js','navigation/navigation.css','navigation/skate-bridge.js','navigation/search.js',
                              'navigation/page.css','navigation/mobile.css','navigation/page.js','navigation/sport-filters.js',
                              'discover/view.js','discover/mtb-dirt-jump/index.html','.well-known/ucp-agent.json',
-                             *('navigation/'+sport+'-categories.json' for sport in ('skate', *sports.published_catalogs(SOURCE)))):
-                self.assertEqual((root/relative).read_bytes(),(SOURCE/relative).read_bytes())
+                             *('navigation/'+sport+'-categories.json' for sport in ('skate', *live_catalogs()))):
+                self.assertEqual((root/relative).read_bytes(),(site()/relative).read_bytes())
         config=(SOURCE/'_config.yml').read_text()
         self.assertNotIn('  - "index.html"',config)
         self.assertNotIn('  - "navigation"',config)
-        workflow=(SOURCE/'.github/workflows/rebuild-page.yml').read_text()
-        self.assertIn('python -m previews.publish',workflow)
-        self.assertIn('index.html navigation',workflow)
+        # The deploy builds the homepage and navigation/ on every merge and scrape.
+        workflow=(SOURCE/'.github/workflows/deploy-pages.yml').read_text()
+        self.assertIn('python ci/build_site.py _site',workflow)
 
     def test_public_demo_survives_republication_without_exposing_internal_files(self):
         import yaml
@@ -233,21 +248,26 @@ class ProductionNavigationTests(unittest.TestCase):
         self.assertIn('explore', excluded)
         self.assertIn('test_explore.py', excluded)
         self.assertNotIn('discover', excluded)
-        for name in ('rebuild-page.yml', 'scrape-sports.yml', 'scrape.yml'):
+        # Built at deploy (ci/build_site.py), never committed (track 8 step 2).
+        for name in ('promo-check.yml', 'scrape-apparel.yml', 'scrape-snowboard.yml', 'scrape-sports.yml', 'scrape.yml'):
             workflow = (SOURCE/'.github/workflows'/name).read_text()
-            self.assertIn('python -m previews.publish', workflow)
-            self.assertIn('git add index.html navigation discover', workflow)
+            self.assertNotIn('git add index.html', workflow)
+            self.assertNotIn('navigation discover', workflow)
 
-    def test_skate_scrape_publishes_navigation_after_scraping_before_committing(self):
+    def test_the_deploy_builds_the_site_after_every_publishing_workflow(self):
+        # Track 8 step 2: scrapes commit data only; "Pages - Deploy" builds
+        # the pages, homepage and navigation/ when each of them finishes.
         import yaml
-        steps = yaml.safe_load((SOURCE/'.github/workflows/scrape.yml').read_text())['jobs']['scrape']['steps']
-        scrape = next(i for i, step in enumerate(steps) if step.get('run') == 'python scraper.py')
-        publish_step = next(i for i, step in enumerate(steps) if step.get('run') == 'python -m previews.publish')
-        commit = next(i for i, step in enumerate(steps) if 'git add index.html navigation discover' in step.get('run', ''))
-        self.assertLess(scrape, publish_step)
-        self.assertLess(publish_step, commit)
-        self.assertEqual(steps[publish_step]['if'], steps[scrape]['if'])
-        self.assertEqual(steps[publish_step]['if'], steps[commit]['if'])
+        deploy = yaml.safe_load((SOURCE/'.github/workflows/deploy-pages.yml').read_text())
+        triggers = deploy[True]['workflow_run']['workflows']
+        for name in ('scrape.yml', 'scrape-sports.yml', 'scrape-snowboard.yml', 'scrape-apparel.yml', 'promo-check.yml'):
+            workflow = yaml.safe_load((SOURCE/'.github/workflows'/name).read_text())
+            self.assertIn(workflow['name'], triggers, name)
+            runs = [step.get('run', '') for job in workflow['jobs'].values() for step in job['steps']]
+            self.assertFalse([run for run in runs if 'previews.publish' in run or 'python rebuild_page.py' in run], name)
+        self.assertFalse((SOURCE/'.github/workflows/rebuild-page.yml').exists())
+        steps = [step.get('run', '') for step in deploy['jobs']['deploy']['steps']]
+        self.assertLess(steps.index('python ci/build_site.py _site'), steps.index('python landing_pages.py _site'))
 
     def test_demo_output_rejects_symlinks_and_skate_only_has_no_entry(self):
         with tempfile.TemporaryDirectory() as directory:

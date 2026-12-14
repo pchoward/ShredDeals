@@ -30,13 +30,13 @@ ShredDeals (shreddeals.com) lists marked-down gear from many shops, on sport tab
   - Snowboard: `scrape-snowboard.yml` (05:29 UTC plus a 10:51 backup; owner 2026-11-29). Its own run: Tactics (`sports/snowboard/tactics.py`, sale plus Limited Time Deals pages; each product page read once for Tactics' filters, cached in `catalogs/snowboard/tactics_specs.json`) and the snow shops' Shopify sale collections (`sports/snowboard/stores.py`).
   - Apparel: `scrape-apparel.yml` (every sport's Apparel, 13:11 UTC). Each sport's own data in `catalogs/<sport>/apparel`, merged into that sport's page at build (`sports/apparel.py` rules, `sports/apparel_stores.py` stores, `sports/apparel_merge.py`; 20% minimum, owner 2026-11-29). Skate's apparel filters are built (task 31).
   - Sale checker every 2 hours: `sale-sniffer.yml`.
-  - Page rebuild after each merge: `rebuild-page.yml`.
+  - Site build and deploy after each merge, scrape and promo run: `deploy-pages.yml` ("Pages - Deploy"; run it by hand to publish without scraping). `ci/build_site.py` builds every page from the saved data, with its deals in `catalog.json`/`technical.json`/`sections.json` beside it (track 8 step 2).
   - Promo codes twice a day: `promo-check.yml` (store pages, plus store newsletters through a separate job, plus flagship stores' script-drawn banners in a headless browser: `promo_capture.cjs`, `promos.BROWSER_STORES`).
   - Worker deploy, by hand: **"Alerts - Deploy Worker"** (`deploy-worker.yml`, dry run by default; no codespace needed). `worker-drift.yml` flags undeployed `worker/` changes nightly.
   - Monthly MTB specialist shop check: `specialist-check.yml` (2nd of the month).
   - Weekly search misses report: `search-misses.yml` (Mondays 14:41 UTC) writes `docs/search-misses.md` from the Worker's anonymous zero-result counts (`worker/src/search_misses.js`; the page sends them, task 36).
 - **Store monitor:** a nightly routine follows `docs/monitoring-agent.md` and posts on issue #326 ("Store monitor").
-- **Data:** Skate's files are at the repo root; other sports are in `catalogs/<sport>/`. Published pages are `sale_items_chart.html` and `<sport>/sale_items_chart.html`.
+- **Data:** Skate's files are at the repo root; other sports are in `catalogs/<sport>/`. Published pages are `sale_items_chart.html` and `<sport>/sale_items_chart.html`. They, `index.html`, `navigation/` and `discover/` are built at deploy and never committed (git ignores them); scrapes commit data only. Tests read the build through `built_site.py`.
 - **Sale history:** `sale_events.py` finds a sale as many listings cut by the same percent on one day, until the prices go back up.
 
 ## Open work as of 2026-12-06

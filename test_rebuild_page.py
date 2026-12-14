@@ -151,18 +151,20 @@ class RebuildPageTests(unittest.TestCase):
             rebuild_page.rebuild()
             self.assertPublished(html)
 
-    def test_workflow_is_page_only_and_shares_the_scrape_lock(self):
-        workflow = (ROOT / ".github" / "workflows" / "rebuild-page.yml").read_text(encoding="utf-8")
+    def test_the_deploy_rebuilds_pages_without_scraping_or_secrets(self):
+        # Track 8 step 2: "Pages - Deploy" rebuilds every page from the saved
+        # data (ci/build_site.py, through rebuild_page.rebuild); it replaced
+        # "Pages - Rebuild Without Scraping" and commits nothing.
+        workflow = (ROOT / ".github" / "workflows" / "deploy-pages.yml").read_text(encoding="utf-8")
         scrape = (ROOT / ".github" / "workflows" / "scrape.yml").read_text(encoding="utf-8")
-        self.assertIn("group: scrape-${{ github.ref }}", workflow)
+        self.assertFalse((ROOT / ".github" / "workflows" / "rebuild-page.yml").exists())
         self.assertIn("group: scrape-${{ github.ref }}", scrape)
-        self.assertIn("git add sale_items_chart.html\n", workflow)
-        self.assertIn("if [ -e history.json ]; then git add history.json; fi", workflow)
-        self.assertIn("if [ -e history.json ]; then git add history.json; fi", scrape)
-        self.assertIn("git pull --rebase origin main", workflow)
-        self.assertIn("python rebuild_page.py", workflow)
-        for forbidden in ("scraper.py", "chrome", "Chrome", "SMTP", "ALERTS_", "NOTIFICATION_", "secrets."):
+        self.assertIn("python ci/build_site.py _site", workflow)
+        self.assertIn("contents: read", workflow)
+        for forbidden in ("scraper.py", "chrome", "Chrome", "SMTP", "ALERTS_", "NOTIFICATION_", "secrets.", "git push"):
             self.assertNotIn(forbidden, workflow)
+        self.assertNotIn("git add sale_items_chart.html", scrape)
+        self.assertNotIn("git add history.json", scrape)
         # The scrape commits the inputs, without failing when they were never created.
         self.assertIn("git add -A -- report_inputs.json", scrape)
         self.assertIn("[ -e report_inputs.json ] || git ls-files --error-unmatch report_inputs.json", scrape)

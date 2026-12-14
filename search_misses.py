@@ -115,5 +115,11 @@ def run(path=REPORT, env=None, transport=None, root="."):
 
 
 if __name__ == "__main__":
+    import argparse
+    parser = argparse.ArgumentParser(description="Write the weekly search misses report.")
+    # The built site (ci/build_site.py): its navigation/search-<sport>.json
+    # files are no longer committed (docs/next-level-plan.md track 8, step 2).
+    parser.add_argument("--site", default=".", help="folder holding navigation/search-<sport>.json")
+    args = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
-    run()
+    run(root=args.site)

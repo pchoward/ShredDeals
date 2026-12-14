@@ -95,8 +95,13 @@ class AudienceTests(unittest.TestCase):
                      'site_sales.json', 'report_inputs.json', 'email_preview.html', 'notification_state.json', 'worker',
                      'watchlist.yaml', 'alerts_state', 'docs', 'audit', 'catalogs', 'sports', 'explore', 'test_explore.py'):
             self.assertIn(path, excluded)
+        # The built site is not committed: the deploy builds it (track 8 step 2).
+        for built in ('index.html', 'sale_items_chart.html', 'history.json', 'navigation', 'discover',
+                      'bmx', 'ski', 'mtb', 'snowboard'):
+            self.assertNotIn(built, roots)
         # Only generated demo assets belong in the public Explore directory.
-        demo_files = set(subprocess.check_output(['git', 'ls-files', '--', 'discover'], text=True).splitlines())
+        from built_site import site
+        demo_files = {str(path.relative_to(site())) for path in (site() / 'discover').rglob('*') if path.is_file()}
         self.assertEqual(demo_files, {'discover/view.js', 'discover/mtb-dirt-jump/index.html'})
         self.assertNotIn('discover', excluded)
         # The page fetches its price history; Pages must serve it.
@@ -104,15 +109,18 @@ class AudienceTests(unittest.TestCase):
 
     def test_checked_in_page_is_clean_including_embedded_data(self):
         from bs4 import BeautifulSoup
-        soup = BeautifulSoup(Path('sale_items_chart.html').read_text(), 'html.parser')
+        # The deployed page, built from the saved data (track 8 step 2); its
+        # deals are in catalog.json beside it (track 4).
+        from built_site import site
+        soup = BeautifulSoup((site() / 'sale_items_chart.html').read_text(), 'html.parser')
         self.assertFalse(soup.select('#diagnostics, #diagToggle, .warn-badge, header.is-failed, header.is-stale'))
-        payload = json.loads(soup.select_one('#catalogJson').string)
+        payload = json.loads((site() / 'catalog.json').read_text())
         self.assertNotIn('failed', payload)
         self.assertNotIn('warnings', payload)
         self.assertNotIn('diagnostics', payload)
         self.assertTrue(payload['items'])
-        if Path('history.json').exists():
-            history = json.loads(Path('history.json').read_text())
+        if (site() / 'history.json').exists():
+            history = json.loads((site() / 'history.json').read_text())
             self.assertEqual(set(history), {'generated', 'items'})
 
     def test_invalid_admin_configuration_is_isolated(self):
@@ -124,7 +132,7 @@ class AudienceTests(unittest.TestCase):
     def test_workflow_wires_separate_admin_secret(self):
         workflow = Path('.github/workflows/scrape.yml').read_text()
         self.assertIn('ADMIN_EMAIL_TO: ${{ secrets.ADMIN_EMAIL_TO }}', workflow)
-        self.assertIn('git add sale_items_chart.html previous_data.json price_history.json scrape_health.json', workflow)
+        self.assertIn('git add previous_data.json price_history.json scrape_health.json', workflow)
 
 
 if __name__ == '__main__':

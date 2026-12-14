@@ -60,6 +60,12 @@ jobs:
       - name: Validate JavaScript syntax
         run: node --check page.js
 
+      - name: Build the pages in the checkout
+        # They are no longer committed (ci/build_site.py, track 8 step 2);
+        # the unified header preview reads them there. Git ignores them.
+        if: github.event_name == 'pull_request'
+        run: python ci/build_site.py --checkout
+
       - name: Build unified header review artifact
         if: github.event_name == 'pull_request'
         run: python -m previews.unified_header --output-dir "${{ runner.temp }}/unified-header-preview"

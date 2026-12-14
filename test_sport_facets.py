@@ -229,13 +229,13 @@ class ExpandedStoreRowTests(unittest.TestCase):
         from unittest.mock import patch
         import sports.ski.facets
         from previews.publish import publish
-        from previews.shreddeals import SOURCE
+        from built_site import copy_into, site
         fields = sports.ski.facets.FIELDS + ({'key':'new_engine_fact', 'label':'New fact',
             'param':'ski_future_field', 'categories':()},)
         with tempfile.TemporaryDirectory() as directory, patch.object(sports.ski.facets,'FIELDS',fields):
             root = Path(directory)
-            publish(root)
-            self.assertEqual((root/'index.html').read_bytes(), (SOURCE/'index.html').read_bytes())
+            publish(root, catalogs=copy_into(root))
+            self.assertEqual((root/'index.html').read_bytes(), (site()/'index.html').read_bytes())
 
 
 class WaveCFrontendFilterFixTests(unittest.TestCase):

@@ -1,12 +1,17 @@
 name: Pages - Deploy
 
 # Publishes shreddeals.com with GitHub Pages' Actions deploy
-# (docs/next-level-plan.md track 8). Only allowlisted public files are
-# deployed (ci/assemble_site.py). Needs Settings -> Pages -> Source:
-# "GitHub Actions"; until then this job fails and the branch publish stays.
+# (docs/next-level-plan.md track 8). Step 2: the pages are built here from
+# the data the scrapes commit (ci/build_site.py), with each page's deals in
+# catalog.json, technical.json and sections.json beside it (track 4). The
+# built pages are not committed. Only allowlisted public files are deployed
+# (ci/assemble_site.py).
+#
+# This is also the way to publish a UI change without scraping: every merge
+# deploys, or run it by hand (Actions -> Pages - Deploy -> Run workflow).
 #
 # Pushes made with the workflow token don't start "push" runs, so the
-# workflows that commit pages start a deploy when they finish.
+# workflows that commit data start a deploy when they finish.
 on:
   workflow_dispatch:
   push:
@@ -17,7 +22,6 @@ on:
       - "Scraper - BMX, Ski, MTB"
       - "Scraper - Snowboard"
       - "Scraper - Apparel"
-      - "Pages - Rebuild Without Scraping"
       - "Promo codes"
       - "Search misses report"
     types: [completed]
@@ -60,8 +64,8 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-      - name: Copy the public files
-        run: python ci/assemble_site.py _site
+      - name: Build the site from the saved data
+        run: python ci/build_site.py _site
 
       - name: Landing pages and sitemap
         # /<sport>/<heading>/ pages from the sport pages' own data, and the

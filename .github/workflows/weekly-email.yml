@@ -43,10 +43,15 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
+      - name: Build today's site
+        # navigation/top-deals.json is built at deploy, not committed
+        # (docs/next-level-plan.md track 8, step 2).
+        run: python ci/build_site.py "$RUNNER_TEMP/site"
+
       - name: Send the weekly email
         env:
           ALERTS_DELIVERY_ENABLED: ${{ vars.ALERTS_DELIVERY_ENABLED }}
           ALERTS_API_URL: ${{ vars.ALERTS_API_URL }}
           ALERTS_HMAC_SECRET: ${{ secrets.ALERTS_HMAC_SECRET }}
           DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && '--dry-run' || '' }}
-        run: python weekly_email.py $DRY_RUN
+        run: python weekly_email.py --feed "$RUNNER_TEMP/site/navigation/top-deals.json" $DRY_RUN

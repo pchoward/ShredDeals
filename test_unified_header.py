@@ -43,9 +43,12 @@ assert.equal(H.nextIndex(0,'Tab',4),null);
         def hashes():
             return {n: hashlib.sha256((SOURCE/n).read_bytes()).hexdigest() if (SOURCE/n).exists() else None for n in names}
         before = hashes()
-        old = BeautifulSoup((SOURCE/'sale_items_chart.html').read_text(), 'html.parser')
+        # The built pages are no longer committed (track 8 step 2).
+        from built_site import inline_source
+        BUILT = inline_source()
+        old = BeautifulSoup((BUILT/'sale_items_chart.html').read_text(), 'html.parser')
         with tempfile.TemporaryDirectory() as directory, patch('urllib.request.urlopen', side_effect=AssertionError('no network')):
-            path = build(Path(directory)/'site')
+            path = build(Path(directory)/'site', source=BUILT)
             root = path.parent
             new = BeautifulSoup(path.read_text(), 'html.parser')
             self.assertEqual(len(new.select('header')), 1)
@@ -60,11 +63,11 @@ assert.equal(H.nextIndex(0,'Tab',4),null);
                     self.assertIn(str(script), str(new))
             for style in old.select('style'):
                 self.assertIn(str(style), str(new))
-            self.assertEqual((root/'history.json').read_bytes(), (SOURCE/'history.json').read_bytes())
+            self.assertEqual((root/'history.json').read_bytes(), (BUILT/'history.json').read_bytes())
             # Sports with a live catalog (sports.published_catalogs) use their real
             # page; the rest get an honest placeholder.
             import sports as engine
-            live = engine.published_catalogs(SOURCE)
+            live = engine.published_catalogs(BUILT)
             pages = {'index.html', 'sale_items_chart.html'}
             for sport in ('ski', 'snowboard', 'mtb', 'bmx'):
                 name = live.get(sport) or sport + '.html'
@@ -92,9 +95,9 @@ assert.equal(H.nextIndex(0,'Tab',4),null);
                 self.assertIn('noindex,nofollow', text)
             import re as _re
             nav_refs = set()
-            for src_path in [SOURCE / 'sale_items_chart.html', *(SOURCE / live[s] for s in live)]:
+            for src_path in [BUILT / 'sale_items_chart.html', *(BUILT / live[s] for s in live)]:
                 for ref in _re.findall(r'\b(?:href|src)=["\'](?:\.\./)?(navigation/[^"\'?]+)', src_path.read_text(), flags=_re.I):
-                    if ref in {'navigation/page.css', 'navigation/mobile.css', 'navigation/page.js', 'navigation/sport-filters.js', 'navigation/search.js'} and (SOURCE / ref).is_file():
+                    if ref in {'navigation/page.css', 'navigation/mobile.css', 'navigation/page.js', 'navigation/sport-filters.js', 'navigation/search.js'} and (BUILT / ref).is_file():
                         nav_refs.add(ref)
             self.assertEqual({str(p.relative_to(root)) for p in root.rglob('*') if p.is_file()},
                              pages | {'history.json', 'manifest.json'}

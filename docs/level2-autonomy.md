@@ -29,7 +29,7 @@ Names below come from the workflow files.
 | Workflow | Runs on | Token | Secrets / variables | Does |
 |---|---|---|---|---|
 | CI - Pull Request Tests (`pr-checks.yml`) | PRs to main, pushes to main | read | none | compiles Python, checks page.js, Worker tests, all `test_*.py` |
-| Pages - Rebuild Without Scraping (`rebuild-page.yml`) | push to main touching page files; manual | **write** | none | rebuilds and commits the page from saved data |
+| Pages - Deploy (`deploy-pages.yml`; replaced Pages - Rebuild Without Scraping, 2026-12-14) | push to main; after scrapes and promo checks; manual | read + pages | none | builds every page from saved data (`ci/build_site.py`) and deploys; commits nothing |
 | Scraper - Skate (`scrape.yml`) | 07:17 and 09:43 UTC; manual | **write** | `SMTP_*`, `EMAIL_FROM/TO`, `ADMIN_EMAIL_TO`, `REPORT_URL`, `ALERTS_HMAC_SECRET`; vars `NOTIFICATION_*`, `ALERTS_*` | scrapes, emails, commits data and page |
 | Alerts - Check Worker Deployment (`worker-drift.yml`) | daily | read | var `ALERTS_API_URL` | compares the live Worker with main |
 | pages build and deployment | GitHub-managed | | | publishes `main` to shreddeals.com |

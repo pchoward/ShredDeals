@@ -52,8 +52,9 @@ class BackupTests(unittest.TestCase):
         text = (ROOT / ".github" / "workflows" / "scrape-sports.yml").read_text(encoding="utf-8")
         self.assertIn("HEALTH_PATHS: catalogs/bmx/scrape_health.json", text)
         # + Drift check; preview carry-over removed 2026-11-29; + restoring the
-        # subscriber watch journals (owner, 2026-12-07: alerts on every sport).
-        self.assertEqual(text.count("if: steps.gate.outputs.scrape == 'true'"), 8)
+        # subscriber watch journals (owner, 2026-12-07: alerts on every sport);
+        # homepage publish step removed (built at deploy, track 8 step 2).
+        self.assertEqual(text.count("if: steps.gate.outputs.scrape == 'true'"), 7)
 
 
 if __name__ == "__main__":

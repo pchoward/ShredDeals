@@ -43,10 +43,21 @@ class AssembleSiteTests(unittest.TestCase):
         with self.assertRaises(assemble_site.Refused):
             assemble_site.assemble(self.out, self.root)
 
-    def test_the_real_repository_assembles(self):
-        published = assemble_site.assemble(self.out)
-        self.assertTrue({"index.html", "sale_items_chart.html", "sitemap.xml", "robots.txt"} <= set(published))
+    def test_the_real_repository_builds_and_assembles(self):
+        # Track 8 step 2: the deploy builds the pages from the saved data.
+        from built_site import site
+        published = {str(path.relative_to(site())) for path in site().rglob("*") if path.is_file()}
+        self.assertTrue({"index.html", "sale_items_chart.html", "sitemap.xml", "robots.txt", "CNAME",
+                         "navigation/top-deals.json", "about/index.html"} <= published)
         self.assertFalse(any(name.endswith(".py") for name in published))
+        for page in sorted(assemble_site.required() - {"index.html"}):
+            with self.subTest(page=page):
+                folder = (site() / page).parent
+                html = (site() / page).read_text(encoding="utf-8")
+                # Each page's deals are in catalog.json beside it (track 4), not inline.
+                self.assertIn('id="catalogJson" data-src="catalog.json?v=', html)
+                for name in ("catalog.json", "sections.json", "history.json"):
+                    self.assertTrue((folder / name).is_file(), name)
 
 
 if __name__ == "__main__":

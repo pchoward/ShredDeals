@@ -67,11 +67,14 @@ class ShredDealsDesignTests(unittest.TestCase):
         self.assertIn("M3 12c3.2-5.6 14.8-5.6 18 0", HTML)
 
     def test_live_sources_do_not_carry_the_preview_tokens(self):
+        from built_site import site
         for relative in (
             "page.css", "page.js", "page.py", "mobile.css", "index.html",
             "navigation/navigation.css", "scraper.py", "rebuild_page.py",
         ):
-            text = (ROOT / relative).read_text(errors="ignore")
+            # The homepage and navigation/ are built at deploy (track 8 step 2).
+            folder = site() if relative in ("index.html", "navigation/navigation.css") else ROOT
+            text = (folder / relative).read_text(errors="ignore")
             self.assertNotIn("data-accents", text, relative)
             self.assertNotIn("--sd-accent", text, relative)
 

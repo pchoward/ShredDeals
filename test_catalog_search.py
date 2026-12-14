@@ -47,8 +47,9 @@ assert.equal(formatMoney({amount:1.2,currency:'USD'}),'');
             'dev.ucp.shopping.catalog.search', 'dev.ucp.shopping.catalog.lookup', 'dev.shopify.catalog.global'})
         self.assertEqual(profile['ucp']['payment_handlers'], {})
         self.assertEqual(profile['ucp']['services']['dev.ucp.shopping'][0]['endpoint'], 'https://catalog.shopify.com/api/ucp/mcp')
+        from built_site import copy_into
         with tempfile.TemporaryDirectory() as directory:
-            publish(Path(directory))
+            publish(Path(directory), catalogs=copy_into(directory))
             self.assertEqual(json.loads((Path(directory)/'.well-known/ucp-agent.json').read_text()), profile)
         config = (ROOT/'_config.yml').read_text()
         self.assertIn('include:\n  - ".well-known"', config)
