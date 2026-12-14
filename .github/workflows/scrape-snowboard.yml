@@ -79,18 +79,14 @@ jobs:
         if: steps.gate.outputs.scrape == 'true'
         run: python drift.py snowboard || true
 
-      - name: Update the homepage's sport tabs
-        if: steps.gate.outputs.scrape == 'true'
-        run: python -m previews.publish
-
       - name: Commit and push
         if: steps.gate.outputs.scrape == 'true'
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
-          git add index.html navigation discover
+          # The built pages, homepage and navigation/ are not committed: the
+          # deploy builds them from this data (ci/build_site.py, track 8 step 2).
           if [ -e catalogs/snowboard ]; then git add -A -- catalogs/snowboard; fi
-          if [ -e snowboard/sale_items_chart.html ]; then git add -A -- snowboard; fi
           git diff --quiet --cached || git commit -m "Update Snowboard deals $(date +'%Y-%m-%d %H:%M')"
           for attempt in 1 2 3 4; do
             git pull --rebase origin main && git push && break

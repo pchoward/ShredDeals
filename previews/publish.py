@@ -48,15 +48,16 @@ class CategoryParser(HTMLParser):
             self._button = None
 
 
-def publish_categories(output, config):
+def publish_categories(output, config, pages=SOURCE):
     for sport in config['sports']:
         if not sport.get('catalog'):
             continue
         # Preview builds have just rendered their catalogs in output. Isolated
-        # shell publication uses the saved public catalogs from the checkout.
+        # shell publication uses the built pages in ``pages`` (the checkout by
+        # default; ci/build_site.py builds them, track 8 step 2).
         source = output / sport['catalog']
         if not source.is_file():
-            source = SOURCE / sport['catalog']
+            source = Path(pages) / sport['catalog']
         parser = CategoryParser()
         with source.open() as catalog:
             for chunk in iter(lambda: catalog.read(65536), ''):
@@ -71,12 +72,14 @@ def publish_categories(output, config):
         sport['categoriesURL'] = relative + '?v=' + hashlib.sha256(payload.encode()).hexdigest()[:12]
 
 
-def publish(output=SOURCE, catalogs=None, *, search_misses=True, publisher_pages=True):
+def publish(output=SOURCE, catalogs=None, *, search_misses=True, publisher_pages=True, pages=SOURCE):
     """``catalogs`` maps other sports to their pages ({'bmx': 'bmx/sale_items_chart.html'}). Without it, the
-    sports whose catalog has listings in the repository (sports.published_catalogs) get their tab."""
+    sports whose catalog has listings in the repository and a page in ``pages`` (sports.published_catalogs)
+    get their tab. A page missing from ``output`` is read from ``pages``."""
+    pages = Path(pages)
     if catalogs is None:
         import sports
-        catalogs = sports.published_catalogs(SOURCE)
+        catalogs = sports.published_catalogs(SOURCE, pages=pages)
     output=Path(output).resolve()
     config=load_config(HERE/'sports.json')
     config['production']=True
@@ -99,16 +102,16 @@ def publish(output=SOURCE, catalogs=None, *, search_misses=True, publisher_pages
     profile.parent.mkdir(exist_ok=True)
     if profile != SOURCE / '.well-known' / 'ucp-agent.json':
         shutil.copyfile(SOURCE / '.well-known' / 'ucp-agent.json', profile)
-    publish_categories(output, config)
+    publish_categories(output, config, pages)
     # Each sport's searchable deals, so a search finds what's in another
     # sport too (owner, 2026-12-05). Read from the same pages as the categories.
     import search_index
-    pages = {}
+    built = {}
     for sport in config['sports']:
         if sport.get('catalog'):
             page = output / sport['catalog']
-            pages[sport['id']] = str(page if page.is_file() else SOURCE / sport['catalog'])
-    config['searchIndexes'] = search_index.publish(output, pages)
+            built[sport['id']] = str(page if page.is_file() else pages / sport['catalog'])
+    config['searchIndexes'] = search_index.publish(output, built)
     from page import SEARCH_MISS_API_BASE, shared_page_assets, shared_search_js
     for name, content in shared_page_assets().items():
         target = assets / name
@@ -122,7 +125,7 @@ def publish(output=SOURCE, catalogs=None, *, search_misses=True, publisher_pages
     if search_misses and SEARCH_MISS_API_BASE:
         config['searchMissApiBase'] = SEARCH_MISS_API_BASE
     config['searchEngine'] = 'navigation/search.js?v=' + hashlib.sha256(engine.read_bytes()).hexdigest()[:12]
-    config['searchCards'] = search_index.publish_cards(output, pages)  # the search preview's photos
+    config['searchCards'] = search_index.publish_cards(output, built)  # the search preview's photos
     # Top deals across every sport (owner, 2026-12-05), for the tab after BMX.
     import top_deals
     config['topDealsURL'] = top_deals.publish(output, SOURCE)

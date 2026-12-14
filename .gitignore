@@ -72,3 +72,19 @@ newsletter_mail.json
 newsletter_mail.json
 promo_targets.json
 promo_captures.json
+
+# The built site: "Pages - Deploy" builds it from the saved data
+# (ci/build_site.py; docs/next-level-plan.md track 8, step 2). Scrapes and
+# local runs still write these files, but they are never committed.
+/index.html
+/sale_items_chart.html
+/history.json
+/catalog.json
+/technical.json
+/sections.json
+/bmx/
+/ski/
+/mtb/
+/snowboard/
+/navigation/
+/discover/

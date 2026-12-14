@@ -78,10 +78,13 @@ assert.deepEqual(N.baseCategoryCounts([{part:'Protection'},{dataset:{part:'Seats
         def hashes():
             return {name:hashlib.sha256((SOURCE/name).read_bytes()).hexdigest() if (SOURCE/name).exists() else None for name in names}
         before=hashes()
+        # The built pages are no longer committed (track 8 step 2).
+        from built_site import inline_source
+        built=inline_source()
         with tempfile.TemporaryDirectory() as directory,patch('urllib.request.urlopen',side_effect=AssertionError('no network')):
-            path=build(Path(directory)/'preview')
+            path=build(Path(directory)/'preview',source=built)
             root=path.parent
-            old=BeautifulSoup((SOURCE/'sale_items_chart.html').read_text(),'html.parser')
+            old=BeautifulSoup((built/'sale_items_chart.html').read_text(),'html.parser')
             new=BeautifulSoup((root/'skate/sale_items_chart.html').read_text(),'html.parser')
             self.assertEqual([x.string for x in old.select('style')],[x.string for x in new.select('style')])
             # The preview sits one folder down (skate/), so build() points the
@@ -92,7 +95,7 @@ assert.deepEqual(N.baseCategoryCounts([{part:'Protection'},{dataset:{part:'Seats
             self.assertEqual([x.string or '' for x in old.select('script:not([src])')], moved)
             self.assertEqual(len(old.find_all(class_='deal-card')),len(new.find_all(class_='deal-card')))
             self.assertEqual([x.get('href') for x in old.select('a[target="_blank"]')], [x.get('href') for x in new.select('a[target="_blank"]')])
-            self.assertEqual((root/'skate/history.json').read_bytes(),(SOURCE/'history.json').read_bytes())
+            self.assertEqual((root/'skate/history.json').read_bytes(),(built/'history.json').read_bytes())
             self.assertFalse((root/'previous_data.json').exists())
             self.assertFalse((root/'price_history.json').exists())
             self.assertNotIn('static.cloudflareinsights.com',str(new.select('script[src]')))
@@ -137,7 +140,8 @@ assert.deepEqual(N.baseCategoryCounts([{part:'Protection'},{dataset:{part:'Seats
         config['brand']['domain']='deals.example'
         with tempfile.TemporaryDirectory() as directory:
             root=Path(directory);custom=root/'config.json';custom.write_text(json.dumps(config))
-            path=build(root/'preview',config_path=custom)
+            from built_site import inline_source
+            path=build(root/'preview',source=inline_source(),config_path=custom)
             soup=BeautifulSoup(path.read_text(),'html.parser')
             payload=json.loads(soup.select_one('#sportConfig').string)
             self.assertEqual(payload['brand'],config['brand'])

@@ -75,7 +75,9 @@ class PreviewSiteTests(unittest.TestCase):
     def test_published_homepage_without_catalogs_has_only_skate(self):
         from previews.publish import publish
 
+        from built_site import copy_into
         with tempfile.TemporaryDirectory() as out:
+            copy_into(out)
             home = publish(out, catalogs={}).read_text(encoding="utf-8")
             self.assertIn('"catalog": "sale_items_chart.html"', home)
             self.assertNotIn("bmx/sale_items_chart.html", home)
@@ -111,7 +113,8 @@ assert.equal(N.navigate('https://site.example/?type=decks', config, 'skate').sea
         subprocess.run(["node", "-e", script], check=True, cwd=ROOT)
 
     def test_published_copy_matches(self):
-        self.assertEqual((ROOT / "navigation/navigation.js").read_bytes(), (ROOT / "previews/navigation.js").read_bytes())
+        from built_site import site
+        self.assertEqual((site() / "navigation/navigation.js").read_bytes(), (ROOT / "previews/navigation.js").read_bytes())
 
 
 if __name__ == "__main__":
@@ -156,9 +159,8 @@ class LiveSportsWorkflowTests(unittest.TestCase):
         variables = set(re.findall(r"\$\{\{ vars\.([A-Z_]+) \}\}", self.text)) | set(re.findall(r"vars\.([A-Z_]+) ==", self.text))
         self.assertEqual(variables, {"ALERTS_DELIVERY_ENABLED", "ALERTS_ALLOW_BOOTSTRAP", "ALERTS_API_URL"})
         adds = [line.strip() for line in self.text.splitlines() if "git add" in line]
-        self.assertEqual(adds, ["git add index.html navigation discover",
-                                'if [ -e "catalogs/$sport" ]; then git add -A -- "catalogs/$sport"; fi',
-                                'if [ -e "$sport/sale_items_chart.html" ]; then git add -A -- "$sport"; fi'])
+        # Only data: the deploy builds the pages (track 8 step 2).
+        self.assertEqual(adds, ['if [ -e "catalogs/$sport" ]; then git add -A -- "catalogs/$sport"; fi'])
         for skate_file in ("previous_data.json", "price_history.json", "sale_items_chart.html\n", "scrape_health.json"):
             self.assertNotIn(f"git add {skate_file}", self.text)
 
@@ -194,7 +196,7 @@ class PushRetryTests(unittest.TestCase):
     """A merge landing mid-run made a rebuild's single push fail (2026-11-02)."""
 
     def test_publishing_workflows_retry_the_push(self):
-        for name in ("rebuild-page.yml", "scrape-sports.yml", "scrape.yml"):
+        for name in ("promo-check.yml", "scrape-sports.yml", "scrape.yml"):
             text = (ROOT / ".github/workflows" / name).read_text(encoding="utf-8")
             self.assertIn("for attempt in 1 2 3 4; do", text, name)
             self.assertIn("git pull --rebase origin main && git push && break", text, name)

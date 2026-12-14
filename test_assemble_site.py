@@ -43,10 +43,52 @@ class AssembleSiteTests(unittest.TestCase):
         with self.assertRaises(assemble_site.Refused):
             assemble_site.assemble(self.out, self.root)
 
-    def test_the_real_repository_assembles(self):
-        published = assemble_site.assemble(self.out)
-        self.assertTrue({"index.html", "sale_items_chart.html", "sitemap.xml", "robots.txt"} <= set(published))
+    def test_the_real_repository_builds_and_assembles(self):
+        # Track 8 step 2: the deploy builds the pages from the saved data.
+        from built_site import site
+        published = {str(path.relative_to(site())) for path in site().rglob("*") if path.is_file()}
+        self.assertTrue({"index.html", "sale_items_chart.html", "sitemap.xml", "robots.txt", "CNAME",
+                         "navigation/top-deals.json", "about/index.html"} <= published)
         self.assertFalse(any(name.endswith(".py") for name in published))
+        for page in sorted(assemble_site.required() - {"index.html"}):
+            with self.subTest(page=page):
+                html = (site() / page).read_text(encoding="utf-8")
+                # Inline until the shell waits for split data (#519).
+                self.assertIn('<script type="application/json" id="catalogJson">{', html)
+                self.assertNotIn("data-src=", html)
+                self.assertTrue(((site() / page).parent / "history.json").is_file())
+
+    def page_with_data(self, files):
+        (self.root / "mtb" / "sale_items_chart.html").write_text(
+            '<script type="application/json" id="catalogJson" data-src="catalog.json?v=2026-12-14"></script>'
+            '<script type="application/json" id="technicalCatalog" data-src="technical.json?v=2026-12-14"></script>',
+            encoding="utf-8")
+        for name, text in files.items():
+            (self.root / "mtb" / name).write_text(text, encoding="utf-8")
+
+    def test_split_pages_need_every_data_file_they_name(self):
+        # docs/catalog-deploy-review.md finding 2: a page without its
+        # technical.json passed the old check and broke in the browser.
+        catalog = '{"generated": "2026-12-14", "items": {}, "order": []}'
+        self.page_with_data({"catalog.json": catalog})
+        with self.assertRaisesRegex(assemble_site.Refused, "technical.json, which is missing"):
+            assemble_site.assemble(self.out, self.root)
+        self.page_with_data({"catalog.json": catalog, "technical.json": "{not json"})
+        with self.assertRaisesRegex(assemble_site.Refused, "not valid JSON"):
+            assemble_site.assemble(self.out, self.root)
+        self.page_with_data({"catalog.json": '{"generated": "2026-12-13", "items": {}, "order": []}',
+                             "technical.json": "{}"})
+        with self.assertRaisesRegex(assemble_site.Refused, "page asks for 2026-12-14"):
+            assemble_site.assemble(self.out, self.root)
+        self.page_with_data({"catalog.json": catalog, "technical.json": "{}"})
+        self.assertIn("mtb/technical.json", assemble_site.assemble(self.out, self.root))
+
+    def test_the_split_build_passes_its_own_check(self):
+        from ci.build_site import build
+        published = set(build(self.out, external_data=True))
+        for sport in ("", "mtb/", "ski/", "snowboard/", "bmx/"):
+            self.assertTrue({sport + "catalog.json", sport + "sections.json"} <= published, sport)
+        self.assertIn("mtb/technical.json", published)
 
 
 if __name__ == "__main__":

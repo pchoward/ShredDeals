@@ -1,4 +1,5 @@
 """Typed specs use published field metadata and keep Skate's legacy parser."""
+import os
 import subprocess
 import unittest
 from pathlib import Path
@@ -27,7 +28,7 @@ const cases = {
  ]
 };
 for (const [sport, queries] of Object.entries(cases)) {
- const fixture = require('./navigation/search-' + sport + '.json');
+ const fixture = require(process.env.SITE + '/navigation/search-' + sport + '.json');
  S.configure(fixture.aliases, fixture.fields);
  for (const [query,param,choice] of queries) {
   const parsed = S.parseQuery(query);
@@ -50,6 +51,8 @@ S.configure(require('./search/aliases.json'));
 assert.equal(S.parseQuery('53mm').filters.diameter,53);
 assert.deepEqual(S.parseQuery('indy 159').filters.truckNatives,['independent:159']);
 '''
-        result = subprocess.run(["node", "-e", script], cwd=ROOT,
+        # The search indexes are built at deploy, not committed (track 8 step 2).
+        from built_site import site
+        result = subprocess.run(["node", "-e", script], cwd=ROOT, env={**os.environ, "SITE": str(site())},
                                 capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stderr)

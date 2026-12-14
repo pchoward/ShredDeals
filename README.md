@@ -37,15 +37,15 @@ Tracks skateboard sales at Zumiez, Skate Warehouse, CCS, Tactics, TGM Skateboard
 ├── site_sales.json            # Per-store sale counts and last site-wide sale
 ├── report_inputs.json         # The last scrape's page inputs, for rebuild_page.py
 ├── rebuild_page.py            # Rebuild the report from saved data, without scraping
-└── .github/workflows/         # scrape.yml, rebuild-page.yml, and checks
+└── .github/workflows/         # scrape.yml, deploy-pages.yml, and checks
 ```
 
 The daily workflow is `.github/workflows/scrape.yml`. It checks out the repo, installs Chrome, and runs `python scraper.py`.
 
-**Publishing a UI change without scraping.** `.github/workflows/rebuild-page.yml` ("Pages - Rebuild Without Scraping") runs `python rebuild_page.py`, which regenerates `sale_items_chart.html` from what the last scrape saved, and commits only that file. It runs in about a minute.
+**Publishing a UI change without scraping.** `.github/workflows/deploy-pages.yml` ("Pages - Deploy") runs `python ci/build_site.py _site`, which builds every sport's page, the homepage and `navigation/` from what the last scrapes saved (`rebuild_page.py`), then deploys them to GitHub Pages. The built files are never committed. It runs in about two minutes.
 - **How it runs:**
   - by hand from Actions;
-  - automatically on a push to `main` that changes `page.py`, `page.js`, `page.css`, or `mobile.css`.
+  - automatically on every push to `main`, and after every scrape and promo check.
 - **What it never does:** use Chrome, contact a store, send email or alerts, or change any data file.
 - **Same changes and time:** the scrape saves `report_inputs.json`, which holds the diff against the scrape before it (New, Price drops, Disappeared), the digest, the failed stores, and the scrape time. So a rebuilt page shows the same changes and the same "generated at" time as the scrape's page, with the new page code.
 - **Fingerprint check:** the file records a fingerprint of `previous_data.json` and `price_history.json`. If either changed since, the rebuild refuses rather than mixing two runs.

@@ -3,8 +3,8 @@ name: Scraper - Apparel
 # Apparel (owner, 2026-11-29; sports/apparel.py): clothing at least 20% off,
 # on every sport. One run, at its own time, into each sport's own folder
 # (catalogs/<sport>/apparel), so it never slows or breaks the gear scrapes.
-# Each sport's page is then rebuilt from saved data and shows it under
-# Apparel. A sport whose apparel scrape fails keeps its previous apparel.
+# "Pages - Deploy" then builds each sport's page from saved data, showing it
+# under Apparel. A sport whose apparel scrape fails keeps its previous apparel.
 # robots.txt is checked before every request, as in every scrape.
 on:
   schedule:
@@ -77,18 +77,6 @@ jobs:
             alerts_state/snowboard-apparel
           key: alerts-apparel-v1-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
 
-      - name: Rebuild each sport's page with it
-        run: |
-          python rebuild_page.py --skip-if-missing
-          for SPORT in mtb ski bmx snowboard; do
-            python rebuild_page.py --sport "$SPORT" --skip-if-missing
-          done
-
-      - name: Update the homepage's sport tabs
-        # The homepage links each sport page with a version stamp; a rebuilt
-        # MTB page needs a new one (test_shreddeals_publish).
-        run: python -m previews.publish
-
       - name: Commit and push
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
@@ -96,11 +84,8 @@ jobs:
           for SPORT in mtb ski bmx skate snowboard; do
             if [ -e "catalogs/$SPORT/apparel" ]; then git add -A -- "catalogs/$SPORT/apparel"; fi
           done
-          for SPORT in mtb ski bmx snowboard; do
-            if [ -e "$SPORT/sale_items_chart.html" ]; then git add -A -- "$SPORT"; fi
-          done
-          git add sale_items_chart.html index.html navigation discover
-          if [ -e history.json ]; then git add history.json; fi
+          # The built pages, homepage and navigation/ are not committed: the
+          # deploy builds them from this data (ci/build_site.py, track 8 step 2).
           git diff --quiet --cached || git commit -m "Update apparel $(date +'%Y-%m-%d %H:%M')"
           for attempt in 1 2 3 4; do
             git pull --rebase origin main && git push && break

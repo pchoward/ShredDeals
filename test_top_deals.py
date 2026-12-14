@@ -93,8 +93,9 @@ class TopDealsTests(unittest.TestCase):
 
     def test_published_with_the_homepage(self):
         from previews import publish
+        from built_site import copy_into
         with tempfile.TemporaryDirectory() as output:
-            publish.publish(output)
+            publish.publish(output, catalogs=copy_into(output))
             with open(os.path.join(output, top_deals.PATH)) as handle:
                 feed = json.load(handle)
             with open(os.path.join(output, "index.html")) as handle:

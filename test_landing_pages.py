@@ -15,7 +15,11 @@ class LandingPageTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.out = Path(tempfile.mkdtemp())
-        cls.paths = landing_pages.build(cls.out)
+        # The deploy writes landing pages into the site it just built
+        # (ci/build_site.py, then landing_pages.py _site).
+        from built_site import site
+        cls.site = site()
+        cls.paths = landing_pages.build(cls.out, root=cls.site)
 
     def test_every_listed_sport_gets_a_hub_and_heading_pages_matching_the_menus(self):
         for sport in sports.SPORTS.values():
@@ -23,7 +27,7 @@ class LandingPageTests(unittest.TestCase):
                 continue
             with self.subTest(sport=sport.id):
                 self.assertIn(f"/{sport.id}/", self.paths)
-                catalog, categories = landing_pages.catalog_of(sport)
+                catalog, categories = landing_pages.catalog_of(sport, root=self.site)
                 for category in categories:
                     count = len(landing_pages.listings(catalog, category["category"]))
                     self.assertEqual(count, category["count"], category["category"])  # same as the menu

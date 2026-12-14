@@ -133,10 +133,6 @@ jobs:
           SALE_WATCH: "1"
         run: python scraper.py
 
-      - name: Refresh public navigation and category counts
-        if: steps.gate.outputs.scrape == 'true'
-        run: python -m previews.publish
-
       - name: Drift check
         # What changed at the stores (drift.py): held listings, count drops,
         # new uncategorized product types, filters gone blank. Shown in this
@@ -163,9 +159,9 @@ jobs:
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
-          if [ -e history.json ]; then git add history.json; fi
-          git add sale_items_chart.html previous_data.json price_history.json scrape_health.json site_sales.json
-          git add index.html navigation discover
+          # The built pages, homepage and navigation/ are not committed: the
+          # deploy builds them from this data (ci/build_site.py, track 8 step 2).
+          git add previous_data.json price_history.json scrape_health.json site_sales.json
           if [ -e sale_sections.json ]; then git add sale_sections.json; fi
           if [ -e sale_events.json ]; then git add sale_events.json; fi
           for f in feed_summary.json drift_report.json drift_history.json; do

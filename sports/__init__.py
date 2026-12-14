@@ -249,16 +249,18 @@ def sections_of(sport):
     return tuple(section for section in SECTIONS.values() if section.merge_into == sport.id)
 
 
-def published_catalogs(root=None):
-    """{sport id: page path} for the other sports whose catalog has listings and
-    whose page exists under ``root`` (the repository by default): the
-    homepage's tabs open these, and the rest keep "coming soon"."""
+def published_catalogs(root=None, pages=None):
+    """{sport id: page path} for the other sports whose catalog has listings
+    under ``root`` (the repository by default) and whose page exists under
+    ``pages`` (``root`` by default): the homepage's tabs open these, and the
+    rest keep "coming soon"."""
     import json
 
     root = Path(root) if root is not None else ROOT
+    pages = Path(pages) if pages is not None else root
     found = {}
     for sport in SPORTS.values():
-        if sport.is_default or not (root / sport.page_path).is_file():
+        if sport.is_default or not (pages / sport.page_path).is_file():
             continue
         try:
             data = json.loads((root / sport.data_dir / "previous_data.json").read_text(encoding="utf-8"))

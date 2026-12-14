@@ -69,8 +69,9 @@ class PreviewBuildTests(unittest.TestCase):
             self.assertNotIn("cloudflareinsights.com/beacon", html)
             self.assertEqual(html.count('id="previewBanner"'), 1)
             self.assertIn("X-Robots-Tag: noindex", (Path(directory) / "_headers").read_text())
-        # Building a preview never touches the published page.
-        self.assertIn("window.SKATEDEALS_ALERTS = ", (ROOT / "sale_items_chart.html").read_text(encoding="utf-8"))
+        # Building a preview never touches the checkout (the live page is built at deploy).
+        self.assertFalse((ROOT / "sale_items_chart.html").exists() and "previewBanner" in
+                         (ROOT / "sale_items_chart.html").read_text(encoding="utf-8"))
 
 
 class ArtifactCheckTests(unittest.TestCase):

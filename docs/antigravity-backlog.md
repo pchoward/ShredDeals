@@ -16,6 +16,8 @@ Do the tasks in order, one PR each, with both PR checks green before review. The
 - Claude's files: `sports/headings.py`, `stores/`, `sports/`, `search_index.py`, `top_deals.py`.
 - Data contracts: `#catalogJson`, `#technicalCatalog`, `navigation/*.json`. Claude's search index reads `#catalogJson` (PR #434), so ask before changing its shape.
 
+**Built files are no longer committed (track 8 step 2, 2026-12-14):** `index.html`, `navigation/`, `discover/` and every `sale_items_chart.html`/`history.json`/`catalog.json` are built at deploy by `ci/build_site.py` and ignored by git. The split data files stay off in the deploy until the shell waits for them (`docs/catalog-deploy-review.md` finding 1, #519). Edit the sources (`page.js`, `page.css`, `mobile.css`, `previews/`), not the `navigation/` copies, and don't commit `python -m previews.publish` output. Tests that need the built site use `built_site.site()`.
+
 **Owner rules that apply to UI:**
 - **Filters stay fully visible** (owner, 2026-11-29): they're the site's key differentiator. Don't tuck them under "More filters" or hide them by default.
 - **Top deals tab:** after BMX, never first or above the tabs (rule 10 in the wireframe).
