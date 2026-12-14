@@ -31,11 +31,32 @@ def _fixture_promos(sport_id):
     ]
 
 
+def _promo_strip_fixture():
+    """Use the actual renderer. Playwright pins the shopper's clock to Dec 13."""
+    categories = {
+        'SkateWarehouse': ['Bearings', 'Decks', 'Protection', 'Trucks'],
+        'evo': ['Decks', 'Helmets', 'Protection'],
+        'NHS': ['Decks', 'Trucks', 'Wheels'],
+        'G-Form': ['Helmets', 'Protection'],
+    }
+    offers = [
+        dict(store='SkateWarehouse', code='', auto=True, percent=20, tiers=[{'percent': 20, 'on': 'sitewide'}]),
+        dict(store='evo', code='MEMBER30', percent=30, up_to=True, reach='one full-price item',
+             kind='member_full_price', requirement='free_account', ends='2099-12-14'),
+        dict(store='NHS', code='OUT15', percent=15, extra=True, reach='sale items', ends='2099-12-13'),
+        dict(store='G-Form', code='', auto=True, percent=30, tiers=[{'percent': 30, 'on': 'sitewide'}]),
+    ]
+    with patch('promos.for_sport', return_value=[dict(o, url='https://example.test/') for o in offers]):
+        return page._promo_strip('skate', categories, set().union(*categories.values()))
+
+
 @patch('promos.for_sport', new=_fixture_promos)
 def build(output):
     output = Path(output).resolve()
     if output.is_relative_to(ROOT):
         raise ValueError('Use a preview outside the checkout')
+    output.mkdir(parents=True, exist_ok=True)
+    (output / 'promo-strip.html').write_text(_promo_strip_fixture(), encoding='utf-8')
     manifest = {}
     cases = (
         (sports.BMX, 'Frames & Forks', {'wheel_size': ['22'], 'kind': ['Frames']}, {'wheel_size': ['20'], 'kind': ['Forks']}),
