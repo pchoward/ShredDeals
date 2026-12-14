@@ -175,8 +175,10 @@ write_page(mtb_html, str(out / "mtb" / "sale_items_chart.html"), external_assets
       if (phone) {
         await mtbPage.locator('#filterDrawer .filters-done').first().click();
       }
-      await mtbPage.waitForFunction(() => document.querySelectorAll('.deal-card:not([hidden])').length === 1);
-      assert.match(await mtbPage.locator('.deal-card:visible').first().innerText(), /Speedframe/);
+      await mtbPage.waitForFunction(() => document.querySelectorAll('#cardGrid .deal-card:not(.filtered-out)').length === 1);
+      const remainingCard = mtbPage.locator('#cardGrid .deal-card:not(.filtered-out)').first();
+      await remainingCard.scrollIntoViewIfNeeded();
+      assert.match(await remainingCard.textContent(), /Speedframe/);
       assert(await mtbPage.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), `no MTB overflow at ${width}px`);
       assert.deepEqual(mtbErrors, [], `MTB page errors at ${width}px: ${mtbErrors.join('; ')}`);
       await mtbPage.close();
