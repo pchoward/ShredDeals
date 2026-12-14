@@ -8,7 +8,7 @@ The new workflow builds the inert preview once, prebuilds truck/audit fixtures, 
 | --- | --- |
 | navigation | Category navigation: two parallel width sets (1440/1024/768 and 430/390/320), all four sports |
 | controls | Smoke/screenshots, sport menus, sidebar, My stuff, public Explore |
-| filters | Truck fit, multiple stores, full-screen phone filters |
+| filters | Five-sport filter journeys, truck fit, multiple stores, full-screen phone filters |
 | search | Shopify Catalog mocks and header-search synchronization |
 | audit-wide | Four-sport audit at 1440, 1024 and 768px |
 | audit-phone | Four-sport audit at 430 and 390px; all synthetic fixture checks at their existing desktop/phone widths |
@@ -63,3 +63,9 @@ The assembled real preview also passes the publisher validator at 118,957,243 by
 [PR #280, run 43284318074](https://github.com/pchoward/salesscraper2/actions/runs/43284318074) completed in **6m 26s**. All browser groups and the aggregate browser check passed, compared with the earlier serial browser job at 25m 53s.
 
 The run was red because two separate Python rebuild fixtures omitted cross-sport pack pooling after the scheduled catalog update. Claude's existing [PR #281](https://github.com/pchoward/salesscraper2/pull/281) corrects those expected-page builds to use the same pooling as the real scrape/rebuild. That commit is included in this branch with its original authorship. No equality assertions or browser checks were weakened.
+
+## Five-sport filter verification
+
+Run `node ci/check_sport_filters.cjs /tmp/browser-site /tmp/sport-filter-results` against a preview built with `ci/build_preview.py`. The 1440 px matrix checks each displayed count against the selected heading's listing IDs and available variants. Values within a field combine by OR. Different fields must match the same offer. BMX tests top tube under Frames & Forks and Seat Style under Seats & Posts.
+
+The suite expands paged cards and table rows, checks group membership, removes one choice, exercises browser history and reload, clears the selection, restores a saved view and switches sports. Inspect `sport-filter-results/results.json` for the failing sport, URL and assertion. A missing or empty test selection needs inspection for inventory changes before treating it as a UI regression.

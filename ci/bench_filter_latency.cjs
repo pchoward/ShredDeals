@@ -74,9 +74,10 @@ async function paint(page) {
   await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
 }
 
-async function runScenario(browser, base, scenario) {
+async function runScenario(browser, base, scenario, width = 1280) {
   const context = await browser.newContext({
-    viewport: { width: 1280, height: 1000 },
+    viewport: { width, height: width === 390 ? 844 : 1000 },
+    isMobile: width === 390, hasTouch: width === 390,
     serviceWorkers: 'block',
   });
   try {
@@ -104,15 +105,26 @@ async function runScenario(browser, base, scenario) {
     const counts = {};
     for (const step of scenario.steps) {
       const start = performance.now();
-      const matched = await frame.evaluate(sel => {
+      await frame.evaluate(sel => {
         const el = document.querySelector(sel);
         if (!el) throw new Error('Missing selector: ' + sel);
         el.click();
-        return document.querySelectorAll('#mainTable tbody tr.deal-row:not(.filtered-out):not(.grouped-hide)').length;
+      }, step.selector);
+      // Require the rendered cards to match the committed row set before timing paint.
+      await frame.waitForFunction(sel => {
+        const chip = document.querySelector(sel);
+        if (sel === '#clearAll' ? Object.keys(SportSpecFilters.capture()).length :
+            chip.getAttribute('aria-pressed') !== 'true') return false;
+        const rows = (orderedRows || dealRows()).filter(row =>
+          !row.classList.contains('filtered-out') && !row.classList.contains('grouped-hide'));
+        const cards = [...document.querySelectorAll('#cardGrid .deal-card')];
+        return rows.length && parseInt(document.querySelector('#statusCounts').textContent, 10) === rows.length &&
+          cards.length === Math.min(cardShown, rows.length) && cards[0]?.getClientRects().length &&
+          cards.every((card, i) => card.dataset.id === rows[i].dataset.id);
       }, step.selector);
       await paint(page);
       timings[step.name] = Math.round((performance.now() - start) * 10) / 10;
-      counts[step.name] = matched;
+      counts[step.name] = await frame.locator('#mainTable tr.deal-row:not(.filtered-out):not(.grouped-hide)').count();
     }
     return { meta, timings, counts };
   } finally {
@@ -120,7 +132,9 @@ async function runScenario(browser, base, scenario) {
   }
 }
 
-(async () => {
+module.exports = { SCENARIOS, runScenario };
+
+if (require.main === module) (async () => {
   const { server, base } = await serve(SITE);
   const browser = await chromium.launch({
     executablePath: process.env.BROWSER_BINARY || '/usr/bin/google-chrome',

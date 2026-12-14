@@ -74,3 +74,8 @@ Update this document as work is completed. Reference corresponding PRs, test res
 Do not silently expand the release criteria.
 
 Following release approval, create a formal v1.0.0 GitHub release and transition ShredDeals into an operating, monitoring and growth phase.
+
+## Independent verification record
+
+- [C-X1, #515](https://github.com/pchoward/ShredDeals/pull/515) added filter invariants for all five sports. The strict catalog audit flagged apparel size ordering and a duplicate MTB frameset classification. Recheck with `FILTER_SITE=. python -m unittest test_filter_invariants` before accepting the catalog fixes.
+- [C-X2, #518](https://github.com/pchoward/ShredDeals/pull/518) exercised all five filter journeys on a local 1440 px preview from `71848d5`. All five passed. The performance harness completed one trial for all 12 sport and viewport combinations. MTB and Ski now include multi-filter steps and Clear All. The fixed reference, budget approval and notifications remain open.
