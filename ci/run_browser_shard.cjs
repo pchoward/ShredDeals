@@ -15,10 +15,13 @@ async function runTask(task,site,out,{cwd=__dirname,timeoutMs=15*60*1000}={}){
  return {id:task.id,status:result.code===0&&!timedOut?'pass':'fail',duration_ms:Date.now()-started,timed_out:timedOut,...result};
 }
 async function runShard(name,site,out,fixtures,options={}){
- const tasks=options.tasks||PLAN[name];if(!tasks)throw new Error('Unknown browser shard: '+name);
+ let tasks=options.tasks||PLAN[name];if(!tasks)throw new Error('Unknown browser shard: '+name);
  fs.mkdirSync(path.join(out,'timings'),{recursive:true});
  if(fixtures){
   if(tasks.some(task=>task.script==='audit_sports.cjs'))fs.cpSync(path.join(fixtures,'audit-fixtures'),path.join(site,'audit-fixtures'),{recursive:true});
+  // Keep synthetic offers out of the controls group's publishable preview.
+  tasks=tasks.map(task=>task.script==='check_promo_strip.cjs'
+   ? {...task,args:[...task.args,path.join(fixtures,'promo-strip.html')]} : task);
   if(tasks.some(task=>task.script==='check_truck_fit.cjs'))fs.copyFileSync(path.join(fixtures,'truck-fixtures.html'),path.join(site,'truck-fixtures.html'));
  }
  const started=Date.now();
