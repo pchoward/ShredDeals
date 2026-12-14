@@ -7,11 +7,20 @@ import json
 import os
 from pathlib import Path
 import platform
+import re
 import statistics
 
 SPORTS = ("skate", "ski", "snowboard", "mtb", "bmx", "top")
 KEEP_RUNS = 21
-SCHEMA = 1
+# Schema 2 (docs/catalog-deploy-review.md finding 3): the search index is
+# reported as search_index (schema 1 called it catalog_json), and a page's
+# deal data in catalog.json/technical.json counts toward initial_weight when
+# the page names it. Runs of different schemas are never compared.
+SCHEMA = 2
+# Data files a page names (page.split_page_data): needed before the page can
+# show deals, or fetched only when a section opens.
+_DATA_SRC = re.compile(rb'<script type="application/json" id="([A-Za-z]+)" data-src="([^"?#]+)')
+INITIAL_BLOCKS = {b"catalogJson", b"technicalCatalog"}
 
 
 class ShellConfig(HTMLParser):
@@ -37,6 +46,20 @@ def size(data):
     return {"raw_bytes": len(data), "gzip_bytes": len(gzip.compress(data, compresslevel=6, mtime=0))}
 
 
+def page_data(site, page, html):
+    """(initial, deferred) sizes of the data files ``html`` names, each file
+    counted once. Inline pages name none and get zeros."""
+    initial, deferred = {}, {}
+    for block, name in _DATA_SRC.findall(html):
+        path = (site / page).parent / name.decode("utf-8")
+        (initial if block in INITIAL_BLOCKS else deferred).setdefault(path, size(path.read_bytes()))
+
+    def total(found):
+        return {key: sum(item[key] for item in found.values()) for key in ("raw_bytes", "gzip_bytes")}
+
+    return total(initial), total(deferred)
+
+
 def measure(site, sha):
     shell = (site / "index.html").read_bytes()
     config = ShellConfig()
@@ -55,14 +78,18 @@ def measure(site, sha):
         html = b"" if top else (site / pages[sport]).read_bytes()
         catalog_page = size(html)
         index_size = size(index)
-        total = {key: report["shell"][key] + catalog_page[key] + (index_size[key] if top else 0)
+        none = {"raw_bytes": 0, "gzip_bytes": 0}
+        data, deferred = page_data(site, pages[sport], html) if not top else (none, none)
+        total = {key: report["shell"][key] + catalog_page[key] + data[key] + (index_size[key] if top else 0)
                  for key in report["shell"]}
         report["sports"][sport] = {
             "products": count,
             "display_limit": content["shown"] if top else None,
             "catalog_digest": hashlib.sha256(index).hexdigest(),
-            "catalog_json": index_size,
+            "search_index": index_size,
             "html": catalog_page,
+            "page_data": data,
+            "deferred_data": deferred,
             "initial_weight": total,
             "weight_per_product": {key: round(value / count, 2) for key, value in total.items()},
         }
@@ -86,7 +113,9 @@ def baseline(value, candidates):
 def size_comparisons(current, previous):
     """Compare payload growth with catalog count and normalized weight."""
     paths = (("products",), ("html", "raw_bytes"), ("html", "gzip_bytes"),
-             ("catalog_json", "raw_bytes"), ("catalog_json", "gzip_bytes"),
+             ("search_index", "raw_bytes"), ("search_index", "gzip_bytes"),
+             ("page_data", "raw_bytes"), ("page_data", "gzip_bytes"),
+             ("initial_weight", "raw_bytes"), ("initial_weight", "gzip_bytes"),
              ("weight_per_product", "raw_bytes"), ("weight_per_product", "gzip_bytes"))
 
     def metric(run, sport, path):
@@ -180,13 +209,17 @@ def summarize(output, build, browser, history, reference, run_id, budgets=None):
     lines = ["## Performance drift · observation only", "",
              f'Commit `{build["sha"]}` · run `{run_id}`',
              f'Fixed reference: {reference["build"]["sha"] if reference else "awaiting approval"}', "",
-             "| Sport | Products | HTML bytes | HTML gzip bytes | Catalog JSON bytes | Initial bytes/product |",
-             "|---|---:|---:|---:|---:|---:|"]
+             "| Sport | Products | HTML bytes | HTML gzip bytes | Page data bytes | Initial gzip bytes | "
+             "Search index bytes | Initial bytes/product |",
+             "|---|---:|---:|---:|---:|---:|---:|---:|"]
     for sport, data in build["sports"].items():
         lines.append(f'| {sport} | {data["products"]} | {data["html"]["raw_bytes"]} | '
-                     f'{data["html"]["gzip_bytes"]} | {data["catalog_json"]["raw_bytes"]} | '
+                     f'{data["html"]["gzip_bytes"]} | {data["page_data"]["raw_bytes"]} | '
+                     f'{data["initial_weight"]["gzip_bytes"]} | {data["search_index"]["raw_bytes"]} | '
                      f'{data["weight_per_product"]["raw_bytes"]} |')
-    lines.extend(["", "Top deals uses the shell and its feed. Catalog JSON is measured separately for sport pages.", "",
+    lines.extend(["", "Initial weight is the shell, the sport page and the deal data it names (catalog.json, "
+                  "technical.json), each once. Top deals uses the shell and its feed. The search index and the "
+                  "lazy sections (deferred data) are reported separately.", "",
                   "Reproduce with `python ci/build_preview.py /tmp/sd-perf --label Performance` and "
                   "`node ci/performance_browser.cjs /tmp/sd-perf /tmp/browser.json 5`.", ""])
     deltas = [row for row in sizes if row["rolling"] or row["reference"]]

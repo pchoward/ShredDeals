@@ -53,43 +53,41 @@ def mark_preview(html, label=""):
     return html
 
 
-def build_sport_pages(out, label="", data_root=None):
-    """Pages for the other sports that have scraped listings, from their
-    catalogs/<id>/ data under ``data_root`` (the repository by default).
-    Returns {sport id: page path} for the homepage; a sport with no
-    listings is left out of the embedded preview."""
-    import rebuild_page
-    import sports
-    from report import build_report_html
+def _marked(out, path, label):
+    """Make the page just written at ``out/path`` a labeled preview."""
+    target = Path(out).resolve() / path
+    target.write_text(mark_preview(target.read_text(encoding="utf-8"), label), encoding="utf-8")
 
-    data_root = Path(data_root or ROOT).resolve()
+
+def build_sport_pages(out, label="", data_root=None):
+    """Every listed sport's page, built exactly as the deploy builds it
+    (ci/build_site.build_page: saved inputs, its Apparel, size and colour
+    duplicates merged, packs pooled), then marked as a preview. Skate's data
+    is the repository's; the other sports' catalogs/<id>/ folders are read
+    under ``data_root`` (the repository by default). Returns {sport id: page
+    path} for the homepage; a sport with no listings is left out
+    (docs/catalog-deploy-review.md finding 3: the preview used to skip
+    Apparel off Skate, and showed 5,361 MTB rows to the live page's 6,596)."""
+    import os
+    import sports
+    from ci.build_site import build_page
+
+    out, data_root = Path(out).resolve(), Path(data_root or ROOT).resolve()
     catalogs = {}
-    for sport in sports.SPORTS.values():
-        if sport.is_default:
-            continue
-        folder = data_root / sport.data_dir
-        try:
-            data = json.loads((folder / rebuild_page.DATA_PATH).read_text(encoding="utf-8"))
-        except (OSError, ValueError):
-            continue
-        if not any(items for items in data.values()):
-            continue
-        try:
-            inputs = rebuild_page.load_report_inputs(folder / rebuild_page.INPUTS_PATH, folder / rebuild_page.DATA_PATH,
-                                                     folder / rebuild_page.HISTORY_PATH)
-        except rebuild_page.RebuildError as exc:
-            print(f"{sport.label}: saved report inputs unusable ({exc}); building from the catalog alone.", file=sys.stderr)
-            try:
-                history = json.loads((folder / rebuild_page.HISTORY_PATH).read_text(encoding="utf-8"))
-            except (OSError, ValueError):
-                history = {}
-            inputs = {"data": data, "changes": {}, "price_history": history}
-        inputs.pop("sport", None)
-        with sport.session(folder):
-            html = build_report_html(**inputs, sport=sport)
-        target = out.resolve() / sport.page_path
-        page.write_page(mark_preview(html, label), str(target))
-        catalogs[sport.id] = sport.page_path
+    before = os.getcwd()
+    os.chdir(ROOT)  # Skate's files are read relative to the repository root.
+    try:
+        for sport in sports.SPORTS.values():
+            if not sport.listed:
+                continue
+            path = build_page(sport, out, ROOT if sport.is_default else data_root, sections_root=data_root)
+            if not path:
+                continue
+            _marked(out, path, label)
+            if not sport.is_default:
+                catalogs[sport.id] = path
+    finally:
+        os.chdir(before)
     return catalogs
 
 
@@ -98,29 +96,11 @@ def build(out_dir, label="", data_root=None):
 
     ``data_root`` holds the other sports' catalogs/<id>/ folders (the
     ShredDeals preview workflow keeps them off main)."""
-    import rebuild_page
-    from report import build_report_html
-    from sports import SKATE, apparel_merge
-
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
     # Alerts off: no production Worker URL or Turnstile key in the page.
     page.ALERTS_UI_CONFIG = {}
     page.LIVE_CATALOG_UI_CONFIG = {"enabled": False, "apiBase": ""}
-    try:
-        inputs = rebuild_page.load_report_inputs(
-            ROOT / rebuild_page.INPUTS_PATH, ROOT / rebuild_page.DATA_PATH, ROOT / rebuild_page.HISTORY_PATH)
-    except rebuild_page.RebuildError as exc:
-        # The branch's data files and saved inputs disagree (or are missing):
-        # build from the catalog alone. The change tabs are empty then.
-        print(f"Saved report inputs unusable ({exc}); building from the catalog alone.", file=sys.stderr)
-        data = json.loads((ROOT / rebuild_page.DATA_PATH).read_text(encoding="utf-8"))
-        history = json.loads((ROOT / rebuild_page.HISTORY_PATH).read_text(encoding="utf-8"))
-        inputs = {"data": data, "changes": {}, "price_history": history}
-    inputs["data"], inputs["changes"], inputs["price_history"], inputs["failed_keys"] = apparel_merge.merged(
-        SKATE, inputs["data"], inputs["changes"], inputs["price_history"], inputs.get("failed_keys"), root=data_root)
-    html = build_report_html(**inputs)
-    page.write_page(mark_preview(html, label), str(out / "sale_items_chart.html"))
     catalogs = build_sport_pages(out, label, data_root)
     from previews.publish import publish
     publish(out, catalogs=catalogs, search_misses=False)

@@ -69,6 +69,14 @@ jobs:
       - name: Build the site from the saved data
         run: python ci/build_site.py _site
 
+      # A run started by a scrape or promo check builds main as it is now,
+      # which can be newer than the commit that started it
+      # (docs/catalog-deploy-review.md finding 2). Name the commit built.
+      - name: Record the commit built
+        run: |
+          echo "Built from \`$(git rev-parse HEAD)\` (main when this run started building; triggered by ${{ github.event_name }} at \`${{ github.sha }}\`)." >> "$GITHUB_STEP_SUMMARY"
+          git rev-parse HEAD
+
       - name: Landing pages and sitemap
         # /<sport>/<heading>/ pages from the sport pages' own data, and the
         # sitemap listing them (landing_pages.py; docs/next-level-plan.md

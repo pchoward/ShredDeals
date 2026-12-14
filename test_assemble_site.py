@@ -3,6 +3,7 @@
 
 import os
 import tempfile
+import json
 import unittest
 from pathlib import Path
 
@@ -78,10 +79,43 @@ class AssembleSiteTests(unittest.TestCase):
             assemble_site.assemble(self.out, self.root)
         self.page_with_data({"catalog.json": '{"generated": "2026-12-13", "items": {}, "order": []}',
                              "technical.json": "{}"})
-        with self.assertRaisesRegex(assemble_site.Refused, "page asks for 2026-12-14"):
+        with self.assertRaisesRegex(assemble_site.Refused, "asks for 2026-12-14"):
             assemble_site.assemble(self.out, self.root)
-        self.page_with_data({"catalog.json": catalog, "technical.json": "{}"})
+        self.page_with_data({"catalog.json": catalog, "technical.json": '{"fields": [], "items": {}}'})
         self.assertIn("mtb/technical.json", assemble_site.assemble(self.out, self.root))
+
+    def test_split_data_must_be_whole_and_from_one_build(self):
+        # docs/catalog-deploy-review.md finding 2: valid records, matching
+        # versions, lazy sections too.
+        item = {"name": "Minion DHF", "url": "https://shop/minion"}
+        catalog = json.dumps({"generated": "2026-12-14", "items": {"a": item}, "order": ["a"]})
+        technical = json.dumps({"fields": [{"key": "wheel_size"}], "items": {"https://shop/minion": {"offers": []}}})
+        cases = (
+            ({"catalog.json": json.dumps({"generated": "2026-12-14", "items": {"a": item}, "order": ["a", "b"]})},
+             "orders 1 listings it doesn't hold"),
+            ({"catalog.json": json.dumps({"generated": "2026-12-14", "items": {"a": {"name": "x"}}, "order": ["a"]})},
+             "without a name or link"),
+            ({"technical.json": '{"fields": [{}], "items": {}}'}, "filter with no key"),
+            ({"technical.json": '{"fields": [], "items": {"https://shop/minion": {}}}'}, "listing with no offers"),
+            ({"technical.json": json.dumps({"fields": [], "items": {"https://other/x": {"offers": []}}})},
+             "filters for 1 listings"),
+        )
+        for change, message in cases:
+            self.page_with_data({"catalog.json": catalog, "technical.json": technical, **change})
+            with self.assertRaisesRegex(assemble_site.Refused, message):
+                assemble_site.assemble(self.out, self.root)
+        page = self.root / "mtb" / "sale_items_chart.html"
+        self.page_with_data({"catalog.json": catalog, "technical.json": technical,
+                             "sections.json": '{"generated": "2026-12-13", "atl": [], "gone": []}'})
+        page.write_text(page.read_text() + '<script type="application/json" id="atlData" '
+                        'data-src="sections.json?v=2026-12-14"></script>', encoding="utf-8")
+        with self.assertRaisesRegex(assemble_site.Refused, "sections.json is from 2026-12-13"):
+            assemble_site.assemble(self.out, self.root)
+        page.write_text(page.read_text().replace("technical.json?v=2026-12-14", "technical.json?v=2026-12-13"),
+                        encoding="utf-8")
+        with self.assertRaisesRegex(assemble_site.Refused, "different builds"):
+            (self.root / "mtb" / "sections.json").write_text('{"atl": [], "gone": []}')
+            assemble_site.assemble(self.out, self.root)
 
     def test_the_split_build_passes_its_own_check(self):
         from ci.build_site import build
