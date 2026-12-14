@@ -34,8 +34,43 @@ FIELDS = (
     {"key": "pedal_thread", "label": "Thread", "param": "mtb_pedalthread", "categories": ("Pedals",),
      "order": ['9/16"', '1/2"']},
     {"key": "riding_type", "label": "Riding type", "param": "mtb_ride", "categories": ()},
+    # Wave C C-C4 (docs/wave-c-filter-audit-report.md H6, M5): stated in the
+    # title, read for every store at page build (sports/mtb/specs.py title_specs).
+    {"key": "clamp_mm", "label": "Bar clamp (mm)", "param": "mtb_clamp", "categories": ("Cockpit",),
+     "order": ["31.8", "35", "25.4"]},
+    {"key": "stem_length_mm", "label": "Stem length (mm)", "param": "mtb_stemlen", "categories": ("Cockpit",)},
+    {"key": "post_diameter_mm", "label": "Seatpost diameter (mm)", "param": "mtb_postdia", "categories": ("Cockpit",)},
+    {"key": "dropper_travel_mm", "label": "Dropper travel (mm)", "param": "mtb_dropper", "categories": ("Cockpit",)},
+    {"key": "compound", "label": "Rubber compound", "param": "mtb_compound", "categories": ("Tires",)},
+    {"key": "rotor_mount", "label": "Rotor mount", "param": "mtb_rotormount", "categories": ("Brakes",),
+     "order": ["6-bolt", "Center Lock"]},
+    {"key": "pistons", "label": "Caliper pistons", "param": "mtb_pistons", "categories": ("Brakes",),
+     "order": ["2-piston", "4-piston"]},
+    {"key": "shock_size", "label": "Shock size (eye × stroke, mm)", "param": "mtb_shock", "categories": ("Suspension",)},
 ) + protection.facet_fields("mtb", ("Protection", "Helmets", "Goggles", "Gloves")) + packs.facet_fields("mtb") \
   + apparel.facet_fields("mtb", gender_categories=("Apparel", "Gloves", "Helmets", "Protection", "Packs & Hydration", "Packs"))  # owner, 2026-11-29
+
+# Each heading's filters in shopper order (Wave C C-C4, M4, as Ski does):
+# the thing's Type and its core sizes first. Fields a heading doesn't list,
+# Condition among them, follow in their built order.
+ORDER = {
+    "Bikes": ("power", "suspension", "wheel_size", "travel_mm", "frame_size", "frame_material", "speed", "riding_type"),
+    "Frames": ("suspension", "wheel_size", "travel_mm", "frame_size", "frame_material", "axle", "power"),
+    "Suspension": ("kind", "wheel_size", "travel_mm", "shock_size", "axle"),
+    "Wheels": ("kind", "wheel_size", "axle"),
+    "Tires": ("kind", "wheel_size", "tire_width", "casing", "compound", "tubeless"),
+    "Drivetrain": ("kind", "speed"),
+    "Brakes": ("kind", "rotor_mm", "rotor_mount", "pistons"),
+    "Cockpit": ("kind", "clamp_mm", "stem_length_mm", "post_diameter_mm", "dropper_travel_mm"),
+    "Pedals": ("pedal_type", "pedal_material", "pedal_thread"),
+}
+
+
+def rank(key):
+    """"Tires:3 Wheels:2": a field's position on each heading that orders
+    it, for the sidebar's data-rank (sports/facets.py)."""
+    return " ".join(f"{heading}:{keys.index(key) + 1}" for heading, keys in ORDER.items() if key in keys)
+
 
 # Compatibility for callers on the original MTB branch.
 def payload(data):
