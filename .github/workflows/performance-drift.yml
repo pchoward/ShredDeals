@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/performance-drift.yml'
       - 'ci/performance_*'
+      - 'ci/bench_filter_latency.cjs'
       - 'ci/test_performance_metrics.py'
       - 'ci/build_preview.py'
       - 'page.py'
@@ -104,7 +105,7 @@ jobs:
             echo 'count=5' >> "$GITHUB_OUTPUT"
           else
             changed=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER/files" --jq '.[].filename')
-            if grep -Fxq 'ci/performance_browser.cjs' <<< "$changed"; then
+            if grep -Fxq -e 'ci/performance_browser.cjs' -e 'ci/bench_filter_latency.cjs' <<< "$changed"; then
               echo 'count=1' >> "$GITHUB_OUTPUT"
             fi
           fi
@@ -130,6 +131,8 @@ jobs:
           key: perf-observations-v1-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: perf-observations-v1-${{ github.ref_name }}-
       - name: Run browser observations
+        env:
+          FILTER_BUDGETS_MS: ${{ vars.FILTER_BUDGETS_MS }}
         if: steps.trials.outputs.count != ''
         run: |
           node ci/performance_browser.cjs "$PERF_SITE" "$PERF_OUT/browser.json" ${{ steps.trials.outputs.count }}
@@ -147,6 +150,9 @@ jobs:
           assert len(report["cases"]) == 12, "Expected all six views at both widths"
           assert not report["errors"], report["errors"]
           assert all(case["completed_trials"] == case["attempted_trials"] == 1 for case in report["cases"])
+          for case in report["cases"]:
+              if case["sport"] in ("mtb", "ski"):
+                  assert {"multi_total_ms", "multi_clear_all_ms"} <= case["metrics"].keys()
           assert all("filter_ms" in case["metrics"] for case in report["cases"])
           PY
       - name: Record dependency and final disk footprint

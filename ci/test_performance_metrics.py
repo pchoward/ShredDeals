@@ -3,7 +3,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from ci.performance_metrics import SPORTS, compare, measure, size, size_comparisons, summarize
+from ci.performance_metrics import SPORTS, compare, filter_budget_excesses, measure, size, size_comparisons, summarize
 
 
 def observation(run_id, value, digest="same", browser="chromium"):
@@ -62,6 +62,19 @@ class PerformanceMetricsTests(unittest.TestCase):
         result, = compare(current, [same, different])
         self.assertEqual(result["rolling"]["samples"], 1)
         self.assertEqual(result["rolling"]["delta_pct"], 50)
+
+    def test_multi_filter_history_and_opt_in_budget(self):
+        current = observation("now", 125)
+        earlier = observation("then", 120)
+        for run, value in ((current, 450), (earlier, 300)):
+            run["browser"]["cases"][0]["metrics"] = {"multi_total_ms": value}
+        row, = compare(current, [earlier, observation("legacy", 1)])
+        self.assertEqual(row["rolling"]["samples"], 1)
+        self.assertEqual(row["rolling"]["delta_pct"], 50)
+        self.assertEqual(filter_budget_excesses([row], {}), [])
+        self.assertEqual(filter_budget_excesses([row], {"skate.1440.multi_total_ms": 100}), [])
+        self.assertEqual(filter_budget_excesses([row], {"skate.390.multi_total_ms": 400}),
+                         [{"key": "skate.390.multi_total_ms", "median_ms": 450, "budget_ms": 400}])
 
     def test_payload_growth_can_be_distinguished_from_weight_per_product(self):
         old = observation("old", 100)
