@@ -1879,7 +1879,7 @@ def _promo_strip(sport_id, store_categories=None, all_categories=None):
         needs_details = description.casefold() != headline.casefold() or is_member
         if needs_details:
             parts = [description]
-            if is_member:
+            if is_member and "free account" not in description.lower():
                 parts.append("Free store account required")
             parts.append("Applied at checkout")
             details = (

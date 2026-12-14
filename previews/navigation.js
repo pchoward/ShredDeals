@@ -174,6 +174,365 @@
         allSportsButton.id = "topDealAllSports";
         allSportsButton.type = "button";
         allSportsButton.setAttribute("aria-pressed", "true");
+        function mountTopPromos() {
+            const strip = doc.getElementById("topPromoStrip");
+            if (!strip) return { paint() {}, closePopups() {} };
+            const title = doc.getElementById("topPromoTitle");
+            const toggle = doc.getElementById("topPromoToggle");
+            const row = doc.getElementById("topPromoRow");
+            const rail = doc.getElementById("topPromoOffers");
+            const advance = doc.getElementById("topPromoAdvance");
+            const statusNode = doc.getElementById("topPromoStatus");
+            const details = doc.getElementById("topPromoDetails");
+            const copied = doc.getElementById("topPromoCopied");
+            const dismissKey = "shreddeals.promo-dismissed";
+            const collapseKey = "shreddeals.promo-strip-collapsed";
+            const sitewideWords = new Set(["sitewide", "storewide", "site-wide", "store-wide"]);
+            const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+            const hover = win.matchMedia ? win.matchMedia("(hover: hover)") : { matches: false };
+
+            function readStore(key, fallback) {
+                try {
+                    const raw = win.localStorage && win.localStorage.getItem(key);
+                    return raw == null ? fallback : JSON.parse(raw);
+                } catch (_) { return fallback; }
+            }
+            function writeStore(key, value) {
+                try { if (win.localStorage) win.localStorage.setItem(key, JSON.stringify(value)); } catch (_) {}
+            }
+            function promoIdentity(store, code) {
+                return "[" + JSON.stringify(store) + ", " + JSON.stringify(code) + "]";
+            }
+            function loadDismissed() {
+                const stored = readStore(dismissKey, []);
+                const set = new Set();
+                if (!Array.isArray(stored)) return set;
+                for (const item of stored) {
+                    if (typeof item !== "string") continue;
+                    set.add(item);
+                    try {
+                        const parsed = JSON.parse(item);
+                        if (Array.isArray(parsed) && parsed.length === 2) {
+                            set.add(promoIdentity(String(parsed[0] || ""), String(parsed[1] || "")));
+                        }
+                    } catch (_) {}
+                }
+                return set;
+            }
+            let collapsed = readStore(collapseKey, false) === true;
+            let lastPromos = [];
+            let lastSelected = selected;
+            let activeNodes = [];
+            let detailButton = null;
+            let copyTimer = null;
+            let closeTimer = null;
+
+            function parseIsoDate(raw) {
+                if (!raw || !/^\d{4}-\d{2}-\d{2}$/.test(raw)) return null;
+                const [y, m, d] = raw.split("-").map(Number);
+                const dt = new Date(y, m - 1, d);
+                if (dt.getFullYear() !== y || dt.getMonth() !== m - 1 || dt.getDate() !== d) return null;
+                return dt;
+            }
+            function isSitewidePromo(promo) {
+                const kind = String(promo.kind || "").trim().toLowerCase();
+                if (kind === "sitewide_auto" || kind === "sitewide_code") return true;
+                for (const key of ["reach", "applies_to"]) {
+                    if (sitewideWords.has(String(promo[key] || "").trim().toLowerCase())) return true;
+                }
+                const tiers = Array.isArray(promo.tiers) ? promo.tiers : [];
+                return tiers.length === 1 && sitewideWords.has(String(tiers[0]?.on || "").trim().toLowerCase());
+            }
+            function isExtraPromo(promo) {
+                if (promo.extra) return true;
+                if (String(promo.kind || "").trim().toLowerCase() === "extra_on_sale") return true;
+                const tiers = Array.isArray(promo.tiers) ? promo.tiers : [];
+                return tiers.length === 1 && Boolean(tiers[0]?.extra);
+            }
+            function formatHeadline(promo, sitewide, extra) {
+                if (typeof promo.headline === "string" && promo.headline.trim()) return promo.headline.trim();
+                const tiers = Array.isArray(promo.tiers) ? promo.tiers : [];
+                const upTo = Boolean(promo.up_to || tiers.length > 1);
+                let base = "Discount";
+                if (promo.percent) base = promo.percent + "% off";
+                else if (promo.amount) base = "$" + promo.amount + " off";
+                if (upTo && base !== "Discount") base = "Up to " + base;
+                if (extra && !upTo && base !== "Discount" && !base.toLowerCase().startsWith("extra ")) {
+                    base = "Extra " + base;
+                }
+                if (sitewide && base !== "Discount") return base + " sitewide";
+                const reach = String(promo.reach || "").trim().toLowerCase();
+                if (reach === "sale items" && base !== "Discount") return base + " sale";
+                if (promo.minimum && !promo.applies_to && !promo.reach && base !== "Discount") {
+                    return base + " $" + promo.minimum + "+";
+                }
+                return base;
+            }
+            function formatDescription(promo) {
+                if (typeof promo.description === "string" && promo.description.trim()) return promo.description.trim();
+                const tiers = Array.isArray(promo.tiers) ? promo.tiers : [];
+                let text = "";
+                if (promo.auto && tiers.length) {
+                    text = tiers.map(tier =>
+                        ((tier.extra ? "extra " : "") + tier.percent + "% off " + (tier.on || "")).trim()
+                    ).join(", ");
+                    if (text) text = text[0].toUpperCase() + text.slice(1);
+                } else {
+                    if (promo.percent) text = promo.percent + "% off";
+                    else if (promo.amount) text = "$" + promo.amount + " off";
+                    else text = "Discount";
+                    if (promo.up_to && text !== "Discount") text = "Up to " + text;
+                    if (promo.applies_to) text += " " + promo.applies_to;
+                    else if (promo.reach) text += " " + promo.reach;
+                    if (promo.minimum) text += ", orders $" + promo.minimum + "+";
+                }
+                const endDate = parseIsoDate(String(promo.ends || ""));
+                if (endDate) text += ", until " + months[endDate.getMonth()] + " " + endDate.getDate();
+                return text;
+            }
+            function hidePopup(popup) {
+                popup.hidePopover?.();
+                popup.hidden = true;
+            }
+            function positionPopup(popup, anchor) {
+                popup.hidden = false;
+                popup.showPopover?.();
+                const rect = anchor.getBoundingClientRect();
+                const left = Math.max(8, Math.min(rect.left, doc.documentElement.clientWidth - popup.offsetWidth - 8));
+                const below = rect.bottom + 4;
+                popup.style.left = left + "px";
+                popup.style.top = (below + popup.offsetHeight <= win.innerHeight
+                    ? below : Math.max(8, rect.top - popup.offsetHeight - 4)) + "px";
+            }
+            function closeDetails() {
+                clearTimeout(closeTimer);
+                detailButton?.setAttribute("aria-expanded", "false");
+                detailButton = null;
+                hidePopup(details);
+            }
+            function closePopups() {
+                closeDetails();
+                clearTimeout(copyTimer);
+                hidePopup(copied);
+            }
+            function openDetails(button) {
+                closeDetails();
+                hidePopup(copied);
+                detailButton = button;
+                button.setAttribute("aria-expanded", "true");
+                details.textContent = button.dataset.promoDetails || "";
+                positionPopup(details, button);
+            }
+            function overflow() {
+                const edge = rail.getBoundingClientRect().right + 1;
+                const remaining = row.hidden ? 0 : activeNodes.filter(node => node.getBoundingClientRect().right > edge).length;
+                if (!remaining && doc.activeElement === advance) rail.focus({ preventScroll: true });
+                advance.hidden = remaining === 0;
+                advance.textContent = "→ " + remaining + " more";
+                advance.setAttribute("aria-label", "Scroll to " + remaining + " more offers");
+            }
+            function sortPromos(list) {
+                return list.slice().sort((a, b) => {
+                    const aAuto = Boolean(a.auto && !a.code);
+                    const bAuto = Boolean(b.auto && !b.code);
+                    const aSite = isSitewidePromo(a);
+                    const bSite = isSitewidePromo(b);
+                    const rank = (site, auto) => (site && auto ? 0 : (site ? 1 : (auto ? 2 : 3)));
+                    return (rank(aSite, aAuto) - rank(bSite, bAuto))
+                        || ((Number(b.percent) || 0) - (Number(a.percent) || 0))
+                        || ((Number(b.amount) || 0) - (Number(a.amount) || 0))
+                        || String(a.store || "").localeCompare(String(b.store || ""), undefined, { sensitivity: "base" });
+                });
+            }
+            function buildOffer(promo, todayDate) {
+                const store = String(promo.store || "").trim();
+                const code = String(promo.code || "").trim();
+                const automatic = Boolean(!code && promo.auto);
+                const href = webURL(promo.url);
+                if (!store || !(code || automatic) || !href) return null;
+                const ends = String(promo.ends || "").trim();
+                const sitewide = isSitewidePromo(promo);
+                const extra = isExtraPromo(promo);
+                const req = String(promo.requirement || "").trim().toLowerCase();
+                const isMember = req === "free_account" || String(promo.kind || "").trim().toLowerCase() === "member_full_price";
+                const identity = promoIdentity(store, code);
+                const headline = formatHeadline(promo, sitewide, extra);
+                const description = formatDescription(promo);
+
+                const offer = element("div", "promo-offer " + (automatic ? "promo-automatic" : "promo-code") + (isMember ? " promo-member" : ""));
+                offer.dataset.promoId = identity;
+                offer.dataset.store = store;
+                offer.dataset.ends = ends;
+
+                const link = element("a", "", store);
+                link.href = href;
+                link.target = "_blank";
+                link.rel = "noopener noreferrer";
+                offer.append(link, element("span", "promo-headline", headline));
+
+                if (automatic) {
+                    offer.append(element("span", "promo-no-code", "No code"));
+                } else {
+                    const copyBtn = element("button", "");
+                    copyBtn.type = "button";
+                    copyBtn.setAttribute("data-copy-promo", "");
+                    copyBtn.setAttribute("aria-label", "Copy code " + code);
+                    copyBtn.append(element("code", "", code));
+                    offer.append(copyBtn);
+                }
+                if (isMember) {
+                    offer.append(element("span", "promo-tag promo-tag-member", "Free account"));
+                }
+                const endDate = parseIsoDate(ends);
+                if (endDate) {
+                    const daysLeft = Math.round((endDate.getTime() - todayDate.getTime()) / 86400000);
+                    if (daysLeft === 0 || daysLeft === 1) {
+                        offer.append(element("span", "promo-tag promo-tag-urgent", daysLeft === 0 ? "Ends today" : "Ends tomorrow"));
+                    }
+                }
+                const sportNames = Array.isArray(promo.sports)
+                    ? promo.sports.map(id => sports.get(id)).filter(Boolean)
+                    : [];
+                const needsDetails = description.toLowerCase() !== headline.toLowerCase() || isMember || sportNames.length > 0;
+                if (needsDetails) {
+                    const parts = [description];
+                    if (isMember && !description.toLowerCase().includes("free account")) {
+                        parts.push("Free store account required");
+                    }
+                    if (sportNames.length) parts.push(sportNames.join(" · "));
+                    parts.push("Applied at checkout");
+                    const infoBtn = element("button", "", "ⓘ");
+                    infoBtn.type = "button";
+                    infoBtn.dataset.promoDetails = parts.join(" · ");
+                    infoBtn.setAttribute("aria-label", store + " offer details");
+                    infoBtn.setAttribute("aria-expanded", "false");
+                    infoBtn.setAttribute("aria-controls", "topPromoDetails");
+                    offer.append(infoBtn);
+                }
+                const dismissBtn = element("button", "", "×");
+                dismissBtn.type = "button";
+                dismissBtn.setAttribute("data-dismiss-promo", "");
+                dismissBtn.setAttribute("aria-label", "Hide " + store + " offer");
+                offer.append(dismissBtn);
+                return offer;
+            }
+            function paintPromos(promos, selectedSports) {
+                lastPromos = Array.isArray(promos) ? promos : [];
+                lastSelected = selectedSports || selected;
+                closePopups();
+                const now = new Date();
+                const todayDate = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+                const today = [now.getFullYear(), now.getMonth() + 1, now.getDate()]
+                    .map(v => String(v).padStart(2, "0")).join("-");
+                const dismissed = loadDismissed();
+                const visible = sortPromos(lastPromos).filter(promo => {
+                    if (!promo || typeof promo !== "object") return false;
+                    const store = String(promo.store || "").trim();
+                    const code = String(promo.code || "").trim();
+                    if (dismissed.has(promoIdentity(store, code))) return false;
+                    const ends = String(promo.ends || "").trim();
+                    if (ends && ends < today) return false;
+                    const list = Array.isArray(promo.sports) ? promo.sports : [];
+                    if (list.length && !list.some(id => lastSelected.has(id))) return false;
+                    return true;
+                });
+                activeNodes = visible.map(promo => buildOffer(promo, todayDate)).filter(Boolean);
+                rail.replaceChildren(...activeNodes);
+                rail.scrollLeft = 0;
+                strip.hidden = !activeNodes.length;
+                title.textContent = "Sales & promos (" + activeNodes.length + ")";
+                row.hidden = collapsed;
+                toggle.textContent = collapsed ? "Show ▾" : "Hide ▴";
+                toggle.setAttribute("aria-expanded", String(!collapsed));
+                overflow();
+            }
+
+            toggle.addEventListener("click", () => {
+                collapsed = !collapsed;
+                writeStore(collapseKey, collapsed);
+                closePopups();
+                row.hidden = collapsed;
+                toggle.textContent = collapsed ? "Show ▾" : "Hide ▴";
+                toggle.setAttribute("aria-expanded", String(!collapsed));
+                overflow();
+            });
+            advance.addEventListener("click", () => {
+                const edge = rail.getBoundingClientRect();
+                const next = activeNodes.find(offer => offer.getBoundingClientRect().right > edge.right + 1);
+                if (!next) return;
+                const offset = next.getBoundingClientRect().left - edge.left;
+                rail.scrollBy({ left: offset > 1 ? offset : edge.width, behavior: "smooth" });
+            });
+            rail.addEventListener("scroll", () => { closePopups(); overflow(); }, { passive: true });
+            if (typeof win.ResizeObserver === "function") new win.ResizeObserver(overflow).observe(rail);
+
+            rail.addEventListener("pointerover", event => {
+                const btn = event.target.closest("[data-promo-details]");
+                if (btn && hover.matches && event.pointerType === "mouse") openDetails(btn);
+            });
+            rail.addEventListener("pointerout", event => {
+                const btn = event.target.closest("[data-promo-details]");
+                if (btn && hover.matches && detailButton === btn && doc.activeElement !== btn) {
+                    closeTimer = setTimeout(closeDetails, 120);
+                }
+            });
+            rail.addEventListener("focusin", event => {
+                const btn = event.target.closest("[data-promo-details]");
+                if (btn && btn.matches(":focus-visible")) openDetails(btn);
+            });
+            rail.addEventListener("focusout", event => {
+                if (detailButton && (!event.relatedTarget || (!details.contains(event.relatedTarget) && event.relatedTarget !== detailButton))) {
+                    closeDetails();
+                }
+            });
+            details.addEventListener("pointerenter", () => clearTimeout(closeTimer));
+            details.addEventListener("pointerleave", () => {
+                if (doc.activeElement !== detailButton) closeDetails();
+            });
+            doc.addEventListener("pointerdown", event => {
+                if (detailButton && !details.contains(event.target) && !detailButton.contains(event.target)) closeDetails();
+            });
+            doc.addEventListener("keydown", event => {
+                if (event.key === "Escape" && detailButton) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    closeDetails();
+                }
+            }, true);
+            strip.addEventListener("click", async event => {
+                const btn = event.target.closest("button");
+                const offer = btn?.closest(".promo-offer");
+                if (!btn || !offer) return;
+                if (btn.hasAttribute("data-promo-details")) {
+                    if (detailButton !== btn) openDetails(btn);
+                    else if (!hover.matches || event.detail === 0) closeDetails();
+                } else if (btn.hasAttribute("data-dismiss-promo")) {
+                    const stored = readStore(dismissKey, []);
+                    const nextList = Array.isArray(stored) ? stored.slice() : [];
+                    if (!nextList.includes(offer.dataset.promoId)) nextList.push(offer.dataset.promoId);
+                    writeStore(dismissKey, nextList);
+                    paintPromos(lastPromos, lastSelected);
+                } else if (btn.hasAttribute("data-copy-promo")) {
+                    const code = btn.querySelector("code")?.textContent || "";
+                    statusNode.textContent = "";
+                    try {
+                        await win.navigator.clipboard.writeText(code);
+                        statusNode.textContent = code + " copied";
+                        closeDetails();
+                        clearTimeout(copyTimer);
+                        positionPopup(copied, btn);
+                        copyTimer = setTimeout(() => hidePopup(copied), 1500);
+                    } catch (_) {
+                        statusNode.textContent = "Could not copy code " + code;
+                    }
+                }
+            });
+            doc.addEventListener("visibilitychange", () => {
+                if (!doc.hidden && !panel.hidden && lastPromos.length) paintPromos(lastPromos, lastSelected);
+            });
+            return { paint: paintPromos, closePopups };
+        }
+        const topPromos = mountTopPromos();
         function syncControlState() {
             const allChecked = selected.size === sports.size;
             allSportsButton.setAttribute("aria-pressed", String(allChecked));
@@ -199,6 +558,7 @@
         function paint() {
             syncControlState();
             if (!feed) return;
+            topPromos.paint(feed.promos, selected);
             if (searchQuery && searchPending) {
                 grid.replaceChildren();
                 status.textContent = "Searching top deals…";
@@ -268,7 +628,15 @@
         }
         function setActive(active) {
             panel.hidden = !active;
-            if (!active || feed || loading) return;
+            if (!active) {
+                topPromos.closePopups();
+                return;
+            }
+            if (feed) {
+                topPromos.paint(feed.promos, selected);
+                return;
+            }
+            if (loading) return;
             if (!config.topDealsURL) {
                 status.textContent = "Top deals are unavailable.";
                 return;

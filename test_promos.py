@@ -452,7 +452,7 @@ class PromoStripTests(unittest.TestCase):
         # Member offer keeps promo-code (for "Didn't work?") + promo-member + Free account pill + details
         self.assertIn('class="promo-offer promo-code promo-member"', markup)
         self.assertIn('<span class="promo-tag promo-tag-member">Free account</span>', markup)
-        self.assertIn("Free store account required · Applied at checkout", markup)
+        self.assertIn("members only (free account) · Applied at checkout", markup)
         # Broad full-line store (SkateWarehouse) sorts ahead of narrow specialist (G-Form)
         self.assertLess(markup.index("SkateWarehouse"), markup.index("G-Form"))
         self.assertIn('data-categories="Helmets|Protection"', markup)
@@ -482,6 +482,19 @@ class PromoStripTests(unittest.TestCase):
             sorted(("SkateWarehouse", "Tactics", "NHS", "G-Form"), key=markup.index),
             ["SkateWarehouse", "Tactics", "NHS", "G-Form"],
         )
+
+    def test_member_details_popover_does_not_duplicate_free_account_note(self):
+        evo_deal = {
+            "store": "evo", "code": "", "auto": True, "percent": 30, "up_to": True,
+            "reach": "one full-price item", "ends": "2099-12-14",
+            "requirement": "free_account", "kind": "member_full_price",
+            "url": "https://www.evo.com/",
+        }
+        with mock.patch("promos.for_sport", return_value=[evo_deal]):
+            markup = _promo_strip("mtb")
+        self.assertIn('<span class="promo-tag promo-tag-member">Free account</span>', markup)
+        self.assertIn("members only (free account), until Dec 14 · Applied at checkout", markup)
+        self.assertNotIn("Free store account required", markup)
 
 
 class SitewideBannerTests(unittest.TestCase):
