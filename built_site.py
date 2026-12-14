@@ -22,7 +22,7 @@ def site():
 
     folder = Path(tempfile.mkdtemp(prefix="shreddeals-built-"))
     atexit.register(shutil.rmtree, folder, True)
-    build(folder / "site")
+    build(folder / "site", external_data=False)
     return folder / "site"
 
 

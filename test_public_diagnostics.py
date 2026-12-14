@@ -109,12 +109,11 @@ class AudienceTests(unittest.TestCase):
 
     def test_checked_in_page_is_clean_including_embedded_data(self):
         from bs4 import BeautifulSoup
-        # The deployed page, built from the saved data (track 8 step 2); its
-        # deals are in catalog.json beside it (track 4).
+        # The deployed page, built from the saved data (track 8 step 2).
         from built_site import site
         soup = BeautifulSoup((site() / 'sale_items_chart.html').read_text(), 'html.parser')
         self.assertFalse(soup.select('#diagnostics, #diagToggle, .warn-badge, header.is-failed, header.is-stale'))
-        payload = json.loads((site() / 'catalog.json').read_text())
+        payload = json.loads(soup.select_one('#catalogJson').string)
         self.assertNotIn('failed', payload)
         self.assertNotIn('warnings', payload)
         self.assertNotIn('diagnostics', payload)

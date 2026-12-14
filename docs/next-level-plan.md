@@ -77,7 +77,7 @@ Every scrape commits the built pages: the repo is ~1.1 GB, and PRs conflict on g
 
 | Who | Step |
 |---|---|
-| Claude | **Step 1:** `deploy-pages.yml` + `ci/assemble_site.py` deploy an allowlisted copy of the committed site after every merge, scrape, rebuild and promo run. **Step 2 (done, 2026-12-14):** the deploy builds the pages from data (`ci/build_site.py`, with track 4's `catalog.json`/`technical.json`/`sections.json` on), and scrapes stop committing generated pages and navigation files. "Pages - Rebuild Without Scraping" is gone: run Pages - Deploy instead. Old URLs stay the same. |
+| Claude | **Step 1:** `deploy-pages.yml` + `ci/assemble_site.py` deploy an allowlisted copy of the committed site after every merge, scrape, rebuild and promo run. **Step 2 (done, 2026-12-14):** the deploy builds the pages from data (`ci/build_site.py`; track 4's split files stay off until the shell fix in `docs/catalog-deploy-review.md`), and scrapes stop committing generated pages and navigation files. "Pages - Rebuild Without Scraping" is gone: run Pages - Deploy instead. Old URLs stay the same. |
 | Owner | After step 1 merges: Settings → Pages → Source: **GitHub Actions**, then Actions → **Pages - Deploy** → Run workflow once. Check shreddeals.com loads. |
 
 ---

@@ -10,9 +10,13 @@ branch publish's Jekyll exclude list. docs/next-level-plan.md track 8, step 1:
 the committed pages are copied as they are; step 2 builds them from data.
 
 Refuses (exit 1, nothing deployed) when the homepage or a listed sport's
-page is missing, or a file is a symlink.
+page is missing, a file is a symlink, or a page names a data file
+(``data-src``: catalog.json, technical.json, sections.json) that is missing,
+unreadable or not the page's data (docs/catalog-deploy-review.md finding 2).
 """
 
+import json
+import re
 import shutil
 import sys
 from pathlib import Path
@@ -29,6 +33,36 @@ REQUIRED = {"index.html", "sale_items_chart.html"}
 
 class Refused(Exception):
     pass
+
+
+_DATA_SRC = re.compile(r'<script type="application/json" id="([A-Za-z]+)" data-src="([^"?#]+)(?:\?v=([^"]*))?"')
+
+
+def check_page_data(page, published):
+    """Refuse when ``page`` (a published HTML file) names a data file that the
+    browser could not load: missing from the site, unparseable, or not the
+    shape page.js expects. Inline pages name none and always pass."""
+    from urllib.parse import unquote
+
+    html = page.read_text(encoding="utf-8")
+    for block, name, version in _DATA_SRC.findall(html):
+        path = page.parent / name
+        relative = path.relative_to(published).as_posix()
+        if "/" in name or not path.is_file():
+            raise Refused(f"{page.relative_to(published).as_posix()} needs {relative}, which is missing")
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+        except ValueError:
+            raise Refused(f"{relative} is not valid JSON") from None
+        if not isinstance(data, dict):
+            raise Refused(f"{relative} is not a JSON object")
+        if block == "catalogJson" and not (isinstance(data.get("items"), dict) and isinstance(data.get("order"), list)):
+            raise Refused(f"{relative} has no items and order")
+        if block in ("atlData", "goneData") and not isinstance(data.get("atl" if block == "atlData" else "gone"), list):
+            raise Refused(f"{relative} has no {block} rows")
+        generated = data.get("generated")
+        if version and generated and unquote(version) != str(generated) and block == "catalogJson":
+            raise Refused(f"{relative} is from {generated}, but the page asks for {unquote(version)}")
 
 
 def required(root=ROOT):
@@ -60,6 +94,9 @@ def assemble(out_dir, root=ROOT):
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(source, target)
         published.append(name)
+    for name in published:
+        if name.endswith(".html"):
+            check_page_data(out / name, out)
     return published
 
 

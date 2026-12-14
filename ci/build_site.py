@@ -9,8 +9,10 @@ scrapes no longer commit them. This reads only what the scrapes commit
 (each sport's previous_data.json, price_history.json and report_inputs.json,
 plus apparel, promos and the hand-written publisher pages) and writes:
 
-* every sport's sale_items_chart.html and history.json, with the deal data in
-  catalog.json, technical.json and sections.json beside it (track 4);
+* every sport's sale_items_chart.html and history.json. The deal data stays
+  inline until the shell waits for split data (docs/catalog-deploy-review.md,
+  #519). SHRED_EXTERNAL_DATA=1 moves it into catalog.json, technical.json and
+  sections.json beside each page (track 4);
 * the homepage, navigation/ (categories, search, cards, Top deals, shared
   page assets) and discover/, as previews/publish.py writes them.
 
@@ -54,7 +56,7 @@ def _has_listings(folder):
     return any(items for items in data.values())
 
 
-def build_page(sport, work, root=ROOT, external_data=True):
+def build_page(sport, work, root=ROOT, external_data=False):
     """Write ``sport``'s page and its data files under ``work``.
     Returns its page path, or None when the sport has no listings."""
     import rebuild_page
@@ -88,11 +90,13 @@ def build_page(sport, work, root=ROOT, external_data=True):
     return sport.page_path
 
 
-def build_into(work, root=ROOT, external_data=True):
+def build_into(work, root=ROOT, external_data=None):
     """Write the site, unfiltered, into the empty folder ``work``."""
     import sports
     from previews.publish import publish
 
+    if external_data is None:
+        external_data = os.environ.get("SHRED_EXTERNAL_DATA") == "1"
     root, work = Path(root).resolve(), Path(work).resolve()
     for name in STATIC_FILES if work != root else ():
         if (root / name).is_file():
@@ -118,12 +122,12 @@ def build_into(work, root=ROOT, external_data=True):
         os.chdir(before)
 
 
-def build(out_dir, root=ROOT):
+def build(out_dir, root=ROOT, external_data=None):
     """Build the whole site into ``out_dir``. Returns the published paths."""
     from ci.assemble_site import assemble
 
     with tempfile.TemporaryDirectory(prefix="shreddeals-site-") as scratch:
-        build_into(scratch, root)
+        build_into(scratch, root, external_data)
         return assemble(out_dir, root=scratch)
 
 
