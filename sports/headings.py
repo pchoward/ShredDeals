@@ -237,13 +237,39 @@ def _title_offers(item):
              "available": None, "specs": specs}]
 
 
+def _with_title_specs(item):
+    """A copy of an MTB listing with the specs its title states (bar clamp,
+    seatpost diameter, tire compound, shock size...; sports/mtb/specs.py
+    title_specs, Wave C C-C4) on every offer that doesn't already have them
+    from its own variant. Every store gets them, Shopify or not."""
+    from sports.mtb import specs as mtb_specs
+    name = item.get("name") or ""
+    kind = ((item.get("technical_specs") or {}).get("kind") or [None])[0]
+    try:
+        found = mtb_specs.title_specs(name, kind)
+    except Exception:  # a spec reader slip must not break the page
+        found = {}
+    # A rotor adapter names the rotors it fits, not a size of its own; data
+    # scraped before the reader learned that still carries one (C-C4, M5).
+    drop = {"rotor_mm"} if mtb_specs.ROTOR_ADAPTER.search(name) else set()
+    if not found and not drop:
+        return item
+
+    def merged(specs):
+        return {key: value for key, value in {**found, **(specs or {})}.items() if key not in drop}
+
+    offers = [dict(offer, specs=merged(offer.get("specs"))) if isinstance(offer, dict) else offer
+              for offer in item.get("technical_offers") or []]
+    return dict(item, technical_offers=offers, technical_specs=merged(item.get("technical_specs")))
+
+
 def _regrouped(item, sport_id):
     shown = dict(item, part=heading(sport_id, item), store_part=item.get("part"))
     if sport_id == "mtb" and not item.get("technical_offers"):
         offers = _title_offers(item)
         shown = dict(shown, technical_offers=offers, technical_specs=dict(item.get("technical_specs") or {}, **offers[0]["specs"]))
     if sport_id == "mtb":
-        shown = _with_kind(shown, _mtb_place(item)[1])
+        shown = _with_title_specs(_with_kind(shown, _mtb_place(item)[1]))
     elif sport_id == "bmx" and shown["part"] != TOOLS_AND_CARE:
         refined = _bmx_place(item)[1]
         if refined:

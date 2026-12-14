@@ -135,6 +135,7 @@ _CASINGS=(
  ('Downhill casing',re.compile(r'\b(?:downhill|gravity)\s+casing\b',re.I)),
 )
 _TUBELESS=re.compile(r'\btubeless\b|\bTLR\b|\bTR\b|\bTLE\b|\bTCS\b|\b2Bliss\b|\bTL[- ]?ready\b|\bTL\b',re.I)
+ROTOR_ADAPTER=re.compile(r'\badapt(?:er|or)s?\b|\bspacers?\b|\bmount\s+kit\b',re.I)
 _NOT_A_TIRE=re.compile(r'\binserts?\b|\bsealant\b|\bvalves?\b|\bplugs?\b|\brepair\b|\btubes?\b|\brim\s*tape\b|\bliner\b',re.I)
 
 
@@ -366,7 +367,8 @@ def extract(product,variant,part):
         add('pedal_type',[kind_of])
         if kind_of in (PEDAL_FLAT,PEDAL_HYBRID):add('pedal_material',[pedal_material(name,body)])
         if kind_of in (PEDAL_FLAT,PEDAL_CLIP,PEDAL_HYBRID,PEDAL_ROAD):add('pedal_thread',[pedal_thread(name)])
-    if part=='Brakes' and re.search(r'\brotors?\b',name,re.I):
+    # A rotor adapter names the rotor it fits, not its own size (C-C4, M5).
+    if part=='Brakes' and re.search(r'\brotors?\b',name,re.I) and not ROTOR_ADAPTER.search(name):
         add('rotor_mm',[number(v) for v in re.findall(NUMBER+r'\s*mm\b',name,re.I) if 140<=float(v)<=240])
     axes=option_text(product,variant)
     # Feed descriptions often contain actual manufacturer spec tables. Read
@@ -426,3 +428,138 @@ def extract(product,variant,part):
         token=str(tag).strip().lower().replace('_',' ').replace('-',' ')
         if token in ('trail','enduro','downhill','dirt jump'):add('riding_type',[token])
     return {k:sorted(v) for k,v in specs.items()},warnings
+
+
+# Wave C C-C4 (docs/wave-c-filter-audit-report.md H6, M5): facts a part's
+# title states outright, read at page build for every store, so a store
+# whose feed has no variant options still filters. Only stated values: a
+# title that names two different ones, or none, gets nothing.
+TITLE_FIELDS = {
+    'clamp_mm': 'Bar clamp (mm)', 'stem_length_mm': 'Stem length (mm)',
+    'post_diameter_mm': 'Seatpost diameter (mm)', 'dropper_travel_mm': 'Dropper travel (mm)',
+    'compound': 'Rubber compound', 'rotor_mount': 'Rotor mount', 'pistons': 'Caliper pistons',
+    'shock_size': 'Shock size (eye × stroke)',
+}
+_MM = r'\s*(?:mm\b)?'
+_CLAMPS = ('31.8', '35', '25.4')
+_POSTS = ('25.4', '26.8', '27.0', '27.2', '28.6', '30.0', '30.4', '30.8', '30.9', '31.6', '34.9')
+_NOT_THE_PART = re.compile(r'\bvalves?\b|\bbundle\b|\bspacers?\b|\badapters?\b|\bbolts\b|\bcartridge\b|\bservice\b|'
+                           r'\bkit\b(?!.*\bbrake\b)|\bparts?\b|\bhose\b|\bbleed\b|\bpads?\b|\blever\s+kit\b|\bdual\s+control\b|\bshift', re.I)
+# Tire compounds as the makers name them (M5: 388 titles state one).
+_COMPOUNDS = (
+    ('MaxxGrip', re.compile(r'\bmaxx\s*grip\b', re.I)),
+    ('MaxxTerra', re.compile(r'\bmaxx\s*terra\b', re.I)),
+    ('MaxxSpeed', re.compile(r'\bmaxx\s*speed\b', re.I)),
+    ('Addix Ultra Soft', re.compile(r'\b(?:addix|adx)\s+ultra\s*soft\b', re.I)),
+    ('Addix Soft', re.compile(r'\b(?:addix|adx)\s+soft\b', re.I)),
+    ('Addix SpeedGrip', re.compile(r'\b(?:addix|adx)\s+(?:speed\s*grip|spd\s*gp|spdgrip)\b', re.I)),
+    ('Addix Speed', re.compile(r'\b(?:addix|adx)\s+(?:speed|spd)\b(?!\s*(?:grip|gp))', re.I)),
+    ('Addix Performance', re.compile(r'\b(?:addix|adx)\s+perf(?:ormance)?\b', re.I)),
+    ('BlackChili', re.compile(r'\bblack\s*chili\b', re.I)),
+    ('High Grip', re.compile(r'\bhigh\s*grip\b', re.I)),
+    ('Fast Rolling', re.compile(r'\bfast\s*rolling\b', re.I)),
+    ('Gum-X', re.compile(r'\bgum[\s-]*x\b', re.I)),
+    ('Magi-X', re.compile(r'\bmagi[\s-]*x\b', re.I)),
+    ('Gripton T9', re.compile(r'\bT9\b')),
+    ('Gripton T7', re.compile(r'\bT7\b')),
+    ('MoPo', re.compile(r'\bmopo\b', re.I)),
+    ('Dual', re.compile(r'\bmaxxis\b.*\bdual\b(?!\s*crown)', re.I)),
+)
+_FOUR_PISTON = re.compile(r'\b(?:sram\s+)?(?:code|maven|g2|db8|guide)\b|\bshimano\b.*\b(?:M[4-9]\d20|M[5-8]20|MT[45]20|saint|zee)\b|'
+                          r'\bcura\s*4\b|\bdominion\s*a4\b|\bdh-?r\b', re.I)
+_TWO_PISTON = re.compile(r'\bshimano\b.*\b(?:M[4-9]\d00|MT[24]\d[01])\b', re.I)
+
+
+def _one(values):
+    """The single value a title states, or nothing when it names several."""
+    values = {v for v in values if v}
+    return values if len(values) == 1 else set()
+
+
+def _mm(value):
+    return number(value)
+
+
+def title_specs(name, kind):
+    """Specs that ``name`` states for an MTB part of Type ``kind``
+    (sports/mtb/kinds.py). Never guessed from a model or a brand."""
+    name = text(name or '')
+    specs = {}
+    if not name:
+        return specs
+    plain = not _NOT_THE_PART.search(name)
+    if kind in ('Handlebars', 'Stems') and plain:
+        found = set()
+        for m in re.finditer(r'(?<![\d.])(31\.8|35|25\.4)\s*(?:mm)?\s*(?:bar\s*)?(?:clamp|diam[ae]t[ea]r)\b', name, re.I):
+            found.add(_mm(m[1]))
+        for m in re.finditer(r'\bclamp(?:\s*diameter)?\s*[:=]?\s*(31\.8|35|25\.4)\b', name, re.I):
+            found.add(_mm(m[1]))
+        # "Race Face SixC Handlebar - 31.8", "Easton EA70 31.8 6Deg Stem": 31.8 and 25.4 are only ever clamps here.
+        for m in re.finditer(r'(?<![\d.])(31\.8|25\.4)(?![\d.])', name):
+            found.add(_mm(m[1]))
+        # A model named for its clamp: "Turbine R 35", "Atlas 35", "Havoc 35" (not "35mm Rise").
+        for m in re.finditer(r'(?<![\w.\-/])35(?![\d.])(?!\s*(?:mm|°|deg))', name, re.I):
+            found.add('35')
+        if _one(found):
+            specs['clamp_mm'] = _one(found)
+    if kind == 'Stems' and plain:
+        lengths = set()
+        for m in re.finditer(r'(?<![\d.])(\d{2,3})\s*mm\b(?!\s*(?:clamp|diam|rise|steerer|bar|width|spacer))', name, re.I):
+            if 25 <= int(m[1]) <= 130:
+                lengths.add(m[1])
+        for m in re.finditer(r'\blength\s*[:=]?\s*(\d{2,3})\s*mm\b', name, re.I):
+            if 25 <= int(m[1]) <= 130:
+                lengths.add(m[1])
+        if _one(lengths):
+            specs['stem_length_mm'] = _one(lengths)
+    if kind in ('Seatposts', 'Dropper Posts') and plain:
+        diameters = {_mm(m[1]) if m[1] != '27.0' else '27' for m in re.finditer(
+            r'(?<![\d.])(' + '|'.join(re.escape(d) for d in _POSTS) + r')(?![\d.])\s*(?:mm)?', name)}
+        diameters = {('27.0' if d == '27' else d) for d in diameters}
+        if _one(diameters):
+            specs['post_diameter_mm'] = _one(diameters)
+    if kind == 'Dropper Posts' and plain:
+        travel = set()
+        for m in re.finditer(r'(?<![\d.])(\d{2,3})\s*mm\s*(?:of\s*)?(?:travel|drop)\b|\b(?:travel|drop)\s*[:=]?\s*(\d{2,3})\s*mm\b', name, re.I):
+            travel.add(m[1] or m[2])
+        if not travel:
+            # "Dropper Post V3 - 150mm", "30.9mm x 125mm", "(30.9, 200mm)": one length, no other.
+            lengths = {m[1] for m in re.finditer(r'(?<![\d.])(\d{2,3})\s*mm\b', name, re.I)}
+            if len(lengths) == 1:
+                travel = lengths
+        travel = {t for t in travel if 50 <= int(t) <= 250}
+        if _one(travel):
+            specs['dropper_travel_mm'] = _one(travel)
+    if kind == 'Tires' and not _NOT_A_TIRE.search(name):
+        found = {label for label, pattern in _COMPOUNDS if pattern.search(name)}
+        if found and not (found & {'Gripton T9', 'Gripton T7'} and not re.search(r'\bspecialized\b|\bgripton\b', name, re.I)):
+            found = {f for f in found if not f.startswith('Gripton') or re.search(r'\bspecialized\b|\bgripton\b', name, re.I)}
+            if _one(found):
+                specs['compound'] = _one(found)
+    if kind == 'Rotors' and plain:
+        mounts = set()
+        if re.search(r'\b6[\s-]*bolt\b', name, re.I):
+            mounts.add('6-bolt')
+        if re.search(r'\bcent(?:er|re)[\s-]*lock\b|\bCL\b', name, re.I):
+            mounts.add('Center Lock')
+        if _one(mounts):
+            specs['rotor_mount'] = _one(mounts)
+    if kind == 'Brakes' and plain and re.search(r'\bbrakes?\b|\bcalipers?\b', name, re.I) \
+            and not re.search(r'\bmechanical\b|\bcable\b|\bv-?brake\b|\brim\b|\bcantilever\b|\bdual\s+pivot\b', name, re.I):
+        pistons = {m[1] for m in re.finditer(r'\b([24])[\s-]*piston\b', name, re.I)}
+        if not pistons:
+            if _FOUR_PISTON.search(name):
+                pistons.add('4')
+            if _TWO_PISTON.search(name):
+                pistons.add('2')
+        if _one(pistons):
+            specs['pistons'] = {next(iter(pistons)) + '-piston'}
+    if kind == 'Rear Shocks':
+        sizes = set()
+        for m in re.finditer(r'(?<![\d.])(1[5-9]\d|2[0-6]\d)\s*(?:mm)?\s*[x×]\s*((?:\d{2}(?:\.\d)?)(?:\s*/\s*\d{2}(?:\.\d)?)*)\s*(?:mm)?', name, re.I):
+            for stroke in re.split(r'\s*/\s*', m[2]):
+                if 35 <= float(stroke) <= 80:
+                    sizes.add(f'{m[1]}x{_mm(stroke)}')
+        if sizes:
+            specs['shock_size'] = sizes
+    return {key: sorted(values) for key, values in specs.items()}

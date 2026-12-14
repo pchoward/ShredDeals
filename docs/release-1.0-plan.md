@@ -80,3 +80,13 @@ Following release approval, create a formal v1.0.0 GitHub release and transition
 - [C-X1, #515](https://github.com/pchoward/ShredDeals/pull/515) added filter invariants for all five sports. The strict catalog audit flagged apparel size ordering and a duplicate MTB frameset classification. Recheck with `FILTER_SITE=. python -m unittest test_filter_invariants` before accepting the catalog fixes.
 - [C-X2, #518](https://github.com/pchoward/ShredDeals/pull/518) exercised all five filter journeys on a local 1440 px preview from `71848d5`. All five passed. The performance harness completed one trial for all 12 sport and viewport combinations. MTB and Ski now include multi-filter steps and Clear All. The fixed reference, budget approval and notifications remain open.
 - [External catalog and Pages review](catalog-deploy-review.md) at `c627198` confirmed the live inline pages and Pages deployment. The local embedded filter matrix passed 5/5 inline and 0/5 with split data. Keep the migration open pending readiness and failure handling, artifact validation and a repeat on the deployment candidate.
+
+## Progress log
+
+Updated 2026-12-14 by Claude.
+
+- **§1 Wave C:** C-A1 to C-A5 and C-C1 to C-C3 are merged (#468–#470, #472, #478, #479, #483, #485, #489, #493). C-C4 part 1 (MTB title specs, MTB filter order) is in review. Part 2 (BMX specs and discipline, BMX and Snowboard filter order) is next. Coverage baselines are not yet recorded.
+- **§2 Wave D:** spec, D-A1, D-A2, D-C1, D-C2, D-C4 and D-X1 are merged (#506–#513, #516). D-C3 (AI extraction) is held for the owner. The browser capture (#513) has not yet been checked on live stores.
+- **§3 Architecture:** track 8 step 2 is merged (#520). The deploy builds every page from saved data, and scrapes commit data only. The first deploy built 57 files. The split data files (#517) stay off until the shell waits for them (finding 1 in `catalog-deploy-review.md`, Antigravity). `assemble_site` now refuses missing or broken data files (finding 2).
+- **§4 Operations and §5 Commercial:** not started in this log. Alert delivery is still off. AvantLink, Search Console and analytics checks are the owner's.
+
