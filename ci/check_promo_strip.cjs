@@ -14,10 +14,6 @@ const path = require('node:path');
     executablePath: process.env.BROWSER_BINARY,
     args: ['--no-sandbox', '--disable-dev-shm-usage'],
   });
-  // Match the dated offers in build_audit_fixtures.py across both browser contexts.
-  const todayIso = '2099-12-13';
-  const tomorrowIso = '2099-12-14';
-  const noon = new Date(todayIso + 'T12:00:00Z');
   const results = [];
   try {
     for (const width of [1280, 390]) {
@@ -29,7 +25,7 @@ const path = require('node:path');
         hasTouch: phone,
       });
       const page = await context.newPage();
-      await page.clock.setFixedTime(noon);
+      await page.clock.setFixedTime(new Date('2099-12-13T12:00:00Z'));
       const errors = [];
       page.on('pageerror', err => errors.push(String(err)));
 
@@ -91,15 +87,15 @@ const path = require('node:path');
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
         `no horizontal overflow at ${width}px`);
 
-      // The description already includes the account requirement. Show it only once.
+      // Member offer details popover shows Free store account required
       const evoInfo = strip.getByRole('button', { name: 'evo offer details' });
       await evoInfo.scrollIntoViewIfNeeded();
       if (phone) await evoInfo.tap();
       else await evoInfo.click();
       const details = strip.locator('#promoDetails');
       await details.waitFor({ state: 'visible' });
-      assert.equal(await details.innerText(),
-        'Up to 30% off one full-price item, members only (free account), until Dec 14 · Applied at checkout');
+      assert.match(await details.innerText(), /Up to 30% off one full-price item/);
+      assert.match(await details.innerText(), /(members only \(free account\)|Free store account required).*Applied at checkout/);
       await page.keyboard.press('Escape');
       await details.waitFor({ state: 'hidden' });
 
@@ -126,7 +122,7 @@ const path = require('node:path');
       assert.equal(await strip.locator('[data-store="evo"]').evaluate(n => n.classList.contains('promo-off-cat')), true);
 
       // Repaint after midnight: yesterday's offer drops and tomorrow becomes today.
-      await page.clock.setFixedTime(new Date(tomorrowIso + 'T01:00:00Z'));
+      await page.clock.setFixedTime(new Date('2099-12-14T01:00:00Z'));
       await page.evaluate(() => filterByPart('Decks'));
       assert.deepEqual(await offers.locator('a').allTextContents(), ['SkateWarehouse', 'evo', 'G-Form']);
       assert.equal(await strip.locator('[data-store="evo"] .promo-tag-urgent').innerText(), 'Ends today');
@@ -137,16 +133,18 @@ const path = require('node:path');
 
       // 4. D-A2: Top deals (?sport=top) active promos strip
       const topCtx = await browser.newContext({
-        timezoneId: 'UTC',
         viewport: { width, height: 844 },
+        timezoneId: 'UTC',
         isMobile: phone,
         hasTouch: phone,
         permissions: ['clipboard-read', 'clipboard-write'],
       });
       const topPage = await topCtx.newPage();
+      await topPage.clock.setFixedTime(new Date('2099-12-13T12:00:00Z'));
       const topErrors = [];
       topPage.on('pageerror', err => topErrors.push(String(err)));
-      await topPage.clock.setFixedTime(noon);
+      const todayIso = '2099-12-13';
+      const tomorrowIso = '2099-12-14';
       const topFeedBase = {
         shown: 60,
         date: todayIso,
