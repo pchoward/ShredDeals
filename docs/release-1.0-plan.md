@@ -85,7 +85,7 @@ Following release approval, create a formal v1.0.0 GitHub release and transition
 
 Updated 2026-12-14 by Claude.
 
-- **§1 Wave C:** C-A1 to C-A5 and C-C1 to C-C3 are merged (#468–#470, #472, #478, #479, #483, #485, #489, #493). C-C4 part 1 (MTB title specs, MTB filter order) is in review (#521). Part 2 (BMX specs and discipline, BMX and Snowboard filter order) is next. Coverage baselines are not yet recorded.
+- **§1 Wave C:** C-A1 to C-A5 and C-C1 to C-C3 are merged (#468–#470, #472, #478, #479, #483, #485, #489, #493). C-C4 part 1 (MTB title specs, MTB filter order) is in review (#521). Part 2 (BMX title specs, a Race filter, BMX and Snowboard filter order) is in review in the PR after it. Coverage baselines are not yet recorded.
 - **§2 Wave D:** spec, D-A1, D-A2, D-C1, D-C2, D-C4 and D-X1 are merged (#506–#513, #516). D-C3 (AI extraction) is held for the owner. The browser capture (#513) has not yet been checked on live stores.
 - **§3 Architecture:** track 8 step 2 is merged (#520). The deploy builds every page from saved data, and scrapes commit data only. The first deploy built 57 files. The split data files (#517) stay off until the shell waits for them (finding 1 in `catalog-deploy-review.md`, Antigravity). `assemble_site` now refuses missing or broken data files (finding 2).
 - **§4 Operations and §5 Commercial:** not started in this log. Alert delivery is still off. AvantLink, Search Console and analytics checks are the owner's.

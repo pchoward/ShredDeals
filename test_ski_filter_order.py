@@ -45,13 +45,14 @@ class SkiOrderTests(unittest.TestCase):
         with sports.MTB.active():
             html = shared.sidebar({"x_Bikes": [mtb]}, section, sports.MTB)
         self.assertIn('data-technical-field="wheel_size" data-rank="Bikes:3 Frames:2 Suspension:2 Wheels:2 Tires:2"', html)
-        # A sport with no ORDER stamps none.
+        # BMX too (C-C4 part 2), with headings of several words; a field no
+        # heading orders (Condition) stamps none.
         bmx = dict(item, name="Odyssey Hawk Tire", part="Tires",
-                   technical_offers=[{"available": True, "specs": {"tire_width": ["2.4"]}}])
+                   technical_offers=[{"available": True, "specs": {"tire_width": ["2.4"], "condition": ["New"]}}])
         with sports.BMX.active():
             html = shared.sidebar({"x_Tires": [bmx]}, section, sports.BMX)
-        self.assertIn('data-technical-field="tire_width"', html)
-        self.assertNotIn("data-rank", html)
+        self.assertIn('data-technical-field="tire_width" data-rank="Tires &amp; Tubes:3"', html)
+        self.assertIn('data-technical-field="condition">', html)
 
 
 if __name__ == "__main__":

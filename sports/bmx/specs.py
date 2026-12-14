@@ -155,3 +155,74 @@ def category_for_title(title, aliases_path):
         if f" {word} " in text:
             return category
     return None
+
+
+# ---- Specs a title states, read when the page is built (Wave C C-C4) --------
+# Every store gets them, Shopify or not, and BMX parts from the bike shops
+# too. A title naming two values, or none, gives nothing; a variant's own
+# value wins (sports/headings.py _with_title_specs).
+
+_CRANK_TITLE = re.compile(r"(?<![\d.])(1[4-8]\d(?:\.\d)?)\s?mm\b", re.I)
+_BAR_HEIGHT = re.compile(r"(?<![\d.])(\d{1,2}(?:\.\d{1,3})?)\s*(?:\"|”|″|''|in(?:ch(?:es)?)?\b)", re.I)
+_REACH_TITLE = re.compile(r"(?<![\d.])(\d{2})\s?mm\b", re.I)
+
+# Discipline (Wave C M5): Race only where the listing says so. Most BMX
+# parts never say Freestyle, and a part that doesn't say Race isn't
+# assumed to be either, so it has no discipline rather than a guess.
+DISCIPLINES = ("Race", "Freestyle")
+# Brands with "Racing" in the name make freestyle parts too.
+_RACE_WORD = re.compile(r"(?<!\bse )(?<!\bprofile )(?<!\bfly )(?<!\bbox )\brac(?:e|ing)\b(?!\s*face)", re.I)
+# Race size classes (Micro to Pro XXL) and race tire and rim widths.
+# "Micro" and "Mini" only as a size ("Mini Frame", "Micro-Expert"): a
+# "Micro Adjust" post or "Micro Drive" sprocket isn't a race part.
+_RACE_CLASS = re.compile(r"\b(?:junior|expert|pro[ -]?xx?l|(?:micro|mini)(?=\s*[/-]?\s*(?:expert|frame|fork|bike)))\b", re.I)
+_RACE_WIDTH = re.compile(r"(?<![\d.])1(?:\s|-)?(?:1/8|3/8)\b|(?<![\d.])1\.(?:125|375)\b", re.I)
+_FREESTYLE = re.compile(r"\bfreestyle\b", re.I)
+_RACE_PARTS = ("Bikes", "Frames & Forks", "Bars & Steering", "Drivetrain", "Wheels & Hubs", "Tires & Tubes",
+               "Seats & Posts", "Brakes")
+
+
+def discipline(name, heading):
+    """["Race"] or ["Freestyle"] when the title says which, else None."""
+    if heading not in _RACE_PARTS:
+        return None
+    name = str(name or "")
+    race = bool(_RACE_WORD.search(name) or _RACE_CLASS.search(name)
+                or (heading in ("Tires & Tubes", "Wheels & Hubs") and _RACE_WIDTH.search(name)))
+    freestyle = bool(_FREESTYLE.search(name))
+    if race == freestyle:
+        return None
+    return ["Race" if race else "Freestyle"]
+
+
+def _single(values):
+    values = set(values)
+    return values.pop() if len(values) == 1 else None
+
+
+def _trimmed(value):
+    return value.rstrip("0").rstrip(".") if "." in value else value
+
+
+def title_specs(name, kind, heading=""):
+    """{field: [value]} for the specs this title states."""
+    from sports.bmx import dans
+    name = str(name or "")
+    found = {key: list(values) for key, values in dans.kind_fields(kind, name).items()}
+    if kind == "Cranks":
+        length = _single(_CRANK_TITLE.findall(name))
+        if length:
+            found["crank_length"] = [_trimmed(length) + " mm"]
+    elif kind == "Handlebars":
+        rise = _single(value for pattern in dans._RISE for value in pattern.findall(name)) \
+            or _single(value for value in _BAR_HEIGHT.findall(name) if 7 <= float(value) <= 11)
+        if rise:
+            found["bar_rise"] = [_trimmed(rise) + '"']
+    elif kind == "Stems":
+        reach = _single(value for value in _REACH_TITLE.findall(name) if 25 <= int(value) <= 75)
+        if reach:
+            found["stem_reach"] = [f"{int(reach)} mm"]
+    ridden = discipline(name, heading)
+    if ridden:
+        found["discipline"] = ridden
+    return found
