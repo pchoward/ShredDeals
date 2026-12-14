@@ -23,7 +23,7 @@ Audit of `worker/src/newsletters.js`, `promos.py`, `.github/workflows/promo-chec
 
 2. **Store-page capture misses JS banners, modals, image alt text, and dedicated promo URLs (`promos.py`):**
    - `page_text()` strips `<img alt="...">` and `aria-label` text from announcement bars and hero banners.
-   - `sale_links()` follows at most 3 guessed links and misses dedicated promo/coupon URLs (e.g. `evo.com/promo-codes`, `tactics.com/info/coupons-promo-codes`).
+   - `sale_links()` follows at most 3 guessed links and misses dedicated promo/coupon URLs (e.g. `evo.com/promo-codes`, `tactics.com/info/coupons-and-promo-codes`).
    - Static HTTP fetch cannot see JS-injected announcement bars or promotional modals (e.g. **evo `MEMBER30`**, served via client-side script/modal).
 
 3. **Regex-only rules are brittle on real marketing copy (`promos.py`):**
@@ -117,11 +117,12 @@ Wave D adds four **optional** fields. Both UI (`page.py` / `page.js`) and email 
 
 | ID | Status | PR | Verification |
 |---|---|---|---|
-| Spec | Ready for review | *(this PR)* | Engineering spec + additive `promos.json` contract + lane assignments across `docs/next-level-plan.md`, `docs/antigravity-backlog.md`, `docs/codex-backlog-2026-11-07.md`. |
-| D-A1 | Next | — | — |
-| D-C1 | Queued (Claude) | — | — |
-| D-C2 | Queued (Claude) | — | — |
-| D-C3 | Queued (Claude) | — | — |
+| Spec | Done | #506 | Engineering spec + additive `promos.json` contract + lane assignments. |
+| D-A1 | Done | #507 | Promo strip: inline scope, `Free account` and urgency tags, category-aware ordering. |
+| D-C1 | Done | #508 | Worker reads text + HTML + `<img alt>` + `/discount/` links; `newsletter_drops` log; confirmation forwarding; `page_text()` keeps `<img alt>`/`aria-label`; evo coupon page in `PROMO_URLS`. Owner deploys the Worker. |
+| D-C1b | Done | #509, #510 | evo `member_full_price` deals (`MEMBER_DEAL_STORES`, `requirement: "free_account"`); Tactics' sign-up code `HELLO15` left out of its newsletter. |
+| D-C2 | In review (Claude) | *(this PR)* | Headless browser read of ~12 flagship stores (`BROWSER_STORES`, `promo_capture.cjs`, `promo-check.yml`): homepage + `PROMO_URLS`, robots.txt checked, bot checks skipped; Tactics' `/info/coupons-and-promo-codes` added. `test_promo_capture.py`. |
+| D-C3 | Next (Claude) | — | — |
 | D-C4 | Queued (Claude) | — | — |
-| D-A2 | Blocked on D-C4 feed | — | — |
-| D-X1 | Queued (Codex) | — | — |
+| D-A2 | Blocked on D-C4 feed (Antigravity) | — | — |
+| D-X1 | Queued (Codex, owns independent verification from 2026-12-14) | — | — |

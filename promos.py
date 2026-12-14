@@ -15,7 +15,9 @@ visible text, the page description and Shopify "/discount/<CODE>" links are
 searched for a code next to a discount ("20% off", "save 20%", "$25 off").
 robots.txt is respected. Store text is untrusted: only the store name, the
 code, the discount and an end date are kept, each checked against a strict
-pattern; no store wording is shown.
+pattern; no store wording is shown. Flagship stores (``BROWSER_STORES``) are
+also read in a headless browser (``promo_capture.cjs``, Wave D D-C2), so a
+banner or pop-up drawn by script counts; its text goes through the same rules.
 
 Left out: sign-up, first-order, app, member, student/military, birthday,
 referral and shipping-only codes, which aren't sales.
@@ -59,7 +61,18 @@ _COUPON_LINK = re.compile(r"coupons?|promo[\s_-]*codes?|(?:^|[/_-])offers?(?:$|[
 # checked to exist; a stale one just logs "not read".
 PROMO_URLS = {
     "https://www.evo.com": ("/pages/evo-coupon-codes-current-offers",),  # 200, 2026-12-13
+    "https://www.tactics.com": ("/info/coupons-and-promo-codes",),  # 200, 2026-12-14
 }
+# Flagship stores whose banners and pop-ups are also read in a real browser
+# (Wave D, D-C2; ``promo_capture.cjs``): an announcement bar or modal drawn
+# by script isn't in the HTML the plain read gets. Only the homepage and the
+# store's PROMO_URLS, robots.txt permitting; a store that answers with a bot
+# check is skipped, never worked around. Stores not read by any sport's
+# scrapers (Jenson USA, Dan's Comp, Competitive Cyclist) are left out.
+BROWSER_STORES = ("evo", "Tactics", "SkateWarehouse", "Zumiez", "CCS", "Jenson USA", "Dan's Comp",
+                  "Competitive Cyclist", "Worldwide Cyclery", "Christy Sports", "Peter Glenn", "Source BMX US")
+TARGETS_FILE = "promo_targets.json"  # promos.py --capture-targets -> promo_capture.cjs (not committed)
+CAPTURE_FILE = "promo_captures.json"  # promo_capture.cjs -> the promo check (not committed)
 _CODE = r"([A-Z0-9](?:[A-Z0-9_-]{1,22})[A-Z0-9])"
 _CODE_PHRASES = (
     re.compile(r"(?i:use|with|enter|apply|promo|discount|coupon)\s+(?i:the\s+)?(?i:promo\s+|discount\s+|coupon\s+)?"
@@ -523,8 +536,10 @@ def _robots(base, fetch):
     return parser
 
 
-def scan_store(name, base, fetch=None, sleep=time.sleep, today=None):
-    """(promos, read_ok) for one store. Never raises."""
+def scan_store(name, base, fetch=None, sleep=time.sleep, today=None, captured=()):
+    """(promos, read_ok) for one store. Never raises. ``captured``: the
+    store's pages as a browser drew them ([{"url", "html"}], from
+    ``saved_captures``), read after the plain pages."""
     fetch = fetch or _fetch
     try:
         robots = _robots(base, fetch)
@@ -544,6 +559,20 @@ def scan_store(name, base, fetch=None, sleep=time.sleep, today=None):
             if deal:
                 promos[""] = dict(deal, url=url)
 
+    def read_page(page, url):
+        member_deal(page, url)
+        for promo in find(page, today):
+            known = promos.get(promo["code"])
+            if known is None:
+                promos[promo["code"]] = dict(promo, url=url)
+                continue
+            # The same code on another page: keep what either page says (the
+            # homepage banner rarely has the end date the sale page has).
+            same = all(promo.get(k) == known.get(k) for k in ("percent", "amount"))
+            for key in ("ends", "applies_to", "reach", "minimum") + (("up_to",) if same else ()):
+                if promo.get(key) and not known.get(key):
+                    known[key] = promo[key]
+
     member_deal(home, home_url)
     links = sale_links(home, base.rstrip("/"))
     extra = [base.rstrip("/") + path for path in PROMO_URLS.get(base.rstrip("/"), ())]
@@ -559,18 +588,10 @@ def scan_store(name, base, fetch=None, sleep=time.sleep, today=None):
         except Exception as exc:
             logger.info("%s: %s not read (%s)", name, url, type(exc).__name__)
             continue
-        member_deal(page, url)
-        for promo in find(page, today):
-            known = promos.get(promo["code"])
-            if known is None:
-                promos[promo["code"]] = dict(promo, url=url)
-                continue
-            # The same code on another page: keep what either page says (the
-            # homepage banner rarely has the end date the sale page has).
-            same = all(promo.get(k) == known.get(k) for k in ("percent", "amount"))
-            for key in ("ends", "applies_to", "reach", "minimum") + (("up_to",) if same else ()):
-                if promo.get(key) and not known.get(key):
-                    known[key] = promo[key]
+        read_page(page, url)
+    for page in captured or ():
+        if isinstance(page, dict) and page.get("html") and str(page.get("url") or "").startswith(base.rstrip("/")):
+            read_page(str(page["html"]), str(page["url"]))
     return [dict(promo, store=name) for promo in promos.values()], True
 
 
@@ -976,7 +997,70 @@ def all_stores():
     return stores
 
 
-def run(stores=None, today=None, path=PATH, fetch=None, sleep=time.sleep):
+def capture_targets(stores=None, fetch=None):
+    """[{"store", "urls"}] for ``promo_capture.cjs``: each BROWSER_STORES
+    store any sport reads, with its homepage and PROMO_URLS that robots.txt
+    allows. A store whose robots.txt can't be read is left out."""
+    fetch = fetch or _fetch
+    stores = all_stores() if stores is None else stores
+    targets = []
+    for base, (name, _sports) in stores.items():
+        if name not in BROWSER_STORES:
+            continue
+        base = base.rstrip("/")
+        try:
+            robots = _robots(base, fetch)
+        except Exception:
+            continue
+        urls = [url for url in [base + "/"] + [base + path for path in PROMO_URLS.get(base, ())]
+                if robots.can_fetch(_UA, url)]
+        if urls:
+            targets.append({"store": name, "urls": urls})
+    return targets
+
+
+def save_capture_targets(path=TARGETS_FILE, stores=None, fetch=None):
+    targets = capture_targets(stores, fetch)
+    with open(path, "w", encoding="utf-8") as handle:
+        json.dump({"user_agent": _UA, "targets": targets}, handle, indent=1)
+    logger.info("Browser capture: %s stores to read", len(targets))
+    return targets
+
+
+def _targeted(path=TARGETS_FILE):
+    """Store names the browser step was given."""
+    try:
+        with open(path, encoding="utf-8") as handle:
+            return {str(t.get("store")) for t in json.load(handle).get("targets") or [] if isinstance(t, dict)}
+    except (OSError, ValueError, AttributeError):
+        return set()
+
+
+def saved_captures(path=CAPTURE_FILE):
+    """{store: {"status", "pages": [{"url", "html"}]}} from the browser step,
+    or None when it didn't run. "ok": drawn and read; "blocked": the store
+    answered with a bot check or an error page, and was skipped; "error": the
+    browser failed (a timeout), so the store counts as not read this run."""
+    try:
+        with open(path, encoding="utf-8") as handle:
+            data = json.load(handle)
+    except (OSError, ValueError):
+        return None
+    stores = data.get("stores") if isinstance(data, dict) else None
+    if not isinstance(stores, dict):
+        return None
+    captures = {}
+    for name, entry in stores.items():
+        if not isinstance(entry, dict):
+            continue
+        pages = [page for page in entry.get("pages") or [] if isinstance(page, dict)
+                 and isinstance(page.get("html"), str) and isinstance(page.get("url"), str)]
+        status = entry.get("status") if entry.get("status") in {"ok", "blocked", "error"} else "error"
+        captures[str(name)] = {"status": status, "pages": pages}
+    return captures
+
+
+def run(stores=None, today=None, path=PATH, fetch=None, sleep=time.sleep, captures=None):
     """Scan the stores, update ``promos.json`` and return the current promos.
     ``stores``: {homepage: (name, [sport ids])} (default: every sport's).
     Never raises: a failure keeps the previous file."""
@@ -984,11 +1068,24 @@ def run(stores=None, today=None, path=PATH, fetch=None, sleep=time.sleep):
     try:
         stores = all_stores() if stores is None else stores
         previous = load(path)
+        captures = saved_captures() if captures is None else captures
+        # In the workflow the browser step is expected: when it didn't run,
+        # or a store's read failed, codes only it saw are kept as for any
+        # unread store (KEEP_DAYS) instead of dropping for half a day.
+        expected = str(_os.environ.get("PROMO_CAPTURE_EXPECTED") or "") == "1"
+        targeted = _targeted() if expected else set()
+        if captures is not None:
+            for name, entry in sorted(captures.items()):
+                logger.info("Browser capture %s: %s (%s pages)", name, entry["status"], len(entry["pages"]))
         found, read = [], set()
         for index, (base, (name, sport_ids)) in enumerate(stores.items()):
             if index:
                 sleep(DELAY)
-            promos, ok = scan_store(name, base, fetch=fetch, sleep=sleep, today=today)
+            capture = (captures or {}).get(name)
+            promos, ok = scan_store(name, base, fetch=fetch, sleep=sleep, today=today,
+                                    captured=(capture or {}).get("pages") or ())
+            if expected and name in targeted and (capture or {}).get("status", "error") == "error":
+                ok = False
             if ok:
                 read.add(name)
             found.extend(dict(promo, sports=sorted(sport_ids)) for promo in promos)
@@ -1125,6 +1222,9 @@ if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
     if sys.argv[1:] == ["--fetch-newsletters"]:
         save_newsletters()
+        sys.exit(0)
+    if sys.argv[1:] == ["--capture-targets"]:
+        save_capture_targets()
         sys.exit(0)
     for promo in run():
         print(f"{promo['store']}: {describe(promo)} ({', '.join(promo.get('sports') or [])})")

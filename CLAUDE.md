@@ -31,7 +31,7 @@ ShredDeals (shreddeals.com) lists marked-down gear from many shops, on sport tab
   - Apparel: `scrape-apparel.yml` (every sport's Apparel, 13:11 UTC). Each sport's own data in `catalogs/<sport>/apparel`, merged into that sport's page at build (`sports/apparel.py` rules, `sports/apparel_stores.py` stores, `sports/apparel_merge.py`; 20% minimum, owner 2026-11-29). Skate's apparel filters are built (task 31).
   - Sale checker every 2 hours: `sale-sniffer.yml`.
   - Page rebuild after each merge: `rebuild-page.yml`.
-  - Promo codes twice a day: `promo-check.yml` (store pages, plus store newsletters through a separate job).
+  - Promo codes twice a day: `promo-check.yml` (store pages, plus store newsletters through a separate job, plus flagship stores' script-drawn banners in a headless browser: `promo_capture.cjs`, `promos.BROWSER_STORES`).
   - Worker deploy, by hand: **"Alerts - Deploy Worker"** (`deploy-worker.yml`, dry run by default; no codespace needed). `worker-drift.yml` flags undeployed `worker/` changes nightly.
   - Monthly MTB specialist shop check: `specialist-check.yml` (2nd of the month).
   - Weekly search misses report: `search-misses.yml` (Mondays 14:41 UTC) writes `docs/search-misses.md` from the Worker's anonymous zero-result counts (`worker/src/search_misses.js`; the page sends them, task 36).

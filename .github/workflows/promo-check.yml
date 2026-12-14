@@ -8,6 +8,9 @@ name: Promo codes
 # sport's page is rebuilt from its saved data (no store requests), so new codes
 # show at once: a push by this workflow doesn't start "Pages - Rebuild Without
 # Scraping" (owner, 2026-11-30). Nothing is emailed from here.
+# Wave D (D-C2): flagship stores' homepages and promo pages are also read in a
+# headless browser (promo_capture.cjs), so banners and pop-ups drawn by script
+# count. A store answering with a bot check is skipped, never worked around.
 on:
   schedule:
     - cron: '47 6 * * *'
@@ -65,7 +68,7 @@ jobs:
     # Runs whether the newsletter job ran, was skipped or failed.
     if: always()
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -88,8 +91,33 @@ jobs:
         with:
           name: newsletter-mail
 
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Cache Playwright's Chromium
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-1.56.1-ubuntu-24.04
+
+      # Banners drawn by script (Wave D, D-C2). If any of this fails, the check
+      # below carries on with the plain reads and keeps codes only the browser
+      # saw for up to three days, as for a store that couldn't be read.
+      - name: Read flagship stores' banners in a browser
+        continue-on-error: true
+        timeout-minutes: 8
+        run: |
+          npm install --prefix ci --no-save --no-audit --no-fund playwright@1.56.1
+          ci/node_modules/.bin/playwright install --with-deps chromium
+          python promos.py --capture-targets
+          node promo_capture.cjs promo_targets.json promo_captures.json
+
       - name: Check stores for promo codes
         id: check
+        env:
+          PROMO_CAPTURE_EXPECTED: '1'
         run: |
           python promos.py
           if git diff --quiet -- promos.json; then echo "changed=false" >> "$GITHUB_OUTPUT"; else echo "changed=true" >> "$GITHUB_OUTPUT"; fi
