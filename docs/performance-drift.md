@@ -10,6 +10,14 @@ Each sport records catalog HTML and its compact search index. The Top deals tab 
 
 Browser metrics include ready time, DOM nodes and JavaScript heap via CDP, and elapsed input-to-render time for filtering, sorting, search, switching sports, and opening/reopening the table. A double animation frame allows a paint after the observed change. Heap is Chromium-reported JavaScript heap, not total browser memory. Top deals has no sort or table scenario. Mobile does not show the layout switch, so the table opening uses a 1440 px viewport after the phone interactions and the selected preference is carried into phone cross-sport navigation. The report labels the table viewport in each trial. All catalog views verify Table and Cards after reload.
 
+## Multi-filter measurements
+
+Each MTB and Ski trial also runs the matching scenario from `ci/bench_filter_latency.cjs` in a fresh context at the same width. MTB selects 29-inch tubeless-ready tires and widths 2.4, 2.5 and 2.6. Ski selects 170–179 cm and two waist bands. Both end with Clear All. The benchmark clicks DOM controls directly, including those inside the closed mobile drawer. Timings measure filtering and rendering, excluding pointer movement and drawer gestures. Each step waits for the selected state, matching row count, mounted card IDs and two animation frames.
+
+The report summarizes `multi_*` step times and `multi_total_ms` (median of per-trial sums). Raw samples include the initial and per-step listing counts in `multi_filter`. A failed step makes that trial incomplete. Earlier reports without these metrics contribute no observations to their baselines.
+
+The optional repository variable `FILTER_BUDGETS_MS` accepts a JSON object mapping `sport.width.metric` to an approved millisecond limit. For example, the key for mobile Ski Clear All is `ski.390.multi_clear_all_ms`. Leave it unset until budgets are approved. Exceedances appear in `filter_budget_excesses` and the Actions summary only. No thresholds ship enabled.
+
 ## Baselines and retention
 
 No fixed reference is set automatically. After Wave B is merged and independently validated, dispatch Performance drift observations with the full approved commit SHA in the reference input. The workflow checks out that SHA at depth one and measures it with the current harness. Verify the reported SHA, environment and sample completeness. To adopt the reference, commit the reviewed artifact's root report.json as docs/performance-reference.json. Subsequent runs read that file. Keep previous approved reports in Git history. A reference run does not replace rolling history.

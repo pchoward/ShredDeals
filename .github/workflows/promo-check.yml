@@ -11,6 +11,8 @@ name: Promo codes
 # Wave D (D-C2): flagship stores' homepages and promo pages are also read in a
 # headless browser (promo_capture.cjs), so banners and pop-ups drawn by script
 # count. A store answering with a bot check is skipped, never worked around.
+# Each check also writes docs/promo-health.md (promo_health.py, D-C4): offers,
+# near misses, silent newsletter stores, dropped mail and the browser read.
 on:
   schedule:
     - cron: '47 6 * * *'
@@ -127,6 +129,9 @@ jobs:
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
           git add promos.json
+          # The promo health report (Wave D, D-C4) is committed on its own
+          # when nothing else changed.
+          if [ -e docs/promo-health.md ]; then git add docs/promo-health.md; fi
           git diff --quiet --cached && exit 0
           # The built pages, homepage and navigation/ are not committed: the
           # deploy builds them from this data (ci/build_site.py, track 8 step 2).

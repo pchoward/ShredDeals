@@ -152,14 +152,29 @@ def compare(current, previous):
     return rows
 
 
-def summarize(output, build, browser, history, reference, run_id):
+def filter_budget_excesses(rows, budgets):
+    """Only compare measured medians to explicitly approved per-viewport budgets."""
+    excesses = []
+    for row in rows:
+        if not row["metric"].startswith("multi_"):
+            continue
+        key = f'{row["sport"]}.{row["width"]}.{row["metric"]}'
+        limit = budgets.get(key)
+        if limit is not None and row["value"] > limit:
+            excesses.append({"key": key, "median_ms": row["value"], "budget_ms": limit})
+    return excesses
+
+
+def summarize(output, build, browser, history, reference, run_id, budgets=None):
     current = {"id": run_id, "build": build, "browser": browser, "reference": reference}
     rows = compare(current, history)
     previous = [run for run in history if run["id"] != run_id]
     sizes = size_comparisons(current, previous)
     previous.append({**current, "reference": None})
     dump(output / "history.json", {"runs": previous[-KEEP_RUNS:]})
-    dump(output / "report.json", {**current, "comparisons": rows, "size_comparisons": sizes})
+    excesses = filter_budget_excesses(rows, budgets or {})
+    dump(output / "report.json", {**current, "comparisons": rows, "size_comparisons": sizes,
+                                  "filter_budget_excesses": excesses})
     def percent(stats):
         return "—" if stats is None or stats["delta_pct"] is None else f'{stats["delta_pct"]:+g}%'
     lines = ["## Performance drift · observation only", "",
@@ -195,6 +210,11 @@ def summarize(output, build, browser, history, reference, run_id):
         for row in rows:
             lines.append(f'| {row["sport"]} | {row["width"]} | {row["metric"]} | {row["value"]:.2f} | '
                          f'{percent(row["rolling"])} | {percent(row["same_catalog"])} | {percent(row["reference"])} |')
+        if excesses:
+            lines.extend(["", "### Multi-filter medians above configured budgets", ""])
+            for entry in excesses:
+                lines.append(f'- {entry["key"]} measured {entry["median_ms"]:.1f} ms '
+                             f'against {entry["budget_ms"]} ms.')
         for error in browser["errors"]:
             lines.append(f'- Incomplete measurement for {error["sport"]}/{error["width"]}, trial '
                          f'{error["trial"]} ({error.get("stage", "unknown stage")}): {error["message"]}')
@@ -218,7 +238,7 @@ def main():
     build = measure(args.site, args.sha)
     read = lambda path: json.loads(path.read_text()) if path and path.is_file() else None
     summarize(args.output, build, read(args.browser), (read(args.history) or {}).get("runs", []),
-              read(args.reference), args.run_id)
+              read(args.reference), args.run_id, json.loads(os.getenv("FILTER_BUDGETS_MS") or "{}"))
 
 
 if __name__ == "__main__":

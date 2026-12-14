@@ -5,6 +5,8 @@ const os = require('node:os');
 const { chromium } = require('playwright');
 const { serve } = require('./check_topbar.cjs');
 
+const { SCENARIOS, runScenario } = require('./bench_filter_latency.cjs');
+
 const sports = ['skate', 'ski', 'snowboard', 'mtb', 'bmx', 'top'];
 const layoutKey = 'salesscraper2.layout';
 
@@ -120,9 +122,8 @@ async function trial(browser, base, sport, width, catalogs, labels, sample) {
             assert.equal(await allStores.getAttribute('aria-pressed'), 'true');
             await renderedCards(frame);
             const select = frame.locator('#sortSelect');
-            const sort = await select.locator('option').filter({hasText: 'Sale price, low to high'}).getAttribute('value');
             await timed('sort_ms', async () => {
-                await select.selectOption(sort);
+                await select.selectOption('price');
                 await frame.waitForFunction(() => state.sortKey === 'price' && state.sortDir === 'asc');
                 await renderedCards(frame);
             });
@@ -214,6 +215,14 @@ async function main() {
                     const sample = {status: 'incomplete', stage:'ready', table_viewport: sport === 'top' ? null : 1440};
                     try {
                         await trial(browser, base, sport, width, catalogs, labels, sample);
+                        const scenario = SCENARIOS.find(s => s.sport === sport && ['mtb', 'ski'].includes(sport));
+                        if (scenario) {
+                            sample.stage = scenario.id;
+                            const {timings, counts, meta} = await runScenario(browser, base, scenario, width);
+                            sample.multi_filter = {scenario: scenario.id, counts, ...meta};
+                            for (const [step, ms] of Object.entries(timings)) sample['multi_' + step] = ms;
+                            sample.multi_total_ms = Object.values(timings).reduce((sum, ms) => sum + ms, 0);
+                        }
                         sample.status = 'complete';
                         delete sample.stage;
                     } catch (error) {
