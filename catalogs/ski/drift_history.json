@@ -1,694 +1,5 @@
 {
   "days": {
-    "2026-11-22": {
-      "fill": {
-        "Aspen Ski and Board_Boots": {
-          "fields": {
-            "ability": 0.083,
-            "brand": 1.0,
-            "closure": 0.186,
-            "flex": 0.779,
-            "gender": 0.986,
-            "image": 1.0,
-            "kind": 0.103,
-            "last": 0.434,
-            "mondo": 0.745,
-            "sizes": 0.745,
-            "ski_type": 0.103,
-            "sole": 0.428,
-            "walk": 0.131,
-            "width": 0.062
-          },
-          "items": 145
-        },
-        "Aspen Ski and Board_Helmets": {
-          "fields": {
-            "age": 1.0,
-            "brand": 1.0,
-            "gender": 0.8,
-            "helmet_shell": 0.45,
-            "helmet_style": 1.0,
-            "image": 1.0,
-            "prot_size": 0.85,
-            "protects": 1.0,
-            "rotational": 0.2
-          },
-          "items": 20
-        },
-        "Aspen Ski and Board_Poles": {
-          "fields": {
-            "brand": 1.0,
-            "gender": 0.826,
-            "image": 1.0
-          },
-          "items": 23
-        },
-        "Aspen Ski and Board_Protection": {
-          "fields": {
-            "age": 1.0,
-            "brand": 1.0,
-            "gender": 0.857,
-            "goggle_fit": 0.114,
-            "goggle_lens": 0.257,
-            "goggle_size": 0.343,
-            "image": 0.971,
-            "lens_shape": 0.171,
-            "protection_sizes": 0.029,
-            "protects": 1.0,
-            "width": 0.057
-          },
-          "items": 35
-        },
-        "Aspen Ski and Board_Skis": {
-          "fields": {
-            "ability": 0.02,
-            "bindings": 0.69,
-            "brand": 1.0,
-            "gender": 0.95,
-            "image": 0.99,
-            "kind": 0.44,
-            "length": 0.76,
-            "lengths": 0.76,
-            "radius": 0.02,
-            "rocker": 0.22,
-            "ski_type": 0.73,
-            "waist": 0.48,
-            "width": 0.16
-          },
-          "items": 100
-        },
-        "Christy Sports_Boots": {
-          "fields": {
-            "brand": 1.0,
-            "closure": 0.265,
-            "flex": 0.956,
-            "gender": 0.699,
-            "image": 1.0,
-            "last": 0.449,
-            "sole": 0.213,
-            "versions": 0.074,
-            "walk": 0.007
-          },
-          "items": 136
-        },
-        "Christy Sports_Skis": {
-          "fields": {
-            "brand": 1.0,
-            "gender": 0.489,
-            "image": 1.0,
-            "versions": 0.021,
-            "waist": 0.766
-          },
-          "items": 94
-        },
-        "Gear West_Boots": {
-          "fields": {
-            "ability": 0.145,
-            "brand": 1.0,
-            "closure": 0.158,
-            "flex": 0.939,
-            "gender": 0.879,
-            "image": 1.0,
-            "kind": 0.4,
-            "last": 0.739,
-            "mondo": 0.994,
-            "sizes": 0.994,
-            "ski_type": 0.43,
-            "sole": 0.521,
-            "walk": 0.061
-          },
-          "items": 165
-        },
-        "Gear West_Skis": {
-          "fields": {
-            "ability": 0.105,
-            "bindings": 0.218,
-            "brand": 1.0,
-            "gender": 0.85,
-            "image": 1.0,
-            "kind": 0.301,
-            "length": 0.977,
-            "lengths": 0.977,
-            "radius": 0.113,
-            "rocker": 0.271,
-            "ski_type": 0.474,
-            "versions": 0.008,
-            "waist": 0.602,
-            "width": 0.068
-          },
-          "items": 133
-        },
-        "SkatePro_Helmets": {
-          "fields": {
-            "age": 1.0,
-            "brand": 1.0,
-            "helmet_style": 1.0,
-            "image": 1.0,
-            "protects": 1.0,
-            "rotational": 0.31,
-            "versions": 0.034
-          },
-          "items": 29
-        },
-        "Ski Essentials_Bindings": {
-          "fields": {
-            "ability": 0.55,
-            "brake": 0.95,
-            "brand": 1.0,
-            "din": 0.95,
-            "gender": 1.0,
-            "image": 1.0,
-            "kind": 0.15,
-            "ski_type": 0.15,
-            "sole": 0.9
-          },
-          "items": 20
-        },
-        "Ski Essentials_Boots": {
-          "fields": {
-            "ability": 0.78,
-            "brand": 1.0,
-            "closure": 0.24,
-            "flex": 1.0,
-            "gender": 1.0,
-            "image": 1.0,
-            "kind": 0.96,
-            "last": 0.94,
-            "mondo": 1.0,
-            "sizes": 1.0,
-            "ski_type": 0.98,
-            "sole": 0.44,
-            "walk": 0.08
-          },
-          "items": 50
-        },
-        "Ski Essentials_Helmets": {
-          "fields": {
-            "age": 1.0,
-            "brand": 1.0,
-            "gender": 1.0,
-            "helmet_shell": 0.567,
-            "helmet_style": 1.0,
-            "image": 1.0,
-            "prot_size": 0.967,
-            "protects": 1.0,
-            "rotational": 0.867,
-            "versions": 0.067
-          },
-          "items": 30
-        },
-        "Ski Essentials_Skis": {
-          "fields": {
-            "ability": 0.836,
-            "bindings": 0.688,
-            "brand": 1.0,
-            "gender": 1.0,
-            "image": 1.0,
-            "kind": 0.898,
-            "length": 0.008,
-            "lengths": 0.008,
-            "rocker": 0.266,
-            "ski_type": 0.992,
-            "waist": 0.984
-          },
-          "items": 128
-        },
-        "Skipro_Bindings": {
-          "fields": {
-            "ability": 0.37,
-            "brake": 0.981,
-            "brand": 1.0,
-            "condition": 0.037,
-            "din": 0.981,
-            "gender": 0.296,
-            "image": 1.0,
-            "ski_type": 0.074,
-            "sole": 0.796,
-            "width": 0.093
-          },
-          "items": 54
-        },
-        "Skipro_Boots": {
-          "fields": {
-            "ability": 0.601,
-            "brand": 1.0,
-            "closure": 0.214,
-            "flex": 0.942,
-            "gender": 0.617,
-            "image": 1.0,
-            "last": 0.63,
-            "mondo": 0.996,
-            "sizes": 0.996,
-            "ski_type": 0.016,
-            "sole": 0.593,
-            "walk": 0.07,
-            "width": 0.012
-          },
-          "items": 243
-        },
-        "Skipro_Helmets": {
-          "fields": {
-            "age": 1.0,
-            "brand": 1.0,
-            "certification": 0.143,
-            "gender": 0.393,
-            "helmet_shell": 0.607,
-            "helmet_style": 1.0,
-            "image": 1.0,
-            "prot_size": 0.929,
-            "protects": 1.0,
-            "rotational": 0.357,
-            "width": 0.143
-          },
-          "items": 28
-        },
-        "Skipro_Skis": {
-          "fields": {
-            "ability": 0.344,
-            "bindings": 0.344,
-            "brand": 1.0,
-            "gender": 0.656,
-            "image": 1.0,
-            "length": 1.0,
-            "lengths": 1.0,
-            "radius": 0.161,
-            "rocker": 0.538,
-            "ski_type": 0.161,
-            "versions": 0.005,
-            "waist": 0.806,
-            "width": 0.048
-          },
-          "items": 186
-        },
-        "Smith_Helmets": {
-          "fields": {
-            "age": 1.0,
-            "brand": 1.0,
-            "certification": 1.0,
-            "gender": 0.1,
-            "helmet_shell": 1.0,
-            "helmet_style": 1.0,
-            "image": 1.0,
-            "prot_size": 0.9,
-            "protects": 1.0,
-            "rotational": 0.9
-          },
-          "items": 10
-        },
-        "Smith_Protection": {
-          "fields": {
-            "age": 1.0,
-            "brand": 1.0,
-            "gender": 0.053,
-            "image": 1.0,
-            "protection_sizes": 0.263,
-            "protects": 1.0
-          },
-          "items": 19
-        },
-        "The House_Boots": {
-          "fields": {
-            "brand": 1.0,
-            "closure": 0.308,
-            "flex": 0.872,
-            "gender": 0.885,
-            "image": 1.0,
-            "last": 0.244,
-            "sole": 0.346,
-            "versions": 0.026
-          },
-          "items": 78
-        },
-        "The House_Helmets": {
-          "fields": {
-            "age": 1.0,
-            "brand": 1.0,
-            "gender": 0.286,
-            "helmet_style": 1.0,
-            "image": 0.929,
-            "protects": 1.0,
-            "rotational": 0.429,
-            "versions": 0.071
-          },
-          "items": 14
-        },
-        "The House_Packs": {
-          "fields": {
-            "brand": 1.0,
-            "image": 1.0
-          },
-          "items": 12
-        },
-        "The House_Poles": {
-          "fields": {
-            "brand": 1.0,
-            "gender": 0.4,
-            "image": 1.0
-          },
-          "items": 15
-        },
-        "The House_Protection": {
-          "fields": {
-            "age": 1.0,
-            "brand": 1.0,
-            "goggle_size": 0.467,
-            "image": 0.8,
-            "protects": 1.0,
-            "versions": 0.2
-          },
-          "items": 15
-        },
-        "The House_Skis": {
-          "fields": {
-            "bindings": 0.667,
-            "brand": 1.0,
-            "gender": 0.515,
-            "image": 1.0,
-            "waist": 0.591
-          },
-          "items": 66
-        },
-        "The Pro Ski and Ride_Boots": {
-          "fields": {
-            "ability": 0.235,
-            "brand": 1.0,
-            "closure": 0.088,
-            "flex": 0.941,
-            "gender": 0.059,
-            "image": 1.0,
-            "last": 0.588,
-            "mondo": 1.0,
-            "sizes": 1.0,
-            "sole": 0.647
-          },
-          "items": 34
-        },
-        "The Pro Ski and Ride_Helmets": {
-          "fields": {
-            "age": 1.0,
-            "brand": 1.0,
-            "gender": 0.182,
-            "helmet_shell": 0.364,
-            "helmet_style": 1.0,
-            "image": 1.0,
-            "prot_size": 0.909,
-            "protects": 1.0,
-            "rotational": 0.636
-          },
-          "items": 11
-        },
-        "The Pro Ski and Ride_Protection": {
-          "fields": {
-            "age": 1.0,
-            "brand": 1.0,
-            "gender": 0.067,
-            "image": 1.0,
-            "lens_shape": 0.2,
-            "protection_sizes": 0.067,
-            "protects": 1.0,
-            "width": 0.133
-          },
-          "items": 15
-        },
-        "The Pro Ski and Ride_Skis": {
-          "fields": {
-            "ability": 0.036,
-            "bindings": 0.393,
-            "brand": 1.0,
-            "condition": 0.357,
-            "gender": 0.036,
-            "image": 1.0,
-            "length": 1.0,
-            "lengths": 1.0,
-            "radius": 0.143,
-            "rocker": 0.071,
-            "ski_type": 0.25,
-            "waist": 0.643,
-            "width": 0.036
-          },
-          "items": 28
-        },
-        "Utah Ski_Boots": {
-          "fields": {
-            "ability": 1.0,
-            "brand": 1.0,
-            "closure": 0.222,
-            "flex": 0.926,
-            "gender": 1.0,
-            "image": 1.0,
-            "kind": 0.222,
-            "last": 0.852,
-            "mondo": 0.963,
-            "sizes": 0.963,
-            "ski_type": 0.407,
-            "sole": 0.963,
-            "walk": 0.111
-          },
-          "items": 27
-        },
-        "Utah Ski_Helmets": {
-          "fields": {
-            "ability": 0.04,
-            "age": 1.0,
-            "brand": 1.0,
-            "certification": 0.36,
-            "gender": 1.0,
-            "helmet_shell": 0.84,
-            "helmet_style": 1.0,
-            "image": 1.0,
-            "prot_size": 0.96,
-            "protects": 1.0,
-            "rotational": 0.72,
-            "versions": 0.04
-          },
-          "items": 25
-        },
-        "Utah Ski_Poles": {
-          "fields": {
-            "ability": 0.04,
-            "brand": 1.0,
-            "gender": 0.96,
-            "image": 1.0,
-            "kind": 0.88
-          },
-          "items": 25
-        },
-        "Utah Ski_Protection": {
-          "fields": {
-            "age": 1.0,
-            "brand": 1.0,
-            "gender": 0.947,
-            "goggle_fit": 0.079,
-            "goggle_lens": 0.105,
-            "goggle_size": 0.421,
-            "image": 1.0,
-            "lens_shape": 0.737,
-            "protection_sizes": 0.079,
-            "protects": 1.0,
-            "versions": 0.026
-          },
-          "items": 38
-        },
-        "Utah Ski_Skis": {
-          "fields": {
-            "ability": 0.957,
-            "bindings": 0.979,
-            "brand": 1.0,
-            "condition": 0.234,
-            "gender": 1.0,
-            "image": 1.0,
-            "kind": 0.979,
-            "length": 0.872,
-            "lengths": 0.872,
-            "radius": 0.106,
-            "rocker": 0.979,
-            "ski_type": 1.0,
-            "waist": 0.957
-          },
-          "items": 47
-        },
-        "Willis Ski and Board_Bindings": {
-          "fields": {
-            "ability": 0.115,
-            "brake": 1.0,
-            "brand": 1.0,
-            "condition": 0.077,
-            "din": 0.962,
-            "gender": 0.077,
-            "image": 0.923,
-            "kind": 0.077,
-            "ski_type": 0.077,
-            "sole": 0.962,
-            "width": 0.192
-          },
-          "items": 26
-        },
-        "Willis Ski and Board_Boots": {
-          "fields": {
-            "ability": 0.2,
-            "brand": 1.0,
-            "closure": 0.095,
-            "flex": 0.874,
-            "gender": 1.0,
-            "image": 0.989,
-            "last": 0.789,
-            "ski_type": 0.021,
-            "sole": 0.716,
-            "versions": 0.011,
-            "width": 0.011
-          },
-          "items": 95
-        },
-        "Willis Ski and Board_Helmets": {
-          "fields": {
-            "age": 1.0,
-            "brand": 1.0,
-            "certification": 0.273,
-            "gender": 0.545,
-            "helmet_shell": 0.818,
-            "helmet_style": 1.0,
-            "image": 1.0,
-            "prot_size": 1.0,
-            "protects": 1.0,
-            "rotational": 0.818
-          },
-          "items": 22
-        },
-        "Willis Ski and Board_Protection": {
-          "fields": {
-            "age": 1.0,
-            "brand": 1.0,
-            "gender": 0.2,
-            "goggle_fit": 0.2,
-            "goggle_lens": 0.467,
-            "goggle_size": 0.4,
-            "image": 1.0,
-            "lens_shape": 0.533,
-            "protection_sizes": 0.067,
-            "protects": 1.0
-          },
-          "items": 15
-        },
-        "Willis Ski and Board_Skis": {
-          "fields": {
-            "ability": 0.122,
-            "bindings": 0.429,
-            "brand": 1.0,
-            "gender": 1.0,
-            "image": 1.0,
-            "kind": 0.041,
-            "radius": 0.49,
-            "rocker": 0.592,
-            "ski_type": 0.143,
-            "waist": 0.612,
-            "width": 0.245
-          },
-          "items": 49
-        },
-        "evo_Bindings": {
-          "fields": {
-            "brake": 1.0,
-            "brand": 1.0,
-            "din": 1.0,
-            "image": 1.0,
-            "kind": 0.136,
-            "ski_type": 0.136,
-            "sole": 0.682
-          },
-          "items": 22
-        },
-        "evo_Boots": {
-          "fields": {
-            "ability": 0.083,
-            "brand": 1.0,
-            "closure": 0.278,
-            "flex": 0.861,
-            "gender": 0.597,
-            "image": 1.0,
-            "kind": 0.231,
-            "last": 0.403,
-            "mondo": 1.0,
-            "sizes": 1.0,
-            "ski_type": 0.231,
-            "sole": 0.394,
-            "versions": 0.005,
-            "walk": 0.259,
-            "width": 0.005
-          },
-          "items": 216
-        },
-        "evo_Helmets": {
-          "fields": {
-            "age": 1.0,
-            "brand": 0.986,
-            "certification": 0.036,
-            "gender": 0.229,
-            "helmet_shell": 0.379,
-            "helmet_style": 1.0,
-            "image": 1.0,
-            "prot_size": 0.986,
-            "protects": 1.0,
-            "rotational": 0.736,
-            "versions": 0.043,
-            "width": 0.036
-          },
-          "items": 140
-        },
-        "evo_Packs": {
-          "fields": {
-            "brand": 0.982,
-            "gender": 0.143,
-            "image": 1.0,
-            "versions": 0.009,
-            "width": 0.062
-          },
-          "items": 112
-        },
-        "evo_Poles": {
-          "fields": {
-            "brand": 0.808,
-            "gender": 0.077,
-            "image": 1.0,
-            "versions": 0.038
-          },
-          "items": 26
-        },
-        "evo_Protection": {
-          "fields": {
-            "age": 1.0,
-            "brand": 0.988,
-            "certification": 0.03,
-            "gender": 0.133,
-            "goggle_fit": 0.309,
-            "goggle_lens": 0.133,
-            "goggle_size": 0.345,
-            "image": 1.0,
-            "lens_shape": 0.352,
-            "prot_size": 0.085,
-            "protection_sizes": 0.158,
-            "protection_type": 0.03,
-            "protects": 1.0,
-            "versions": 0.012,
-            "width": 0.061
-          },
-          "items": 165
-        },
-        "evo_Skis": {
-          "fields": {
-            "bindings": 0.023,
-            "brand": 1.0,
-            "gender": 0.269,
-            "image": 1.0,
-            "length": 1.0,
-            "lengths": 1.0,
-            "rocker": 0.094,
-            "ski_type": 0.047,
-            "waist": 0.789
-          },
-          "items": 171
-        }
-      }
-    },
     "2026-11-23": {
       "fill": {
         "Aspen Ski and Board_Boots": {
@@ -16543,6 +15854,775 @@
             "waist": 0.783
           },
           "items": 138
+        }
+      }
+    },
+    "2026-12-14": {
+      "fill": {
+        "Aspen Ski and Board_Boots": {
+          "fields": {
+            "ability": 0.091,
+            "brand": 1.0,
+            "closure": 0.157,
+            "flex": 0.777,
+            "gender": 0.983,
+            "image": 1.0,
+            "kind": 0.107,
+            "last": 0.43,
+            "mondo": 0.777,
+            "sizes": 0.777,
+            "ski_type": 0.107,
+            "sole": 0.413,
+            "walk": 0.132,
+            "width": 0.041
+          },
+          "items": 121
+        },
+        "Aspen Ski and Board_Helmets": {
+          "fields": {
+            "age": 1.0,
+            "brand": 1.0,
+            "gender": 0.778,
+            "helmet_shell": 0.5,
+            "helmet_style": 1.0,
+            "image": 1.0,
+            "prot_size": 0.889,
+            "protects": 1.0,
+            "rotational": 0.167
+          },
+          "items": 18
+        },
+        "Aspen Ski and Board_Poles": {
+          "fields": {
+            "brand": 1.0,
+            "gender": 0.826,
+            "image": 1.0,
+            "link": 0.043,
+            "pole_length": 0.739
+          },
+          "items": 23
+        },
+        "Aspen Ski and Board_Protection": {
+          "fields": {
+            "age": 1.0,
+            "brand": 1.0,
+            "gender": 0.885,
+            "goggle_fit": 0.115,
+            "goggle_lens": 0.115,
+            "goggle_size": 0.308,
+            "image": 0.962,
+            "lens_shape": 0.115,
+            "protects": 1.0
+          },
+          "items": 26
+        },
+        "Aspen Ski and Board_Skis": {
+          "fields": {
+            "ability": 0.028,
+            "bindings": 0.667,
+            "brand": 1.0,
+            "gender": 0.944,
+            "image": 1.0,
+            "kind": 0.486,
+            "length": 0.931,
+            "lengths": 0.931,
+            "radius": 0.014,
+            "rocker": 0.153,
+            "ski_type": 0.778,
+            "waist": 0.444,
+            "width": 0.167
+          },
+          "items": 72
+        },
+        "Christy Sports_Boots": {
+          "fields": {
+            "brand": 1.0,
+            "closure": 0.289,
+            "flex": 0.95,
+            "gender": 0.736,
+            "image": 0.992,
+            "last": 0.43,
+            "sole": 0.207,
+            "versions": 0.058,
+            "walk": 0.008
+          },
+          "items": 121
+        },
+        "Christy Sports_Skis": {
+          "fields": {
+            "brand": 1.0,
+            "gender": 0.524,
+            "image": 1.0,
+            "waist": 0.825
+          },
+          "items": 63
+        },
+        "Gear West_Bindings": {
+          "fields": {
+            "ability": 0.012,
+            "brake": 0.122,
+            "brand": 1.0,
+            "din": 0.622,
+            "gender": 0.341,
+            "image": 1.0,
+            "kind": 0.305,
+            "link": 0.024,
+            "ski_type": 0.305,
+            "sole": 0.28,
+            "width": 0.049
+          },
+          "items": 82
+        },
+        "Gear West_Boots": {
+          "fields": {
+            "ability": 0.133,
+            "brand": 1.0,
+            "closure": 0.246,
+            "flex": 0.649,
+            "gender": 0.79,
+            "image": 1.0,
+            "kind": 0.367,
+            "last": 0.532,
+            "link": 0.032,
+            "mondo": 0.714,
+            "sizes": 0.714,
+            "ski_type": 0.423,
+            "sole": 0.379,
+            "versions": 0.004,
+            "walk": 0.065,
+            "width": 0.004
+          },
+          "items": 248
+        },
+        "Gear West_Poles": {
+          "fields": {
+            "brand": 1.0,
+            "gender": 0.188,
+            "image": 1.0,
+            "kind": 0.438,
+            "link": 0.188,
+            "pole_length": 0.938,
+            "width": 0.062
+          },
+          "items": 16
+        },
+        "Gear West_Protection": {
+          "fields": {
+            "age": 1.0,
+            "brand": 1.0,
+            "gender": 0.188,
+            "goggle_fit": 0.188,
+            "goggle_lens": 0.312,
+            "goggle_size": 0.188,
+            "image": 1.0,
+            "lens_shape": 0.625,
+            "link": 0.062,
+            "protection_sizes": 0.125,
+            "protection_type": 0.312,
+            "protects": 1.0
+          },
+          "items": 16
+        },
+        "Gear West_Skis": {
+          "fields": {
+            "ability": 0.153,
+            "bindings": 0.207,
+            "brand": 0.953,
+            "gender": 0.787,
+            "image": 0.953,
+            "kind": 0.28,
+            "length": 0.887,
+            "lengths": 0.887,
+            "link": 0.013,
+            "radius": 0.127,
+            "rocker": 0.26,
+            "ski_type": 0.447,
+            "versions": 0.007,
+            "waist": 0.567,
+            "width": 0.053
+          },
+          "items": 150
+        },
+        "Peter Glenn_Bindings": {
+          "fields": {
+            "brand": 1.0,
+            "din": 1.0,
+            "gender": 0.746,
+            "image": 1.0,
+            "sole": 0.857,
+            "versions": 0.063
+          },
+          "items": 63
+        },
+        "Peter Glenn_Boots": {
+          "fields": {
+            "brand": 1.0,
+            "closure": 0.396,
+            "flex": 0.887,
+            "gender": 1.0,
+            "image": 1.0,
+            "last": 0.289,
+            "sole": 0.403,
+            "walk": 0.025
+          },
+          "items": 159
+        },
+        "Peter Glenn_Helmets": {
+          "fields": {
+            "age": 1.0,
+            "brand": 1.0,
+            "gender": 1.0,
+            "helmet_style": 1.0,
+            "image": 1.0,
+            "protects": 1.0,
+            "rotational": 0.84
+          },
+          "items": 25
+        },
+        "Peter Glenn_Protection": {
+          "fields": {
+            "age": 1.0,
+            "brand": 1.0,
+            "gender": 1.0,
+            "goggle_fit": 0.25,
+            "goggle_lens": 0.083,
+            "goggle_size": 0.5,
+            "image": 1.0,
+            "protects": 1.0
+          },
+          "items": 12
+        },
+        "Peter Glenn_Skis": {
+          "fields": {
+            "bindings": 0.551,
+            "brand": 1.0,
+            "gender": 1.0,
+            "image": 1.0,
+            "waist": 0.662
+          },
+          "items": 136
+        },
+        "Ski Essentials_Bindings": {
+          "fields": {
+            "ability": 0.556,
+            "brake": 0.944,
+            "brand": 1.0,
+            "din": 0.944,
+            "gender": 1.0,
+            "image": 1.0,
+            "kind": 0.111,
+            "link": 0.056,
+            "ski_type": 0.111,
+            "sole": 0.889
+          },
+          "items": 18
+        },
+        "Ski Essentials_Boots": {
+          "fields": {
+            "ability": 0.776,
+            "brand": 1.0,
+            "closure": 0.245,
+            "flex": 0.98,
+            "gender": 1.0,
+            "image": 1.0,
+            "kind": 0.959,
+            "last": 0.918,
+            "mondo": 0.98,
+            "sizes": 0.98,
+            "ski_type": 0.959,
+            "sole": 0.49,
+            "walk": 0.082
+          },
+          "items": 49
+        },
+        "Ski Essentials_Helmets": {
+          "fields": {
+            "age": 1.0,
+            "brand": 1.0,
+            "gender": 1.0,
+            "helmet_shell": 0.5,
+            "helmet_style": 1.0,
+            "image": 1.0,
+            "link": 0.25,
+            "prot_size": 0.95,
+            "protects": 1.0,
+            "rotational": 0.9,
+            "versions": 0.1
+          },
+          "items": 20
+        },
+        "Ski Essentials_Skis": {
+          "fields": {
+            "ability": 0.864,
+            "bindings": 0.64,
+            "brand": 1.0,
+            "gender": 1.0,
+            "image": 1.0,
+            "kind": 0.912,
+            "length": 0.24,
+            "lengths": 0.24,
+            "link": 0.008,
+            "radius": 0.008,
+            "rocker": 0.248,
+            "ski_type": 1.0,
+            "versions": 0.008,
+            "waist": 0.992
+          },
+          "items": 125
+        },
+        "Skipro_Bindings": {
+          "fields": {
+            "ability": 0.353,
+            "brake": 0.98,
+            "brand": 1.0,
+            "condition": 0.039,
+            "din": 0.98,
+            "gender": 0.314,
+            "image": 1.0,
+            "link": 0.039,
+            "ski_type": 0.078,
+            "sole": 0.804,
+            "width": 0.078
+          },
+          "items": 51
+        },
+        "Skipro_Boots": {
+          "fields": {
+            "ability": 0.593,
+            "brand": 1.0,
+            "closure": 0.218,
+            "flex": 0.926,
+            "gender": 0.617,
+            "image": 1.0,
+            "last": 0.613,
+            "link": 0.008,
+            "mondo": 0.996,
+            "sizes": 0.996,
+            "ski_type": 0.021,
+            "sole": 0.621,
+            "walk": 0.091,
+            "width": 0.029
+          },
+          "items": 243
+        },
+        "Skipro_Helmets": {
+          "fields": {
+            "age": 1.0,
+            "brand": 1.0,
+            "certification": 0.148,
+            "gender": 0.37,
+            "helmet_shell": 0.593,
+            "helmet_style": 1.0,
+            "image": 1.0,
+            "prot_size": 0.926,
+            "protects": 1.0,
+            "rotational": 0.37,
+            "width": 0.148
+          },
+          "items": 27
+        },
+        "Skipro_Skis": {
+          "fields": {
+            "ability": 0.331,
+            "bindings": 0.349,
+            "brand": 1.0,
+            "gender": 0.675,
+            "image": 1.0,
+            "length": 1.0,
+            "lengths": 1.0,
+            "radius": 0.175,
+            "rocker": 0.554,
+            "ski_type": 0.157,
+            "versions": 0.006,
+            "waist": 0.807,
+            "width": 0.054
+          },
+          "items": 166
+        },
+        "Smith_Protection": {
+          "fields": {
+            "age": 1.0,
+            "brand": 1.0,
+            "image": 1.0,
+            "link": 0.3,
+            "protection_sizes": 0.4,
+            "protects": 1.0
+          },
+          "items": 10
+        },
+        "The House_Bindings": {
+          "fields": {
+            "brand": 1.0,
+            "din": 1.0,
+            "gender": 0.3,
+            "image": 1.0,
+            "sole": 0.7
+          },
+          "items": 10
+        },
+        "The House_Boots": {
+          "fields": {
+            "brand": 1.0,
+            "closure": 0.319,
+            "flex": 0.875,
+            "gender": 0.889,
+            "image": 1.0,
+            "last": 0.236,
+            "sole": 0.347,
+            "versions": 0.028
+          },
+          "items": 72
+        },
+        "The House_Packs": {
+          "fields": {
+            "brand": 1.0,
+            "image": 1.0
+          },
+          "items": 13
+        },
+        "The House_Protection": {
+          "fields": {
+            "age": 1.0,
+            "brand": 1.0,
+            "gender": 0.083,
+            "goggle_fit": 0.083,
+            "goggle_size": 0.417,
+            "image": 0.75,
+            "protects": 1.0,
+            "versions": 0.25
+          },
+          "items": 12
+        },
+        "The House_Skis": {
+          "fields": {
+            "bindings": 0.635,
+            "brand": 1.0,
+            "gender": 0.524,
+            "image": 1.0,
+            "waist": 0.619
+          },
+          "items": 63
+        },
+        "The Pro Ski and Ride_Boots": {
+          "fields": {
+            "ability": 0.231,
+            "brand": 1.0,
+            "closure": 0.077,
+            "flex": 0.962,
+            "gender": 0.038,
+            "image": 1.0,
+            "last": 0.577,
+            "mondo": 1.0,
+            "sizes": 1.0,
+            "sole": 0.692
+          },
+          "items": 26
+        },
+        "The Pro Ski and Ride_Helmets": {
+          "fields": {
+            "age": 1.0,
+            "brand": 1.0,
+            "gender": 0.182,
+            "helmet_shell": 0.364,
+            "helmet_style": 1.0,
+            "image": 1.0,
+            "prot_size": 0.909,
+            "protects": 1.0,
+            "rotational": 0.636
+          },
+          "items": 11
+        },
+        "The Pro Ski and Ride_Protection": {
+          "fields": {
+            "age": 1.0,
+            "brand": 1.0,
+            "gender": 0.077,
+            "image": 1.0,
+            "lens_shape": 0.231,
+            "protection_sizes": 0.077,
+            "protects": 1.0,
+            "width": 0.077
+          },
+          "items": 13
+        },
+        "The Pro Ski and Ride_Skis": {
+          "fields": {
+            "bindings": 0.412,
+            "brand": 1.0,
+            "condition": 0.353,
+            "gender": 0.059,
+            "image": 1.0,
+            "length": 1.0,
+            "lengths": 1.0,
+            "radius": 0.118,
+            "rocker": 0.118,
+            "ski_type": 0.294,
+            "waist": 0.765,
+            "width": 0.059
+          },
+          "items": 17
+        },
+        "Utah Ski_Boots": {
+          "fields": {
+            "ability": 0.963,
+            "brand": 1.0,
+            "closure": 0.222,
+            "flex": 0.926,
+            "gender": 1.0,
+            "image": 1.0,
+            "kind": 0.222,
+            "last": 0.815,
+            "link": 0.037,
+            "mondo": 0.963,
+            "sizes": 0.963,
+            "ski_type": 0.407,
+            "sole": 0.963,
+            "walk": 0.148
+          },
+          "items": 27
+        },
+        "Utah Ski_Helmets": {
+          "fields": {
+            "ability": 0.042,
+            "age": 1.0,
+            "brand": 1.0,
+            "certification": 0.292,
+            "gender": 1.0,
+            "helmet_shell": 0.792,
+            "helmet_style": 1.0,
+            "image": 1.0,
+            "prot_size": 1.0,
+            "protects": 1.0,
+            "rotational": 0.667,
+            "versions": 0.042
+          },
+          "items": 24
+        },
+        "Utah Ski_Poles": {
+          "fields": {
+            "ability": 0.048,
+            "brand": 1.0,
+            "gender": 0.952,
+            "image": 1.0,
+            "kind": 0.857,
+            "pole_length": 0.905
+          },
+          "items": 21
+        },
+        "Utah Ski_Protection": {
+          "fields": {
+            "age": 1.0,
+            "brand": 1.0,
+            "gender": 0.946,
+            "goggle_fit": 0.081,
+            "goggle_lens": 0.216,
+            "goggle_size": 0.297,
+            "image": 1.0,
+            "lens_shape": 0.73,
+            "link": 0.027,
+            "protection_sizes": 0.081,
+            "protects": 1.0,
+            "versions": 0.027,
+            "width": 0.027
+          },
+          "items": 37
+        },
+        "Utah Ski_Skis": {
+          "fields": {
+            "ability": 0.935,
+            "bindings": 0.968,
+            "brand": 1.0,
+            "gender": 1.0,
+            "image": 1.0,
+            "kind": 1.0,
+            "length": 0.839,
+            "lengths": 0.839,
+            "link": 0.032,
+            "radius": 0.129,
+            "rocker": 0.968,
+            "ski_type": 1.0,
+            "waist": 0.935
+          },
+          "items": 31
+        },
+        "Willis Ski and Board_Bindings": {
+          "fields": {
+            "ability": 0.13,
+            "brake": 1.0,
+            "brand": 1.0,
+            "condition": 0.087,
+            "din": 0.957,
+            "gender": 0.087,
+            "image": 0.957,
+            "kind": 0.13,
+            "ski_type": 0.13,
+            "sole": 0.957,
+            "width": 0.217
+          },
+          "items": 23
+        },
+        "Willis Ski and Board_Boots": {
+          "fields": {
+            "ability": 0.198,
+            "brand": 1.0,
+            "closure": 0.074,
+            "flex": 0.852,
+            "gender": 1.0,
+            "image": 0.988,
+            "last": 0.815,
+            "mondo": 1.0,
+            "sizes": 1.0,
+            "ski_type": 0.025,
+            "sole": 0.728,
+            "versions": 0.012,
+            "width": 0.012
+          },
+          "items": 81
+        },
+        "Willis Ski and Board_Helmets": {
+          "fields": {
+            "age": 1.0,
+            "brand": 1.0,
+            "certification": 0.238,
+            "gender": 0.571,
+            "helmet_shell": 0.857,
+            "helmet_style": 1.0,
+            "image": 1.0,
+            "prot_size": 1.0,
+            "protects": 1.0,
+            "rotational": 0.81
+          },
+          "items": 21
+        },
+        "Willis Ski and Board_Protection": {
+          "fields": {
+            "age": 1.0,
+            "brand": 1.0,
+            "gender": 0.2,
+            "goggle_fit": 0.2,
+            "goggle_lens": 0.467,
+            "goggle_size": 0.4,
+            "image": 1.0,
+            "lens_shape": 0.533,
+            "protection_sizes": 0.067,
+            "protects": 1.0
+          },
+          "items": 15
+        },
+        "Willis Ski and Board_Skis": {
+          "fields": {
+            "ability": 0.081,
+            "bindings": 0.432,
+            "brand": 1.0,
+            "gender": 1.0,
+            "image": 1.0,
+            "kind": 0.027,
+            "length": 1.0,
+            "lengths": 1.0,
+            "radius": 0.432,
+            "rocker": 0.541,
+            "ski_type": 0.135,
+            "waist": 0.568,
+            "width": 0.297
+          },
+          "items": 37
+        },
+        "evo_Bindings": {
+          "fields": {
+            "brake": 1.0,
+            "brand": 1.0,
+            "din": 1.0,
+            "gender": 0.095,
+            "image": 1.0,
+            "link": 0.429,
+            "sole": 0.81
+          },
+          "items": 21
+        },
+        "evo_Boots": {
+          "fields": {
+            "ability": 0.071,
+            "brand": 1.0,
+            "closure": 0.264,
+            "flex": 0.868,
+            "gender": 0.635,
+            "image": 1.0,
+            "kind": 0.218,
+            "last": 0.406,
+            "link": 0.061,
+            "mondo": 1.0,
+            "sizes": 1.0,
+            "ski_type": 0.218,
+            "sole": 0.391,
+            "versions": 0.015,
+            "walk": 0.239,
+            "width": 0.005
+          },
+          "items": 197
+        },
+        "evo_Helmets": {
+          "fields": {
+            "age": 1.0,
+            "brand": 1.0,
+            "certification": 0.037,
+            "gender": 0.229,
+            "helmet_shell": 0.394,
+            "helmet_style": 1.0,
+            "image": 1.0,
+            "link": 0.385,
+            "prot_size": 0.982,
+            "protects": 1.0,
+            "rotational": 0.725,
+            "versions": 0.028,
+            "width": 0.046
+          },
+          "items": 109
+        },
+        "evo_Packs": {
+          "fields": {
+            "brand": 0.98,
+            "gender": 0.235,
+            "image": 1.0,
+            "link": 0.333,
+            "pack_features": 0.392,
+            "width": 0.098
+          },
+          "items": 51
+        },
+        "evo_Protection": {
+          "fields": {
+            "age": 1.0,
+            "brand": 0.989,
+            "gender": 0.111,
+            "goggle_fit": 0.267,
+            "goggle_lens": 0.144,
+            "goggle_size": 0.389,
+            "image": 1.0,
+            "lens_shape": 0.333,
+            "link": 0.4,
+            "prot_size": 0.022,
+            "protection_sizes": 0.144,
+            "protects": 1.0,
+            "versions": 0.022,
+            "width": 0.011
+          },
+          "items": 90
+        },
+        "evo_Skis": {
+          "fields": {
+            "ability": 0.007,
+            "bindings": 0.029,
+            "brand": 1.0,
+            "gender": 0.285,
+            "image": 1.0,
+            "length": 1.0,
+            "lengths": 1.0,
+            "link": 0.036,
+            "rocker": 0.102,
+            "ski_type": 0.066,
+            "waist": 0.788
+          },
+          "items": 137
         }
       }
     }
