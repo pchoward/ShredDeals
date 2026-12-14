@@ -140,12 +140,13 @@ def load_report_inputs(path=INPUTS_PATH, data_path=DATA_PATH, history_path=HISTO
 
 
 def rebuild(path=INPUTS_PATH, data_path=DATA_PATH, history_path=HISTORY_PATH, page_path=PAGE_PATH, sport=None,
-            external_data=None):
+            external_data=None, sections_root=None):
     """Rebuild the page. Returns True when the file changed. Raises RebuildError.
 
     ``external_data`` is passed to ``page.write_page``: True splits the
     page's data into catalog.json, technical.json and sections.json beside
-    it (the deploy's build, build_site.py)."""
+    it (the deploy's build, build_site.py). ``sections_root`` is where its
+    sections' data (Apparel) is read: the repository by default."""
     from page import write_page
     from report import build_report_html
 
@@ -156,7 +157,7 @@ def rebuild(path=INPUTS_PATH, data_path=DATA_PATH, history_path=HISTORY_PATH, pa
         # Its sections' listings (Apparel), from their own last scrape.
         from sports import apparel_merge
         inputs["data"], inputs["changes"], inputs["price_history"], inputs["failed_keys"] = apparel_merge.merged(
-            sport, inputs["data"], inputs["changes"], inputs["price_history"], inputs["failed_keys"])
+            sport, inputs["data"], inputs["changes"], inputs["price_history"], inputs["failed_keys"], root=sections_root)
     return write_page(build_report_html(**inputs, pool_packs=True), page_path, external_data=external_data)
 
 

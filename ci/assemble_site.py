@@ -12,7 +12,8 @@ the committed pages are copied as they are; step 2 builds them from data.
 Refuses (exit 1, nothing deployed) when the homepage or a listed sport's
 page is missing, a file is a symlink, or a page names a data file
 (``data-src``: catalog.json, technical.json, sections.json) that is missing,
-unreadable or not the page's data (docs/catalog-deploy-review.md finding 2).
+unreadable, malformed or from another build (docs/catalog-deploy-review.md
+finding 2).
 """
 
 import json
@@ -38,31 +39,77 @@ class Refused(Exception):
 _DATA_SRC = re.compile(r'<script type="application/json" id="([A-Za-z]+)" data-src="([^"?#]+)(?:\?v=([^"]*))?"')
 
 
+def _catalog_problem(data):
+    items, order = data.get("items"), data.get("order")
+    if not (isinstance(items, dict) and isinstance(order, list)):
+        return "has no items and order"
+    missing = sum(1 for key in order if key not in items)
+    if missing:
+        return f"orders {missing} listings it doesn't hold"
+    broken = sum(1 for item in items.values() if not (isinstance(item, dict) and item.get("name") and item.get("url")))
+    if broken:
+        return f"has {broken} listings without a name or link"
+    return None
+
+
+def _technical_problem(data):
+    fields, items = data.get("fields"), data.get("items")
+    if not (isinstance(fields, list) and isinstance(items, dict)):
+        return "has no fields and items"
+    if not all(isinstance(field, dict) and field.get("key") for field in fields):
+        return "has a filter with no key"
+    if not all(isinstance(item, dict) and isinstance(item.get("offers"), list) for item in items.values()):
+        return "has a listing with no offers"
+    return None
+
+
 def check_page_data(page, published):
     """Refuse when ``page`` (a published HTML file) names a data file that the
-    browser could not load: missing from the site, unparseable, or not the
-    shape page.js expects. Inline pages name none and always pass."""
+    browser could not load or that doesn't belong to it: missing from the
+    site, unparseable, not the shape page.js expects, from another build
+    (its ``generated`` or ``?v=`` differs from the page's), or filters for
+    listings the catalog doesn't hold. Inline pages name none and always
+    pass. Lazy sections (sections.json) are checked too."""
     from urllib.parse import unquote
 
     html = page.read_text(encoding="utf-8")
+    shown = page.relative_to(published).as_posix()
+    loaded = {}
+    versions = set()
     for block, name, version in _DATA_SRC.findall(html):
         path = page.parent / name
         relative = path.relative_to(published).as_posix()
         if "/" in name or not path.is_file():
-            raise Refused(f"{page.relative_to(published).as_posix()} needs {relative}, which is missing")
+            raise Refused(f"{shown} needs {relative}, which is missing")
         try:
             data = json.loads(path.read_text(encoding="utf-8"))
         except ValueError:
             raise Refused(f"{relative} is not valid JSON") from None
         if not isinstance(data, dict):
             raise Refused(f"{relative} is not a JSON object")
-        if block == "catalogJson" and not (isinstance(data.get("items"), dict) and isinstance(data.get("order"), list)):
-            raise Refused(f"{relative} has no items and order")
-        if block in ("atlData", "goneData") and not isinstance(data.get("atl" if block == "atlData" else "gone"), list):
-            raise Refused(f"{relative} has no {block} rows")
+        problem = None
+        if block == "catalogJson":
+            problem = _catalog_problem(data)
+        elif block == "technicalCatalog":
+            problem = _technical_problem(data)
+        elif block in ("atlData", "goneData") and not isinstance(data.get("atl" if block == "atlData" else "gone"), list):
+            problem = f"has no {block} rows"
+        if problem:
+            raise Refused(f"{relative} {problem}")
+        if version:
+            versions.add(unquote(version))
         generated = data.get("generated")
-        if version and generated and unquote(version) != str(generated) and block == "catalogJson":
-            raise Refused(f"{relative} is from {generated}, but the page asks for {unquote(version)}")
+        if version and generated and unquote(version) != str(generated):
+            raise Refused(f"{relative} is from {generated}, but {shown} asks for {unquote(version)}")
+        loaded[block] = (relative, data)
+    if len(versions) > 1:
+        raise Refused(f"{shown} names data from different builds: {', '.join(sorted(versions))}")
+    if "catalogJson" in loaded and "technicalCatalog" in loaded:
+        urls = {item.get("url") for item in loaded["catalogJson"][1]["items"].values()}
+        relative, technical = loaded["technicalCatalog"]
+        strays = sum(1 for url in technical["items"] if url not in urls)
+        if strays:
+            raise Refused(f"{relative} has filters for {strays} listings that {loaded['catalogJson'][0]} doesn't hold")
 
 
 def required(root=ROOT):

@@ -56,9 +56,11 @@ def _has_listings(folder):
     return any(items for items in data.values())
 
 
-def build_page(sport, work, root=ROOT, external_data=False):
+def build_page(sport, work, root=ROOT, external_data=False, sections_root=None):
     """Write ``sport``'s page and its data files under ``work``.
-    Returns its page path, or None when the sport has no listings."""
+    Returns its page path, or None when the sport has no listings.
+    ``sections_root`` holds its sections' data (Apparel); the PR preview
+    passes its own (ci/build_preview.py)."""
     import rebuild_page
     from page import write_page
     from report import build_report_html
@@ -72,7 +74,8 @@ def build_page(sport, work, root=ROOT, external_data=False):
                  history_path=str(folder / rebuild_page.HISTORY_PATH))
     with sport.session(folder):
         try:
-            rebuild_page.rebuild(**paths, page_path=str(target), sport=sport, external_data=external_data)
+            rebuild_page.rebuild(**paths, page_path=str(target), sport=sport, external_data=external_data,
+                                 sections_root=sections_root)
         except rebuild_page.RebuildError as exc:
             print(f"{sport.label}: saved report inputs unusable ({exc}); building from the catalog alone.",
                   file=sys.stderr)
@@ -83,7 +86,7 @@ def build_page(sport, work, root=ROOT, external_data=False):
                 history = {}
             inputs = {"data": data, "changes": {}, "price_history": history, "failed_keys": []}
             inputs["data"], inputs["changes"], inputs["price_history"], inputs["failed_keys"] = apparel_merge.merged(
-                sport, inputs["data"], inputs["changes"], inputs["price_history"], inputs["failed_keys"])
+                sport, inputs["data"], inputs["changes"], inputs["price_history"], inputs["failed_keys"], root=sections_root)
             if not sport.is_default:
                 inputs["sport"] = sport
             write_page(build_report_html(**inputs, pool_packs=True), str(target), external_data=external_data)
