@@ -8,7 +8,6 @@ import json
 import logging
 import math
 import re
-from bs4 import BeautifulSoup
 
 _NUMBER = r'(?:\d{1,2}[ -]+\d/\d{1,2}|\d{1,2}(?:\.\d{1,4})?)'
 _DURO = re.compile(r'\b(\d{2,3})\s*(HD|A|B|D)\b', re.I)
@@ -20,6 +19,9 @@ _SIZE = re.compile(r'^\s*('+_NUMBER+r')\s*(?:["″”]|inches|inch|in|mm)?\s*$',
 
 
 def text(value):
+    # Imported here: page builds read title specs through this module, and
+    # the browser checks build pages without the scraper's packages.
+    from bs4 import BeautifulSoup
     return BeautifulSoup(str(value or ''), 'html.parser').get_text(' ', strip=True)
 
 

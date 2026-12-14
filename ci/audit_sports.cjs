@@ -536,9 +536,18 @@ async function main(){
       await page.evaluate(()=>filterByPart('all'));
       assert.deepEqual(await order(fields),built);
       if(sport!=='ski'){
+       // MTB, BMX and Snowboard order their headings too (Wave C C-C4):
+       // the chosen heading's ranked fields lead, in rank order, and the
+       // rest keep their built order.
        await control(page, 'partSelect', fixture.part);
-       assert.equal(await page.locator(fields+'[data-rank]').count(),0);
-       assert.deepEqual(await order(fields),built);
+       const part=await page.evaluate(()=>state.part);
+       const ranked=await page.locator(fields).evaluateAll((nodes,part)=>nodes.map(node=>{
+        const entry=[...(node.dataset.rank||'').matchAll(/(?:^| )(.*?):(\d+)(?= |$)/g)].find(found=>found[1]===part);
+        return {key:node.dataset.technicalField,rank:entry?Number(entry[2]):Infinity};
+       }),part);
+       const wanted=built.map((key,index)=>({key,index,rank:ranked.find(item=>item.key===key).rank}))
+        .sort((a,b)=>(a.rank-b.rank)||(a.index-b.index)).map(item=>item.key);
+       assert.deepEqual(ranked.map(item=>item.key),wanted);
        return;
       }
       if(phone)await page.locator('#filtersOpen').click();

@@ -2,7 +2,6 @@
 import re
 from decimal import Decimal, InvalidOperation
 from product_specs import option_text,text
-from bs4 import BeautifulSoup
 
 FIELDS={
  'wheel_size':'Wheel size (in)', 'travel_mm':'Suspension travel (mm)',
@@ -172,9 +171,16 @@ def number(value):
     except (InvalidOperation,ValueError):return None
 
 
+def _soup(html):
+    # Imported here: page builds read title specs (title_specs) from this
+    # module, and the browser checks build pages without bs4.
+    from bs4 import BeautifulSoup
+    return BeautifulSoup(html,'html.parser')
+
+
 def table_rows(product):
     """(label, value) pairs from a description's two-cell table rows."""
-    soup=BeautifulSoup(str(product.get('body_html') or ''),'html.parser')
+    soup=_soup(str(product.get('body_html') or ''))
     rows=[]
     for row in soup.select('tr'):
         cells=row.find_all(['th','td'],recursive=False)
@@ -373,7 +379,7 @@ def extract(product,variant,part):
     axes=option_text(product,variant)
     # Feed descriptions often contain actual manufacturer spec tables. Read
     # labeled cells rather than treating arbitrary body numbers as dimensions.
-    soup=BeautifulSoup(str(product.get('body_html') or ''),'html.parser')
+    soup=_soup(str(product.get('body_html') or ''))
     for row in soup.select('tr'):
         cells=row.find_all(['th','td'],recursive=False)
         if len(cells)==2:axes.append((cells[0].get_text(' ',strip=True),cells[1].get_text(' ',strip=True)))
