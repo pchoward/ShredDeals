@@ -16,6 +16,10 @@ So one category or sport can't fill the list: at most PER_HEADING deals per
 menu heading and PER_SPORT per sport; the same product in another colour
 counts once. The file holds each sport's best PER_SPORT, ordered by rank;
 the page shows the first SHOWN of the sports a visitor picks.
+
+Promos (Wave D, D-C4): ``promos`` lists the current store-wide and
+high-impact offers from ``promos.json`` (``promo_feed``) for the Top deals
+promo strip (D-A2), in ``promos.json``'s own item format.
 """
 
 import hashlib
@@ -30,6 +34,11 @@ PER_SPORT = 60
 SHOWN = 60
 MIN_PRICE = 15.0
 PATH = "navigation/top-deals.json"
+PROMOS_SHOWN = 12
+PROMO_MIN_PERCENT = 20  # a code for part of a store is high-impact from here
+PROMO_MIN_AMOUNT = 25
+# promos.json fields the page never needs.
+_PROMO_INTERNAL = ("first_seen", "last_seen", "source", "extracted_by")
 
 
 def _amount(value):
@@ -157,6 +166,50 @@ def _latest(root="."):
     return latest
 
 
+def _number(value):
+    return _amount(value) or 0.0
+
+
+def _sitewide(promo):
+    return (str(promo.get("kind") or "").startswith("sitewide") or promo.get("reach") == "sitewide"
+            or any(isinstance(tier, dict) and tier.get("on") == "sitewide" for tier in promo.get("tiers") or ()))
+
+
+def _high_impact(promo):
+    """Store-wide, member full-price, extra-on-sale, or big enough and not
+    limited to one brand or line ("on KNOG products")."""
+    if _sitewide(promo) or promo.get("kind") in {"member_full_price", "extra_on_sale"}:
+        return True
+    if promo.get("extra") or any(isinstance(t, dict) and t.get("extra") for t in promo.get("tiers") or ()):
+        return True
+    if promo.get("applies_to"):
+        return False
+    return _number(promo.get("percent")) >= PROMO_MIN_PERCENT or _number(promo.get("amount")) >= PROMO_MIN_AMOUNT
+
+
+def promo_feed(root=".", today=""):
+    """The current high-impact offers, store-wide first, then the biggest."""
+    import promos
+    data = _load(os.path.join(root, "promos.json"), {})
+    items = data.get("promos") if isinstance(data, dict) else None
+    today = str(today or "")[:10]
+    picked = []
+    for promo in items if isinstance(items, list) else ():
+        if not isinstance(promo, dict) or not promo.get("store") or promos._rejected(promo):
+            continue
+        if today and str(promo.get("ends") or "9999") < today:
+            continue
+        end = promos.assumed_end(promo)
+        if today and end and end.isoformat() < today:
+            continue
+        if not _high_impact(promo):
+            continue
+        picked.append({key: value for key, value in promo.items() if key not in _PROMO_INTERNAL})
+    picked.sort(key=lambda p: (not _sitewide(p), -max(_number(p.get("percent")), _number(p.get("amount")) / 5),
+                               str(p.get("store")).lower(), str(p.get("code") or "")))
+    return picked[:PROMOS_SHOWN]
+
+
 def build(root="."):
     """The feed. Each deal has ``found`` (first seen) and ``dropped`` (the
     day of its current price drop, see _dates); ``date`` is the newest price date, so "New drops
@@ -166,8 +219,9 @@ def build(root="."):
     for sport in sports.SPORTS.values():
         if sport.listed:
             rows += candidates(sport, root)
-    return {"date": _latest(root), "shown": SHOWN, "per_heading": PER_HEADING, "per_sport": PER_SPORT,
-            "deals": best(rows)}
+    date = _latest(root)
+    return {"date": date, "shown": SHOWN, "per_heading": PER_HEADING, "per_sport": PER_SPORT,
+            "deals": best(rows), "promos": promo_feed(root, date)}
 
 
 def publish(output, root="."):

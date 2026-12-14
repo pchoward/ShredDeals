@@ -781,8 +781,9 @@ NEWSLETTER_DAYS = 7  # a mailed code with no end date shows this long
 NEWSLETTER_LOOKBACK = 45  # days of mail read (the Worker keeps 45)
 
 
-def fetch_newsletters(env=None, transport=None, now=None):
-    """Stored store mail from the Worker, or None when not set up or unreachable."""
+def fetch_newsletters(env=None, transport=None, now=None, drops_out=None):
+    """Stored store mail from the Worker, or None when not set up or unreachable.
+    ``drops_out``: a list the Worker's dropped-mail counts are added to."""
     env = _os.environ if env is None else env
     if str(env.get("NEWSLETTERS_ENABLED") or "").strip().lower() not in {"1", "true"}:
         return None
@@ -802,7 +803,10 @@ def fetch_newsletters(env=None, transport=None, now=None):
         logger.warning("Newsletters not read (%s)", exc)
         return None
     mail = data.get("newsletters") if isinstance(data, dict) else None
-    _log_drops(data.get("drops") if isinstance(data, dict) else None)
+    drops = data.get("drops") if isinstance(data, dict) else None
+    _log_drops(drops)
+    if drops_out is not None:
+        drops_out.extend(drop for drop in drops or [] if isinstance(drop, dict))
     return [entry for entry in mail or [] if isinstance(entry, dict)]
 
 
@@ -917,8 +921,10 @@ def find_extra(subject, sport_ids, received, today=None):
             "tiers": [{"percent": percent, "on": label, "extra": True}]}
 
 
-def newsletter_promos(mail, today=None):
-    """Current promos from stored store mail, newest mail first per code."""
+def newsletter_promos(mail, today=None, outcomes=None):
+    """Current promos from stored store mail, newest mail first per code.
+    ``outcomes``: a list each mail's {"store", "received", "subject", "text",
+    "found"} is added to, for the promo health report."""
     today = today or datetime.date.today()
     current = {}
     for entry in sorted(mail or [], key=lambda e: e.get("received_at") or 0):
@@ -932,6 +938,9 @@ def newsletter_promos(mail, today=None):
         subject = " ".join(str(entry.get("subject") or "").split())[:90]
         if _WELCOME_MAIL.search(subject):
             _log_mail(received, store, subject, "welcome mail, skipped")
+            if outcomes is not None:
+                outcomes.append({"store": store, "received": received, "subject": subject, "text": "",
+                                 "found": 0, "welcome": True})
             continue
         home, sport_ids = NEWSLETTER_STORES[store]
         text = html_lib.escape(f"{entry.get('subject') or ''}\n{entry.get('text') or ''}", quote=False)
@@ -942,6 +951,9 @@ def newsletter_promos(mail, today=None):
                 found.append(extra)
         _log_mail(received, store, subject, ", ".join(promo["code"] or describe(promo, code=False) for promo in found)
                   or "no code")
+        if outcomes is not None:
+            outcomes.append({"store": store, "received": received, "subject": subject,
+                             "text": str(entry.get("text") or ""), "found": len(found)})
         for promo in found:
             if _WELCOME_CODE.match(promo.get("code") or ""):
                 continue
@@ -1060,9 +1072,10 @@ def saved_captures(path=CAPTURE_FILE):
     return captures
 
 
-def run(stores=None, today=None, path=PATH, fetch=None, sleep=time.sleep, captures=None):
+def run(stores=None, today=None, path=PATH, fetch=None, sleep=time.sleep, captures=None, health_path=None):
     """Scan the stores, update ``promos.json`` and return the current promos.
     ``stores``: {homepage: (name, [sport ids])} (default: every sport's).
+    ``health_path``: where to write the promo health report (promo_health.py).
     Never raises: a failure keeps the previous file."""
     today = today or datetime.date.today()
     try:
@@ -1090,8 +1103,9 @@ def run(stores=None, today=None, path=PATH, fetch=None, sleep=time.sleep, captur
                 read.add(name)
             found.extend(dict(promo, sports=sorted(sport_ids)) for promo in promos)
         mail = saved_newsletters()
+        outcomes = []
         if mail is not None:
-            mailed = newsletter_promos(mail, today)
+            mailed = newsletter_promos(mail, today, outcomes=outcomes)
             logger.info("Newsletters: %s mails, %s current offers", len(mail), len(mailed))
             found.extend(mailed)
         current = merge(previous, found, read, today)
@@ -1103,6 +1117,13 @@ def run(stores=None, today=None, path=PATH, fetch=None, sleep=time.sleep, captur
             json.dump({"updated": today.isoformat(), "promos": current}, handle, indent=1, ensure_ascii=False)
             handle.write("\n")
         logger.info("Promo codes: %s current (%s of %s stores read)", len(current), len(read), len(stores))
+        if health_path:
+            try:
+                import promo_health
+                promo_health.write(health_path, today=today, current=current, stores=stores, read=read,
+                                   captures=captures, mail=mail, outcomes=outcomes, drops=saved_drops())
+            except Exception as exc:
+                logger.warning("Promo health report not written (%s)", type(exc).__name__)
         return current
     except Exception as exc:
         logger.error("Promo check failed (continuing): %s", type(exc).__name__)
@@ -1175,13 +1196,15 @@ MAIL_FILE = "newsletter_mail.json"  # handed from the newsletter job to the prom
 def save_newsletters(path=MAIL_FILE, env=None):
     """The newsletter job: fetch stored mail and write it for the promo job.
     Reads no store pages. Writes nothing when not set up."""
-    mail = fetch_newsletters(env)
+    drops = []
+    mail = fetch_newsletters(env, drops_out=drops)
     reports = fetch_promo_reports(env)
     if mail is None and reports is None:
         return False
     saved = {}
     if mail is not None:
         saved["newsletters"] = mail
+        saved["newsletter_drops"] = drops
     if reports is not None:
         saved["promo_reports"] = reports
     with open(path, "w", encoding="utf-8") as handle:
@@ -1205,6 +1228,18 @@ def saved_newsletters(path=MAIL_FILE):
     return [entry for entry in mail or [] if isinstance(entry, dict)]
 
 
+def saved_drops(path=MAIL_FILE):
+    """The Worker's dropped-mail counts the newsletter job saved, or None."""
+    try:
+        with open(path, encoding="utf-8") as handle:
+            drops = json.load(handle).get("newsletter_drops")
+    except (OSError, ValueError, AttributeError):
+        return None
+    if drops is None:
+        return None
+    return [entry for entry in drops if isinstance(entry, dict)]
+
+
 def saved_reports(path=MAIL_FILE):
     """"Didn't work" reports the newsletter job saved, or None."""
     try:
@@ -1226,5 +1261,5 @@ if __name__ == "__main__":
     if sys.argv[1:] == ["--capture-targets"]:
         save_capture_targets()
         sys.exit(0)
-    for promo in run():
+    for promo in run(health_path=_os.path.join("docs", "promo-health.md")):
         print(f"{promo['store']}: {describe(promo)} ({', '.join(promo.get('sports') or [])})")
