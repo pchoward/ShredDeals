@@ -97,6 +97,11 @@ Wave D adds four **optional** fields. Both UI (`page.py` / `page.js`) and email 
 | `categories` | `string[]` (optional) | ShredDeals heading names (e.g. `["Helmets", "Protection"]`). Empty/omitted = applies across the store's categories on that sport. | Used by `page.py` / `page.js` to prioritize offers relevant to the shopper's active category heading. When omitted, `page.py` can infer store-level heading coverage from the sport's catalog rows. |
 | `extracted_by` | `string` (optional) | `"regex"` \| `"workers_ai"` | Internal observability only; never rendered in UI or emails. |
 
+### Top Deals Promo Feed Contract (`navigation/top-deals.json`, `D-C4` ↔ `D-A2`)
+`navigation/top-deals.json` may carry an optional top-level **`promos`** array of active promo objects using the exact `promos.json` item schema above (optionally including pre-formatted `headline` and `description` strings; when omitted, `previews/navigation.js` derives both from `percent`, `amount`, `up_to`, `extra`, `tiers`, `reach`, `applies_to`, `minimum`, `ends`, `requirement`, and `kind`):
+- When `promos` is absent or empty, `#topPromoStrip` stays cleanly hidden (zero layout shift).
+- When `promos` is present, `#topPromoStrip` filters live by the visitor's active Top deals sport pills (`promo.sports`), skips expired (`ends < today`) and dismissed offers, and reuses `shreddeals.promo-dismissed` and `shreddeals.promo-strip-collapsed` (no new `localStorage` keys).
+
 ---
 
 ## 4. Prioritized Wave D Backlog
@@ -117,11 +122,11 @@ Wave D adds four **optional** fields. Both UI (`page.py` / `page.js`) and email 
 
 | ID | Status | PR | Verification |
 |---|---|---|---|
-| Spec | Ready for review | *(this PR)* | Engineering spec + additive `promos.json` contract + lane assignments across `docs/next-level-plan.md`, `docs/antigravity-backlog.md`, `docs/codex-backlog-2026-11-07.md`. |
-| D-A1 | Next | — | — |
-| D-C1 | Queued (Claude) | — | — |
-| D-C2 | Queued (Claude) | — | — |
-| D-C3 | Queued (Claude) | — | — |
-| D-C4 | Queued (Claude) | — | — |
-| D-A2 | Blocked on D-C4 feed | — | — |
-| D-X1 | Queued (Codex) | — | — |
+| Spec | Merged | #506 | Engineering spec + additive `promos.json` contract + lane assignments across `docs/next-level-plan.md`, `docs/antigravity-backlog.md`, `docs/codex-backlog-2026-11-07.md`. |
+| D-A1 | Merged | #507 | Upgraded sport promo strip (`page.py`, `page.js`, `mobile.css`, `ci/check_promo_strip.cjs`), including 3-tier sitewide-aware ranking verified at `1280 px` & `390 px` (`10/10` CI green). |
+| D-C1 + D-C2 (static) | Merged | #508 | Worker HTML/image-alt/`/discount/` capture, D1 `newsletter_drops` (`0005`), confirmation forwarding, and `PROMO_URLS` coupon-page scan (`test_wave_d_capture.py`, `worker/test/newsletters.test.js`). |
+| Member deals (evo) | Merged | #509, #510 | Time-limited `evo` member deals (`kind: "member_full_price"`, `requirement: "free_account"`) live in `promos.json`; newsletter welcome-code filter tightened (`HELLO15`). |
+| D-A2 | In progress | *(this PR)* | Top deals (`?sport=top`) promo strip UI wired to optional `top-deals.json` `promos` feed + D-A1 evo member popover dedup; ready for `D-C4` data. |
+| D-C2 (Playwright) / D-C3 | Held (owner call) | — | Headless flagship Playwright capture & Cloudflare Workers AI extractor held until owner gives go. |
+| D-C4 | Queued (Claude) | — | Daily `docs/promo-health.md` + `promos` array in `navigation/top-deals.json`. |
+| D-X1 | Active (Codex) | — | Independent verification, golden promo corpus (`tests/fixtures/promos/`), and browser regression coverage. |

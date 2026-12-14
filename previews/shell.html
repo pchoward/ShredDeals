@@ -29,6 +29,13 @@ __TAGLINE__
 <h2 id="topDealsTitle">Top deals across all sports</h2>
 <p class="top-intro">The best deals right now from every sport: biggest markdowns, all-time lows and fresh price drops.</p>
 <div id="topSearchMatches" class="search-other top-search-matches" aria-live="polite" hidden></div>
+<section id="topPromoStrip" class="promo-strip top-promo-strip" aria-labelledby="topPromoTitle" hidden>
+<div class="promo-heading"><strong id="topPromoTitle">Sales &amp; promos</strong><button id="topPromoToggle" type="button" aria-expanded="true" aria-controls="topPromoRow">Hide ▴</button><button type="button" id="topPromoAdvance" aria-controls="topPromoOffers" hidden></button></div>
+<div id="topPromoRow"><div id="topPromoOffers" tabindex="0" role="group" aria-label="Active offers"></div></div>
+<div id="topPromoDetails" class="promo-popover" popover="manual" hidden></div>
+<div id="topPromoCopied" class="promo-popover" popover="manual" hidden>Copied!</div>
+<span class="sr-only" role="status" aria-live="polite" id="topPromoStatus"></span>
+</section>
 <div class="top-deal-controls">
 <div class="top-deal-row">
 <span class="top-deal-label">Signal</span>
