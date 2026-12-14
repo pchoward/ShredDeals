@@ -5,6 +5,15 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 
+// The Top deals suite runs on the real clock (#512); D-X1 (#511) moved the
+// sport suite to a fixed 2099 clock and dropped this helper.
+function isoDaysFromNow(offset) {
+  const d = new Date();
+  d.setDate(d.getDate() + offset);
+  return [d.getFullYear(), d.getMonth() + 1, d.getDate()]
+    .map(n => String(n).padStart(2, '0')).join('-');
+}
+
 (async () => {
   const [site, out, fixture] = process.argv.slice(2);
   fs.mkdirSync(out, { recursive: true });
@@ -95,7 +104,10 @@ const path = require('node:path');
       const details = strip.locator('#promoDetails');
       await details.waitFor({ state: 'visible' });
       assert.match(await details.innerText(), /Up to 30% off one full-price item/);
-      assert.match(await details.innerText(), /Free store account required · Applied at checkout/);
+      // The description already says "members only (free account)", so the
+      // separate note isn't repeated (D-A2, #512).
+      assert.match(await details.innerText(), /members only \(free account\), until Dec 14 · Applied at checkout/);
+      assert.doesNotMatch(await details.innerText(), /Free store account required/);
       await page.keyboard.press('Escape');
       await details.waitFor({ state: 'hidden' });
 
