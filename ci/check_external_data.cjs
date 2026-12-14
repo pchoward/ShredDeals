@@ -1,4 +1,5 @@
-// Track 4: External catalog.json, technical.json, and lazy sections.json hydration (1280px and 390px).
+// Track 4 + #519 shell readiness: External catalog.json, technical.json, lazy sections.json,
+// delayed shell hydration, HTTP 503 failure + Retry preserving URL, and mid-load sport switch (1280px and 390px).
 const { chromium } = require('playwright');
 const { serve } = require('./check_topbar.cjs');
 const assert = require('node:assert/strict');
@@ -9,14 +10,14 @@ const path = require('node:path');
 
 const ROOT = path.resolve(__dirname, '..');
 
-function buildSplitSite(sourceSite, outDir) {
-  fs.cpSync(path.join(sourceSite, 'navigation'), path.join(outDir, 'navigation'), { recursive: true });
+function buildSplitSite(outDir) {
   const py = `
 import sys
 from pathlib import Path
 sys.path.insert(0, ${JSON.stringify(ROOT)})
 import sports
 from page import write_page
+from previews.publish import publish
 from report import build_report_html
 
 out = Path(${JSON.stringify(outDir)})
@@ -80,18 +81,27 @@ mtb_hist = {
 }
 mtb_html = build_report_html(mtb_data, {}, mtb_hist, generated_at="2026-12-14T10:00:00+00:00", sport=sports.MTB)
 write_page(mtb_html, str(out / "mtb" / "sale_items_chart.html"), external_assets=True, external_data=True)
+
+publish(out, catalogs={"mtb": "mtb/sale_items_chart.html"}, search_misses=False, publisher_pages=False, pages=out)
 `;
   execFileSync('python3', ['-c', py], { cwd: ROOT, stdio: 'pipe' });
 }
 
+async function assertEventually(predicate, message = 'condition met') {
+  const deadline = Date.now() + 10000;
+  while (!predicate() && Date.now() < deadline) {
+    await new Promise(resolve => setTimeout(resolve, 20));
+  }
+  assert(predicate(), message);
+}
+
 (async () => {
-  const [site, out] = process.argv.slice(2);
+  const [, out] = process.argv.slice(2);
   fs.mkdirSync(out, { recursive: true });
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'shred-external-data-'));
-  buildSplitSite(site, tmp);
+  buildSplitSite(tmp);
 
-  // Sanity-check split files on disk
-  for (const rel of ['sale_items_chart.html', 'catalog.json', 'sections.json', 'history.json',
+  for (const rel of ['index.html', 'sale_items_chart.html', 'catalog.json', 'sections.json', 'history.json',
     'mtb/sale_items_chart.html', 'mtb/catalog.json', 'mtb/technical.json', 'mtb/sections.json', 'mtb/history.json']) {
     assert(fs.existsSync(path.join(tmp, rel)), `missing split file: ${rel}`);
   }
@@ -112,7 +122,7 @@ write_page(mtb_html, str(out / "mtb" / "sale_items_chart.html"), external_assets
         hasTouch: phone,
       });
 
-      // 1. Skate: catalog.json fetched on load; sections.json stays lazy until ATL/Disappeared opens
+      // 1. Standalone Skate: catalog.json fetched on load; sections.json lazy across ATL + Disappeared
       const page = await context.newPage();
       const errors = [];
       const fetched = [];
@@ -130,14 +140,12 @@ write_page(mtb_html, str(out / "mtb" / "sale_items_chart.html"), external_assets
       assert.equal(await page.locator('.deal-card:visible').count(), 1);
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), `no Skate overflow at ${width}px`);
 
-      // Open All-Time Lows -> lazily fetches sections.json once and hydrates ATL rows
       const atlHeader = page.locator('#atlSection .section-header');
       await atlHeader.scrollIntoViewIfNeeded();
       await atlHeader.click();
       await page.waitForFunction(() => document.querySelectorAll('#atlTable tbody tr').length >= 1);
       assert.equal(fetched.filter(p => p === '/sections.json').length, 1, 'sections.json fetched lazily once');
 
-      // Opening Disappeared reuses cached sections.json (no second fetch)
       const goneHeader = page.locator('#goneSection .section-header');
       await goneHeader.scrollIntoViewIfNeeded();
       await goneHeader.click();
@@ -146,44 +154,147 @@ write_page(mtb_html, str(out / "mtb" / "sale_items_chart.html"), external_assets
       assert.deepEqual(errors, [], `Skate page errors at ${width}px: ${errors.join('; ')}`);
       await page.close();
 
-      // 2. MTB: catalog.json + technical.json fetched in parallel; SportSpecFilters filters variants
-      const mtbPage = await context.newPage();
-      const mtbErrors = [];
-      const mtbFetched = [];
-      mtbPage.on('pageerror', err => mtbErrors.push(String(err)));
-      mtbPage.on('request', req => {
+      // 2. Shell + delayed /mtb/technical.json: stays loading past iframe load, does not cache empty rowList,
+      //    then enables categories, search, My stuff, and SportSpecFilters once external data finishes.
+      const shellDelayed = await context.newPage();
+      const delayedErrors = [];
+      const delayedFetched = [];
+      shellDelayed.on('pageerror', err => delayedErrors.push(String(err)));
+      shellDelayed.on('request', req => {
         const u = new URL(req.url());
-        if (u.origin === base && u.pathname.endsWith('.json')) mtbFetched.push(u.pathname);
+        if (u.origin === base && u.pathname.endsWith('.json')) delayedFetched.push(u.pathname);
       });
-      await mtbPage.route('**/*', r => new URL(r.request().url()).origin === base ? r.continue() : r.abort());
+      let releaseTech;
+      let techHeld = false;
+      const techGate = new Promise(resolve => { releaseTech = resolve; });
+      await shellDelayed.route('**/*', async route => {
+        const u = new URL(route.request().url());
+        if (u.origin !== base) return route.abort();
+        if (u.pathname === '/mtb/technical.json') {
+          techHeld = true;
+          await techGate;
+        }
+        return route.continue();
+      });
 
-      await mtbPage.goto(base + '/mtb/sale_items_chart.html?type=helmets', { waitUntil: 'load' });
-      await mtbPage.waitForFunction(() => Boolean(document.shredCatalogReady));
-      assert(mtbFetched.includes('/mtb/catalog.json'), 'MTB fetches catalog.json');
-      assert(mtbFetched.includes('/mtb/technical.json'), 'MTB fetches technical.json');
-      assert.equal(mtbFetched.filter(p => p === '/mtb/sections.json').length, 0, 'MTB sections.json stays lazy');
-      assert.equal(await mtbPage.locator('.deal-card:visible').count(), 2);
+      await shellDelayed.goto(base + '/?sport=mtb&type=helmets', { waitUntil: 'domcontentloaded' });
+      await assertEventually(() => techHeld, 'MTB technical.json request held');
+      await shellDelayed.waitForFunction(() => {
+        const frame = document.getElementById('skateFrame');
+        return frame && frame.contentDocument && frame.contentDocument.readyState === 'complete';
+      });
+      // Give window.load / bridge listeners a tick to prove legacy fallback is NOT triggered on split docs.
+      await shellDelayed.waitForTimeout(120);
+      assert(await shellDelayed.locator('#catalogLoading').isVisible(), 'shell stays loading while technical.json is pending');
+      assert(await shellDelayed.locator('#catalogError').isHidden(), 'error panel hidden while loading');
+      assert(await shellDelayed.locator('#shellSearch').isDisabled(), 'shell search stays disabled while loading');
+      assert(await shellDelayed.locator('#categoryToggle').isDisabled(), 'category toggle stays disabled while loading');
+      assert(await shellDelayed.locator('#myStuffSave').isDisabled(), 'My stuff stays unmounted before readiness');
+      assert.equal(await shellDelayed.evaluate(() => Boolean(document.getElementById('skateFrame').contentDocument.shredCatalogReady)), false);
 
-      // Apply technical filter via SportSpecFilters mounted from external technical.json
+      releaseTech();
+      await shellDelayed.locator('#catalogLoading').waitFor({ state: 'hidden' });
+      await shellDelayed.waitForFunction(() => !document.getElementById('categoryToggle').disabled);
+      assert(await shellDelayed.locator('#shellSearch').isEnabled(), 'shell search enabled after hydration');
+      assert(await shellDelayed.locator('#myStuffSave').isEnabled(), 'My stuff enabled after hydration');
+      assert(delayedFetched.includes('/mtb/catalog.json'), 'shell MTB fetches catalog.json');
+      assert(delayedFetched.includes('/mtb/technical.json'), 'shell MTB fetches technical.json');
+      assert.equal(delayedFetched.filter(p => p === '/mtb/sections.json').length, 0, 'shell MTB sections.json stays lazy');
+
+      const mtbFrame = shellDelayed.frameLocator('#skateFrame');
+      assert.equal(await shellDelayed.evaluate(() => document.getElementById('skateFrame').contentWindow.dealRows().length), 2, 'dealRows indexed after delayed hydration');
+      assert.equal(await mtbFrame.locator('#cardGrid .deal-card:not(.filtered-out)').count(), 2);
       if (phone) {
-        await mtbPage.locator('#filtersOpen').click();
-        await mtbPage.locator('#filterDrawer.is-open').waitFor({ state: 'visible' });
+        await mtbFrame.locator('#filtersOpen').click();
+        await mtbFrame.locator('#filterDrawer.is-open').waitFor({ state: 'visible' });
       }
-      const halfShellChip = mtbPage.locator('.tech-chip[data-tech-key="helmet_style"][data-value="Half shell (trail)"]');
+      const halfShellChip = mtbFrame.locator('.tech-chip[data-tech-key="helmet_style"][data-value="Half shell (trail)"]');
       await halfShellChip.scrollIntoViewIfNeeded();
       await halfShellChip.click();
       if (phone) {
-        await mtbPage.locator('#filterDrawer .filters-done').first().click();
+        await mtbFrame.locator('#filterDrawer .filters-done').first().click();
       }
-      await mtbPage.waitForFunction(() => document.querySelectorAll('#cardGrid .deal-card:not(.filtered-out)').length === 1);
-      const remainingCard = mtbPage.locator('#cardGrid .deal-card:not(.filtered-out)').first();
+      await shellDelayed.waitForFunction(() =>
+        document.getElementById('skateFrame').contentDocument.querySelectorAll('#cardGrid .deal-card:not(.filtered-out)').length === 1
+      );
+      const remainingCard = mtbFrame.locator('#cardGrid .deal-card:not(.filtered-out)').first();
       await remainingCard.scrollIntoViewIfNeeded();
       assert.match(await remainingCard.textContent(), /Speedframe/);
-      assert(await mtbPage.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), `no MTB overflow at ${width}px`);
-      assert.deepEqual(mtbErrors, [], `MTB page errors at ${width}px: ${mtbErrors.join('; ')}`);
-      await mtbPage.close();
+      assert(await shellDelayed.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), `no shell overflow at ${width}px`);
+      assert.deepEqual(delayedErrors, [], `shell delayed errors at ${width}px: ${delayedErrors.join('; ')}`);
+      await shellDelayed.close();
 
-      results.push({ width, status: 'pass', skateFetched: fetched, mtbFetched });
+      // 3. Shell + HTTP 503 on /mtb/technical.json -> exits loading into explicit error UI,
+      //    preserves exact URL, and clicking Retry recovers cleanly when 200 returns.
+      const shellError = await context.newPage();
+      const errorPageErrors = [];
+      shellError.on('pageerror', err => errorPageErrors.push(String(err)));
+      let failTech = true;
+      await shellError.route('**/*', async route => {
+        const u = new URL(route.request().url());
+        if (u.origin !== base) return route.abort();
+        if (u.pathname === '/mtb/technical.json' && failTech) {
+          return route.fulfill({ status: 503, contentType: 'text/plain', body: 'Service Unavailable' });
+        }
+        return route.continue();
+      });
+
+      const targetUrl = base + '/?sport=mtb&type=helmets';
+      await shellError.goto(targetUrl, { waitUntil: 'domcontentloaded' });
+      await shellError.locator('#catalogError').waitFor({ state: 'visible' });
+      assert(await shellError.locator('#catalogLoading').isHidden(), 'loading state clears on HTTP 503');
+      assert(await shellError.locator('#catalogRetry').isVisible(), 'Retry button shown on HTTP 503');
+      assert.equal(new URL(shellError.url()).search, '?sport=mtb&type=helmets', 'selected URL preserved on failure');
+      assert(await shellError.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), `no error-state overflow at ${width}px`);
+
+      failTech = false;
+      await shellError.locator('#catalogRetry').click();
+      await shellError.locator('#catalogError').waitFor({ state: 'hidden' });
+      await shellError.locator('#catalogLoading').waitFor({ state: 'hidden' });
+      await shellError.waitForFunction(() => !document.getElementById('categoryToggle').disabled);
+      assert.equal(new URL(shellError.url()).search, '?sport=mtb&type=helmets', 'selected URL preserved after retry');
+      assert.equal(await shellError.evaluate(() => document.getElementById('skateFrame').contentWindow.dealRows().length), 2, 'rows hydrated after retry');
+      assert.equal(await shellError.frameLocator('#skateFrame').locator('#cardGrid .deal-card:not(.filtered-out)').count(), 2);
+      assert.deepEqual(errorPageErrors, [], `shell retry errors at ${width}px: ${errorPageErrors.join('; ')}`);
+      await shellError.close();
+
+      // 4. Switching sport mid-load ignores late failure from the departing sport.
+      const shellSwitch = await context.newPage();
+      const switchErrors = [];
+      shellSwitch.on('pageerror', err => switchErrors.push(String(err)));
+      let rejectDepartingTech;
+      let departingHeld = false;
+      const departingGate = new Promise(resolve => { rejectDepartingTech = resolve; });
+      await shellSwitch.route('**/*', async route => {
+        const u = new URL(route.request().url());
+        if (u.origin !== base) return route.abort();
+        if (u.pathname === '/mtb/technical.json') {
+          departingHeld = true;
+          await departingGate;
+          return route.fulfill({ status: 503, contentType: 'text/plain', body: 'Late 503' });
+        }
+        return route.continue();
+      });
+
+      await shellSwitch.goto(base + '/?sport=mtb&type=helmets', { waitUntil: 'domcontentloaded' });
+      await assertEventually(() => departingHeld, 'departing MTB technical.json held');
+      await shellSwitch.evaluate(() => {
+        const frame = document.getElementById('skateFrame');
+        window.__departing = { child: frame.contentWindow, doc: frame.contentDocument };
+      });
+      await shellSwitch.locator('#sport-skate').click();
+      await shellSwitch.locator('#catalogLoading').waitFor({ state: 'hidden' });
+      rejectDepartingTech();
+      await shellSwitch.waitForTimeout(100);
+      assert.equal(await shellSwitch.evaluate(() =>
+        window.shredApp.catalogFailed(window.__departing.child, window.__departing.doc, { message: 'Late error' })
+      ), false, 'late catalogFailed from departing document is ignored');
+      assert(await shellSwitch.locator('#catalogError').isHidden(), 'Skate stays visible after departing MTB fails');
+      assert.equal(await shellSwitch.frameLocator('#skateFrame').locator('#cardGrid .deal-card:not(.filtered-out)').count(), 1);
+      assert.deepEqual(switchErrors, [], `shell sport-switch errors at ${width}px: ${switchErrors.join('; ')}`);
+      await shellSwitch.close();
+
+      results.push({ width, status: 'pass', skateFetched: fetched, shellDelayedFetched: delayedFetched });
       await context.close();
     }
   } finally {

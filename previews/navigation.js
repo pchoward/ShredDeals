@@ -681,7 +681,11 @@
         const frame = doc.getElementById("skateFrame");
         const viewport = doc.getElementById("catalogViewport");
         const loadingStatus = doc.getElementById("catalogLoading");
+        const catalogErrorNode = doc.getElementById("catalogError");
+        const catalogErrorMessage = doc.getElementById("catalogErrorMessage");
+        const catalogRetryButton = doc.getElementById("catalogRetry");
         let departingDocument;
+        let failedRetry = null;
         const unavailable = doc.getElementById("catalogUnavailable");
         const loadingAnnouncement = doc.getElementById("catalogLoadingStatus");
         const brand = doc.getElementById("brandHome");
@@ -1101,9 +1105,11 @@
             }
             if (!isCurrent()) return false;
             const sport = state(win.location.href,config).sport;
+            const isExternal = isExternalCatalogDocument(catalogDocument);
             // Older cached catalogs predate the ready event. Only use their globals
-            // after load; current catalogs publish a document-scoped API after init.
-            const api = catalogDocument.shredCatalogReady || (catalogDocument.readyState === 'complete' &&
+            // after load on inline documents; external-data catalogs must publish
+            // shredCatalogReady after their JSON fetches finish.
+            const api = catalogDocument.shredCatalogReady || (!isExternal && catalogDocument.readyState === 'complete' &&
                 typeof child.dealRows === 'function' && typeof child.typeSlug === 'function' ?
                 {dealRows:child.dealRows,typeSlug:child.typeSlug,typedFilters:child.typedFilters} : null);
             if (!api) {
@@ -1111,10 +1117,10 @@
                     pendingCatalogs.add(catalogDocument);
                     const retry = ()=>registerCategories(source,child,catalogDocument);
                     catalogDocument.addEventListener('shreddeals:catalog-ready',retry,{once:true});
-                    child.addEventListener('load',retry,{once:true});
+                    if (!isExternal) child.addEventListener('load',retry,{once:true});
                     child.addEventListener('pagehide',()=>{
                         catalogDocument.removeEventListener('shreddeals:catalog-ready',retry);
-                        child.removeEventListener('load',retry);
+                        if (!isExternal) child.removeEventListener('load',retry);
                     },{once:true});
                 }
                 return false;
@@ -1313,28 +1319,100 @@
                 doc.getElementById('sport-' + config.sports[index].id).focus();
             });
         }
+        function isExternalCatalogDocument(catalogDocument) {
+            if (!catalogDocument || typeof catalogDocument.getElementById !== "function") return false;
+            for (const id of ["catalogJson", "technicalCatalog"]) {
+                const node = catalogDocument.getElementById(id);
+                if (node && node.getAttribute && node.getAttribute("data-src") && !(node.textContent && node.textContent.trim())) return true;
+            }
+            return false;
+        }
+        function isActiveCatalogDocument(child, catalogDocument) {
+            if (frame.hidden || child !== frame.contentWindow || catalogDocument !== frame.contentDocument ||
+                catalogDocument === departingDocument) return false;
+            const current = state(win.location.href, config);
+            if (!hasCatalog(current.sport)) return false;
+            const target = catalogURL(win.location.href, config, current.sport.id);
+            try {
+                const actual = new URL(catalogDocument.URL);
+                return actual.origin === target.origin && actual.pathname === target.pathname;
+            } catch (_) {
+                return false;
+            }
+        }
+        function paintCatalogError(errorState) {
+            const hasError = Boolean(errorState);
+            doc.body.classList.toggle("catalog-error-open", hasError);
+            frame.toggleAttribute("data-error", hasError);
+            if (catalogErrorNode) catalogErrorNode.hidden = !hasError;
+            if (hasError) {
+                doc.body.classList.remove("catalog-loading");
+                loadingStatus.hidden = true;
+                loadingAnnouncement.textContent = "";
+                frame.removeAttribute("data-loading");
+                frame.inert = true;
+                frame.setAttribute("aria-hidden", "true");
+                frame.tabIndex = -1;
+                shellSearch.disabled = true;
+                if (catalogErrorMessage) {
+                    catalogErrorMessage.textContent = errorState.message || "Could not load this catalog. Try again.";
+                }
+            } else {
+                failedRetry = null;
+            }
+        }
         function paintCatalogLoading(loading) {
+            if (loading) paintCatalogError(null);
             doc.body.classList.toggle("catalog-loading", loading);
             loadingStatus.hidden = !loading;
             loadingAnnouncement.textContent = loading ? "Loading catalog…" : "";
             frame.toggleAttribute("data-loading", loading);
-            frame.inert = loading;
-            frame.setAttribute("aria-hidden", String(frame.hidden || loading));
-            frame.tabIndex = frame.hidden || loading ? -1 : 0;
-            shellSearch.disabled = loading || (frame.hidden && !(crossSport && onTop()));
+            const blocked = loading || frame.hasAttribute("data-error");
+            frame.inert = blocked;
+            frame.setAttribute("aria-hidden", String(frame.hidden || blocked));
+            frame.tabIndex = frame.hidden || blocked ? -1 : 0;
+            shellSearch.disabled = blocked || (frame.hidden && !(crossSport && onTop()));
         }
         function catalogReady(child, catalogDocument) {
             // Navigations reuse the iframe's WindowProxy. Only the active
             // document may reveal the catalog behind the loading state.
-            if (frame.hidden || child !== frame.contentWindow || catalogDocument !== frame.contentDocument ||
-                catalogDocument === departingDocument || !frame.hasAttribute("data-loading")) return false;
-            const current = state(win.location.href, config);
-            const target = catalogURL(win.location.href, config, current.sport.id);
-            const actual = new URL(catalogDocument.URL);
-            if (actual.origin !== target.origin || actual.pathname !== target.pathname) return false;
+            if (!isActiveCatalogDocument(child, catalogDocument) ||
+                (!frame.hasAttribute("data-loading") && !frame.hasAttribute("data-error"))) return false;
             departingDocument = null;
+            paintCatalogError(null);
             paintCatalogLoading(false);
             return true;
+        }
+        function catalogFailed(child, catalogDocument, detail) {
+            if (!isActiveCatalogDocument(child, catalogDocument)) return false;
+            departingDocument = null;
+            failedRetry = {
+                child,
+                catalogDocument,
+                retry: typeof detail?.retry === "function" ? detail.retry : null,
+            };
+            paintCatalogError({ message: (detail && detail.message) || "Could not load this catalog. Try again." });
+            return true;
+        }
+        if (catalogRetryButton) {
+            catalogRetryButton.addEventListener("click", () => {
+                const current = state(win.location.href, config);
+                if (!hasCatalog(current.sport)) return;
+                const activeRetry = failedRetry;
+                paintCatalogLoading(true);
+                if (activeRetry && activeRetry.child === frame.contentWindow &&
+                    activeRetry.catalogDocument === frame.contentDocument &&
+                    typeof activeRetry.retry === "function") {
+                    try {
+                        activeRetry.retry();
+                        return;
+                    } catch (_) { /* fall through to iframe replace */ }
+                }
+                const target = catalogURL(win.location.href, config, current.sport.id).href;
+                departingDocument = frame.contentDocument;
+                frame.dataset.currentURL = target;
+                try { frame.contentWindow.location.replace(target); } catch (_) { frame.src = target; }
+            });
         }
         function restoreFrame(historyState) {
             const sport = state(win.location.href, config).sport;
@@ -1407,6 +1485,7 @@
                     paintCatalogLoading(frame.hasAttribute("data-loading"));
                 }
             } else {
+                paintCatalogError(null);
                 paintCatalogLoading(false);
                 note.textContent = config.production ? "" : current.sport.label + " · navigation prototype";
             }
@@ -1472,7 +1551,7 @@
         });
         brand.addEventListener("click", () => choose("skate", "sport"));
         render();
-        return { render, choose, chooseView, state: () => state(win.location.href, config), closeCategories, registerCategories, catalogReady, openPhoneFilters, closePhoneFilters, crossSport, paintSearchCounts,
+        return { render, choose, chooseView, state: () => state(win.location.href, config), closeCategories, registerCategories, catalogReady, catalogFailed, openPhoneFilters, closePhoneFilters, crossSport, paintSearchCounts,
             handlesSearchPreview: () => instantPreview?.ownsPopup(), bridgeVersion: config.bridgeVersion };
     }
     return { state, navigate, categoryURL, baseCategoryCounts, skateURL, catalogURL, mergeSkateURL, nextIndex, mount };

@@ -110,6 +110,31 @@ function catalog() {
     return catalogData;
 }
 
+function hasExternalCatalogData(doc) {
+    const target = doc || (typeof document !== "undefined" ? document : null);
+    if (!target || typeof target.getElementById !== "function") return false;
+    for (const id of ["catalogJson", "technicalCatalog"]) {
+        const node = target.getElementById(id);
+        if (node && node.getAttribute && node.getAttribute("data-src") && !(node.textContent && node.textContent.trim())) {
+            return true;
+        }
+    }
+    return false;
+}
+
+function technicalCatalog() {
+    if (technicalCatalogData) return technicalCatalogData;
+    const node = typeof document !== "undefined" && document.getElementById ? document.getElementById("technicalCatalog") : null;
+    const raw = node && node.textContent ? node.textContent.trim() : "";
+    if (!raw) return null;
+    try {
+        technicalCatalogData = JSON.parse(raw);
+    } catch (err) {
+        return null;
+    }
+    return technicalCatalogData;
+}
+
 // Price history (daily, series, seriesList per listing URL) is published as
 // history.json and fetched once, when a sparkline, average, quick view or
 // chart first needs it. Until it arrives the server-drawn sparklines and
@@ -190,6 +215,7 @@ function scanDay() {
 
 function indexDeals() {
     if (rowList) return;
+    if (hasExternalCatalogData(document) && !catalogData) return;
     const tbody = document.querySelector("#mainTable tbody");
     let rows = Array.from(document.querySelectorAll("#mainTable .deal-row"));
     const cat = typeof catalog === "function" ? catalog() : null;
@@ -320,7 +346,7 @@ function populateDealDataset(ds, id, item) {
 
 function dealRows() {
     indexDeals();
-    return rowList;
+    return rowList || [];
 }
 
 function cardFor(id) {
@@ -8897,7 +8923,7 @@ function init() {
     if (typeof requestAnimationFrame === "function") requestAnimationFrame(fillCardWindow);
     wireAlerts();
     // Readiness belongs to this document, never the iframe's reusable WindowProxy.
-    document.shredCatalogReady = {dealRows, typeSlug, typedFilters};
+    document.shredCatalogReady = {dealRows, typeSlug, typedFilters, technicalCatalog};
     document.dispatchEvent(new Event("shreddeals:catalog-ready"));
 }
 
@@ -9231,24 +9257,62 @@ function bootPage() {
             return response.json();
         });
     };
-    Promise.all([fetchJson(catSrc), fetchJson(techSrc)]).then(([catPayload, techPayload]) => {
-        if (catPayload && typeof catPayload === "object") catalogData = catPayload;
-        if (techPayload && typeof techPayload === "object") {
-            technicalCatalogData = techPayload;
-            if (typeof window !== "undefined" && typeof window.createSportSpecFilters === "function") {
-                window.SportSpecFilters = window.createSportSpecFilters(techPayload);
-                window.SportSpecFilters.mount(document);
-            }
-        }
-        init();
-    }).catch(err => {
-        console.warn("Could not load catalog data", err);
+    let loading = false;
+    let booted = false;
+    function loadExternal() {
+        if (loading || booted) return;
+        loading = true;
+        delete document.shredCatalogFailed;
         const empty = document.getElementById("emptyState");
-        if (empty) {
-            empty.hidden = false;
-            empty.textContent = "Could not load catalog data. Reload the page to try again.";
+        if (empty && empty.dataset.catalogLoadError === "1") {
+            empty.hidden = true;
+            empty.textContent = "";
+            delete empty.dataset.catalogLoadError;
         }
-    });
+        Promise.all([fetchJson(catSrc), fetchJson(techSrc)]).then(([catPayload, techPayload]) => {
+            loading = false;
+            booted = true;
+            if (catPayload && typeof catPayload === "object") catalogData = catPayload;
+            if (techPayload && typeof techPayload === "object") {
+                technicalCatalogData = techPayload;
+                if (typeof window !== "undefined" && typeof window.createSportSpecFilters === "function") {
+                    window.SportSpecFilters = window.createSportSpecFilters(techPayload);
+                    window.SportSpecFilters.mount(document);
+                }
+            }
+            if (rowList && !rowList.length) {
+                rowList = null;
+                rowById = null;
+                cardById = null;
+                detailById = null;
+            }
+            delete document.shredCatalogFailed;
+            init();
+        }).catch(err => {
+            loading = false;
+            console.warn("Could not load catalog data", err);
+            const message = "Could not load catalog data. Try again.";
+            const emptyNode = document.getElementById("emptyState");
+            if (emptyNode) {
+                emptyNode.hidden = false;
+                emptyNode.dataset.catalogLoadError = "1";
+                emptyNode.textContent = message + " ";
+                const retryBtn = document.createElement("button");
+                retryBtn.type = "button";
+                retryBtn.textContent = "Try again";
+                retryBtn.addEventListener("click", () => loadExternal());
+                emptyNode.appendChild(retryBtn);
+            }
+            const detail = {
+                message,
+                error: String((err && err.message) || err || "Load failed"),
+                retry: () => loadExternal(),
+            };
+            document.shredCatalogFailed = detail;
+            document.dispatchEvent(new CustomEvent("shreddeals:catalog-error", { detail }));
+        });
+    }
+    loadExternal();
 }
 
 document.addEventListener("DOMContentLoaded", initPromoStrip);
