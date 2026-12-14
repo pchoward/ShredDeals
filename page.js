@@ -215,7 +215,8 @@ function scanDay() {
 
 function indexDeals() {
     if (rowList) return;
-    if (hasExternalCatalogData(document) && !catalogData) return;
+    if (typeof hasExternalCatalogData === "function" && hasExternalCatalogData(document) &&
+        (typeof catalogData === "undefined" || !catalogData)) return;
     const tbody = document.querySelector("#mainTable tbody");
     let rows = Array.from(document.querySelectorAll("#mainTable .deal-row"));
     const cat = typeof catalog === "function" ? catalog() : null;
