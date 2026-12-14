@@ -127,7 +127,7 @@ Wave D adds four **optional** fields. Both UI (`page.py` / `page.js`) and email 
 | D-C1 + D-C2 (static) | Merged | #508 | Worker HTML/image-alt/`/discount/` capture, D1 `newsletter_drops` (`0005`), confirmation forwarding, and `PROMO_URLS` coupon-page scan (`test_wave_d_capture.py`, `worker/test/newsletters.test.js`). |
 | Member deals (evo) | Merged | #509, #510 | Time-limited `evo` member deals (`kind: "member_full_price"`, `requirement: "free_account"`) live in `promos.json`; newsletter welcome-code filter tightened (`HELLO15`). |
 | D-A2 | Merged | #512 | Top deals (`?sport=top`) promo strip UI wired to optional `top-deals.json` `promos` feed + D-A1 evo member popover dedup; ready for `D-C4` data. |
-| D-C2 (Playwright) | In review (owner's go needed) | #513 | Headless read of ~12 flagship stores (`BROWSER_STORES`, `promo_capture.cjs`, `promo-check.yml`): homepage + `PROMO_URLS`, robots.txt checked, bot checks skipped; Tactics' `/info/coupons-and-promo-codes` added (`test_promo_capture.py`). |
+| D-C2 (Playwright) | In review (owner's go, 2026-12-14) | #513 | Headless read of ~12 flagship stores (`BROWSER_STORES`, `promo_capture.cjs`, `promo-check.yml`): homepage + `PROMO_URLS`, robots.txt checked, bot checks skipped; Tactics' `/info/coupons-and-promo-codes` added (`test_promo_capture.py`). |
 | D-C3 | Held (owner call) | — | Cloudflare Workers AI extractor held until owner gives go. |
 | D-C4 | Queued (Claude) | — | Daily `docs/promo-health.md` + `promos` array in `navigation/top-deals.json`. |
 | D-X1 | Active (Codex) | #511 | Independent verification, golden promo corpus (`tests/fixtures/promos/`), and browser regression coverage. |
