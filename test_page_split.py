@@ -8,7 +8,15 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from page import _script_text, shared_page_assets, shared_search_js, split_history, split_shared_assets, write_page
+from page import (
+    _script_text,
+    shared_page_assets,
+    shared_search_js,
+    split_history,
+    split_page_data,
+    split_shared_assets,
+    write_page,
+)
 from report import build_report_html
 
 URL = "https://www.zumiez.com/baker-figgy.html"
@@ -200,6 +208,77 @@ global.fetch = url => { asked.push(url); return reply; };
         self.assertIn("if (!cards) fillTableRows();", layout)
         for step in ("source.remove()", "applyStars()", "paintOfferPrices()", "refreshCharts()"):
             self.assertIn(step, fill)
+
+    def test_split_page_data_and_external_write_page(self):
+        import os
+        from unittest import mock
+        import landing_pages
+        import search_index
+        import sports
+        from previews.publish import publish
+        from previews.shreddeals import build as build_shreddeals
+
+        skate_html = _build()
+        split_html, files = split_page_data(split_history(skate_html)[0])
+        self.assertEqual(set(files), {"catalog.json", "sections.json"})
+        self.assertIn('id="catalogJson" data-src="catalog.json?v=2026-10-28T15%3A23%3A36%2B00%3A00"></script>', split_html)
+        self.assertIn('<link rel="preload" href="catalog.json?v=2026-10-28T15%3A23%3A36%2B00%3A00" as="fetch" crossorigin="anonymous">', split_html)
+        self.assertNotIn('rel="preload" href="sections.json', split_html)
+        sections = json.loads(files["sections.json"])
+        self.assertEqual(sections["generated"], GENERATED)
+        self.assertIsInstance(sections["atl"], list)
+        self.assertIsInstance(sections["gone"], list)
+        self.assertEqual(json.loads(files["catalog.json"])["items"]["0"]["url"], URL)
+
+        mtb_data = {
+            "BikeMart_Protection": [{
+                "name": "Fox Speedframe Helmet", "brand": "Fox", "url": "https://example.test/helmet",
+                "price_new": "59.99", "price_old": "119.99", "part": "Protection", "store": "Bike Mart",
+                "availability": "In stock",
+                "technical_offers": [{"available": True, "price": 59.99, "compare": 119.99,
+                                      "specs": {"helmet_type": ["Half-shell"]}}],
+            }]
+        }
+        mtb_html = build_report_html(mtb_data, {}, generated_at=GENERATED, sport=sports.MTB)
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            site = root / "site"
+            site.mkdir()
+            # Default write_page() keeps inline data while SHRED_EXTERNAL_DATA is unset.
+            write_page(skate_html, str(site / "inline.html"))
+            self.assertFalse((site / "catalog.json").exists())
+
+            # external_data=True splits Skate + MTB sibling files cleanly.
+            self.assertTrue(write_page(skate_html, str(site / "sale_items_chart.html"), external_data=True))
+            self.assertFalse(write_page(skate_html, str(site / "sale_items_chart.html"), external_data=True))
+            self.assertTrue((site / "catalog.json").is_file())
+            self.assertTrue((site / "sections.json").is_file())
+            self.assertFalse((site / "technical.json").exists())
+
+            # SHRED_EXTERNAL_DATA=1 enables external split automatically.
+            with mock.patch.dict(os.environ, {"SHRED_EXTERNAL_DATA": "1"}):
+                self.assertTrue(write_page(mtb_html, str(site / "mtb" / "sale_items_chart.html")))
+            self.assertTrue((site / "mtb" / "catalog.json").is_file())
+            self.assertTrue((site / "mtb" / "technical.json").is_file())
+            self.assertTrue((site / "mtb" / "sections.json").is_file())
+            mtb_page_text = (site / "mtb" / "sale_items_chart.html").read_text(encoding="utf-8")
+            self.assertIn('href="technical.json?v=2026-10-28T15%3A23%3A36%2B00%3A00"', mtb_page_text)
+            self.assertIn('id="technicalCatalog" data-src="technical.json?v=2026-10-28T15%3A23%3A36%2B00%3A00"></script>', mtb_page_text)
+
+            # Claude's backend readers (search_index and landing_pages) read sibling JSON seamlessly.
+            mtb_rows = search_index.rows_of(str(site / "mtb" / "sale_items_chart.html"))
+            self.assertEqual(len(mtb_rows), 1)
+            self.assertIn("Half-shell", mtb_rows[0].get("specs", ""))
+            skate_cat, _ = landing_pages.catalog_of(sports.SKATE, root=site)
+            self.assertEqual(skate_cat["items"]["0"]["url"], URL)
+
+            # previews.shreddeals copies catalog.json & sections.json alongside history.json.
+            publish(site, catalogs={})
+            preview_index = build_shreddeals(root / "preview", source=site)
+            preview_skate = preview_index.parent / "skate"
+            self.assertTrue((preview_skate / "catalog.json").is_file())
+            self.assertTrue((preview_skate / "sections.json").is_file())
 
 
 if __name__ == "__main__":

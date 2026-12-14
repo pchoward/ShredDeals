@@ -3932,7 +3932,14 @@ def render_page(data, changes, price_history=None, failed_keys=None, generated_a
 
 
 HISTORY_FILE = "history.json"
+CATALOG_FILE = "catalog.json"
+TECHNICAL_FILE = "technical.json"
+SECTIONS_FILE = "sections.json"
 _HISTORY_BLOCK = re.compile(r'\n?<script type="application/json" id="historyJson">(.*?)</script>', re.S)
+_CATALOG_BLOCK = re.compile(r'<script type="application/json" id="catalogJson">(.*?)</script>', re.S)
+_TECHNICAL_BLOCK = re.compile(r'<script type="application/json" id="technicalCatalog">(.*?)</script>', re.S)
+_ATL_BLOCK = re.compile(r'<script type="application/json" id="atlData">(.*?)</script>', re.S)
+_GONE_BLOCK = re.compile(r'<script type="application/json" id="goneData">(.*?)</script>', re.S)
 SHARED_INLINE_SEARCH_JS_FILES = ("truck-fit.js", "search/vendor/minisearch.js", "search/search.js")
 SHARED_SEARCH_JS_FILES = (
     "truck-fit.js",
@@ -4040,6 +4047,83 @@ def split_history(html):
     return page, history + "\n"
 
 
+def split_page_data(html):
+    """``(page, files)``: move inline catalog, technical and section JSON into sibling files.
+
+    Track 4 contract (docs/next-level-plan.md):
+    - ``catalog.json``: payload of ``#catalogJson`` (preloaded in ``<head>``).
+    - ``technical.json``: payload of ``#technicalCatalog`` when present (preloaded).
+    - ``sections.json``: ``{"generated", "atl", "gone"}`` replacing ``#atlData``
+      and ``#goneData`` (fetched lazily only when those sections open; not preloaded).
+
+    Empty ``<script type="application/json" id="..." data-src="..."></script>``
+    markers stay in the HTML so page.js can read inline JSON first (tests,
+    standalone fixtures, legacy pages) and fetch sibling files when split.
+    """
+    files = {}
+    preloads = []
+    generated = ""
+
+    cat_match = _CATALOG_BLOCK.search(html)
+    if cat_match:
+        raw_catalog = cat_match.group(1)
+        try:
+            generated = str(json.loads(raw_catalog).get("generated") or "")
+        except ValueError:
+            generated = ""
+        cat_ver = quote(generated, safe="") if generated else _asset_version(raw_catalog)
+        cat_url = f"{CATALOG_FILE}?v={cat_ver}"
+        html = (
+            html[: cat_match.start()]
+            + f'<script type="application/json" id="catalogJson" data-src="{cat_url}"></script>'
+            + html[cat_match.end():]
+        )
+        preloads.append(f'<link rel="preload" href="{cat_url}" as="fetch" crossorigin="anonymous">')
+        files[CATALOG_FILE] = raw_catalog + "\n"
+
+    tech_match = _TECHNICAL_BLOCK.search(html)
+    if tech_match:
+        raw_tech = tech_match.group(1)
+        tech_ver = quote(generated, safe="") if generated else _asset_version(raw_tech)
+        tech_url = f"{TECHNICAL_FILE}?v={tech_ver}"
+        html = (
+            html[: tech_match.start()]
+            + f'<script type="application/json" id="technicalCatalog" data-src="{tech_url}"></script>'
+            + html[tech_match.end():]
+        )
+        preloads.append(f'<link rel="preload" href="{tech_url}" as="fetch" crossorigin="anonymous">')
+        files[TECHNICAL_FILE] = raw_tech + "\n"
+
+    atl_match = _ATL_BLOCK.search(html)
+    gone_match = _GONE_BLOCK.search(html)
+    if atl_match or gone_match:
+        atl_rows = json.loads(atl_match.group(1)) if atl_match else []
+        gone_rows = json.loads(gone_match.group(1)) if gone_match else []
+        sections_json = json.dumps(
+            {"generated": generated, "atl": atl_rows, "gone": gone_rows},
+            separators=(",", ":"),
+        )
+        sec_ver = quote(generated, safe="") if generated else _asset_version(sections_json)
+        sec_url = f"{SECTIONS_FILE}?v={sec_ver}"
+        if atl_match:
+            html = _ATL_BLOCK.sub(
+                f'<script type="application/json" id="atlData" data-src="{sec_url}"></script>',
+                html,
+                count=1,
+            )
+        if gone_match:
+            html = _GONE_BLOCK.sub(
+                f'<script type="application/json" id="goneData" data-src="{sec_url}"></script>',
+                html,
+                count=1,
+            )
+        files[SECTIONS_FILE] = sections_json + "\n"
+
+    if preloads:
+        html = html.replace("</head>", "".join(preloads) + "</head>", 1)
+    return html, files
+
+
 def _replace_text(path, text):
     """Write ``text`` atomically. True when the file changed."""
     if os.path.exists(path):
@@ -4053,22 +4137,33 @@ def _replace_text(path, text):
     return True
 
 
-def write_page(html, page_path, history_path=None, *, external_assets=True):
-    """Publish the page and its history.json next to it. True when either changed.
+def write_page(html, page_path, history_path=None, *, external_assets=True, external_data=None):
+    """Publish the page and its sibling JSON files next to it. True when anything changed.
 
-    History first, so a published page never asks for a history file that is
-    not there yet.
+    Data files are written before the page, so a published page never asks for a
+    JSON file that is not there yet. ``external_data`` defaults to False (or
+    ``SHRED_EXTERNAL_DATA=1``) while commit-based scrapes still publish inline
+    pages; deploy-time builds (Track 8 step 2) enable it to split catalog.json,
+    technical.json and sections.json.
     """
+    if external_data is None:
+        external_data = os.environ.get("SHRED_EXTERNAL_DATA") == "1"
     page, history = split_history(html)
     if external_assets:
         page = split_shared_assets(page)
+    data_files = {}
+    if external_data:
+        page, data_files = split_page_data(page)
     folder = os.path.dirname(page_path)
     if folder:
         os.makedirs(folder, exist_ok=True)  # a sport's first page (bmx/)
     changed = False
+    base_dir = os.path.dirname(page_path) or "."
     if history is not None:
-        target = history_path or os.path.join(os.path.dirname(page_path) or ".", HISTORY_FILE)
-        changed = _replace_text(target, history)
+        target = history_path or os.path.join(base_dir, HISTORY_FILE)
+        changed = _replace_text(target, history) or changed
+    for name, content in data_files.items():
+        changed = _replace_text(os.path.join(base_dir, name), content) or changed
     return _replace_text(page_path, page) or changed
 
 

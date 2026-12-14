@@ -6,8 +6,10 @@
     const create=factory();
     if(typeof module==='object'&&module.exports)module.exports=create;
     else {
+        root.createSportSpecFilters=create;
         const node=document.getElementById('technicalCatalog');
-        if(node){root.SportSpecFilters=create(JSON.parse(node.textContent));
+        const raw=node&&node.textContent?node.textContent.trim():'';
+        if(raw){root.SportSpecFilters=create(JSON.parse(raw));
             document.addEventListener('DOMContentLoaded',()=>root.SportSpecFilters.mount(document));}
     }
 })(typeof window==='undefined'?this:window,function(){

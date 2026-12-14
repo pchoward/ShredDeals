@@ -422,6 +422,7 @@ let sparkPinned = false;
 let renamingId = "";
 
 let catalogData = null;
+let technicalCatalogData = null;
 let rowList = null;
 let rowById = null;
 let cardById = null;
@@ -433,9 +434,10 @@ let scanDayValue = null;
 function catalog() {
     if (catalogData) return catalogData;
     const node = document.getElementById("catalogJson");
-    if (!node) return { items: {}, views: [] };
+    const raw = node && node.textContent ? node.textContent.trim() : "";
+    if (!raw) return { items: {}, views: [] };
     try {
-        catalogData = JSON.parse(node.textContent);
+        catalogData = JSON.parse(raw);
     } catch (err) {
         catalogData = { items: {}, views: [] };
     }
@@ -2169,9 +2171,12 @@ function ensureSearchIndex() {
 function technicalSearchWords() {
     const out = {};
     const node = document.getElementById("technicalCatalog");
-    if (!node) return out;
-    let catalog;
-    try { catalog = JSON.parse(node.textContent); } catch (error) { return out; }
+    let catalog = technicalCatalogData;
+    if (!catalog) {
+        const raw = node && node.textContent ? node.textContent.trim() : "";
+        if (!raw) return out;
+        try { catalog = JSON.parse(raw); } catch (error) { return out; }
+    }
     const params = new Map((catalog?.fields || []).map(field => [field.key, field.param]));
     Object.entries((catalog && catalog.items) || {}).forEach(([url, item]) => {
         const seen = new Set();
@@ -3827,6 +3832,9 @@ function applySectionFilters() {
         const content = section.querySelector(".section-content");
         const collapsed = !!(content && content.classList.contains("collapsed"));
         const records = typeof sectionRecords === "function" ? sectionRecords(id) : null;
+        if (records === null && collapsed && !section.dataset.hydrated && typeof sectionExternalSrc === "function" && sectionExternalSrc(id)) {
+            return;
+        }
         let shown = 0;
         if (records && collapsed && !section.dataset.hydrated) {
             for (let i = 0; i < records.length; i++) {
@@ -5591,28 +5599,87 @@ function buildRowCells(row, item) {
 }
 
 const sectionRecordCache = Object.create(null);
+let sectionsStatus = "";
+let sectionsWaiters = [];
+
+function sectionDataNode(sectionId) {
+    const dataId = sectionId === "atlSection" ? "atlData" : sectionId === "goneSection" ? "goneData" : "";
+    return dataId ? document.getElementById(dataId) : null;
+}
+
+function sectionExternalSrc(sectionId) {
+    const node = sectionDataNode(sectionId);
+    if (!node) return "";
+    const raw = node.textContent ? node.textContent.trim() : "";
+    if (raw) return "";
+    return node.getAttribute("data-src") || "";
+}
+
+function parseSectionTuples(sectionId, raw) {
+    return (Array.isArray(raw) ? raw : []).map(tuple => {
+        if (sectionId === "atlSection") {
+            const [store, part, brand, name, url, link, price, lowdate, obs, title] = tuple;
+            const search = [name, store, part, brand, "all-time low"].filter(Boolean).join(" ");
+            return { dataset: { store, part, brand, name, url, link: link || url, price: price == null ? "" : String(price), lowdate, observations: obs === "" ? "" : String(obs), title: title || "All-time low", search } };
+        }
+        const [store, part, brand, name, url, link, price, seen, stageKey] = tuple;
+        const stage = _STAGE_LABELS[stageKey] || "";
+        const search = [name, store, part, brand, stage].filter(Boolean).join(" ");
+        return { dataset: { store, part, brand, name, url, link: link || url, price: price == null ? "" : String(price), seen, stage, stageKey, search } };
+    });
+}
+
+function whenSections(url, fn) {
+    if (sectionsStatus === "ready") {
+        fn();
+        return;
+    }
+    if (sectionsStatus === "failed" || !url) return;
+    sectionsWaiters.push(fn);
+    if (sectionsStatus === "loading") return;
+    sectionsStatus = "loading";
+    const finish = ok => {
+        sectionsStatus = ok ? "ready" : "failed";
+        const waiters = sectionsWaiters;
+        sectionsWaiters = [];
+        if (!ok) return;
+        waiters.forEach(waiter => {
+            try { waiter(); } catch (err) { console.warn("Section update failed", err); }
+        });
+    };
+    if (typeof fetch !== "function") {
+        finish(false);
+        return;
+    }
+    fetch(url).then(response => {
+        if (!response || !response.ok) throw new Error("HTTP " + (response ? response.status : "0"));
+        return response.json();
+    }).then(payload => {
+        sectionRecordCache["atlSection"] = parseSectionTuples("atlSection", payload && payload.atl);
+        sectionRecordCache["goneSection"] = parseSectionTuples("goneSection", payload && payload.gone);
+        finish(true);
+    }).catch(err => {
+        console.warn("Could not load sections.json", err);
+        finish(false);
+    });
+}
 
 function sectionRecords(sectionId) {
     if (sectionRecordCache[sectionId] !== undefined) return sectionRecordCache[sectionId];
-    const dataId = sectionId === "atlSection" ? "atlData" : sectionId === "goneSection" ? "goneData" : "";
-    const node = dataId ? document.getElementById(dataId) : null;
+    const node = sectionDataNode(sectionId);
     if (!node) {
         sectionRecordCache[sectionId] = null;
         return null;
     }
+    const rawText = node.textContent ? node.textContent.trim() : "";
+    if (!rawText) {
+        // External sections.json loads lazily when the user opens the section.
+        if (node.getAttribute("data-src")) return null;
+        sectionRecordCache[sectionId] = null;
+        return null;
+    }
     try {
-        const raw = JSON.parse(node.textContent);
-        const list = (Array.isArray(raw) ? raw : []).map(tuple => {
-            if (sectionId === "atlSection") {
-                const [store, part, brand, name, url, link, price, lowdate, obs, title] = tuple;
-                const search = [name, store, part, brand, "all-time low"].filter(Boolean).join(" ");
-                return { dataset: { store, part, brand, name, url, link: link || url, price: price == null ? "" : String(price), lowdate, observations: obs === "" ? "" : String(obs), title: title || "All-time low", search } };
-            }
-            const [store, part, brand, name, url, link, price, seen, stageKey] = tuple;
-            const stage = _STAGE_LABELS[stageKey] || "";
-            const search = [name, store, part, brand, stage].filter(Boolean).join(" ");
-            return { dataset: { store, part, brand, name, url, link: link || url, price: price == null ? "" : String(price), seen, stage, stageKey, search } };
-        });
+        const list = parseSectionTuples(sectionId, JSON.parse(rawText));
         sectionRecordCache[sectionId] = list;
         return list;
     } catch (err) {
@@ -5625,6 +5692,17 @@ function hydrateSection(sectionId) {
     const section = document.getElementById(sectionId);
     if (!section || section.dataset.hydrated) return;
     const records = sectionRecords(sectionId);
+    if (records === null) {
+        const src = sectionExternalSrc(sectionId);
+        if (src) {
+            whenSections(src, () => {
+                hydrateSection(sectionId);
+                applySectionFilters();
+                if (sectionId === "goneSection") paintEmptyState();
+            });
+            return;
+        }
+    }
     const tbody = section.querySelector("tbody");
     section.dataset.hydrated = "1";
     if (!records || !tbody || tbody.firstChild) return;
@@ -9466,9 +9544,45 @@ function initPromoStrip() {
     repaintPromoStrip();
 }
 
+function bootPage() {
+    const catNode = document.getElementById("catalogJson");
+    const techNode = document.getElementById("technicalCatalog");
+    const catSrc = catNode && !(catNode.textContent && catNode.textContent.trim()) ? (catNode.getAttribute("data-src") || "") : "";
+    const techSrc = techNode && !(techNode.textContent && techNode.textContent.trim()) ? (techNode.getAttribute("data-src") || "") : "";
+    if (!catSrc && !techSrc) {
+        init();
+        return;
+    }
+    const fetchJson = url => {
+        if (!url) return Promise.resolve(null);
+        return fetch(url).then(response => {
+            if (!response || !response.ok) throw new Error("HTTP " + (response ? response.status : "0"));
+            return response.json();
+        });
+    };
+    Promise.all([fetchJson(catSrc), fetchJson(techSrc)]).then(([catPayload, techPayload]) => {
+        if (catPayload && typeof catPayload === "object") catalogData = catPayload;
+        if (techPayload && typeof techPayload === "object") {
+            technicalCatalogData = techPayload;
+            if (typeof window !== "undefined" && typeof window.createSportSpecFilters === "function") {
+                window.SportSpecFilters = window.createSportSpecFilters(techPayload);
+                window.SportSpecFilters.mount(document);
+            }
+        }
+        init();
+    }).catch(err => {
+        console.warn("Could not load catalog data", err);
+        const empty = document.getElementById("emptyState");
+        if (empty) {
+            empty.hidden = false;
+            empty.textContent = "Could not load catalog data. Reload the page to try again.";
+        }
+    });
+}
+
 document.addEventListener("DOMContentLoaded", initPromoStrip);
 document.addEventListener("DOMContentLoaded", updateAgo);
-document.addEventListener("DOMContentLoaded", init);
+document.addEventListener("DOMContentLoaded", bootPage);
 
 /* ALERTS_UI_START
    Email alerts for the static page.

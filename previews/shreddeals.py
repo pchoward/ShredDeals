@@ -127,10 +127,11 @@ def build(output, source=SOURCE, config_path=HERE/'sports.json'):
     # Approved shared catalog assets live under navigation/. Refuse any other
     # local script or link rather than silently dropping unknown dependencies.
     approved_nav = {f'navigation/{name}' for name in ('page.css', 'mobile.css', 'page.js', 'sport-filters.js', 'search.js')}
-    local_scripts = [ref.split('?', 1)[0] for ref in re.findall(r'<script[^>]+src=["\'](?!https?://)([^"\']+)', html, re.I)]
-    local_links = [ref.split('?', 1)[0] for ref in re.findall(r'<link[^>]+href=["\'](?!https?://|data:|#)([^"\']+)', html, re.I)]
+    approved_data = {'history.json', 'catalog.json', 'technical.json', 'sections.json'}
+    local_scripts = [ref.split('?', 1)[0] for ref in re.findall(r'<script[^>]*\ssrc=["\'](?!https?://)([^"\']+)', html, re.I)]
+    local_links = [ref.split('?', 1)[0] for ref in re.findall(r'<link[^>]*\shref=["\'](?!https?://|data:|#)([^"\']+)', html, re.I)]
     referenced_nav = {ref for ref in (*local_scripts, *local_links) if ref in approved_nav}
-    if any(ref not in approved_nav for ref in local_scripts) or any(ref != 'history.json' and ref not in approved_nav for ref in local_links):
+    if any(ref not in approved_nav for ref in local_scripts) or any(ref not in approved_data and ref not in approved_nav for ref in local_links):
         raise ValueError('New local asset dependencies need review before copying')
     for ref in referenced_nav:
         if not (source / ref).is_file():
@@ -147,6 +148,10 @@ def build(output, source=SOURCE, config_path=HERE/'sports.json'):
     html = html.replace('<head>', '<head>'+policy+'<script src="../skate-bridge.js"></script>', 1)
     (output/'skate/sale_items_chart.html').write_text(html)
     shutil.copyfile(history, output/'skate/history.json')
+    for name in ('catalog.json', 'technical.json', 'sections.json'):
+        sibling = source / name
+        if sibling.is_file():
+            shutil.copyfile(sibling, output / 'skate' / name)
     for name in ('navigation.js','navigation.css','skate-bridge.js'):
         shutil.copyfile(HERE/name, output/name)
     (output/'index.html').write_text(render_shell(config))
