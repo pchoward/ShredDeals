@@ -6,6 +6,14 @@
         if (window.parent.location.origin !== location.origin || !window.parent.ShredNavigation) return;
     } catch (_) { return; }
     window.shredBridgeInstalled = true;
+    window.__shredIsExternalCatalog = function (doc) {
+        if (!doc || typeof doc.getElementById !== "function") return false;
+        for (const id of ["catalogJson", "technicalCatalog"]) {
+            const node = doc.getElementById(id);
+            if (node && node.getAttribute && node.getAttribute("data-src") && !(node.textContent && node.textContent.trim())) return true;
+        }
+        return false;
+    };
     const replace = history.replaceState.bind(history);
     function send(action) {
         window.parent.postMessage({ type: "shreddeals:skate-url", href: location.href, action, state: history.state, seq: window.__shredSearchSeq || 0 }, location.origin);
@@ -187,8 +195,13 @@
             observer.observe(renderedSearch, {childList:true, subtree:true, characterData:true});
             window.addEventListener('pagehide', () => observer.disconnect(), {once:true});
         }
-        // Let the catalog's DOMContentLoaded handlers restore URL/search state first.
-        setTimeout(sync, 0);
+        // Let the catalog's DOMContentLoaded handlers (or async external data boot)
+        // restore URL/search state first.
+        if (window.__shredIsExternalCatalog?.(document) && !document.shredCatalogReady) {
+            document.addEventListener("shreddeals:catalog-ready", sync, {once:true});
+        } else {
+            setTimeout(sync, 0);
+        }
     }
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", wireSearch);
     else wireSearch();
@@ -201,6 +214,7 @@
     let mounted = false;
     function mountCategories() {
         if (window.document !== catalogDocument) return;
+        if (window.__shredIsExternalCatalog?.(catalogDocument) && !catalogDocument.shredCatalogReady) return;
         const source = catalogDocument.getElementById('partFilters');
         const app = window.parent.shredApp;
         if (!source || !app || app.state().scope) return;
@@ -225,7 +239,8 @@
     function isCurrent(){return window.document===catalogDocument;}
     function mount(){
         if(mounted||!isCurrent())return;
-        if(!catalogDocument.shredCatalogReady&&catalogDocument.readyState!=='complete')return;
+        const legacyComplete=!window.__shredIsExternalCatalog?.(catalogDocument)&&catalogDocument.readyState==='complete';
+        if(!catalogDocument.shredCatalogReady&&!legacyComplete)return;
         if(typeof catalog!=='function')return; // A cancelled page can be complete before its script ran.
         const tools=document.getElementById('personalTools');
         if(!tools)return; // Explore does not expose catalog personal tools.
@@ -278,18 +293,27 @@
     if (!window.shredBridgeInstalled) return;
     const catalogDocument = document;
     function reveal() {
-        if (!catalogDocument.documentElement.classList.contains("shred-embedded")) return;
+        if (window.document !== catalogDocument || !catalogDocument.documentElement.classList.contains("shred-embedded")) return;
         const explore = catalogDocument.getElementById("inventory");
-        const legacyReady = catalogDocument.readyState === "complete" && typeof window.dealRows === "function";
+        const legacyReady = !window.__shredIsExternalCatalog?.(catalogDocument) &&
+            catalogDocument.readyState === "complete" && typeof window.dealRows === "function";
         if (catalogDocument.shredCatalogReady || explore?.firstElementChild || legacyReady) {
             window.parent.shredApp?.catalogReady?.(window, catalogDocument);
         }
     }
+    function reportError(event) {
+        if (window.document !== catalogDocument || !catalogDocument.documentElement.classList.contains("shred-embedded")) return;
+        const detail = (event && event.detail) || catalogDocument.shredCatalogFailed;
+        if (!detail) return;
+        window.parent.shredApp?.catalogFailed?.(window, catalogDocument, detail);
+    }
     catalogDocument.addEventListener("shreddeals:catalog-ready", reveal, {once:true});
+    catalogDocument.addEventListener("shreddeals:catalog-error", reportError);
     window.addEventListener("load", reveal, {once:true});
     if (catalogDocument.readyState === "loading") {
         catalogDocument.addEventListener("DOMContentLoaded", reveal, {once:true});
     } else {
         reveal();
     }
+    if (catalogDocument.shredCatalogFailed) reportError();
 })();

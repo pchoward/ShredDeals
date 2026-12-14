@@ -23,6 +23,10 @@ __TAGLINE__
 <p id="catalogLoadingStatus" class="sr-only" role="status"></p>
 <div class="catalog-skeleton" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
 </div>
+<div id="catalogError" class="catalog-error" role="alert" hidden>
+<p id="catalogErrorMessage">Could not load this catalog.</p>
+<button id="catalogRetry" type="button">Try again</button>
+</div>
 <iframe id="skateFrame" title="Deals catalog" hidden></iframe>
 </div>
 <section id="topDeals" aria-labelledby="topDealsTitle" data-nosnippet hidden>
