@@ -1440,40 +1440,150 @@
         "Willis Ski and Board": 652,
         "Exodus": 629
       }
+    },
+    {
+      "date": "2026-12-15",
+      "results": {
+        "Aspen Ski and Board_Apparel": {
+          "count": 199,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 214,
+            "baseline_samples": 13,
+            "median_absolute_deviation": 10,
+            "actual_count": 199,
+            "percentage_change": -7.0,
+            "reason": "normal_variation"
+          }
+        },
+        "Exodus_Apparel": {
+          "count": 242,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 267,
+            "baseline_samples": 13,
+            "median_absolute_deviation": 3,
+            "actual_count": 242,
+            "percentage_change": -9.4,
+            "reason": "normal_variation"
+          }
+        },
+        "Peter Glenn_Apparel": {
+          "count": 175,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 183,
+            "baseline_samples": 9,
+            "median_absolute_deviation": 3,
+            "actual_count": 175,
+            "percentage_change": -4.4,
+            "reason": "normal_variation"
+          }
+        },
+        "Skipro_Apparel": {
+          "count": 577,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 500,
+            "baseline_samples": 13,
+            "median_absolute_deviation": 5,
+            "actual_count": 577,
+            "percentage_change": 15.4,
+            "reason": "normal_variation"
+          }
+        },
+        "Tactics_Apparel": {
+          "count": 238,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 279.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 7.5,
+            "actual_count": 238,
+            "percentage_change": -14.7,
+            "reason": "normal_variation"
+          }
+        },
+        "The Pro Ski and Ride_Apparel": {
+          "count": 17,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 18,
+            "baseline_samples": 13,
+            "median_absolute_deviation": 1,
+            "actual_count": 17,
+            "percentage_change": -5.6,
+            "reason": "normal_variation"
+          }
+        },
+        "Utah Ski_Apparel": {
+          "count": 239,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 248,
+            "baseline_samples": 13,
+            "median_absolute_deviation": 5,
+            "actual_count": 239,
+            "percentage_change": -3.6,
+            "reason": "normal_variation"
+          }
+        },
+        "Willis Ski and Board_Apparel": {
+          "count": 350,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 361,
+            "baseline_samples": 13,
+            "median_absolute_deviation": 6,
+            "actual_count": 350,
+            "percentage_change": -3.0,
+            "reason": "normal_variation"
+          }
+        }
+      },
+      "scanned_at": "2026-12-15T10:51:26+00:00",
+      "feeds": {
+        "Aspen Ski and Board": 861,
+        "Skipro": 2187,
+        "The Pro Ski and Ride": 149,
+        "Utah Ski": 540,
+        "Willis Ski and Board": 651,
+        "Exodus": 624
+      }
     }
   ],
   "baseline": {
     "Aspen Ski and Board_Apparel": {
-      "date": "2026-12-14",
-      "count": 200
+      "date": "2026-12-15",
+      "count": 199
     },
     "Exodus_Apparel": {
-      "date": "2026-12-14",
-      "count": 246
+      "date": "2026-12-15",
+      "count": 242
     },
     "Skipro_Apparel": {
-      "date": "2026-12-14",
-      "count": 556
+      "date": "2026-12-15",
+      "count": 577
     },
     "Tactics_Apparel": {
-      "date": "2026-12-14",
-      "count": 246
+      "date": "2026-12-15",
+      "count": 238
     },
     "The Pro Ski and Ride_Apparel": {
-      "date": "2026-12-14",
+      "date": "2026-12-15",
       "count": 17
     },
     "Utah Ski_Apparel": {
-      "date": "2026-12-14",
-      "count": 238
+      "date": "2026-12-15",
+      "count": 239
     },
     "Willis Ski and Board_Apparel": {
-      "date": "2026-12-14",
+      "date": "2026-12-15",
       "count": 350
     },
     "Peter Glenn_Apparel": {
-      "date": "2026-12-14",
-      "count": 178
+      "date": "2026-12-15",
+      "count": 175
     }
   },
   "completeness_baseline": {
@@ -1529,6 +1639,10 @@
       {
         "date": "2026-12-14",
         "count": 200
+      },
+      {
+        "date": "2026-12-15",
+        "count": 199
       }
     ],
     "Exodus_Apparel": [
@@ -1583,6 +1697,10 @@
       {
         "date": "2026-12-14",
         "count": 246
+      },
+      {
+        "date": "2026-12-15",
+        "count": 242
       }
     ],
     "Peter Glenn_Apparel": [
@@ -1621,6 +1739,10 @@
       {
         "date": "2026-12-14",
         "count": 178
+      },
+      {
+        "date": "2026-12-15",
+        "count": 175
       }
     ],
     "Skipro_Apparel": [
@@ -1675,13 +1797,13 @@
       {
         "date": "2026-12-14",
         "count": 556
+      },
+      {
+        "date": "2026-12-15",
+        "count": 577
       }
     ],
     "Tactics_Apparel": [
-      {
-        "date": "2026-11-29",
-        "count": 312
-      },
       {
         "date": "2026-12-01",
         "count": 298
@@ -1733,6 +1855,10 @@
       {
         "date": "2026-12-14",
         "count": 246
+      },
+      {
+        "date": "2026-12-15",
+        "count": 238
       }
     ],
     "The Pro Ski and Ride_Apparel": [
@@ -1786,6 +1912,10 @@
       },
       {
         "date": "2026-12-14",
+        "count": 17
+      },
+      {
+        "date": "2026-12-15",
         "count": 17
       }
     ],
@@ -1841,6 +1971,10 @@
       {
         "date": "2026-12-14",
         "count": 238
+      },
+      {
+        "date": "2026-12-15",
+        "count": 239
       }
     ],
     "Willis Ski and Board_Apparel": [
@@ -1894,6 +2028,10 @@
       },
       {
         "date": "2026-12-14",
+        "count": 350
+      },
+      {
+        "date": "2026-12-15",
         "count": 350
       }
     ]
