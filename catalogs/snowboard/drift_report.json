@@ -1,41 +1,21 @@
 {
-  "checked_at": "2026-12-15T11:36:05+00:00",
+  "checked_at": "2026-12-15T12:05:51+00:00",
   "counts": {
     "action": 0,
-    "watch": 3
+    "watch": 1
   },
   "date": "2026-12-15",
   "findings": [
     {
-      "field": "age",
-      "items": 778,
-      "key": "Tactics_Protection",
-      "kind": "fill",
-      "level": "watch",
-      "median": 0.6,
-      "share": 0.122,
-      "store": "Tactics"
-    },
-    {
       "field": "brand",
-      "items": 778,
+      "items": 305,
       "key": "Tactics_Protection",
       "kind": "fill",
       "level": "watch",
       "median": 0.514,
-      "share": 0.136,
-      "store": "Tactics"
-    },
-    {
-      "field": "protects",
-      "items": 778,
-      "key": "Tactics_Protection",
-      "kind": "fill",
-      "level": "watch",
-      "median": 0.6,
-      "share": 0.122,
+      "share": 0.252,
       "store": "Tactics"
     }
   ],
-  "last_scrape": "2026-12-15T11:32:15+00:00"
+  "last_scrape": "2026-12-15T12:03:27+00:00"
 }
