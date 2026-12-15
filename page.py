@@ -3937,7 +3937,6 @@ def render_page(data, changes, price_history=None, failed_keys=None, generated_a
         f"const PACK_FILTER_VALUES = {json.dumps({'packSizes': packs.VOLUME_SIZES, 'packTypes': packs.PACK_TYPES})};</script>"
     )
     chunks.append(f"<script>{_shared_page_js()}</script>")
-    chunks.append('''<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "542cbf4d24534b70be3715cefe0e6a8e"}'></script><!-- End Cloudflare Web Analytics -->''')
     chunks.append("</body></html>")
     return "\n".join(chunk for chunk in chunks if chunk)
 

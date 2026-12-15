@@ -9,7 +9,7 @@ from pathlib import Path
 import re
 import shutil
 
-from sports.site import CLOUDFLARE_BEACON, TAGLINE, metadata, sport_link
+from sports.site import TAGLINE, metadata, sport_link
 
 SOURCE = Path(__file__).resolve().parents[1]
 HERE = Path(__file__).resolve().parent
@@ -82,7 +82,6 @@ def render_shell(config, asset_prefix='', *, publisher_pages=True):
                 '<a href="/privacy/">Privacy</a><a href="/terms/">Terms</a>'
                 '<a href="/affiliate-disclosure/">Affiliate disclosure</a></nav></footer>',
             )
-        template = template.replace('</body>', CLOUDFLARE_BEACON + '</body>', 1)
     template = template.replace('<!-- publisher-navigation -->', '')
     template = template.replace('__TAGLINE__', f'<h1 class="site-tagline">{escape(TAGLINE)}</h1>' if production
                                 else '<h1 class="sr-only">ShredDeals</h1>')

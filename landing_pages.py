@@ -28,7 +28,6 @@ import re
 import sys
 from pathlib import Path
 
-from sports.site import CLOUDFLARE_BEACON
 
 ROOT = Path(__file__).resolve().parent
 ORIGIN = "https://shreddeals.com"
@@ -147,7 +146,7 @@ def _shell(title, description, canonical, body, json_ld="", current_sport=""):
             f'<nav class="sport-nav" aria-label="Sports">{hub_links}</nav></div></header>\n'
             f'<main>\n{body}\n</main>\n'
             f'<footer data-nosnippet><nav aria-label="ShredDeals pages">{footer}</nav></footer>\n'
-            f'{CLOUDFLARE_BEACON}\n</body>\n</html>\n')
+            '</body>\n</html>\n')
 
 
 def heading_page(sport, heading, type_slug, deals, total, stores, updated):
