@@ -15,9 +15,12 @@ from sports.site import CLOUDFLARE_BEACON, TAGLINE, metadata, sport_link
 # Remove this tag and its script-src host once the owner confirms AvantLink
 # has authenticated the site.
 AVANTLINK_VERIFICATION_HOST = 'https://classic.avantlink.com'
+# AvantLink's verifier looks for its tag exactly as supplied (http:// and a
+# literal &), so keep it byte for byte. The CSP still allows only the https
+# host, so browsers don't load this http script; only the verifier reads it.
 AVANTLINK_VERIFICATION = (
-    '<script type="text/javascript" src="https://classic.avantlink.com/affiliate_app_confirm.php'
-    '?mode=js&amp;authResponse=87d015cc96190d4f791b7c1644407ef4075b2957"></script>'
+    '<script type="text/javascript" src="http://classic.avantlink.com/affiliate_app_confirm.php'
+    '?mode=js&authResponse=87d015cc96190d4f791b7c1644407ef4075b2957"></script>'
 )
 
 SOURCE = Path(__file__).resolve().parents[1]
