@@ -207,6 +207,10 @@ class TacticsSnowScraper(tactics.TacticsScraper):
         super().__init__("Tactics", BASE + sale_path, part)
         self.deal_urls = tuple(DEALS + path for path in deals_paths)
         self.product_pages = product_pages  # Apparel reads its specs from the names
+        # Listings left out on purpose this run (scraper.py hands them to
+        # history.record_misses): they leave the catalog at once instead of
+        # being carried a day as a store miss.
+        self.catalog_scope_exclusions = {}
 
     def scrape(self):
         products, seen, read = [], set(), 0
@@ -219,6 +223,8 @@ class TacticsSnowScraper(tactics.TacticsScraper):
             for html in pages:
                 for item in self.parse(html):
                     if self.part == "Protection" and not is_protective(item.get("name")):
+                        if item.get("url"):
+                            self.catalog_scope_exclusions[item["url"]] = "catalog scope: not protective gear"
                         continue
                     if item.get("url") and item["url"] not in seen:
                         seen.add(item["url"])
