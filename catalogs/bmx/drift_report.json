@@ -1,10 +1,19 @@
 {
-  "checked_at": "2026-12-14T14:42:01+00:00",
+  "checked_at": "2026-12-15T16:15:42+00:00",
   "counts": {
-    "action": 0,
+    "action": 1,
     "watch": 0
   },
-  "date": "2026-12-14",
-  "findings": [],
-  "last_scrape": "2026-12-14T14:08:33+00:00"
+  "date": "2026-12-15",
+  "findings": [
+    {
+      "change": "drop",
+      "count": 5,
+      "kind": "volume",
+      "level": "action",
+      "median": 17,
+      "store": "Circuit BMX"
+    }
+  ],
+  "last_scrape": "2026-12-15T15:39:01+00:00"
 }
