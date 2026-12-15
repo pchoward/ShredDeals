@@ -56,6 +56,25 @@ SKATE_ROW_FILTERS = {
     "Packs": {"packtype": ("packtype", "Pack type"), "packsize": ("packsize", "Pack size")},
 }
 
+# Filters that describe one kind of part: only listings of that Type count
+# toward them, so tubes, tire levers, crank spindles and hub axles aren't
+# "missing" a tire width, crank length or driver (Codex, 2026-12-15).
+# (sport, filter) -> Types (the `kind` spec the page shows). A front hub or
+# wheel has no driver, so names saying "front" are left out of Driver.
+KIND_SCOPE = {
+    ("bmx", "tire_width"): ("Tires",),
+    ("bmx", "crank_length"): ("Cranks",),
+    ("bmx", "teeth"): ("Sprockets",),
+    ("bmx", "bar_rise"): ("Handlebars",),
+    ("bmx", "stem_type"): ("Stems",),
+    ("bmx", "stem_reach"): ("Stems",),
+    ("bmx", "fork_offset"): ("Forks",),
+    ("bmx", "seat_style"): ("Seats", "Seat Posts"),
+    ("bmx", "hub_holes"): ("Hubs", "Wheels", "Front Wheels", "Rear Wheels", "Wheelsets"),
+    ("bmx", "driver"): ("Hubs", "Wheels", "Rear Wheels", "Wheelsets", "Complete Bikes"),
+}
+_NOT_DRIVEN = ("front",)
+
 # --check thresholds. Small groups swing too much day to day to judge.
 LISTING_DROP = 0.25          # a sport losing this share of its listings
 STORE_MIN_LISTINGS = 10      # a store this big vanishing from a sport
@@ -95,6 +114,7 @@ class _Facet:
     def __init__(self, label, categories):
         self.label = label
         self.categories = categories
+        self.kinds = []
         self.eligible = 0
         self.populated = 0
         self.stores = defaultdict(lambda: [0, 0])
@@ -110,6 +130,7 @@ class _Facet:
         return {
             "label": self.label,
             "categories": self.categories,
+            "kinds": self.kinds,
             "eligible": self.eligible,
             "populated": self.populated,
             "pct": _pct(self.populated, self.eligible),
@@ -117,8 +138,17 @@ class _Facet:
         }
 
 
+def _of_kind(item, kinds, name, key):
+    """Whether a technical item is one of the Types a filter describes."""
+    found = {kind for offer in item.get("offers") or [] for kind in (offer.get("specs") or {}).get("kind") or []}
+    if not found & kinds:
+        return False
+    return not (key == "driver" and any(word in name.casefold().split() for word in _NOT_DRIVEN))
+
+
 def measure_sport(sport, catalog, technical):
     rows = list((catalog or {}).get("items", {}).values())
+    names = {row.get("url"): str(row.get("name") or "") for row in rows}
     store_of = {}
     headings = Counter()
     stores = Counter()
@@ -137,8 +167,12 @@ def measure_sport(sport, catalog, technical):
         categories = list(field.get("categories") or [])
         facet = facets[key] = _Facet(field.get("label") or key, categories)
         wanted = set(categories)
+        kinds = set(KIND_SCOPE.get((sport.id, key), ()))
+        facet.kinds = sorted(kinds)
         for url, item in technical.get("items", {}).items():
             if wanted and item.get("part") not in wanted:
+                continue
+            if kinds and not _of_kind(item, kinds, names.get(url, ""), key):
                 continue
             filled = any(_filled((offer.get("specs") or {}).get(key))
                          for offer in item.get("offers") or [])
@@ -270,6 +304,8 @@ def markdown(result, title="Data coverage baseline"):
                   "| Filter | Applies to | Filled | % |", "|---|---|---:|---:|"]
         for key, facet in data["facets"].items():
             scope = ", ".join(facet["categories"]) or "all"
+            if facet.get("kinds"):
+                scope = "Type " + ", ".join(facet["kinds"])
             pct = "" if facet["pct"] is None else f"{facet['pct']}%"
             lines.append(f"| {facet['label']} (`{key}`) | {scope} | {facet['populated']:,}/{facet['eligible']:,} | {pct} |")
         gaps = _gaps(data)
