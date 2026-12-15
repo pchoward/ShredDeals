@@ -148,6 +148,45 @@ class TacticsTests(unittest.TestCase):
         self.assertEqual([item["url"] for item in items], ["https://t/squad"])
         self.assertEqual(scraper.catalog_scope_exclusions, {"https://t/slx": "catalog scope: not protective gear"})
 
+    def test_saved_non_protective_listings_leave_without_a_disappearance(self):
+        """Codex, 2026-12-15: listings saved before the Protection rule
+        (miss_streak 1, no catalog_scope_reason) were carried for a day and
+        would then have read as Disappeared. A protective listing that goes
+        missing keeps the usual one-miss safeguard."""
+        import copy
+        from history import record_misses, recently_gone
+        from filters import filter_reason
+        key = "Tactics_Protection"
+        boot, lens, goggle = ("https://www.tactics.com/burton/slx-snowboard-boots/black",
+                              "https://www.tactics.com/anon/m4-lens", "https://www.tactics.com/smith/squad")
+        def row(url, name):
+            return {"name": name, "url": url, "part": "Protection", "store": "Tactics",
+                    "price_new": "50", "price_old": "100"}
+        def entry(name, streak=0):
+            found = {"name": name, "store": "Tactics", "part": "Protection", "prices": {"2026-12-15": 50.0},
+                     "first_seen": "2026-12-15", "last_seen": "2026-12-15", "stage": "new"}
+            if streak:
+                found.update(miss_streak=streak, miss_day="2026-12-15")
+            return found
+        previous = {key: [row(boot, "Burton SLX Snowboard Boots 2026 - black"),
+                          row(lens, "Anon M4 Toric Replacement Lenses - clear lens"),
+                          row(goggle, "Smith Squad Goggles")]}
+        history = {boot: entry("Burton SLX Snowboard Boots 2026 - black", streak=1),
+                   lens: entry("Anon M4 Toric Replacement Lenses - clear lens"),
+                   goggle: entry("Smith Squad Goggles")}
+        current = {key: [row(goggle, "Smith Squad Goggles")]}
+        with sports.SNOWBOARD.active():
+            self.assertEqual(filter_reason("Burton SLX Snowboard Boots 2026", "Protection", boot),
+                             "catalog scope: not protective gear")
+            self.assertIsNone(filter_reason("Burton SLX Snowboard Boots 2026", "Boots", boot))
+            self.assertIsNone(filter_reason("Burton SLX Snowboard Boots 2026", "Protection",
+                                            "https://www.peterglenn.com/slx"), "other stores are unchanged")
+            carried = record_misses(previous, copy.deepcopy(current), history, today="2026-12-16")
+            self.assertEqual(carried, {lens}, "the lens is carried after one miss; the boot is not")
+            self.assertEqual(history[boot]["miss_streak"], 1, "an out-of-scope listing adds no miss")
+            gone = {row["url"] for row in recently_gone(history, current, today="2026-12-17")}
+            self.assertNotIn(boot, gone)
+
 
 class ShopifyTests(unittest.TestCase):
     def test_ski_shops_snowboard_gear_only(self):

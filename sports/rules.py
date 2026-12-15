@@ -144,6 +144,14 @@ def snowboard(name, part, url="", price_new=None, price_old=None, description=""
         return "ski gear"
     if part != "Packs" and _BIKE_WORDS.search(name or ""):
         return "bike gear"
+    # Tactics' Protection bucket keeps only protective gear (2026-12-15).
+    # A catalog-scope reason, so listings saved before the rule leave at once
+    # instead of being carried as a store miss, and never count as gone
+    # (history._outside_catalog_scope).
+    if part == "Protection" and "tactics.com" in (url or "").lower():
+        from sports.protection import is_protective_gear
+        if not is_protective_gear(name):
+            return "catalog scope: not protective gear"
     # Snowskates, sleds and kids' toy boards aren't snowboards.
     if part == "Snowboards" and re.search(r"\bsnow\s*skates?\b|\bsleds?\b|\bsnow\s*decks?\b|\btoy\b", name or "", re.I):
         return "not a snowboard"
