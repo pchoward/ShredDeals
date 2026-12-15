@@ -16,8 +16,8 @@
  "schema": 1,
  "sports": {
   "bmx": {
-   "brands": 138,
-   "data_generated": "2026-12-15T16:39:45+00:00",
+   "brands": 137,
+   "data_generated": "2026-12-15T17:26:19+00:00",
    "facets": {
     "age": {
      "categories": [
@@ -273,10 +273,10 @@
       "Wheel Parts",
       "Wheels & Hubs"
      ],
-     "eligible": 287,
+     "eligible": 285,
      "kinds": [],
      "label": "Axle",
-     "pct": 10.8,
+     "pct": 10.9,
      "populated": 31,
      "stores": {
       "Albe's BMX": [
@@ -300,7 +300,7 @@
        0
       ],
       "Meseroll": [
-       13,
+       11,
        1
       ],
       "Powers BMX": [
@@ -437,11 +437,11 @@
     },
     "color": {
      "categories": [],
-     "eligible": 965,
+     "eligible": 963,
      "kinds": [],
      "label": "Color",
-     "pct": 49.9,
-     "populated": 482,
+     "pct": 49.8,
+     "populated": 480,
      "stores": {
       "187 Killer Pads": [
        5,
@@ -504,8 +504,8 @@
        4
       ],
       "Meseroll": [
-       18,
-       13
+       16,
+       11
       ],
       "Powers BMX": [
        198,
@@ -553,6 +553,28 @@
       ]
      }
     },
+    "crank_length": {
+     "categories": [
+      "Drivetrain"
+     ],
+     "eligible": 3,
+     "kinds": [
+      "Cranks"
+     ],
+     "label": "Crank Length",
+     "pct": 100.0,
+     "populated": 3,
+     "stores": {
+      "Albe's BMX": [
+       1,
+       1
+      ],
+      "Source BMX US": [
+       2,
+       2
+      ]
+     }
+    },
     "discipline": {
      "categories": [
       "Bikes",
@@ -570,7 +592,7 @@
       "Braking",
       "Brakes"
      ],
-     "eligible": 546,
+     "eligible": 544,
      "kinds": [],
      "label": "Discipline",
      "pct": 12.1,
@@ -597,7 +619,7 @@
        0
       ],
       "Meseroll": [
-       14,
+       12,
        0
       ],
       "Powers BMX": [
@@ -618,10 +640,10 @@
       "Wheels & Hubs",
       "Drivetrain"
      ],
-     "eligible": 287,
+     "eligible": 285,
      "kinds": [],
      "label": "Drive Side",
-     "pct": 18.8,
+     "pct": 18.9,
      "populated": 54,
      "stores": {
       "Albe's BMX": [
@@ -645,7 +667,7 @@
        0
       ],
       "Meseroll": [
-       10,
+       8,
        4
       ],
       "Powers BMX": [
@@ -665,7 +687,7 @@
       "Wheel Parts",
       "Wheels & Hubs"
      ],
-     "eligible": 97,
+     "eligible": 95,
      "kinds": [
       "Complete Bikes",
       "Hubs",
@@ -674,12 +696,12 @@
       "Wheelsets"
      ],
      "label": "Driver",
-     "pct": 13.4,
-     "populated": 13,
+     "pct": 28.4,
+     "populated": 27,
      "stores": {
       "Albe's BMX": [
        41,
-       5
+       19
       ],
       "Circuit BMX": [
        1,
@@ -690,7 +712,7 @@
        0
       ],
       "Meseroll": [
-       7,
+       5,
        2
       ],
       "Powers BMX": [
@@ -838,7 +860,7 @@
       "Wheel Parts",
       "Wheels & Hubs"
      ],
-     "eligible": 89,
+     "eligible": 87,
      "kinds": [
       "Front Wheels",
       "Hubs",
@@ -847,7 +869,7 @@
       "Wheelsets"
      ],
      "label": "Holes",
-     "pct": 31.5,
+     "pct": 32.2,
      "populated": 28,
      "stores": {
       "Albe's BMX": [
@@ -859,7 +881,7 @@
        0
       ],
       "Meseroll": [
-       7,
+       5,
        0
       ],
       "Powers BMX": [
@@ -879,10 +901,10 @@
       "Wheel Parts",
       "Wheels & Hubs"
      ],
-     "eligible": 219,
+     "eligible": 217,
      "kinds": [],
      "label": "Hub Type",
-     "pct": 23.7,
+     "pct": 24.0,
      "populated": 52,
      "stores": {
       "Albe's BMX": [
@@ -906,7 +928,7 @@
        1
       ],
       "Meseroll": [
-       10,
+       8,
        3
       ],
       "Powers BMX": [
@@ -921,11 +943,11 @@
     },
     "kind": {
      "categories": [],
-     "eligible": 965,
+     "eligible": 963,
      "kinds": [],
      "label": "Type",
      "pct": 85.7,
-     "populated": 827,
+     "populated": 825,
      "stores": {
       "187 Killer Pads": [
        5,
@@ -988,8 +1010,8 @@
        8
       ],
       "Meseroll": [
-       18,
-       17
+       16,
+       15
       ],
       "Powers BMX": [
        198,
@@ -1039,7 +1061,7 @@
     },
     "material": {
      "categories": [],
-     "eligible": 965,
+     "eligible": 963,
      "kinds": [],
      "label": "Material",
      "pct": 5.2,
@@ -1106,7 +1128,7 @@
        0
       ],
       "Meseroll": [
-       18,
+       16,
        0
       ],
       "Powers BMX": [
@@ -1700,12 +1722,12 @@
       "Tires"
      ],
      "label": "Tire Width",
-     "pct": 78.8,
-     "populated": 26,
+     "pct": 93.9,
+     "populated": 31,
      "stores": {
       "Albe's BMX": [
        15,
-       11
+       15
       ],
       "Kink": [
        1,
@@ -1717,7 +1739,7 @@
       ],
       "Powers BMX": [
        14,
-       13
+       14
       ],
       "Source BMX US": [
        2,
@@ -1771,10 +1793,10 @@
       "Wheels & Hubs",
       "Tires & Tubes"
      ],
-     "eligible": 344,
+     "eligible": 342,
      "kinds": [],
      "label": "Wheel size (in)",
-     "pct": 36.9,
+     "pct": 37.1,
      "populated": 127,
      "stores": {
       "Albe's BMX": [
@@ -1798,7 +1820,7 @@
        0
       ],
       "Meseroll": [
-       14,
+       12,
        5
       ],
       "Powers BMX": [
@@ -1827,9 +1849,9 @@
     "Seats & Posts": 68,
     "Tires & Tubes": 57,
     "Tools & Care": 12,
-    "Wheels & Hubs": 195
+    "Wheels & Hubs": 193
    },
-   "listings": 965,
+   "listings": 963,
    "stores": {
     "187 Killer Pads": 5,
     "7iDP": 9,
@@ -1846,7 +1868,7 @@
     "Haro": 26,
     "Kali": 2,
     "Kink": 10,
-    "Meseroll": 18,
+    "Meseroll": 16,
     "Powers BMX": 198,
     "SPoT": 1,
     "SkateWarehouse": 1,
