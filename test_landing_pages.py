@@ -1,8 +1,11 @@
 """Crawlable /<sport>/<heading>/ landing pages (owner, 2026-12-07: "yes use
 /sport/heading/"; docs/next-level-plan.md track 3)."""
 
+import contextlib
+import io
 import json
 import re
+import shutil
 import tempfile
 import unittest
 from pathlib import Path
@@ -60,6 +63,31 @@ class LandingPageTests(unittest.TestCase):
         self.assertIn("https://shreddeals.com/mtb/helmets/", locs)
         self.assertEqual(len(locs), len(set(locs)))
         self.assertEqual(len(locs), len(landing_pages.STATIC_PAGES) + len(self.paths))
+
+    def test_cli_reads_built_site_in_place_and_populates_hubs_and_sitemap(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            deployed = Path(tmp) / "_site"
+            shutil.copytree(self.site, deployed)
+            stdout, stderr = io.StringIO(), io.StringIO()
+            with contextlib.redirect_stdout(stdout), contextlib.redirect_stderr(stderr):
+                code = landing_pages.main([str(deployed)])
+            self.assertEqual(code, 0, stderr.getvalue())
+            self.assertEqual(stderr.getvalue(), "")
+            for sport in sports.SPORTS.values():
+                if sport.listed:
+                    self.assertTrue((deployed / sport.id / "index.html").is_file(), sport.id)
+            self.assertTrue((deployed / "mtb" / "helmets" / "index.html").is_file())
+            locs = re.findall(r"<loc>(.*?)</loc>", (deployed / "sitemap.xml").read_text(encoding="utf-8"))
+            self.assertEqual(len(locs), len(landing_pages.STATIC_PAGES) + len(self.paths))
+            self.assertIn(f"{len(self.paths)} landing and hub pages", stdout.getvalue())
+
+    def test_cli_fails_when_built_sport_catalogs_are_missing(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            stdout, stderr = io.StringIO(), io.StringIO()
+            with contextlib.redirect_stdout(stdout), contextlib.redirect_stderr(stderr):
+                code = landing_pages.main([tmp])
+            self.assertEqual(code, 1)
+            self.assertIn("No landing/hub pages generated", stderr.getvalue())
 
     def test_store_text_is_escaped_and_cannot_close_the_json_script(self):
         deal = {"name": 'Evil </script><img src=x onerror=alert(1)> "Deck"', "store": "<b>Shop</b>", "brand": "",
