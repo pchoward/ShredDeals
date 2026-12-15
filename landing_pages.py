@@ -210,15 +210,21 @@ def hub_page(sport, entries, updated):
     return path, _shell(title, description, ORIGIN + path, body, current_sport=sport.id)
 
 
-def build(out_dir, root=ROOT):
-    """Write the landing pages, hubs and sitemap under ``out_dir``. Returns the page paths."""
+def build(out_dir, root=None):
+    """Write the landing pages, hubs and sitemap under ``out_dir``. Returns the page paths.
+
+    Reads the built sport pages from ``out_dir`` by default (matching the deploy
+    sequence ``ci/build_site.py _site`` then ``landing_pages.py _site``), or from
+    ``root`` when given separately.
+    """
     import sports
     out = Path(out_dir)
+    source = out if root is None else Path(root)
     paths = []
     for sport in sports.SPORTS.values():
         if not sport.listed:
             continue
-        catalog, categories = catalog_of(sport, root)
+        catalog, categories = catalog_of(sport, source)
         if not catalog:
             continue
         updated = str(catalog.get("generated") or datetime.date.today().isoformat())[:10]
@@ -249,11 +255,16 @@ def build(out_dir, root=ROOT):
 
 
 def main(argv=None):
+    import sports
     argv = sys.argv[1:] if argv is None else argv
     if len(argv) != 1:
         print("usage: python landing_pages.py OUT_DIR", file=sys.stderr)
         return 2
     paths = build(argv[0])
+    missing = [sport.id for sport in sports.SPORTS.values() if sport.listed and f"/{sport.id}/" not in paths]
+    if missing:
+        print(f"No landing/hub pages generated for {', '.join(missing)} under {argv[0]}", file=sys.stderr)
+        return 1
     print(f"{len(paths)} landing and hub pages, sitemap with {len(paths) + len(STATIC_PAGES)} URLs")
     return 0
 
