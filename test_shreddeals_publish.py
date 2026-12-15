@@ -97,13 +97,15 @@ class ProductionNavigationTests(unittest.TestCase):
                 ld = [json.loads(node.string) for node in soup.select('script[type="application/ld+json"]')]
                 self.assertEqual(ld, [{"@context": "https://schema.org", "@type": "WebSite",
                                        "name": "ShredDeals", "url": "https://shreddeals.com/"}])
-                self.assertIsNotNone(soup.select_one('script[src="https://static.cloudflareinsights.com/beacon.min.js"]'))
+                # Cloudflare injects its analytics beacon at the edge; the CSP still allows it.
+                self.assertNotIn("data-cf-beacon", raw)
+                self.assertIn("https://static.cloudflareinsights.com", soup.select_one('meta[http-equiv="Content-Security-Policy"]')["content"])
                 # AvantLink's verification tag was temporary (#534, #546); keep it gone.
                 self.assertNotIn("avantlink", raw.lower())
             else:
                 self.assertEqual(len(soup.select("main h1")), 1, path)
                 scripts = [node.get("src") for node in soup.select("script")]
-                self.assertEqual(scripts, ["https://static.cloudflareinsights.com/beacon.min.js"], path)
+                self.assertEqual(scripts, [], path)
                 self.assertNotIn("deals@", raw.lower(), path)
                 for link in soup.select("a[href]"):
                     href = link["href"]
