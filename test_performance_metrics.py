@@ -52,6 +52,15 @@ class MeasureTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder, self.assertRaisesRegex(ValueError, "delivery"):
             metrics.summarize(Path(folder), split["build"], None, [], inline, "new")
 
+    def test_different_runner_is_explained_in_summary(self):
+        build = self.measure(True)
+        browser = {"environment": {"cpu": "Intel"}, "cases": [], "errors": []}
+        reference = {"build": build, "browser": {"environment": {"cpu": "AMD"}}}
+        with tempfile.TemporaryDirectory() as folder, patch.dict("os.environ", {"GITHUB_STEP_SUMMARY": ""}):
+            output = Path(folder)
+            metrics.summarize(output, build, browser, [], reference, "new")
+            self.assertIn("environment changed (cpu)", (output / "summary.md").read_text())
+
     def test_actions_warning_is_nonblocking_and_budget_is_opt_in(self):
         browser = {"environment": {}, "cases": [{"sport": "ski", "width": 390,
                    "filter_target": "store", "completed_trials": 5, "attempted_trials": 5,

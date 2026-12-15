@@ -217,7 +217,18 @@ def summarize(output, build, browser, history, reference, run_id, budgets=None):
     excesses = filter_budget_excesses(rows, budgets or {})
     dump(output / "report.json", {**current, "comparisons": rows, "size_comparisons": sizes,
                                   "filter_budget_excesses": excesses})
+    reference_note = ""
+    if browser and reference:
+        prior_browser = reference.get("browser") or {}
+        prior_env = prior_browser.get("environment", {})
+        if prior_env != browser["environment"]:
+            changed = sorted(key for key in prior_env.keys() | browser["environment"].keys()
+                             if prior_env.get(key) != browser["environment"].get(key))
+            reference_note = ("Fixed browser comparisons skipped because the environment changed "
+                              f"({', '.join(changed)}). Payload comparisons remain available.")
     if os.getenv("GITHUB_ACTIONS") == "true":
+        if reference_note:
+            print(f"::notice title=Performance reference::{reference_note}")
         for entry in excesses:
             print(f"::warning title=Filter performance budget::{entry['key']} "
                   f"measured {entry['median_ms']:.1f} ms against {entry['budget_ms']} ms at {build['sha']}")
@@ -251,6 +262,8 @@ def summarize(output, build, browser, history, reference, run_id, budgets=None):
             lines.append(f'| {row["sport"]} | {row["metric"]} | {row["value"]} | '
                          f'{percent(row["rolling"])} | {percent(row["reference"])} |')
     if browser:
+        if reference_note:
+            lines.extend([reference_note, ""])
         lines.extend(["| Sport | Width | Complete trials | Filter target |",
                       "|---|---:|---:|---|"])
         for case in browser["cases"]:

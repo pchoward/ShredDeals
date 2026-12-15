@@ -22,7 +22,7 @@ Search measures the global results page through the first visible result and two
 
 ## Baselines and retention
 
-Use the split delivery format for both current and reference builds. The workflow rejects inline builds and starts a separate rolling cache. The first accepted reference must have all 60 trials complete across 12 cases. Confirm the runner and browser versions match before interpreting deltas. A failed reference run still uploads diagnostics. Do not promote it.
+Use the split delivery format for both current and reference builds. The workflow rejects inline builds and starts a separate rolling cache. The first accepted reference must have all 60 trials complete across 12 cases. Confirm the runner and browser versions match before interpreting deltas. The summary names changed environment fields when fixed browser deltas are unavailable, including CPU changes between hosted runners. Payload comparisons remain available. A failed reference run still uploads diagnostics. Do not promote it.
 
 No fixed reference is set automatically. To measure a post-migration candidate, dispatch Performance drift observations with the full approved commit SHA in the reference input. The workflow checks out that SHA at depth one and measures it with the current harness. Verify the reported SHA, environment and sample completeness. To adopt the reference, commit the reviewed artifact's root report.json as docs/performance-reference.json. Subsequent runs read that file. Keep previous approved reports in Git history. A reference run does not replace rolling history.
 
