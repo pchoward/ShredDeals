@@ -7,7 +7,10 @@ on:
       - 'ci/performance_*'
       - 'ci/bench_filter_latency.cjs'
       - 'ci/test_performance_metrics.py'
-      - 'ci/build_preview.py'
+      - 'ci/build_site.py'
+      - 'ci/assemble_site.py'
+      - 'test_performance_metrics.py'
+      - 'docs/performance-reference.json'
       - 'page.py'
       - 'page.js'
       - 'page.css'
@@ -63,10 +66,10 @@ jobs:
           } | tee "$PERF_OUT/disk-checkout.txt"
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.12'
+          python-version: '3.11'
       - name: Verify metric, baseline and retention logic
-        run: python -m unittest ci.test_performance_metrics
-      - name: Install existing preview requirements
+        run: python -m unittest ci.test_performance_metrics test_performance_metrics
+      - name: Install production requirements
         run: pip install -r requirements.txt
       - name: Validate requested reference
         if: env.REF_SHA != ''
@@ -85,14 +88,14 @@ jobs:
       - name: Build production-scale site and collect sizes
         run: |
           if test -n "$REF_SHA"; then
-            (cd reference-source && python ci/build_preview.py "$PERF_SITE" --label Performance)
+            (cd reference-source && SHRED_EXTERNAL_DATA=1 python ci/build_site.py "$PERF_SITE")
             measured_sha="$REF_SHA"
           else
-            python ci/build_preview.py "$PERF_SITE" --label Performance
+            SHRED_EXTERNAL_DATA=1 python ci/build_site.py "$PERF_SITE"
             measured_sha="$GITHUB_SHA"
           fi
           echo "MEASURED_SHA=$measured_sha" >> "$GITHUB_ENV"
-          python ci/performance_metrics.py "$PERF_SITE" "$PERF_OUT/build" --sha "$measured_sha"
+          python ci/performance_metrics.py --require-split "$PERF_SITE" "$PERF_OUT/build" --sha "$measured_sha"
           du -sh "$PERF_SITE" | tee "$PERF_OUT/disk-generated.txt"
 
       - name: Select browser sampling
@@ -128,19 +131,21 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: ${{ runner.temp }}/performance/history.json
-          key: perf-observations-v1-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: perf-observations-v1-${{ github.ref_name }}-
+          key: perf-observations-split-v1-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: perf-observations-split-v1-${{ github.ref_name }}-
       - name: Run browser observations
         env:
           FILTER_BUDGETS_MS: ${{ vars.FILTER_BUDGETS_MS }}
         if: steps.trials.outputs.count != ''
         run: |
           node ci/performance_browser.cjs "$PERF_SITE" "$PERF_OUT/browser.json" ${{ steps.trials.outputs.count }}
-          python ci/performance_metrics.py "$PERF_SITE" "$PERF_OUT" --sha "$MEASURED_SHA" \
+          python ci/performance_metrics.py --require-split "$PERF_SITE" "$PERF_OUT" --sha "$MEASURED_SHA" \
             --browser "$PERF_OUT/browser.json" --history "$PERF_OUT/history.json" \
             --reference docs/performance-reference.json
       - name: Verify browser instrumentation
-        if: github.event_name == 'pull_request' && steps.trials.outputs.count != ''
+        if: steps.trials.outputs.count != '' && (github.event_name == 'pull_request' || env.REF_SHA != '')
+        env:
+          TRIALS: ${{ steps.trials.outputs.count }}
         run: |
           python - <<'PY'
           import json
@@ -149,7 +154,7 @@ jobs:
           report = json.loads((Path(os.environ["PERF_OUT"]) / "browser.json").read_text())
           assert len(report["cases"]) == 12, "Expected all six views at both widths"
           assert not report["errors"], report["errors"]
-          assert all(case["completed_trials"] == case["attempted_trials"] == 1 for case in report["cases"])
+          assert all(case["completed_trials"] == case["attempted_trials"] == int(os.environ["TRIALS"]) for case in report["cases"])
           for case in report["cases"]:
               if case["sport"] in ("mtb", "ski"):
                   assert {"multi_total_ms", "multi_clear_all_ms"} <= case["metrics"].keys()
@@ -171,7 +176,7 @@ jobs:
         uses: actions/cache/save@v4
         with:
           path: ${{ runner.temp }}/performance/history.json
-          key: perf-observations-v1-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
+          key: perf-observations-split-v1-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
