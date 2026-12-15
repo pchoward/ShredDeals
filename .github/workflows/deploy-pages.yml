@@ -2,12 +2,11 @@ name: Pages - Deploy
 
 # Publishes shreddeals.com with GitHub Pages' Actions deploy
 # (docs/next-level-plan.md track 8). Step 2: the pages are built here from
-# the data the scrapes commit (ci/build_site.py) and are not committed. Their
-# deal data stays inline until the shell waits for split data
-# (docs/catalog-deploy-review.md, #519); then set SHRED_EXTERNAL_DATA: '1' on
-# the build step (track 4). Only allowlisted public files are deployed, and a
-# page that names a missing or broken data file stops the deploy
-# (ci/assemble_site.py).
+# the data the scrapes commit (ci/build_site.py) and are not committed.
+# SHRED_EXTERNAL_DATA: '1' is enabled on the build step (track 4) so sport
+# pages load split catalog/technical/sections JSON (verified via #525, #527,
+# #528, #530). Only allowlisted public files are deployed, and a page that
+# names a missing or broken data file stops the deploy (ci/assemble_site.py).
 #
 # This is also the way to publish a UI change without scraping: every merge
 # deploys, or run it by hand (Actions -> Pages - Deploy -> Run workflow).
@@ -67,6 +66,8 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Build the site from the saved data
+        env:
+          SHRED_EXTERNAL_DATA: '1'
         run: python ci/build_site.py _site
 
       # A run started by a scrape or promo check builds main as it is now,
