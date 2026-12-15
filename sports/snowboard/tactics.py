@@ -45,19 +45,10 @@ DETAIL_DELAY = 2.0
 RECHECK_DAYS = 60
 
 
-# On 2026-12-15 Tactics' Limited Time Deals protective-gear page listed its
-# whole deals section (756 items: boots, boards, jackets, skate decks,
-# shoes), which filled Snowboard's Protection heading. Protection keeps only
-# what a protective-gear title names: goggles and lenses, helmets, gloves
-# and mitts, pads and armor (sports/protection.py). Workwear's "Double Knee"
-# and glove wax aren't protection.
-_NOT_PROTECTION = re.compile(r"\bdouble[\s-]+knee\b|\bjeans\b|\bwax\b", re.I)
-
-
 def is_protective(name):
-    from sports.protection import protects
-    name = str(name or "")
-    return bool(protects(name, "")) and not _NOT_PROTECTION.search(name)
+    """Protection keeps only protective-gear titles (sports.protection.is_protective_gear)."""
+    from sports.protection import is_protective_gear
+    return is_protective_gear(name)
 
 
 def _robots():

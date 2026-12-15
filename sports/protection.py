@@ -287,3 +287,18 @@ def brand_store(name, sport, part_of, **options):
     return shopify.ShopifyStore(name, name, base, collection=handles[0], more_collections=handles[1:], types={},
                                 type_part=lambda kind: shopify.BY_TITLE, title_part=part_of, unknown_by_title=True,
                                 brand_of=brands.for_sport(sport), track_exclusions=True, **options)
+
+
+# Tactics Snowboard Protection (2026-12-15): its Limited Time Deals
+# protective-gear page listed the whole deals section (boots, boards,
+# jackets, skate decks), so that bucket keeps only what a protective-gear
+# title names: goggles and lenses, helmets, gloves and mitts, pads and
+# armor. Workwear's "Double Knee" and glove wax aren't protection.
+_NOT_PROTECTION = re.compile(r"\bdouble[\s-]+knee\b|\bjeans\b|\bwax\b", re.I)
+
+
+def is_protective_gear(name):
+    """True when a listing's title names protective gear (see above)."""
+    name = str(name or "")
+    return bool(protects(name, "")) and not _NOT_PROTECTION.search(name)
+
