@@ -98,13 +98,8 @@ class ProductionNavigationTests(unittest.TestCase):
                 self.assertEqual(ld, [{"@context": "https://schema.org", "@type": "WebSite",
                                        "name": "ShredDeals", "url": "https://shreddeals.com/"}])
                 self.assertIsNotNone(soup.select_one('script[src="https://static.cloudflareinsights.com/beacon.min.js"]'))
-                # TEMPORARY: AvantLink ownership check; remove with the tag.
-                # AvantLink matches its tag exactly as supplied (http, literal &).
-                self.assertIn('<script type="text/javascript" src="http://classic.avantlink.com/'
-                              'affiliate_app_confirm.php?mode=js&authResponse='
-                              '87d015cc96190d4f791b7c1644407ef4075b2957"></script></head>', raw)
-                policy = soup.select_one('meta[http-equiv="Content-Security-Policy"]')["content"]
-                self.assertIn("https://classic.avantlink.com", policy)
+                # AvantLink's verification tag was temporary (#534, #546); keep it gone.
+                self.assertNotIn("avantlink", raw.lower())
             else:
                 self.assertEqual(len(soup.select("main h1")), 1, path)
                 scripts = [node.get("src") for node in soup.select("script")]
