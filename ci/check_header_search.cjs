@@ -258,36 +258,151 @@ async function checkTopDealsSearch(browser, base) {
         const sportCounts = suggestionSports.reduce((acc, s) => ((acc[s] = (acc[s] || 0) + 1), acc), {});
         assert.deepEqual(sportCounts, {Ski:2, MTB:2, Skate:1});
 
-        // 2. Clicking "See all 24 results" lists sport links largest-first and filters Top deals cards.
+        // 2. Clicking "See all 24 results" opens the complete cross-sport results view with all 24 matches.
         await popup.getByRole('option', {name:'See all 24 results'}).click();
         await popup.waitFor({state:'hidden'});
-        await page.waitForURL(url => url.searchParams.get('sport') === 'top' && url.searchParams.get('q') === 'helmet');
-        await summary.waitFor({state:'visible'});
-        assert.deepEqual(await summary.locator('a.top-search-link').allTextContents(), ['12 in Ski', '10 in MTB', '2 in Skate']);
-        const firstHref = new URL(await summary.locator('a.top-search-link').first().getAttribute('href'));
-        assert.deepEqual(Object.fromEntries(firstHref.searchParams), {sport:'ski', q:'helmet'});
-        await page.waitForFunction(() => document.querySelectorAll('#topDealGrid .top-deal-card').length === 2);
-        assert.deepEqual(await topCards.locator('h3').allTextContents(), ['Alpine Lid 0', 'Trail Lid 0']);
+        await page.waitForURL(url => url.searchParams.get('sport') === 'top' && url.searchParams.get('view') === 'search' && url.searchParams.get('q') === 'helmet');
+        const globalPanel = page.locator('#globalSearch');
+        await globalPanel.waitFor({state:'visible'});
+        assert.match(await page.locator('#globalSearchStatus').textContent(), /24 results for "helmet" across all sports/);
+        assert.deepEqual(await page.locator('#globalSearchSports .global-search-pill').allTextContents(),
+            ['All sports (24)', 'Ski (12)', 'MTB (10)', 'Skate (2)']);
+        await page.waitForFunction(() => document.querySelectorAll('#globalSearchGrid .global-search-card').length === 24);
+        // Narrow by sport pill and verify exact count + Open in sport filters link.
+        await page.locator('#globalSearchSports .global-search-pill[data-sport="skate"]').click();
+        await page.waitForFunction(() => document.querySelectorAll('#globalSearchGrid .global-search-card').length === 2);
+        const sportHref = new URL(await page.locator('#globalSearchSportLink').getAttribute('href'));
+        assert.deepEqual(Object.fromEntries(sportHref.searchParams), {sport:'skate', q:'helmet'});
+        await page.locator('#globalSearchSports .global-search-pill[data-sport="all"]').click();
+        await page.waitForFunction(() => document.querySelectorAll('#globalSearchGrid .global-search-card').length === 24);
         assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
 
-        // 3. Direct URL load with ?sport=top&q=helmet also filters Top deals and shows sport links.
-        await page.goto(base + '/?sport=top&q=helmet');
-        await summary.waitFor({state:'visible'});
-        await page.waitForFunction(() => document.querySelectorAll('#topDealGrid .top-deal-card').length === 2);
-
-        // 4. Clear search restores all Top deals and clears ?q.
-        await summary.getByRole('button', {name:'Clear search'}).click();
-        await summary.waitFor({state:'hidden'});
-        await page.waitForURL(url => url.searchParams.get('sport') === 'top' && !url.searchParams.has('q'));
+        // 3. Clear search returns to Top deals and restores all Top deals cards.
+        await page.locator('#globalSearchClear').click();
+        await globalPanel.waitFor({state:'hidden'});
+        await page.waitForURL(url => url.searchParams.get('sport') === 'top' && !url.searchParams.has('view') && !url.searchParams.has('q'));
         await page.waitForFunction(() => document.querySelectorAll('#topDealGrid .top-deal-card').length === 3);
 
-        // 5. Zero-match query shows clear feedback and 0 cards.
+        // 4. Direct URL load with ?sport=top&q=helmet keeps legacy Top deals filtering and sport links.
+        await page.goto(base + '/?sport=top&q=helmet');
+        await summary.waitFor({state:'visible'});
+        assert.deepEqual(await summary.locator('a.top-search-link').allTextContents(), ['12 in Ski', '10 in MTB', '2 in Skate']);
+        await page.waitForFunction(() => document.querySelectorAll('#topDealGrid .top-deal-card').length === 2);
+        assert.deepEqual(await topCards.locator('h3').allTextContents(), ['Alpine Lid 0', 'Trail Lid 0']);
+
+        // 5. Zero-match query on Enter opens global search with clear empty feedback and 0 cards.
         await header.fill('zzzz-top-unmatched');
         await header.press('Enter');
-        await summary.waitFor({state:'visible'});
-        assert.match(await summary.textContent(), /No matches for "zzzz-top-unmatched"/);
-        await page.waitForFunction(() => document.querySelectorAll('#topDealGrid .top-deal-card').length === 0);
+        await globalPanel.waitFor({state:'visible'});
+        assert.match(await page.locator('#globalSearchStatus').textContent(), /No matches for "zzzz-top-unmatched"/);
+        await page.waitForFunction(() => document.querySelectorAll('#globalSearchGrid .global-search-card').length === 0);
     } finally { await page.close(); }
+}
+
+async function checkGlobalCrossSportSearch(browser, base) {
+    // Reproduces the owner-reported "hip" defect across desktop (1280px) and mobile (390px)
+    // and verifies See all N results, Enter, exact-word ranking, sport narrowing, card click,
+    // Clear search preserving origin sport, and Back/Forward history.
+    const indexes = {
+        skate: { aliases: {}, rows: [
+            { id: 's1', name: 'Gravette Hippie Skull Creature Tank', brand: 'Creature', part: 'Apparel', store: 'Zumiez', price: '24.99', original: '40.00', discount: '38', score: '92', specs: 'Tees M L' },
+            { id: 's2', name: 'Gravette Hippie Skull Snapback Hat', brand: 'Creature', part: 'Apparel', store: 'Zumiez', price: '19.99', original: '35.00', discount: '43', score: '90', specs: 'Hats One size' }
+        ]},
+        mtb: { aliases: {}, rows: [
+            { id: 'm1', name: 'High Above Rad Hip Pack', brand: 'High Above', part: 'Packs & Hydration', store: 'Jenson', price: '69.00', original: '99.00', discount: '30', score: '78', specs: 'Hip pack' },
+            { id: 'm2', name: 'Fox Racing Titan Race Shorts', brand: 'Fox', part: 'Protection', store: 'Jenson', price: '49.95', original: '74.95', discount: '33', score: '76', specs: 'Hips & Tailbone Adult' }
+        ]},
+        bmx: { aliases: {}, rows: [
+            { id: 'b1', name: 'Triple 8 Bike Bumsaver Padded Shorts', brand: 'Triple 8', part: 'Protection', store: 'Dans', price: '44.99', original: '69.99', discount: '36', score: '82', specs: 'Hips & Tailbone Adult' }
+        ]},
+        ski: { aliases: {}, rows: [
+            { id: 'k1', name: 'Triple 8 Bumsaver Impact Shorts', brand: 'Triple 8', part: 'Protection', store: 'evo', price: '48.00', original: '69.95', discount: '31', score: '80', specs: 'Hips & Tailbone Adult' }
+        ]},
+        snowboard: { aliases: {}, rows: [
+            { id: 'n1', name: 'Demon Flexforce Padded Shorts', brand: 'Demon', part: 'Protection', store: 'Tactics', price: '54.99', original: '79.99', discount: '31', score: '77', specs: 'Hips & Tailbone Adult' }
+        ]}
+    };
+    for (const width of [1280, 390]) {
+        const phone = width <= 640;
+        const context = await browser.newContext({ viewport: { width, height: 844 }, isMobile: phone, hasTouch: phone });
+        const page = await context.newPage();
+        const errors = [];
+        page.on('pageerror', err => errors.push(String(err)));
+        await context.route('https://fixture.shop/**', route => route.fulfill({ body: 'Retailer fixture' }));
+        await page.route('**/*', route => {
+            const u = new URL(route.request().url());
+            if (u.hostname === 'fixture.shop') return route.fulfill({ body: 'Retailer fixture' });
+            return u.origin === base ? route.continue() : route.abort();
+        });
+        await page.route('**/navigation/search-*.json*', route => {
+            const sp = new URL(route.request().url()).pathname.match(/search-(.+)\.json$/)[1];
+            return route.fulfill({ json: indexes[sp] || { aliases: {}, rows: [] } });
+        });
+        await page.route('**/navigation/cards-*.json*', route => {
+            const sp = new URL(route.request().url()).pathname.match(/cards-(.+)\.json$/)[1];
+            const rows = (indexes[sp] || { rows: [] }).rows;
+            return route.fulfill({ json: Object.fromEntries(rows.map(r => [r.id, ['https://fixture.shop/' + sp + '/' + r.id, '']])) });
+        });
+        try {
+            await page.goto(base + '/?sport=skate');
+            const header = page.locator('#shellSearch');
+            const popup = page.locator('#shellSuggestions');
+            const globalPanel = page.locator('#globalSearch');
+            await page.waitForFunction(() => !document.getElementById('shellSearch').disabled);
+
+            // 1. Search "hip" from Skate -> top 5 preview has ONLY exact/spec hip matches (no Hippie Skull).
+            await header.fill('hip');
+            await popup.locator('.search-preview-result').nth(4).waitFor();
+            const previewNames = await popup.locator('.search-preview-result .search-preview-name').allTextContents();
+            assert.equal(previewNames.some(name => /Hippie/i.test(name)), false, `Hippie Skull excluded from top 5 at ${width}px: ${previewNames.join(', ')}`);
+
+            // 2. Click "See all 7 results" -> shows complete 7-result cross-sport set with exact count agreement.
+            await popup.getByRole('option', { name: 'See all 7 results' }).click();
+            await popup.waitFor({ state: 'hidden' });
+            await globalPanel.waitFor({ state: 'visible' });
+            await page.waitForURL(url => url.searchParams.get('view') === 'search' && url.searchParams.get('q') === 'hip');
+            await page.waitForFunction(() => document.querySelectorAll('#globalSearchGrid .global-search-card').length === 7);
+            assert.match(await page.locator('#globalSearchStatus').textContent(), /7 results for "hip" across all sports/);
+            const allNames = await page.locator('#globalSearchGrid .global-search-card .top-deal-name').allTextContents();
+            assert.equal(allNames.slice(0, 5).some(name => /Hippie/i.test(name)), false, 'Exact/spec hip matches lead all-results view');
+            assert(allNames.slice(-2).every(name => /Hippie/i.test(name)), 'Incidental prefix matches appear at bottom');
+            assert(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), `no global search overflow at ${width}px`);
+
+            // 3. Narrow by sport pill (MTB -> 2 results) and verify individual card click opens retailer link.
+            await page.locator('#globalSearchSports .global-search-pill[data-sport="mtb"]').click();
+            await page.waitForFunction(() => document.querySelectorAll('#globalSearchGrid .global-search-card').length === 2);
+            assert.match(await page.locator('#globalSearchStatus').textContent(), /2 results for "hip" in MTB/);
+            const popupTab = page.waitForEvent('popup');
+            await page.locator('#globalSearchGrid .global-search-card').first().click();
+            const opened = await popupTab;
+            await opened.waitForURL(/^https:\/\/fixture\.shop\/mtb\//);
+            await opened.close();
+
+            // 4. Browser Back returns to Skate iframe cleanly; Forward returns to global search with 7 cards.
+            await page.goBack();
+            await globalPanel.waitFor({ state: 'hidden' });
+            assert(await page.locator('#skateFrame').isVisible(), 'Back restores origin Skate iframe');
+            await page.goForward();
+            await globalPanel.waitFor({ state: 'visible' });
+            await page.waitForFunction(() => document.querySelectorAll('#globalSearchGrid .global-search-card').length === 7);
+
+            // 5. Clear search exits back to Skate cleanly.
+            await page.locator('#globalSearchClear').click();
+            await globalPanel.waitFor({ state: 'hidden' });
+            await page.waitForURL(url => url.searchParams.get('sport') === 'skate' && !url.searchParams.has('view') && !url.searchParams.has('q'));
+
+            // 6. Pressing Enter from another sport tab (BMX) also opens global cross-sport search.
+            await page.locator('#sport-bmx').click();
+            await page.waitForFunction(() => !document.getElementById('shellSearch').disabled);
+            await header.fill('hip');
+            await header.press('Enter');
+            await globalPanel.waitFor({ state: 'visible' });
+            await page.waitForFunction(() => document.querySelectorAll('#globalSearchGrid .global-search-card').length === 7);
+            assert.deepEqual(errors, [], `global search page errors at ${width}px: ${errors.join('; ')}`);
+        } finally {
+            await context.close();
+        }
+    }
 }
 
 async function main() {
@@ -301,6 +416,7 @@ async function main() {
         await checkCrossSport(browser, base);
         await checkInstantPreview(browser, base, output);
         await checkTopDealsSearch(browser, base);
+        await checkGlobalCrossSportSearch(browser, base);
         for (const width of [1440, 390]) {
             const page = await browser.newPage({viewport:{width,height:1000}});
             const errors = [];

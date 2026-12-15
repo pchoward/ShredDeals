@@ -26,10 +26,11 @@
             try { miss = await isMiss(query); } catch (_) { return; }
             if (!miss || current !== generation || input.value.trim() !== query || sent.has(key)) return;
             sent.add(key);
+            const sportId = typeof sport === "function" ? sport() : sport;
             win.fetch(apiBase.replace(/\/+$/, "") + "/v1/search-miss", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ sport, query }),
+                body: JSON.stringify({ sport: sportId, query }),
                 keepalive: true,
                 credentials: "omit"
             }).catch(() => {});

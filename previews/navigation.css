@@ -327,13 +327,37 @@ main { flex:1; min-height:0; overflow:auto; }
 .top-deal-badge-new { background:#fff1d6; color:#7a4b09; }
 
 @media (max-width:640px) {
- #topDeals { padding:8px; }
+ #topDeals, #globalSearch { padding:8px; }
  .top-deal-controls { padding:8px 10px; gap:8px; }
  .top-deal-row { flex-direction:column; align-items:flex-start; gap:4px; }
  .top-deal-label { min-width:0; }
- #topDealModes button, #topDealBudget button, .top-deal-all-sports, .top-deal-sport-pill, .top-deal-reset { min-height:44px; }
- #topDealGrid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ #topDealModes button, #topDealBudget button, .top-deal-all-sports, .top-deal-sport-pill, .top-deal-reset, .global-search-pill { min-height:44px; }
+ #topDealGrid, #globalSearchGrid { grid-template-columns:repeat(2,minmax(0,1fr)); }
 }
+
+#globalSearch { width:min(100%, 1500px); margin:0 auto; padding:16px; color:#243447; }
+#globalSearch[hidden] { display:none; }
+.global-search-head { display:flex; flex-wrap:wrap; align-items:flex-start; justify-content:space-between; gap:8px 12px; margin-bottom:10px; }
+#globalSearchTitle { margin:0; font-size:clamp(20px,3vw,26px); }
+#globalSearchStatus { margin:4px 0 0; color:var(--muted); font-size:13px; }
+.global-search-actions { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+.global-search-sports { margin:0 0 12px; }
+.global-search-pill {
+ min-height:36px; padding:4px 12px; border:1px solid var(--line); border-radius:999px;
+ background:white; color:#243447; font-size:12px; font-weight:600; cursor:pointer;
+}
+.global-search-pill:hover { background:#f0f5fb; border-color:#8aa4c2; }
+.global-search-pill[aria-pressed=true] { background:#e7eff9; border-color:#5378a3; color:#183456; font-weight:700; }
+.global-search-pill[aria-pressed=true][data-sport=skate] { background:#fce8de; border-color:#e4b39c; color:#7c3015; }
+.global-search-pill[aria-pressed=true][data-sport=ski] { background:#e1effc; border-color:#a9cdf0; color:#1e4969; }
+.global-search-pill[aria-pressed=true][data-sport=snowboard] { background:#eee8fa; border-color:#c8b8ea; color:#4b3275; }
+.global-search-pill[aria-pressed=true][data-sport=mtb] { background:#deefe5; border-color:#a5d3b8; color:#1d5234; }
+.global-search-pill[aria-pressed=true][data-sport=bmx] { background:#f8eed8; border-color:#dfc694; color:#694711; }
+#globalSearchGrid { display:grid; grid-template-columns:repeat(auto-fill,minmax(175px,1fr)); gap:8px; }
+.global-search-more-wrap { display:flex; justify-content:center; margin:16px 0 8px; }
+.global-search-more-wrap[hidden] { display:none; }
+.global-search-more { min-height:40px; padding:6px 18px; }
+.global-search-empty { margin:12px 0; color:var(--muted); font-size:14px; }
 
 #topSearchMatches {
  margin: 0 0 12px; padding: 10px 12px; border: 1px solid #c6d6e8; border-radius: 6px;
