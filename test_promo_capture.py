@@ -89,7 +89,7 @@ class ScanWithCaptureTests(unittest.TestCase):
                               [{"url": "https://www.tactics.com/", "html": DRAWN}])
         self.assertTrue(ok)
         self.assertEqual(found, [{"code": "EXTRA20", "ends": "2026-12-20", "percent": 20, "reach": "sale items",
-                                  "url": "https://www.tactics.com/", "store": "Tactics"}])
+                                  "url": "https://www.tactics.com/", "via": "browser", "store": "Tactics"}])
 
     def test_evo_member_deal_from_a_pop_up(self):
         found, _ = self.scan("evo", "https://www.evo.com", [{"url": "https://www.evo.com/", "html": POP_UP}])
@@ -143,9 +143,32 @@ class RunWithCaptureTests(unittest.TestCase):
         self.assertEqual([p["code"] for p in self.run_once(self.PREVIOUS, None, expected=True)], ["EXTRA20"])
 
     def test_blocked_store_is_read_plainly(self):
-        # A bot check is permanent: the plain read decides, so a code gone
-        # from the store's pages goes.
+        # The plain read decides the codes it can see, so a code gone from
+        # the store's pages goes.
         current = self.run_once(self.PREVIOUS, {"Tactics": {"status": "blocked", "pages": []}}, expected=True)
+        self.assertEqual(current, [])
+
+    BROWSER_ONLY = [dict(PREVIOUS[0], via="browser")]
+
+    def test_captured_only_code_is_marked(self):
+        current = self.run_once([], {"Tactics": {"status": "ok", "pages": [
+            {"url": "https://www.tactics.com/", "html": DRAWN}]}}, expected=True)
+        self.assertEqual(current[0].get("via"), "browser")
+
+    def test_blocked_browser_keeps_a_code_only_it_saw(self):
+        # Bot checks come and go: evo, CCS, Worldwide Cyclery and Source BMX
+        # answered 403 at 02:46 UTC on 2026-12-15 and were read at 15:21.
+        current = self.run_once(self.BROWSER_ONLY, {"Tactics": {"status": "blocked", "pages": []}}, expected=True)
+        self.assertEqual([p["code"] for p in current], ["EXTRA20"])
+
+    def test_browser_only_code_goes_when_the_browser_reads_without_it(self):
+        current = self.run_once(self.BROWSER_ONLY, {"Tactics": {"status": "ok", "pages": [
+            {"url": "https://www.tactics.com/", "html": "<main>Store</main>"}]}}, expected=True)
+        self.assertEqual(current, [])
+
+    def test_browser_only_code_is_not_kept_past_keep_days(self):
+        old = [dict(self.BROWSER_ONLY[0], last_seen="2026-12-01")]
+        current = self.run_once(old, {"Tactics": {"status": "blocked", "pages": []}}, expected=True)
         self.assertEqual(current, [])
 
     def test_outside_the_workflow_nothing_is_expected(self):
