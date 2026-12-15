@@ -78,6 +78,13 @@ jobs:
           echo "Built from \`$(git rev-parse HEAD)\` (main when this run started building; triggered by ${{ github.event_name }} at \`${{ github.sha }}\`)." >> "$GITHUB_STEP_SUMMARY"
           git rev-parse HEAD
 
+      # Release 1.0 data coverage baselines: warn (never block) when this
+      # build's listings, stores or filter coverage drop below the recorded
+      # docs/coverage-baseline.json. Report in the run summary.
+      - name: Check data coverage against the baseline
+        continue-on-error: true
+        run: python coverage_baseline.py _site --check docs/coverage-baseline.json --summary "$GITHUB_STEP_SUMMARY"
+
       - name: Landing pages and sitemap
         # /<sport>/<heading>/ pages from the sport pages' own data, and the
         # sitemap listing them (landing_pages.py; docs/next-level-plan.md
