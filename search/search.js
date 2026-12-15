@@ -551,15 +551,53 @@
         return { mini: mini, docs: byId, raw: raw, terms: catalogTerms(Array.from(raw.values())) };
     }
 
-    // ``bo``: Bones (word start) before "Combo" (mid-word).
+    // Whole-word or simple singular/plural match ("hip" matches "hip" and "hips",
+    // not "hippie"; "powell" matches "powell", not fuzzy "powwell").
+    function fieldHasWord(fieldText, term) {
+        if (!fieldText || !term) return false;
+        const list = words(fieldText);
+        const allowPlural = term.length >= 3;
+        const singular = allowPlural && term.length >= 4 && term.endsWith("s") ? term.slice(0, -1) : "";
+        for (let i = 0; i < list.length; i++) {
+            const w = list[i];
+            if (w === term) return true;
+            if (allowPlural && (w === term + "s" || w === term + "es")) return true;
+            if (singular && w === singular) return true;
+        }
+        return false;
+    }
+
+    // 2: every query word matched as an exact/plural word; 1: some did; 0: prefix/fuzzy only.
+    function exactWordTier(doc, terms) {
+        if (!doc || !terms.length) return 0;
+        let coreExact = 0;
+        let anyExact = 0;
+        for (let i = 0; i < terms.length; i++) {
+            const term = terms[i];
+            if (fieldHasWord(doc.brand, term) || fieldHasWord(doc.name, term) ||
+                fieldHasWord(doc.category, term) || fieldHasWord(doc.specs, term)) {
+                coreExact += 1;
+                anyExact += 1;
+            } else if (fieldHasWord(doc.tags, term) || fieldHasWord(doc.store, term)) {
+                anyExact += 1;
+            }
+        }
+        if (coreExact === terms.length) return 2;
+        if (anyExact === terms.length) return 2;
+        if (anyExact > 0) return 1;
+        return 0;
+    }
+
+    // ``bo``: exact word before word-start (Bones) before mid-word ("Combo").
     function shortHits(index, query) {
         const hits = new Map();
         index.docs.forEach(doc => {
             const at = doc.hay.indexOf(query);
             if (at < 0) return;
-            const wordStart = doc.hay.indexOf(" " + query) >= 0;
+            const exact = doc.hay.indexOf(" " + query + " ") >= 0;
+            const wordStart = exact || doc.hay.indexOf(" " + query) >= 0;
             const field = wordStart && (doc.brand.startsWith(query) || doc.name.startsWith(query)) ? 1 : 0;
-            hits.set(doc.id, (wordStart ? 2 : 1) + field);
+            hits.set(doc.id, (exact ? 2000 : 0) + (wordStart ? 2 : 1) + field);
         });
         return hits;
     }
@@ -569,8 +607,13 @@
         const text = normalize(query);
         if (!text) return null;
         if (text.length <= SHORT_QUERY && text.indexOf(" ") < 0) return shortHits(index, text);
+        const terms = words(text);
         const hits = new Map();
-        index.mini.search(text).forEach(result => hits.set(String(result.id), result.score));
+        index.mini.search(text).forEach(result => {
+            const id = String(result.id);
+            const tier = exactWordTier(index.docs.get(id), terms);
+            hits.set(id, tier * 1000 + result.score);
+        });
         return hits;
     }
 

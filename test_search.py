@@ -341,6 +341,65 @@ assert.deepEqual(tied.slice(0, 5).map(x => Number(x.row.score)), [100, 90, 70, 6
 """)
         self.assertEqual(code, 0, out)
 
+    def test_exact_word_and_spec_outrank_incidental_prefix_and_fuzzy(self):
+        code, out = run(r"""
+const path = require("path");
+const SkateSearch = require(path.resolve("search/search.js"));
+const CrossSport = require(path.resolve("search/cross-sport.js"));
+const Preview = require(path.resolve("search/instant-preview.js"));
+
+// 1. Single-sport engine: exact/plural words in name or specs outrank incidental prefixes & typos.
+const engine = SkateSearch.createEngine();
+engine.configure({});
+const index = engine.createIndex([
+    engine.docFromRow({ id: "hippie", name: "Gravette Hippie Skull Creature Tank", brand: "Creature", part: "Apparel", store: "Zumiez", specs: "Tees M L" }),
+    engine.docFromRow({ id: "bumsaver", name: "Triple 8 Bumsaver Padded Shorts", brand: "Triple 8", part: "Protection", store: "Tactics", specs: "Hips & Tailbone Adult" }),
+    engine.docFromRow({ id: "hippack", name: "High Above Rad Hip Pack", brand: "High Above", part: "Packs", store: "Jenson", specs: "Hip pack" }),
+    engine.docFromRow({ id: "powell", name: "Powell Peralta OG Deck", brand: "Powell Peralta", part: "Decks", store: "Tactics" }),
+    engine.docFromRow({ id: "powwell", name: "ThirtyTwo x Zeb Powwell Boot", brand: "ThirtyTwo", part: "Boots", store: "evo" }),
+    engine.docFromRow({ id: "spitfire", name: "Spitfire Formula Four Wheels", brand: "Spitfire", part: "Wheels", store: "Tactics" })
+]);
+
+const hipHits = engine.search(index, "hip");
+assert(hipHits.has("hippack") && hipHits.has("bumsaver") && hipHits.has("hippie"), "prefix matching preserved");
+assert(hipHits.get("hippack") > hipHits.get("hippie"), "exact title word beats prefix");
+assert(hipHits.get("bumsaver") > hipHits.get("hippie"), "plural spec word beats incidental prefix in title");
+
+const powellHits = engine.search(index, "Powell");
+assert(powellHits.has("powell") && powellHits.has("powwell"), "fuzzy matching preserved");
+assert(powellHits.get("powell") > powellHits.get("powwell"), "exact brand/title beats fuzzy typo");
+
+const spiHits = engine.search(index, "spi");
+assert(spiHits.has("spitfire"), "useful prefix matching preserved for mid-word typing");
+
+// 2. Cross-sport ranking: prefix-only Skate matches never steal top slots from exact/spec sports.
+const fixtures = {
+    skate: { aliases: {}, rows: [
+        { id: "s1", name: "Gravette Hippie Skull Tank", brand: "Creature", part: "Apparel", store: "Zumiez", price: "20", discount: "50", score: "95", specs: "Tees" },
+        { id: "s2", name: "Gravette Hippie Skull Hat", brand: "Creature", part: "Apparel", store: "Zumiez", price: "18", discount: "50", score: "92", specs: "Hats" }
+    ]},
+    mtb: { aliases: {}, rows: [
+        { id: "m1", name: "High Above Rad Hip Pack", brand: "High Above", part: "Packs", store: "Jenson", price: "65", discount: "30", score: "75", specs: "Hip pack" },
+        { id: "m2", name: "Fox Titan Race Shorts", brand: "Fox", part: "Protection", store: "Jenson", price: "49", discount: "35", score: "75", specs: "Hips & Tailbone" },
+        { id: "m3", name: "Uswe Waist 2L Hip Pack", brand: "Uswe", part: "Packs", store: "Jenson", price: "55", discount: "25", score: "75", specs: "Hip pack" }
+    ]},
+    bmx: { aliases: {}, rows: [
+        { id: "b1", name: "Triple 8 Bike Bumsaver Padded Shorts", brand: "Triple 8", part: "Protection", store: "Dans", price: "45", discount: "40", score: "80", specs: "Hips & Tailbone" },
+        { id: "b2", name: "TSG Crash Pant Protective Shorts", brand: "TSG", part: "Protection", store: "Dans", price: "59", discount: "30", score: "75", specs: "Hips & Tailbone" }
+    ]}
+};
+const cs = CrossSport.create(async url => ({ ok: true, json: async () => fixtures[url] }), { skate: "skate", mtb: "mtb", bmx: "bmx" }, SkateSearch);
+(async () => {
+    const groups = await cs.matches("hip");
+    const top5 = Preview.rank(groups, 5).slice(0, 5);
+    assert.equal(top5.some(item => item.row.id.startsWith("s")), false, "Hippie Skull must not appear in top 5 ahead of exact/spec hip matches");
+    const all = Preview.rankAll(groups);
+    assert.equal(all.length, 7);
+    assert.deepEqual(all.slice(-2).map(item => item.sport), ["skate", "skate"], "incidental prefix matches sort after exact/spec matches");
+})().catch(err => { console.error(err); process.exit(1); });
+""")
+        self.assertEqual(code, 0, out)
+
 
 if __name__ == "__main__":
     unittest.main()

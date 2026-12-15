@@ -13,8 +13,10 @@
     function state(url, config) {
         const parsed = new URL(url);
         const sport = config.sports.find(item => item.id === parsed.searchParams.get("sport")) || config.sports.find(item => item.id === config.defaultSport);
+        const view = parsed.searchParams.get("view");
         const scope = (config.exploreScopes || []).find(item => item.sport === sport.id && item.id === parsed.searchParams.get("scope"));
-        return { sport, scope: parsed.searchParams.get("view") === "explore" ? scope : null };
+        const globalSearch = view === "search" && Boolean((parsed.searchParams.get("q") || "").trim());
+        return { sport, scope: view === "explore" ? scope : null, globalSearch };
     }
     function clearCatalogQuery(params, config) {
         const keys = new Set(config.skateQueryKeys || []);
@@ -32,8 +34,10 @@
         const sport = config.sports.find(item => item.id === sportId) || config.sports.find(item => item.id === config.defaultSport);
         // Filters belong to one catalog: moving to another sport's catalog
         // starts fresh. A sport without a catalog keeps them for the way back.
-        const current = state(url, config).sport;
-        if ((current.id !== sport.id || state(url, config).scope) && hasCatalog(current) && hasCatalog(sport)) clearCatalogQuery(next.searchParams, config);
+        const currentState = state(url, config);
+        const current = currentState.sport;
+        if ((current.id !== sport.id || currentState.scope || currentState.globalSearch) && hasCatalog(current) && hasCatalog(sport)) clearCatalogQuery(next.searchParams, config);
+        if (currentState.globalSearch) next.searchParams.delete("q");
         next.searchParams.set("sport", sport.id);
         next.searchParams.delete("discipline");
         next.searchParams.delete("view");
@@ -664,6 +668,216 @@
         return { setActive, setSearch, normKey };
     }
 
+    function mountGlobalSearch(win, config, { crossSport, loadCards, searchLabels, onClear }) {
+        const doc = win.document;
+        const panel = doc.getElementById("globalSearch");
+        const title = doc.getElementById("globalSearchTitle");
+        const status = doc.getElementById("globalSearchStatus");
+        const sportsBar = doc.getElementById("globalSearchSports");
+        const grid = doc.getElementById("globalSearchGrid");
+        const moreWrap = doc.getElementById("globalSearchMoreWrap");
+        const moreBtn = doc.getElementById("globalSearchMore");
+        const clearBtn = doc.getElementById("globalSearchClear");
+        const sportLink = doc.getElementById("globalSearchSportLink");
+        if (!panel || !grid) return { setActive() {}, show() {} };
+        const PAGE_SIZE = 48;
+        const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
+        let active = false;
+        let currentQuery = "";
+        let activeSportFilter = "all";
+        let allItems = [];
+        let sportGroups = [];
+        let shownCount = PAGE_SIZE;
+        let runSeq = 0;
+
+        function webURL(value) {
+            try {
+                const url = new URL(value);
+                return ["https:", "http:"].includes(url.protocol) && !url.username && !url.password ? url.href : "";
+            } catch (_) { return ""; }
+        }
+        function el(tag, className, text) {
+            const node = doc.createElement(tag);
+            if (className) node.className = className;
+            if (text != null) node.textContent = text;
+            return node;
+        }
+        function filteredItems() {
+            return activeSportFilter === "all" ? allItems : allItems.filter(item => item.sport === activeSportFilter);
+        }
+        function paintPills() {
+            sportsBar.replaceChildren();
+            const total = allItems.length;
+            if (!total) {
+                sportsBar.hidden = true;
+                return;
+            }
+            sportsBar.hidden = false;
+            const makePill = (id, label, count) => {
+                const btn = el("button", "global-search-pill", label + " (" + count + ")");
+                btn.type = "button";
+                btn.dataset.sport = id;
+                btn.setAttribute("aria-pressed", String(activeSportFilter === id));
+                btn.addEventListener("click", () => {
+                    activeSportFilter = id === "all" ? "all" : (activeSportFilter === id ? "all" : id);
+                    shownCount = PAGE_SIZE;
+                    paintPills();
+                    paintSportLink();
+                    paintGrid();
+                });
+                return btn;
+            };
+            sportsBar.append(makePill("all", "All sports", total));
+            for (const g of sportGroups) {
+                sportsBar.append(makePill(g.sport, searchLabels[g.sport] || g.sport, g.count));
+            }
+        }
+        function paintSportLink() {
+            if (!sportLink) return;
+            if (activeSportFilter === "all" || !currentQuery) {
+                sportLink.hidden = true;
+                return;
+            }
+            const url = new URL(win.location.href);
+            url.search = new URLSearchParams({ sport: activeSportFilter, q: currentQuery });
+            url.hash = "";
+            sportLink.href = url.href;
+            sportLink.textContent = "Open in " + (searchLabels[activeSportFilter] || activeSportFilter) + " filters →";
+            sportLink.hidden = false;
+        }
+        function buildCard(item, detail) {
+            const href = webURL(detail?.[0]);
+            if (!href) return null;
+            const { row, sport } = item;
+            const card = el("a", "top-deal-card global-search-card");
+            card.href = href;
+            card.target = "_blank";
+            card.rel = "noopener";
+            card.dataset.sport = sport;
+            const photo = el("div", "top-deal-photo", "No photo");
+            const src = webURL(detail?.[1]);
+            if (src) {
+                const img = doc.createElement("img");
+                img.alt = "";
+                img.loading = "lazy";
+                img.addEventListener("error", () => img.remove(), { once: true });
+                img.src = src;
+                photo.append(img);
+            }
+            const details = el("div", "top-deal-details");
+            const tag = el("span", "top-deal-tag", (searchLabels[sport] || sport) + (row.part ? " · " + row.part : ""));
+            tag.dataset.sport = sport;
+            const store = el("div", "top-deal-store", row.store || "");
+            const name = el("h3", "top-deal-name", row.name || "");
+            const pricing = el("div", "top-deal-pricing");
+            const priceNum = Number(row.price);
+            const origNum = Number(row.original);
+            const discNum = Number(row.discount);
+            if (Number.isFinite(discNum) && discNum > 0) {
+                pricing.append(el("strong", "top-deal-percent", Math.round(discNum) + "% off"));
+            }
+            if (Number.isFinite(priceNum) && priceNum > 0) {
+                const priceText = money.format(priceNum) + (Number.isFinite(origNum) && origNum > priceNum ? " was " + money.format(origNum) : "");
+                pricing.append(el("span", "top-deal-price", priceText));
+            }
+            details.append(tag, store, name, pricing);
+            card.append(photo, details);
+            return card;
+        }
+        async function paintGrid() {
+            const seq = ++runSeq;
+            const list = filteredItems();
+            const total = list.length;
+            const slice = list.slice(0, shownCount);
+            const neededSports = [...new Set(slice.map(item => item.sport))];
+            const loaded = await Promise.all(neededSports.map(async sport => [sport, await loadCards(sport)]));
+            if (seq !== runSeq || !active) return;
+            const bySport = new Map(loaded);
+            const cards = [];
+            for (const item of slice) {
+                const details = bySport.get(item.sport) || {};
+                const node = buildCard(item, details[item.row.id]);
+                if (node) cards.push(node);
+            }
+            grid.replaceChildren();
+            if (!total) {
+                status.textContent = 'No matches for "' + currentQuery + '" in any sport';
+                grid.append(el("p", "global-search-empty", "Try a shorter term, another brand, or browse a sport tab above."));
+                moreWrap.hidden = true;
+                return;
+            }
+            const scopeLabel = activeSportFilter === "all"
+                ? "across all sports"
+                : "in " + (searchLabels[activeSportFilter] || activeSportFilter);
+            status.textContent = total > cards.length
+                ? "Showing " + cards.length + " of " + total + " results for \"" + currentQuery + "\" " + scopeLabel
+                : total + (total === 1 ? " result" : " results") + " for \"" + currentQuery + "\" " + scopeLabel;
+            grid.append(...cards);
+            const remaining = total - slice.length;
+            if (remaining > 0) {
+                moreBtn.textContent = "Show more results (" + remaining + " remaining)";
+                moreWrap.hidden = false;
+            } else {
+                moreWrap.hidden = true;
+            }
+        }
+        async function show(query) {
+            const trimmed = String(query || "").trim();
+            if (!trimmed || !crossSport) return;
+            const sameQuery = trimmed === currentQuery && allItems.length > 0;
+            currentQuery = trimmed;
+            if (title) title.textContent = 'Search results for "' + trimmed + '"';
+            if (!sameQuery) {
+                activeSportFilter = "all";
+                shownCount = PAGE_SIZE;
+                status.textContent = 'Searching all sports for "' + trimmed + '"…';
+                sportsBar.replaceChildren();
+                sportsBar.hidden = true;
+                grid.replaceChildren();
+                moreWrap.hidden = true;
+                paintSportLink();
+            }
+            const seq = ++runSeq;
+            const groups = await crossSport.matches(trimmed);
+            if (seq !== runSeq || !active || currentQuery !== trimmed) return;
+            const rankAll = win.ShredInstantPreview?.rankAll || win.ShredInstantPreview?.rank;
+            allItems = rankAll ? rankAll(groups) : groups.flatMap(g => g.matches || []);
+            sportGroups = groups
+                .filter(g => g.matches && g.matches.length)
+                .map(g => ({
+                    sport: g.sport,
+                    count: g.matches.length,
+                    topQuality: g.matches.reduce((m, item) => Math.max(m, typeof item.quality === "number" ? item.quality : 2), 0)
+                }))
+                .sort((a, b) => b.topQuality - a.topQuality || b.count - a.count);
+            if (activeSportFilter !== "all" && !sportGroups.some(g => g.sport === activeSportFilter)) {
+                activeSportFilter = "all";
+            }
+            paintPills();
+            paintSportLink();
+            await paintGrid();
+        }
+        function setActive(on) {
+            active = Boolean(on);
+            panel.hidden = !active;
+            if (!active) {
+                runSeq++;
+                activeSportFilter = "all";
+                shownCount = PAGE_SIZE;
+            }
+        }
+        if (moreBtn) {
+            moreBtn.addEventListener("click", () => {
+                shownCount += PAGE_SIZE;
+                paintGrid();
+            });
+        }
+        if (clearBtn) {
+            clearBtn.addEventListener("click", () => onClear && onClear());
+        }
+        return { setActive, show };
+    }
+
     function mount(win, config) {
         const cleanURL = new URL(win.location.href);
         if (cleanURL.searchParams.has("discipline")) {
@@ -676,6 +890,21 @@
         const crossSport = win.ShredCrossSport && config.searchIndexes ?
             win.ShredCrossSport.create(win.fetch.bind(win), config.searchIndexes, win.SkateSearch) : null;
         const searchLabels = Object.fromEntries(config.sports.map(sport => [sport.id, sport.label]));
+        const cardCache = new Map();
+        function loadCards(sport) {
+            const urls = config.searchCards || {};
+            if (!urls[sport]) return Promise.resolve({});
+            if (!cardCache.has(sport)) {
+                cardCache.set(sport, win.fetch(urls[sport]).then(response => {
+                    if (!response.ok) throw new Error("Card details unavailable");
+                    return response.json();
+                }).catch(() => {
+                    cardCache.delete(sport);
+                    return {};
+                }));
+            }
+            return cardCache.get(sport);
+        }
         const paintSearchCounts = (node, groups, query, sport, localCount) =>
             win.ShredCrossSport.paintCounts(node, groups, query, sport, localCount, searchLabels, win.location.href);
         const frame = doc.getElementById("skateFrame");
@@ -852,20 +1081,69 @@
         }
         let instantPreview = null;
         let searchSeq = 0;
+        let globalSearchTimer;
+        function onGlobalSearch() { return state(win.location.href, config).globalSearch; }
+        function clearGlobalSearch({ push = true } = {}) {
+            win.clearTimeout(globalSearchTimer);
+            shellSearch.value = "";
+            instantPreview?.close();
+            const url = new URL(win.location.href);
+            url.searchParams.delete("view");
+            url.searchParams.delete("q");
+            if (url.href !== win.location.href) {
+                win.history[push ? "pushState" : "replaceState"](win.history.state || {}, "", url);
+            }
+            const current = state(win.location.href, config);
+            if (hasCatalog(current.sport) && frame.contentWindow && frame.dataset.ready) {
+                const target = catalogURL(win.location.href, config, current.sport.id).href;
+                frame.dataset.currentURL = target;
+                frame.contentWindow.postMessage({ type: "shreddeals:search-query", query: "", seq: ++searchSeq }, win.location.origin);
+            }
+            render();
+            shellSearch.focus({ preventScroll: true });
+        }
+        const globalSearchView = mountGlobalSearch(win, config, {
+            crossSport,
+            loadCards,
+            searchLabels,
+            onClear: () => clearGlobalSearch({ push: true }),
+        });
+        function submitGlobalSearch(rawQuery) {
+            win.clearTimeout(globalSearchTimer);
+            const query = String(rawQuery == null ? shellSearch.value : rawQuery).trim();
+            instantPreview?.close();
+            if (!query) {
+                if (onGlobalSearch()) clearGlobalSearch({ push: true });
+                else if (onTop()) submitTopSearch();
+                return;
+            }
+            if (!crossSport) {
+                if (onTop()) submitTopSearch();
+                else searchEvent("shreddeals:search-key", { key: "Enter" });
+                return;
+            }
+            const url = new URL(win.location.href);
+            url.searchParams.set("view", "search");
+            url.searchParams.delete("scope");
+            url.searchParams.set("q", query);
+            if (url.href !== win.location.href) win.history.pushState(win.history.state || {}, "", url);
+            render();
+        }
         function syncSearch(url, { skipValue = false } = {}) {
             const current = state(url, config);
             const params = new URL(url).searchParams;
-            const query = (hasCatalog(current.sport) || (crossSport && current.sport.id === "top")) ?
+            const query = (hasCatalog(current.sport) || (crossSport && (current.sport.id === "top" || current.globalSearch))) ?
                 params.get(current.scope ? 'ex_query' : 'q') || '' : '';
             if (!skipValue) {
                 if (shellSearch.value !== query) instantPreview?.close();
                 shellSearch.value = query;
             }
-            shellSearch.disabled = !(hasCatalog(current.sport) || (crossSport && current.sport.id === "top")) || frame.hasAttribute("data-loading");
+            shellSearch.disabled = !(hasCatalog(current.sport) || (crossSport && (current.sport.id === "top" || current.globalSearch))) ||
+                (!current.globalSearch && frame.hasAttribute("data-loading"));
         }
         const topMatches = doc.getElementById("topSearchMatches");
         let topTimer, topSearchSeq = 0;
-        function onTop() { return state(win.location.href, config).sport.id === "top"; }
+        function onTop() { return state(win.location.href, config).sport.id === "top" && !onGlobalSearch(); }
         function clearTopSearch() {
             shellSearch.value = "";
             instantPreview?.close();
@@ -955,6 +1233,22 @@
             searchTop(0);
         }
         function sendSearch() {
+            if (onGlobalSearch()) {
+                win.clearTimeout(globalSearchTimer);
+                const query = shellSearch.value.trim();
+                if (!query) {
+                    clearGlobalSearch({ push: false });
+                    return;
+                }
+                globalSearchTimer = win.setTimeout(() => {
+                    if (!onGlobalSearch() || shellSearch.value.trim() !== query) return;
+                    const url = new URL(win.location.href);
+                    url.searchParams.set("q", query);
+                    if (url.href !== win.location.href) win.history.replaceState(win.history.state || {}, "", url);
+                    globalSearchView.show(query);
+                }, 250);
+                return;
+            }
             if (onTop()) {
                 if (!shellSearch.value.trim()) {
                     const url = new URL(win.location.href);
@@ -973,11 +1267,15 @@
         }
         shellSearch.addEventListener("input", sendSearch);
         if (crossSport && win.mountSearchMisses) win.mountSearchMisses(win, shellSearch, {
-            apiBase: config.searchMissApiBase, sport: "top",
+            apiBase: config.searchMissApiBase || win.SHRED_SEARCH_MISS_API_BASE,
+            sport: () => state(win.location.href, config).sport.id,
             async isMiss(query) {
-                if (!onTop()) return false;
+                const current = state(win.location.href, config);
+                if (!onTop() && !current.globalSearch) return false;
                 const groups = await crossSport.matches(query);
-                return onTop() && groups.every(group => group.available && !group.matches.length);
+                const now = state(win.location.href, config);
+                return (now.sport.id === "top" || now.globalSearch) &&
+                    groups.every(group => group.available && !group.matches.length);
             }
         });
         function searchEvent(type, extra={}) {
@@ -989,14 +1287,14 @@
                 popup: doc.getElementById("shellSuggestions"),
                 search: crossSport,
                 urls: config.searchCards,
+                loadCards,
                 labels: searchLabels,
                 activeSport() {
                     const current = state(win.location.href, config);
-                    return !shellSearch.disabled && !current.scope ? current.sport.id : null;
+                    return !shellSearch.disabled && !current.scope ? (current.globalSearch ? "all" : current.sport.id) : null;
                 },
                 submit() {
-                    if (onTop()) submitTopSearch();
-                    else searchEvent('shreddeals:search-key', { key: 'Enter' });
+                    submitGlobalSearch();
                 }
             });
         }
@@ -1009,8 +1307,13 @@
         shellSearch.addEventListener('keydown', event => {
             if (event.isComposing || !['ArrowDown','ArrowUp','Enter','Escape'].includes(event.key)) return;
             if (instantPreview?.keydown(event)) { event.preventDefault(); return; }
-            if (onTop()) {
-                if (event.key === "Enter") { event.preventDefault(); submitTopSearch(); }
+            if (event.key === "Enter" && !state(win.location.href, config).scope && crossSport && shellSearch.value.trim()) {
+                event.preventDefault();
+                submitGlobalSearch();
+                return;
+            }
+            if (onTop() || onGlobalSearch()) {
+                if (event.key === "Enter") { event.preventDefault(); submitGlobalSearch(); }
                 return;
             }
             event.preventDefault(); searchEvent('shreddeals:search-key',{key:event.key});
@@ -1371,7 +1674,7 @@
             frame.inert = blocked;
             frame.setAttribute("aria-hidden", String(frame.hidden || blocked));
             frame.tabIndex = frame.hidden || blocked ? -1 : 0;
-            shellSearch.disabled = blocked || (frame.hidden && !(crossSport && onTop()));
+            shellSearch.disabled = blocked || (frame.hidden && !(crossSport && (onTop() || onGlobalSearch())));
         }
         function catalogReady(child, catalogDocument) {
             // Navigations reuse the iframe's WindowProxy. Only the active
@@ -1428,39 +1731,44 @@
             doc.getElementById('myStuffSave').disabled=true;doc.getElementById('myStuffWatching').disabled=true;
             doc.getElementById('myStuffStars').textContent='';doc.getElementById('myStuffStatus').textContent='';
             const current = state(win.location.href, config);
-            if(current.scope || !hasCatalog(current.sport))doc.getElementById('myStuffStatus').textContent='Personal tools are available in Deals. You can still bookmark this selection.';
+            const isGlobalSearch = current.globalSearch && Boolean(crossSport);
+            if(current.scope || !hasCatalog(current.sport) || isGlobalSearch)doc.getElementById('myStuffStatus').textContent='Personal tools are available in Deals. You can still bookmark this selection.';
             closeCategories();
             menuSport = current.sport.id;
             const categories = doc.getElementById('categoryNavigation');
             categories.hidden = true;
             doc.getElementById('categoryToggle').disabled = true;
             syncSearch(win.location.href);
-            const unchangedCatalog = hasCatalog(current.sport) && frame.dataset.currentURL === catalogURL(win.location.href,config,current.sport.id).href;
-            if (!unchangedCatalog) doc.getElementById('categoryChoices').replaceChildren();
+            const unchangedCatalog = !isGlobalSearch && hasCatalog(current.sport) && frame.dataset.currentURL === catalogURL(win.location.href,config,current.sport.id).href;
+            if (!unchangedCatalog && !isGlobalSearch) doc.getElementById('categoryChoices').replaceChildren();
             if (unchangedCatalog && !current.scope && doc.querySelector('#categoryChoices button')) {
                 categories.hidden = false;
                 doc.getElementById('categoryToggle').disabled = false;
             }
             for (const link of sportTabs.querySelectorAll('a')) {
-                const selected = link.id === 'sport-' + current.sport.id;
+                const selected = !isGlobalSearch && link.id === 'sport-' + current.sport.id;
                 link.setAttribute('aria-selected', String(selected));
                 if (selected) link.setAttribute('aria-current', 'page');
                 else link.removeAttribute('aria-current');
-                link.tabIndex = selected ? 0 : -1;
+                link.tabIndex = selected || (isGlobalSearch && link.id === 'sport-' + current.sport.id) ? 0 : -1;
             }
             if (sportTabs.scrollWidth > sportTabs.clientWidth) {
                 const selectedTab = doc.getElementById("sport-" + current.sport.id);
                 selectedTab.scrollIntoView({ block:"nearest", inline:"nearest" });
             }
-            doc.getElementById("sportPanel").setAttribute("aria-labelledby", "sport-" + current.sport.id);
-            if (!config.production) doc.title = config.brand.name + " · " + current.sport.label + " preview";
-            const top = current.sport.id === 'top';
+            doc.getElementById("sportPanel").setAttribute("aria-labelledby", isGlobalSearch ? "globalSearchTitle" : "sport-" + current.sport.id);
+            if (!config.production) doc.title = config.brand.name + " · " + (isGlobalSearch ? "Search" : current.sport.label) + " preview";
+            const top = !isGlobalSearch && current.sport.id === 'top';
             topDeals.setActive(top);
             searchTop(0);
-            const skate = hasCatalog(current.sport);
+            globalSearchView.setActive(isGlobalSearch);
+            if (isGlobalSearch) {
+                globalSearchView.show(new URL(win.location.href).searchParams.get("q") || "");
+            }
+            const skate = !isGlobalSearch && hasCatalog(current.sport);
             if (viewport) viewport.hidden = !skate;
             frame.hidden = !skate;
-            unavailable.hidden = skate || top;
+            unavailable.hidden = skate || top || isGlobalSearch;
             unavailable.textContent = skate ? "" : current.sport.label + " catalog is unavailable. Choose another sport.";
             const note = doc.getElementById("contextNote");
             note.hidden = !!config.production;
@@ -1487,7 +1795,7 @@
             } else {
                 paintCatalogError(null);
                 paintCatalogLoading(false);
-                note.textContent = config.production ? "" : current.sport.label + " · navigation prototype";
+                note.textContent = config.production ? "" : (isGlobalSearch ? "All sports · search results" : current.sport.label + " · navigation prototype");
             }
             if (focusGroup) {
                 const target = doc.getElementById("sport-" + current.sport.id);
@@ -1508,14 +1816,16 @@
         });
         win.addEventListener("message", event => {
             if (event.origin !== win.location.origin || event.source !== frame.contentWindow || !event.data) return;
-            const current = state(win.location.href, config).sport;
+            const currentState = state(win.location.href, config);
+            const current = currentState.sport;
             const currentSport = current.id;
             if(event.data.type==='shreddeals:my-stuff'){
+                if (currentState.globalSearch) return;
                 try {mergeSkateURL(win.location.href,event.data.href,config,currentSport);renderStuff(event.data);}catch(_){}
                 return;
             }
             if (event.data.type === "shreddeals:search-sync") {
-                if (!hasCatalog(current) || typeof event.data.query !== 'string') return;
+                if (currentState.globalSearch || !hasCatalog(current) || typeof event.data.query !== 'string') return;
                 const seq = event.data.seq;
                 if (searchSeq > 0 && (typeof seq !== "number" || seq < searchSeq)) return;
                 try {
@@ -1526,11 +1836,11 @@
                 } catch (_) { /* Ignore a late load or foreign path. */ }
                 return;
             }
-            if (event.data.type === "shreddeals:back") { if (hasCatalog(current)) win.history.back(); return; }
+            if (event.data.type === "shreddeals:back") { if (!currentState.globalSearch && hasCatalog(current)) win.history.back(); return; }
             if (event.data.type !== "shreddeals:skate-url") return;
             try {
-                if (!hasCatalog(current)) {
-                    // A late load while hidden must not rewrite the active sport.
+                if (currentState.globalSearch || !hasCatalog(current)) {
+                    // A late load while hidden must not rewrite global search or another active sport.
                     frame.dataset.ready = "true";
                     return;
                 }

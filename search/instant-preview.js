@@ -2,54 +2,99 @@
 (function (root) {
     "use strict";
 
-    function rank(groups, limit = 5) {
+    function itemQuality(item) {
+        if (typeof item.quality === "number") return item.quality;
+        const rel = Number(item.relevance) || 0;
+        if (rel >= 2000) return 2;
+        if (rel >= 1000) return 1;
+        return 2;
+    }
+
+    function itemRawRelevance(item) {
+        if (typeof item.rawRelevance === "number") return item.rawRelevance;
+        const rel = Number(item.relevance) || 0;
+        if (rel >= 2000) return Math.max(0.01, rel - 2000);
+        if (rel >= 1000) return Math.max(0.01, rel - 1000);
+        return rel || 1;
+    }
+
+    function buildGroups(groups) {
         const active = [];
         for (const group of groups) {
             if (!group.matches || !group.matches.length) continue;
-            const localWeight = item => (Number(item.relevance) || 0) * (1 + (Number(item.row.score) || 0) / 200);
+            const localWeight = item => itemRawRelevance(item) * (1 + (Number(item.row.score) || 0) / 200);
             const items = [...group.matches].sort((a, b) =>
-                Number(b.preferred) - Number(a.preferred) || localWeight(b) - localWeight(a));
-            const maxRel = items.reduce((max, item) => Math.max(max, Number(item.relevance) || 0), 0) || 1;
+                Number(b.preferred) - Number(a.preferred) ||
+                itemQuality(b) - itemQuality(a) ||
+                localWeight(b) - localWeight(a));
+            const topQuality = items.reduce((max, item) => Math.max(max, itemQuality(item)), 0);
+            const maxByQuality = new Map();
+            for (const item of items) {
+                const q = itemQuality(item);
+                const raw = itemRawRelevance(item);
+                if (raw > (maxByQuality.get(q) || 0)) maxByQuality.set(q, raw);
+            }
             active.push({
                 sport: group.sport,
                 count: items.length,
+                topQuality,
+                topQualityCount: items.filter(item => itemQuality(item) === topQuality).length,
                 quota: 0,
-                entries: items.map(item => ({
-                    item,
-                    sportCount: items.length,
-                    normWeight: ((Number(item.relevance) || 0) / maxRel) * (1 + (Number(item.row.score) || 0) / 200)
-                }))
+                entries: items.map(item => {
+                    const q = itemQuality(item);
+                    const maxRel = maxByQuality.get(q) || 1;
+                    return {
+                        item,
+                        quality: q,
+                        sportCount: items.length,
+                        normWeight: (itemRawRelevance(item) / maxRel) * (1 + (Number(item.row.score) || 0) / 200)
+                    };
+                })
             });
         }
+        return active;
+    }
+
+    const compareEntry = (a, b) =>
+        Number(b.item.preferred) - Number(a.item.preferred) ||
+        b.quality - a.quality ||
+        b.normWeight - a.normWeight ||
+        b.sportCount - a.sportCount;
+
+    function rank(groups, limit = 5) {
+        const active = buildGroups(groups);
         if (!active.length) return [];
 
-        const compareEntry = (a, b) =>
-            Number(b.item.preferred) - Number(a.item.preferred) ||
-            b.normWeight - a.normWeight ||
-            b.sportCount - a.sportCount;
+        const bestQuality = active.reduce((max, g) => Math.max(max, g.topQuality), 0);
+        const primary = active.filter(g => g.topQuality === bestQuality);
+        const primaryTopTotal = primary.reduce((sum, g) => sum + g.topQualityCount, 0);
+        const pool = primaryTopTotal >= limit || primary.length === active.length ? primary : active;
 
-        const total = active.reduce((sum, g) => sum + g.count, 0);
+        const total = pool.reduce((sum, g) => sum + (pool === primary ? g.topQualityCount : g.count), 0);
         const slots = Math.min(limit, total);
 
-        if (active.length >= slots) {
-            const byPriority = [...active].sort((a, b) =>
-                b.count - a.count || compareEntry(a.entries[0], b.entries[0]));
+        if (pool.length >= slots) {
+            const byPriority = [...pool].sort((a, b) =>
+                b.topQuality - a.topQuality ||
+                b.count - a.count ||
+                compareEntry(a.entries[0], b.entries[0]));
             for (let i = 0; i < slots; i++) byPriority[i].quota = 1;
         } else {
-            for (const g of active) g.quota = 1;
-            let remaining = slots - active.length;
+            for (const g of pool) g.quota = 1;
+            let remaining = slots - pool.length;
             while (remaining > 0) {
                 let best = null;
                 let bestDeficit = -Infinity;
-                for (const g of active) {
-                    if (g.quota >= g.count) continue;
-                    const deficit = (slots * g.count) / total - g.quota;
+                for (const g of pool) {
+                    const cap = pool === primary ? g.topQualityCount : g.count;
+                    if (g.quota >= cap) continue;
+                    const deficit = (slots * cap) / total - g.quota;
                     if (
                         !best ||
                         deficit > bestDeficit + 1e-9 ||
                         (Math.abs(deficit - bestDeficit) <= 1e-9 && (
-                            g.count > best.count ||
-                            (g.count === best.count && compareEntry(g.entries[g.quota], best.entries[best.quota]) < 0)
+                            cap > (pool === primary ? best.topQualityCount : best.count) ||
+                            (cap === (pool === primary ? best.topQualityCount : best.count) && compareEntry(g.entries[g.quota], best.entries[best.quota]) < 0)
                         ))
                     ) {
                         best = g;
@@ -67,7 +112,13 @@
         return [...picked, ...rest].map(entry => entry.item);
     }
 
-    function mount(win, { input, popup, search, urls, labels, activeSport, submit }) {
+    function rankAll(groups) {
+        const active = buildGroups(groups);
+        if (!active.length) return [];
+        return active.flatMap(g => g.entries).sort(compareEntry).map(entry => entry.item);
+    }
+
+    function mount(win, { input, popup, search, urls, labels, activeSport, submit, loadCards }) {
         const doc = win.document;
         const cards = new Map();
         const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
@@ -76,6 +127,7 @@
         let active = -1;
 
         function load(sport) {
+            if (typeof loadCards === "function") return loadCards(sport);
             if (!urls[sport]) return {};
             if (!cards.has(sport)) {
                 cards.set(sport, win.fetch(urls[sport]).then(response => {
@@ -245,7 +297,7 @@
         return { close, keydown, ownsPopup };
     }
 
-    const api = { mount, rank };
+    const api = { mount, rank, rankAll };
     if (typeof module === "object" && module.exports) module.exports = api;
     else root.ShredInstantPreview = api;
 })(typeof window === "undefined" ? globalThis : window);

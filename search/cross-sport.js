@@ -43,7 +43,12 @@
                     (filters.priceMax == null || +row.price <= filters.priceMax) &&
                     (filters.discountMin == null || +row.discount >= filters.discountMin) &&
                     search.rowAllows(specs, row)
-                ).map(row => ({ row, sport, relevance: hits?.get(row.id) ?? 1, preferred: preferred?.has(row.id) || false }));
+                ).map(row => {
+                    const rel = hits ? (hits.get(row.id) ?? 1) : 1;
+                    const quality = !hits ? 2 : (rel >= 2000 ? 2 : (rel >= 1000 ? 1 : 0));
+                    const rawRelevance = !hits ? 1 : Math.max(0.01, rel - quality * 1000);
+                    return { row, sport, relevance: rel, quality, rawRelevance, preferred: preferred?.has(row.id) || false };
+                });
                 const narrow = found.filter(item => item.preferred);
                 catalog.query = query;
                 catalog.result = { sport, matches: narrow.length ? narrow : found, available: true };
