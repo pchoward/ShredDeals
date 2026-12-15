@@ -16,8 +16,8 @@
  "schema": 1,
  "sports": {
   "bmx": {
-   "brands": 137,
-   "data_generated": "2026-12-14T14:08:33+00:00",
+   "brands": 138,
+   "data_generated": "2026-12-15T16:39:45+00:00",
    "facets": {
     "age": {
      "categories": [
@@ -26,10 +26,11 @@
       "Goggles",
       "Gloves"
      ],
-     "eligible": 323,
+     "eligible": 319,
+     "kinds": [],
      "label": "Age",
      "pct": 100.0,
-     "populated": 323,
+     "populated": 319,
      "stores": {
       "187 Killer Pads": [
        5,
@@ -52,16 +53,16 @@
        6
       ],
       "Cambria": [
-       71,
-       71
+       70,
+       70
       ],
       "Circuit BMX": [
        7,
        7
       ],
       "Colorado Cyclist": [
-       75,
-       75
+       74,
+       74
       ],
       "Demon": [
        19,
@@ -92,12 +93,12 @@
        6
       ],
       "Source BMX US": [
-       39,
-       39
+       38,
+       38
       ],
       "TGM": [
-       3,
-       3
+       2,
+       2
       ],
       "Tactics": [
        2,
@@ -120,10 +121,11 @@
       "Helmets",
       "Gloves"
      ],
-     "eligible": 344,
+     "eligible": 340,
+     "kinds": [],
      "label": "Gender",
-     "pct": 26.7,
-     "populated": 92,
+     "pct": 26.8,
+     "populated": 91,
      "stores": {
       "187 Killer Pads": [
        5,
@@ -146,7 +148,7 @@
        0
       ],
       "Cambria": [
-       71,
+       70,
        14
       ],
       "Circuit BMX": [
@@ -154,7 +156,7 @@
        0
       ],
       "Colorado Cyclist": [
-       75,
+       74,
        17
       ],
       "Demon": [
@@ -190,15 +192,15 @@
        1
       ],
       "Source BMX US": [
-       37,
-       31
+       36,
+       30
       ],
       "Sparky's Brands": [
        5,
        4
       ],
       "TGM": [
-       3,
+       2,
        0
       ],
       "Tactics": [
@@ -220,6 +222,7 @@
       "Apparel"
      ],
      "eligible": 27,
+     "kinds": [],
      "label": "Apparel size",
      "pct": 74.1,
      "populated": 20,
@@ -243,6 +246,7 @@
       "Apparel"
      ],
      "eligible": 27,
+     "kinds": [],
      "label": "Apparel type",
      "pct": 100.0,
      "populated": 27,
@@ -270,9 +274,10 @@
       "Wheels & Hubs"
      ],
      "eligible": 287,
+     "kinds": [],
      "label": "Axle",
-     "pct": 10.5,
-     "populated": 30,
+     "pct": 10.8,
+     "populated": 31,
      "stores": {
       "Albe's BMX": [
        80,
@@ -299,11 +304,11 @@
        1
       ],
       "Powers BMX": [
-       75,
-       2
+       76,
+       3
       ],
       "Source BMX US": [
-       92,
+       91,
        6
       ]
      }
@@ -313,26 +318,25 @@
       "Steering",
       "Bars & Steering"
      ],
-     "eligible": 54,
+     "eligible": 7,
+     "kinds": [
+      "Handlebars"
+     ],
      "label": "Bar Rise",
-     "pct": 3.7,
-     "populated": 2,
+     "pct": 71.4,
+     "populated": 5,
      "stores": {
       "Albe's BMX": [
-       13,
-       1
-      ],
-      "Bike Mart": [
-       8,
-       0
+       4,
+       2
       ],
       "Powers BMX": [
-       14,
-       0
+       1,
+       1
       ],
       "Source BMX US": [
-       19,
-       1
+       2,
+       2
       ]
      }
     },
@@ -343,10 +347,11 @@
       "Goggles",
       "Gloves"
      ],
-     "eligible": 323,
+     "eligible": 319,
+     "kinds": [],
      "label": "Certification",
-     "pct": 39.6,
-     "populated": 128,
+     "pct": 39.5,
+     "populated": 126,
      "stores": {
       "187 Killer Pads": [
        5,
@@ -369,16 +374,16 @@
        0
       ],
       "Cambria": [
-       71,
-       45
+       70,
+       44
       ],
       "Circuit BMX": [
        7,
        2
       ],
       "Colorado Cyclist": [
-       75,
-       41
+       74,
+       40
       ],
       "Demon": [
        19,
@@ -409,11 +414,11 @@
        0
       ],
       "Source BMX US": [
-       39,
+       38,
        0
       ],
       "TGM": [
-       3,
+       2,
        0
       ],
       "Tactics": [
@@ -432,10 +437,11 @@
     },
     "color": {
      "categories": [],
-     "eligible": 964,
+     "eligible": 965,
+     "kinds": [],
      "label": "Color",
-     "pct": 49.8,
-     "populated": 480,
+     "pct": 49.9,
+     "populated": 482,
      "stores": {
       "187 Killer Pads": [
        5,
@@ -446,11 +452,11 @@
        0
       ],
       "Albe's BMX": [
-       163,
-       138
+       167,
+       143
       ],
       "Bike Mart": [
-       18,
+       19,
        0
       ],
       "Bikes Online": [
@@ -462,16 +468,16 @@
        0
       ],
       "Cambria": [
-       71,
-       60
+       70,
+       59
       ],
       "Circuit BMX": [
        17,
        11
       ],
       "Colorado Cyclist": [
-       75,
-       67
+       74,
+       66
       ],
       "Demon": [
        19,
@@ -502,7 +508,7 @@
        13
       ],
       "Powers BMX": [
-       197,
+       198,
        74
       ],
       "SPoT": [
@@ -518,15 +524,15 @@
        0
       ],
       "Source BMX US": [
-       218,
-       82
+       216,
+       81
       ],
       "Sparky's Brands": [
        5,
        0
       ],
       "TGM": [
-       3,
+       2,
        0
       ],
       "Tactics": [
@@ -564,17 +570,18 @@
       "Braking",
       "Brakes"
      ],
-     "eligible": 541,
+     "eligible": 546,
+     "kinds": [],
      "label": "Discipline",
-     "pct": 12.2,
+     "pct": 12.1,
      "populated": 66,
      "stores": {
       "Albe's BMX": [
-       144,
+       148,
        5
       ],
       "Bike Mart": [
-       18,
+       19,
        0
       ],
       "Circuit BMX": [
@@ -594,12 +601,12 @@
        0
       ],
       "Powers BMX": [
-       152,
-       10
+       153,
+       11
       ],
       "Source BMX US": [
-       169,
-       51
+       168,
+       50
       ]
      }
     },
@@ -612,16 +619,17 @@
       "Drivetrain"
      ],
      "eligible": 287,
+     "kinds": [],
      "label": "Drive Side",
-     "pct": 19.2,
-     "populated": 55,
+     "pct": 18.8,
+     "populated": 54,
      "stores": {
       "Albe's BMX": [
-       82,
-       22
+       81,
+       21
       ],
       "Bike Mart": [
-       9,
+       10,
        0
       ],
       "Circuit BMX": [
@@ -641,11 +649,11 @@
        4
       ],
       "Powers BMX": [
-       80,
+       81,
        7
       ],
       "Source BMX US": [
-       90,
+       89,
        17
       ]
      }
@@ -657,41 +665,40 @@
       "Wheel Parts",
       "Wheels & Hubs"
      ],
-     "eligible": 220,
+     "eligible": 97,
+     "kinds": [
+      "Complete Bikes",
+      "Hubs",
+      "Rear Wheels",
+      "Wheels",
+      "Wheelsets"
+     ],
      "label": "Driver",
-     "pct": 5.5,
-     "populated": 12,
+     "pct": 13.4,
+     "populated": 13,
      "stores": {
       "Albe's BMX": [
-       63,
-       4
-      ],
-      "Bike Mart": [
-       8,
-       0
+       41,
+       5
       ],
       "Circuit BMX": [
-       2,
-       0
-      ],
-      "Haro": [
-       9,
-       0
-      ],
-      "Kink": [
        1,
        0
       ],
+      "Haro": [
+       2,
+       0
+      ],
       "Meseroll": [
-       10,
+       7,
        2
       ],
       "Powers BMX": [
-       55,
+       31,
        1
       ],
       "Source BMX US": [
-       72,
+       15,
        5
       ]
      }
@@ -700,33 +707,32 @@
      "categories": [
       "Frames & Forks"
      ],
-     "eligible": 67,
+     "eligible": 24,
+     "kinds": [
+      "Forks"
+     ],
      "label": "Fork Offset",
-     "pct": 10.4,
-     "populated": 7,
+     "pct": 33.3,
+     "populated": 8,
      "stores": {
       "Albe's BMX": [
-       17,
-       1
+       7,
+       2
       ],
       "Circuit BMX": [
-       4,
+       1,
        1
       ],
       "Haro": [
-       3,
-       0
-      ],
-      "Meseroll": [
-       3,
+       2,
        0
       ],
       "Powers BMX": [
-       20,
+       11,
        5
       ],
       "Source BMX US": [
-       20,
+       3,
        0
       ]
      }
@@ -738,10 +744,11 @@
       "Goggles",
       "Gloves"
      ],
-     "eligible": 323,
+     "eligible": 319,
+     "kinds": [],
      "label": "Helmet type",
-     "pct": 21.1,
-     "populated": 68,
+     "pct": 20.4,
+     "populated": 65,
      "stores": {
       "187 Killer Pads": [
        5,
@@ -764,16 +771,16 @@
        0
       ],
       "Cambria": [
-       71,
-       29
+       70,
+       28
       ],
       "Circuit BMX": [
        7,
        2
       ],
       "Colorado Cyclist": [
-       75,
-       26
+       74,
+       25
       ],
       "Demon": [
        19,
@@ -804,12 +811,12 @@
        0
       ],
       "Source BMX US": [
-       39,
+       38,
        0
       ],
       "TGM": [
-       3,
-       1
+       2,
+       0
       ],
       "Tactics": [
        2,
@@ -831,42 +838,37 @@
       "Wheel Parts",
       "Wheels & Hubs"
      ],
-     "eligible": 196,
+     "eligible": 89,
+     "kinds": [
+      "Front Wheels",
+      "Hubs",
+      "Rear Wheels",
+      "Wheels",
+      "Wheelsets"
+     ],
      "label": "Holes",
-     "pct": 14.8,
-     "populated": 29,
+     "pct": 31.5,
+     "populated": 28,
      "stores": {
       "Albe's BMX": [
-       44,
-       0
-      ],
-      "Bike Mart": [
-       8,
-       0
-      ],
-      "Circuit BMX": [
-       1,
+       32,
        0
       ],
       "Haro": [
-       9,
-       0
-      ],
-      "Kink": [
-       1,
+       3,
        0
       ],
       "Meseroll": [
-       8,
+       7,
        0
       ],
       "Powers BMX": [
-       53,
+       29,
        23
       ],
       "Source BMX US": [
-       72,
-       6
+       18,
+       5
       ]
      }
     },
@@ -877,14 +879,15 @@
       "Wheel Parts",
       "Wheels & Hubs"
      ],
-     "eligible": 220,
+     "eligible": 219,
+     "kinds": [],
      "label": "Hub Type",
-     "pct": 24.5,
-     "populated": 54,
+     "pct": 23.7,
+     "populated": 52,
      "stores": {
       "Albe's BMX": [
-       63,
-       20
+       62,
+       19
       ],
       "Bike Mart": [
        8,
@@ -907,20 +910,21 @@
        3
       ],
       "Powers BMX": [
-       55,
+       56,
        9
       ],
       "Source BMX US": [
-       72,
-       20
+       71,
+       19
       ]
      }
     },
     "kind": {
      "categories": [],
-     "eligible": 964,
+     "eligible": 965,
+     "kinds": [],
      "label": "Type",
-     "pct": 85.8,
+     "pct": 85.7,
      "populated": 827,
      "stores": {
       "187 Killer Pads": [
@@ -932,11 +936,11 @@
        5
       ],
       "Albe's BMX": [
-       163,
-       159
+       167,
+       163
       ],
       "Bike Mart": [
-       18,
+       19,
        0
       ],
       "Bikes Online": [
@@ -948,16 +952,16 @@
        6
       ],
       "Cambria": [
-       71,
-       69
+       70,
+       68
       ],
       "Circuit BMX": [
        17,
        17
       ],
       "Colorado Cyclist": [
-       75,
-       69
+       74,
+       68
       ],
       "Demon": [
        19,
@@ -988,8 +992,8 @@
        17
       ],
       "Powers BMX": [
-       197,
-       177
+       198,
+       178
       ],
       "SPoT": [
        1,
@@ -1004,16 +1008,16 @@
        6
       ],
       "Source BMX US": [
-       218,
-       210
+       216,
+       208
       ],
       "Sparky's Brands": [
        5,
        0
       ],
       "TGM": [
-       3,
-       3
+       2,
+       2
       ],
       "Tactics": [
        13,
@@ -1035,10 +1039,11 @@
     },
     "material": {
      "categories": [],
-     "eligible": 964,
+     "eligible": 965,
+     "kinds": [],
      "label": "Material",
-     "pct": 5.1,
-     "populated": 49,
+     "pct": 5.2,
+     "populated": 50,
      "stores": {
       "187 Killer Pads": [
        5,
@@ -1049,11 +1054,11 @@
        1
       ],
       "Albe's BMX": [
-       163,
-       11
+       167,
+       12
       ],
       "Bike Mart": [
-       18,
+       19,
        0
       ],
       "Bikes Online": [
@@ -1065,7 +1070,7 @@
        0
       ],
       "Cambria": [
-       71,
+       70,
        3
       ],
       "Circuit BMX": [
@@ -1073,7 +1078,7 @@
        1
       ],
       "Colorado Cyclist": [
-       75,
+       74,
        2
       ],
       "Demon": [
@@ -1105,7 +1110,7 @@
        0
       ],
       "Powers BMX": [
-       197,
+       198,
        14
       ],
       "SPoT": [
@@ -1121,7 +1126,7 @@
        0
       ],
       "Source BMX US": [
-       218,
+       216,
        15
       ],
       "Sparky's Brands": [
@@ -1129,7 +1134,7 @@
        0
       ],
       "TGM": [
-       3,
+       2,
        0
       ],
       "Tactics": [
@@ -1157,6 +1162,7 @@
       "Packs & Hydration"
      ],
      "eligible": 61,
+     "kinds": [],
      "label": "Features",
      "pct": 9.8,
      "populated": 6,
@@ -1198,6 +1204,7 @@
       "Packs & Hydration"
      ],
      "eligible": 61,
+     "kinds": [],
      "label": "Pack type",
      "pct": 100.0,
      "populated": 61,
@@ -1239,6 +1246,7 @@
       "Packs & Hydration"
      ],
      "eligible": 61,
+     "kinds": [],
      "label": "Size (liters)",
      "pct": 3.3,
      "populated": 2,
@@ -1280,10 +1288,11 @@
       "Goggles",
       "Gloves"
      ],
-     "eligible": 323,
+     "eligible": 319,
+     "kinds": [],
      "label": "Size",
-     "pct": 70.6,
-     "populated": 228,
+     "pct": 70.5,
+     "populated": 225,
      "stores": {
       "187 Killer Pads": [
        5,
@@ -1306,16 +1315,16 @@
        0
       ],
       "Cambria": [
-       71,
-       69
+       70,
+       68
       ],
       "Circuit BMX": [
        7,
        5
       ],
       "Colorado Cyclist": [
-       75,
-       71
+       74,
+       70
       ],
       "Demon": [
        19,
@@ -1346,11 +1355,11 @@
        0
       ],
       "Source BMX US": [
-       39,
-       16
+       38,
+       15
       ],
       "TGM": [
-       3,
+       2,
        0
       ],
       "Tactics": [
@@ -1374,10 +1383,11 @@
       "Goggles",
       "Gloves"
      ],
-     "eligible": 323,
+     "eligible": 319,
+     "kinds": [],
      "label": "Protects",
      "pct": 100.0,
-     "populated": 323,
+     "populated": 319,
      "stores": {
       "187 Killer Pads": [
        5,
@@ -1400,16 +1410,16 @@
        6
       ],
       "Cambria": [
-       71,
-       71
+       70,
+       70
       ],
       "Circuit BMX": [
        7,
        7
       ],
       "Colorado Cyclist": [
-       75,
-       75
+       74,
+       74
       ],
       "Demon": [
        19,
@@ -1440,12 +1450,12 @@
        6
       ],
       "Source BMX US": [
-       39,
-       39
+       38,
+       38
       ],
       "TGM": [
-       3,
-       3
+       2,
+       2
       ],
       "Tactics": [
        2,
@@ -1468,10 +1478,11 @@
       "Goggles",
       "Gloves"
      ],
-     "eligible": 323,
+     "eligible": 319,
+     "kinds": [],
      "label": "Rotational protection",
-     "pct": 9.9,
-     "populated": 32,
+     "pct": 9.4,
+     "populated": 30,
      "stores": {
       "187 Killer Pads": [
        5,
@@ -1494,16 +1505,16 @@
        0
       ],
       "Cambria": [
-       71,
-       14
+       70,
+       13
       ],
       "Circuit BMX": [
        7,
        0
       ],
       "Colorado Cyclist": [
-       75,
-       13
+       74,
+       12
       ],
       "Demon": [
        19,
@@ -1534,11 +1545,11 @@
        0
       ],
       "Source BMX US": [
-       39,
+       38,
        0
       ],
       "TGM": [
-       3,
+       2,
        0
       ],
       "Tactics": [
@@ -1560,25 +1571,25 @@
       "Seating",
       "Seats & Posts"
      ],
-     "eligible": 65,
+     "eligible": 63,
+     "kinds": [
+      "Seat Posts",
+      "Seats"
+     ],
      "label": "Seat Style",
-     "pct": 60.0,
-     "populated": 39,
+     "pct": 66.7,
+     "populated": 42,
      "stores": {
       "Albe's BMX": [
-       15,
-       13
-      ],
-      "Bike Mart": [
-       1,
-       0
+       18,
+       16
       ],
       "Circuit BMX": [
        1,
        1
       ],
       "Haro": [
-       14,
+       11,
        5
       ],
       "Kink": [
@@ -1590,7 +1601,7 @@
        11
       ],
       "Source BMX US": [
-       10,
+       9,
        7
       ]
      }
@@ -1600,25 +1611,24 @@
       "Steering",
       "Bars & Steering"
      ],
-     "eligible": 54,
+     "eligible": 6,
+     "kinds": [
+      "Stems"
+     ],
      "label": "Stem Reach",
-     "pct": 3.7,
+     "pct": 33.3,
      "populated": 2,
      "stores": {
       "Albe's BMX": [
-       13,
-       0
-      ],
-      "Bike Mart": [
-       8,
+       2,
        0
       ],
       "Powers BMX": [
-       14,
+       3,
        1
       ],
       "Source BMX US": [
-       19,
+       1,
        1
       ]
      }
@@ -1628,25 +1638,24 @@
       "Steering",
       "Bars & Steering"
      ],
-     "eligible": 54,
+     "eligible": 6,
+     "kinds": [
+      "Stems"
+     ],
      "label": "Stem Type",
-     "pct": 7.4,
+     "pct": 66.7,
      "populated": 4,
      "stores": {
       "Albe's BMX": [
-       13,
+       2,
        1
       ],
-      "Bike Mart": [
-       8,
-       0
-      ],
       "Powers BMX": [
-       14,
+       3,
        2
       ],
       "Source BMX US": [
-       19,
+       1,
        1
       ]
      }
@@ -1655,33 +1664,28 @@
      "categories": [
       "Drivetrain"
      ],
-     "eligible": 67,
+     "eligible": 26,
+     "kinds": [
+      "Sprockets"
+     ],
      "label": "Sprocket Teeth",
-     "pct": 34.3,
+     "pct": 88.5,
      "populated": 23,
      "stores": {
       "Albe's BMX": [
-       19,
+       8,
        5
-      ],
-      "Bike Mart": [
-       1,
-       0
       ],
       "Circuit BMX": [
        2,
        2
       ],
-      "Kink": [
-       2,
-       0
-      ],
       "Powers BMX": [
-       25,
+       12,
        12
       ],
       "Source BMX US": [
-       18,
+       4,
        4
       ]
      }
@@ -1691,14 +1695,17 @@
       "Tires",
       "Tires & Tubes"
      ],
-     "eligible": 56,
+     "eligible": 33,
+     "kinds": [
+      "Tires"
+     ],
      "label": "Tire Width",
-     "pct": 23.2,
-     "populated": 13,
+     "pct": 78.8,
+     "populated": 26,
      "stores": {
       "Albe's BMX": [
-       16,
-       0
+       15,
+       11
       ],
       "Kink": [
        1,
@@ -1713,8 +1720,8 @@
        13
       ],
       "Source BMX US": [
-       24,
-       0
+       2,
+       2
       ]
      }
     },
@@ -1723,14 +1730,15 @@
       "Bikes",
       "Frames & Forks"
      ],
-     "eligible": 91,
+     "eligible": 92,
+     "kinds": [],
      "label": "Toptube Length",
-     "pct": 31.9,
-     "populated": 29,
+     "pct": 30.4,
+     "populated": 28,
      "stores": {
       "Albe's BMX": [
        36,
-       10
+       9
       ],
       "Circuit BMX": [
        5,
@@ -1745,7 +1753,7 @@
        0
       ],
       "Powers BMX": [
-       22,
+       23,
        3
       ],
       "Source BMX US": [
@@ -1763,14 +1771,15 @@
       "Wheels & Hubs",
       "Tires & Tubes"
      ],
-     "eligible": 343,
+     "eligible": 344,
+     "kinds": [],
      "label": "Wheel size (in)",
-     "pct": 37.3,
-     "populated": 128,
+     "pct": 36.9,
+     "populated": 127,
      "stores": {
       "Albe's BMX": [
-       96,
-       59
+       97,
+       58
       ],
       "Bike Mart": [
        8,
@@ -1793,11 +1802,11 @@
        5
       ],
       "Powers BMX": [
-       89,
+       90,
        17
       ],
       "Source BMX US": [
-       116,
+       115,
        45
       ]
      }
@@ -1809,28 +1818,28 @@
     "Bars & Steering": 54,
     "Bikes": 24,
     "Brakes": 12,
-    "Drivetrain": 67,
-    "Frames & Forks": 67,
+    "Drivetrain": 68,
+    "Frames & Forks": 68,
     "Gloves": 47,
     "Goggles": 6,
-    "Helmets": 76,
-    "Protection": 194,
-    "Seats & Posts": 65,
-    "Tires & Tubes": 56,
+    "Helmets": 73,
+    "Protection": 193,
+    "Seats & Posts": 68,
+    "Tires & Tubes": 57,
     "Tools & Care": 12,
-    "Wheels & Hubs": 196
+    "Wheels & Hubs": 195
    },
-   "listings": 964,
+   "listings": 965,
    "stores": {
     "187 Killer Pads": 5,
     "7iDP": 9,
-    "Albe's BMX": 163,
-    "Bike Mart": 18,
+    "Albe's BMX": 167,
+    "Bike Mart": 19,
     "Bikes Online": 16,
     "CCS": 6,
-    "Cambria": 71,
+    "Cambria": 70,
     "Circuit BMX": 17,
-    "Colorado Cyclist": 75,
+    "Colorado Cyclist": 74,
     "Demon": 19,
     "Exodus": 4,
     "G-Form": 5,
@@ -1838,13 +1847,13 @@
     "Kali": 2,
     "Kink": 10,
     "Meseroll": 18,
-    "Powers BMX": 197,
+    "Powers BMX": 198,
     "SPoT": 1,
     "SkateWarehouse": 1,
     "SoCal": 6,
-    "Source BMX US": 218,
+    "Source BMX US": 216,
     "Sparky's Brands": 5,
-    "TGM": 3,
+    "TGM": 2,
     "Tactics": 13,
     "Triple 8": 10,
     "Troy Lee Designs": 4,
@@ -1852,8 +1861,8 @@
    }
   },
   "mtb": {
-   "brands": 276,
-   "data_generated": "2026-12-14T14:31:13+00:00",
+   "brands": 277,
+   "data_generated": "2026-12-15T16:03:10+00:00",
    "facets": {
     "age": {
      "categories": [
@@ -1862,10 +1871,11 @@
       "Goggles",
       "Gloves"
      ],
-     "eligible": 650,
+     "eligible": 651,
+     "kinds": [],
      "label": "Age",
      "pct": 94.0,
-     "populated": 611,
+     "populated": 612,
      "stores": {
       "7iDP": [
        11,
@@ -1888,12 +1898,12 @@
        37
       ],
       "Cambria": [
-       75,
-       75
+       74,
+       74
       ],
       "Colorado Cyclist": [
-       135,
-       135
+       133,
+       133
       ],
       "Demon": [
        20,
@@ -1944,8 +1954,8 @@
        1
       ],
       "evo": [
-       156,
-       156
+       160,
+       160
       ]
      }
     },
@@ -1958,10 +1968,11 @@
       "Packs & Hydration",
       "Packs"
      ],
-     "eligible": 1994,
+     "eligible": 2001,
+     "kinds": [],
      "label": "Gender",
-     "pct": 64.3,
-     "populated": 1282,
+     "pct": 64.1,
+     "populated": 1283,
      "stores": {
       "7iDP": [
        11,
@@ -1996,7 +2007,7 @@
        10
       ],
       "Colorado Cyclist": [
-       673,
+       671,
        475
       ],
       "Demon": [
@@ -2072,8 +2083,8 @@
        6
       ],
       "evo": [
-       167,
-       42
+       176,
+       43
       ]
      }
     },
@@ -2082,6 +2093,7 @@
       "Apparel"
      ],
      "eligible": 1314,
+     "kinds": [],
      "label": "Apparel size",
      "pct": 90.8,
      "populated": 1193,
@@ -2137,6 +2149,7 @@
       "Apparel"
      ],
      "eligible": 1314,
+     "kinds": [],
      "label": "Apparel type",
      "pct": 100.0,
      "populated": 1314,
@@ -2194,7 +2207,8 @@
       "Suspension",
       "Wheels"
      ],
-     "eligible": 696,
+     "eligible": 690,
+     "kinds": [],
      "label": "Axle / spacing",
      "pct": 3.3,
      "populated": 23,
@@ -2204,7 +2218,7 @@
        0
       ],
       "Bike Mart": [
-       226,
+       224,
        6
       ],
       "Bikes Online": [
@@ -2212,11 +2226,11 @@
        2
       ],
       "Cambria": [
-       41,
+       40,
        0
       ],
       "Fanatik": [
-       112,
+       110,
        10
       ],
       "Mike's Bikes": [
@@ -2228,7 +2242,7 @@
        0
       ],
       "The Lost Co.": [
-       82,
+       81,
        3
       ],
       "Universal Cycles": [
@@ -2249,13 +2263,14 @@
      "categories": [
       "Tires"
      ],
-     "eligible": 1194,
+     "eligible": 1206,
+     "kinds": [],
      "label": "Casing",
-     "pct": 50.9,
-     "populated": 608,
+     "pct": 50.7,
+     "populated": 611,
      "stores": {
       "45NRTH": [
-       2,
+       3,
        0
       ],
       "Bicycle Warehouse": [
@@ -2263,20 +2278,20 @@
        9
       ],
       "Bike Mart": [
-       264,
-       113
+       266,
+       112
       ],
       "Bikes Online": [
        12,
        0
       ],
       "Cambria": [
-       100,
+       101,
        60
       ],
       "Colorado Cyclist": [
-       399,
-       267
+       409,
+       272
       ],
       "Fanatik": [
        64,
@@ -2287,11 +2302,11 @@
        3
       ],
       "The Lost Co.": [
-       145,
-       99
+       144,
+       98
       ],
       "Universal Cycles": [
-       157,
+       156,
        32
       ],
       "evo": [
@@ -2307,10 +2322,11 @@
       "Goggles",
       "Gloves"
      ],
-     "eligible": 650,
+     "eligible": 651,
+     "kinds": [],
      "label": "Certification",
-     "pct": 36.2,
-     "populated": 235,
+     "pct": 35.8,
+     "populated": 233,
      "stores": {
       "7iDP": [
        11,
@@ -2333,12 +2349,12 @@
        20
       ],
       "Cambria": [
-       75,
-       44
+       74,
+       43
       ],
       "Colorado Cyclist": [
-       135,
-       76
+       133,
+       74
       ],
       "Demon": [
        20,
@@ -2389,8 +2405,8 @@
        0
       ],
       "evo": [
-       156,
-       10
+       160,
+       11
       ]
      }
     },
@@ -2398,9 +2414,10 @@
      "categories": [
       "Cockpit"
      ],
-     "eligible": 752,
+     "eligible": 746,
+     "kinds": [],
      "label": "Bar clamp (mm)",
-     "pct": 14.0,
+     "pct": 14.1,
      "populated": 105,
      "stores": {
       "Bicycle Warehouse": [
@@ -2416,7 +2433,7 @@
        2
       ],
       "Cambria": [
-       180,
+       173,
        13
       ],
       "Fanatik": [
@@ -2432,7 +2449,7 @@
        4
       ],
       "The Lost Co.": [
-       107,
+       108,
        36
       ],
       "Universal Cycles": [
@@ -2453,13 +2470,14 @@
      "categories": [
       "Tires"
      ],
-     "eligible": 1194,
+     "eligible": 1206,
+     "kinds": [],
      "label": "Rubber compound",
-     "pct": 40.2,
-     "populated": 480,
+     "pct": 40.1,
+     "populated": 484,
      "stores": {
       "45NRTH": [
-       2,
+       3,
        0
       ],
       "Bicycle Warehouse": [
@@ -2467,7 +2485,7 @@
        10
       ],
       "Bike Mart": [
-       264,
+       266,
        100
       ],
       "Bikes Online": [
@@ -2475,12 +2493,12 @@
        0
       ],
       "Cambria": [
-       100,
+       101,
        7
       ],
       "Colorado Cyclist": [
-       399,
-       195
+       409,
+       199
       ],
       "Fanatik": [
        64,
@@ -2491,11 +2509,11 @@
        1
       ],
       "The Lost Co.": [
-       145,
+       144,
        95
       ],
       "Universal Cycles": [
-       157,
+       156,
        54
       ],
       "evo": [
@@ -2506,13 +2524,14 @@
     },
     "condition": {
      "categories": [],
-     "eligible": 6585,
+     "eligible": 6568,
+     "kinds": [],
      "label": "Condition",
      "pct": 0.2,
      "populated": 16,
      "stores": {
       "45NRTH": [
-       2,
+       3,
        0
       ],
       "7iDP": [
@@ -2536,19 +2555,19 @@
        0
       ],
       "Bike Mart": [
-       1204,
+       1207,
        0
       ],
       "Bikes Online": [
-       201,
+       202,
        7
       ],
       "Cambria": [
-       747,
+       713,
        1
       ],
       "Colorado Cyclist": [
-       1075,
+       1083,
        0
       ],
       "Demon": [
@@ -2564,7 +2583,7 @@
        0
       ],
       "Fanatik": [
-       430,
+       428,
        1
       ],
       "Fasthouse": [
@@ -2584,7 +2603,7 @@
        0
       ],
       "Mike's Bikes": [
-       338,
+       337,
        7
       ],
       "Race Face": [
@@ -2608,7 +2627,7 @@
        0
       ],
       "The Lost Co.": [
-       547,
+       546,
        0
       ],
       "Troy Lee Designs": [
@@ -2628,7 +2647,7 @@
        0
       ],
       "evo": [
-       510,
+       518,
        0
       ]
      }
@@ -2637,10 +2656,11 @@
      "categories": [
       "Cockpit"
      ],
-     "eligible": 752,
+     "eligible": 746,
+     "kinds": [],
      "label": "Dropper travel (mm)",
-     "pct": 0.7,
-     "populated": 5,
+     "pct": 0.3,
+     "populated": 2,
      "stores": {
       "Bicycle Warehouse": [
        5,
@@ -2655,8 +2675,8 @@
        0
       ],
       "Cambria": [
-       180,
-       3
+       173,
+       0
       ],
       "Fanatik": [
        34,
@@ -2671,7 +2691,7 @@
        0
       ],
       "The Lost Co.": [
-       107,
+       108,
        0
       ],
       "Universal Cycles": [
@@ -2693,10 +2713,11 @@
       "Bikes",
       "Frames"
      ],
-     "eligible": 328,
+     "eligible": 327,
+     "kinds": [],
      "label": "Frame material",
-     "pct": 61.3,
-     "populated": 201,
+     "pct": 61.2,
+     "populated": 200,
      "stores": {
       "Bicycle Warehouse": [
        33,
@@ -2719,8 +2740,8 @@
        19
       ],
       "Mike's Bikes": [
-       53,
-       46
+       52,
+       45
       ],
       "Universal Cycles": [
        7,
@@ -2741,10 +2762,11 @@
       "Bikes",
       "Frames"
      ],
-     "eligible": 328,
+     "eligible": 327,
+     "kinds": [],
      "label": "Frame size",
      "pct": 87.5,
-     "populated": 287,
+     "populated": 286,
      "stores": {
       "Bicycle Warehouse": [
        33,
@@ -2767,8 +2789,8 @@
        13
       ],
       "Mike's Bikes": [
-       53,
-       45
+       52,
+       44
       ],
       "Universal Cycles": [
        7,
@@ -2791,9 +2813,10 @@
       "Goggles",
       "Gloves"
      ],
-     "eligible": 650,
+     "eligible": 651,
+     "kinds": [],
      "label": "Helmet type",
-     "pct": 29.1,
+     "pct": 29.0,
      "populated": 189,
      "stores": {
       "7iDP": [
@@ -2817,12 +2840,12 @@
        14
       ],
       "Cambria": [
-       75,
+       74,
        0
       ],
       "Colorado Cyclist": [
-       135,
-       85
+       133,
+       83
       ],
       "Demon": [
        20,
@@ -2873,8 +2896,8 @@
        0
       ],
       "evo": [
-       156,
-       43
+       160,
+       45
       ]
      }
     },
@@ -2887,38 +2910,39 @@
       "Brakes",
       "Cockpit"
      ],
-     "eligible": 3916,
+     "eligible": 3920,
+     "kinds": [],
      "label": "Type",
      "pct": 100.0,
-     "populated": 3916,
+     "populated": 3920,
      "stores": {
       "45NRTH": [
-       2,
-       2
+       3,
+       3
       ],
       "Bicycle Warehouse": [
        32,
        32
       ],
       "Bike Mart": [
-       1007,
-       1007
+       1010,
+       1010
       ],
       "Bikes Online": [
-       73,
-       73
+       74,
+       74
       ],
       "Cambria": [
-       591,
-       591
+       584,
+       584
       ],
       "Colorado Cyclist": [
-       399,
-       399
+       409,
+       409
       ],
       "Fanatik": [
-       375,
-       375
+       373,
+       373
       ],
       "Mike's Bikes": [
        93,
@@ -2929,8 +2953,8 @@
        12
       ],
       "The Lost Co.": [
-       460,
-       460
+       459,
+       459
       ],
       "Universal Cycles": [
        627,
@@ -2945,8 +2969,8 @@
        26
       ],
       "evo": [
-       216,
-       216
+       215,
+       215
       ]
      }
     },
@@ -2956,10 +2980,11 @@
       "Backpacks",
       "Packs & Hydration"
      ],
-     "eligible": 67,
+     "eligible": 72,
+     "kinds": [],
      "label": "Features",
-     "pct": 52.2,
-     "populated": 35,
+     "pct": 51.4,
+     "populated": 37,
      "stores": {
       "EVOC": [
        12,
@@ -2990,8 +3015,8 @@
        0
       ],
       "evo": [
-       32,
-       16
+       37,
+       18
       ]
      }
     },
@@ -3001,10 +3026,11 @@
       "Backpacks",
       "Packs & Hydration"
      ],
-     "eligible": 67,
+     "eligible": 72,
+     "kinds": [],
      "label": "Pack type",
      "pct": 100.0,
-     "populated": 67,
+     "populated": 72,
      "stores": {
       "EVOC": [
        12,
@@ -3035,8 +3061,8 @@
        4
       ],
       "evo": [
-       32,
-       32
+       37,
+       37
       ]
      }
     },
@@ -3046,10 +3072,11 @@
       "Backpacks",
       "Packs & Hydration"
      ],
-     "eligible": 67,
+     "eligible": 72,
+     "kinds": [],
      "label": "Size (liters)",
-     "pct": 61.2,
-     "populated": 41,
+     "pct": 58.3,
+     "populated": 42,
      "stores": {
       "EVOC": [
        12,
@@ -3080,8 +3107,8 @@
        1
       ],
       "evo": [
-       32,
-       23
+       37,
+       24
       ]
      }
     },
@@ -3089,10 +3116,11 @@
      "categories": [
       "Pedals"
      ],
-     "eligible": 170,
+     "eligible": 144,
+     "kinds": [],
      "label": "Material",
-     "pct": 33.5,
-     "populated": 57,
+     "pct": 27.1,
+     "populated": 39,
      "stores": {
       "Bicycle Warehouse": [
        1,
@@ -3107,8 +3135,8 @@
        1
       ],
       "Cambria": [
-       45,
-       27
+       19,
+       9
       ],
       "Fanatik": [
        5,
@@ -3140,9 +3168,10 @@
      "categories": [
       "Pedals"
      ],
-     "eligible": 170,
+     "eligible": 144,
+     "kinds": [],
      "label": "Thread",
-     "pct": 13.5,
+     "pct": 16.0,
      "populated": 23,
      "stores": {
       "Bicycle Warehouse": [
@@ -3158,7 +3187,7 @@
        0
       ],
       "Cambria": [
-       45,
+       19,
        0
       ],
       "Fanatik": [
@@ -3191,10 +3220,11 @@
      "categories": [
       "Pedals"
      ],
-     "eligible": 170,
+     "eligible": 144,
+     "kinds": [],
      "label": "Pedal type",
-     "pct": 97.1,
-     "populated": 165,
+     "pct": 96.5,
+     "populated": 139,
      "stores": {
       "Bicycle Warehouse": [
        1,
@@ -3209,8 +3239,8 @@
        4
       ],
       "Cambria": [
-       45,
-       45
+       19,
+       19
       ],
       "Fanatik": [
        5,
@@ -3242,7 +3272,8 @@
      "categories": [
       "Brakes"
      ],
-     "eligible": 418,
+     "eligible": 420,
+     "kinds": [],
      "label": "Caliper pistons",
      "pct": 12.9,
      "populated": 54,
@@ -3252,7 +3283,7 @@
        0
       ],
       "Bike Mart": [
-       112,
+       114,
        0
       ],
       "Bikes Online": [
@@ -3289,9 +3320,10 @@
      "categories": [
       "Cockpit"
      ],
-     "eligible": 752,
+     "eligible": 746,
+     "kinds": [],
      "label": "Seatpost diameter (mm)",
-     "pct": 6.5,
+     "pct": 6.6,
      "populated": 49,
      "stores": {
       "Bicycle Warehouse": [
@@ -3307,7 +3339,7 @@
        0
       ],
       "Cambria": [
-       180,
+       173,
        3
       ],
       "Fanatik": [
@@ -3323,7 +3355,7 @@
        0
       ],
       "The Lost Co.": [
-       107,
+       108,
        5
       ],
       "Universal Cycles": [
@@ -3345,10 +3377,11 @@
       "Bikes",
       "Frames"
      ],
-     "eligible": 328,
+     "eligible": 327,
+     "kinds": [],
      "label": "Motor",
      "pct": 97.6,
-     "populated": 320,
+     "populated": 319,
      "stores": {
       "Bicycle Warehouse": [
        33,
@@ -3371,8 +3404,8 @@
        20
       ],
       "Mike's Bikes": [
-       53,
-       53
+       52,
+       52
       ],
       "Universal Cycles": [
        7,
@@ -3395,10 +3428,11 @@
       "Goggles",
       "Gloves"
      ],
-     "eligible": 650,
+     "eligible": 651,
+     "kinds": [],
      "label": "Size",
-     "pct": 84.2,
-     "populated": 547,
+     "pct": 84.3,
+     "populated": 549,
      "stores": {
       "7iDP": [
        11,
@@ -3421,12 +3455,12 @@
        33
       ],
       "Cambria": [
-       75,
+       74,
        65
       ],
       "Colorado Cyclist": [
-       135,
-       131
+       133,
+       129
       ],
       "Demon": [
        20,
@@ -3477,8 +3511,8 @@
        0
       ],
       "evo": [
-       156,
-       125
+       160,
+       129
       ]
      }
     },
@@ -3489,10 +3523,11 @@
       "Goggles",
       "Gloves"
      ],
-     "eligible": 650,
+     "eligible": 651,
+     "kinds": [],
      "label": "Protects",
      "pct": 94.0,
-     "populated": 611,
+     "populated": 612,
      "stores": {
       "7iDP": [
        11,
@@ -3515,12 +3550,12 @@
        37
       ],
       "Cambria": [
-       75,
-       75
+       74,
+       74
       ],
       "Colorado Cyclist": [
-       135,
-       135
+       133,
+       133
       ],
       "Demon": [
        20,
@@ -3571,20 +3606,21 @@
        1
       ],
       "evo": [
-       156,
-       156
+       160,
+       160
       ]
      }
     },
     "riding_type": {
      "categories": [],
-     "eligible": 6585,
+     "eligible": 6568,
+     "kinds": [],
      "label": "Riding type",
      "pct": 0.1,
      "populated": 7,
      "stores": {
       "45NRTH": [
-       2,
+       3,
        0
       ],
       "7iDP": [
@@ -3608,19 +3644,19 @@
        1
       ],
       "Bike Mart": [
-       1204,
+       1207,
        0
       ],
       "Bikes Online": [
-       201,
+       202,
        0
       ],
       "Cambria": [
-       747,
+       713,
        0
       ],
       "Colorado Cyclist": [
-       1075,
+       1083,
        0
       ],
       "Demon": [
@@ -3636,7 +3672,7 @@
        0
       ],
       "Fanatik": [
-       430,
+       428,
        0
       ],
       "Fasthouse": [
@@ -3656,7 +3692,7 @@
        2
       ],
       "Mike's Bikes": [
-       338,
+       337,
        0
       ],
       "Race Face": [
@@ -3680,7 +3716,7 @@
        0
       ],
       "The Lost Co.": [
-       547,
+       546,
        0
       ],
       "Troy Lee Designs": [
@@ -3700,7 +3736,7 @@
        0
       ],
       "evo": [
-       510,
+       518,
        0
       ]
      }
@@ -3712,10 +3748,11 @@
       "Goggles",
       "Gloves"
      ],
-     "eligible": 650,
+     "eligible": 651,
+     "kinds": [],
      "label": "Rotational protection",
-     "pct": 26.5,
-     "populated": 172,
+     "pct": 26.6,
+     "populated": 173,
      "stores": {
       "7iDP": [
        11,
@@ -3738,12 +3775,12 @@
        20
       ],
       "Cambria": [
-       75,
+       74,
        0
       ],
       "Colorado Cyclist": [
-       135,
-       54
+       133,
+       52
       ],
       "Demon": [
        20,
@@ -3794,8 +3831,8 @@
        0
       ],
       "evo": [
-       156,
-       53
+       160,
+       56
       ]
      }
     },
@@ -3803,18 +3840,19 @@
      "categories": [
       "Brakes"
      ],
-     "eligible": 418,
+     "eligible": 420,
+     "kinds": [],
      "label": "Rotor diameter (mm)",
-     "pct": 5.7,
-     "populated": 24,
+     "pct": 6.2,
+     "populated": 26,
      "stores": {
       "Bicycle Warehouse": [
        2,
        0
       ],
       "Bike Mart": [
-       112,
-       22
+       114,
+       24
       ],
       "Bikes Online": [
        12,
@@ -3850,18 +3888,19 @@
      "categories": [
       "Brakes"
      ],
-     "eligible": 418,
+     "eligible": 420,
+     "kinds": [],
      "label": "Rotor mount",
-     "pct": 6.2,
-     "populated": 26,
+     "pct": 6.7,
+     "populated": 28,
      "stores": {
       "Bicycle Warehouse": [
        2,
        0
       ],
       "Bike Mart": [
-       112,
-       9
+       114,
+       11
       ],
       "Bikes Online": [
        12,
@@ -3897,10 +3936,11 @@
      "categories": [
       "Suspension"
      ],
-     "eligible": 236,
+     "eligible": 233,
+     "kinds": [],
      "label": "Shock size (eye \u00d7 stroke, mm)",
-     "pct": 8.9,
-     "populated": 21,
+     "pct": 8.6,
+     "populated": 20,
      "stores": {
       "Bike Mart": [
        15,
@@ -3911,16 +3951,16 @@
        0
       ],
       "Cambria": [
-       5,
+       4,
        0
       ],
       "Fanatik": [
-       77,
+       75,
        2
       ],
       "The Lost Co.": [
        69,
-       19
+       18
       ],
       "Universal Cycles": [
        58,
@@ -3937,33 +3977,34 @@
       "Drivetrain",
       "Bikes"
      ],
-     "eligible": 1184,
+     "eligible": 1185,
+     "kinds": [],
      "label": "Speed",
-     "pct": 46.1,
-     "populated": 546,
+     "pct": 45.8,
+     "populated": 543,
      "stores": {
       "Bicycle Warehouse": [
        30,
        0
       ],
       "Bike Mart": [
-       163,
+       164,
        7
       ],
       "Bikes Online": [
-       74,
+       75,
        5
       ],
       "Cambria": [
        254,
-       134
+       132
       ],
       "Fanatik": [
        144,
        96
       ],
       "Mike's Bikes": [
-       65,
+       64,
        16
       ],
       "Race Face": [
@@ -3975,7 +4016,7 @@
        45
       ],
       "Universal Cycles": [
-       198,
+       199,
        153
       ],
       "Worldwide Cyclery": [
@@ -3983,8 +4024,8 @@
        1
       ],
       "evo": [
-       167,
-       89
+       166,
+       88
       ]
      }
     },
@@ -3992,7 +4033,8 @@
      "categories": [
       "Cockpit"
      ],
-     "eligible": 752,
+     "eligible": 746,
+     "kinds": [],
      "label": "Stem length (mm)",
      "pct": 2.9,
      "populated": 22,
@@ -4010,7 +4052,7 @@
        0
       ],
       "Cambria": [
-       180,
+       173,
        0
       ],
       "Fanatik": [
@@ -4026,7 +4068,7 @@
        0
       ],
       "The Lost Co.": [
-       107,
+       108,
        13
       ],
       "Universal Cycles": [
@@ -4048,10 +4090,11 @@
       "Bikes",
       "Frames"
      ],
-     "eligible": 328,
+     "eligible": 327,
+     "kinds": [],
      "label": "Suspension",
-     "pct": 54.6,
-     "populated": 179,
+     "pct": 54.4,
+     "populated": 178,
      "stores": {
       "Bicycle Warehouse": [
        33,
@@ -4074,8 +4117,8 @@
        20
       ],
       "Mike's Bikes": [
-       53,
-       53
+       52,
+       52
       ],
       "Universal Cycles": [
        7,
@@ -4095,34 +4138,35 @@
      "categories": [
       "Tires"
      ],
-     "eligible": 1194,
+     "eligible": 1206,
+     "kinds": [],
      "label": "Tire width (in)",
      "pct": 82.8,
-     "populated": 989,
+     "populated": 999,
      "stores": {
       "45NRTH": [
-       2,
-       1
+       3,
+       2
       ],
       "Bicycle Warehouse": [
        20,
        16
       ],
       "Bike Mart": [
-       264,
-       202
+       266,
+       203
       ],
       "Bikes Online": [
        12,
        12
       ],
       "Cambria": [
-       100,
+       101,
        1
       ],
       "Colorado Cyclist": [
-       399,
-       399
+       409,
+       409
       ],
       "Fanatik": [
        64,
@@ -4133,12 +4177,12 @@
        0
       ],
       "The Lost Co.": [
-       145,
-       132
+       144,
+       131
       ],
       "Universal Cycles": [
-       157,
-       151
+       156,
+       150
       ],
       "evo": [
        27,
@@ -4153,10 +4197,11 @@
       "Forks & Shocks",
       "Suspension"
      ],
-     "eligible": 564,
+     "eligible": 560,
+     "kinds": [],
      "label": "Suspension travel (mm)",
-     "pct": 19.0,
-     "populated": 107,
+     "pct": 18.8,
+     "populated": 105,
      "stores": {
       "Bicycle Warehouse": [
        33,
@@ -4171,15 +4216,15 @@
        7
       ],
       "Cambria": [
-       40,
-       38
+       39,
+       37
       ],
       "Fanatik": [
-       97,
-       25
+       95,
+       24
       ],
       "Mike's Bikes": [
-       53,
+       52,
        11
       ],
       "The Lost Co.": [
@@ -4204,13 +4249,14 @@
      "categories": [
       "Tires"
      ],
-     "eligible": 1194,
+     "eligible": 1206,
+     "kinds": [],
      "label": "Tubeless",
-     "pct": 53.9,
-     "populated": 644,
+     "pct": 53.6,
+     "populated": 646,
      "stores": {
       "45NRTH": [
-       2,
+       3,
        0
       ],
       "Bicycle Warehouse": [
@@ -4218,20 +4264,20 @@
        10
       ],
       "Bike Mart": [
-       264,
-       131
+       266,
+       130
       ],
       "Bikes Online": [
        12,
        0
       ],
       "Cambria": [
-       100,
+       101,
        6
       ],
       "Colorado Cyclist": [
-       399,
-       345
+       409,
+       349
       ],
       "Fanatik": [
        64,
@@ -4242,12 +4288,12 @@
        1
       ],
       "The Lost Co.": [
-       145,
+       144,
        6
       ],
       "Universal Cycles": [
-       157,
-       136
+       156,
+       135
       ],
       "evo": [
        27,
@@ -4264,14 +4310,15 @@
       "Wheels",
       "Tires"
      ],
-     "eligible": 2167,
+     "eligible": 2172,
+     "kinds": [],
      "label": "Wheel size (in)",
-     "pct": 66.0,
-     "populated": 1430,
+     "pct": 66.1,
+     "populated": 1436,
      "stores": {
       "45NRTH": [
-       2,
-       1
+       3,
+       2
       ],
       "Bicycle Warehouse": [
        57,
@@ -4279,7 +4326,7 @@
       ],
       "Bike Mart": [
        507,
-       232
+       234
       ],
       "Bikes Online": [
        111,
@@ -4290,28 +4337,28 @@
        153
       ],
       "Colorado Cyclist": [
-       399,
-       399
+       409,
+       409
       ],
       "Fanatik": [
-       185,
-       81
+       183,
+       79
       ],
       "Mike's Bikes": [
-       64,
-       51
+       63,
+       50
       ],
       "Race Face": [
        3,
        3
       ],
       "The Lost Co.": [
-       227,
-       147
+       225,
+       145
       ],
       "Universal Cycles": [
-       287,
-       212
+       286,
+       210
       ],
       "Worldwide Cyclery": [
        2,
@@ -4331,33 +4378,34 @@
    "headings": {
     "Apparel": 1314,
     "Bikes": 277,
-    "Brakes": 418,
-    "Cockpit": 752,
-    "Drivetrain": 907,
+    "Brakes": 423,
+    "Cockpit": 756,
+    "Drivetrain": 915,
+    "Forks & Shocks": 4,
     "Frames": 51,
     "Gloves": 131,
-    "Goggles": 37,
-    "Helmets": 252,
-    "Packs & Hydration": 67,
+    "Goggles": 36,
+    "Helmets": 253,
+    "Packs & Hydration": 72,
     "Pedals": 170,
-    "Protection": 230,
-    "Suspension": 236,
-    "Tires": 1194,
+    "Protection": 234,
+    "Suspension": 233,
+    "Tires": 1213,
     "Tools & Care": 140,
-    "Wheels": 409
+    "Wheels": 410
    },
-   "listings": 6585,
+   "listings": 6632,
    "stores": {
-    "45NRTH": 2,
+    "45NRTH": 3,
     "7iDP": 11,
     "7mesh": 74,
     "Alpinestars": 32,
     "Bern": 3,
     "Bicycle Warehouse": 214,
-    "Bike Mart": 1204,
-    "Bikes Online": 201,
-    "Cambria": 747,
-    "Colorado Cyclist": 1075,
+    "Bike Mart": 1220,
+    "Bikes Online": 202,
+    "Cambria": 752,
+    "Colorado Cyclist": 1086,
     "Demon": 20,
     "EVOC": 17,
     "Endura": 42,
@@ -4372,12 +4420,12 @@
     "Skipro": 1,
     "Smith": 14,
     "The House": 10,
-    "The Lost Co.": 547,
+    "The Lost Co.": 549,
     "Troy Lee Designs": 215,
-    "Universal Cycles": 720,
+    "Universal Cycles": 721,
     "Worldwide Cyclery": 17,
     "Zeitbike": 26,
-    "evo": 510
+    "evo": 520
    }
   },
   "skate": {
@@ -4389,6 +4437,7 @@
       "Bearings"
      ],
      "eligible": 23,
+     "kinds": [],
      "label": "Bearing type",
      "pct": 95.7,
      "populated": 22,
@@ -4424,6 +4473,7 @@
       "Decks"
      ],
      "eligible": 614,
+     "kinds": [],
      "label": "Deck color",
      "pct": 11.2,
      "populated": 69,
@@ -4487,6 +4537,7 @@
       "Decks"
      ],
      "eligible": 614,
+     "kinds": [],
      "label": "Deck shape",
      "pct": 6.2,
      "populated": 38,
@@ -4550,6 +4601,7 @@
       "Decks"
      ],
      "eligible": 614,
+     "kinds": [],
      "label": "Deck length",
      "pct": 32.1,
      "populated": 197,
@@ -4613,6 +4665,7 @@
       "Decks"
      ],
      "eligible": 614,
+     "kinds": [],
      "label": "Wheelbase",
      "pct": 49.7,
      "populated": 305,
@@ -4676,6 +4729,7 @@
       "Decks"
      ],
      "eligible": 614,
+     "kinds": [],
      "label": "Deck width",
      "pct": 97.2,
      "populated": 597,
@@ -4739,6 +4793,7 @@
       "Helmets"
      ],
      "eligible": 18,
+     "kinds": [],
      "label": "Certification",
      "pct": 22.2,
      "populated": 4,
@@ -4774,6 +4829,7 @@
       "Helmets"
      ],
      "eligible": 18,
+     "kinds": [],
      "label": "Rotational protection",
      "pct": 11.1,
      "populated": 2,
@@ -4809,6 +4865,7 @@
       "Helmets"
      ],
      "eligible": 18,
+     "kinds": [],
      "label": "Size",
      "pct": 55.6,
      "populated": 10,
@@ -4844,6 +4901,7 @@
       "Packs"
      ],
      "eligible": 61,
+     "kinds": [],
      "label": "Pack size",
      "pct": 3.3,
      "populated": 2,
@@ -4875,6 +4933,7 @@
       "Packs"
      ],
      "eligible": 61,
+     "kinds": [],
      "label": "Pack type",
      "pct": 100.0,
      "populated": 61,
@@ -4906,6 +4965,7 @@
       "Protection"
      ],
      "eligible": 60,
+     "kinds": [],
      "label": "Size",
      "pct": 63.3,
      "populated": 38,
@@ -4957,6 +5017,7 @@
       "Protection"
      ],
      "eligible": 60,
+     "kinds": [],
      "label": "Protection type",
      "pct": 100.0,
      "populated": 60,
@@ -5008,6 +5069,7 @@
       "Sneakers"
      ],
      "eligible": 155,
+     "kinds": [],
      "label": "Shoe size",
      "pct": 75.5,
      "populated": 117,
@@ -5043,6 +5105,7 @@
       "Trucks"
      ],
      "eligible": 108,
+     "kinds": [],
      "label": "Construction",
      "pct": 39.8,
      "populated": 43,
@@ -5086,6 +5149,7 @@
       "Trucks"
      ],
      "eligible": 108,
+     "kinds": [],
      "label": "Fits deck",
      "pct": 100.0,
      "populated": 108,
@@ -5129,6 +5193,7 @@
       "Trucks"
      ],
      "eligible": 108,
+     "kinds": [],
      "label": "Truck height",
      "pct": 23.1,
      "populated": 25,
@@ -5172,6 +5237,7 @@
       "Trucks"
      ],
      "eligible": 108,
+     "kinds": [],
      "label": "Truck size",
      "pct": 67.6,
      "populated": 73,
@@ -5215,6 +5281,7 @@
       "Wheels"
      ],
      "eligible": 81,
+     "kinds": [],
      "label": "Diameter",
      "pct": 92.6,
      "populated": 75,
@@ -5258,6 +5325,7 @@
       "Wheels"
      ],
      "eligible": 81,
+     "kinds": [],
      "label": "Durometer",
      "pct": 98.8,
      "populated": 80,
@@ -5301,6 +5369,7 @@
       "Wheels"
      ],
      "eligible": 81,
+     "kinds": [],
      "label": "Wheel shape",
      "pct": 28.4,
      "populated": 23,
@@ -5344,6 +5413,7 @@
       "Wheels"
      ],
      "eligible": 81,
+     "kinds": [],
      "label": "Wheel color",
      "pct": 29.6,
      "populated": 24,
@@ -5387,6 +5457,7 @@
       "Apparel"
      ],
      "eligible": 642,
+     "kinds": [],
      "label": "Gender",
      "pct": 40.8,
      "populated": 262,
@@ -5414,6 +5485,7 @@
       "Apparel"
      ],
      "eligible": 642,
+     "kinds": [],
      "label": "Size",
      "pct": 88.5,
      "populated": 568,
@@ -5441,6 +5513,7 @@
       "Apparel"
      ],
      "eligible": 642,
+     "kinds": [],
      "label": "Type",
      "pct": 100.0,
      "populated": 642,
@@ -5498,8 +5571,8 @@
    }
   },
   "ski": {
-   "brands": 218,
-   "data_generated": "2026-12-14T14:19:27+00:00",
+   "brands": 221,
+   "data_generated": "2026-12-15T15:50:48+00:00",
    "facets": {
     "ability": {
      "categories": [
@@ -5507,21 +5580,22 @@
       "Boots",
       "Bindings"
      ],
-     "eligible": 2618,
+     "eligible": 2627,
+     "kinds": [],
      "label": "Ability level",
-     "pct": 20.8,
-     "populated": 545,
+     "pct": 20.6,
+     "populated": 542,
      "stores": {
       "Aspen Ski and Board": [
-       201,
+       198,
        15
       ],
       "Christy Sports": [
-       182,
+       180,
        0
       ],
       "Gear West": [
-       480,
+       479,
        57
       ],
       "Peter Glenn": [
@@ -5529,15 +5603,15 @@
        0
       ],
       "Ski Essentials": [
-       193,
-       156
+       188,
+       152
       ],
       "Skipro": [
-       460,
-       217
+       464,
+       218
       ],
       "The House": [
-       142,
+       152,
        0
       ],
       "The Pro Ski and Ride": [
@@ -5549,12 +5623,12 @@
        56
       ],
       "Willis Ski and Board": [
-       141,
-       22
+       140,
+       21
       ],
       "evo": [
-       356,
-       16
+       363,
+       17
       ]
      }
     },
@@ -5564,10 +5638,11 @@
       "Protection",
       "Gloves"
      ],
-     "eligible": 326,
+     "eligible": 327,
+     "kinds": [],
      "label": "Age",
      "pct": 100.0,
-     "populated": 326,
+     "populated": 327,
      "stores": {
       "7iDP": [
        2,
@@ -5582,8 +5657,8 @@
        1
       ],
       "Aspen Ski and Board": [
-       18,
-       18
+       17,
+       17
       ],
       "Bern": [
        1,
@@ -5602,8 +5677,8 @@
        6
       ],
       "Demon": [
-       6,
-       6
+       7,
+       7
       ],
       "EVOC": [
        4,
@@ -5630,8 +5705,8 @@
        20
       ],
       "Skipro": [
-       27,
-       27
+       26,
+       26
       ],
       "Smith": [
        5,
@@ -5642,8 +5717,8 @@
        1
       ],
       "The House": [
-       9,
-       9
+       7,
+       7
       ],
       "The Lost Co.": [
        1,
@@ -5670,8 +5745,8 @@
        21
       ],
       "evo": [
-       119,
-       119
+       123,
+       123
       ]
      }
     },
@@ -5680,6 +5755,7 @@
       "Apparel"
      ],
      "eligible": 2039,
+     "kinds": [],
      "label": "Apparel size",
      "pct": 50.2,
      "populated": 1023,
@@ -5719,6 +5795,7 @@
       "Apparel"
      ],
      "eligible": 2039,
+     "kinds": [],
      "label": "Apparel type",
      "pct": 100.0,
      "populated": 2039,
@@ -5757,13 +5834,14 @@
      "categories": [
       "Skis"
      ],
-     "eligible": 991,
+     "eligible": 1000,
+     "kinds": [],
      "label": "Bindings",
-     "pct": 39.4,
-     "populated": 390,
+     "pct": 39.5,
+     "populated": 395,
      "stores": {
       "Aspen Ski and Board": [
-       72,
+       71,
        48
       ],
       "Christy Sports": [
@@ -5779,16 +5857,16 @@
        75
       ],
       "Ski Essentials": [
-       126,
-       81
+       125,
+       80
       ],
       "Skipro": [
-       166,
-       58
+       165,
+       57
       ],
       "The House": [
-       60,
-       40
+       67,
+       47
       ],
       "The Pro Ski and Ride": [
        17,
@@ -5803,7 +5881,7 @@
        16
       ],
       "evo": [
-       137,
+       142,
        4
       ]
      }
@@ -5813,16 +5891,17 @@
       "Bindings"
      ],
      "eligible": 283,
+     "kinds": [],
      "label": "Brake width",
-     "pct": 46.3,
-     "populated": 131,
+     "pct": 45.6,
+     "populated": 129,
      "stores": {
       "Aspen Ski and Board": [
        8,
        8
       ],
       "Christy Sports": [
-       3,
+       2,
        0
       ],
       "Gear West": [
@@ -5830,19 +5909,19 @@
        10
       ],
       "Peter Glenn": [
-       63,
+       64,
        0
       ],
       "Ski Essentials": [
-       18,
-       17
+       16,
+       15
       ],
       "Skipro": [
        51,
        50
       ],
       "The House": [
-       10,
+       12,
        0
       ],
       "The Pro Ski and Ride": [
@@ -5869,10 +5948,11 @@
       "Protection",
       "Gloves"
      ],
-     "eligible": 326,
+     "eligible": 327,
+     "kinds": [],
      "label": "Certification",
-     "pct": 13.8,
-     "populated": 45,
+     "pct": 14.4,
+     "populated": 47,
      "stores": {
       "7iDP": [
        2,
@@ -5887,7 +5967,7 @@
        1
       ],
       "Aspen Ski and Board": [
-       18,
+       17,
        0
       ],
       "Bern": [
@@ -5907,8 +5987,8 @@
        2
       ],
       "Demon": [
-       6,
-       6
+       7,
+       7
       ],
       "EVOC": [
        4,
@@ -5935,7 +6015,7 @@
        0
       ],
       "Skipro": [
-       27,
+       26,
        4
       ],
       "Smith": [
@@ -5947,7 +6027,7 @@
        0
       ],
       "The House": [
-       9,
+       7,
        0
       ],
       "The Lost Co.": [
@@ -5975,8 +6055,8 @@
        5
       ],
       "evo": [
-       119,
-       6
+       123,
+       7
       ]
      }
     },
@@ -5985,36 +6065,37 @@
       "Boots"
      ],
      "eligible": 1344,
+     "kinds": [],
      "label": "Closure",
-     "pct": 24.8,
-     "populated": 333,
+     "pct": 24.6,
+     "populated": 331,
      "stores": {
       "Aspen Ski and Board": [
-       121,
+       119,
        19
       ],
       "Christy Sports": [
-       120,
+       119,
        35
       ],
       "Gear West": [
-       248,
+       247,
        61
       ],
       "Peter Glenn": [
-       159,
-       63
+       158,
+       62
       ],
       "Ski Essentials": [
-       49,
-       12
+       47,
+       10
       ],
       "Skipro": [
-       243,
+       248,
        53
       ],
       "The House": [
-       72,
+       73,
        23
       ],
       "The Pro Ski and Ride": [
@@ -6026,12 +6107,12 @@
        6
       ],
       "Willis Ski and Board": [
-       81,
+       80,
        6
       ],
       "evo": [
-       198,
-       53
+       200,
+       54
       ]
      }
     },
@@ -6041,21 +6122,22 @@
       "Boots",
       "Bindings"
      ],
-     "eligible": 2618,
+     "eligible": 2627,
+     "kinds": [],
      "label": "Condition",
-     "pct": 0.4,
-     "populated": 11,
+     "pct": 0.5,
+     "populated": 12,
      "stores": {
       "Aspen Ski and Board": [
-       201,
+       198,
        1
       ],
       "Christy Sports": [
-       182,
+       180,
        0
       ],
       "Gear West": [
-       480,
+       479,
        0
       ],
       "Peter Glenn": [
@@ -6063,31 +6145,31 @@
        0
       ],
       "Ski Essentials": [
-       193,
+       188,
        0
       ],
       "Skipro": [
-       460,
+       464,
        2
       ],
       "The House": [
-       142,
+       152,
        0
       ],
       "The Pro Ski and Ride": [
        45,
-       6
+       7
       ],
       "Utah Ski": [
        60,
        0
       ],
       "Willis Ski and Board": [
-       141,
+       140,
        2
       ],
       "evo": [
-       356,
+       363,
        0
       ]
      }
@@ -6097,6 +6179,7 @@
       "Bindings"
      ],
      "eligible": 283,
+     "kinds": [],
      "label": "DIN (stated or model number)",
      "pct": 87.3,
      "populated": 247,
@@ -6106,28 +6189,28 @@
        8
       ],
       "Christy Sports": [
-       3,
-       3
+       2,
+       2
       ],
       "Gear West": [
        82,
        51
       ],
       "Peter Glenn": [
-       63,
-       63
+       64,
+       64
       ],
       "Ski Essentials": [
-       18,
-       17
+       16,
+       15
       ],
       "Skipro": [
        51,
        50
       ],
       "The House": [
-       10,
-       10
+       12,
+       12
       ],
       "The Pro Ski and Ride": [
        2,
@@ -6152,36 +6235,37 @@
       "Boots"
      ],
      "eligible": 1344,
+     "kinds": [],
      "label": "Flex (stated or model number)",
-     "pct": 84.7,
-     "populated": 1138,
+     "pct": 84.6,
+     "populated": 1137,
      "stores": {
       "Aspen Ski and Board": [
-       121,
-       94
+       119,
+       92
       ],
       "Christy Sports": [
-       120,
-       115
+       119,
+       114
       ],
       "Gear West": [
-       248,
+       247,
        161
       ],
       "Peter Glenn": [
-       159,
-       141
+       158,
+       140
       ],
       "Ski Essentials": [
-       49,
-       48
+       47,
+       46
       ],
       "Skipro": [
-       243,
-       225
+       248,
+       230
       ],
       "The House": [
-       72,
+       73,
        63
       ],
       "The Pro Ski and Ride": [
@@ -6193,20 +6277,21 @@
        25
       ],
       "Willis Ski and Board": [
-       81,
-       69
+       80,
+       68
       ],
       "evo": [
-       198,
-       172
+       200,
+       173
       ]
      }
     },
     "gender": {
      "categories": [],
-     "eligible": 5345,
+     "eligible": 5370,
+     "kinds": [],
      "label": "Gender",
-     "pct": 75.6,
+     "pct": 75.2,
      "populated": 4039,
      "stores": {
       "7iDP": [
@@ -6222,8 +6307,8 @@
        1
       ],
       "Aspen Ski and Board": [
-       468,
-       429
+       464,
+       425
       ],
       "Bern": [
        1,
@@ -6238,8 +6323,8 @@
        1
       ],
       "Christy Sports": [
-       182,
-       122
+       180,
+       121
       ],
       "Colorado Cyclist": [
        6,
@@ -6250,8 +6335,8 @@
        5
       ],
       "Demon": [
-       6,
-       0
+       7,
+       1
       ],
       "EVOC": [
        7,
@@ -6262,7 +6347,7 @@
        0
       ],
       "Gear West": [
-       520,
+       519,
        353
       ],
       "Meseroll": [
@@ -6270,16 +6355,16 @@
        0
       ],
       "Peter Glenn": [
-       1099,
+       1100,
        1074
       ],
       "Ski Essentials": [
-       223,
-       223
+       218,
+       218
       ],
       "Skipro": [
-       1024,
-       659
+       1027,
+       660
       ],
       "Smith": [
        14,
@@ -6294,8 +6379,8 @@
        1
       ],
       "The House": [
-       177,
-       107
+       186,
+       116
       ],
       "The Lost Co.": [
        1,
@@ -6318,16 +6403,16 @@
        0
       ],
       "Utah Ski": [
-       381,
-       378
+       380,
+       377
       ],
       "Willis Ski and Board": [
-       516,
-       451
+       515,
+       450
       ],
       "evo": [
-       594,
-       208
+       619,
+       209
       ]
      }
     },
@@ -6335,10 +6420,11 @@
      "categories": [
       "Goggles"
      ],
-     "eligible": 220,
+     "eligible": 221,
+     "kinds": [],
      "label": "Fit",
-     "pct": 16.8,
-     "populated": 37,
+     "pct": 16.3,
+     "populated": 36,
      "stores": {
       "Aspen Ski and Board": [
        26,
@@ -6349,7 +6435,7 @@
        3
       ],
       "Peter Glenn": [
-       10,
+       11,
        2
       ],
       "Ski Essentials": [
@@ -6361,7 +6447,7 @@
        0
       ],
       "The House": [
-       10,
+       9,
        1
       ],
       "The Pro Ski and Ride": [
@@ -6369,7 +6455,7 @@
        0
       ],
       "Utah Ski": [
-       37,
+       36,
        3
       ],
       "Willis Ski and Board": [
@@ -6377,8 +6463,8 @@
        3
       ],
       "evo": [
-       78,
-       22
+       80,
+       21
       ]
      }
     },
@@ -6386,9 +6472,10 @@
      "categories": [
       "Goggles"
      ],
-     "eligible": 220,
+     "eligible": 221,
+     "kinds": [],
      "label": "Lens",
-     "pct": 16.4,
+     "pct": 16.3,
      "populated": 36,
      "stores": {
       "Aspen Ski and Board": [
@@ -6400,7 +6487,7 @@
        5
       ],
       "Peter Glenn": [
-       10,
+       11,
        1
       ],
       "Ski Essentials": [
@@ -6412,7 +6499,7 @@
        0
       ],
       "The House": [
-       10,
+       9,
        0
       ],
       "The Pro Ski and Ride": [
@@ -6420,7 +6507,7 @@
        0
       ],
       "Utah Ski": [
-       37,
+       36,
        8
       ],
       "Willis Ski and Board": [
@@ -6428,7 +6515,7 @@
        7
       ],
       "evo": [
-       78,
+       80,
        12
       ]
      }
@@ -6437,9 +6524,10 @@
      "categories": [
       "Goggles"
      ],
-     "eligible": 220,
+     "eligible": 221,
+     "kinds": [],
      "label": "Frame size",
-     "pct": 28.6,
+     "pct": 28.5,
      "populated": 63,
      "stores": {
       "Aspen Ski and Board": [
@@ -6451,7 +6539,7 @@
        3
       ],
       "Peter Glenn": [
-       10,
+       11,
        5
       ],
       "Ski Essentials": [
@@ -6463,7 +6551,7 @@
        0
       ],
       "The House": [
-       10,
+       9,
        3
       ],
       "The Pro Ski and Ride": [
@@ -6471,16 +6559,16 @@
        0
       ],
       "Utah Ski": [
-       37,
-       11
+       36,
+       10
       ],
       "Willis Ski and Board": [
        15,
        6
       ],
       "evo": [
-       78,
-       25
+       80,
+       26
       ]
      }
     },
@@ -6488,13 +6576,14 @@
      "categories": [
       "Helmets"
      ],
-     "eligible": 275,
+     "eligible": 273,
+     "kinds": [],
      "label": "Helmet shell",
-     "pct": 46.5,
-     "populated": 128,
+     "pct": 47.6,
+     "populated": 130,
      "stores": {
       "Aspen Ski and Board": [
-       18,
+       17,
        9
       ],
       "Bern": [
@@ -6518,15 +6607,15 @@
        10
       ],
       "Skipro": [
-       27,
-       16
+       26,
+       15
       ],
       "Smith": [
        5,
        5
       ],
       "The House": [
-       9,
+       7,
        0
       ],
       "The Pro Ski and Ride": [
@@ -6546,8 +6635,8 @@
        18
       ],
       "evo": [
-       109,
-       43
+       111,
+       46
       ]
      }
     },
@@ -6557,10 +6646,11 @@
       "Protection",
       "Gloves"
      ],
-     "eligible": 326,
+     "eligible": 327,
+     "kinds": [],
      "label": "Helmet type",
-     "pct": 84.4,
-     "populated": 275,
+     "pct": 83.5,
+     "populated": 273,
      "stores": {
       "7iDP": [
        2,
@@ -6575,8 +6665,8 @@
        0
       ],
       "Aspen Ski and Board": [
-       18,
-       18
+       17,
+       17
       ],
       "Bern": [
        1,
@@ -6595,7 +6685,7 @@
        0
       ],
       "Demon": [
-       6,
+       7,
        1
       ],
       "EVOC": [
@@ -6623,8 +6713,8 @@
        20
       ],
       "Skipro": [
-       27,
-       27
+       26,
+       26
       ],
       "Smith": [
        5,
@@ -6635,8 +6725,8 @@
        0
       ],
       "The House": [
-       9,
-       9
+       7,
+       7
       ],
       "The Lost Co.": [
        1,
@@ -6663,8 +6753,8 @@
        21
       ],
       "evo": [
-       119,
-       109
+       123,
+       111
       ]
      }
     },
@@ -6673,36 +6763,37 @@
       "Boots"
      ],
      "eligible": 1344,
+     "kinds": [],
      "label": "Last width",
-     "pct": 50.4,
-     "populated": 677,
+     "pct": 50.6,
+     "populated": 680,
      "stores": {
       "Aspen Ski and Board": [
-       121,
+       119,
        52
       ],
       "Christy Sports": [
-       120,
+       119,
        52
       ],
       "Gear West": [
-       248,
+       247,
        132
       ],
       "Peter Glenn": [
-       159,
+       158,
        46
       ],
       "Ski Essentials": [
-       49,
-       45
+       47,
+       43
       ],
       "Skipro": [
-       243,
-       149
+       248,
+       153
       ],
       "The House": [
-       72,
+       73,
        17
       ],
       "The Pro Ski and Ride": [
@@ -6714,12 +6805,12 @@
        22
       ],
       "Willis Ski and Board": [
-       81,
-       66
+       80,
+       65
       ],
       "evo": [
-       198,
-       81
+       200,
+       83
       ]
      }
     },
@@ -6727,14 +6818,15 @@
      "categories": [
       "Skis"
      ],
-     "eligible": 991,
+     "eligible": 1000,
+     "kinds": [],
      "label": "Ski length",
-     "pct": 61.9,
-     "populated": 613,
+     "pct": 61.6,
+     "populated": 616,
      "stores": {
       "Aspen Ski and Board": [
-       72,
-       67
+       71,
+       66
       ],
       "Christy Sports": [
        59,
@@ -6749,15 +6841,15 @@
        0
       ],
       "Ski Essentials": [
-       126,
+       125,
        30
       ],
       "Skipro": [
-       166,
-       166
+       165,
+       165
       ],
       "The House": [
-       60,
+       67,
        0
       ],
       "The Pro Ski and Ride": [
@@ -6773,8 +6865,8 @@
        37
       ],
       "evo": [
-       137,
-       137
+       142,
+       142
       ]
      }
     },
@@ -6782,9 +6874,10 @@
      "categories": [
       "Goggles"
      ],
-     "eligible": 220,
+     "eligible": 221,
+     "kinds": [],
      "label": "Lens shape",
-     "pct": 38.6,
+     "pct": 38.5,
      "populated": 85,
      "stores": {
       "Aspen Ski and Board": [
@@ -6796,7 +6889,7 @@
        10
       ],
       "Peter Glenn": [
-       10,
+       11,
        0
       ],
       "Ski Essentials": [
@@ -6808,7 +6901,7 @@
        0
       ],
       "The House": [
-       10,
+       9,
        0
       ],
       "The Pro Ski and Ride": [
@@ -6816,7 +6909,7 @@
        3
       ],
       "Utah Ski": [
-       37,
+       36,
        27
       ],
       "Willis Ski and Board": [
@@ -6824,7 +6917,7 @@
        8
       ],
       "evo": [
-       78,
+       80,
        28
       ]
      }
@@ -6834,36 +6927,37 @@
       "Boots"
      ],
      "eligible": 1344,
+     "kinds": [],
      "label": "Boot size (Mondo)",
-     "pct": 66.4,
-     "populated": 892,
+     "pct": 66.6,
+     "populated": 895,
      "stores": {
       "Aspen Ski and Board": [
-       121,
-       94
+       119,
+       93
       ],
       "Christy Sports": [
-       120,
+       119,
        0
       ],
       "Gear West": [
-       248,
+       247,
        177
       ],
       "Peter Glenn": [
-       159,
+       158,
        0
       ],
       "Ski Essentials": [
-       49,
-       48
+       47,
+       46
       ],
       "Skipro": [
-       243,
-       242
+       248,
+       247
       ],
       "The House": [
-       72,
+       73,
        0
       ],
       "The Pro Ski and Ride": [
@@ -6875,12 +6969,12 @@
        26
       ],
       "Willis Ski and Board": [
-       81,
-       81
+       80,
+       80
       ],
       "evo": [
-       198,
-       198
+       200,
+       200
       ]
      }
     },
@@ -6890,10 +6984,11 @@
       "Backpacks",
       "Packs & Hydration"
      ],
-     "eligible": 58,
+     "eligible": 62,
+     "kinds": [],
      "label": "Features",
-     "pct": 19.0,
-     "populated": 11,
+     "pct": 21.0,
+     "populated": 13,
      "stores": {
       "EVOC": [
        3,
@@ -6924,8 +7019,8 @@
        0
       ],
       "evo": [
-       34,
-       6
+       38,
+       8
       ]
      }
     },
@@ -6935,10 +7030,11 @@
       "Backpacks",
       "Packs & Hydration"
      ],
-     "eligible": 58,
+     "eligible": 62,
+     "kinds": [],
      "label": "Pack type",
      "pct": 100.0,
-     "populated": 58,
+     "populated": 62,
      "stores": {
       "EVOC": [
        3,
@@ -6969,8 +7065,8 @@
        2
       ],
       "evo": [
-       34,
-       34
+       38,
+       38
       ]
      }
     },
@@ -6980,9 +7076,10 @@
       "Backpacks",
       "Packs & Hydration"
      ],
-     "eligible": 58,
+     "eligible": 62,
+     "kinds": [],
      "label": "Size (liters)",
-     "pct": 70.7,
+     "pct": 66.1,
      "populated": 41,
      "stores": {
       "EVOC": [
@@ -7014,7 +7111,7 @@
        0
       ],
       "evo": [
-       34,
+       38,
        23
       ]
      }
@@ -7023,10 +7120,11 @@
      "categories": [
       "Poles"
      ],
-     "eligible": 84,
+     "eligible": 94,
+     "kinds": [],
      "label": "Pole length",
-     "pct": 81.0,
-     "populated": 68,
+     "pct": 77.7,
+     "populated": 73,
      "stores": {
       "Aspen Ski and Board": [
        23,
@@ -7045,7 +7143,7 @@
        0
       ],
       "The House": [
-       3,
+       5,
        0
       ],
       "The Pro Ski and Ride": [
@@ -7061,8 +7159,8 @@
        4
       ],
       "evo": [
-       7,
-       7
+       15,
+       12
       ]
      }
     },
@@ -7072,10 +7170,11 @@
       "Protection",
       "Gloves"
      ],
-     "eligible": 326,
+     "eligible": 327,
+     "kinds": [],
      "label": "Size",
-     "pct": 87.4,
-     "populated": 285,
+     "pct": 88.1,
+     "populated": 288,
      "stores": {
       "7iDP": [
        2,
@@ -7090,8 +7189,8 @@
        1
       ],
       "Aspen Ski and Board": [
-       18,
-       16
+       17,
+       15
       ],
       "Bern": [
        1,
@@ -7110,8 +7209,8 @@
        6
       ],
       "Demon": [
-       6,
-       6
+       7,
+       7
       ],
       "EVOC": [
        4,
@@ -7138,8 +7237,8 @@
        19
       ],
       "Skipro": [
-       27,
-       25
+       26,
+       24
       ],
       "Smith": [
        5,
@@ -7150,7 +7249,7 @@
        1
       ],
       "The House": [
-       9,
+       7,
        0
       ],
       "The Lost Co.": [
@@ -7178,8 +7277,8 @@
        21
       ],
       "evo": [
-       119,
-       117
+       123,
+       121
       ]
      }
     },
@@ -7189,10 +7288,11 @@
       "Protection",
       "Gloves"
      ],
-     "eligible": 326,
+     "eligible": 327,
+     "kinds": [],
      "label": "Protects",
      "pct": 100.0,
-     "populated": 326,
+     "populated": 327,
      "stores": {
       "7iDP": [
        2,
@@ -7207,8 +7307,8 @@
        1
       ],
       "Aspen Ski and Board": [
-       18,
-       18
+       17,
+       17
       ],
       "Bern": [
        1,
@@ -7227,8 +7327,8 @@
        6
       ],
       "Demon": [
-       6,
-       6
+       7,
+       7
       ],
       "EVOC": [
        4,
@@ -7255,8 +7355,8 @@
        20
       ],
       "Skipro": [
-       27,
-       27
+       26,
+       26
       ],
       "Smith": [
        5,
@@ -7267,8 +7367,8 @@
        1
       ],
       "The House": [
-       9,
-       9
+       7,
+       7
       ],
       "The Lost Co.": [
        1,
@@ -7295,8 +7395,8 @@
        21
       ],
       "evo": [
-       119,
-       119
+       123,
+       123
       ]
      }
     },
@@ -7304,13 +7404,14 @@
      "categories": [
       "Skis"
      ],
-     "eligible": 991,
+     "eligible": 1000,
+     "kinds": [],
      "label": "Turn radius",
-     "pct": 7.4,
+     "pct": 7.3,
      "populated": 73,
      "stores": {
       "Aspen Ski and Board": [
-       72,
+       71,
        1
       ],
       "Christy Sports": [
@@ -7326,15 +7427,15 @@
        0
       ],
       "Ski Essentials": [
-       126,
+       125,
        2
       ],
       "Skipro": [
-       166,
+       165,
        29
       ],
       "The House": [
-       60,
+       67,
        0
       ],
       "The Pro Ski and Ride": [
@@ -7350,7 +7451,7 @@
        16
       ],
       "evo": [
-       137,
+       142,
        0
       ]
      }
@@ -7359,13 +7460,14 @@
      "categories": [
       "Skis"
      ],
-     "eligible": 991,
+     "eligible": 1000,
+     "kinds": [],
      "label": "Rocker profile",
-     "pct": 24.2,
-     "populated": 240,
+     "pct": 23.8,
+     "populated": 238,
      "stores": {
       "Aspen Ski and Board": [
-       72,
+       71,
        11
       ],
       "Christy Sports": [
@@ -7381,15 +7483,15 @@
        0
       ],
       "Ski Essentials": [
-       126,
+       125,
        32
       ],
       "Skipro": [
-       166,
-       92
+       165,
+       91
       ],
       "The House": [
-       60,
+       67,
        0
       ],
       "The Pro Ski and Ride": [
@@ -7405,8 +7507,8 @@
        20
       ],
       "evo": [
-       137,
-       14
+       142,
+       13
       ]
      }
     },
@@ -7416,9 +7518,10 @@
       "Protection",
       "Gloves"
      ],
-     "eligible": 326,
+     "eligible": 327,
+     "kinds": [],
      "label": "Rotational protection",
-     "pct": 55.8,
+     "pct": 55.7,
      "populated": 182,
      "stores": {
       "7iDP": [
@@ -7434,7 +7537,7 @@
        0
       ],
       "Aspen Ski and Board": [
-       18,
+       17,
        3
       ],
       "Bern": [
@@ -7454,7 +7557,7 @@
        0
       ],
       "Demon": [
-       6,
+       7,
        0
       ],
       "EVOC": [
@@ -7482,8 +7585,8 @@
        18
       ],
       "Skipro": [
-       27,
-       10
+       26,
+       9
       ],
       "Smith": [
        5,
@@ -7494,8 +7597,8 @@
        0
       ],
       "The House": [
-       9,
-       3
+       7,
+       2
       ],
       "The Lost Co.": [
        1,
@@ -7522,8 +7625,8 @@
        17
       ],
       "evo": [
-       119,
-       79
+       123,
+       81
       ]
      }
     },
@@ -7533,37 +7636,38 @@
       "Boots",
       "Bindings"
      ],
-     "eligible": 2618,
+     "eligible": 2627,
+     "kinds": [],
      "label": "Type",
-     "pct": 22.3,
-     "populated": 585,
+     "pct": 22.2,
+     "populated": 582,
      "stores": {
       "Aspen Ski and Board": [
-       201,
-       69
+       198,
+       68
       ],
       "Christy Sports": [
-       182,
+       180,
        0
       ],
       "Gear West": [
-       480,
-       197
+       479,
+       196
       ],
       "Peter Glenn": [
        358,
        0
       ],
       "Ski Essentials": [
-       193,
-       175
+       188,
+       172
       ],
       "Skipro": [
-       460,
+       464,
        35
       ],
       "The House": [
-       142,
+       152,
        0
       ],
       "The Pro Ski and Ride": [
@@ -7575,12 +7679,12 @@
        42
       ],
       "Willis Ski and Board": [
-       141,
+       140,
        10
       ],
       "evo": [
-       356,
-       52
+       363,
+       54
       ]
      }
     },
@@ -7590,20 +7694,21 @@
       "Bindings"
      ],
      "eligible": 1627,
+     "kinds": [],
      "label": "Binding compatibility",
-     "pct": 49.5,
-     "populated": 805,
+     "pct": 49.4,
+     "populated": 803,
      "stores": {
       "Aspen Ski and Board": [
-       129,
+       127,
        58
       ],
       "Christy Sports": [
-       123,
-       27
+       121,
+       25
       ],
       "Gear West": [
-       330,
+       329,
        117
       ],
       "Peter Glenn": [
@@ -7611,32 +7716,32 @@
        118
       ],
       "Ski Essentials": [
-       67,
-       40
+       63,
+       36
       ],
       "Skipro": [
-       294,
-       192
+       299,
+       195
       ],
       "The House": [
-       82,
-       32
+       85,
+       34
       ],
       "The Pro Ski and Ride": [
        28,
-       18
+       17
       ],
       "Utah Ski": [
        29,
        28
       ],
       "Willis Ski and Board": [
-       104,
-       81
+       103,
+       80
       ],
       "evo": [
-       219,
-       94
+       221,
+       95
       ]
      }
     },
@@ -7644,13 +7749,14 @@
      "categories": [
       "Skis"
      ],
-     "eligible": 991,
+     "eligible": 1000,
+     "kinds": [],
      "label": "Waist width (stated or model number)",
-     "pct": 73.5,
-     "populated": 728,
+     "pct": 72.9,
+     "populated": 729,
      "stores": {
       "Aspen Ski and Board": [
-       72,
+       71,
        32
       ],
       "Christy Sports": [
@@ -7666,16 +7772,16 @@
        90
       ],
       "Ski Essentials": [
-       126,
-       125
+       125,
+       124
       ],
       "Skipro": [
-       166,
-       134
+       165,
+       133
       ],
       "The House": [
-       60,
-       39
+       67,
+       38
       ],
       "The Pro Ski and Ride": [
        17,
@@ -7690,8 +7796,8 @@
        21
       ],
       "evo": [
-       137,
-       108
+       142,
+       112
       ]
      }
     },
@@ -7700,36 +7806,37 @@
       "Boots"
      ],
      "eligible": 1344,
+     "kinds": [],
      "label": "Walk mode",
-     "pct": 8.5,
-     "populated": 114,
+     "pct": 8.6,
+     "populated": 115,
      "stores": {
       "Aspen Ski and Board": [
-       121,
+       119,
        16
       ],
       "Christy Sports": [
-       120,
+       119,
        1
       ],
       "Gear West": [
-       248,
+       247,
        16
       ],
       "Peter Glenn": [
-       159,
+       158,
        4
       ],
       "Ski Essentials": [
-       49,
-       4
+       47,
+       3
       ],
       "Skipro": [
-       243,
+       248,
        22
       ],
       "The House": [
-       72,
+       73,
        0
       ],
       "The Pro Ski and Ride": [
@@ -7741,28 +7848,29 @@
        4
       ],
       "Willis Ski and Board": [
-       81,
+       80,
        0
       ],
       "evo": [
-       198,
-       47
+       200,
+       49
       ]
      }
     }
    },
    "headings": {
     "Apparel": 2039,
-    "Backpacks": 58,
-    "Bindings": 284,
-    "Boots": 1345,
-    "Goggles": 220,
-    "Helmets": 275,
-    "Poles": 95,
-    "Protection": 65,
-    "Skis": 998
+    "Backpacks": 62,
+    "Bindings": 287,
+    "Boots": 1356,
+    "Goggles": 221,
+    "Helmets": 280,
+    "Packs": 1,
+    "Poles": 105,
+    "Protection": 72,
+    "Skis": 1019
    },
-   "listings": 5379,
+   "listings": 5442,
    "stores": {
     "7iDP": 2,
     "Albe's BMX": 1,
@@ -7771,34 +7879,34 @@
     "Bern": 1,
     "Bikes Online": 3,
     "Cambria": 9,
-    "Christy Sports": 191,
+    "Christy Sports": 192,
     "Colorado Cyclist": 6,
     "Dakine": 5,
-    "Demon": 16,
+    "Demon": 17,
     "EVOC": 7,
     "Exodus": 1,
     "G-Form": 3,
     "Gear West": 520,
     "Meseroll": 1,
-    "Peter Glenn": 1101,
+    "Peter Glenn": 1104,
     "Ski Essentials": 223,
-    "Skipro": 1024,
+    "Skipro": 1029,
     "Smith": 14,
     "Source BMX US": 1,
     "Tactics": 2,
-    "The House": 186,
+    "The House": 201,
     "The Lost Co.": 1,
-    "The Pro Ski and Ride": 92,
+    "The Pro Ski and Ride": 93,
     "Triple 8": 4,
     "Troy Lee Designs": 1,
     "Universal Cycles": 4,
     "Utah Ski": 381,
     "Willis Ski and Board": 516,
-    "evo": 594
+    "evo": 631
    }
   },
   "snowboard": {
-   "brands": 195,
+   "brands": 197,
    "data_generated": "2026-12-15T12:03:27+00:00",
    "facets": {
     "ability": {
@@ -7806,6 +7914,7 @@
       "Snowboards"
      ],
      "eligible": 135,
+     "kinds": [],
      "label": "Ability level",
      "pct": 21.5,
      "populated": 29,
@@ -7850,10 +7959,11 @@
       "Protection",
       "Gloves"
      ],
-     "eligible": 141,
+     "eligible": 142,
+     "kinds": [],
      "label": "Age",
      "pct": 100.0,
-     "populated": 141,
+     "populated": 142,
      "stores": {
       "7iDP": [
        2,
@@ -7920,8 +8030,8 @@
        1
       ],
       "evo": [
-       8,
-       8
+       9,
+       9
       ]
      }
     },
@@ -7930,6 +8040,7 @@
       "Apparel"
      ],
      "eligible": 1876,
+     "kinds": [],
      "label": "Apparel gender",
      "pct": 71.6,
      "populated": 1343,
@@ -7973,6 +8084,7 @@
       "Apparel"
      ],
      "eligible": 1876,
+     "kinds": [],
      "label": "Apparel size",
      "pct": 63.8,
      "populated": 1196,
@@ -8016,6 +8128,7 @@
       "Apparel"
      ],
      "eligible": 1876,
+     "kinds": [],
      "label": "Apparel type",
      "pct": 100.0,
      "populated": 1876,
@@ -8059,6 +8172,7 @@
       "Bindings"
      ],
      "eligible": 153,
+     "kinds": [],
      "label": "Binding size",
      "pct": 81.0,
      "populated": 124,
@@ -8102,6 +8216,7 @@
       "Bindings"
      ],
      "eligible": 153,
+     "kinds": [],
      "label": "Binding type",
      "pct": 100.0,
      "populated": 153,
@@ -8145,6 +8260,7 @@
       "Snowboards"
      ],
      "eligible": 135,
+     "kinds": [],
      "label": "Size (cm)",
      "pct": 77.0,
      "populated": 104,
@@ -8188,6 +8304,7 @@
       "Snowboards"
      ],
      "eligible": 135,
+     "kinds": [],
      "label": "Width",
      "pct": 28.1,
      "populated": 38,
@@ -8231,6 +8348,7 @@
       "Boots"
      ],
      "eligible": 203,
+     "kinds": [],
      "label": "Boot size (US)",
      "pct": 67.0,
      "populated": 136,
@@ -8275,10 +8393,11 @@
       "Protection",
       "Gloves"
      ],
-     "eligible": 141,
+     "eligible": 142,
+     "kinds": [],
      "label": "Certification",
-     "pct": 11.3,
-     "populated": 16,
+     "pct": 12.0,
+     "populated": 17,
      "stores": {
       "7iDP": [
        2,
@@ -8345,8 +8464,8 @@
        0
       ],
       "evo": [
-       8,
-       2
+       9,
+       3
       ]
      }
     },
@@ -8357,6 +8476,7 @@
       "Boots"
      ],
      "eligible": 491,
+     "kinds": [],
      "label": "Flex",
      "pct": 18.5,
      "populated": 91,
@@ -8407,10 +8527,11 @@
       "Backpacks",
       "Packs"
      ],
-     "eligible": 717,
+     "eligible": 723,
+     "kinds": [],
      "label": "Gender",
-     "pct": 62.9,
-     "populated": 451,
+     "pct": 62.5,
+     "populated": 452,
      "stores": {
       "7iDP": [
        2,
@@ -8513,8 +8634,8 @@
        30
       ],
       "evo": [
-       36,
-       6
+       42,
+       7
       ]
      }
     },
@@ -8523,6 +8644,7 @@
       "Goggles"
      ],
      "eligible": 36,
+     "kinds": [],
      "label": "Fit",
      "pct": 5.6,
      "populated": 2,
@@ -8542,6 +8664,7 @@
       "Goggles"
      ],
      "eligible": 36,
+     "kinds": [],
      "label": "Lens",
      "pct": 13.9,
      "populated": 5,
@@ -8561,6 +8684,7 @@
       "Goggles"
      ],
      "eligible": 36,
+     "kinds": [],
      "label": "Frame size",
      "pct": 13.9,
      "populated": 5,
@@ -8581,7 +8705,8 @@
       "Protection",
       "Gloves"
      ],
-     "eligible": 141,
+     "eligible": 142,
+     "kinds": [],
      "label": "Helmet type",
      "pct": 2.1,
      "populated": 3,
@@ -8651,7 +8776,7 @@
        0
       ],
       "evo": [
-       8,
+       9,
        0
       ]
      }
@@ -8661,6 +8786,7 @@
       "Boots"
      ],
      "eligible": 203,
+     "kinds": [],
      "label": "Lacing",
      "pct": 71.4,
      "populated": 145,
@@ -8705,10 +8831,11 @@
       "Backpacks",
       "Packs & Hydration"
      ],
-     "eligible": 49,
+     "eligible": 54,
+     "kinds": [],
      "label": "Features",
-     "pct": 20.4,
-     "populated": 10,
+     "pct": 22.2,
+     "populated": 12,
      "stores": {
       "EVOC": [
        3,
@@ -8739,8 +8866,8 @@
        0
       ],
       "evo": [
-       28,
-       6
+       33,
+       8
       ]
      }
     },
@@ -8750,10 +8877,11 @@
       "Backpacks",
       "Packs & Hydration"
      ],
-     "eligible": 49,
+     "eligible": 54,
+     "kinds": [],
      "label": "Pack type",
      "pct": 100.0,
-     "populated": 49,
+     "populated": 54,
      "stores": {
       "EVOC": [
        3,
@@ -8784,8 +8912,8 @@
        2
       ],
       "evo": [
-       28,
-       28
+       33,
+       33
       ]
      }
     },
@@ -8795,10 +8923,11 @@
       "Backpacks",
       "Packs & Hydration"
      ],
-     "eligible": 49,
+     "eligible": 54,
+     "kinds": [],
      "label": "Size (liters)",
-     "pct": 77.6,
-     "populated": 38,
+     "pct": 72.2,
+     "populated": 39,
      "stores": {
       "EVOC": [
        3,
@@ -8829,8 +8958,8 @@
        0
       ],
       "evo": [
-       28,
-       22
+       33,
+       23
       ]
      }
     },
@@ -8839,6 +8968,7 @@
       "Snowboards"
      ],
      "eligible": 135,
+     "kinds": [],
      "label": "Profile",
      "pct": 24.4,
      "populated": 33,
@@ -8883,10 +9013,11 @@
       "Protection",
       "Gloves"
      ],
-     "eligible": 141,
+     "eligible": 142,
+     "kinds": [],
      "label": "Size",
-     "pct": 31.2,
-     "populated": 44,
+     "pct": 31.7,
+     "populated": 45,
      "stores": {
       "7iDP": [
        2,
@@ -8953,8 +9084,8 @@
        1
       ],
       "evo": [
-       8,
-       8
+       9,
+       9
       ]
      }
     },
@@ -8964,10 +9095,11 @@
       "Protection",
       "Gloves"
      ],
-     "eligible": 141,
+     "eligible": 142,
+     "kinds": [],
      "label": "Protects",
      "pct": 100.0,
-     "populated": 141,
+     "populated": 142,
      "stores": {
       "7iDP": [
        2,
@@ -9034,8 +9166,8 @@
        1
       ],
       "evo": [
-       8,
-       8
+       9,
+       9
       ]
      }
     },
@@ -9046,6 +9178,7 @@
       "Boots"
      ],
      "eligible": 491,
+     "kinds": [],
      "label": "Ride style",
      "pct": 24.0,
      "populated": 118,
@@ -9090,9 +9223,10 @@
       "Protection",
       "Gloves"
      ],
-     "eligible": 141,
+     "eligible": 142,
+     "kinds": [],
      "label": "Rotational protection",
-     "pct": 12.8,
+     "pct": 12.7,
      "populated": 18,
      "stores": {
       "7iDP": [
@@ -9160,7 +9294,7 @@
        0
       ],
       "evo": [
-       8,
+       9,
        0
       ]
      }
@@ -9170,6 +9304,7 @@
       "Snowboards"
      ],
      "eligible": 135,
+     "kinds": [],
      "label": "Shape",
      "pct": 29.6,
      "populated": 40,
@@ -9211,16 +9346,16 @@
    },
    "headings": {
     "Apparel": 1876,
-    "Backpacks": 49,
+    "Backpacks": 54,
     "Bindings": 153,
     "Boots": 203,
     "Gloves": 69,
     "Goggles": 36,
     "Helmets": 25,
-    "Protection": 63,
+    "Protection": 64,
     "Snowboards": 135
    },
-   "listings": 2609,
+   "listings": 2615,
    "stores": {
     "7iDP": 2,
     "Albe's BMX": 1,
@@ -9247,7 +9382,7 @@
     "Universal Cycles": 4,
     "Utah Ski": 281,
     "Willis Ski and Board": 365,
-    "evo": 36
+    "evo": 42
    }
   }
  }

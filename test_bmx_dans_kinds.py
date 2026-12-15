@@ -100,6 +100,9 @@ class SpecGapTests(unittest.TestCase):
     def test_run_log_skips_spares(self):
         from sports.bmx import stores
         self.assertIsNone(stores.spec_gap({"kind": "Hubs", "name": "Premium Planetary Hub Axle"}, {"options": []}))
+        self.assertIsNone(stores.spec_gap({"kind": "Tires", "name": "Rant Fix 'Em Tire Lever"}, {"options": []}))
+        self.assertIsNone(stores.spec_gap({"kind": "Cranks", "name": "Rant Bangin' 48 Cranks Replacement Spindle"},
+                                          {"options": []}))
 
     def test_run_log_names_options_for_a_gap(self):
         from sports.bmx import stores

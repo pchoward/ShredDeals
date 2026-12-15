@@ -114,5 +114,35 @@ class RecordedBaseline(unittest.TestCase):
             self.assertTrue(data["facets"], sport_id)
 
 
+class KindScopeTests(unittest.TestCase):
+    """A filter for one kind of part counts only that kind (Codex, 2026-12-15)."""
+
+    def test_bmx_part_filters_count_their_own_type(self):
+        import sports
+        rows, items = {}, {}
+        listings = [("Tires & Tubes", "Kenda Tire", {"kind": ["Tires"], "tire_width": ['2.4"']}),
+                    ("Tires & Tubes", "Odyssey Tire", {"kind": ["Tires"]}),
+                    ("Tires & Tubes", "Odyssey Tube", {"kind": ["Tubes"]}),
+                    ("Drivetrain", "Cult Crank Replacement Spindle", {"kind": ["Crank Parts"]}),
+                    ("Drivetrain", "Cult Cranks", {"kind": ["Cranks"], "crank_length": ["175 mm"]}),
+                    ("Wheels & Hubs", "Primo Front Hub", {"kind": ["Hubs"]}),
+                    ("Wheels & Hubs", "Cinema Freecoaster Hub", {"kind": ["Hubs"], "driver": ["9T"]})]
+        for index, (part, name, specs) in enumerate(listings):
+            url = f"https://shop.test/{index}"
+            rows[str(index)] = {"url": url, "store": "Shop", "part": part, "name": name}
+            items[url] = {"part": part, "offers": [{"specs": specs}]}
+        technical = {"fields": [
+            {"key": "tire_width", "label": "Tire Width", "categories": ["Tires & Tubes"]},
+            {"key": "crank_length", "label": "Crank Length", "categories": ["Drivetrain"]},
+            {"key": "driver", "label": "Driver", "categories": ["Wheels & Hubs"]},
+        ], "items": items}
+        result = cb.measure_sport(sports.BMX, {"items": rows}, technical)["facets"]
+        self.assertEqual((result["tire_width"]["populated"], result["tire_width"]["eligible"]), (1, 2), "no tubes")
+        self.assertEqual((result["crank_length"]["populated"], result["crank_length"]["eligible"]), (1, 1),
+                         "no spindles")
+        self.assertEqual((result["driver"]["populated"], result["driver"]["eligible"]), (1, 1), "no front hubs")
+        self.assertEqual(result["tire_width"]["kinds"], ["Tires"])
+
+
 if __name__ == "__main__":
     unittest.main()

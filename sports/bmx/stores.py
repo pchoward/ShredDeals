@@ -166,6 +166,9 @@ def spec_gap(item, product):
     no value for its main filter, else None."""
     from sports.bmx import kinds as bmx_kinds
     # Spares shown under their own type (Hub Parts, Crank Parts) need none.
+    from sports.mtb import kinds as tool_kinds
+    if tool_kinds.is_tools_and_care(item.get("name"), item.get("product_type") or ""):
+        return None  # a tire lever is shown under Tools & Care
     kind = bmx_kinds.refine(item.get("kind"), item.get("name"), item.get("product_type") or "")
     field = GAP_FIELDS.get(kind)
     if not field:
