@@ -116,6 +116,17 @@ jobs:
           python promos.py --capture-targets
           node promo_capture.cjs promo_targets.json promo_captures.json
 
+      # What the browser saw, for checking a store by hand (the store pages'
+      # public text only; not committed).
+      - name: Keep the browser captures
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: promo-captures
+          path: promo_captures.json
+          retention-days: 3
+          if-no-files-found: ignore
+
       - name: Check stores for promo codes
         id: check
         env:

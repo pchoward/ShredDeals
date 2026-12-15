@@ -25,7 +25,9 @@ referral and shipping-only codes, which aren't sales.
 **Lifetime.** ``promos.json`` (repo root) keeps each code with the sports
 its store serves and the day it was first and last seen. A code not seen on a successful
 read of its store is dropped; one whose store couldn't be read is kept for up
-to three days, and none past its end date.
+to three days, and none past its end date. A code only the browser saw
+("via": "browser") is kept the same way when the browser read is blocked,
+since bot checks come and go and the plain read can't see it.
 """
 
 import datetime
@@ -559,12 +561,14 @@ def scan_store(name, base, fetch=None, sleep=time.sleep, today=None, captured=()
             if deal:
                 promos[""] = dict(deal, url=url)
 
-    def read_page(page, url):
+    def read_page(page, url, browser=False):
         member_deal(page, url)
         for promo in find(page, today):
             known = promos.get(promo["code"])
             if known is None:
-                promos[promo["code"]] = dict(promo, url=url)
+                # "via": "browser" marks a code only the browser saw, so a
+                # blocked browser read later keeps it (run(), merge()).
+                promos[promo["code"]] = dict(promo, url=url, **({"via": "browser"} if browser else {}))
                 continue
             # The same code on another page: keep what either page says (the
             # homepage banner rarely has the end date the sale page has).
@@ -591,7 +595,7 @@ def scan_store(name, base, fetch=None, sleep=time.sleep, today=None, captured=()
         read_page(page, url)
     for page in captured or ():
         if isinstance(page, dict) and page.get("html") and str(page.get("url") or "").startswith(base.rstrip("/")):
-            read_page(str(page["html"]), str(page["url"]))
+            read_page(str(page["html"]), str(page["url"]), browser=True)
     return [dict(promo, store=name) for promo in promos.values()], True
 
 
@@ -678,10 +682,13 @@ def _expired(promo, today):
     return bool(end and end < today)
 
 
-def merge(previous, found, read, today):
+def merge(previous, found, read, today, unseen_by_browser=()):
     """Today's promo list from the last one and this run's reads.
 
-    ``found``: promos seen today; ``read``: store names read successfully."""
+    ``found``: promos seen today; ``read``: store names read successfully.
+    ``unseen_by_browser``: read stores whose browser read was blocked; their
+    codes only the browser saw ("via": "browser") are kept as for an unread
+    store, since the plain read can't see them."""
     today_s = today.isoformat()
     earlier = {(p.get("store"), p.get("code")): p for p in (previous or []) if isinstance(p, dict)}
     result = {}
@@ -693,7 +700,9 @@ def merge(previous, found, read, today):
         result[key] = dict(promo, first_seen=first, last_seen=today_s)
     oldest = (today - datetime.timedelta(days=KEEP_DAYS)).isoformat()
     for key, promo in earlier.items():
-        if key in result or key[0] in read or _rejected(promo):
+        if key in result or _rejected(promo):
+            continue
+        if key[0] in read and not (key[0] in unseen_by_browser and promo.get("via") == "browser"):
             continue
         if (promo.get("last_seen") or "") >= oldest:
             result[key] = promo
@@ -1090,15 +1099,21 @@ def run(stores=None, today=None, path=PATH, fetch=None, sleep=time.sleep, captur
         if captures is not None:
             for name, entry in sorted(captures.items()):
                 logger.info("Browser capture %s: %s (%s pages)", name, entry["status"], len(entry["pages"]))
-        found, read = [], set()
+        found, read, unseen_by_browser = [], set(), set()
         for index, (base, (name, sport_ids)) in enumerate(stores.items()):
             if index:
                 sleep(DELAY)
             capture = (captures or {}).get(name)
             promos, ok = scan_store(name, base, fetch=fetch, sleep=sleep, today=today,
                                     captured=(capture or {}).get("pages") or ())
-            if expected and name in targeted and (capture or {}).get("status", "error") == "error":
+            status = (capture or {}).get("status", "error")
+            if expected and name in targeted and status == "error":
                 ok = False
+            # Bot checks come and go (2026-12-15: evo, CCS, Worldwide Cyclery
+            # and Source BMX answered 403 at 02:46 UTC and were read at 15:21).
+            # The plain read still decides the codes it can see.
+            if expected and name in targeted and status == "blocked":
+                unseen_by_browser.add(name)
             if ok:
                 read.add(name)
             found.extend(dict(promo, sports=sorted(sport_ids)) for promo in promos)
@@ -1108,7 +1123,7 @@ def run(stores=None, today=None, path=PATH, fetch=None, sleep=time.sleep, captur
             mailed = newsletter_promos(mail, today, outcomes=outcomes)
             logger.info("Newsletters: %s mails, %s current offers", len(mail), len(mailed))
             found.extend(mailed)
-        current = merge(previous, found, read, today)
+        current = merge(previous, found, read, today, unseen_by_browser)
         reports = saved_reports() or []
         for promo in [p for p in current if p.get("code") and _reported(p, reports)]:
             logger.info("Promo reports: %s %s reported as not working; not listed", promo["store"], promo["code"])
