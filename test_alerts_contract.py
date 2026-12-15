@@ -117,26 +117,18 @@ const fetchImpl = async (url, options) => {
         self.assertEqual(result.returncode, 0, result.stderr or result.stdout)
 
     def test_mock_server_session(self):
-        probe = subprocess.run(
-            ["git", "rev-parse", "--verify", "origin/claude/alerts-backend"],
-            capture_output=True,
-            text=True,
-        )
-        if probe.returncode != 0:
-            self.skipTest("origin/claude/alerts-backend is not available")
         with tempfile.TemporaryDirectory() as tmp:
-            archive = subprocess.check_output(["git", "archive", "origin/claude/alerts-backend", "worker"])
-            subprocess.run(["tar", "-x"], input=archive, cwd=tmp, check=True)
             sock = socket.socket()
             sock.bind(("127.0.0.1", 0))
             port = sock.getsockname()[1]
             sock.close()
             env = os.environ.copy()
             env["PORT"] = str(port)
+            env["MOCK_DB"] = str(Path(tmp) / "test.sqlite")
             env["MANAGE_PAGE_URL"] = "http://127.0.0.1:8000/index.html"
             proc = subprocess.Popen(
                 ["node", "dev/mock-server.js"],
-                cwd=str(Path(tmp) / "worker"),
+                cwd=ROOT / "worker",
                 env=env,
                 stdout=subprocess.PIPE,
                 stderr=subprocess.STDOUT,
