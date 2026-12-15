@@ -60,7 +60,7 @@ def page_data(site, page, html):
     return total(initial), total(deferred)
 
 
-def measure(site, sha):
+def measure(site, sha, *, require_split=False):
     shell = (site / "index.html").read_bytes()
     config = ShellConfig()
     config.feed(shell.decode("utf-8"))
@@ -80,6 +80,8 @@ def measure(site, sha):
         index_size = size(index)
         none = {"raw_bytes": 0, "gzip_bytes": 0}
         data, deferred = page_data(site, pages[sport], html) if not top else (none, none)
+        if require_split and not top and not data["raw_bytes"]:
+            raise ValueError(f"{sport}: expected external catalog data")
         total = {key: report["shell"][key] + catalog_page[key] + data[key] + (index_size[key] if top else 0)
                  for key in report["shell"]}
         report["sports"][sport] = {
@@ -93,6 +95,9 @@ def measure(site, sha):
             "initial_weight": total,
             "weight_per_product": {key: round(value / count, 2) for key, value in total.items()},
         }
+    report["delivery"] = "split" if all(
+        report["sports"][s]["page_data"]["raw_bytes"] for s in SPORTS[:-1]
+    ) else "inline"
     return report
 
 
@@ -108,6 +113,12 @@ def baseline(value, candidates):
     return {"median": center, "samples": len(candidates),
             "delta_pct": round((value - center) / center * 100, 1) if center else None,
             "mad": statistics.median(abs(item - center) for item in candidates)}
+
+
+def same_build_mode(left, right):
+    # Reports before the production switch measured the inline preview.
+    return (left["schema"] == right["schema"] and
+            left.get("delivery", "inline") == right.get("delivery", "inline"))
 
 
 def size_comparisons(current, previous):
@@ -133,7 +144,7 @@ def size_comparisons(current, previous):
 
             def observations(runs):
                 values = [metric(run, sport, path) for run in runs
-                          if run["build"]["schema"] == current["build"]["schema"]]
+                          if same_build_mode(run["build"], current["build"])]
                 return baseline(value, [candidate for candidate in values if candidate is not None])
 
             rows.append({"sport": sport, "metric": ".".join(path), "value": value,
@@ -147,7 +158,7 @@ def size_comparisons(current, previous):
 def compare(current, previous):
     """Group browser medians only across like environments and workloads."""
     def compatible(run, case):
-        if run["build"]["schema"] != current["build"]["schema"]:
+        if not same_build_mode(run["build"], current["build"]):
             return None
         if (run["browser"] or {}).get("environment") != current["browser"]["environment"]:
             return None
@@ -195,6 +206,8 @@ def filter_budget_excesses(rows, budgets):
 
 
 def summarize(output, build, browser, history, reference, run_id, budgets=None):
+    if reference and not same_build_mode(reference["build"], build):
+        raise ValueError("Reference schema or catalog delivery differs from the measured site")
     current = {"id": run_id, "build": build, "browser": browser, "reference": reference}
     rows = compare(current, history)
     previous = [run for run in history if run["id"] != run_id]
@@ -204,6 +217,14 @@ def summarize(output, build, browser, history, reference, run_id, budgets=None):
     excesses = filter_budget_excesses(rows, budgets or {})
     dump(output / "report.json", {**current, "comparisons": rows, "size_comparisons": sizes,
                                   "filter_budget_excesses": excesses})
+    if os.getenv("GITHUB_ACTIONS") == "true":
+        for entry in excesses:
+            print(f"::warning title=Filter performance budget::{entry['key']} "
+                  f"measured {entry['median_ms']:.1f} ms against {entry['budget_ms']} ms at {build['sha']}")
+        if browser and browser["errors"]:
+            print(f"::warning title=Incomplete performance observations::{len(browser['errors'])} "
+                  "trial(s) incomplete. See the job summary for stages and reproduction steps.")
+
     def percent(stats):
         return "—" if stats is None or stats["delta_pct"] is None else f'{stats["delta_pct"]:+g}%'
     lines = ["## Performance drift · observation only", "",
@@ -220,7 +241,7 @@ def summarize(output, build, browser, history, reference, run_id, budgets=None):
     lines.extend(["", "Initial weight is the shell, the sport page and the deal data it names (catalog.json, "
                   "technical.json), each once. Top deals uses the shell and its feed. The search index and the "
                   "lazy sections (deferred data) are reported separately.", "",
-                  "Reproduce with `python ci/build_preview.py /tmp/sd-perf --label Performance` and "
+                  "Reproduce with `SHRED_EXTERNAL_DATA=1 python ci/build_site.py /tmp/sd-perf` and "
                   "`node ci/performance_browser.cjs /tmp/sd-perf /tmp/browser.json 5`.", ""])
     deltas = [row for row in sizes if row["rolling"] or row["reference"]]
     if deltas:
@@ -264,11 +285,12 @@ def main():
     parser.add_argument("output", type=Path)
     parser.add_argument("--sha", default=os.getenv("GITHUB_SHA", "local"))
     parser.add_argument("--run-id", default=os.getenv("GITHUB_RUN_ID", platform.node()))
+    parser.add_argument("--require-split", action="store_true")
     parser.add_argument("--browser", type=Path)
     parser.add_argument("--history", type=Path)
     parser.add_argument("--reference", type=Path)
     args = parser.parse_args()
-    build = measure(args.site, args.sha)
+    build = measure(args.site, args.sha, require_split=args.require_split)
     read = lambda path: json.loads(path.read_text()) if path and path.is_file() else None
     summarize(args.output, build, read(args.browser), (read(args.history) or {}).get("runs", []),
               read(args.reference), args.run_id, json.loads(os.getenv("FILTER_BUDGETS_MS") or "{}"))

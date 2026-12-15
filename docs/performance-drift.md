@@ -1,10 +1,10 @@
 # Performance drift monitor
 
-The workflow is observation only. Deltas never trigger a warning threshold, fail a performance budget, or send email. Setup and build errors still fail the corresponding workflow step. Successful browser observations and incomplete trials appear together in the report. This uses the Store Drift Monitor pattern of a bounded JSON history, a latest report, and a Markdown job summary. Review the Performance drift observations workflow alongside the Store Drift and scrape health summaries.
+The workflow is observation only. GitHub Actions emits nonblocking warning annotations for incomplete browser observations and configured multi-filter budget overruns. No performance delta fails a build or sends email. Setup and build errors still fail the corresponding workflow step. Successful browser observations and incomplete trials appear together in the report. This uses the Store Drift Monitor pattern of a bounded JSON history, a latest report, and a Markdown job summary. Review the Performance drift observations workflow alongside the Store Drift and scrape health summaries.
 
 ## What runs
 
-Relevant pull requests build the production-scale preview from saved data and measure the generated files without a browser. Changes to the browser harness also run a single browser trial per case on the PR to verify instrumentation. A scheduled or manually dispatched run also measures five serial trials per sport and viewport using the existing pinned Playwright and Chromium. Each trial gets an isolated browser context and uses the local preview server. External requests are blocked to remove retailer image and analytics variability. These results describe catalog and rendering cost in the reference environment. They do not measure CDN compression, image-transfer weight, or real-user performance.
+Relevant pull requests build the same split site as Pages from saved data and measure the generated files without a browser. Changes to the browser harness also run a single browser trial per case on the PR to verify instrumentation. A scheduled or manually dispatched run also measures five serial trials per sport and viewport using the existing pinned Playwright and Chromium. Each trial gets an isolated browser context and uses the local server. External requests are blocked to remove retailer image and analytics variability. These results describe catalog and rendering cost in the reference environment. They do not measure CDN compression, image-transfer weight, or real-user performance.
 
 Each sport records catalog HTML and its compact search index. The Top deals tab shares the shell and records its feed and display cap. Gzip sizes use the same compression level and deterministic timestamp. Initial bytes per product use the shell and the main payload for that view. The catalog JSON column is independent of that calculation for sport pages because the compact search index loads on demand.
 
@@ -16,11 +16,15 @@ Each MTB and Ski trial also runs the matching scenario from `ci/bench_filter_lat
 
 The report summarizes `multi_*` step times and `multi_total_ms` (median of per-trial sums). Raw samples include the initial and per-step listing counts in `multi_filter`. A failed step makes that trial incomplete. Earlier reports without these metrics contribute no observations to their baselines.
 
-The optional repository variable `FILTER_BUDGETS_MS` accepts a JSON object mapping `sport.width.metric` to an approved millisecond limit. For example, the key for mobile Ski Clear All is `ski.390.multi_clear_all_ms`. Leave it unset until budgets are approved. Exceedances appear in `filter_budget_excesses` and the Actions summary only. No thresholds ship enabled.
+The optional repository variable `FILTER_BUDGETS_MS` accepts a JSON object mapping `sport.width.metric` to an approved millisecond limit. For example, the key for mobile Ski Clear All is `ski.390.multi_clear_all_ms`. Leave it unset until budgets are approved. Exceedances appear in `filter_budget_excesses`, the Actions summary and workflow warnings. No thresholds ship enabled.
+
+Search measures the global results page through the first visible result and two animation frames. The harness restores the prior view before testing table preferences and sport switches.
 
 ## Baselines and retention
 
-No fixed reference is set automatically. After Wave B is merged and independently validated, dispatch Performance drift observations with the full approved commit SHA in the reference input. The workflow checks out that SHA at depth one and measures it with the current harness. Verify the reported SHA, environment and sample completeness. To adopt the reference, commit the reviewed artifact's root report.json as docs/performance-reference.json. Subsequent runs read that file. Keep previous approved reports in Git history. A reference run does not replace rolling history.
+Use the split delivery format for both current and reference builds. The workflow rejects inline builds and starts a separate rolling cache. The first accepted reference must have all 60 trials complete across 12 cases. Confirm the runner and browser versions match before interpreting deltas. A failed reference run still uploads diagnostics. Do not promote it.
+
+No fixed reference is set automatically. To measure a post-migration candidate, dispatch Performance drift observations with the full approved commit SHA in the reference input. The workflow checks out that SHA at depth one and measures it with the current harness. Verify the reported SHA, environment and sample completeness. To adopt the reference, commit the reviewed artifact's root report.json as docs/performance-reference.json. Subsequent runs read that file. Keep previous approved reports in Git history. A reference run does not replace rolling history.
 
 The normal workflow uses the most recent 21 run records from a branch-scoped GitHub Actions cache. JSON reports, raw trials, summaries, and disk diagnostics are retained as workflow artifacts for 45 days. Caches are expendable. A cache miss restarts the rolling window and leaves fixed-reference comparisons available. The machine-readable report contains previous and recent window medians so a gradual rise can be inspected alongside sudden changes and fixed-reference deltas.
 
@@ -30,7 +34,7 @@ The report includes catalog counts, per-product sizes and compact catalog digest
 
 From the checkout, use the existing Python requirements and pinned Playwright installation from the workflow:
 
-    python ci/build_preview.py /tmp/sd-perf --label Performance
+    SHRED_EXTERNAL_DATA=1 python ci/build_site.py /tmp/sd-perf
     node ci/performance_browser.cjs /tmp/sd-perf /tmp/browser.json 5
     python ci/performance_metrics.py /tmp/sd-perf /tmp/performance --browser /tmp/browser.json --sha "$(git rev-parse HEAD)"
 

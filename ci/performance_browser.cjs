@@ -1,4 +1,4 @@
-/* Serial, isolated Playwright trials against the production-scale preview. */
+/* Serial, isolated Playwright trials against the production build. */
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const os = require('node:os');
@@ -134,12 +134,18 @@ async function trial(browser, base, sport, width, catalogs, labels, sample) {
         await timed('search_ms', async () => {
             await search.fill(query);
             await search.press('Enter');
-            if (top) await page.locator('#topDealStatus').filter({hasText: query}).waitFor();
-            else await renderedCards(frame, {search: query});
+            await page.locator('#globalSearchStatus').filter({hasText: query}).waitFor();
+            await page.locator('#globalSearchGrid .global-search-card').first().waitFor();
         });
-        await search.fill('');
-        await search.press('Enter');
-        if (!top) await renderedCards(frame, {search: ''});
+        // Search now opens a separate all-sports route. Restore the measured view.
+        sample.stage = 'restore_after_search';
+        await page.goBack();
+        await page.locator('#globalSearch').waitFor({state: 'hidden'});
+        if (top) await page.locator('#topDealGrid .top-deal-card').first().waitFor();
+        else {
+            frame = await catalog(page, catalogs[sport]);
+            await renderedCards(frame);
+        }
 
         if (!top && mobile) {
             // The mobile toolbar hides layout toggles. Exercise the setting a
@@ -227,7 +233,7 @@ async function main() {
                         delete sample.stage;
                     } catch (error) {
                         const message = String(error.message).split('\n')[0];
-                        console.error(sport, width, i + 1, message);
+                        console.error(sport, width, i + 1, sample.stage, message);
                         errors.push({sport, width, trial: i + 1, stage: sample.stage, message});
                     }
                     samples.push(sample);
