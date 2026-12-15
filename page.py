@@ -974,6 +974,13 @@ _LEADING_SIZE = re.compile(r'^(?:\s*\d+(?:\.\d+)?(?:/\d+)?\s*(?:in\b|inch(?:es)?
 # Brands the per-part lists don't hold, found anywhere in the name.
 _TITLE_BRANDS = ("Mini Logo", "Mob", "Jessup", "Shake Junt", "Skate Wagon", "The North Face", "The Heated Wheel", "The Killing Floor")
 _ALL_BRANDS = tuple(sorted({brand for found in _BRANDS.values() for brand in found}))
+# Two-word brands a title starts with, where the store gave no brand and
+# the first word alone isn't the brand ("Broken Promises" showed as
+# "Broken", "Five Ten" as "Five"; owner, 2026-12-15). Only at the start of
+# the name, so a model name elsewhere ("Super B" in a title) isn't one.
+_LEADING_BRANDS = ("Broken Promises", "Ninth Hall", "Hello Kitty", "Salmon Arms", "Five Ten", "Grind King",
+                   "Dial Tone", "HT Components", "Swift Industries", "Super B", "Zoo York", "Bro Style",
+                   "Worldwide Cyclery")
 
 
 def _title_brand(name):
@@ -987,6 +994,10 @@ def _title_brand(name):
         found = find_brand(rest, _ALL_BRANDS)
         if found:
             return found
+    words = re.sub(r"[^a-z0-9]+", " ", rest.casefold()).split()
+    for brand in _LEADING_BRANDS:
+        if words[:len(brand.split())] == re.sub(r"[^a-z0-9]+", " ", brand.casefold()).split():
+            return brand
     tokens = normalize_product_name(rest).split()
     if len(tokens) > 1 and tokens[0].casefold() == "the":
         return " ".join(tokens[:2])

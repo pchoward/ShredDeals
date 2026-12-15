@@ -20,6 +20,14 @@ class SkateBrandFromTitle(unittest.TestCase):
         self.assertEqual(page.listing_brand("The North Face Recon Backpack - gravel", "Packs"), "The North Face")
         self.assertEqual(page.listing_brand("The Boondocks Orange Camo Backpack", "Packs"), "The Boondocks")
 
+    def test_two_word_brands_at_the_start(self):
+        # The first word alone showed as the brand (owner, 2026-12-15).
+        self.assertEqual(page.listing_brand("Broken Promises Barkside Grey Backpack", "Packs"), "Broken Promises")
+        self.assertEqual(page.listing_brand("Ninth Hall Origin Tapestry Backpack", "Packs"), "Ninth Hall")
+        self.assertEqual(page.listing_brand("Five Ten Freerider Pro Shoe", "Shoes"), "Five Ten")
+        self.assertEqual(page.listing_brand("Zoo York Logo Tee", "Apparel"), "Zoo York")
+        self.assertEqual(page.listing_brand("Fizik Super B Saddle", "Seats"), "Fizik", "only at the start")
+
     def test_ordinary_names_unchanged(self):
         self.assertEqual(page.listing_brand("Spitfire Formula Four Classic 53mm 99d", "Wheels"), "Spitfire")
         self.assertEqual(page.listing_brand("Thrasher Flame Logo Tee", "Apparel"), "Thrasher")
