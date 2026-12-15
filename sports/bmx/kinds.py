@@ -42,6 +42,11 @@ _SPARES = {
     "Headsets": ("Headset Parts", r"\bspacers?\b|\btop\s*caps?\b|\bstar\s*nut\b|\bbearings?\b|\bcups?\b|\bcompression\b|\bcrown\s*race\b",
                  r"\bheadset\s*(?:kit\b|-|$)|\brace\s*headset\b"),
     "Stems": ("Stem Parts", r"\bbolts?\b|\bparts?\b|\bcaps?\b|\breplacement\b", r"\bstem\s*(?:-|$)"),
+    # Hub spares a store files as hubs ("Stealth Pro Hub axle", Haro's
+    # "Premium Planetary Hub Drive"): not a hub, and no driver of their own.
+    "Hubs": ("Hub Parts", r"\baxles?\b|\bpawls?\b|\bsprings?\b|\bdrive\b|\bbearings?\b|\bspacers?\b|\bcones?\b"
+             r"|\bend\s*caps?\b|\bguards?\b|\bparts?\b|\bspares?\b|\breplacement\b",
+             r"\bhubs?\s*(?:-|,|$)|\bhubset\b|\bhubs?\s+w/"),
     "Pedals": ("Pedal Parts", r"\bpins?\b|\baxles?\b|\bspares?\b|\bbearings?\b|\brebuild\b|\bparts?\b", r"\bpedals?\s*(?:-|$)"),
 }
 

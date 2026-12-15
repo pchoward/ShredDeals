@@ -144,6 +144,45 @@ def details(item, product, kind_key):
         return found
 
     offers.attach(item, offers.technical_offers(shopify.sale_variants(product), own, shared=shared))
+    _note_spec_gap(item, product)
+
+
+# The spec each kind's main filter needs (release 1.0 section 1, BMX store
+# gaps). When a listing still has none, the run log names the store's
+# option names and values, so the next reader can be taught their wording.
+GAP_FIELDS = {"Tires": "tire_width", "Cranks": "crank_length", "Handlebars": "bar_rise",
+              "Hubs": "driver", "Wheels": "driver"}
+
+
+def spec_gap(item, product):
+    """'Store | title | Size=2.4 / Black; ...' when the listing's kind has
+    no value for its main filter, else None."""
+    field = GAP_FIELDS.get(item.get("kind"))
+    if not field:
+        return None
+    if field == "driver" and re.search(r"\bfront\b", str(item.get("name") or ""), re.I):
+        return None  # a front hub or wheel has no driver
+    specs = [item.get("technical_specs") or {}] + [offer.get("specs") or {}
+                                                  for offer in item.get("technical_offers") or []]
+    if any(spec.get(field) for spec in specs):
+        return None
+    names = [option.get("name") if isinstance(option, dict) else option for option in product.get("options") or []]
+    seen = []
+    for variant in shopify.sale_variants(product):
+        values = " / ".join(str(variant.get(f"option{index}") or "") for index in range(1, len(names) + 1))
+        if values not in seen:
+            seen.append(values)
+    options = "; ".join(seen[:6]) or "none"
+    return f"{item.get('store')} | {item.get('name')} | {field} | options {' / '.join(map(str, names))}: {options}"
+
+
+def _note_spec_gap(item, product):
+    try:
+        line = spec_gap(item, product)
+    except Exception:  # a log line must never fail a run
+        return
+    if line:
+        print("BMX spec gap:", line)
 
 
 # Each store's protection collections (store probe, 2026-11-03). They hold

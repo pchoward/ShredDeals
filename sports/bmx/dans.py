@@ -195,13 +195,74 @@ SEAT_STYLES = (("Pivotal", re.compile(r"\bpivotal\b", re.I)), ("Tripod", re.comp
 STEM_TYPES = (("Front load", re.compile(r"\bfront[\s-]*load\b", re.I)), ("Top load", re.compile(r"\btop[\s-]*load\b", re.I)))
 _TEETH_TITLE = re.compile(r"(?<![\d.])(\d{2})\s?t(?:ooth|eeth)?\b", re.I)
 _TEETH_OPTION = re.compile(r"^\s*(\d{2})\s?(?:t(?:ooth|eeth)?\b|\s+\d/\d|$)", re.I)    # 25T, 37, 37 3/8
-_TIRE_SIZE = re.compile(r"(?<![\d.])(12|14|16|18|20|22|24|26)\s?[x×]\s?(\d\.\d{1,2})\b")
+# 20x2.35, 20 X 2.4, 20" x 2.35" (the inch mark after the wheel size).
+_TIRE_SIZE = re.compile(r"(?<![\d.])(12|14|16|18|20|22|24|26)\s?(?:\"|”|″|in(?:ch)?)?\s?[x×]\s?(\d\.\d{1,2})\b",
+                        re.I)
 _HOLES = re.compile(r"(?<![\d.])(20|28|32|36|48)\s?h(?:oles?)?\b", re.I)
 _DRIVER = (re.compile(r"(?<![\d.])(\d{1,2})\s?t\s*(?:driver|cog)\b", re.I),
            re.compile(r"\bdriver\s*[:=\-]?\s*(\d{1,2})\s?t\b", re.I))
 _OFFSET = (re.compile(r"(?<![\d.])(\d{2})\s?mm\s+(?:of\s+)?offset\b", re.I),
            re.compile(r"\boffset\s*[:=\-]?\s*(\d{2})\s?mm\b", re.I))
 _MM_OPTION = re.compile(r"^\s*(\d{2,3}(?:\.\d)?)\s?mm\s*$", re.I)
+
+# Option values the kind reads (BMX spec gaps, release 1.0 section 1):
+# a tire's bare width (2.4", 2.35), a crank's length (175mm, 175), a bar's
+# rise (9.25"), a hub's or wheel's driver (9T). A value with its unit is read
+# from any option that isn't only a colour; a bare number only from an
+# option whose name says what it is (Size, Width, Length, Rise, Driver).
+# A combined option ("Color / Size": "Black / 2.4") is read piece by piece.
+_PIECES = re.compile(r"\s+/\s+|\s*\|\s*|\s*,\s*|\s+-\s+")
+_INCH = r"(?:\"|”|″|''|\s?in(?:ch(?:es)?)?\b)"
+_WIDTH_PIECE = re.compile(r"^(\d\.\d{1,2})\s*(" + _INCH + r")?(?:\s*(?:wide|width|tire))?$", re.I)
+_CRANK_PIECE = re.compile(r"^(1[4-8]\d(?:\.\d)?)\s?(mm)?$", re.I)
+_RISE_PIECE = re.compile(r"^(\d{1,2}(?:\.\d{1,3})?)\s*(" + _INCH + r")?(?:\s*rise)?$", re.I)
+_DRIVER_PIECE = re.compile(r"^(\d{1,2})\s?(t)(?:ooth|eeth)?(?:\s*(?:driver|cog))?$|^(\d{1,2})$", re.I)
+_SIZE_WORDS = ("size", "width", "length", "rise", "height", "driver", "options", "option", "title", "style")
+
+
+def _named(name):
+    """Whether an option's name says it holds a size (Size, Tire Width,
+    Crank Length, "Color / Size"), not only a colour."""
+    return any(word in name for word in _SIZE_WORDS)
+
+
+def _pieces(value):
+    return [piece.strip() for piece in _PIECES.split(str(value or "")) if piece.strip()]
+
+
+def _gap_fields(kind, name, value):
+    """{field: value} for the tire width, crank length, bar rise or driver
+    this option value states, read by the kind of part."""
+    colour_only = "colo" in name and not _named(name)
+    if colour_only:
+        return {}
+    named = _named(name)
+    found = {}
+    for piece in _pieces(value):
+        if kind == "Tires":
+            match = _WIDTH_PIECE.match(piece)
+            if match and (match.group(2) or named) and 1.5 <= float(match.group(1)) <= 3.0:
+                found.setdefault("tire_width", set()).add(_width(match.group(1)))
+        elif kind == "Cranks":
+            match = _CRANK_PIECE.match(piece)
+            if match and (match.group(2) or named) and 140 <= float(match.group(1)) <= 185:
+                length = match.group(1)
+                found.setdefault("crank_length", set()).add(
+                    (length.rstrip("0").rstrip(".") if "." in length else length) + " mm")
+        elif kind == "Handlebars":
+            match = _RISE_PIECE.match(piece)
+            if match and (match.group(2) or named) and 7 <= float(match.group(1)) <= 11:
+                rise = match.group(1)
+                found.setdefault("bar_rise", set()).add((rise.rstrip("0").rstrip(".") if "." in rise else rise) + '"')
+        elif kind in ("Hubs", "Wheels"):
+            match = _DRIVER_PIECE.match(piece)
+            if not match:
+                continue
+            teeth = match.group(1) or match.group(3)
+            # A bare number only from an option named Driver ("9").
+            if (match.group(2) or "driver" in name) and 6 <= int(teeth) <= 12:
+                found.setdefault("driver", set()).add(f"{int(teeth)}T")
+    return found
 
 
 def _one(labels):
@@ -261,6 +322,9 @@ def kind_variant_fields(kind, product, variant):
     """Dan's filters a variant's options state, read by this kind of part."""
     fields = {}
     for name, value in _options(product, variant):
+        if kind in ("Tires", "Cranks", "Handlebars", "Hubs", "Wheels"):
+            for key, values in _gap_fields(kind, name, value).items():
+                fields.setdefault(key, set()).update(values)
         if "colo" in name:
             continue
         if kind == "Sprockets" and name in ("size", "teeth", "tooth count", "gear", "options"):

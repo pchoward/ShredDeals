@@ -37,6 +37,58 @@ class KindVariantTests(unittest.TestCase):
         self.assertEqual(variant_specs("Stems", product(["Color"], [("48mm Black",)])), {})
 
 
+class SpecGapTests(unittest.TestCase):
+    """Tire width, crank length, bar rise and driver from the wordings stores
+    use in their options (release 1.0 section 1, BMX store gaps)."""
+
+    def test_bare_values_in_a_named_option(self):
+        self.assertEqual(variant_specs("Tires", product(["Color", "Size"], [("Black", "2.4\""), ("Black", "2.35")])),
+                         {"tire_width": ['2.35"', '2.4"']})
+        self.assertEqual(variant_specs("Tires", product(["Tire Width"], [("2.25 in",)])), {"tire_width": ['2.25"']})
+        self.assertEqual(variant_specs("Cranks", product(["Color", "Length"], [("Black", "175"), ("Black", "165.5mm")])),
+                         {"crank_length": ["165.5 mm", "175 mm"]})
+        self.assertEqual(variant_specs("Handlebars", product(["Color", "Rise"], [("Black", "9.25\""), ("Black", "9.5")])),
+                         {"bar_rise": ['9.25"', '9.5"']})
+        self.assertEqual(variant_specs("Hubs", product(["Driver", "Drive Side"], [("9", "RHD"), ("10T", "LHD")])),
+                         {"driver": ["10T", "9T"]})
+
+    def test_inch_marks_and_combined_options(self):
+        self.assertEqual(variant_specs("Tires", product(["Size"], [('20" x 2.35"',), ("20 X 2.4",)])),
+                         {"tire_width": ['2.35"', '2.4"']})
+        self.assertEqual(variant_specs("Tires", product(["Color / Size"], [("Black / 2.4\"",), ("Tan Wall / 2.3\"",)])),
+                         {"tire_width": ['2.3"', '2.4"']})
+        self.assertEqual(variant_specs("Cranks", product(["Title"], [("Black - 170mm",), ("Black - 175mm",)])),
+                         {"crank_length": ["170 mm", "175 mm"]})
+        self.assertEqual(variant_specs("Wheels", product(["Options"], [("RHD / 9T",), ("LHD / 9T Driver",)])),
+                         {"driver": ["9T"]})
+
+    def test_nothing_is_guessed(self):
+        # A colour option, a bare number in an unnamed option, values out of range.
+        self.assertEqual(variant_specs("Tires", product(["Color"], [("Black 2.4\"",)])), {})
+        self.assertEqual(variant_specs("Tires", product(["Tread"], [("2.4",)])), {})
+        self.assertEqual(variant_specs("Handlebars", product(["Size"], [("29\"",), ("8.75\" x 29\"",)])), {},
+                         "a bar's width is not its rise; '8.75 x 29' isn't one value")
+        self.assertEqual(variant_specs("Hubs", product(["Hub"], [("36H",), ("9",)])), {"hub_holes": ["36H"]},
+                         "a bare 9 only under Driver")
+        self.assertEqual(variant_specs("Cranks", product(["Spindle"], [("19mm",)])), {})
+        self.assertEqual(variant_specs("Grips & Bar Ends", product(["Size"], [("2.4\"",)])), {})
+
+    def test_titles_with_inch_marks(self):
+        self.assertEqual(dans.kind_fields("Tires", 'Odyssey Path Pro 20" x 2.4" Tire'), {"tire_width": ['2.4"']})
+
+    def test_run_log_names_options_for_a_gap(self):
+        from sports.bmx import stores
+        prod = product(["Color", "Size"], [("Black", "Large"), ("Black", "Small")])
+        for index, variant in enumerate(prod["variants"]):
+            variant.update(id=index, price="20", compare_at_price="30")
+        line = stores.spec_gap({"kind": "Tires", "store": "Albe's BMX", "name": "Mission Fleet Tire",
+                                "technical_offers": [{"specs": {"kind": ["Tires"]}}]}, prod)
+        self.assertEqual(line, "Albe's BMX | Mission Fleet Tire | tire_width | options Color / Size: Black / Large; Black / Small")
+        self.assertIsNone(stores.spec_gap({"kind": "Tires", "technical_specs": {"tire_width": ['2.4"']}}, prod))
+        self.assertIsNone(stores.spec_gap({"kind": "Hubs", "name": "Primo N4FL V2 Front Hub"}, prod), "no driver up front")
+        self.assertIsNone(stores.spec_gap({"kind": "Seats"}, prod))
+
+
 class KindListingTests(unittest.TestCase):
     def test_titles(self):
         self.assertEqual(dans.kind_fields("Sprockets", "origin8 Alloy Chainring 110mm 5-bolt 52t"), {"teeth": ["52T"]})

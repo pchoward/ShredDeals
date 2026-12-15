@@ -35,6 +35,15 @@ class Refine(unittest.TestCase):
         for name, kind, expected in cases:
             self.assertEqual(kinds.refine("Brakes & Accessories", name, kind), expected, name)
 
+    def test_hub_spares(self):
+        for name, expected in (("Stealth Pro Hub axle", "Hub Parts"), ("Premium Planetary Hub Drive", "Hub Parts"),
+                               ("Premium Planetary Hub Pawl/Spring", "Hub Parts"),
+                               ("Merritt Final Drive MKII Freecoaster Hub", "Hubs"),
+                               ("PRIMO FREEMIX FREECOASTER HUB w/Guards", "Hubs"),
+                               ("Cult Astronomical Freecoaster Hub - LHD", "Hubs"),
+                               ("Stay Strong Reactiv 2 Disc Race Hubset (10mm Front)/ 28H", "Hubs")):
+            self.assertEqual(kinds.refine("Hubs", name, "Hubs"), expected, name)
+
     def test_other_kinds_unchanged(self):
         self.assertEqual(kinds.refine("Hubs", "Profile Elite Cassette Hub", "BMX Rear Hubs"), "Hubs")
         self.assertIsNone(kinds.refine(None, "Thing"))
