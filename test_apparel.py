@@ -47,6 +47,16 @@ class RulesTests(unittest.TestCase):
         for value, expected in (("Medium", "M"), ("M / Black", "M"), ("2XL", "XXL"), ("Waist 34", "34"), ("One Size", "One size")):
             self.assertEqual(apparel.size(value), expected, value)
 
+    def test_every_waist_size_has_a_place_before_one_size(self):
+        # Codex's catalog check, 2026-12-15: waist 26 and 44 sorted after "One size".
+        for waist in range(26, 45):
+            self.assertEqual(apparel.size(str(waist)), str(waist))
+            self.assertLess(apparel.SIZES.index(str(waist)), apparel.SIZES.index("One size"))
+        self.assertIsNone(apparel.size("25"))
+        self.assertIsNone(apparel.size("45"))
+        numbers = [label for label in apparel.SIZES if label.isdigit()]
+        self.assertEqual(numbers, sorted(numbers, key=int))
+
     def test_twenty_percent_floor_and_other_sports(self):
         self.assertIsNone(apparel.rule_reason("mtb", "Skyline Short", "", "45", "75"))
         self.assertIn("20%", apparel.rule_reason("mtb", "Skyline Short", "", "70", "75"))

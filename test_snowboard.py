@@ -116,6 +116,18 @@ class TacticsTests(unittest.TestCase):
         self.assertEqual(items[0]["name"], "Burton Custom Camber Snowboard 2026")
         self.assertEqual(items[0]["part"], "Snowboards")
 
+    def test_protection_keeps_only_protective_gear(self):
+        """2026-12-15: the protective-gear deals page listed Tactics' whole
+        deals section, and boots, boards and decks filled Protection."""
+        for name in ("Smith Squad Goggles", "Anon M4 Toric Replacement Lenses - clear lens",
+                     "ProTec Classic Snow Snowboard Helmet", "Crab Grab Punch Mitts", "187 Killer Pads Four Pack Adult Pad Set",
+                     "Burton Impact Shorts"):
+            self.assertTrue(tactics.is_protective(name), name)
+        for name in ("Burton SLX Snowboard Boots 2026 - black", "Arbor Jared Elston El Camino Snowboard 2026",
+                     "Karakoram Free Ranger Snowboard Bindings + Quiver Connectors 2022", "Creature Logo Stumps 8.80 Skateboard Deck",
+                     "Dickies Loose Straight Double Knee Jeans", "One MFG Eco Leather Glove Wax", "Airblaster Beast 3L Jacket"):
+            self.assertFalse(tactics.is_protective(name), name)
+
 
 class ShopifyTests(unittest.TestCase):
     def test_ski_shops_snowboard_gear_only(self):

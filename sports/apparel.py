@@ -125,8 +125,10 @@ def gender(title, product_type="", tags=None):
     return None
 
 
-SIZES = ("XXS", "XS", "S", "M", "L", "XL", "XXL", "XXXL", "28", "29", "30", "31", "32", "33", "34", "35", "36", "38",
-         "40", "42", "One size")
+# Waist sizes cover every number size() accepts (26-44), so none sorts after "One size".
+_WAIST_MIN, _WAIST_MAX = 26, 44
+SIZES = (("XXS", "XS", "S", "M", "L", "XL", "XXL", "XXXL")
+         + tuple(str(n) for n in range(_WAIST_MIN, _WAIST_MAX + 1)) + ("One size",))
 _LETTER = {"xxs": "XXS", "2xs": "XXS", "xs": "XS", "x-small": "XS", "extra small": "XS", "s": "S", "sm": "S",
            "small": "S", "m": "M", "md": "M", "med": "M", "medium": "M", "l": "L", "lg": "L", "large": "L",
            "xl": "XL", "x-large": "XL", "extra large": "XL", "xxl": "XXL", "2xl": "XXL", "xx-large": "XXL",
@@ -144,7 +146,7 @@ def size(value):
         if part in _LETTER:
             return _LETTER[part]
         match = re.fullmatch(r"(?:waist\s*)?(\d{2})(?:\s*(?:\"|in|w))?", part)
-        if match and 26 <= int(match[1]) <= 44:
+        if match and _WAIST_MIN <= int(match[1]) <= _WAIST_MAX:
             return match[1]
     return None
 

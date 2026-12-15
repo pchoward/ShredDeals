@@ -83,6 +83,32 @@ class HeadingTest(unittest.TestCase):
         self.assertEqual(data["Shop_Protection"][0]["part"], "Protection")    # stored data unchanged
         self.assertIs(headings.regroup(data, "nosuch"), data)
 
+    def test_a_frameset_filed_with_bikes_is_a_frame(self):
+        frameset = _item("Specialized Stumpjumper 15 Alloy Frameset (2025)", "Bikes")
+        self.assertEqual(headings.heading("mtb", frameset), "Frames")
+        self.assertEqual(headings.heading("mtb", _item("Specialized Stumpjumper 15 Alloy", "Bikes")), "Bikes")
+
+    def test_each_url_is_listed_once(self):
+        """Codex's catalog check, 2026-12-15: one product filed under two
+        store categories was shown under two headings."""
+        def row(name, part, url):
+            return dict(_item(name, part), url=url)
+        boot = "https://tactics.example/slx"
+        frame = "https://bw.example/stumpjumper-frameset"
+        data = {"Tactics_Boots": [row("Burton SLX Snowboard Boots", "Boots", boot)],
+                "Tactics_Protection": [row("Burton SLX Snowboard Boots", "Protection", boot),
+                                       row("Smith Squad Goggles", "Protection", "https://tactics.example/squad")],
+                "BW_Bikes": [row("Stumpjumper 15 Alloy Frameset", "Bikes", frame)],
+                "BW_Frames": [row("Stumpjumper 15 Alloy Frameset", "Frames", frame)]}
+        for order in (list(data), list(data)[::-1]):
+            shown = headings.one_listing_per_url(headings.regroup({key: data[key] for key in order}, "snowboard"))
+            parts = sorted(item["part"] for items in shown.values() for item in items if item["url"] != frame)
+            self.assertEqual(parts, ["Boots", "Goggles"], order)  # the boot loses its Protection copy
+            self.assertEqual(sum(item["url"] == frame for items in shown.values() for item in items), 1, order)
+        shown = headings.one_listing_per_url(headings.regroup(data, "mtb"))
+        self.assertEqual([item["part"] for items in shown.values() for item in items if item["url"] == frame], ["Frames"])
+        self.assertEqual(len(data["Tactics_Protection"]), 2)  # stored data unchanged
+
     def test_every_alias_points_at_a_heading(self):
         for sport_id, aliases in headings.ALIASES.items():
             for target in aliases.values():
