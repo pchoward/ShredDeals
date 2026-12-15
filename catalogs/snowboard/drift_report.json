@@ -1,32 +1,24 @@
 {
-  "checked_at": "2026-12-15T08:08:27+00:00",
+  "checked_at": "2026-12-15T11:36:05+00:00",
   "counts": {
     "action": 0,
-    "watch": 4
+    "watch": 3
   },
   "date": "2026-12-15",
   "findings": [
     {
-      "change": "rise",
-      "count": 811,
-      "kind": "volume",
-      "level": "watch",
-      "median": 91,
-      "store": "Tactics"
-    },
-    {
       "field": "age",
-      "items": 757,
+      "items": 778,
       "key": "Tactics_Protection",
       "kind": "fill",
       "level": "watch",
       "median": 0.6,
-      "share": 0.098,
+      "share": 0.122,
       "store": "Tactics"
     },
     {
       "field": "brand",
-      "items": 757,
+      "items": 778,
       "key": "Tactics_Protection",
       "kind": "fill",
       "level": "watch",
@@ -36,14 +28,14 @@
     },
     {
       "field": "protects",
-      "items": 757,
+      "items": 778,
       "key": "Tactics_Protection",
       "kind": "fill",
       "level": "watch",
       "median": 0.6,
-      "share": 0.098,
+      "share": 0.122,
       "store": "Tactics"
     }
   ],
-  "last_scrape": "2026-12-15T08:00:42+00:00"
+  "last_scrape": "2026-12-15T11:32:15+00:00"
 }
