@@ -1,5 +1,8 @@
 # Issue #111: ShredDeals navigation prototype
 
+> **Historical.** This records the November 2026 navigation prototype. The
+> system as deployed today is described in [architecture.md](architecture.md).
+
 ## Audit before implementation
 
 Base: latest main `4979926` (after Claude's search PR #110). Product specification
