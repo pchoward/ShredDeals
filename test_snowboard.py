@@ -128,6 +128,26 @@ class TacticsTests(unittest.TestCase):
                      "Dickies Loose Straight Double Knee Jeans", "One MFG Eco Leather Glove Wax", "Airblaster Beast 3L Jacket"):
             self.assertFalse(tactics.is_protective(name), name)
 
+    def test_left_out_listings_leave_the_catalog_at_once(self):
+        from unittest import mock
+        scraper = [s for s in tactics.scrapers() if s.part == "Protection"][0]
+        tiles = [{"name": "Smith Squad Goggles", "url": "https://t/squad", "part": "Protection"},
+                 {"name": "Burton SLX Snowboard Boots 2026", "url": "https://t/slx", "part": "Protection"}]
+
+        class Store:
+            read = 0
+            def get(self, url):
+                return {}
+            def save(self):
+                pass
+
+        with mock.patch.object(tactics.tactics, "collect_sale_pages", return_value=["<html>"]), \
+                mock.patch.object(scraper, "parse", return_value=tiles), \
+                mock.patch.object(tactics, "details", return_value=Store()):
+            items = scraper.scrape()
+        self.assertEqual([item["url"] for item in items], ["https://t/squad"])
+        self.assertEqual(scraper.catalog_scope_exclusions, {"https://t/slx": "catalog scope: not protective gear"})
+
 
 class ShopifyTests(unittest.TestCase):
     def test_ski_shops_snowboard_gear_only(self):
