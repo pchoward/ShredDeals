@@ -98,6 +98,12 @@ class ProductionNavigationTests(unittest.TestCase):
                 self.assertEqual(ld, [{"@context": "https://schema.org", "@type": "WebSite",
                                        "name": "ShredDeals", "url": "https://shreddeals.com/"}])
                 self.assertIsNotNone(soup.select_one('script[src="https://static.cloudflareinsights.com/beacon.min.js"]'))
+                # TEMPORARY: AvantLink ownership check; remove with the tag.
+                avantlink = ("https://classic.avantlink.com/affiliate_app_confirm.php"
+                             "?mode=js&authResponse=87d015cc96190d4f791b7c1644407ef4075b2957")
+                self.assertIsNotNone(soup.head.select_one(f'script[src="{avantlink}"]'))
+                policy = soup.select_one('meta[http-equiv="Content-Security-Policy"]')["content"]
+                self.assertIn("https://classic.avantlink.com", policy)
             else:
                 self.assertEqual(len(soup.select("main h1")), 1, path)
                 scripts = [node.get("src") for node in soup.select("script")]
