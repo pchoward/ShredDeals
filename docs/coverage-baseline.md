@@ -10,7 +10,7 @@ Every deploy (`deploy-pages.yml`) compares its build with `docs/coverage-baselin
 | ski | 5,442 | 31 | 221 | 2026-12-15T15:50:48+00:00 |
 | snowboard | 2,615 | 26 | 197 | 2026-12-15T12:03:27+00:00 |
 | mtb | 6,632 | 30 | 277 | 2026-12-15T16:03:10+00:00 |
-| bmx | 965 | 27 | 138 | 2026-12-15T16:39:45+00:00 |
+| bmx | 963 | 27 | 137 | 2026-12-15T17:26:19+00:00 |
 
 Promo offers live: 9 from 6 stores (promos.json, 2026-12-15). By sport: bmx 6, mtb 4, skate 3. By source: email 6, store page 3. Offers come and go daily, so promo counts are recorded but not checked; `docs/promo-health.md` monitors the promo pipeline itself.
 
@@ -176,28 +176,29 @@ Largest store gaps (0% filled on 10+ listings): Bike Mart Caliper pistons 0/114;
 
 ## bmx
 
-Headings: Wheels & Hubs 195, Protection 193, Helmets 73, Drivetrain 68, Frames & Forks 68, Seats & Posts 68, Backpacks 61, Tires & Tubes 57, Bars & Steering 54, Gloves 47, Apparel 27, Bikes 24, Brakes 12, Tools & Care 12, Goggles 6.
+Headings: Protection 193, Wheels & Hubs 193, Helmets 73, Drivetrain 68, Frames & Forks 68, Seats & Posts 68, Backpacks 61, Tires & Tubes 57, Bars & Steering 54, Gloves 47, Apparel 27, Bikes 24, Brakes 12, Tools & Care 12, Goggles 6.
 
 | Filter | Applies to | Filled | % |
 |---|---|---:|---:|
-| Type (`kind`) | all | 827/965 | 85.7% |
-| Wheel size (in) (`wheel_size`) | Bikes, Frames & Forks, Wheels, Tires, Wheels & Hubs, Tires & Tubes | 127/344 | 36.9% |
-| Hub Type (`hub_type`) | Bikes, Wheels, Wheel Parts, Wheels & Hubs | 52/219 | 23.7% |
+| Type (`kind`) | all | 825/963 | 85.7% |
+| Wheel size (in) (`wheel_size`) | Bikes, Frames & Forks, Wheels, Tires, Wheels & Hubs, Tires & Tubes | 127/342 | 37.1% |
+| Hub Type (`hub_type`) | Bikes, Wheels, Wheel Parts, Wheels & Hubs | 52/217 | 24.0% |
 | Toptube Length (`top_tube`) | Bikes, Frames & Forks | 28/92 | 30.4% |
-| Drive Side (`drive_side`) | Bikes, Wheels, Wheel Parts, Wheels & Hubs, Drivetrain | 54/287 | 18.8% |
+| Drive Side (`drive_side`) | Bikes, Wheels, Wheel Parts, Wheels & Hubs, Drivetrain | 54/285 | 18.9% |
 | Bar Rise (`bar_rise`) | Type Handlebars | 5/7 | 71.4% |
+| Crank Length (`crank_length`) | Type Cranks | 3/3 | 100.0% |
 | Sprocket Teeth (`teeth`) | Type Sprockets | 23/26 | 88.5% |
-| Tire Width (`tire_width`) | Type Tires | 26/33 | 78.8% |
-| Holes (`hub_holes`) | Type Front Wheels, Hubs, Rear Wheels, Wheels, Wheelsets | 28/89 | 31.5% |
-| Driver (`driver`) | Type Complete Bikes, Hubs, Rear Wheels, Wheels, Wheelsets | 13/97 | 13.4% |
+| Tire Width (`tire_width`) | Type Tires | 31/33 | 93.9% |
+| Holes (`hub_holes`) | Type Front Wheels, Hubs, Rear Wheels, Wheels, Wheelsets | 28/87 | 32.2% |
+| Driver (`driver`) | Type Complete Bikes, Hubs, Rear Wheels, Wheels, Wheelsets | 27/95 | 28.4% |
 | Seat Style (`seat_style`) | Type Seat Posts, Seats | 42/63 | 66.7% |
 | Stem Type (`stem_type`) | Type Stems | 4/6 | 66.7% |
 | Stem Reach (`stem_reach`) | Type Stems | 2/6 | 33.3% |
 | Fork Offset (`fork_offset`) | Type Forks | 8/24 | 33.3% |
-| Axle (`axle`) | Bikes, Frames & Forks, Wheels, Wheel Parts, Wheels & Hubs | 31/287 | 10.8% |
-| Discipline (`discipline`) | Bikes, Frames & Forks, Steering, Bars & Steering, Drivetrain, Wheels, Wheel Parts, Wheels & Hubs, Tires, Tires & Tubes, Seating, Seats & Posts, Braking, Brakes | 66/546 | 12.1% |
-| Material (`material`) | all | 50/965 | 5.2% |
-| Color (`color`) | all | 482/965 | 49.9% |
+| Axle (`axle`) | Bikes, Frames & Forks, Wheels, Wheel Parts, Wheels & Hubs | 31/285 | 10.9% |
+| Discipline (`discipline`) | Bikes, Frames & Forks, Steering, Bars & Steering, Drivetrain, Wheels, Wheel Parts, Wheels & Hubs, Tires, Tires & Tubes, Seating, Seats & Posts, Braking, Brakes | 66/544 | 12.1% |
+| Material (`material`) | all | 50/963 | 5.2% |
+| Color (`color`) | all | 480/963 | 49.8% |
 | Protects (`protects`) | Protection, Helmets, Goggles, Gloves | 319/319 | 100.0% |
 | Helmet type (`helmet_style`) | Protection, Helmets, Goggles, Gloves | 65/319 | 20.4% |
 | Certification (`certification`) | Protection, Helmets, Goggles, Gloves | 126/319 | 39.5% |
