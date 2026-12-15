@@ -10,7 +10,7 @@
           "cut_high": 17,
           "cut_low": 14,
           "deals": {
-            "deals": 303,
+            "deals": 311,
             "high": 30,
             "low": 12,
             "max_off": 61,
@@ -181,6 +181,32 @@
           "steps": [],
           "tracked": 13,
           "uniform": true
+        },
+        {
+          "cut": 15,
+          "cut_high": 15,
+          "cut_low": 15,
+          "deals": {
+            "deals": 13,
+            "high": 32,
+            "low": 32,
+            "max_off": 32,
+            "uniform": 32
+          },
+          "end": null,
+          "headlines": [
+            {
+              "from": "2026-12-15",
+              "text": "most deals 32% off"
+            }
+          ],
+          "kind": "sale",
+          "listings": 13,
+          "moment": "Christmas",
+          "start": "2026-12-15",
+          "steps": [],
+          "tracked": 13,
+          "uniform": true
         }
       ]
     },
@@ -206,16 +232,16 @@
           "uniform": true
         },
         {
-          "cut": 11,
-          "cut_high": 12,
-          "cut_low": 7,
-          "end": "2026-11-14",
+          "cut": 19,
+          "cut_high": 20,
+          "cut_low": 14,
+          "end": "2026-11-20",
           "kind": "sale",
-          "listings": 16,
+          "listings": 24,
           "moment": "",
           "start": null,
           "steps": [],
-          "tracked": 139,
+          "tracked": 163,
           "uniform": false
         },
         {
@@ -228,7 +254,7 @@
           "moment": "Black Friday / Cyber Week",
           "start": "2026-11-26",
           "steps": [],
-          "tracked": 350,
+          "tracked": 346,
           "uniform": false
         },
         {
@@ -236,7 +262,7 @@
           "cut_high": 20,
           "cut_low": 6,
           "deals": {
-            "deals": 123,
+            "deals": 130,
             "high": 29,
             "low": 20,
             "max_off": 60,
@@ -254,7 +280,7 @@
           "moment": "Black Friday / Cyber Week",
           "start": "2026-12-02",
           "steps": [],
-          "tracked": 264,
+          "tracked": 263,
           "uniform": false
         }
       ]
@@ -316,5 +342,5 @@
       "events": []
     }
   },
-  "updated": "2026-12-14"
+  "updated": "2026-12-15"
 }
