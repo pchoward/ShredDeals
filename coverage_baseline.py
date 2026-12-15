@@ -227,9 +227,13 @@ def compare(baseline, current):
 
 
 def _gaps(sport_result, limit=8):
-    """Stores with 0% on a filter that applies to at least 10 of their listings."""
+    """Stores with 0% on a filter that applies to at least 10 of their listings.
+    Filters under 5% overall (Condition, Riding type) are rare by nature and
+    left out."""
     gaps = []
     for key, facet in sport_result["facets"].items():
+        if (facet["pct"] or 0) < 5:
+            continue
         for store, (eligible, populated) in facet["stores"].items():
             if eligible >= 10 and populated == 0:
                 gaps.append((eligible, store, key, facet["label"]))

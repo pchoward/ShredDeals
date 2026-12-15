@@ -46,7 +46,7 @@ Headings: Apparel 642, Decks 614, Completes 298, Sneakers 155, Trucks 108, Wheel
 | Rotational protection (`Helmets:helmetrot`) | Helmets | 2/18 | 11.1% |
 | Bearing type (`Bearings:bearingtype`) | Bearings | 22/23 | 95.7% |
 
-Largest store gaps (0% filled on 10+ listings): Zumiez Wheelbase 0/245; Zumiez Deck length 0/245; Sourceboards Deck length 0/54; Zumiez Pack size 0/43; Tactics Deck length 0/42; Deathgear Deck length 0/40; Tactics Shoe size 0/29; SkateWarehouse Truck size 0/13.
+Largest store gaps (0% filled on 10+ listings): Zumiez Wheelbase 0/245; Zumiez Deck length 0/245; Sourceboards Deck length 0/54; Tactics Deck length 0/42; Deathgear Deck length 0/40; Tactics Shoe size 0/29; SkateWarehouse Truck size 0/13; NHS Wheel shape 0/13.
 
 ## ski
 
@@ -89,7 +89,7 @@ Headings: Apparel 2,039, Boots 1,345, Skis 998, Bindings 284, Helmets 275, Goggl
 | Apparel type (`apparel_type`) | Apparel | 2,039/2,039 | 100.0% |
 | Apparel size (`apparel_size`) | Apparel | 1,023/2,039 | 50.2% |
 
-Largest store gaps (0% filled on 10+ listings): Gear West Condition 0/480; Peter Glenn Type 0/358; Peter Glenn Condition 0/358; Peter Glenn Ability level 0/358; evo Condition 0/356; Ski Essentials Condition 0/193; Christy Sports Type 0/182; Christy Sports Condition 0/182.
+Largest store gaps (0% filled on 10+ listings): Peter Glenn Type 0/358; Peter Glenn Ability level 0/358; Christy Sports Type 0/182; Christy Sports Ability level 0/182; Peter Glenn Boot size (Mondo) 0/159; The House Type 0/142; The House Ability level 0/142; evo Turn radius 0/137.
 
 ## snowboard
 
@@ -125,7 +125,7 @@ Headings: Apparel 1,876, Boots 203, Bindings 153, Snowboards 135, Gloves 69, Pro
 | Apparel gender (`apparel_gender`) | Apparel | 1,343/1,876 | 71.6% |
 | Apparel size (`apparel_size`) | Apparel | 1,196/1,876 | 63.8% |
 
-Largest store gaps (0% filled on 10+ listings): Skipro Flex 0/199; Aspen Ski and Board Ride style 0/74; Aspen Ski and Board Flex 0/74; Peter Glenn Size 0/54; Peter Glenn Helmet type 0/54; Peter Glenn Certification 0/54; Peter Glenn Ride style 0/52; Peter Glenn Flex 0/52.
+Largest store gaps (0% filled on 10+ listings): Skipro Flex 0/199; Aspen Ski and Board Ride style 0/74; Aspen Ski and Board Flex 0/74; Peter Glenn Size 0/54; Peter Glenn Certification 0/54; Peter Glenn Ride style 0/52; Peter Glenn Flex 0/52; Tactics Rotational protection 0/42.
 
 ## mtb
 
@@ -172,7 +172,7 @@ Headings: Apparel 1,314, Tires 1,194, Drivetrain 907, Cockpit 752, Brakes 418, W
 | Gender (`apparel_gender`) | Apparel, Gloves, Helmets, Protection, Packs & Hydration, Packs | 1,282/1,994 | 64.3% |
 | Apparel size (`apparel_size`) | Apparel | 1,193/1,314 | 90.8% |
 
-Largest store gaps (0% filled on 10+ listings): Bike Mart Riding type 0/1204; Bike Mart Condition 0/1204; Colorado Cyclist Riding type 0/1075; Colorado Cyclist Condition 0/1075; Cambria Riding type 0/747; Universal Cycles Riding type 0/720; Universal Cycles Condition 0/720; The Lost Co. Riding type 0/547.
+Largest store gaps (0% filled on 10+ listings): Bike Mart Caliper pistons 0/112; Universal Cycles Seatpost diameter (mm) 0/86; Cambria Rotational protection 0/75; Cambria Helmet type 0/75; Universal Cycles Suspension travel (mm) 0/65; evo Rotor diameter (mm) 0/60; Universal Cycles Shock size (eye × stroke, mm) 0/58; Cambria Rotor mount 0/51.
 
 ## bmx
 
@@ -211,4 +211,4 @@ Headings: Wheels & Hubs 196, Protection 194, Helmets 76, Drivetrain 67, Frames &
 | Gender (`apparel_gender`) | Apparel, Protection, Helmets, Gloves | 92/344 | 26.7% |
 | Apparel size (`apparel_size`) | Apparel | 20/27 | 74.1% |
 
-Largest store gaps (0% filled on 10+ listings): Albe's BMX Holes 0/44; Zumiez Size (liters) 0/42; Zumiez Material 0/42; Zumiez Type 0/42; Zumiez Color 0/42; Source BMX US Rotational protection 0/39; Source BMX US Helmet type 0/39; Source BMX US Certification 0/39.
+Largest store gaps (0% filled on 10+ listings): Albe's BMX Holes 0/44; Zumiez Material 0/42; Zumiez Type 0/42; Zumiez Color 0/42; Source BMX US Rotational protection 0/39; Source BMX US Helmet type 0/39; Source BMX US Certification 0/39; Haro Discipline 0/26.
