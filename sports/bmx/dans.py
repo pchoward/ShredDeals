@@ -195,8 +195,9 @@ SEAT_STYLES = (("Pivotal", re.compile(r"\bpivotal\b", re.I)), ("Tripod", re.comp
 STEM_TYPES = (("Front load", re.compile(r"\bfront[\s-]*load\b", re.I)), ("Top load", re.compile(r"\btop[\s-]*load\b", re.I)))
 _TEETH_TITLE = re.compile(r"(?<![\d.])(\d{2})\s?t(?:ooth|eeth)?\b", re.I)
 _TEETH_OPTION = re.compile(r"^\s*(\d{2})\s?(?:t(?:ooth|eeth)?\b|\s+\d/\d|$)", re.I)    # 25T, 37, 37 3/8
-# 20x2.35, 20 X 2.4, 20" x 2.35" (the inch mark after the wheel size).
-_TIRE_SIZE = re.compile(r"(?<![\d.])(12|14|16|18|20|22|24|26)\s?(?:\"|”|″|in(?:ch)?)?\s?[x×]\s?(\d\.\d{1,2})\b",
+# 20x2.35, 20 X 2.4, 20" x 2.35" (the inch mark after the wheel size),
+# 16" x 2.125", 29" x 2.35" (Albe's options, 2026-12-15 scrape log).
+_TIRE_SIZE = re.compile(r"(?<![\d.])(12|14|16|18|20|22|24|26|27\.5|29)\s?(?:\"|”|″|in(?:ch)?)?\s?[x×]\s?(\d\.\d{1,3})\b",
                         re.I)
 _HOLES = re.compile(r"(?<![\d.])(20|28|32|36|48)\s?h(?:oles?)?\b", re.I)
 _DRIVER = (re.compile(r"(?<![\d.])(\d{1,2})\s?t\s*(?:driver|cog)\b", re.I),
@@ -211,10 +212,13 @@ _MM_OPTION = re.compile(r"^\s*(\d{2,3}(?:\.\d)?)\s?mm\s*$", re.I)
 # from any option that isn't only a colour; a bare number only from an
 # option whose name says what it is (Size, Width, Length, Rise, Driver).
 # A combined option ("Color / Size": "Black / 2.4") is read piece by piece.
-_PIECES = re.compile(r"\s+/\s+|\s*\|\s*|\s*,\s*|\s+-\s+")
+# "Black/RHD/9T" splits; "3/8" doesn't.
+_PIECES = re.compile(r"\s*(?<!\d)/\s*|\s*/(?!\d)\s*|\s*\|\s*|\s*,\s*|\s+-\s+")
 _INCH = r"(?:\"|”|″|''|\s?in(?:ch(?:es)?)?\b)"
-_WIDTH_PIECE = re.compile(r"^(\d\.\d{1,2})\s*(" + _INCH + r")?(?:\s*(?:wide|width|tire))?$", re.I)
+_WIDTH_PIECE = re.compile(r"^(\d\.\d{1,3})\s*(" + _INCH + r")?(?:\s*(?:wide|width|tire))?$", re.I)
 _CRANK_PIECE = re.compile(r"^(1[4-8]\d(?:\.\d)?)\s?(mm)?$", re.I)
+# A length beside other words: "LHD 170mm" (Source, 2026-12-15).
+_CRANK_IN_PIECE = re.compile(r"(?<![\d.])(1[4-8]\d(?:\.\d)?)\s?(mm)\b", re.I)
 _RISE_PIECE = re.compile(r"^(\d{1,2}(?:\.\d{1,3})?)\s*(" + _INCH + r")?(?:\s*rise)?$", re.I)
 _DRIVER_PIECE = re.compile(r"^(\d{1,2})\s?(t)(?:ooth|eeth)?(?:\s*(?:driver|cog))?$|^(\d{1,2})$", re.I)
 _SIZE_WORDS = ("size", "width", "length", "rise", "height", "driver", "options", "option", "title", "style")
@@ -240,11 +244,15 @@ def _gap_fields(kind, name, value):
     found = {}
     for piece in _pieces(value):
         if kind == "Tires":
+            match = _TIRE_SIZE.search(piece)
+            if match:
+                found.setdefault("tire_width", set()).add(_width(match.group(2)))
+                continue
             match = _WIDTH_PIECE.match(piece)
             if match and (match.group(2) or named) and 1.5 <= float(match.group(1)) <= 3.0:
                 found.setdefault("tire_width", set()).add(_width(match.group(1)))
         elif kind == "Cranks":
-            match = _CRANK_PIECE.match(piece)
+            match = _CRANK_PIECE.match(piece) or _CRANK_IN_PIECE.search(piece)
             if match and (match.group(2) or named) and 140 <= float(match.group(1)) <= 185:
                 length = match.group(1)
                 found.setdefault("crank_length", set()).add(
@@ -271,7 +279,7 @@ def _one(labels):
 
 
 def _width(value):
-    return f"{float(value):.2f}".rstrip("0").rstrip(".") + '"'
+    return f"{float(value):.3f}".rstrip("0").rstrip(".") + '"'
 
 
 def kind_fields(kind, title, text=""):

@@ -91,8 +91,15 @@ TYPES.update({"parts": shopify.BY_TITLE, "": shopify.BY_TITLE, "none": shopify.B
 _WHOLE_BIKE = re.compile(r"\bcomplete bike\b|\bbike(?:\s+(?:19|20)\d\d)?(?:\s+[a-z]+(?:/[a-z]+)+)?\s*$", re.I)
 
 
+# Skateboard parts a BMX shop sells (Meseroll's Spitfire "Skateboard
+# Wheels", type "Skate", 2026-12-15) are not BMX wheels.
+_SKATEBOARD = re.compile(r"\bskate\s?boards?\b", re.I)
+
+
 def title_part(title):
     """A category from the title, for vague or unknown store types."""
+    if _SKATEBOARD.search(str(title or "")):
+        return None
     category = specs.category_for_title(title, sports.BMX.aliases_file())
     if category == "Bikes" and not _WHOLE_BIKE.search(str(title or "").strip()):
         return None
@@ -157,7 +164,10 @@ GAP_FIELDS = {"Tires": "tire_width", "Cranks": "crank_length", "Handlebars": "ba
 def spec_gap(item, product):
     """'Store | title | Size=2.4 / Black; ...' when the listing's kind has
     no value for its main filter, else None."""
-    field = GAP_FIELDS.get(item.get("kind"))
+    from sports.bmx import kinds as bmx_kinds
+    # Spares shown under their own type (Hub Parts, Crank Parts) need none.
+    kind = bmx_kinds.refine(item.get("kind"), item.get("name"), item.get("product_type") or "")
+    field = GAP_FIELDS.get(kind)
     if not field:
         return None
     if field == "driver" and re.search(r"\bfront\b", str(item.get("name") or ""), re.I):

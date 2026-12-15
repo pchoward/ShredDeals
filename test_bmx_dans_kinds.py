@@ -73,8 +73,33 @@ class SpecGapTests(unittest.TestCase):
         self.assertEqual(variant_specs("Cranks", product(["Spindle"], [("19mm",)])), {})
         self.assertEqual(variant_specs("Grips & Bar Ends", product(["Size"], [("2.4\"",)])), {})
 
+    def test_wordings_from_the_scrape_log(self):
+        # "BMX spec gap:" lines from the 2026-12-15 BMX scrape.
+        self.assertEqual(variant_specs("Hubs", product(["options"], [("Black/9t/RHD",)])), {"driver": ["9T"]})
+        self.assertEqual(variant_specs("Wheels", product(["Options"], [("Black/LHD/9T",)])), {"driver": ["9T"]})
+        self.assertEqual(variant_specs("Cranks", product(["options"], [("Chrome/170mm",), ("Black/165mm",)])),
+                         {"crank_length": ["165 mm", "170 mm"]})
+        self.assertEqual(variant_specs("Cranks", product(["Colour", "Size"], [("Rust Proof Black", "LHD 175mm"),
+                                                                              ("Rust Proof Black", "LHD 170mm")])),
+                         {"crank_length": ["170 mm", "175 mm"]})
+        self.assertEqual(variant_specs("Tires", product(["Options"], [('Black - 29" x 2.35"',), ('Teal - 16" x 2.125"',)])),
+                         {"tire_width": ['2.125"', '2.35"']})
+        self.assertEqual(variant_specs("Tires", product(["Size"], [("29x2.35",)])), {"tire_width": ['2.35"']})
+        # Still nothing where the store doesn't say.
+        self.assertEqual(variant_specs("Wheels", product(["Option"], [('Silver - 3/8"',)])), {})
+        self.assertEqual(variant_specs("Hubs", product(["Hub"], [("Rear Pro 28h",)])), {"hub_holes": ["28H"]})
+
     def test_titles_with_inch_marks(self):
         self.assertEqual(dans.kind_fields("Tires", 'Odyssey Path Pro 20" x 2.4" Tire'), {"tire_width": ['2.4"']})
+
+    def test_skateboard_parts_are_not_bmx(self):
+        from sports.bmx import stores
+        self.assertIsNone(stores.title_part("Spitfire Forumla Four 99 Duro Skateboard Wheels"))
+        self.assertEqual(stores.title_part("Odyssey Hazard Lite 24\" Front BMX Wheel"), "Wheels")
+
+    def test_run_log_skips_spares(self):
+        from sports.bmx import stores
+        self.assertIsNone(stores.spec_gap({"kind": "Hubs", "name": "Premium Planetary Hub Axle"}, {"options": []}))
 
     def test_run_log_names_options_for_a_gap(self):
         from sports.bmx import stores
