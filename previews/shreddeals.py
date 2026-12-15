@@ -11,6 +11,15 @@ import shutil
 
 from sports.site import CLOUDFLARE_BEACON, TAGLINE, metadata, sport_link
 
+# TEMPORARY: AvantLink website ownership check (application 1699709).
+# Remove this tag and its script-src host once the owner confirms AvantLink
+# has authenticated the site.
+AVANTLINK_VERIFICATION_HOST = 'https://classic.avantlink.com'
+AVANTLINK_VERIFICATION = (
+    '<script type="text/javascript" src="https://classic.avantlink.com/affiliate_app_confirm.php'
+    '?mode=js&amp;authResponse=87d015cc96190d4f791b7c1644407ef4075b2957"></script>'
+)
+
 SOURCE = Path(__file__).resolve().parents[1]
 HERE = Path(__file__).resolve().parent
 
@@ -69,9 +78,11 @@ def render_shell(config, asset_prefix='', *, publisher_pages=True):
     if production:
         template = template.replace(
             "script-src 'self'; connect-src 'self';",
-            "script-src 'self' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com;",
+            "script-src 'self' https://static.cloudflareinsights.com "
+            f"{AVANTLINK_VERIFICATION_HOST}; connect-src 'self' https://cloudflareinsights.com;",
             1,
         )
+        template = template.replace('</head>', AVANTLINK_VERIFICATION + '</head>', 1)
         template = template.replace('<span class="preview-badge">Development prototype</span>', '')
         if publisher_pages:
             template = template.replace(
