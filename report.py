@@ -235,7 +235,7 @@ def build_report_html(data, changes, price_history=None, failed_keys=None, gener
     if pool_packs:
         from sports import packs
         data = packs.pool(data, sport_id)
-    data = headings.regroup(data, sport_id)
+    data = headings.one_listing_per_url(headings.regroup(data, sport_id))
     price_history = headings.regroup_history(price_history, sport_id)
     with (sport.active() if sport is not None else contextlib.nullcontext()):
         return render_page(

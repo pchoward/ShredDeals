@@ -86,6 +86,18 @@ class PackTests(unittest.TestCase):
         self.assertEqual(len(catalogs["ski"]["evo_Packs"]), 4)  # stored data untouched
         self.assertEqual(packs.pool(pooled, "mtb", load=load), pooled)
 
+    def test_pool_skips_a_url_this_sport_already_lists(self):
+        """Codex's catalog check, 2026-12-15: Tactics files a vest backpack
+        under Snowboard's Protection and Skate's Packs; Snowboard showed it twice."""
+        url = "https://tactics/poacher"
+        vest = {"name": "DAKINE Poacher RAS Vest / Backpack", "url": url, "store": "Tactics",
+                "price_new": "143.95", "price_old": "287.90"}
+        catalogs = {"snowboard": {"Tactics_Protection": [dict(vest, part="Protection")]},
+                    "skate": {"Tactics_Packs": [dict(vest, part="Packs")]}}
+        pooled = packs.pool(catalogs["snowboard"], "snowboard", load=lambda sport: catalogs.get(sport.id, {}))
+        self.assertEqual([(key, item["part"]) for key, items in pooled.items() for item in items if item["url"] == url],
+                         [("Tactics_Protection", "Protection")])
+
     def test_pack_homes(self):
         cases = {("Ortovox Switchback 27L Backpack", "Ski Snowboard Backpacks"): "ski",
                  ("Dakine Poacher RAS Vest / Backpack - black", ""): "ski",

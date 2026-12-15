@@ -357,7 +357,11 @@ def pool(data, sport_id, load=None):
     merged = {}
     for key, items in (data or {}).items():
         merged[key] = [item for item in items if shown_on(item, sport_id)] if isinstance(items, list) else items
-    seen = {item.get("url") for _, item in _items(merged)}
+    # Every listing this page already has, whatever its category: a pack
+    # this sport's store files under Protection isn't added again from
+    # another sport's copy of the same store.
+    seen = {item.get("url") for items in merged.values() if isinstance(items, list)
+            for item in items if isinstance(item, dict)}
     for other in sports.SPORTS.values():
         if other.id == sport_id:
             continue

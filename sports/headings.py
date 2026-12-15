@@ -167,9 +167,16 @@ def _bmx_place(item):
     return part, refined if refined != stored else None
 
 
+# A frameset a store filed with its complete bikes ("Stumpjumper 15 Alloy
+# Frameset", Bicycle Warehouse 2026-12-15) is a frame.
+_FRAMESET = re.compile(r"\bframe\s*sets?\b|\bframe\s+only\b", re.I)
+
+
 def heading(sport_id, item):
     """The heading a deal (or price-history row) is shown under."""
     part = (item or {}).get("part") or ""
+    if sport_id == "mtb" and part == "Bikes" and _FRAMESET.search(item.get("name") or ""):
+        part = "Frames"
     if sport_id == "mtb" and part in _MTB_TYPED:
         part = _mtb_place(item)[0]
     elif sport_id == "bmx" and part not in _GEAR_PARTS:
@@ -290,6 +297,37 @@ def regroup(data, sport_id):
     if sport_id not in HEADINGS:
         return data
     return {key: [_regrouped(item, sport_id) if isinstance(item, dict) else item for item in items or []]
+            for key, items in (data or {}).items()}
+
+
+# Catch-all store categories: a listing a store also files under a specific
+# category is shown there (Tactics' Limited Time Deals protective-gear page
+# lists boots and boards too, 2026-12-15).
+_CATCH_ALL = ("Protection",)
+
+
+def one_listing_per_url(data):
+    """A copy of a regrouped run's {key: [items]} with each URL listed once.
+
+    A store can file one product under two of its categories (a bike shop's
+    pump under Forks & Shocks and Tools & Care, a frameset under Bikes and
+    Frames). The page shows it once, under one heading, so the deal cards,
+    the sidebar's spec catalog and search agree on where it is. A listing
+    from a catch-all category gives way to one from a specific category;
+    otherwise the first one stays. Stored data keeps every category."""
+    chosen = {}
+    for key, items in (data or {}).items():
+        for index, item in enumerate(items or []):
+            url = item.get("url") if isinstance(item, dict) else None
+            if not url:
+                continue
+            rank = (item.get("store_part") or item.get("part")) in _CATCH_ALL
+            if url not in chosen or rank < chosen[url][0]:
+                chosen[url] = (rank, key, index)
+    return {key: [item for index, item in enumerate(items or [])
+                  if not (isinstance(item, dict) and item.get("url"))
+                  or chosen[item["url"]][1:] == (key, index)]
+            if isinstance(items, list) else items
             for key, items in (data or {}).items()}
 
 
