@@ -24,6 +24,7 @@ ShredDeals (shreddeals.com) lists marked-down gear from many shops, on sport tab
 - **PR bodies** end with `🤖 Generated with [Claude Code](https://claude.com/claude-code)`.
 
 ## Where things are
+- **Architecture:** `docs/architecture.md` (the deployed system: scrapes, build at deploy, split data, promo engine, Worker, CI). Update it when one of those changes.
 - **Menus:** `docs/menu-wireframe.md` (rules, plus a link to the live wireframe page). Change the wireframe first, then `sports/headings.py`.
 - **Workflows:**
   - Scrapes: `scrape.yml` (Skate, 07:17 UTC plus backups) and `scrape-sports.yml` (BMX/Ski/MTB, 21:37 UTC plus backups).
