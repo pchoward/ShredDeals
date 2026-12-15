@@ -99,9 +99,10 @@ class ProductionNavigationTests(unittest.TestCase):
                                        "name": "ShredDeals", "url": "https://shreddeals.com/"}])
                 self.assertIsNotNone(soup.select_one('script[src="https://static.cloudflareinsights.com/beacon.min.js"]'))
                 # TEMPORARY: AvantLink ownership check; remove with the tag.
-                avantlink = ("https://classic.avantlink.com/affiliate_app_confirm.php"
-                             "?mode=js&authResponse=87d015cc96190d4f791b7c1644407ef4075b2957")
-                self.assertIsNotNone(soup.head.select_one(f'script[src="{avantlink}"]'))
+                # AvantLink matches its tag exactly as supplied (http, literal &).
+                self.assertIn('<script type="text/javascript" src="http://classic.avantlink.com/'
+                              'affiliate_app_confirm.php?mode=js&authResponse='
+                              '87d015cc96190d4f791b7c1644407ef4075b2957"></script></head>', raw)
                 policy = soup.select_one('meta[http-equiv="Content-Security-Policy"]')["content"]
                 self.assertIn("https://classic.avantlink.com", policy)
             else:
