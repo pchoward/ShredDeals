@@ -1,0 +1,4195 @@
+{
+  "id": "49602943982",
+  "build": {
+    "schema": 2,
+    "sha": "ed7ba4452cbd401c31abb15d8c82bad16264fffe",
+    "mode": "observation",
+    "shell": {
+      "raw_bytes": 13104,
+      "gzip_bytes": 4088
+    },
+    "sports": {
+      "skate": {
+        "products": 2139,
+        "display_limit": null,
+        "catalog_digest": "703cb93f26d91ef48356f719fca8ec2c25727248b44665fe0c442eeedf66dbb9",
+        "search_index": {
+          "raw_bytes": 495786,
+          "gzip_bytes": 68316
+        },
+        "html": {
+          "raw_bytes": 290198,
+          "gzip_bytes": 33778
+        },
+        "page_data": {
+          "raw_bytes": 2088726,
+          "gzip_bytes": 262804
+        },
+        "deferred_data": {
+          "raw_bytes": 534204,
+          "gzip_bytes": 76520
+        },
+        "initial_weight": {
+          "raw_bytes": 2392028,
+          "gzip_bytes": 300670
+        },
+        "weight_per_product": {
+          "raw_bytes": 1118.29,
+          "gzip_bytes": 140.57
+        }
+      },
+      "ski": {
+        "products": 5404,
+        "display_limit": null,
+        "catalog_digest": "f1c78e8212def361c376380632249de00e040688a5d87118076d1a6fe27183a2",
+        "search_index": {
+          "raw_bytes": 1708887,
+          "gzip_bytes": 225942
+        },
+        "html": {
+          "raw_bytes": 532961,
+          "gzip_bytes": 53887
+        },
+        "page_data": {
+          "raw_bytes": 6927480,
+          "gzip_bytes": 803118
+        },
+        "deferred_data": {
+          "raw_bytes": 1228357,
+          "gzip_bytes": 155488
+        },
+        "initial_weight": {
+          "raw_bytes": 7473545,
+          "gzip_bytes": 861093
+        },
+        "weight_per_product": {
+          "raw_bytes": 1382.97,
+          "gzip_bytes": 159.34
+        }
+      },
+      "snowboard": {
+        "products": 2615,
+        "display_limit": null,
+        "catalog_digest": "24d732285f26b4a2c9985476d02cc3fd2a91582b40f3cb8dd774c2d959896fd6",
+        "search_index": {
+          "raw_bytes": 804812,
+          "gzip_bytes": 100489
+        },
+        "html": {
+          "raw_bytes": 316337,
+          "gzip_bytes": 34428
+        },
+        "page_data": {
+          "raw_bytes": 3046911,
+          "gzip_bytes": 345281
+        },
+        "deferred_data": {
+          "raw_bytes": 579060,
+          "gzip_bytes": 75379
+        },
+        "initial_weight": {
+          "raw_bytes": 3376352,
+          "gzip_bytes": 383797
+        },
+        "weight_per_product": {
+          "raw_bytes": 1291.15,
+          "gzip_bytes": 146.77
+        }
+      },
+      "mtb": {
+        "products": 6568,
+        "display_limit": null,
+        "catalog_digest": "c72a014f944f167792c4c36030505b07f5e245b1142a25fea2224793cd614974",
+        "search_index": {
+          "raw_bytes": 1923697,
+          "gzip_bytes": 244402
+        },
+        "html": {
+          "raw_bytes": 557413,
+          "gzip_bytes": 55370
+        },
+        "page_data": {
+          "raw_bytes": 8077214,
+          "gzip_bytes": 903250
+        },
+        "deferred_data": {
+          "raw_bytes": 1633568,
+          "gzip_bytes": 201287
+        },
+        "initial_weight": {
+          "raw_bytes": 8647731,
+          "gzip_bytes": 962708
+        },
+        "weight_per_product": {
+          "raw_bytes": 1316.65,
+          "gzip_bytes": 146.58
+        }
+      },
+      "bmx": {
+        "products": 965,
+        "display_limit": null,
+        "catalog_digest": "d6c23322bb5982ba812d24cf71ba9b0aedc50bd242c246c1d9c224d58e382798",
+        "search_index": {
+          "raw_bytes": 312586,
+          "gzip_bytes": 46841
+        },
+        "html": {
+          "raw_bytes": 326826,
+          "gzip_bytes": 35704
+        },
+        "page_data": {
+          "raw_bytes": 1288118,
+          "gzip_bytes": 161985
+        },
+        "deferred_data": {
+          "raw_bytes": 196573,
+          "gzip_bytes": 28931
+        },
+        "initial_weight": {
+          "raw_bytes": 1628048,
+          "gzip_bytes": 201777
+        },
+        "weight_per_product": {
+          "raw_bytes": 1687.1,
+          "gzip_bytes": 209.1
+        }
+      },
+      "top": {
+        "products": 283,
+        "display_limit": 60,
+        "catalog_digest": "78395955730e1f3ae911fdbd277cccb88851813e57b7bf0e0d471c4ca73777f7",
+        "search_index": {
+          "raw_bytes": 126701,
+          "gzip_bytes": 24038
+        },
+        "html": {
+          "raw_bytes": 0,
+          "gzip_bytes": 20
+        },
+        "page_data": {
+          "raw_bytes": 0,
+          "gzip_bytes": 0
+        },
+        "deferred_data": {
+          "raw_bytes": 0,
+          "gzip_bytes": 0
+        },
+        "initial_weight": {
+          "raw_bytes": 139805,
+          "gzip_bytes": 28146
+        },
+        "weight_per_product": {
+          "raw_bytes": 494.01,
+          "gzip_bytes": 99.46
+        }
+      }
+    },
+    "delivery": "split"
+  },
+  "browser": {
+    "environment": {
+      "schema": 2,
+      "chromium": "141.0.7390.37",
+      "playwright": "1.56.1",
+      "platform": "linux",
+      "arch": "x64",
+      "cpu": "AMD EPYC 9V45 96-Core Processor",
+      "runner": "ubuntu24"
+    },
+    "cases": [
+      {
+        "sport": "skate",
+        "width": 1440,
+        "filter_target": "CCS",
+        "completed_trials": 5,
+        "attempted_trials": 5,
+        "samples": [
+          {
+            "status": "complete",
+            "table_viewport": 1440,
+            "ready_ms": 508.26149399999986,
+            "dom_nodes": 13578,
+            "js_heap_bytes": 22510224,
+            "filter_target": "CCS",
+            "filter_ms": 124.7385119999999,
+            "sort_ms": 61.25799200000006,
+            "search_ms": 866.526413,
+            "table_first_ms": 105.6819300000002,
+            "table_reopen_ms": 122.61437300000034,
+            "switch_ms": 833.291753,
+            "layout_preferences_verified": true
+          },
+          {
+            "status": "complete",
+            "table_viewport": 1440,
+            "ready_ms": 487.110087,
+            "dom_nodes": 13573,
+            "js_heap_bytes": 22466336,
+            "filter_target": "CCS",
+            "filter_ms": 109.5623770000002,
+            "sort_ms": 68.5588859999998,
+            "search_ms": 850.4316509999999,
+            "table_first_ms": 128.89236299999993,
+            "table_reopen_ms": 137.26244600000064,
+            "switch_ms": 749.7736040000009,
+            "layout_preferences_verified": true
+          },
+          {
+            "status": "complete",
+            "table_viewport": 1440,
+            "ready_ms": 446.89890699999887,
+            "dom_nodes": 13577,
+            "js_heap_bytes": 22424864,
+            "filter_target": "CCS",
+            "filter_ms": 111.15356199999951,
+            "sort_ms": 61.61169599999994,
+            "search_ms": 833.2392440000003,
+            "table_first_ms": 109.70735200000126,
+            "table_reopen_ms": 122.24219699999958,
+            "switch_ms": 749.8350980000014,
+            "layout_preferences_verified": true
+          },
+          {
+            "status": "complete",
+            "table_viewport": 1440,
+            "ready_ms": 437.78614500000003,
+            "dom_nodes": 13573,
+            "js_heap_bytes": 22407592,
+            "filter_target": "CCS",
+            "filter_ms": 128.48002199999974,
+            "sort_ms": 62.26135200000135,
+            "search_ms": 849.937668999999,
+            "table_first_ms": 104.15494300000137,
+            "table_reopen_ms": 137.66471099999944,
+            "switch_ms": 833.1063909999993,
+            "layout_preferences_verified": true
+          },
+          {
+            "status": "complete",
+            "table_viewport": 1440,
+            "ready_ms": 491.67802500000107,
+            "dom_nodes": 13577,
+            "js_heap_bytes": 22395860,
+            "filter_target": "CCS",
+            "filter_ms": 143.52825099999973,
+            "sort_ms": 73.9834039999987,
+            "search_ms": 982.4726770000016,
+            "table_first_ms": 140.18782999999894,
+            "table_reopen_ms": 128.87514499999816,
+            "switch_ms": 849.590529000001,
+            "layout_preferences_verified": true
+          }
+        ],
+        "metrics": {
+          "ready_ms": 487.110087,
+          "dom_nodes": 13577,
+          "js_heap_bytes": 22424864,
+          "filter_ms": 124.7385119999999,
+          "sort_ms": 62.26135200000135,
+          "search_ms": 850.4316509999999,
+          "table_first_ms": 109.70735200000126,
+          "table_reopen_ms": 128.87514499999816,
+          "switch_ms": 833.1063909999993
+        },
+        "dispersion": {
+          "ready_ms": {
+            "samples": 5,
+            "mad": 21.151406999999836
+          },
+          "dom_nodes": {
+            "samples": 5,
+            "mad": 1
+          },
+          "js_heap_bytes": {
+            "samples": 5,
+            "mad": 29004
+          },
+          "filter_ms": {
+            "samples": 5,
+            "mad": 13.58495000000039
+          },
+          "sort_ms": {
+            "samples": 5,
+            "mad": 1.0033600000012939
+          },
+          "search_ms": {
+            "samples": 5,
+            "mad": 16.094762000000173
+          },
+          "table_first_ms": {
+            "samples": 5,
+            "mad": 5.552408999999898
+          },
+          "table_reopen_ms": {
+            "samples": 5,
+            "mad": 6.632947999998578
+          },
+          "switch_ms": {
+            "samples": 5,
+            "mad": 16.48413800000162
+          }
+        }
+      },
+      {
+        "sport": "ski",
+        "width": 1440,
+        "filter_target": "Aspen Ski and Board",
+        "completed_trials": 5,
+        "attempted_trials": 5,
+        "samples": [
+          {
+            "status": "complete",
+            "table_viewport": 1440,
+            "ready_ms": 833.6709240000018,
+            "dom_nodes": 21724,
+            "js_heap_bytes": 45615348,
+            "filter_target": "Aspen Ski and Board",
+            "filter_ms": 176.81581899999946,
+            "sort_ms": 101.30488999999943,
+            "search_ms": 999.518634,
+            "table_first_ms": 132.58595699999933,
+            "table_reopen_ms": 138.72568899999897,
+            "switch_ms": 466.52094299999953,
+            "layout_preferences_verified": true,
+            "multi_filter": {
+              "scenario": "ski_skis_multi",
+              "counts": {
+                "length_170_ms": 194,
+                "waist_85_94_ms": 48,
+                "waist_95_104_ms": 108,
+                "clear_all_ms": 5404
+              },
+              "totalRows": 5442,
+              "startMatched": 1007
+            },
+            "multi_length_170_ms": 115,
+            "multi_waist_85_94_ms": 96.5,
+            "multi_waist_95_104_ms": 102.6,
+            "multi_clear_all_ms": 156.3,
+            "multi_total_ms": 470.40000000000003
+          },
+          {
+            "status": "complete",
+            "table_viewport": 1440,
+            "ready_ms": 818.7859930000013,
+            "dom_nodes": 21726,
+            "js_heap_bytes": 45579148,
+            "filter_target": "Aspen Ski and Board",
+            "filter_ms": 176.1453040000015,
+            "sort_ms": 104.48218100000304,
+            "search_ms": 1016.7348950000014,
+            "table_first_ms": 154.00888599999962,
+            "table_reopen_ms": 136.79295699999784,
+            "switch_ms": 466.3646460000018,
+            "layout_preferences_verified": true,
+            "multi_filter": {
+              "scenario": "ski_skis_multi",
+              "counts": {
+                "length_170_ms": 194,
+                "waist_85_94_ms": 48,
+                "waist_95_104_ms": 108,
+                "clear_all_ms": 5404
+              },
+              "totalRows": 5442,
+              "startMatched": 1007
+            },
+            "multi_length_170_ms": 132.2,
+            "multi_waist_85_94_ms": 114.8,
+            "multi_waist_95_104_ms": 101.9,
+            "multi_clear_all_ms": 188.8,
+            "multi_total_ms": 537.7
+          },
+          {
+            "status": "complete",
+            "table_viewport": 1440,
+            "ready_ms": 814.1702979999973,
+            "dom_nodes": 21723,
+            "js_heap_bytes": 45611556,
+            "filter_target": "Aspen Ski and Board",
+            "filter_ms": 176.68814199999906,
+            "sort_ms": 110.1376059999966,
+            "search_ms": 983.3823140000022,
+            "table_first_ms": 150.58988300000055,
+            "table_reopen_ms": 133.20406899999944,
+            "switch_ms": 450.2682399999976,
+            "layout_preferences_verified": true,
+            "multi_filter": {
+              "scenario": "ski_skis_multi",
+              "counts": {
+                "length_170_ms": 194,
+                "waist_85_94_ms": 48,
+                "waist_95_104_ms": 108,
+                "clear_all_ms": 5404
+              },
+              "totalRows": 5442,
+              "startMatched": 1007
+            },
+            "multi_length_170_ms": 115,
+            "multi_waist_85_94_ms": 113.1,
+            "multi_waist_95_104_ms": 103.1,
+            "multi_clear_all_ms": 188.3,
+            "multi_total_ms": 519.5
+          },
+          {
+            "status": "complete",
+            "table_viewport": 1440,
+            "ready_ms": 797.8717000000033,
+            "dom_nodes": 21725,
+            "js_heap_bytes": 45577848,
+            "filter_target": "Aspen Ski and Board",
+            "filter_ms": 176.35059500000352,
+            "sort_ms": 101.28575599999749,
+            "search_ms": 999.8720820000017,
+            "table_first_ms": 158.10617300000013,
+            "table_reopen_ms": 122.47463399999833,
+            "switch_ms": 416.6170940000011,
+            "layout_preferences_verified": true,
+            "multi_filter": {
+              "scenario": "ski_skis_multi",
+              "counts": {
+                "length_170_ms": 194,
+                "waist_85_94_ms": 48,
+                "waist_95_104_ms": 108,
+                "clear_all_ms": 5404
+              },
+              "totalRows": 5442,
+              "startMatched": 1007
+            },
+            "multi_length_170_ms": 115.6,
+            "multi_waist_85_94_ms": 99,
+            "multi_waist_95_104_ms": 102.9,
+            "multi_clear_all_ms": 172.3,
+            "multi_total_ms": 489.8
+          },
+          {
+            "status": "complete",
+            "table_viewport": 1440,
+            "ready_ms": 800.3513059999968,
+            "dom_nodes": 21723,
+            "js_heap_bytes": 45577676,
+            "filter_target": "Aspen Ski and Board",
+            "filter_ms": 159.99396400000114,
+            "sort_ms": 104.21004800000082,
+            "search_ms": 1001.1675609999947,
+            "table_first_ms": 123.58936299999914,
+            "table_reopen_ms": 121.92296599999827,
+            "switch_ms": 449.65422200000467,
+            "layout_preferences_verified": true,
+            "multi_filter": {
+              "scenario": "ski_skis_multi",
+              "counts": {
+                "length_170_ms": 194,
+                "waist_85_94_ms": 48,
+                "waist_95_104_ms": 108,
+                "clear_all_ms": 5404
+              },
+              "totalRows": 5442,
+              "startMatched": 1007
+            },
+            "multi_length_170_ms": 115.3,
+            "multi_waist_85_94_ms": 98.8,
+            "multi_waist_95_104_ms": 102.3,
+            "multi_clear_all_ms": 188.9,
+            "multi_total_ms": 505.29999999999995
+          }
+        ],
+        "metrics": {
+          "ready_ms": 814.1702979999973,
+          "dom_nodes": 21724,
+          "js_heap_bytes": 45579148,
+          "filter_ms": 176.35059500000352,
+          "sort_ms": 104.21004800000082,
+          "search_ms": 999.8720820000017,
+          "table_first_ms": 150.58988300000055,
+          "table_reopen_ms": 133.20406899999944,
+          "switch_ms": 450.2682399999976,
+          "multi_length_170_ms": 115.3,
+          "multi_waist_85_94_ms": 99,
+          "multi_waist_95_104_ms": 102.6,
+          "multi_clear_all_ms": 188.3,
+          "multi_total_ms": 505.29999999999995
+        },
+        "dispersion": {
+          "ready_ms": {
+            "samples": 5,
+            "mad": 13.818992000000435
+          },
+          "dom_nodes": {
+            "samples": 5,
+            "mad": 1
+          },
+          "js_heap_bytes": {
+            "samples": 5,
+            "mad": 1472
+          },
+          "filter_ms": {
+            "samples": 5,
+            "mad": 0.3375469999955385
+          },
+          "sort_ms": {
+            "samples": 5,
+            "mad": 2.905158000001393
+          },
+          "search_ms": {
+            "samples": 5,
+            "mad": 1.2954789999930654
+          },
+          "table_first_ms": {
+            "samples": 5,
+            "mad": 7.516289999999572
+          },
+          "table_reopen_ms": {
+            "samples": 5,
+            "mad": 5.52161999999953
+          },
+          "switch_ms": {
+            "samples": 5,
+            "mad": 16.096406000004208
+          },
+          "multi_length_170_ms": {
+            "samples": 5,
+            "mad": 0.29999999999999716
+          },
+          "multi_waist_85_94_ms": {
+            "samples": 5,
+            "mad": 2.5
+          },
+          "multi_waist_95_104_ms": {
+            "samples": 5,
+            "mad": 0.30000000000001137
+          },
+          "multi_clear_all_ms": {
+            "samples": 5,
+            "mad": 0.5999999999999943
+          },
+          "multi_total_ms": {
+            "samples": 5,
+            "mad": 15.499999999999943
+          }
+        }
+      },
+      {
+        "sport": "snowboard",
+        "width": 1440,
+        "filter_target": "Aspen Ski and Board",
+        "completed_trials": 5,
+        "attempted_trials": 5,
+        "samples": [
+          {
+            "status": "complete",
+            "table_viewport": 1440,
+            "ready_ms": 449.1785019999952,
+            "dom_nodes": 14012,
+            "js_heap_bytes": 19345856,
+            "filter_target": "Aspen Ski and Board",
+            "filter_ms": 144.217224,
+            "sort_ms": 88.90739399999438,
+            "search_ms": 899.5849789999993,
+            "table_first_ms": 120.3640910000031,
+            "table_reopen_ms": 117.44851400000334,
+            "switch_ms": 1016.2531750000053,
+            "layout_preferences_verified": true
+          },
+          {
+            "status": "complete",
+            "table_viewport": 1440,
+            "ready_ms": 486.44411099999706,
+            "dom_nodes": 14008,
+            "js_heap_bytes": 19369920,
+            "filter_target": "Aspen Ski and Board",
+            "filter_ms": 143.79311900000175,
+            "sort_ms": 77.7644519999958,
+            "search_ms": 900.0956890000016,
+            "table_first_ms": 133.8935399999973,
+            "table_reopen_ms": 134.70061800000258,
+            "switch_ms": 885.9818260000029,
+            "layout_preferences_verified": true
+          },
+          {
+            "status": "complete",
+            "table_viewport": 1440,
+            "ready_ms": 468.341042,
+            "dom_nodes": 14011,
+            "js_heap_bytes": 19303084,
+            "filter_target": "Aspen Ski and Board",
+            "filter_ms": 141.2955809999985,
+            "sort_ms": 72.01222800000687,
+            "search_ms": 883.4935890000052,
+            "table_first_ms": 133.72729399999662,
+            "table_reopen_ms": 120.37651099999493,
+            "switch_ms": 885.3645149999938,
+            "layout_preferences_verified": true
+          },
+          {
+            "status": "complete",
+            "table_viewport": 1440,
+            "ready_ms": 475.3685930000065,
+            "dom_nodes": 14012,
+            "js_heap_bytes": 19331868,
+            "filter_target": "Aspen Ski and Board",
+            "filter_ms": 127.68959300000279,
+            "sort_ms": 86.65437499999825,
+            "search_ms": 866.8096589999914,
+            "table_first_ms": 134.697662999999,
+            "table_reopen_ms": 123.70595599999069,
+            "switch_ms": 868.6917289999983,
+            "layout_preferences_verified": true
+          },
+          {
+            "status": "complete",
+            "table_viewport": 1440,
+            "ready_ms": 472.4274870000081,
+            "dom_nodes": 14007,
+            "js_heap_bytes": 19385008,
+            "filter_target": "Aspen Ski and Board",
+            "filter_ms": 144.42955899999652,
+            "sort_ms": 87.97386300000653,
+            "search_ms": 933.2302149999887,
+            "table_first_ms": 143.20811399999366,
+            "table_reopen_ms": 125.33448599999247,
+            "switch_ms": 886.0371400000004,
+            "layout_preferences_verified": true
+          }
+        ],
+        "metrics": {
+          "ready_ms": 472.4274870000081,
+          "dom_nodes": 14011,
+          "js_heap_bytes": 19345856,
+          "filter_ms": 143.79311900000175,
+          "sort_ms": 86.65437499999825,
+          "search_ms": 899.5849789999993,
+          "table_first_ms": 133.8935399999973,
+          "table_reopen_ms": 123.70595599999069,
+          "switch_ms": 885.9818260000029
+        },
+        "dispersion": {
+          "ready_ms": {
+            "samples": 5,
+            "mad": 4.086445000008098
+          },
+          "dom_nodes": {
+            "samples": 5,
+            "mad": 1
+          },
+          "js_heap_bytes": {
+            "samples": 5,
+            "mad": 24064
+          },
+          "filter_ms": {
+            "samples": 5,
+            "mad": 0.6364399999947636
+          },
+          "sort_ms": {
+            "samples": 5,
+            "mad": 2.2530189999961294
+          },
+          "search_ms": {
+            "samples": 5,
+            "mad": 16.091389999994135
+          },
+          "table_first_ms": {
+            "samples": 5,
+            "mad": 0.8041230000017094
+          },
+          "table_reopen_ms": {
+            "samples": 5,
+            "mad": 3.329444999995758
+          },
+          "switch_ms": {
+            "samples": 5,
+            "mad": 0.6173110000090674
+          }
+        }
+      },
+      {
+        "sport": "mtb",
+        "width": 1440,
+        "filter_target": "Bicycle Warehouse",
+        "completed_trials": 5,
+        "attempted_trials": 5,
+        "samples": [
+          {
+            "status": "complete",
+            "table_viewport": 1440,
+            "ready_ms": 957.4488069999934,
+            "dom_nodes": 23356,
+            "js_heap_bytes": 51342544,
+            "filter_target": "Bicycle Warehouse",
+            "filter_ms": 208.796119000006,
+            "sort_ms": 117.309190999993,
+            "search_ms": 1183.4199379999918,
+            "table_first_ms": 144.7236189999967,
+            "table_reopen_ms": 140.90506599999208,
+            "switch_ms": 316.56492000000435,
+            "layout_preferences_verified": true,
+            "multi_filter": {
+              "scenario": "mtb_tires_multi",
+              "counts": {
+                "wheel_29_ms": 616,
+                "tubeless_ms": 377,
+                "width_2_4_ms": 155,
+                "width_2_5_ms": 234,
+                "width_2_6_ms": 289,
+                "clear_all_ms": 1183
+              },
+              "totalRows": 6632,
+              "startMatched": 1183
+            },
+            "multi_wheel_29_ms": 115.5,
+            "multi_tubeless_ms": 110.9,
+            "multi_width_2_4_ms": 102,
+            "multi_width_2_5_ms": 104.6,
+            "multi_width_2_6_ms": 108,
+            "multi_clear_all_ms": 122.4,
+            "multi_total_ms": 663.4
+          },
+          {
+            "status": "complete",
+            "table_viewport": 1440,
+            "ready_ms": 917.6303460000054,
+            "dom_nodes": 23356,
+            "js_heap_bytes": 51340864,
+            "filter_target": "Bicycle Warehouse",
+            "filter_ms": 193.42034100000456,
+            "sort_ms": 107.52307999999903,
+            "search_ms": 1116.3982810000016,
+            "table_first_ms": 162.78634400000738,
+            "table_reopen_ms": 136.99667500000214,
+            "switch_ms": 350.0648519999959,
+            "layout_preferences_verified": true,
+            "multi_filter": {
+              "scenario": "mtb_tires_multi",
+              "counts": {
+                "wheel_29_ms": 616,
+                "tubeless_ms": 377,
+                "width_2_4_ms": 155,
+                "width_2_5_ms": 234,
+                "width_2_6_ms": 289,
+                "clear_all_ms": 1183
+              },
+              "totalRows": 6632,
+              "startMatched": 1183
+            },
+            "multi_wheel_29_ms": 165.7,
+            "multi_tubeless_ms": 112.6,
+            "multi_width_2_4_ms": 99.5,
+            "multi_width_2_5_ms": 104.5,
+            "multi_width_2_6_ms": 108.9,
+            "multi_clear_all_ms": 134.6,
+            "multi_total_ms": 725.8
+          },
+          {
+            "status": "complete",
+            "table_viewport": 1440,
+            "ready_ms": 950.7264799999975,
+            "dom_nodes": 23356,
+            "js_heap_bytes": 51345300,
+            "filter_target": "Bicycle Warehouse",
+            "filter_ms": 192.38100999999733,
+            "sort_ms": 127.79163300000073,
+            "search_ms": 1117.4727120000025,
+            "table_first_ms": 160.492677000002,
+            "table_reopen_ms": 143.01609299999836,
+            "switch_ms": 349.65806000000157,
+            "layout_preferences_verified": true,
+            "multi_filter": {
+              "scenario": "mtb_tires_multi",
+              "counts": {
+                "wheel_29_ms": 616,
+                "tubeless_ms": 377,
+                "width_2_4_ms": 155,
+                "width_2_5_ms": 234,
+                "width_2_6_ms": 289,
+                "clear_all_ms": 1183
+              },
+              "totalRows": 6632,
+              "startMatched": 1183
+            },
+            "multi_wheel_29_ms": 130.4,
+            "multi_tubeless_ms": 108.1,
+            "multi_width_2_4_ms": 114.4,
+            "multi_width_2_5_ms": 104.6,
+            "multi_width_2_6_ms": 125.8,
+            "multi_clear_all_ms": 153.6,
+            "multi_total_ms": 736.9
+          },
+          {
+            "status": "complete",
+            "table_viewport": 1440,
+            "ready_ms": 952.7217289999971,
+            "dom_nodes": 23356,
+            "js_heap_bytes": 50701720,
+            "filter_target": "Bicycle Warehouse",
+            "filter_ms": 193.0236930000101,
+            "sort_ms": 100.39387700000952,
+            "search_ms": 1116.6818700000003,
+            "table_first_ms": 163.99721699999645,
+            "table_reopen_ms": 126.5203279999987,
+            "switch_ms": 366.4310839999962,
+            "layout_preferences_verified": true,
+            "multi_filter": {
+              "scenario": "mtb_tires_multi",
+              "counts": {
+                "wheel_29_ms": 616,
+                "tubeless_ms": 377,
+                "width_2_4_ms": 155,
+                "width_2_5_ms": 234,
+                "width_2_6_ms": 289,
+                "clear_all_ms": 1183
+              },
+              "totalRows": 6632,
+              "startMatched": 1183
+            },
+            "multi_wheel_29_ms": 132.5,
+            "multi_tubeless_ms": 108.9,
+            "multi_width_2_4_ms": 116.2,
+            "multi_width_2_5_ms": 105.5,
+            "multi_width_2_6_ms": 109.6,
+            "multi_clear_all_ms": 137.5,
+            "multi_total_ms": 710.2
+          },
+          {
+            "status": "complete",
+            "table_viewport": 1440,
+            "ready_ms": 903.0589190000028,
+            "dom_nodes": 23356,
+            "js_heap_bytes": 51342508,
+            "filter_target": "Bicycle Warehouse",
+            "filter_ms": 177.64319200000318,
+            "sort_ms": 98.18303200000082,
+            "search_ms": 1050.0039180000022,
+            "table_first_ms": 143.3328920000058,
+            "table_reopen_ms": 139.8470970000053,
+            "switch_ms": 333.50217600000906,
+            "layout_preferences_verified": true,
+            "multi_filter": {
+              "scenario": "mtb_tires_multi",
+              "counts": {
+                "wheel_29_ms": 616,
+                "tubeless_ms": 377,
+                "width_2_4_ms": 155,
+                "width_2_5_ms": 234,
+                "width_2_6_ms": 289,
+                "clear_all_ms": 1183
+              },
+              "totalRows": 6632,
+              "startMatched": 1183
+            },
+            "multi_wheel_29_ms": 137.3,
+            "multi_tubeless_ms": 113.3,
+            "multi_width_2_4_ms": 137.5,
+            "multi_width_2_5_ms": 123.2,
+            "multi_width_2_6_ms": 105.6,
+            "multi_clear_all_ms": 123.4,
+            "multi_total_ms": 740.3
+          }
+        ],
+        "metrics": {
+          "ready_ms": 950.7264799999975,
+          "dom_nodes": 23356,
+          "js_heap_bytes": 51342508,
+          "filter_ms": 193.0236930000101,
+          "sort_ms": 107.52307999999903,
+          "search_ms": 1116.6818700000003,
+          "table_first_ms": 160.492677000002,
+          "table_reopen_ms": 139.8470970000053,
+          "switch_ms": 349.65806000000157,
+          "multi_wheel_29_ms": 132.5,
+          "multi_tubeless_ms": 110.9,
+          "multi_width_2_4_ms": 114.4,
+          "multi_width_2_5_ms": 104.6,
+          "multi_width_2_6_ms": 108.9,
+          "multi_clear_all_ms": 134.6,
+          "multi_total_ms": 725.8
+        },
+        "dispersion": {
+          "ready_ms": {
+            "samples": 5,
+            "mad": 6.7223269999958575
+          },
+          "dom_nodes": {
+            "samples": 5,
+            "mad": 0
+          },
+          "js_heap_bytes": {
+            "samples": 5,
+            "mad": 1644
+          },
+          "filter_ms": {
+            "samples": 5,
+            "mad": 0.6426830000127666
+          },
+          "sort_ms": {
+            "samples": 5,
+            "mad": 9.340047999998205
+          },
+          "search_ms": {
+            "samples": 5,
+            "mad": 0.7908420000021579
+          },
+          "table_first_ms": {
+            "samples": 5,
+            "mad": 3.5045399999944493
+          },
+          "table_reopen_ms": {
+            "samples": 5,
+            "mad": 2.8504220000031637
+          },
+          "switch_ms": {
+            "samples": 5,
+            "mad": 16.15588399999251
+          },
+          "multi_wheel_29_ms": {
+            "samples": 5,
+            "mad": 4.800000000000011
+          },
+          "multi_tubeless_ms": {
+            "samples": 5,
+            "mad": 2
+          },
+          "multi_width_2_4_ms": {
+            "samples": 5,
+            "mad": 12.400000000000006
+          },
+          "multi_width_2_5_ms": {
+            "samples": 5,
+            "mad": 0.09999999999999432
+          },
+          "multi_width_2_6_ms": {
+            "samples": 5,
+            "mad": 0.9000000000000057
+          },
+          "multi_clear_all_ms": {
+            "samples": 5,
+            "mad": 11.199999999999989
+          },
+          "multi_total_ms": {
+            "samples": 5,
+            "mad": 14.5
+          }
+        }
+      },
+      {
+        "sport": "bmx",
+        "width": 1440,
+        "filter_target": "Albe's BMX",
+        "completed_trials": 5,
+        "attempted_trials": 5,
+        "samples": [
+          {
+            "status": "complete",
+            "table_viewport": 1440,
+            "ready_ms": 383.3623600000137,
+            "dom_nodes": 12181,
+            "js_heap_bytes": 14996260,
+            "filter_target": "Albe's BMX",
+            "filter_ms": 143.7469060000003,
+            "sort_ms": 71.63978199999838,
+            "search_ms": 833.0111349999934,
+            "table_first_ms": 105.89453499999945,
+            "table_reopen_ms": 108.87063999999373,
+            "switch_ms": 133.59734500000195,
+            "layout_preferences_verified": true
+          },
+          {
+            "status": "complete",
+            "table_viewport": 1440,
+            "ready_ms": 387.0585460000002,
+            "dom_nodes": 12181,
+            "js_heap_bytes": 15026228,
+            "filter_target": "Albe's BMX",
+            "filter_ms": 127.75434400000086,
+            "sort_ms": 74.55444599999464,
+            "search_ms": 849.9893169999996,
+            "table_first_ms": 133.66137300000992,
+            "table_reopen_ms": 107.62806399998954,
+            "switch_ms": 133.37243899999885,
+            "layout_preferences_verified": true
+          },
+          {
+            "status": "complete",
+            "table_viewport": 1440,
+            "ready_ms": 377.5117500000051,
+            "dom_nodes": 12181,
+            "js_heap_bytes": 15008964,
+            "filter_target": "Albe's BMX",
+            "filter_ms": 144.03719499999715,
+            "sort_ms": 74.9118160000071,
+            "search_ms": 833.1435610000044,
+            "table_first_ms": 109.23679799999809,
+            "table_reopen_ms": 131.47978799999692,
+            "switch_ms": 116.5797820000007,
+            "layout_preferences_verified": true
+          },
+          {
+            "status": "complete",
+            "table_viewport": 1440,
+            "ready_ms": 387.792889999997,
+            "dom_nodes": 12181,
+            "js_heap_bytes": 15027992,
+            "filter_target": "Albe's BMX",
+            "filter_ms": 126.82407799999055,
+            "sort_ms": 75.54548600001726,
+            "search_ms": 817.2197089999972,
+            "table_first_ms": 125.87210700000287,
+            "table_reopen_ms": 117.46415200000047,
+            "switch_ms": 116.743083999987,
+            "layout_preferences_verified": true
+          },
+          {
+            "status": "complete",
+            "table_viewport": 1440,
+            "ready_ms": 421.8466980000085,
+            "dom_nodes": 12181,
+            "js_heap_bytes": 14971036,
+            "filter_target": "Albe's BMX",
+            "filter_ms": 143.62737000000197,
+            "sort_ms": 76.11831699998584,
+            "search_ms": 850.4061369999836,
+            "table_first_ms": 124.84549000000698,
+            "table_reopen_ms": 118.34648099998594,
+            "switch_ms": 116.57003599999007,
+            "layout_preferences_verified": true
+          }
+        ],
+        "metrics": {
+          "ready_ms": 387.0585460000002,
+          "dom_nodes": 12181,
+          "js_heap_bytes": 15008964,
+          "filter_ms": 143.62737000000197,
+          "sort_ms": 74.9118160000071,
+          "search_ms": 833.1435610000044,
+          "table_first_ms": 124.84549000000698,
+          "table_reopen_ms": 117.46415200000047,
+          "switch_ms": 116.743083999987
+        },
+        "dispersion": {
+          "ready_ms": {
+            "samples": 5,
+            "mad": 3.696185999986483
+          },
+          "dom_nodes": {
+            "samples": 5,
+            "mad": 0
+          },
+          "js_heap_bytes": {
+            "samples": 5,
+            "mad": 17264
+          },
+          "filter_ms": {
+            "samples": 5,
+            "mad": 0.4098249999951804
+          },
+          "sort_ms": {
+            "samples": 5,
+            "mad": 0.63367000001017
+          },
+          "search_ms": {
+            "samples": 5,
+            "mad": 15.923852000007173
+          },
+          "table_first_ms": {
+            "samples": 5,
+            "mad": 8.815883000002941
+          },
+          "table_reopen_ms": {
+            "samples": 5,
+            "mad": 8.59351200000674
+          },
+          "switch_ms": {
+            "samples": 5,
+            "mad": 0.17304799999692477
+          }
+        }
+      },
+      {
+        "sport": "top",
+        "width": 1440,
+        "filter_target": "bmx",
+        "completed_trials": 5,
+        "attempted_trials": 5,
+        "samples": [
+          {
+            "status": "complete",
+            "table_viewport": null,
+            "ready_ms": 135.4877689999994,
+            "dom_nodes": 1827,
+            "js_heap_bytes": 2879536,
+            "filter_target": "bmx",
+            "filter_ms": 57.98996299999999,
+            "search_ms": 803.9844760000124,
+            "switch_ms": 499.0631370000192
+          },
+          {
+            "status": "complete",
+            "table_viewport": null,
+            "ready_ms": 127.37688500000513,
+            "dom_nodes": 1827,
+            "js_heap_bytes": 2879360,
+            "filter_target": "bmx",
+            "filter_ms": 68.14353900001151,
+            "search_ms": 852.6339670000016,
+            "switch_ms": 504.2801069999987
+          },
+          {
+            "status": "complete",
+            "table_viewport": null,
+            "ready_ms": 128.94459800000186,
+            "dom_nodes": 1827,
+            "js_heap_bytes": 2879372,
+            "filter_target": "bmx",
+            "filter_ms": 56.4296430000104,
+            "search_ms": 816.8204130000086,
+            "switch_ms": 489.0152750000125
+          },
+          {
+            "status": "complete",
+            "table_viewport": null,
+            "ready_ms": 127.3017969999928,
+            "dom_nodes": 1828,
+            "js_heap_bytes": 2879428,
+            "filter_target": "bmx",
+            "filter_ms": 56.105790000001434,
+            "search_ms": 786.5581569999922,
+            "switch_ms": 500.6849339999899
+          },
+          {
+            "status": "complete",
+            "table_viewport": null,
+            "ready_ms": 114.04777399997693,
+            "dom_nodes": 1827,
+            "js_heap_bytes": 2879516,
+            "filter_target": "bmx",
+            "filter_ms": 61.38143999999738,
+            "search_ms": 755.9216829999932,
+            "switch_ms": 484.05773100000806
+          }
+        ],
+        "metrics": {
+          "ready_ms": 127.37688500000513,
+          "dom_nodes": 1827,
+          "js_heap_bytes": 2879428,
+          "filter_ms": 57.98996299999999,
+          "search_ms": 803.9844760000124,
+          "switch_ms": 499.0631370000192
+        },
+        "dispersion": {
+          "ready_ms": {
+            "samples": 5,
+            "mad": 1.5677129999967292
+          },
+          "dom_nodes": {
+            "samples": 5,
+            "mad": 0
+          },
+          "js_heap_bytes": {
+            "samples": 5,
+            "mad": 68
+          },
+          "filter_ms": {
+            "samples": 5,
+            "mad": 1.8841729999985546
+          },
+          "search_ms": {
+            "samples": 5,
+            "mad": 17.426319000020158
+          },
+          "switch_ms": {
+            "samples": 5,
+            "mad": 5.216969999979483
+          }
+        }
+      },
+      {
+        "sport": "skate",
+        "width": 390,
+        "filter_target": "CCS",
+        "completed_trials": 5,
+        "attempted_trials": 5,
+        "samples": [
+          {
+            "status": "complete",
+            "table_viewport": 1440,
+            "ready_ms": 393.9723430000013,
+            "dom_nodes": 12178,
+            "js_heap_bytes": 22154000,
+            "filter_target": "CCS",
+            "filter_ms": 111.26018700000714,
+            "sort_ms": 58.554054999985965,
+            "search_ms": 899.8057039999985,
+            "table_first_ms": 151.52630900000804,
+            "table_reopen_ms": 142.75002400000812,
+            "switch_ms": 745.8030730000173,
+            "layout_preferences_verified": true
+          },
+          {
+            "status": "complete",
+            "table_viewport": 1440,
+            "ready_ms": 418.08280699999887,
+            "dom_nodes": 12178,
+            "js_heap_bytes": 22222524,
+            "filter_target": "CCS",
+            "filter_ms": 110.83798399998341,
+            "sort_ms": 42.69763099998818,
+            "search_ms": 900.3501039999828,
+            "table_first_ms": 167.18239400000311,
+            "table_reopen_ms": 126.12886799999978,
+            "switch_ms": 697.286025999987,
+            "layout_preferences_verified": true
+          },
+          {
+            "status": "complete",
+            "table_viewport": 1440,
+            "ready_ms": 411.85745100001805,
+            "dom_nodes": 12187,
+            "js_heap_bytes": 22212348,
+            "filter_target": "CCS",
+            "filter_ms": 128.06421099998988,
+            "sort_ms": 43.35278200000175,
+            "search_ms": 916.6330529999977,
+            "table_first_ms": 157.34297499997774,
+            "table_reopen_ms": 155.8016629999911,
+            "switch_ms": 733.6317810000037,
+            "layout_preferences_verified": true
+          },
+          {
+            "status": "complete",
+            "table_viewport": 1440,
+            "ready_ms": 419.4611379999842,
+            "dom_nodes": 12197,
+            "js_heap_bytes": 22155416,
+            "filter_target": "CCS",
+            "filter_ms": 128.88605300002382,
+            "sort_ms": 54.56910299998708,
+            "search_ms": 883.898875999992,
+            "table_first_ms": 163.35131900000852,
+            "table_reopen_ms": 152.84125699999277,
+            "switch_ms": 700.6634750000085,
+            "layout_preferences_verified": true
+          },
+          {
+            "status": "complete",
+            "table_viewport": 1440,
+            "ready_ms": 418.2500650000002,
+            "dom_nodes": 12183,
+            "js_heap_bytes": 22224156,
+            "filter_target": "CCS",
+            "filter_ms": 111.78586599999107,
+            "sort_ms": 58.26040900000953,
+            "search_ms": 883.2417430000205,
+            "table_first_ms": 161.80329799998435,
+            "table_reopen_ms": 136.14086499999394,
+            "switch_ms": 700.2405159999907,
+            "layout_preferences_verified": true
+          }
+        ],
+        "metrics": {
+          "ready_ms": 418.08280699999887,
+          "dom_nodes": 12183,
+          "js_heap_bytes": 22212348,
+          "filter_ms": 111.78586599999107,
+          "sort_ms": 54.56910299998708,
+          "search_ms": 899.8057039999985,
+          "table_first_ms": 161.80329799998435,
+          "table_reopen_ms": 142.75002400000812,
+          "switch_ms": 700.6634750000085
+        },
+        "dispersion": {
+          "ready_ms": {
+            "samples": 5,
+            "mad": 1.3783309999853373
+          },
+          "dom_nodes": {
+            "samples": 5,
+            "mad": 5
+          },
+          "js_heap_bytes": {
+            "samples": 5,
+            "mad": 11808
+          },
+          "filter_ms": {
+            "samples": 5,
+            "mad": 0.9478820000076666
+          },
+          "sort_ms": {
+            "samples": 5,
+            "mad": 3.9849519999988843
+          },
+          "search_ms": {
+            "samples": 5,
+            "mad": 15.906828000006499
+          },
+          "table_first_ms": {
+            "samples": 5,
+            "mad": 4.4603230000066105
+          },
+          "table_reopen_ms": {
+            "samples": 5,
+            "mad": 10.09123299998464
+          },
+          "switch_ms": {
+            "samples": 5,
+            "mad": 3.3774490000214428
+          }
+        }
+      },
+      {
+        "sport": "ski",
+        "width": 390,
+        "filter_target": "7iDP",
+        "completed_trials": 5,
+        "attempted_trials": 5,
+        "samples": [
+          {
+            "status": "complete",
+            "table_viewport": 1440,
+            "ready_ms": 758.6069489999791,
+            "dom_nodes": 20585,
+            "js_heap_bytes": 45395212,
+            "filter_target": "7iDP",
+            "filter_ms": 144.08238800000981,
+            "sort_ms": 80.13302800001111,
+            "search_ms": 982.9444429999858,
+            "table_first_ms": 205.99068399998941,
+            "table_reopen_ms": 123.76760500000091,
+            "switch_ms": 440.37288299997454,
+            "layout_preferences_verified": true,
+            "multi_filter": {
+              "scenario": "ski_skis_multi",
+              "counts": {
+                "length_170_ms": 194,
+                "waist_85_94_ms": 48,
+                "waist_95_104_ms": 108,
+                "clear_all_ms": 5404
+              },
+              "totalRows": 5442,
+              "startMatched": 1007
+            },
+            "multi_length_170_ms": 82.2,
+            "multi_waist_85_94_ms": 84.6,
+            "multi_waist_95_104_ms": 87.3,
+            "multi_clear_all_ms": 140.2,
+            "multi_total_ms": 394.3
+          },
+          {
+            "status": "complete",
+            "table_viewport": 1440,
+            "ready_ms": 731.6823739999963,
+            "dom_nodes": 20588,
+            "js_heap_bytes": 45414328,
+            "filter_target": "7iDP",
+            "filter_ms": 142.90903800001252,
+            "sort_ms": 88.75208899998688,
+            "search_ms": 1033.5035339999886,
+            "table_first_ms": 242.5093979999947,
+            "table_reopen_ms": 149.74888699999428,
+            "switch_ms": 452.83716399999685,
+            "layout_preferences_verified": true,
+            "multi_filter": {
+              "scenario": "ski_skis_multi",
+              "counts": {
+                "length_170_ms": 194,
+                "waist_85_94_ms": 48,
+                "waist_95_104_ms": 108,
+                "clear_all_ms": 5404
+              },
+              "totalRows": 5442,
+              "startMatched": 1007
+            },
+            "multi_length_170_ms": 98.9,
+            "multi_waist_85_94_ms": 98.3,
+            "multi_waist_95_104_ms": 86,
+            "multi_clear_all_ms": 155.7,
+            "multi_total_ms": 438.9
+          },
+          {
+            "status": "complete",
+            "table_viewport": 1440,
+            "ready_ms": 880.0577969999867,
+            "dom_nodes": 20587,
+            "js_heap_bytes": 45413288,
+            "filter_target": "7iDP",
+            "filter_ms": 127.23587100001168,
+            "sort_ms": 77.62909600001876,
+            "search_ms": 999.8726629999874,
+            "table_first_ms": 240.78800100000808,
+            "table_reopen_ms": 121.30827100001625,
+            "switch_ms": 422.33156900000176,
+            "layout_preferences_verified": true,
+            "multi_filter": {
+              "scenario": "ski_skis_multi",
+              "counts": {
+                "length_170_ms": 194,
+                "waist_85_94_ms": 48,
+                "waist_95_104_ms": 108,
+                "clear_all_ms": 5404
+              },
+              "totalRows": 5442,
+              "startMatched": 1007
+            },
+            "multi_length_170_ms": 99.1,
+            "multi_waist_85_94_ms": 115.8,
+            "multi_waist_95_104_ms": 85.6,
+            "multi_clear_all_ms": 155.7,
+            "multi_total_ms": 456.2
+          },
+          {
+            "status": "complete",
+            "table_viewport": 1440,
+            "ready_ms": 739.9271320000116,
+            "dom_nodes": 20577,
+            "js_heap_bytes": 45383112,
+            "filter_target": "7iDP",
+            "filter_ms": 142.88761299999896,
+            "sort_ms": 89.47041700000409,
+            "search_ms": 1000.1939480000001,
+            "table_first_ms": 220.1057659999933,
+            "table_reopen_ms": 125.77288499998394,
+            "switch_ms": 436.15302100000554,
+            "layout_preferences_verified": true,
+            "multi_filter": {
+              "scenario": "ski_skis_multi",
+              "counts": {
+                "length_170_ms": 194,
+                "waist_85_94_ms": 48,
+                "waist_95_104_ms": 108,
+                "clear_all_ms": 5404
+              },
+              "totalRows": 5442,
+              "startMatched": 1007
+            },
+            "multi_length_170_ms": 93.7,
+            "multi_waist_85_94_ms": 85.1,
+            "multi_waist_95_104_ms": 86.3,
+            "multi_clear_all_ms": 156.7,
+            "multi_total_ms": 421.8
+          },
+          {
+            "status": "complete",
+            "table_viewport": 1440,
+            "ready_ms": 749.264674999984,
+            "dom_nodes": 20587,
+            "js_heap_bytes": 45413376,
+            "filter_target": "7iDP",
+            "filter_ms": 126.66484199999832,
+            "sort_ms": 88.15743900000234,
+            "search_ms": 1000.0176240000001,
+            "table_first_ms": 236.21395999999368,
+            "table_reopen_ms": 137.7976389999967,
+            "switch_ms": 419.0741010000056,
+            "layout_preferences_verified": true,
+            "multi_filter": {
+              "scenario": "ski_skis_multi",
+              "counts": {
+                "length_170_ms": 194,
+                "waist_85_94_ms": 48,
+                "waist_95_104_ms": 108,
+                "clear_all_ms": 5404
+              },
+              "totalRows": 5442,
+              "startMatched": 1007
+            },
+            "multi_length_170_ms": 98.5,
+            "multi_waist_85_94_ms": 99.1,
+            "multi_waist_95_104_ms": 86,
+            "multi_clear_all_ms": 164.8,
+            "multi_total_ms": 448.40000000000003
+          }
+        ],
+        "metrics": {
+          "ready_ms": 749.264674999984,
+          "dom_nodes": 20587,
+          "js_heap_bytes": 45413288,
+          "filter_ms": 142.88761299999896,
+          "sort_ms": 88.15743900000234,
+          "search_ms": 1000.0176240000001,
+          "table_first_ms": 236.21395999999368,
+          "table_reopen_ms": 125.77288499998394,
+          "switch_ms": 436.15302100000554,
+          "multi_length_170_ms": 98.5,
+          "multi_waist_85_94_ms": 98.3,
+          "multi_waist_95_104_ms": 86,
+          "multi_clear_all_ms": 155.7,
+          "multi_total_ms": 438.9
+        },
+        "dispersion": {
+          "ready_ms": {
+            "samples": 5,
+            "mad": 9.342273999995086
+          },
+          "dom_nodes": {
+            "samples": 5,
+            "mad": 1
+          },
+          "js_heap_bytes": {
+            "samples": 5,
+            "mad": 1040
+          },
+          "filter_ms": {
+            "samples": 5,
+            "mad": 1.19477500001085
+          },
+          "sort_ms": {
+            "samples": 5,
+            "mad": 1.312978000001749
+          },
+          "search_ms": {
+            "samples": 5,
+            "mad": 0.17632400000002235
+          },
+          "table_first_ms": {
+            "samples": 5,
+            "mad": 6.295438000001013
+          },
+          "table_reopen_ms": {
+            "samples": 5,
+            "mad": 4.464613999967696
+          },
+          "switch_ms": {
+            "samples": 5,
+            "mad": 13.821452000003774
+          },
+          "multi_length_170_ms": {
+            "samples": 5,
+            "mad": 0.5999999999999943
+          },
+          "multi_waist_85_94_ms": {
+            "samples": 5,
+            "mad": 13.200000000000003
+          },
+          "multi_waist_95_104_ms": {
+            "samples": 5,
+            "mad": 0.29999999999999716
+          },
+          "multi_clear_all_ms": {
+            "samples": 5,
+            "mad": 1
+          },
+          "multi_total_ms": {
+            "samples": 5,
+            "mad": 17.099999999999966
+          }
+        }
+      },
+      {
+        "sport": "snowboard",
+        "width": 390,
+        "filter_target": "7iDP",
+        "completed_trials": 5,
+        "attempted_trials": 5,
+        "samples": [
+          {
+            "status": "complete",
+            "table_viewport": 1440,
+            "ready_ms": 441.1547079999873,
+            "dom_nodes": 12530,
+            "js_heap_bytes": 19246968,
+            "filter_target": "7iDP",
+            "filter_ms": 109.98182300000917,
+            "sort_ms": 59.21397700000671,
+            "search_ms": 866.1680340000021,
+            "table_first_ms": 171.90171600002213,
+            "table_reopen_ms": 139.08604400002514,
+            "switch_ms": 833.2115770000091,
+            "layout_preferences_verified": true
+          },
+          {
+            "status": "complete",
+            "table_viewport": 1440,
+            "ready_ms": 445.76906200000667,
+            "dom_nodes": 12530,
+            "js_heap_bytes": 18938172,
+            "filter_target": "7iDP",
+            "filter_ms": 110.74306100001559,
+            "sort_ms": 61.907299000013154,
+            "search_ms": 932.9108910000068,
+            "table_first_ms": 181.32795799997984,
+            "table_reopen_ms": 116.18185100000119,
+            "switch_ms": 894.6934460000193,
+            "layout_preferences_verified": true
+          },
+          {
+            "status": "complete",
+            "table_viewport": 1440,
+            "ready_ms": 413.6050549999927,
+            "dom_nodes": 12530,
+            "js_heap_bytes": 19254396,
+            "filter_target": "7iDP",
+            "filter_ms": 127.52486999999383,
+            "sort_ms": 61.87802500001271,
+            "search_ms": 916.2958559999825,
+            "table_first_ms": 204.8979999999865,
+            "table_reopen_ms": 135.70758899999782,
+            "switch_ms": 928.0772829999914,
+            "layout_preferences_verified": true
+          },
+          {
+            "status": "complete",
+            "table_viewport": 1440,
+            "ready_ms": 425.05710899998667,
+            "dom_nodes": 12534,
+            "js_heap_bytes": 19243712,
+            "filter_target": "7iDP",
+            "filter_ms": 110.59847599998466,
+            "sort_ms": 61.963209000008646,
+            "search_ms": 933.0093740000157,
+            "table_first_ms": 175.2836740000057,
+            "table_reopen_ms": 140.7935759999964,
+            "switch_ms": 810.8726890000107,
+            "layout_preferences_verified": true
+          },
+          {
+            "status": "complete",
+            "table_viewport": 1440,
+            "ready_ms": 449.5882039999997,
+            "dom_nodes": 12538,
+            "js_heap_bytes": 19251228,
+            "filter_target": "7iDP",
+            "filter_ms": 109.83711500000209,
+            "sort_ms": 62.08180600000196,
+            "search_ms": 916.570887000009,
+            "table_first_ms": 193.7414539999736,
+            "table_reopen_ms": 141.057289999997,
+            "switch_ms": 792.2785109999822,
+            "layout_preferences_verified": true
+          }
+        ],
+        "metrics": {
+          "ready_ms": 441.1547079999873,
+          "dom_nodes": 12530,
+          "js_heap_bytes": 19246968,
+          "filter_ms": 110.59847599998466,
+          "sort_ms": 61.907299000013154,
+          "search_ms": 916.570887000009,
+          "table_first_ms": 181.32795799997984,
+          "table_reopen_ms": 139.08604400002514,
+          "switch_ms": 833.2115770000091
+        },
+        "dispersion": {
+          "ready_ms": {
+            "samples": 5,
+            "mad": 8.433496000012383
+          },
+          "dom_nodes": {
+            "samples": 5,
+            "mad": 0
+          },
+          "js_heap_bytes": {
+            "samples": 5,
+            "mad": 4260
+          },
+          "filter_ms": {
+            "samples": 5,
+            "mad": 0.6166529999754857
+          },
+          "sort_ms": {
+            "samples": 5,
+            "mad": 0.0559099999954924
+          },
+          "search_ms": {
+            "samples": 5,
+            "mad": 16.34000399999786
+          },
+          "table_first_ms": {
+            "samples": 5,
+            "mad": 9.42624199995771
+          },
+          "table_reopen_ms": {
+            "samples": 5,
+            "mad": 1.9712459999718703
+          },
+          "switch_ms": {
+            "samples": 5,
+            "mad": 40.933066000026884
+          }
+        }
+      },
+      {
+        "sport": "mtb",
+        "width": 390,
+        "filter_target": "45NRTH",
+        "completed_trials": 5,
+        "attempted_trials": 5,
+        "samples": [
+          {
+            "status": "complete",
+            "table_viewport": 1440,
+            "ready_ms": 954.4206230000127,
+            "dom_nodes": 22203,
+            "js_heap_bytes": 51307324,
+            "filter_target": "45NRTH",
+            "filter_ms": 159.49228900001617,
+            "sort_ms": 92.24095899998792,
+            "search_ms": 1083.177840999997,
+            "table_first_ms": 233.14920699998038,
+            "table_reopen_ms": 150.0894800000242,
+            "switch_ms": 379.2276680000068,
+            "layout_preferences_verified": true,
+            "multi_filter": {
+              "scenario": "mtb_tires_multi",
+              "counts": {
+                "wheel_29_ms": 616,
+                "tubeless_ms": 377,
+                "width_2_4_ms": 155,
+                "width_2_5_ms": 234,
+                "width_2_6_ms": 289,
+                "clear_all_ms": 1183
+              },
+              "totalRows": 6632,
+              "startMatched": 1183
+            },
+            "multi_wheel_29_ms": 148.6,
+            "multi_tubeless_ms": 126,
+            "multi_width_2_4_ms": 131.8,
+            "multi_width_2_5_ms": 104.8,
+            "multi_width_2_6_ms": 107.2,
+            "multi_clear_all_ms": 121.6,
+            "multi_total_ms": 740.0000000000001
+          },
+          {
+            "status": "complete",
+            "table_viewport": 1440,
+            "ready_ms": 938.322799000016,
+            "dom_nodes": 22213,
+            "js_heap_bytes": 51296704,
+            "filter_target": "45NRTH",
+            "filter_ms": 190.15608499999507,
+            "sort_ms": 99.83569400000852,
+            "search_ms": 1166.6399310000124,
+            "table_first_ms": 259.2245549999934,
+            "table_reopen_ms": 164.68893400000525,
+            "switch_ms": 351.2027850000013,
+            "layout_preferences_verified": true,
+            "multi_filter": {
+              "scenario": "mtb_tires_multi",
+              "counts": {
+                "wheel_29_ms": 616,
+                "tubeless_ms": 377,
+                "width_2_4_ms": 155,
+                "width_2_5_ms": 234,
+                "width_2_6_ms": 289,
+                "clear_all_ms": 1183
+              },
+              "totalRows": 6632,
+              "startMatched": 1183
+            },
+            "multi_wheel_29_ms": 115.3,
+            "multi_tubeless_ms": 128.8,
+            "multi_width_2_4_ms": 116,
+            "multi_width_2_5_ms": 137.9,
+            "multi_width_2_6_ms": 125.1,
+            "multi_clear_all_ms": 121.6,
+            "multi_total_ms": 744.7
+          },
+          {
+            "status": "complete",
+            "table_viewport": 1440,
+            "ready_ms": 869.3693689999927,
+            "dom_nodes": 22213,
+            "js_heap_bytes": 50966832,
+            "filter_target": "45NRTH",
+            "filter_ms": 161.3348629999964,
+            "sort_ms": 100.24795499999891,
+            "search_ms": 1066.560032999987,
+            "table_first_ms": 254.3412160000007,
+            "table_reopen_ms": 139.19040699998732,
+            "switch_ms": 351.8796240000229,
+            "layout_preferences_verified": true,
+            "multi_filter": {
+              "scenario": "mtb_tires_multi",
+              "counts": {
+                "wheel_29_ms": 616,
+                "tubeless_ms": 377,
+                "width_2_4_ms": 155,
+                "width_2_5_ms": 234,
+                "width_2_6_ms": 289,
+                "clear_all_ms": 1183
+              },
+              "totalRows": 6632,
+              "startMatched": 1183
+            },
+            "multi_wheel_29_ms": 131.7,
+            "multi_tubeless_ms": 127.6,
+            "multi_width_2_4_ms": 115.9,
+            "multi_width_2_5_ms": 119.5,
+            "multi_width_2_6_ms": 108.1,
+            "multi_clear_all_ms": 122.6,
+            "multi_total_ms": 725.4
+          },
+          {
+            "status": "complete",
+            "table_viewport": 1440,
+            "ready_ms": 871.5508559999871,
+            "dom_nodes": 22203,
+            "js_heap_bytes": 52203640,
+            "filter_target": "45NRTH",
+            "filter_ms": 160.3616589999874,
+            "sort_ms": 97.56440599999041,
+            "search_ms": 1099.8922599999933,
+            "table_first_ms": 243.280242000008,
+            "table_reopen_ms": 136.23874600001727,
+            "switch_ms": 335.47045799999614,
+            "layout_preferences_verified": true,
+            "multi_filter": {
+              "scenario": "mtb_tires_multi",
+              "counts": {
+                "wheel_29_ms": 616,
+                "tubeless_ms": 377,
+                "width_2_4_ms": 155,
+                "width_2_5_ms": 234,
+                "width_2_6_ms": 289,
+                "clear_all_ms": 1183
+              },
+              "totalRows": 6632,
+              "startMatched": 1183
+            },
+            "multi_wheel_29_ms": 131.8,
+            "multi_tubeless_ms": 110.4,
+            "multi_width_2_4_ms": 117.6,
+            "multi_width_2_5_ms": 104.2,
+            "multi_width_2_6_ms": 107.7,
+            "multi_clear_all_ms": 138.9,
+            "multi_total_ms": 710.6
+          },
+          {
+            "status": "complete",
+            "table_viewport": 1440,
+            "ready_ms": 873.355429999996,
+            "dom_nodes": 22213,
+            "js_heap_bytes": 51290320,
+            "filter_target": "45NRTH",
+            "filter_ms": 143.01490199999535,
+            "sort_ms": 95.44964999999502,
+            "search_ms": 1066.6259239999927,
+            "table_first_ms": 263.66357699999935,
+            "table_reopen_ms": 139.12808599998243,
+            "switch_ms": 370.0665699999663,
+            "layout_preferences_verified": true,
+            "multi_filter": {
+              "scenario": "mtb_tires_multi",
+              "counts": {
+                "wheel_29_ms": 616,
+                "tubeless_ms": 377,
+                "width_2_4_ms": 155,
+                "width_2_5_ms": 234,
+                "width_2_6_ms": 289,
+                "clear_all_ms": 1183
+              },
+              "totalRows": 6632,
+              "startMatched": 1183
+            },
+            "multi_wheel_29_ms": 132.2,
+            "multi_tubeless_ms": 126.7,
+            "multi_width_2_4_ms": 118.1,
+            "multi_width_2_5_ms": 121.2,
+            "multi_width_2_6_ms": 107.4,
+            "multi_clear_all_ms": 122.4,
+            "multi_total_ms": 728
+          }
+        ],
+        "metrics": {
+          "ready_ms": 873.355429999996,
+          "dom_nodes": 22213,
+          "js_heap_bytes": 51296704,
+          "filter_ms": 160.3616589999874,
+          "sort_ms": 97.56440599999041,
+          "search_ms": 1083.177840999997,
+          "table_first_ms": 254.3412160000007,
+          "table_reopen_ms": 139.19040699998732,
+          "switch_ms": 351.8796240000229,
+          "multi_wheel_29_ms": 131.8,
+          "multi_tubeless_ms": 126.7,
+          "multi_width_2_4_ms": 117.6,
+          "multi_width_2_5_ms": 119.5,
+          "multi_width_2_6_ms": 107.7,
+          "multi_clear_all_ms": 122.4,
+          "multi_total_ms": 728
+        },
+        "dispersion": {
+          "ready_ms": {
+            "samples": 5,
+            "mad": 3.9860610000032466
+          },
+          "dom_nodes": {
+            "samples": 5,
+            "mad": 0
+          },
+          "js_heap_bytes": {
+            "samples": 5,
+            "mad": 10620
+          },
+          "filter_ms": {
+            "samples": 5,
+            "mad": 0.973204000008991
+          },
+          "sort_ms": {
+            "samples": 5,
+            "mad": 2.271288000018103
+          },
+          "search_ms": {
+            "samples": 5,
+            "mad": 16.617808000009973
+          },
+          "table_first_ms": {
+            "samples": 5,
+            "mad": 9.322360999998637
+          },
+          "table_reopen_ms": {
+            "samples": 5,
+            "mad": 2.951660999970045
+          },
+          "switch_ms": {
+            "samples": 5,
+            "mad": 16.409166000026744
+          },
+          "multi_wheel_29_ms": {
+            "samples": 5,
+            "mad": 0.39999999999997726
+          },
+          "multi_tubeless_ms": {
+            "samples": 5,
+            "mad": 0.8999999999999915
+          },
+          "multi_width_2_4_ms": {
+            "samples": 5,
+            "mad": 1.5999999999999943
+          },
+          "multi_width_2_5_ms": {
+            "samples": 5,
+            "mad": 14.700000000000003
+          },
+          "multi_width_2_6_ms": {
+            "samples": 5,
+            "mad": 0.3999999999999915
+          },
+          "multi_clear_all_ms": {
+            "samples": 5,
+            "mad": 0.8000000000000114
+          },
+          "multi_total_ms": {
+            "samples": 5,
+            "mad": 12.000000000000114
+          }
+        }
+      },
+      {
+        "sport": "bmx",
+        "width": 390,
+        "filter_target": "187 Killer Pads",
+        "completed_trials": 5,
+        "attempted_trials": 5,
+        "samples": [
+          {
+            "status": "complete",
+            "table_viewport": 1440,
+            "ready_ms": 348.96716499998,
+            "dom_nodes": 10707,
+            "js_heap_bytes": 14706924,
+            "filter_target": "187 Killer Pads",
+            "filter_ms": 110.23353600001428,
+            "sort_ms": 59.095016000035685,
+            "search_ms": 816.2636319999583,
+            "table_first_ms": 179.7114780000411,
+            "table_reopen_ms": 122.29329100000905,
+            "switch_ms": 108.10729400004493,
+            "layout_preferences_verified": true
+          },
+          {
+            "status": "complete",
+            "table_viewport": 1440,
+            "ready_ms": 335.00860999996075,
+            "dom_nodes": 10707,
+            "js_heap_bytes": 14731936,
+            "filter_target": "187 Killer Pads",
+            "filter_ms": 93.67348800000036,
+            "sort_ms": 60.24952499999199,
+            "search_ms": 816.9435139999841,
+            "table_first_ms": 172.53469200001564,
+            "table_reopen_ms": 118.56239300000016,
+            "switch_ms": 108.21686799998861,
+            "layout_preferences_verified": true
+          },
+          {
+            "status": "complete",
+            "table_viewport": 1440,
+            "ready_ms": 464.05758199997945,
+            "dom_nodes": 10707,
+            "js_heap_bytes": 14656280,
+            "filter_target": "187 Killer Pads",
+            "filter_ms": 109.71557300002314,
+            "sort_ms": 61.341216999979224,
+            "search_ms": 883.032435000001,
+            "table_first_ms": 151.68341399997007,
+            "table_reopen_ms": 119.37399400002323,
+            "switch_ms": 92.84350799996173,
+            "layout_preferences_verified": true
+          },
+          {
+            "status": "complete",
+            "table_viewport": 1440,
+            "ready_ms": 357.4668750000419,
+            "dom_nodes": 10707,
+            "js_heap_bytes": 14692076,
+            "filter_target": "187 Killer Pads",
+            "filter_ms": 110.71435200003907,
+            "sort_ms": 60.98111900000367,
+            "search_ms": 917.195250000048,
+            "table_first_ms": 206.12401199998567,
+            "table_reopen_ms": 116.35064900002908,
+            "switch_ms": 109.04442399996333,
+            "layout_preferences_verified": true
+          },
+          {
+            "status": "complete",
+            "table_viewport": 1440,
+            "ready_ms": 374.9234240000369,
+            "dom_nodes": 10707,
+            "js_heap_bytes": 14682172,
+            "filter_target": "187 Killer Pads",
+            "filter_ms": 110.5491209999891,
+            "sort_ms": 58.84189899999183,
+            "search_ms": 833.2192359999754,
+            "table_first_ms": 178.6289129999932,
+            "table_reopen_ms": 126.15214299998479,
+            "switch_ms": 111.29237400001148,
+            "layout_preferences_verified": true
+          }
+        ],
+        "metrics": {
+          "ready_ms": 357.4668750000419,
+          "dom_nodes": 10707,
+          "js_heap_bytes": 14692076,
+          "filter_ms": 110.23353600001428,
+          "sort_ms": 60.24952499999199,
+          "search_ms": 833.2192359999754,
+          "table_first_ms": 178.6289129999932,
+          "table_reopen_ms": 119.37399400002323,
+          "switch_ms": 108.21686799998861
+        },
+        "dispersion": {
+          "ready_ms": {
+            "samples": 5,
+            "mad": 17.456548999994993
+          },
+          "dom_nodes": {
+            "samples": 5,
+            "mad": 0
+          },
+          "js_heap_bytes": {
+            "samples": 5,
+            "mad": 14848
+          },
+          "filter_ms": {
+            "samples": 5,
+            "mad": 0.4808160000247881
+          },
+          "sort_ms": {
+            "samples": 5,
+            "mad": 1.0916919999872334
+          },
+          "search_ms": {
+            "samples": 5,
+            "mad": 16.955604000017047
+          },
+          "table_first_ms": {
+            "samples": 5,
+            "mad": 6.094220999977551
+          },
+          "table_reopen_ms": {
+            "samples": 5,
+            "mad": 2.919296999985818
+          },
+          "switch_ms": {
+            "samples": 5,
+            "mad": 0.8275559999747202
+          }
+        }
+      },
+      {
+        "sport": "top",
+        "width": 390,
+        "filter_target": "bmx",
+        "completed_trials": 5,
+        "attempted_trials": 5,
+        "samples": [
+          {
+            "status": "complete",
+            "table_viewport": null,
+            "ready_ms": 111.29994100000476,
+            "dom_nodes": 1628,
+            "js_heap_bytes": 2936556,
+            "filter_target": "bmx",
+            "filter_ms": 69.48528999998234,
+            "search_ms": 770.2048850000137,
+            "switch_ms": 459.84347899997374
+          },
+          {
+            "status": "complete",
+            "table_viewport": null,
+            "ready_ms": 110.21928299998399,
+            "dom_nodes": 1628,
+            "js_heap_bytes": 2936436,
+            "filter_target": "bmx",
+            "filter_ms": 69.89479900000151,
+            "search_ms": 754.544588000048,
+            "switch_ms": 436.51510199997574
+          },
+          {
+            "status": "complete",
+            "table_viewport": null,
+            "ready_ms": 98.1280160000315,
+            "dom_nodes": 1627,
+            "js_heap_bytes": 2936608,
+            "filter_target": "bmx",
+            "filter_ms": 69.23817999998573,
+            "search_ms": 737.269673999981,
+            "switch_ms": 376.8517909999937
+          },
+          {
+            "status": "complete",
+            "table_viewport": null,
+            "ready_ms": 99.03725000005215,
+            "dom_nodes": 1627,
+            "js_heap_bytes": 2936620,
+            "filter_target": "bmx",
+            "filter_ms": 53.45305399998324,
+            "search_ms": 752.4232460000203,
+            "switch_ms": 425.6079440000467
+          },
+          {
+            "status": "complete",
+            "table_viewport": null,
+            "ready_ms": 114.18626500002574,
+            "dom_nodes": 1628,
+            "js_heap_bytes": 2936556,
+            "filter_target": "bmx",
+            "filter_ms": 70.26800700003514,
+            "search_ms": 736.5330950000207,
+            "switch_ms": 466.9418270000024
+          }
+        ],
+        "metrics": {
+          "ready_ms": 110.21928299998399,
+          "dom_nodes": 1628,
+          "js_heap_bytes": 2936556,
+          "filter_ms": 69.48528999998234,
+          "search_ms": 752.4232460000203,
+          "switch_ms": 436.51510199997574
+        },
+        "dispersion": {
+          "ready_ms": {
+            "samples": 5,
+            "mad": 3.966982000041753
+          },
+          "dom_nodes": {
+            "samples": 5,
+            "mad": 0
+          },
+          "js_heap_bytes": {
+            "samples": 5,
+            "mad": 52
+          },
+          "filter_ms": {
+            "samples": 5,
+            "mad": 0.40950900001917034
+          },
+          "search_ms": {
+            "samples": 5,
+            "mad": 15.153572000039276
+          },
+          "switch_ms": {
+            "samples": 5,
+            "mad": 23.328376999998
+          }
+        }
+      }
+    ],
+    "errors": []
+  },
+  "reference": null,
+  "comparisons": [
+    {
+      "sport": "skate",
+      "width": 1440,
+      "metric": "ready_ms",
+      "value": 487.110087,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "skate",
+      "width": 1440,
+      "metric": "dom_nodes",
+      "value": 13577,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "skate",
+      "width": 1440,
+      "metric": "js_heap_bytes",
+      "value": 22424864,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "skate",
+      "width": 1440,
+      "metric": "filter_ms",
+      "value": 124.7385119999999,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "skate",
+      "width": 1440,
+      "metric": "sort_ms",
+      "value": 62.26135200000135,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "skate",
+      "width": 1440,
+      "metric": "search_ms",
+      "value": 850.4316509999999,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "skate",
+      "width": 1440,
+      "metric": "table_first_ms",
+      "value": 109.70735200000126,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "skate",
+      "width": 1440,
+      "metric": "table_reopen_ms",
+      "value": 128.87514499999816,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "skate",
+      "width": 1440,
+      "metric": "switch_ms",
+      "value": 833.1063909999993,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "ski",
+      "width": 1440,
+      "metric": "ready_ms",
+      "value": 814.1702979999973,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "ski",
+      "width": 1440,
+      "metric": "dom_nodes",
+      "value": 21724,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "ski",
+      "width": 1440,
+      "metric": "js_heap_bytes",
+      "value": 45579148,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "ski",
+      "width": 1440,
+      "metric": "filter_ms",
+      "value": 176.35059500000352,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "ski",
+      "width": 1440,
+      "metric": "sort_ms",
+      "value": 104.21004800000082,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "ski",
+      "width": 1440,
+      "metric": "search_ms",
+      "value": 999.8720820000017,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "ski",
+      "width": 1440,
+      "metric": "table_first_ms",
+      "value": 150.58988300000055,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "ski",
+      "width": 1440,
+      "metric": "table_reopen_ms",
+      "value": 133.20406899999944,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "ski",
+      "width": 1440,
+      "metric": "switch_ms",
+      "value": 450.2682399999976,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "ski",
+      "width": 1440,
+      "metric": "multi_length_170_ms",
+      "value": 115.3,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "ski",
+      "width": 1440,
+      "metric": "multi_waist_85_94_ms",
+      "value": 99,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "ski",
+      "width": 1440,
+      "metric": "multi_waist_95_104_ms",
+      "value": 102.6,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "ski",
+      "width": 1440,
+      "metric": "multi_clear_all_ms",
+      "value": 188.3,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "ski",
+      "width": 1440,
+      "metric": "multi_total_ms",
+      "value": 505.29999999999995,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "snowboard",
+      "width": 1440,
+      "metric": "ready_ms",
+      "value": 472.4274870000081,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "snowboard",
+      "width": 1440,
+      "metric": "dom_nodes",
+      "value": 14011,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "snowboard",
+      "width": 1440,
+      "metric": "js_heap_bytes",
+      "value": 19345856,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "snowboard",
+      "width": 1440,
+      "metric": "filter_ms",
+      "value": 143.79311900000175,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "snowboard",
+      "width": 1440,
+      "metric": "sort_ms",
+      "value": 86.65437499999825,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "snowboard",
+      "width": 1440,
+      "metric": "search_ms",
+      "value": 899.5849789999993,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "snowboard",
+      "width": 1440,
+      "metric": "table_first_ms",
+      "value": 133.8935399999973,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "snowboard",
+      "width": 1440,
+      "metric": "table_reopen_ms",
+      "value": 123.70595599999069,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "snowboard",
+      "width": 1440,
+      "metric": "switch_ms",
+      "value": 885.9818260000029,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "mtb",
+      "width": 1440,
+      "metric": "ready_ms",
+      "value": 950.7264799999975,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "mtb",
+      "width": 1440,
+      "metric": "dom_nodes",
+      "value": 23356,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "mtb",
+      "width": 1440,
+      "metric": "js_heap_bytes",
+      "value": 51342508,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "mtb",
+      "width": 1440,
+      "metric": "filter_ms",
+      "value": 193.0236930000101,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "mtb",
+      "width": 1440,
+      "metric": "sort_ms",
+      "value": 107.52307999999903,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "mtb",
+      "width": 1440,
+      "metric": "search_ms",
+      "value": 1116.6818700000003,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "mtb",
+      "width": 1440,
+      "metric": "table_first_ms",
+      "value": 160.492677000002,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "mtb",
+      "width": 1440,
+      "metric": "table_reopen_ms",
+      "value": 139.8470970000053,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "mtb",
+      "width": 1440,
+      "metric": "switch_ms",
+      "value": 349.65806000000157,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "mtb",
+      "width": 1440,
+      "metric": "multi_wheel_29_ms",
+      "value": 132.5,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "mtb",
+      "width": 1440,
+      "metric": "multi_tubeless_ms",
+      "value": 110.9,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "mtb",
+      "width": 1440,
+      "metric": "multi_width_2_4_ms",
+      "value": 114.4,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "mtb",
+      "width": 1440,
+      "metric": "multi_width_2_5_ms",
+      "value": 104.6,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "mtb",
+      "width": 1440,
+      "metric": "multi_width_2_6_ms",
+      "value": 108.9,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "mtb",
+      "width": 1440,
+      "metric": "multi_clear_all_ms",
+      "value": 134.6,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "mtb",
+      "width": 1440,
+      "metric": "multi_total_ms",
+      "value": 725.8,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "bmx",
+      "width": 1440,
+      "metric": "ready_ms",
+      "value": 387.0585460000002,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "bmx",
+      "width": 1440,
+      "metric": "dom_nodes",
+      "value": 12181,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "bmx",
+      "width": 1440,
+      "metric": "js_heap_bytes",
+      "value": 15008964,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "bmx",
+      "width": 1440,
+      "metric": "filter_ms",
+      "value": 143.62737000000197,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "bmx",
+      "width": 1440,
+      "metric": "sort_ms",
+      "value": 74.9118160000071,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "bmx",
+      "width": 1440,
+      "metric": "search_ms",
+      "value": 833.1435610000044,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "bmx",
+      "width": 1440,
+      "metric": "table_first_ms",
+      "value": 124.84549000000698,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "bmx",
+      "width": 1440,
+      "metric": "table_reopen_ms",
+      "value": 117.46415200000047,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "bmx",
+      "width": 1440,
+      "metric": "switch_ms",
+      "value": 116.743083999987,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "top",
+      "width": 1440,
+      "metric": "ready_ms",
+      "value": 127.37688500000513,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "top",
+      "width": 1440,
+      "metric": "dom_nodes",
+      "value": 1827,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "top",
+      "width": 1440,
+      "metric": "js_heap_bytes",
+      "value": 2879428,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "top",
+      "width": 1440,
+      "metric": "filter_ms",
+      "value": 57.98996299999999,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "top",
+      "width": 1440,
+      "metric": "search_ms",
+      "value": 803.9844760000124,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "top",
+      "width": 1440,
+      "metric": "switch_ms",
+      "value": 499.0631370000192,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "skate",
+      "width": 390,
+      "metric": "ready_ms",
+      "value": 418.08280699999887,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "skate",
+      "width": 390,
+      "metric": "dom_nodes",
+      "value": 12183,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "skate",
+      "width": 390,
+      "metric": "js_heap_bytes",
+      "value": 22212348,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "skate",
+      "width": 390,
+      "metric": "filter_ms",
+      "value": 111.78586599999107,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "skate",
+      "width": 390,
+      "metric": "sort_ms",
+      "value": 54.56910299998708,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "skate",
+      "width": 390,
+      "metric": "search_ms",
+      "value": 899.8057039999985,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "skate",
+      "width": 390,
+      "metric": "table_first_ms",
+      "value": 161.80329799998435,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "skate",
+      "width": 390,
+      "metric": "table_reopen_ms",
+      "value": 142.75002400000812,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "skate",
+      "width": 390,
+      "metric": "switch_ms",
+      "value": 700.6634750000085,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "ski",
+      "width": 390,
+      "metric": "ready_ms",
+      "value": 749.264674999984,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "ski",
+      "width": 390,
+      "metric": "dom_nodes",
+      "value": 20587,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "ski",
+      "width": 390,
+      "metric": "js_heap_bytes",
+      "value": 45413288,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "ski",
+      "width": 390,
+      "metric": "filter_ms",
+      "value": 142.88761299999896,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "ski",
+      "width": 390,
+      "metric": "sort_ms",
+      "value": 88.15743900000234,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "ski",
+      "width": 390,
+      "metric": "search_ms",
+      "value": 1000.0176240000001,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "ski",
+      "width": 390,
+      "metric": "table_first_ms",
+      "value": 236.21395999999368,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "ski",
+      "width": 390,
+      "metric": "table_reopen_ms",
+      "value": 125.77288499998394,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "ski",
+      "width": 390,
+      "metric": "switch_ms",
+      "value": 436.15302100000554,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "ski",
+      "width": 390,
+      "metric": "multi_length_170_ms",
+      "value": 98.5,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "ski",
+      "width": 390,
+      "metric": "multi_waist_85_94_ms",
+      "value": 98.3,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "ski",
+      "width": 390,
+      "metric": "multi_waist_95_104_ms",
+      "value": 86,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "ski",
+      "width": 390,
+      "metric": "multi_clear_all_ms",
+      "value": 155.7,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "ski",
+      "width": 390,
+      "metric": "multi_total_ms",
+      "value": 438.9,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "snowboard",
+      "width": 390,
+      "metric": "ready_ms",
+      "value": 441.1547079999873,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "snowboard",
+      "width": 390,
+      "metric": "dom_nodes",
+      "value": 12530,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "snowboard",
+      "width": 390,
+      "metric": "js_heap_bytes",
+      "value": 19246968,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "snowboard",
+      "width": 390,
+      "metric": "filter_ms",
+      "value": 110.59847599998466,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "snowboard",
+      "width": 390,
+      "metric": "sort_ms",
+      "value": 61.907299000013154,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "snowboard",
+      "width": 390,
+      "metric": "search_ms",
+      "value": 916.570887000009,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "snowboard",
+      "width": 390,
+      "metric": "table_first_ms",
+      "value": 181.32795799997984,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "snowboard",
+      "width": 390,
+      "metric": "table_reopen_ms",
+      "value": 139.08604400002514,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "snowboard",
+      "width": 390,
+      "metric": "switch_ms",
+      "value": 833.2115770000091,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "mtb",
+      "width": 390,
+      "metric": "ready_ms",
+      "value": 873.355429999996,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "mtb",
+      "width": 390,
+      "metric": "dom_nodes",
+      "value": 22213,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "mtb",
+      "width": 390,
+      "metric": "js_heap_bytes",
+      "value": 51296704,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "mtb",
+      "width": 390,
+      "metric": "filter_ms",
+      "value": 160.3616589999874,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "mtb",
+      "width": 390,
+      "metric": "sort_ms",
+      "value": 97.56440599999041,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "mtb",
+      "width": 390,
+      "metric": "search_ms",
+      "value": 1083.177840999997,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "mtb",
+      "width": 390,
+      "metric": "table_first_ms",
+      "value": 254.3412160000007,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "mtb",
+      "width": 390,
+      "metric": "table_reopen_ms",
+      "value": 139.19040699998732,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "mtb",
+      "width": 390,
+      "metric": "switch_ms",
+      "value": 351.8796240000229,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "mtb",
+      "width": 390,
+      "metric": "multi_wheel_29_ms",
+      "value": 131.8,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "mtb",
+      "width": 390,
+      "metric": "multi_tubeless_ms",
+      "value": 126.7,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "mtb",
+      "width": 390,
+      "metric": "multi_width_2_4_ms",
+      "value": 117.6,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "mtb",
+      "width": 390,
+      "metric": "multi_width_2_5_ms",
+      "value": 119.5,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "mtb",
+      "width": 390,
+      "metric": "multi_width_2_6_ms",
+      "value": 107.7,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "mtb",
+      "width": 390,
+      "metric": "multi_clear_all_ms",
+      "value": 122.4,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "mtb",
+      "width": 390,
+      "metric": "multi_total_ms",
+      "value": 728,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "bmx",
+      "width": 390,
+      "metric": "ready_ms",
+      "value": 357.4668750000419,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "bmx",
+      "width": 390,
+      "metric": "dom_nodes",
+      "value": 10707,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "bmx",
+      "width": 390,
+      "metric": "js_heap_bytes",
+      "value": 14692076,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "bmx",
+      "width": 390,
+      "metric": "filter_ms",
+      "value": 110.23353600001428,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "bmx",
+      "width": 390,
+      "metric": "sort_ms",
+      "value": 60.24952499999199,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "bmx",
+      "width": 390,
+      "metric": "search_ms",
+      "value": 833.2192359999754,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "bmx",
+      "width": 390,
+      "metric": "table_first_ms",
+      "value": 178.6289129999932,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "bmx",
+      "width": 390,
+      "metric": "table_reopen_ms",
+      "value": 119.37399400002323,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "bmx",
+      "width": 390,
+      "metric": "switch_ms",
+      "value": 108.21686799998861,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "top",
+      "width": 390,
+      "metric": "ready_ms",
+      "value": 110.21928299998399,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "top",
+      "width": 390,
+      "metric": "dom_nodes",
+      "value": 1628,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "top",
+      "width": 390,
+      "metric": "js_heap_bytes",
+      "value": 2936556,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "top",
+      "width": 390,
+      "metric": "filter_ms",
+      "value": 69.48528999998234,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "top",
+      "width": 390,
+      "metric": "search_ms",
+      "value": 752.4232460000203,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    },
+    {
+      "sport": "top",
+      "width": 390,
+      "metric": "switch_ms",
+      "value": 436.51510199997574,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "same_catalog": null,
+      "reference": null
+    }
+  ],
+  "size_comparisons": [
+    {
+      "sport": "skate",
+      "metric": "products",
+      "value": 2139,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "reference": null
+    },
+    {
+      "sport": "skate",
+      "metric": "html.raw_bytes",
+      "value": 290198,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "reference": null
+    },
+    {
+      "sport": "skate",
+      "metric": "html.gzip_bytes",
+      "value": 33778,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "reference": null
+    },
+    {
+      "sport": "skate",
+      "metric": "search_index.raw_bytes",
+      "value": 495786,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "reference": null
+    },
+    {
+      "sport": "skate",
+      "metric": "search_index.gzip_bytes",
+      "value": 68316,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "reference": null
+    },
+    {
+      "sport": "skate",
+      "metric": "page_data.raw_bytes",
+      "value": 2088726,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "reference": null
+    },
+    {
+      "sport": "skate",
+      "metric": "page_data.gzip_bytes",
+      "value": 262804,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "reference": null
+    },
+    {
+      "sport": "skate",
+      "metric": "initial_weight.raw_bytes",
+      "value": 2392028,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "reference": null
+    },
+    {
+      "sport": "skate",
+      "metric": "initial_weight.gzip_bytes",
+      "value": 300670,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "reference": null
+    },
+    {
+      "sport": "skate",
+      "metric": "weight_per_product.raw_bytes",
+      "value": 1118.29,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "reference": null
+    },
+    {
+      "sport": "skate",
+      "metric": "weight_per_product.gzip_bytes",
+      "value": 140.57,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "reference": null
+    },
+    {
+      "sport": "ski",
+      "metric": "products",
+      "value": 5404,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "reference": null
+    },
+    {
+      "sport": "ski",
+      "metric": "html.raw_bytes",
+      "value": 532961,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "reference": null
+    },
+    {
+      "sport": "ski",
+      "metric": "html.gzip_bytes",
+      "value": 53887,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "reference": null
+    },
+    {
+      "sport": "ski",
+      "metric": "search_index.raw_bytes",
+      "value": 1708887,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "reference": null
+    },
+    {
+      "sport": "ski",
+      "metric": "search_index.gzip_bytes",
+      "value": 225942,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "reference": null
+    },
+    {
+      "sport": "ski",
+      "metric": "page_data.raw_bytes",
+      "value": 6927480,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "reference": null
+    },
+    {
+      "sport": "ski",
+      "metric": "page_data.gzip_bytes",
+      "value": 803118,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "reference": null
+    },
+    {
+      "sport": "ski",
+      "metric": "initial_weight.raw_bytes",
+      "value": 7473545,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "reference": null
+    },
+    {
+      "sport": "ski",
+      "metric": "initial_weight.gzip_bytes",
+      "value": 861093,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "reference": null
+    },
+    {
+      "sport": "ski",
+      "metric": "weight_per_product.raw_bytes",
+      "value": 1382.97,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "reference": null
+    },
+    {
+      "sport": "ski",
+      "metric": "weight_per_product.gzip_bytes",
+      "value": 159.34,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "reference": null
+    },
+    {
+      "sport": "snowboard",
+      "metric": "products",
+      "value": 2615,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "reference": null
+    },
+    {
+      "sport": "snowboard",
+      "metric": "html.raw_bytes",
+      "value": 316337,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "reference": null
+    },
+    {
+      "sport": "snowboard",
+      "metric": "html.gzip_bytes",
+      "value": 34428,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "reference": null
+    },
+    {
+      "sport": "snowboard",
+      "metric": "search_index.raw_bytes",
+      "value": 804812,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "reference": null
+    },
+    {
+      "sport": "snowboard",
+      "metric": "search_index.gzip_bytes",
+      "value": 100489,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "reference": null
+    },
+    {
+      "sport": "snowboard",
+      "metric": "page_data.raw_bytes",
+      "value": 3046911,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "reference": null
+    },
+    {
+      "sport": "snowboard",
+      "metric": "page_data.gzip_bytes",
+      "value": 345281,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "reference": null
+    },
+    {
+      "sport": "snowboard",
+      "metric": "initial_weight.raw_bytes",
+      "value": 3376352,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "reference": null
+    },
+    {
+      "sport": "snowboard",
+      "metric": "initial_weight.gzip_bytes",
+      "value": 383797,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "reference": null
+    },
+    {
+      "sport": "snowboard",
+      "metric": "weight_per_product.raw_bytes",
+      "value": 1291.15,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "reference": null
+    },
+    {
+      "sport": "snowboard",
+      "metric": "weight_per_product.gzip_bytes",
+      "value": 146.77,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "reference": null
+    },
+    {
+      "sport": "mtb",
+      "metric": "products",
+      "value": 6568,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "reference": null
+    },
+    {
+      "sport": "mtb",
+      "metric": "html.raw_bytes",
+      "value": 557413,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "reference": null
+    },
+    {
+      "sport": "mtb",
+      "metric": "html.gzip_bytes",
+      "value": 55370,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "reference": null
+    },
+    {
+      "sport": "mtb",
+      "metric": "search_index.raw_bytes",
+      "value": 1923697,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "reference": null
+    },
+    {
+      "sport": "mtb",
+      "metric": "search_index.gzip_bytes",
+      "value": 244402,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "reference": null
+    },
+    {
+      "sport": "mtb",
+      "metric": "page_data.raw_bytes",
+      "value": 8077214,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "reference": null
+    },
+    {
+      "sport": "mtb",
+      "metric": "page_data.gzip_bytes",
+      "value": 903250,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "reference": null
+    },
+    {
+      "sport": "mtb",
+      "metric": "initial_weight.raw_bytes",
+      "value": 8647731,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "reference": null
+    },
+    {
+      "sport": "mtb",
+      "metric": "initial_weight.gzip_bytes",
+      "value": 962708,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "reference": null
+    },
+    {
+      "sport": "mtb",
+      "metric": "weight_per_product.raw_bytes",
+      "value": 1316.65,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "reference": null
+    },
+    {
+      "sport": "mtb",
+      "metric": "weight_per_product.gzip_bytes",
+      "value": 146.58,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "reference": null
+    },
+    {
+      "sport": "bmx",
+      "metric": "products",
+      "value": 965,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "reference": null
+    },
+    {
+      "sport": "bmx",
+      "metric": "html.raw_bytes",
+      "value": 326826,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "reference": null
+    },
+    {
+      "sport": "bmx",
+      "metric": "html.gzip_bytes",
+      "value": 35704,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "reference": null
+    },
+    {
+      "sport": "bmx",
+      "metric": "search_index.raw_bytes",
+      "value": 312586,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "reference": null
+    },
+    {
+      "sport": "bmx",
+      "metric": "search_index.gzip_bytes",
+      "value": 46841,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "reference": null
+    },
+    {
+      "sport": "bmx",
+      "metric": "page_data.raw_bytes",
+      "value": 1288118,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "reference": null
+    },
+    {
+      "sport": "bmx",
+      "metric": "page_data.gzip_bytes",
+      "value": 161985,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "reference": null
+    },
+    {
+      "sport": "bmx",
+      "metric": "initial_weight.raw_bytes",
+      "value": 1628048,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "reference": null
+    },
+    {
+      "sport": "bmx",
+      "metric": "initial_weight.gzip_bytes",
+      "value": 201777,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "reference": null
+    },
+    {
+      "sport": "bmx",
+      "metric": "weight_per_product.raw_bytes",
+      "value": 1687.1,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "reference": null
+    },
+    {
+      "sport": "bmx",
+      "metric": "weight_per_product.gzip_bytes",
+      "value": 209.1,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "reference": null
+    },
+    {
+      "sport": "top",
+      "metric": "products",
+      "value": 283,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "reference": null
+    },
+    {
+      "sport": "top",
+      "metric": "html.raw_bytes",
+      "value": 0,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "reference": null
+    },
+    {
+      "sport": "top",
+      "metric": "html.gzip_bytes",
+      "value": 20,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "reference": null
+    },
+    {
+      "sport": "top",
+      "metric": "search_index.raw_bytes",
+      "value": 126701,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "reference": null
+    },
+    {
+      "sport": "top",
+      "metric": "search_index.gzip_bytes",
+      "value": 24038,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "reference": null
+    },
+    {
+      "sport": "top",
+      "metric": "page_data.raw_bytes",
+      "value": 0,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "reference": null
+    },
+    {
+      "sport": "top",
+      "metric": "page_data.gzip_bytes",
+      "value": 0,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "reference": null
+    },
+    {
+      "sport": "top",
+      "metric": "initial_weight.raw_bytes",
+      "value": 139805,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "reference": null
+    },
+    {
+      "sport": "top",
+      "metric": "initial_weight.gzip_bytes",
+      "value": 28146,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "reference": null
+    },
+    {
+      "sport": "top",
+      "metric": "weight_per_product.raw_bytes",
+      "value": 494.01,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "reference": null
+    },
+    {
+      "sport": "top",
+      "metric": "weight_per_product.gzip_bytes",
+      "value": 99.46,
+      "rolling": null,
+      "earlier_window": null,
+      "recent_window": null,
+      "reference": null
+    }
+  ],
+  "filter_budget_excesses": []
+}
