@@ -11241,6 +11241,7 @@
           "fields": {
             "brand": 1.0,
             "color": 1.0,
+            "crank_length": 0.053,
             "image": 1.0,
             "kind": 1.0,
             "link": 0.316,
@@ -11315,7 +11316,7 @@
             "image": 1.0,
             "kind": 1.0,
             "link": 0.412,
-            "tire_width": 0.647,
+            "tire_width": 0.882,
             "wheel_size": 0.765
           },
           "items": 17
@@ -11326,6 +11327,7 @@
             "brand": 1.0,
             "color": 0.864,
             "drive_side": 0.318,
+            "driver": 0.227,
             "hub_type": 0.364,
             "image": 1.0,
             "kind": 1.0,
@@ -11343,7 +11345,7 @@
             "diameter_mm": 0.045,
             "diameters_mm": 0.045,
             "drive_side": 0.636,
-            "driver": 0.227,
+            "driver": 0.636,
             "hub_type": 0.5,
             "image": 1.0,
             "kind": 1.0,
@@ -11522,7 +11524,7 @@
             "color": 0.214,
             "image": 1.0,
             "kind": 1.0,
-            "tire_width": 0.929,
+            "tire_width": 1.0,
             "wheel_size": 0.286,
             "width": 0.286
           },
@@ -11562,6 +11564,7 @@
           "fields": {
             "brand": 1.0,
             "color": 0.444,
+            "crank_length": 0.111,
             "drive_side": 0.111,
             "image": 1.0,
             "kind": 1.0,
@@ -11845,7 +11848,8 @@
       "Pants",
       "Shirts",
       "Shoes",
-      "Shorts"
+      "Shorts",
+      "Skate"
     ],
     "Powers BMX": [
       "(none)",
