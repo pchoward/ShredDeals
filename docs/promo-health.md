@@ -6,7 +6,7 @@ Written by every promo check (`promo-check.yml`, `promo_health.py`). Last check:
 
 - Offers listed: 9 (5 from store mail).
 - Store pages read: 56 of 56.
-- Browser read: 5 read, 4 blocked, 0 failed.
+- Browser read: 9 read, 0 blocked, 0 failed.
 - Store mail: 84 mails from the last 45 days.
 
 ## Offers now
@@ -32,6 +32,7 @@ Sale wording that gave no offer. Check whether it's a sale the rules miss; sign-
 | Mail 2026-12-14 | Colorado Cyclist | 🔔 Holiday Bike Shipping Final Call | extra 10% |
 | Mail 2026-12-13 | Christy Sports | High quality rentals for every season! | coupon code |
 | Browser | Peter Glenn | https://www.peterglenn.com/ | in cart |
+| Browser | Source BMX US | https://us.sourcebmx.com/ | in cart |
 
 ## Inbox
 
@@ -112,12 +113,12 @@ None.
 
 | Store | Status | Pages |
 |---|---|---|
-| CCS | blocked | 0 |
+| CCS | ok | 1 |
 | Christy Sports | ok | 1 |
 | Peter Glenn | ok | 1 |
 | SkateWarehouse | ok | 1 |
-| Source BMX US | blocked | 0 |
+| Source BMX US | ok | 1 |
 | Tactics | ok | 1 |
-| Worldwide Cyclery | blocked | 0 |
+| Worldwide Cyclery | ok | 1 |
 | Zumiez | ok | 1 |
-| evo | blocked | 0 |
+| evo | ok | 2 |
