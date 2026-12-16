@@ -333,13 +333,50 @@ def feed_complete(state, store, feeds, day, previous_feeds=None):
     return usual >= FEED_MIN_PRODUCTS and current >= usual * FEED_COMPLETE_FRACTION
 
 
+# Catalog protection keeps a failed category's previous rows for at most this
+# many calendar days in a row (deal integrity audit, 2026-12-16). In the 30
+# runs before it, 217 of 236 failure streaks lasted 1-2 days; the longer ones
+# were stores that had gone (SkatePro 8-9 days, Sparky's 14) or sales that had
+# ended (Tactics Decks and SkateWarehouse Completes, 6 days of stale markdowns).
+RETAIN_MAX_DAYS = 2
+
+
+def failed_days_before(state, key, day):
+    """Calendar days in a row, ending the day before ``day``, on which ``key``'s
+    last recorded run failed. 0 when the day before was good or unrecorded."""
+    if not isinstance(state, dict):
+        return 0
+    by_day = {}
+    for run in state.get("runs") or []:
+        if isinstance(run, dict) and isinstance(run.get("results"), dict) and str(run.get("date") or "") < str(day):
+            result = run["results"].get(key)
+            if isinstance(result, dict):
+                by_day[str(run["date"])] = bool(result.get("failed"))
+    try:
+        cursor = datetime.date.fromisoformat(str(day)) - datetime.timedelta(days=1)
+    except ValueError:
+        return 0
+    streak = 0
+    while by_day.get(cursor.isoformat()):
+        streak += 1
+        cursor -= datetime.timedelta(days=1)
+    return streak
+
+
 def assess_run(current_data, failed_keys, health, day, suspect_keys=None, rule_excluded=None,
-               feeds=None, previous_feeds=None):
+               feeds=None, previous_feeds=None, reads=None):
     """Assess raw results before retention or first-miss rows inflate counts.
 
     A drop must be at least 50%, at least five items, and exceed three median
     absolute deviations. Small/variable categories and insufficient histories
     are left alone. Suspect scans use the existing failed-key safety path.
+
+    A drop is a sale that ended, not a short read, when the store's whole
+    sale feed was read (Shopify, ``feeds``) or when the scraper read at least
+    as many listings as the category usually keeps and fewer qualified
+    (``reads``: {key: listings read}, HTML stores). On 2026-12-16 Tactics read
+    380 deck tiles, none marked down any more, and the old guard kept 41
+    stale decks because it only saw the 0 kept.
     """
     failed = set(failed_keys or [])
     whole_store = set(suspect_keys or [])
@@ -374,10 +411,15 @@ def assess_run(current_data, failed_keys, health, day, suspect_keys=None, rule_e
                     store_name = split_key(key)[0]
                 except ValueError:
                     store_name = ""
+                read = int((reads or {}).get(key) or 0)
                 if store_name and feed_complete(health, store_name, feeds, day, previous_feeds):
                     suspect, reason = False, "sale_ended"
                     logger.info("%s: %s of about %s listed; its sale feed was read whole, so the sale shrank",
                                 key, actual, expected)
+                elif read >= expected:
+                    suspect, reason = False, "sale_ended"
+                    logger.info("%s: %s of about %s listed from %s listings read; the sale shrank",
+                                key, actual, expected, read)
         diagnostics = dict(baseline, actual_count=actual, percentage_change=change, reason=reason)
         entry = {"count": 0 if is_failed or suspect else actual,
                  "failed": bool(is_failed or suspect), "diagnostics": diagnostics}
