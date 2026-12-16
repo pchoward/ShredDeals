@@ -456,6 +456,7 @@ function press(key, extras) {
     let explodeGet = false;
     const rendered = [];
     const removed = [];
+    const resets = [];
     globalThis.turnstile = {
         render(el, options) {
             // Like Cloudflare's: nothing renders into an element outside the page.
@@ -466,6 +467,10 @@ function press(key, extras) {
             return id;
         },
         remove(id) { removed.push(id); },
+        reset(id) {
+            resets.push(id);
+            nextToken = "";
+        },
         getResponse(id) {
             if (explodeGet) throw new Error("Nothing to get response for");
             return rendered.some(item => item.id === id) ? nextToken : "";
@@ -511,6 +516,14 @@ function press(key, extras) {
     assert.equal(rendered.length, 1);
     assert.equal(rendered[0].options.sitekey, "0x4AAAAAAFjwOIPFNNUHi29X");
     assert.equal(document.getElementById("alertsTurnstileScript"), null);
+    for (const invalid of ["", "bad-address"]) {
+        document.getElementById("alertsEmail").value = invalid;
+        await submitSignup();
+        assert.equal(document.getElementById("alertsTurnstile"), slot);
+        assert.equal(resets.at(-1), rendered[0].id);
+        assert.equal(stagedPosts("/v1/subscribe").length, 0);
+    }
+    assert.equal(resets.length, 2);
     assert.equal(document.getElementById("alertsBody").textContent.includes("This is a local mock"), false);
     document.getElementById("alertsEmail").value = "rider@example.com";
     document.getElementById("alertsConsent").checked = true;
@@ -563,6 +576,9 @@ function press(key, extras) {
     assert.equal(document.querySelector(".alerts-status"), null);
     assert.equal(document.getElementById("alertsTitle").textContent, "Subscribe");
 
+    assert.equal(document.getElementById("alertsSubmit").disabled, false);
+    assert.equal(nextToken, "");
+    nextToken = "retry";
     stagedMode = "captcha";
     document.getElementById("alertsEmail").value = "rider@example.com";
     document.getElementById("alertsConsent").checked = true;
@@ -570,6 +586,7 @@ function press(key, extras) {
     assert.match(document.getElementById("alertsError").textContent, /captcha check failed/);
     assert.equal(document.querySelector(".alerts-status"), null);
 
+    nextToken = "retry-after-captcha";
     stagedMode = "throw";
     document.getElementById("alertsEmail").value = "rider@example.com";
     document.getElementById("alertsConsent").checked = true;
@@ -629,7 +646,8 @@ function press(key, extras) {
     await document.getElementById("alertsLinkForm").events.submit[0]({ preventDefault() {} });
     const linkPost = stagedPosts("/v1/link").pop();
     assert.deepEqual(JSON.parse(linkPost.options.body), { email: "pchoward@yahoo.com", turnstile_token: "link-token" });
-    assert.match(document.getElementById("alertsBody").textContent, /Check your email to confirm/);
+    assert.match(document.getElementById("alertsBody").textContent, /open the Manage alerts link/);
+    assert.doesNotMatch(document.getElementById("alertsBody").textContent, /were not saved/);
     assert.equal(document.querySelector(".alerts-status"), null);
 
     await clickLabel("Email me a link");
@@ -637,7 +655,7 @@ function press(key, extras) {
     stagedMode = "bad-token";
     nextToken = "link-token";
     await document.getElementById("alertsLinkForm").events.submit[0]({ preventDefault() {} });
-    assert.match(document.getElementById("alertsError").textContent, /invalid or already used/);
+    assert.match(document.getElementById("alertsError").textContent, /expired or already used/);
     assert.equal(document.querySelector(".alerts-status"), null);
     assert.equal(alertsUi.busy, false);
 })().catch(err => { console.error(err); process.exit(1); });
@@ -855,6 +873,12 @@ function fireChange(node) {
     assert.match(document.getElementById("alertsError").textContent, /at least one email/i);
     assert.match(document.getElementById("alertsError").textContent, /Nothing was saved/);
 
+    await openAlerts({ fragment: readAlertsFragment("#manage=manage-secret&signup=1") });
+    assert.match(document.getElementById("alertsLive").textContent, /already subscribed.*not saved/);
+    assert.equal(putCalls().length, 0);
+    await openAlerts({ fragment: readAlertsFragment("#manage=manage-secret") });
+    assert.equal(document.getElementById("alertsLive").textContent, "");
+
     // 3. Subscribe form with saved manage token: checking adds weekly via PUT, unchecking removes it
     sessionStorage.setItem("skatedeals.alerts.manage", "manage-secret");
     serverRules = [{ id: "r_digest", kind: "digest" }];
@@ -906,6 +930,7 @@ function fireChange(node) {
     document.getElementById("alertsManageWeeklySportski").checked = true;
     await fireChange(document.getElementById("alertsManageWeeklySportski"));
     assert.equal(putCalls().length, 4);
+    assert.equal(document.getElementById("alertsLive").textContent, "Saved");
     assert.deepEqual(JSON.parse(putCalls()[3].options.body).rules, [
         { kind: "digest" },
         { kind: "weekly", sports: ["ski"] }

@@ -9372,7 +9372,7 @@ const ALERTS_ERRORS = {
     signups_closed: "New signups are closed right now.",
     email_unavailable: "Email is unavailable right now.",
     service_unavailable: "Alerts are unavailable right now.",
-    invalid_token: "That link is invalid or already used.",
+    invalid_token: "That link is invalid, expired or already used. Request a fresh link below.",
     unavailable: "Email alerts coming soon.",
     body_too_large: "That request is too large.",
     origin_not_allowed: "This page is not allowed to call the alerts service.",
@@ -9482,7 +9482,11 @@ function readAlertsFragment(hash) {
     const verify = params.get("verify");
     if (verify) return { purpose: "verify", token: verify };
     const manage = params.get("manage");
-    if (manage) return { purpose: "manage", token: manage };
+    if (manage) {
+        const fragment = { purpose: "manage", token: manage };
+        if (params.get("signup") === "1") fragment.fromSignup = true;
+        return fragment;
+    }
     return null;
 }
 
@@ -9932,9 +9936,12 @@ function alertsApplyResult(state, kind, result) {
     }
     if ((kind === "subscribe" || kind === "link") && result.status === 202 && body.status === "check_email") {
         state.view = "check";
+        state.checkSignup = kind === "subscribe";
         state.active = false;
         state.prefs = null;
-        state.message = "Check your email to confirm.";
+        state.message = kind === "link"
+            ? "If your address is active, open the Manage alerts link in your email."
+            : "New signup? Check your email to confirm. Open “Confirm your ShredDeals alerts” to activate your selections.";
         return state;
     }
     if (kind === "verify" && result.status === 200 && body.status === "active" && body.manage_token && body.preferences && body.preferences.status === "active") {
@@ -9942,14 +9949,14 @@ function alertsApplyResult(state, kind, result) {
         state.active = true;
         state.token = String(body.manage_token);
         state.prefs = body.preferences;
-        state.message = "";
+        state.message = "You’re confirmed! Your alerts are active.";
         return state;
     }
-    if (kind === "preferences" && result.status === 200 && body.status === "active" && Array.isArray(body.rules)) {
+    if ((kind === "preferences" || kind === "save") && result.status === 200 && body.status === "active" && Array.isArray(body.rules)) {
         state.view = "manage";
         state.active = true;
         state.prefs = body;
-        state.message = "";
+        state.message = kind === "save" ? "Saved" : "";
         return state;
     }
     if (kind === "unsubscribe" && result.status === 200 && body.status === "unsubscribed") {
@@ -10255,6 +10262,27 @@ function rejectUnverifiedTurnstile() {
     return "Complete the verification check. Nothing was sent.";
 }
 
+// Keep the connected challenge and inputs on a failed signup or link request.
+// Return false to rebuild the form if Turnstile lost its widget.
+function resetAlertsForm(focusId) {
+    const formId = alertsUi.view === "signup" ? "alertsForm" : alertsUi.view === "relink" ? "alertsLinkForm" : "";
+    if (!formId || !document.getElementById(formId) || !document.getElementById("alertsTurnstile") ||
+        !alertsUi.turnstileWidget || !turnstileApiReady() || typeof turnstile.reset !== "function") return false;
+    try {
+        turnstile.reset(alertsUi.turnstileWidget);
+    } catch (err) {
+        return false;
+    }
+    const submit = document.getElementById("alertsSubmit");
+    if (submit) {
+        submit.disabled = false;
+        submit.removeAttribute("aria-busy");
+    }
+    const focus = document.getElementById(focusId || "");
+    if (focus && focus.focus) focus.focus();
+    return true;
+}
+
 function removeTurnstileWidget() {
     const widgetId = alertsUi.turnstileWidget;
     alertsUi.turnstileWidget = "";
@@ -10384,8 +10412,11 @@ function paintDown(body) {
 
 function paintCheck(body) {
     body.appendChild(alertsEl("p", "alerts-copy", alertsUi.message || "Check your email to confirm."));
-    body.appendChild(alertsEl("p", "alerts-hint", "If this address is already active, that email is a manage link and these rules were not saved."));
-    if (alertsUi.entry === "product") {
+    if (alertsUi.busy) return;
+    if (alertsUi.checkSignup) {
+        body.appendChild(alertsEl("p", "alerts-copy", "Already active? Look for “Your ShredDeals alerts link”. Your new selections were not saved. Open Manage alerts in that email to make changes."));
+    }
+    if (alertsUi.checkSignup && alertsUi.entry === "product") {
         body.appendChild(alertsEl("p", "alerts-hint", "This watch follows that one listing. It is not active until the email is verified."));
     }
     const actions = alertsEl("div", "alerts-actions");
@@ -10395,7 +10426,6 @@ function paintCheck(body) {
 }
 
 function paintDone(body) {
-    body.appendChild(alertsEl("p", "alerts-copy", alertsUi.message || "You are unsubscribed. No alerts will be sent."));
     body.appendChild(buttonEl("Create an alert", "alerts-secondary", "reset-signup"));
 }
 
@@ -10714,7 +10744,7 @@ function paintManage(body) {
     actions.appendChild(buttonEl("Delete my data", "alerts-danger", "delete"));
     body.appendChild(actions);
     if (alertsUi.confirm === "unsubscribe" || alertsUi.confirm === "delete") {
-        const note = alertsUi.confirm === "delete" ? "Delete the address and every alert?" : "Unsubscribe this address?";
+        const note = alertsUi.confirm === "delete" ? "Delete the address and every alert?" : "Stop all ShredDeals alert emails and delete every alert for this address, including Weekly Top deals?";
         body.appendChild(alertsEl("p", "alerts-copy", note));
         const row = alertsEl("div", "alerts-actions");
         row.appendChild(buttonEl(alertsUi.confirm === "delete" ? "Delete" : "Confirm unsubscribe", "alerts-danger", "confirm-" + alertsUi.confirm));
@@ -10770,8 +10800,16 @@ function paintAlerts(focusId) {
         done: "Alerts"
     };
     if (title) title.textContent = titles[alertsUi.view] || "Alerts";
+    clearTimeout(alertsUi.savedTimer);
     if (live) live.textContent = alertsUi.view === "check" ? "" : (alertsUi.message || "");
+    if (alertsUi.view === "manage") {
+        if (live && alertsUi.message === "Saved") {
+            alertsUi.savedTimer = setTimeout(() => { live.textContent = ""; }, 2500);
+        }
+        alertsUi.message = ""; // Do not repeat a success on a later edit or error.
+    }
     if (error) error.textContent = alertsUi.error || "";
+    if (alertsUi.error && resetAlertsForm(focusId)) return;
     removeTurnstileWidget();
     body.replaceChildren();
     if (alertsUi.view === "soon") paintSoon(body);
@@ -10789,6 +10827,7 @@ function paintAlerts(focusId) {
 function adoptAlerts(state) {
     if (state.view) alertsUi.view = state.view;
     alertsUi.message = state.message || "";
+    alertsUi.checkSignup = !!state.checkSignup;
     alertsUi.error = state.error || "";
     alertsUi.active = !!state.active;
     alertsUi.prefs = state.prefs || null;
@@ -10824,12 +10863,15 @@ async function verifyAlertsToken(token) {
     paintAlerts();
 }
 
-async function loadAlertsPreferences(token) {
+async function loadAlertsPreferences(token, fromSignup) {
     alertsUi.busy = true;
     const result = await alertsUi.client.getPreferences(token);
     alertsUi.busy = false;
     const state = alertsApplyResult({ active: false }, "preferences", result);
-    if (state.active) state.token = token;
+    if (state.active) {
+        state.token = token;
+        if (fromSignup) state.message = "You were already subscribed. Your new selections were not saved. Add or edit alerts below.";
+    }
     adoptAlerts(state);
     paintAlerts();
 }
@@ -10953,7 +10995,7 @@ async function saveManageWeekly() {
         paintAlerts();
         return;
     }
-    adoptAlerts(alertsApplyResult({ active: false }, "preferences", result));
+    adoptAlerts(alertsApplyResult({ active: false }, "save", result));
     paintAlerts("alertsManageWeekly");
 }
 
@@ -11043,7 +11085,7 @@ async function submitSignup(event) {
         } else if (saved.put) {
             const result = saved.put;
             if (result.status === 200 && result.body && result.body.status === "active") {
-                adoptAlerts(alertsApplyResult({ active: false }, "preferences", result));
+                adoptAlerts(alertsApplyResult({ active: false }, "save", result));
             } else {
                 alertsUi.error = alertsFailureMessage(result);
                 alertsUi.active = false;
@@ -11148,7 +11190,7 @@ async function submitEdit(event) {
     const result = await alertsUi.client.putPreferences(token, rules);
     alertsUi.busy = false;
     const previous = alertsUi.view;
-    const state = alertsApplyResult({ active: alertsUi.active, prefs: alertsUi.prefs, view: previous }, "preferences", result);
+    const state = alertsApplyResult({ active: alertsUi.active, prefs: alertsUi.prefs, view: previous }, "save", result);
     if (!(result.status === 200 && result.body && result.body.status === "active")) {
         alertsUi.error = alertsFailureMessage(result);
         alertsUi.view = "edit";
@@ -11180,7 +11222,7 @@ async function removeAlert(id) {
         paintAlerts();
         return;
     }
-    adoptAlerts(alertsApplyResult({ active: false }, "preferences", result));
+    adoptAlerts(alertsApplyResult({ active: false }, "save", result));
     paintAlerts();
 }
 
@@ -11286,6 +11328,7 @@ function ensureAlertsShell() {
     const live = alertsEl("p", "alerts-live", "");
     live.id = "alertsLive";
     live.setAttribute("role", "status");
+    live.setAttribute("aria-live", "polite");
     const error = alertsEl("p", "alerts-error", "");
     error.id = "alertsError";
     error.setAttribute("role", "alert");
@@ -11439,7 +11482,7 @@ async function openAlerts(options) {
         return;
     }
     if (options.fragment && options.fragment.purpose === "manage") {
-        await loadAlertsPreferences(options.fragment.token);
+        await loadAlertsPreferences(options.fragment.token, options.fragment.fromSignup);
         return;
     }
     if (options.manage) {
