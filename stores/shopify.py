@@ -708,7 +708,7 @@ class ShopifyScraper(Scraper):
             "availability": "Check store",
             "part": self.part,
             "store": self.shop.store,
-            "product_type": product_type,
+            "product_type": product_type,            "discount_source": "compare_at",
         }
         link = variant_link(product, url, cheapest)
         if link:

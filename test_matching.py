@@ -109,6 +109,7 @@ class WidthAndIdentityTests(unittest.TestCase):
             "name": "Spitfire Formula Four Conical Full 54mm 99a Wheels",
             "url": "https://example.com/spit-z",
             "price_new": "35.00",
+            "price_old": "50.00",
             "part": "Wheels",
             "store": "Zumiez",
         }
@@ -139,6 +140,7 @@ class WidthAndIdentityTests(unittest.TestCase):
             "name": "Independent Stage 11 Standard 149 Truck",
             "url": "https://example.com/indy-z",
             "price_new": "22.00",
+            "price_old": "30.00",
             "part": "Trucks",
             "store": "Zumiez",
         }

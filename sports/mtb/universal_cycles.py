@@ -172,7 +172,7 @@ class UniversalCyclesScraper(Scraper):
             if not self._keep(name, url, f"{price:.2f}", f"{msrp:.2f}"):
                 continue
             item = {"name": name, "url": url, "price_new": f"{price:.2f}", "price_old": f"{msrp:.2f}",
-                    "availability": "Check store", "part": self.part, "store": STORE}
+                    "availability": "Check store", "part": self.part, "store": STORE, "discount_source": "msrp"}
             brand = brands.from_title(name, sports.MTB.aliases_file())
             if brand:
                 item["brand"] = brand

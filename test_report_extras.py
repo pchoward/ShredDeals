@@ -212,10 +212,8 @@ class ReportExtraTests(unittest.TestCase):
         self.assertIn("card-off high", deck_card)
         self.assertNotIn("No list price", deck_card)
         cat = json.loads(html.split('<script type="application/json" id="catalogJson">', 1)[1].split("</script>", 1)[0])
-        bolts = next(v for v in cat["items"].values() if "Independent Black Crossbolts" in v["name"])
-        self.assertNotIn("original", bolts)
-        self.assertNotIn("discount", bolts)
-        self.assertIn("No list price", html)
+        # No list price, no proven markdown: not published (filters.deal_evidence_reason).
+        self.assertFalse(any("Independent Black Crossbolts" in v["name"] for v in cat["items"].values()))
 
     def test_nav_scan_label_and_brand_case_merge(self):
         low = _deck("50.00", "https://example.com/low", "Tactics", "5boro Lucky Candle Brooklyn 8.25 Skateboard Deck")

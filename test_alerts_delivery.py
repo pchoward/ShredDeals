@@ -354,7 +354,7 @@ class KindsTests(Base):
 
     def test_digest_filters_cap_and_once_a_day(self):
         previous = {"Zumiez_Decks": _filler("z", 60), "Zumiez_Wheels": [{"name": "Spitfire Formula Four 54mm 99a Wheels", "url": "https://www.zumiez.com/sf.html",
-                                                                         "price_new": "44.99", "price_old": "44.99", "part": "Wheels", "store": "Zumiez"}]}
+                                                                         "price_new": "44.99", "price_old": "54.99", "part": "Wheels", "store": "Zumiez"}]}
         news = [_deck(f"New Deck {n} 8.{n % 10} Skateboard Deck", f"https://www.zumiez.com/new-{n}.html", f"{30 + n // 2}.99", width=8 + (n % 10) / 10)
                 for n in range(40)]
         catalog = {"Zumiez_Decks": _filler("z", 60) + news, "Zumiez_Wheels": [dict(previous["Zumiez_Wheels"][0], price_new="34.99")]}

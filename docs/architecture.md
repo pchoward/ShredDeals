@@ -103,7 +103,11 @@ sale that had ended (docs/deal-integrity.md).
 
 **Listing rules** (`filters.py`, `sports/rules.py`): only real markdowns
 against the store's own regular price, at least 5% and $2 off (decks 10% for
-known brands, 15% unknown; apparel 20%).
+known brands, 15% unknown; apparel 20%). Every listing needs markdown
+evidence (`filters.deal_evidence_reason`, policy in `docs/deal-integrity.md`):
+a sale page or a "SALE" label alone isn't enough. The deploy's "Check deal
+integrity" step (`deal_integrity.py`) refuses a build that publishes a
+listing without one.
 
 ## 3. Build and deploy (site out)
 
