@@ -38751,16 +38751,15 @@
           }
         },
         "CCS_Decks": {
-          "count": 0,
-          "failed": true,
-          "suspect": true,
+          "count": 12,
+          "failed": false,
           "diagnostics": {
             "expected_count": 18.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 1.0,
-            "actual_count": 8,
-            "percentage_change": -55.6,
-            "reason": "partial_catalog_drop"
+            "actual_count": 12,
+            "percentage_change": -33.3,
+            "reason": "normal_variation"
           }
         },
         "CCS_Protection": {
@@ -38790,25 +38789,25 @@
           }
         },
         "CCS_Trucks": {
-          "count": 0,
+          "count": 3,
           "failed": false,
           "diagnostics": {
             "expected_count": 1.5,
             "baseline_samples": 14,
             "median_absolute_deviation": 1.5,
-            "actual_count": 0,
-            "percentage_change": -100.0,
+            "actual_count": 3,
+            "percentage_change": 100.0,
             "reason": "normal_variation"
           }
         },
         "CCS_Wheels": {
-          "count": 0,
+          "count": 4,
           "failed": false,
           "diagnostics": {
             "expected_count": 0.0,
             "baseline_samples": 6,
             "median_absolute_deviation": 0.0,
-            "actual_count": 0,
+            "actual_count": 4,
             "percentage_change": null,
             "reason": "normal_variation"
           }
@@ -38946,14 +38945,14 @@
           }
         },
         "Exodus_Decks": {
-          "count": 12,
+          "count": 11,
           "failed": false,
           "diagnostics": {
             "expected_count": 13.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 0.0,
-            "actual_count": 12,
-            "percentage_change": -7.7,
+            "actual_count": 11,
+            "percentage_change": -15.4,
             "reason": "normal_variation"
           }
         },
@@ -39443,12 +39442,11 @@
           "count": 9,
           "failed": false,
           "diagnostics": {
-            "expected_count": 10.0,
+            "expected_count": 14.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 0.0,
-            "rule_excluded": 4,
             "actual_count": 9,
-            "percentage_change": -10.0,
+            "percentage_change": -35.7,
             "reason": "normal_variation"
           }
         },
@@ -39681,14 +39679,14 @@
           }
         },
         "TGM_Completes": {
-          "count": 55,
+          "count": 57,
           "failed": false,
           "diagnostics": {
             "expected_count": 69.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 4.5,
-            "actual_count": 55,
-            "percentage_change": -20.3,
+            "actual_count": 57,
+            "percentage_change": -17.4,
             "reason": "normal_variation"
           }
         },
@@ -39781,13 +39779,12 @@
           "count": 0,
           "failed": false,
           "diagnostics": {
-            "expected_count": 0,
+            "expected_count": 8.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 0.0,
-            "rule_excluded": 9,
             "actual_count": 0,
-            "percentage_change": null,
-            "reason": "normal_variation"
+            "percentage_change": -100.0,
+            "reason": "sale_ended"
           }
         },
         "Tactics_Completes": {
@@ -39854,25 +39851,23 @@
           "count": 0,
           "failed": false,
           "diagnostics": {
-            "expected_count": 0,
+            "expected_count": 7.0,
             "baseline_samples": 12,
             "median_absolute_deviation": 0.0,
-            "rule_excluded": 115,
             "actual_count": 0,
-            "percentage_change": null,
-            "reason": "normal_variation"
+            "percentage_change": -100.0,
+            "reason": "sale_ended"
           }
         },
         "Tactics_Wheels": {
           "count": 0,
           "failed": false,
           "diagnostics": {
-            "expected_count": 0,
+            "expected_count": 1.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 0.0,
-            "rule_excluded": 73,
             "actual_count": 0,
-            "percentage_change": null,
+            "percentage_change": -100.0,
             "reason": "normal_variation"
           }
         },
@@ -40106,10 +40101,10 @@
           }
         }
       },
-      "scanned_at": "2026-12-16T17:56:15+00:00",
+      "scanned_at": "2026-12-16T19:01:48+00:00",
       "feeds": {
         "TGM": 25048,
-        "Kinetic": 2216,
+        "Kinetic": 2217,
         "NHS": 1344,
         "SPoT": 10803,
         "Exodus": 13852,
@@ -40178,7 +40173,7 @@
     },
     "TGM_Completes": {
       "date": "2026-12-16",
-      "count": 55
+      "count": 57
     },
     "TGM_Decks": {
       "date": "2026-12-16",
@@ -40266,7 +40261,7 @@
     },
     "Exodus_Decks": {
       "date": "2026-12-16",
-      "count": 12
+      "count": 11
     },
     "SkatePro_Protection": {
       "date": "2026-11-17",
@@ -40387,6 +40382,18 @@
     "NHS_Wheels": {
       "date": "2026-12-16",
       "count": 13
+    },
+    "CCS_Decks": {
+      "date": "2026-12-16",
+      "count": 12
+    },
+    "CCS_Trucks": {
+      "date": "2026-12-16",
+      "count": 3
+    },
+    "CCS_Wheels": {
+      "date": "2026-12-16",
+      "count": 4
     }
   },
   "completeness_baseline": {
@@ -40624,10 +40631,6 @@
     ],
     "CCS_Decks": [
       {
-        "date": "2026-11-29",
-        "count": 20
-      },
-      {
         "date": "2026-11-30",
         "count": 19
       },
@@ -40677,6 +40680,10 @@
       },
       {
         "date": "2026-12-15",
+        "count": 12
+      },
+      {
+        "date": "2026-12-16",
         "count": 12
       }
     ],
@@ -40851,7 +40858,7 @@
       },
       {
         "date": "2026-12-16",
-        "count": 0
+        "count": 3
       }
     ],
     "CCS_Wheels": [
@@ -40881,7 +40888,7 @@
       },
       {
         "date": "2026-12-16",
-        "count": 0
+        "count": 4
       }
     ],
     "Deathgear_Accessories": [
@@ -41577,7 +41584,7 @@
       },
       {
         "date": "2026-12-16",
-        "count": 12
+        "count": 11
       }
     ],
     "Exodus_Packs": [
@@ -45173,7 +45180,7 @@
       },
       {
         "date": "2026-12-16",
-        "count": 55
+        "count": 57
       }
     ],
     "TGM_Decks": [
