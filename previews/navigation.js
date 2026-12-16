@@ -1645,23 +1645,35 @@
                 return false;
             }
         }
+        // An email dialog is usable before catalog hydration. Keep the true
+        // loading/error flags so closing it restores the correct overlay.
+        function syncCatalogOverlay() {
+            const loading = frame.hasAttribute("data-loading");
+            const failed = frame.hasAttribute("data-error");
+            const child = frame.contentDocument;
+            const alerts = (loading || failed) && child?.body?.classList.contains("alerts-open") &&
+                isActiveCatalogDocument(frame.contentWindow, child);
+            loadingStatus.hidden = !loading || alerts;
+            loadingAnnouncement.textContent = loading && !alerts ? "Loading catalog…" : "";
+            if (catalogErrorNode) catalogErrorNode.hidden = !failed || alerts;
+            const blocked = (loading || failed) && !alerts;
+            frame.toggleAttribute("data-blocked", blocked);
+            frame.inert = blocked;
+            frame.setAttribute("aria-hidden", String(frame.hidden || blocked));
+            frame.tabIndex = frame.hidden || blocked ? -1 : 0;
+            shellSearch.disabled = loading || failed || (frame.hidden && !(crossSport && (onTop() || onGlobalSearch())));
+        }
         function paintCatalogError(errorState) {
             const hasError = Boolean(errorState);
             doc.body.classList.toggle("catalog-error-open", hasError);
             frame.toggleAttribute("data-error", hasError);
-            if (catalogErrorNode) catalogErrorNode.hidden = !hasError;
             if (hasError) {
                 doc.body.classList.remove("catalog-loading");
-                loadingStatus.hidden = true;
-                loadingAnnouncement.textContent = "";
                 frame.removeAttribute("data-loading");
-                frame.inert = true;
-                frame.setAttribute("aria-hidden", "true");
-                frame.tabIndex = -1;
-                shellSearch.disabled = true;
                 if (catalogErrorMessage) {
                     catalogErrorMessage.textContent = errorState.message || "Could not load this catalog. Try again.";
                 }
+                syncCatalogOverlay();
             } else {
                 failedRetry = null;
             }
@@ -1669,14 +1681,8 @@
         function paintCatalogLoading(loading) {
             if (loading) paintCatalogError(null);
             doc.body.classList.toggle("catalog-loading", loading);
-            loadingStatus.hidden = !loading;
-            loadingAnnouncement.textContent = loading ? "Loading catalog…" : "";
             frame.toggleAttribute("data-loading", loading);
-            const blocked = loading || frame.hasAttribute("data-error");
-            frame.inert = blocked;
-            frame.setAttribute("aria-hidden", String(frame.hidden || blocked));
-            frame.tabIndex = frame.hidden || blocked ? -1 : 0;
-            shellSearch.disabled = blocked || (frame.hidden && !(crossSport && (onTop() || onGlobalSearch())));
+            syncCatalogOverlay();
         }
         function catalogReady(child, catalogDocument) {
             // Navigations reuse the iframe's WindowProxy. Only the active
@@ -1863,7 +1869,7 @@
         });
         brand.addEventListener("click", () => choose("skate", "sport"));
         render();
-        return { render, choose, chooseView, state: () => state(win.location.href, config), closeCategories, registerCategories, catalogReady, catalogFailed, openPhoneFilters, closePhoneFilters, crossSport, paintSearchCounts,
+        return { render, choose, chooseView, state: () => state(win.location.href, config), closeCategories, registerCategories, catalogReady, catalogFailed, syncCatalogOverlay, openPhoneFilters, closePhoneFilters, crossSport, paintSearchCounts,
             handlesSearchPreview: () => instantPreview?.ownsPopup(), bridgeVersion: config.bridgeVersion };
     }
     return { state, navigate, categoryURL, baseCategoryCounts, skateURL, catalogURL, mergeSkateURL, nextIndex, mount };

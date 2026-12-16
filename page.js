@@ -9328,6 +9328,7 @@ document.addEventListener("DOMContentLoaded", bootPage);
 const ALERTS_API_BASE = "";
 const ALERTS_CONSENT_VERSION = "2026-10";
 const ALERTS_SESSION_KEY = "skatedeals.alerts.manage";
+const ALERTS_RESUME_KEY = ALERTS_SESSION_KEY + ".open";
 const ALERTS_PARTS = ["Decks", "Wheels", "Trucks", "Bearings"];
 const ALERTS_CATALOG_PARTS = ["Decks", "Trucks", "Wheels", "Bearings", "Sneakers", "Accessories", "Completes", "Protection"];
 const ALERTS_DIGEST_EVENTS = ["new", "drop", "low"];
@@ -9493,7 +9494,13 @@ function readAlertsFragment(hash) {
 function consumeAlertsFragment() {
     if (typeof location === "undefined") return null;
     const parsed = readAlertsFragment(location.hash || "");
-    if (!parsed || typeof history === "undefined" || !history.replaceState) return parsed;
+    if (!parsed) return null;
+    // Keep a one-time verify token only in this call's memory. The successful
+    // exchange stores a reusable manage token. Never replay verify on reload.
+    if (parsed.purpose === "manage") storeManageToken(parsed.token);
+    else clearManageToken();
+    try { alertsStorage()?.setItem(ALERTS_RESUME_KEY, location.pathname); } catch (_) {}
+    if (typeof history === "undefined" || !history.replaceState) return parsed;
     history.replaceState(null, "", (location.pathname || "/") + (location.search || ""));
     return parsed;
 }
@@ -9539,7 +9546,24 @@ function storeManageToken(token) {
     }
 }
 
+function forgetAlertsResume() {
+    try { alertsStorage()?.removeItem(ALERTS_RESUME_KEY); } catch (_) {}
+}
+
+function resumeAlertsOnReload() {
+    try {
+        if (alertsStorage()?.getItem(ALERTS_RESUME_KEY) !== location.pathname) return false;
+        // The bridge may still be downloading. On a shell reload the
+        // iframe itself reports "navigate", so consult the same-origin host.
+        const host = window.parent.location.origin === location.origin ? window.parent : window;
+        if (host.performance.getEntriesByType("navigation")[0]?.type === "reload") return true;
+        forgetAlertsResume();
+    } catch (_) {}
+    return false;
+}
+
 function clearManageToken() {
+    forgetAlertsResume();
     alertsUi.token = "";
     const store = alertsStorage();
     if (!store) return;
@@ -11369,6 +11393,7 @@ function isAlertsOpen() {
 }
 
 function closeAlerts() {
+    forgetAlertsResume();
     alertsUi.open = false;
     setHidden(document.getElementById("alertsRoot"), true);
     if (document.body && document.body.classList) document.body.classList.remove("alerts-open");
@@ -11485,6 +11510,12 @@ async function openAlerts(options) {
         await loadAlertsPreferences(options.fragment.token, options.fragment.fromSignup);
         return;
     }
+    if (options.resume && !readManageToken()) {
+        alertsUi.view = "relink";
+        alertsUi.error = "Confirmation was interrupted. Request a new link to manage your alerts.";
+        paintAlerts("alertsLinkEmail");
+        return;
+    }
     if (options.manage) {
         const saved = readManageToken();
         if (saved) {
@@ -11536,6 +11567,7 @@ function wireAlerts() {
     }
     const parsed = consumeAlertsFragment();
     if (parsed) openAlerts({ fragment: parsed });
+    else if (resumeAlertsOnReload()) openAlerts({ manage: true, resume: true });
 }
 
 if (typeof document !== "undefined") document.addEventListener("DOMContentLoaded", wireAlerts);
