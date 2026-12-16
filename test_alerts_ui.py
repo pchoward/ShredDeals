@@ -438,6 +438,7 @@ function jsonResponse(status, body, headers) {
 
     await openAlerts({ fragment: { purpose: "verify", token: "verify-secret" } });
     assert.equal(document.getElementById("alertsTitle").textContent, "Manage alerts");
+    assert.match(document.getElementById("alertsLive").textContent, /confirmed/);
     assert.equal(document.querySelector(".alerts-status").textContent, "Active");
     assert.equal(sessionStorage.getItem("skatedeals.alerts.manage"), "manage-secret");
     assert.equal(location.hash, "");
@@ -463,9 +464,13 @@ function jsonResponse(status, body, headers) {
     assert.equal(saved.rules[0].name, undefined);
     assert.equal(document.querySelector(".alerts-status").textContent, "Active");
 
+    assert.equal(document.getElementById("alertsLive").textContent, "Saved");
+    assert.equal(document.getElementById("alertsLive").getAttribute("aria-live"), "polite");
     await clickButton("Unsubscribe");
+    assert.match(document.getElementById("alertsBody").textContent, /every alert.*Weekly Top deals/);
     await clickButton("Confirm unsubscribe");
-    assert.match(document.getElementById("alertsBody").textContent, /unsubscribed/i);
+    assert.match(document.getElementById("alertsLive").textContent, /unsubscribed/i);
+    assert.doesNotMatch(document.getElementById("alertsBody").textContent, /unsubscribed/i);
     assert.equal(document.querySelector(".alerts-status"), null);
     assert.equal(sessionStorage.getItem("skatedeals.alerts.manage"), null);
     assert.equal(location.hash, "");

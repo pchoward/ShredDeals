@@ -63,13 +63,13 @@ async function sendVerification(ctx, subscriber) {
   return send(ctx, subscriber, verificationEmail({ verify: fragmentLink(ctx.settings.manageUrl, "verify", token) }));
 }
 
-async function sendManageLink(ctx, subscriber) {
+async function sendManageLink(ctx, subscriber, fromSignup = false) {
   const token = await issueToken(ctx, subscriber.id, "manage", MANAGE_TTL);
   const unsubscribe = (await links(ctx, subscriber.id)).unsubscribe;
   return send(
     ctx,
     subscriber,
-    manageLinkEmail({ manage: fragmentLink(ctx.settings.manageUrl, "manage", token) }),
+    manageLinkEmail({ manage: fragmentLink(ctx.settings.manageUrl, "manage", token) + (fromSignup ? "&signup=1" : "") }),
     { "List-Unsubscribe": `<${unsubscribe}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" },
   );
 }
@@ -135,7 +135,7 @@ export async function subscribe(ctx, request) {
   let outcome;
   if (subscriber && subscriber.status === "active") {
     // Never change an active subscriber's rules from an unauthenticated form.
-    outcome = await sendManageLink(ctx, subscriber);
+    outcome = await sendManageLink(ctx, subscriber, true);
   } else {
     if (!subscriber) {
       if ((await activeCount(ctx)) >= ctx.settings.maxActiveSubscribers) throw new HttpError(503, "signups_closed");
@@ -296,7 +296,7 @@ export async function unsubscribePage(ctx, request) {
   const action = `${ctx.settings.apiUrl}/v1/unsubscribe?token=${encodeURIComponent(token)}`;
   const body = valid
     ? `<form method="post" action="${action.replace(/"/g, "&quot;")}"><input type="hidden" name="List-Unsubscribe" value="One-Click">
-<p>Stop all ShredDeals alert emails to this address and delete your alert settings?</p>
+<p>Stop all ShredDeals alert emails to this address and delete all your alerts, including Weekly Top deals?</p>
 <button type="submit" style="font-size:16px;padding:10px 16px">Unsubscribe</button></form>`
     : "<p>This unsubscribe link is not valid. If you already unsubscribed, nothing else is needed.</p>";
   return html(valid ? 200 : 400, `<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1">

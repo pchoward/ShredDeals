@@ -75,8 +75,10 @@ test("responses never reveal whether an address is subscribed", async () => {
   const sent = (await outbox(env)).slice(before.length);
   assert.equal(sent.find((row) => row.to_addr === "rider@example.com").subject, "Your ShredDeals alerts link");
 
+  assert.match(sent.find(row => row.to_addr === "rider@example.com").text_body, /#manage=[\w-]+&signup=1/);
   const linkKnown = await api.call("POST", "/v1/link", { body: { email: "rider@example.com", turnstile_token: "mock-turnstile-pass" } });
   const linkUnknown = await api.call("POST", "/v1/link", { body: { email: "nobody@example.com", turnstile_token: "mock-turnstile-pass" } });
+  assert.doesNotMatch((await outbox(env)).at(-1).text_body, /&signup=1/);
   assert.deepEqual([linkKnown.status, linkKnown.data], [linkUnknown.status, linkUnknown.data]);
 });
 
@@ -156,6 +158,7 @@ test("one-click unsubscribe (RFC 8058) deletes the subscriber and their data", a
   const page = await api.call("GET", `/v1/unsubscribe?token=${token}`);
   assert.equal(page.status, 200);
   assert.match(page.data, /<form method="post"/);
+  assert.match(page.data, /including Weekly Top deals/);
   assert.ok(await env.DB.prepare("SELECT id FROM subscribers").first(), "GET never unsubscribes");
 
   const oneClick = await api.call("POST", `/v1/unsubscribe?token=${token}`, {
