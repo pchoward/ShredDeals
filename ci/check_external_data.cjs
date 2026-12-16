@@ -174,6 +174,43 @@ async function assertEventually(predicate, message = 'condition met') {
       assert.equal(frameURL.searchParams.get('type'), 'helmets');
       await entry.close();
 
+      // A direct verification email can open the dialog before the async
+      // header bridge arrives. Exercise pointer input on that first page.
+      const verify = await context.newPage();
+      let releaseBridge;
+      const bridgeGate = new Promise(resolve => { releaseBridge = resolve; });
+      let bridgeHeld = false;
+      let verifies = 0;
+      await verify.route('**/*', async route => {
+        const url = new URL(route.request().url());
+        if (url.pathname === '/v1/verify') {
+          verifies++;
+          const step = require('../tests/fixtures/alerts-api-examples.json').steps.find(s => s.name === 'verify');
+          return route.fulfill({ headers: { 'Access-Control-Allow-Origin': base }, json: step.response.body });
+        }
+        if (url.origin !== base) return route.abort();
+        if (url.pathname === '/navigation/skate-bridge.js') {
+          bridgeHeld = true;
+          await bridgeGate;
+        }
+        return route.continue();
+      });
+      await verify.goto(base + '/?sport=skate#verify=first-use', { waitUntil: 'commit' });
+      const panel = verify.frameLocator('#skateFrame').locator('#alertsRoot');
+      await panel.getByText('Manage alerts', { exact: true }).waitFor();
+      await assertEventually(() => bridgeHeld, 'bridge request held');
+      assert(await verify.locator('#catalogLoading').isHidden(), 'verify dialog takes precedence over the loader');
+      await panel.getByRole('button', { name: 'Add alert' }).click();
+      await panel.locator('#alertsBrand').fill('Test');
+      await panel.getByRole('button', { name: 'Cancel' }).click();
+      assert.equal(new URL(verify.url()).hash, '');
+      releaseBridge();
+      await verify.waitForSelector('#skateFrame:not([data-loading])');
+      await panel.getByRole('button', { name: 'Close', exact: true }).click();
+      assert.equal(verifies, 1);
+      assert(await verify.locator('#catalogLoading').isHidden());
+      await verify.close();
+
       // Exercise real clicks through the shell while the underlying catalog is pending.
       for (const [key, apiPath] of [['manage', '/v1/preferences'], ['verify', '/v1/verify']]) {
         const mail = await context.newPage();

@@ -11394,11 +11394,21 @@ function isAlertsOpen() {
     return !!(alertsUi.open && root && !root.hidden);
 }
 
+function showAlertsDialog(open) {
+    alertsUi.open = open;
+    setHidden(document.getElementById("alertsRoot"), !open);
+    if (document.body && document.body.classList) {
+        if (open) document.body.classList.add("alerts-open");
+        else document.body.classList.remove("alerts-open");
+    }
+    // Email links can open before the async catalog bridge is installed.
+    // frameElement is null for standalone or cross-origin documents.
+    window.frameElement?.dispatchEvent(new Event("shreddeals:alerts-visibility"));
+}
+
 function closeAlerts() {
     forgetAlertsResume();
-    alertsUi.open = false;
-    setHidden(document.getElementById("alertsRoot"), true);
-    if (document.body && document.body.classList) document.body.classList.remove("alerts-open");
+    showAlertsDialog(false);
     if (alertsUi.returnFocus && alertsUi.returnFocus.focus) alertsUi.returnFocus.focus();
 }
 
@@ -11483,7 +11493,6 @@ async function openAlerts(options) {
     alertsUi.returnFocus = options.returnFocus || (typeof document !== "undefined" && document.activeElement) || null;
     alertsUi.config = alertsPageConfig();
     alertsUi.client = createAlertsClient(alertsUi.config);
-    alertsUi.open = true;
     alertsUi.error = "";
     alertsUi.message = "";
     alertsUi.confirm = "";
@@ -11492,8 +11501,7 @@ async function openAlerts(options) {
     alertsUi.healthUnread = false;
     alertsUi.consent = false;
     alertsUi.trigger = "below";
-    if (document.body && document.body.classList) document.body.classList.add("alerts-open");
-    setHidden(document.getElementById("alertsRoot"), false);
+    showAlertsDialog(true);
     if (options.draft) alertsUi.draft = options.draft;
     else if (!options.fragment && !options.manage) alertsUi.draft = blankAlertDraft();
     else if (!alertsUi.draft) alertsUi.draft = blankAlertDraft();

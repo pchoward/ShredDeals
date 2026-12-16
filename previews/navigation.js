@@ -1663,6 +1663,21 @@
             frame.tabIndex = frame.hidden || blocked ? -1 : 0;
             shellSearch.disabled = loading || failed || (frame.hidden && !(crossSport && (onTop() || onGlobalSearch())));
         }
+        frame.addEventListener("shreddeals:alerts-visibility", () => {
+            const child = frame.contentDocument;
+            if (!isActiveCatalogDocument(frame.contentWindow, child)) return;
+            // The frame may have consumed the token before its history bridge
+            // loaded. Scrub the matching shell fragment without reloading it.
+            const url = new URL(win.location.href);
+            const fragment = new URLSearchParams(url.hash.slice(1));
+            if (!child.location.hash && (fragment.has("verify") || fragment.has("manage")) &&
+                url.hash === new URL(frame.dataset.currentURL).hash) {
+                url.hash = "";
+                win.history.replaceState(win.history.state, "", url);
+                frame.dataset.currentURL = catalogURL(url, config, state(url, config).sport.id).href;
+            }
+            if (frame.hasAttribute("data-loading") || frame.hasAttribute("data-error")) syncCatalogOverlay();
+        });
         function paintCatalogError(errorState) {
             const hasError = Boolean(errorState);
             doc.body.classList.toggle("catalog-error-open", hasError);
@@ -1869,7 +1884,7 @@
         });
         brand.addEventListener("click", () => choose("skate", "sport"));
         render();
-        return { render, choose, chooseView, state: () => state(win.location.href, config), closeCategories, registerCategories, catalogReady, catalogFailed, syncCatalogOverlay, openPhoneFilters, closePhoneFilters, crossSport, paintSearchCounts,
+        return { render, choose, chooseView, state: () => state(win.location.href, config), closeCategories, registerCategories, catalogReady, catalogFailed, openPhoneFilters, closePhoneFilters, crossSport, paintSearchCounts,
             handlesSearchPreview: () => instantPreview?.ownsPopup(), bridgeVersion: config.bridgeVersion };
     }
     return { state, navigate, categoryURL, baseCategoryCounts, skateURL, catalogURL, mergeSkateURL, nextIndex, mount };
