@@ -1,11 +1,19 @@
 {
-  "checked_at": "2026-12-15T17:37:56+00:00",
+  "checked_at": "2026-12-16T10:10:46+00:00",
   "counts": {
     "action": 1,
-    "watch": 0
+    "watch": 1
   },
-  "date": "2026-12-15",
+  "date": "2026-12-16",
   "findings": [
+    {
+      "key": "Tactics_Protection",
+      "kind": "held",
+      "level": "watch",
+      "reason": "empty_catalog_drop",
+      "runs": 1,
+      "store": "Tactics"
+    },
     {
       "change": "drop",
       "count": 5,
@@ -15,5 +23,5 @@
       "store": "Circuit BMX"
     }
   ],
-  "last_scrape": "2026-12-15T17:26:19+00:00"
+  "last_scrape": "2026-12-16T09:36:43+00:00"
 }
