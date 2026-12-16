@@ -18934,6 +18934,7 @@
             "apparel_gender": 0.333,
             "brand": 1.0,
             "certification": 0.75,
+            "discount_source": 1.0,
             "helmet_style": 0.25,
             "image": 1.0,
             "prot_size": 0.833,
@@ -18949,6 +18950,7 @@
             "apparel_gender": 0.281,
             "brand": 1.0,
             "certification": 0.062,
+            "discount_source": 1.0,
             "helmet_style": 0.062,
             "image": 1.0,
             "prot_size": 1.0,
@@ -18964,6 +18966,7 @@
         "Bicycle Warehouse_Bikes": {
           "fields": {
             "brand": 1.0,
+            "discount_source": 0.933,
             "frame_material": 0.4,
             "frame_size": 0.933,
             "image": 1.0,
@@ -18982,6 +18985,7 @@
             "apparel_gender": 0.2,
             "brand": 1.0,
             "certification": 0.933,
+            "discount_source": 1.0,
             "helmet_style": 0.267,
             "image": 1.0,
             "link": 0.133,
@@ -18998,6 +19002,7 @@
           "fields": {
             "brand": 1.0,
             "casing": 0.45,
+            "discount_source": 1.0,
             "image": 1.0,
             "tire_width": 0.8,
             "tubeless": 0.5,
@@ -19009,6 +19014,7 @@
         "Bike Mart_Bikes": {
           "fields": {
             "brand": 1.0,
+            "discount_source": 0.667,
             "frame_material": 0.476,
             "frame_size": 0.952,
             "image": 1.0,
@@ -19025,26 +19031,29 @@
         "Bike Mart_Brakes": {
           "fields": {
             "brand": 1.0,
+            "discount_source": 0.918,
             "image": 1.0,
             "link": 0.025,
-            "rotor_mm": 0.198,
-            "width": 0.017
+            "rotor_mm": 0.197,
+            "width": 0.016
           },
-          "items": 121
+          "items": 122
         },
         "Bike Mart_Cockpit": {
           "fields": {
             "brand": 1.0,
+            "discount_source": 0.978,
             "image": 1.0,
-            "link": 0.026,
-            "versions": 0.034,
+            "link": 0.03,
+            "versions": 0.033,
             "width": 0.019
           },
-          "items": 268
+          "items": 270
         },
         "Bike Mart_Drivetrain": {
           "fields": {
             "brand": 1.0,
+            "discount_source": 0.951,
             "image": 1.0,
             "speed": 0.042,
             "versions": 0.153,
@@ -19055,14 +19064,17 @@
         "Bike Mart_Forks & Shocks": {
           "fields": {
             "brand": 1.0,
+            "discount_source": 0.765,
             "image": 1.0,
-            "width": 0.312
+            "link": 0.059,
+            "width": 0.294
           },
-          "items": 16
+          "items": 17
         },
         "Bike Mart_Frames": {
           "fields": {
             "brand": 1.0,
+            "discount_source": 0.545,
             "frame_material": 0.182,
             "frame_size": 0.727,
             "image": 1.0,
@@ -19076,6 +19088,7 @@
         "Bike Mart_Pedals": {
           "fields": {
             "brand": 1.0,
+            "discount_source": 0.833,
             "image": 1.0,
             "pedal_material": 0.542,
             "pedal_thread": 0.583,
@@ -19087,16 +19100,17 @@
         "Bike Mart_Tires": {
           "fields": {
             "brand": 1.0,
-            "casing": 0.415,
+            "casing": 0.409,
+            "discount_source": 0.971,
             "image": 1.0,
             "link": 0.033,
-            "tire_width": 0.757,
-            "tubeless": 0.485,
+            "tire_width": 0.761,
+            "tubeless": 0.486,
             "versions": 0.004,
-            "wheel_size": 0.765,
-            "width": 0.853
+            "wheel_size": 0.768,
+            "width": 0.848
           },
-          "items": 272
+          "items": 276
         },
         "Bike Mart_Wheels": {
           "fields": {
@@ -19104,6 +19118,7 @@
             "brand": 1.0,
             "diameter_mm": 0.168,
             "diameters_mm": 0.168,
+            "discount_source": 0.972,
             "durometers": 0.051,
             "image": 0.995,
             "link": 0.009,
@@ -19117,6 +19132,7 @@
           "fields": {
             "brand": 1.0,
             "condition": 0.117,
+            "discount_source": 0.983,
             "frame_material": 0.333,
             "frame_size": 0.967,
             "image": 1.0,
@@ -19132,6 +19148,7 @@
         "Bikes Online_Brakes": {
           "fields": {
             "brand": 1.0,
+            "discount_source": 1.0,
             "image": 1.0,
             "rotor_mm": 0.083
           },
@@ -19140,6 +19157,7 @@
         "Bikes Online_Cockpit": {
           "fields": {
             "brand": 1.0,
+            "discount_source": 1.0,
             "image": 1.0
           },
           "items": 14
@@ -19147,6 +19165,7 @@
         "Bikes Online_Drivetrain": {
           "fields": {
             "brand": 1.0,
+            "discount_source": 0.933,
             "image": 1.0,
             "speed": 0.333
           },
@@ -19155,6 +19174,7 @@
         "Bikes Online_Forks & Shocks": {
           "fields": {
             "brand": 1.0,
+            "discount_source": 1.0,
             "image": 1.0,
             "travel_mm": 0.3,
             "wheel_size": 0.3
@@ -19164,6 +19184,7 @@
         "Bikes Online_Frames": {
           "fields": {
             "brand": 1.0,
+            "discount_source": 1.0,
             "frame_material": 0.562,
             "frame_size": 0.875,
             "image": 1.0,
@@ -19180,6 +19201,7 @@
             "apparel_gender": 0.051,
             "brand": 1.0,
             "certification": 0.538,
+            "discount_source": 0.949,
             "helmet_style": 0.359,
             "image": 1.0,
             "link": 0.205,
@@ -19195,6 +19217,7 @@
         "Bikes Online_Tires": {
           "fields": {
             "brand": 1.0,
+            "discount_source": 1.0,
             "image": 1.0,
             "tire_width": 1.0,
             "wheel_size": 1.0,
@@ -19205,6 +19228,7 @@
         "Bikes Online_Tools & Care": {
           "fields": {
             "brand": 1.0,
+            "discount_source": 1.0,
             "image": 1.0
           },
           "items": 10
@@ -19213,6 +19237,7 @@
           "fields": {
             "axle": 0.167,
             "brand": 1.0,
+            "discount_source": 1.0,
             "image": 1.0,
             "link": 0.083,
             "wheel_size": 0.333
@@ -19223,6 +19248,7 @@
           "fields": {
             "brand": 1.0,
             "condition": 0.036,
+            "discount_source": 1.0,
             "frame_material": 0.964,
             "frame_size": 0.964,
             "image": 1.0,
@@ -19240,6 +19266,7 @@
         "Cambria_Brakes": {
           "fields": {
             "brand": 1.0,
+            "discount_source": 0.93,
             "image": 0.977
           },
           "items": 43
@@ -19247,6 +19274,7 @@
         "Cambria_Cockpit": {
           "fields": {
             "brand": 1.0,
+            "discount_source": 0.956,
             "image": 0.983,
             "link": 0.05,
             "width": 0.056
@@ -19256,16 +19284,18 @@
         "Cambria_Drivetrain": {
           "fields": {
             "brand": 1.0,
+            "discount_source": 0.847,
             "image": 1.0,
-            "link": 0.099,
-            "speed": 0.544,
-            "width": 0.088
+            "link": 0.098,
+            "speed": 0.545,
+            "width": 0.087
           },
-          "items": 274
+          "items": 275
         },
         "Cambria_Pedals": {
           "fields": {
             "brand": 1.0,
+            "discount_source": 1.0,
             "image": 1.0,
             "pedal_material": 0.474,
             "pedal_type": 1.0
@@ -19278,6 +19308,7 @@
             "apparel_gender": 0.111,
             "brand": 1.0,
             "certification": 0.533,
+            "discount_source": 0.978,
             "image": 1.0,
             "link": 0.011,
             "prot_size": 0.856,
@@ -19292,6 +19323,7 @@
           "fields": {
             "brand": 1.0,
             "casing": 0.594,
+            "discount_source": 0.99,
             "image": 1.0,
             "link": 0.149,
             "tire_width": 0.01,
@@ -19305,6 +19337,7 @@
             "brand": 1.0,
             "diameter_mm": 0.069,
             "diameters_mm": 0.069,
+            "discount_source": 1.0,
             "durometers": 0.172,
             "image": 0.966,
             "spec_conflicts": 0.034,
@@ -19318,6 +19351,7 @@
             "apparel_gender": 0.408,
             "brand": 1.0,
             "certification": 0.539,
+            "discount_source": 0.985,
             "helmet_style": 0.699,
             "image": 1.0,
             "prot_size": 0.971,
@@ -19332,6 +19366,7 @@
           "fields": {
             "brand": 1.0,
             "casing": 0.665,
+            "discount_source": 0.995,
             "image": 1.0,
             "tire_width": 1.0,
             "tubeless": 0.853,
@@ -19347,6 +19382,7 @@
             "apparel_gender": 0.105,
             "brand": 1.0,
             "certification": 0.842,
+            "discount_source": 1.0,
             "helmet_style": 0.053,
             "image": 1.0,
             "prot_size": 0.737,
@@ -19360,6 +19396,7 @@
         "EVOC_Packs": {
           "fields": {
             "brand": 1.0,
+            "discount_source": 1.0,
             "image": 1.0,
             "link": 0.083,
             "pack_features": 0.917
@@ -19369,6 +19406,7 @@
         "Fanatik_Brakes": {
           "fields": {
             "brand": 1.0,
+            "discount_source": 0.932,
             "image": 1.0,
             "link": 0.091
           },
@@ -19377,6 +19415,7 @@
         "Fanatik_Cockpit": {
           "fields": {
             "brand": 1.0,
+            "discount_source": 0.971,
             "image": 1.0,
             "link": 0.171,
             "width": 0.086
@@ -19386,6 +19425,7 @@
         "Fanatik_Drivetrain": {
           "fields": {
             "brand": 1.0,
+            "discount_source": 0.986,
             "image": 1.0,
             "link": 0.152,
             "speed": 0.703,
@@ -19396,6 +19436,7 @@
         "Fanatik_Forks & Shocks": {
           "fields": {
             "brand": 1.0,
+            "discount_source": 0.949,
             "image": 0.987,
             "link": 0.077,
             "travel_mm": 0.051,
@@ -19408,6 +19449,7 @@
           "fields": {
             "axle": 0.278,
             "brand": 1.0,
+            "discount_source": 0.278,
             "frame_material": 0.306,
             "frame_size": 0.722,
             "image": 1.0,
@@ -19425,6 +19467,7 @@
             "apparel_gender": 0.5,
             "brand": 1.0,
             "certification": 0.071,
+            "discount_source": 0.857,
             "helmet_style": 0.357,
             "image": 1.0,
             "link": 0.143,
@@ -19440,6 +19483,7 @@
           "fields": {
             "brand": 1.0,
             "casing": 0.266,
+            "discount_source": 1.0,
             "image": 1.0,
             "link": 0.281,
             "tire_width": 0.828,
@@ -19452,6 +19496,7 @@
         "Fanatik_Tools & Care": {
           "fields": {
             "brand": 1.0,
+            "discount_source": 1.0,
             "image": 1.0
           },
           "items": 17
@@ -19459,6 +19504,7 @@
         "Fanatik_Wheels": {
           "fields": {
             "brand": 1.0,
+            "discount_source": 0.92,
             "image": 1.0,
             "link": 0.2,
             "wheel_size": 0.12,
@@ -19470,6 +19516,7 @@
           "fields": {
             "brand": 1.0,
             "condition": 0.135,
+            "discount_source": 1.0,
             "frame_material": 0.865,
             "frame_size": 0.846,
             "image": 1.0,
@@ -19485,6 +19532,7 @@
         "Mike's Bikes_Brakes": {
           "fields": {
             "brand": 1.0,
+            "discount_source": 1.0,
             "image": 1.0,
             "link": 0.121,
             "width": 0.03
@@ -19494,6 +19542,7 @@
         "Mike's Bikes_Cockpit": {
           "fields": {
             "brand": 1.0,
+            "discount_source": 0.971,
             "image": 1.0,
             "link": 0.143
           },
@@ -19502,6 +19551,7 @@
         "Mike's Bikes_Drivetrain": {
           "fields": {
             "brand": 1.0,
+            "discount_source": 0.609,
             "image": 1.0,
             "link": 0.043,
             "speed": 0.696
@@ -19511,6 +19561,7 @@
         "Mike's Bikes_Pedals": {
           "fields": {
             "brand": 1.0,
+            "discount_source": 1.0,
             "image": 1.0,
             "pedal_material": 0.143,
             "pedal_type": 1.0
@@ -19523,6 +19574,7 @@
             "apparel_gender": 0.314,
             "brand": 1.0,
             "certification": 0.543,
+            "discount_source": 1.0,
             "helmet_style": 0.429,
             "image": 1.0,
             "link": 0.171,
@@ -19538,6 +19590,7 @@
         "Mike's Bikes_Tools & Care": {
           "fields": {
             "brand": 1.0,
+            "discount_source": 1.0,
             "image": 1.0
           },
           "items": 17
@@ -19547,6 +19600,7 @@
             "brand": 1.0,
             "diameter_mm": 0.083,
             "diameters_mm": 0.083,
+            "discount_source": 0.667,
             "image": 1.0,
             "link": 0.167,
             "spec_conflicts": 0.083,
@@ -19560,6 +19614,7 @@
             "apparel_gender": 1.0,
             "brand": 1.0,
             "certification": 0.333,
+            "discount_source": 1.0,
             "image": 1.0,
             "prot_size": 1.0,
             "protection_sizes": 1.0,
@@ -19573,6 +19628,7 @@
             "age": 1.0,
             "brand": 1.0,
             "certification": 0.846,
+            "discount_source": 1.0,
             "helmet_style": 0.615,
             "image": 1.0,
             "link": 0.154,
@@ -19587,6 +19643,7 @@
         "The Lost Co._Brakes": {
           "fields": {
             "brand": 1.0,
+            "discount_source": 1.0,
             "image": 1.0
           },
           "items": 40
@@ -19594,14 +19651,16 @@
         "The Lost Co._Cockpit": {
           "fields": {
             "brand": 1.0,
+            "discount_source": 0.991,
             "image": 1.0,
             "link": 0.009
           },
-          "items": 107
+          "items": 108
         },
         "The Lost Co._Drivetrain": {
           "fields": {
             "brand": 1.0,
+            "discount_source": 0.988,
             "image": 0.977,
             "speed": 0.523
           },
@@ -19610,6 +19669,7 @@
         "The Lost Co._Forks & Shocks": {
           "fields": {
             "brand": 1.0,
+            "discount_source": 0.958,
             "image": 1.0,
             "link": 0.028,
             "travel_mm": 0.099,
@@ -19621,20 +19681,22 @@
         "The Lost Co._Tires": {
           "fields": {
             "brand": 1.0,
-            "casing": 0.681,
+            "casing": 0.683,
+            "discount_source": 1.0,
             "image": 1.0,
             "link": 0.021,
             "tire_width": 0.91,
-            "tubeless": 0.042,
+            "tubeless": 0.041,
             "versions": 0.007,
             "wheel_size": 0.91,
-            "width": 0.896
+            "width": 0.897
           },
-          "items": 144
+          "items": 145
         },
         "The Lost Co._Tools & Care": {
           "fields": {
             "brand": 1.0,
+            "discount_source": 1.0,
             "image": 1.0,
             "link": 0.077,
             "width": 0.179
@@ -19645,6 +19707,7 @@
           "fields": {
             "axle": 0.25,
             "brand": 1.0,
+            "discount_source": 1.0,
             "durometers": 0.583,
             "image": 1.0,
             "wheel_size": 0.917
@@ -19656,6 +19719,7 @@
             "age": 1.0,
             "apparel_gender": 0.92,
             "brand": 1.0,
+            "discount_source": 0.92,
             "helmet_style": 0.04,
             "image": 1.0,
             "prot_size": 1.0,
@@ -19672,6 +19736,7 @@
         "Universal Cycles_Brakes": {
           "fields": {
             "brand": 0.803,
+            "discount_source": 0.97,
             "image": 1.0
           },
           "items": 66
@@ -19679,6 +19744,7 @@
         "Universal Cycles_Cockpit": {
           "fields": {
             "brand": 0.253,
+            "discount_source": 0.966,
             "image": 1.0,
             "versions": 0.011
           },
@@ -19687,6 +19753,7 @@
         "Universal Cycles_Drivetrain": {
           "fields": {
             "brand": 0.785,
+            "discount_source": 0.918,
             "image": 1.0
           },
           "items": 219
@@ -19694,6 +19761,7 @@
         "Universal Cycles_Forks & Shocks": {
           "fields": {
             "brand": 0.561,
+            "discount_source": 1.0,
             "image": 1.0
           },
           "items": 57
@@ -19701,6 +19769,7 @@
         "Universal Cycles_Pedals": {
           "fields": {
             "brand": 0.417,
+            "discount_source": 1.0,
             "image": 1.0
           },
           "items": 36
@@ -19708,20 +19777,23 @@
         "Universal Cycles_Protection": {
           "fields": {
             "brand": 0.537,
+            "discount_source": 1.0,
             "image": 1.0
           },
           "items": 41
         },
         "Universal Cycles_Tires": {
           "fields": {
-            "brand": 0.527,
+            "brand": 0.529,
+            "discount_source": 0.947,
             "image": 1.0
           },
-          "items": 169
+          "items": 170
         },
         "Universal Cycles_Wheels": {
           "fields": {
             "brand": 0.746,
+            "discount_source": 0.97,
             "image": 1.0
           },
           "items": 67
@@ -19730,6 +19802,7 @@
           "fields": {
             "axle": 0.077,
             "brand": 1.0,
+            "discount_source": 1.0,
             "image": 1.0,
             "link": 0.038,
             "wheel_size": 1.0
@@ -19739,6 +19812,7 @@
         "evo_Bikes": {
           "fields": {
             "brand": 1.0,
+            "discount_source": 1.0,
             "frame_material": 0.61,
             "frame_size": 0.922,
             "image": 1.0,
@@ -19755,6 +19829,7 @@
         "evo_Brakes": {
           "fields": {
             "brand": 1.0,
+            "discount_source": 0.983,
             "image": 1.0,
             "link": 0.033
           },
@@ -19763,6 +19838,7 @@
         "evo_Drivetrain": {
           "fields": {
             "brand": 1.0,
+            "discount_source": 0.988,
             "image": 1.0,
             "link": 0.049,
             "speed": 0.778,
@@ -19773,6 +19849,7 @@
         "evo_Pedals": {
           "fields": {
             "brand": 1.0,
+            "discount_source": 0.818,
             "image": 1.0,
             "link": 0.091,
             "pedal_material": 0.091,
@@ -19786,6 +19863,7 @@
             "apparel_gender": 0.222,
             "brand": 0.96,
             "certification": 0.079,
+            "discount_source": 0.992,
             "helmet_style": 0.294,
             "image": 1.0,
             "link": 0.389,
@@ -19803,6 +19881,7 @@
           "fields": {
             "brand": 1.0,
             "casing": 0.296,
+            "discount_source": 0.963,
             "image": 1.0,
             "link": 0.37,
             "tire_width": 0.815,
@@ -19815,6 +19894,7 @@
         "evo_Wheels": {
           "fields": {
             "brand": 1.0,
+            "discount_source": 0.96,
             "durometers": 0.24,
             "image": 1.0,
             "wheel_size": 0.56

@@ -16061,6 +16061,7 @@
             "ability": 0.094,
             "brand": 1.0,
             "closure": 0.154,
+            "discount_source": 0.974,
             "flex": 0.778,
             "gender": 0.983,
             "image": 1.0,
@@ -16079,6 +16080,7 @@
           "fields": {
             "age": 1.0,
             "brand": 1.0,
+            "discount_source": 1.0,
             "gender": 0.765,
             "helmet_shell": 0.529,
             "helmet_style": 1.0,
@@ -16092,6 +16094,7 @@
         "Aspen Ski and Board_Poles": {
           "fields": {
             "brand": 1.0,
+            "discount_source": 1.0,
             "gender": 0.826,
             "image": 1.0,
             "pole_length": 0.739
@@ -16102,6 +16105,7 @@
           "fields": {
             "age": 1.0,
             "brand": 1.0,
+            "discount_source": 1.0,
             "gender": 0.88,
             "goggle_fit": 0.12,
             "goggle_lens": 0.12,
@@ -16117,6 +16121,7 @@
             "ability": 0.028,
             "bindings": 0.676,
             "brand": 1.0,
+            "discount_source": 0.986,
             "gender": 0.944,
             "image": 1.0,
             "kind": 0.479,
@@ -16159,6 +16164,7 @@
             "brake": 0.122,
             "brand": 1.0,
             "din": 0.622,
+            "discount_source": 1.0,
             "gender": 0.341,
             "image": 1.0,
             "kind": 0.305,
@@ -16171,28 +16177,30 @@
         },
         "Gear West_Boots": {
           "fields": {
-            "ability": 0.134,
+            "ability": 0.133,
             "brand": 1.0,
-            "closure": 0.247,
-            "flex": 0.652,
+            "closure": 0.246,
+            "discount_source": 1.0,
+            "flex": 0.653,
             "gender": 0.794,
             "image": 1.0,
-            "kind": 0.364,
-            "last": 0.534,
+            "kind": 0.363,
+            "last": 0.532,
             "link": 0.032,
-            "mondo": 0.717,
-            "sizes": 0.717,
-            "ski_type": 0.421,
-            "sole": 0.381,
+            "mondo": 0.718,
+            "sizes": 0.718,
+            "ski_type": 0.419,
+            "sole": 0.383,
             "versions": 0.004,
             "walk": 0.065,
             "width": 0.004
           },
-          "items": 247
+          "items": 248
         },
         "Gear West_Poles": {
           "fields": {
             "brand": 1.0,
+            "discount_source": 1.0,
             "gender": 0.188,
             "image": 1.0,
             "kind": 0.438,
@@ -16206,6 +16214,7 @@
           "fields": {
             "age": 1.0,
             "brand": 1.0,
+            "discount_source": 1.0,
             "gender": 0.188,
             "goggle_fit": 0.188,
             "goggle_lens": 0.312,
@@ -16224,6 +16233,7 @@
             "ability": 0.153,
             "bindings": 0.207,
             "brand": 0.953,
+            "discount_source": 0.993,
             "gender": 0.787,
             "image": 0.953,
             "kind": 0.28,
@@ -16300,41 +16310,44 @@
         },
         "Ski Essentials_Bindings": {
           "fields": {
-            "ability": 0.533,
-            "brake": 0.933,
+            "ability": 0.562,
+            "brake": 0.938,
             "brand": 1.0,
-            "din": 0.933,
+            "din": 0.938,
+            "discount_source": 0.938,
             "gender": 1.0,
             "image": 1.0,
-            "kind": 0.133,
-            "link": 0.067,
-            "ski_type": 0.133,
-            "sole": 0.867
+            "kind": 0.125,
+            "link": 0.062,
+            "ski_type": 0.125,
+            "sole": 0.875
           },
-          "items": 15
+          "items": 16
         },
         "Ski Essentials_Boots": {
           "fields": {
-            "ability": 0.766,
+            "ability": 0.755,
             "brand": 1.0,
-            "closure": 0.213,
-            "flex": 0.979,
+            "closure": 0.224,
+            "discount_source": 0.939,
+            "flex": 0.98,
             "gender": 1.0,
             "image": 1.0,
-            "kind": 0.957,
-            "last": 0.915,
-            "mondo": 0.979,
-            "sizes": 0.979,
-            "ski_type": 0.957,
-            "sole": 0.468,
-            "walk": 0.064
+            "kind": 0.959,
+            "last": 0.918,
+            "mondo": 0.98,
+            "sizes": 0.98,
+            "ski_type": 0.959,
+            "sole": 0.449,
+            "walk": 0.061
           },
-          "items": 47
+          "items": 49
         },
         "Ski Essentials_Helmets": {
           "fields": {
             "age": 1.0,
             "brand": 1.0,
+            "discount_source": 1.0,
             "gender": 1.0,
             "helmet_shell": 0.5,
             "helmet_style": 1.0,
@@ -16349,22 +16362,23 @@
         },
         "Ski Essentials_Skis": {
           "fields": {
-            "ability": 0.849,
-            "bindings": 0.643,
+            "ability": 0.85,
+            "bindings": 0.646,
             "brand": 1.0,
+            "discount_source": 0.984,
             "gender": 1.0,
             "image": 1.0,
             "kind": 0.913,
-            "length": 0.246,
-            "lengths": 0.246,
+            "length": 0.244,
+            "lengths": 0.244,
             "link": 0.008,
             "radius": 0.016,
-            "rocker": 0.254,
+            "rocker": 0.26,
             "ski_type": 1.0,
             "versions": 0.008,
             "waist": 0.992
           },
-          "items": 126
+          "items": 127
         },
         "Skipro_Bindings": {
           "fields": {
@@ -16373,6 +16387,7 @@
             "brand": 1.0,
             "condition": 0.039,
             "din": 0.98,
+            "discount_source": 0.98,
             "gender": 0.314,
             "image": 1.0,
             "link": 0.039,
@@ -16387,6 +16402,7 @@
             "ability": 0.593,
             "brand": 1.0,
             "closure": 0.211,
+            "discount_source": 0.988,
             "flex": 0.923,
             "gender": 0.61,
             "image": 1.0,
@@ -16406,6 +16422,7 @@
             "age": 1.0,
             "brand": 1.0,
             "certification": 0.154,
+            "discount_source": 0.962,
             "gender": 0.346,
             "helmet_shell": 0.577,
             "helmet_style": 1.0,
@@ -16422,6 +16439,7 @@
             "ability": 0.323,
             "bindings": 0.341,
             "brand": 1.0,
+            "discount_source": 1.0,
             "gender": 0.683,
             "image": 1.0,
             "length": 1.0,
@@ -16439,6 +16457,7 @@
           "fields": {
             "age": 1.0,
             "brand": 1.0,
+            "discount_source": 1.0,
             "image": 1.0,
             "link": 0.273,
             "protection_sizes": 0.455,
@@ -16513,6 +16532,7 @@
             "brand": 1.0,
             "closure": 0.077,
             "condition": 0.038,
+            "discount_source": 1.0,
             "flex": 0.962,
             "gender": 0.038,
             "image": 1.0,
@@ -16527,6 +16547,7 @@
           "fields": {
             "age": 1.0,
             "brand": 1.0,
+            "discount_source": 1.0,
             "gender": 0.182,
             "helmet_shell": 0.364,
             "helmet_style": 1.0,
@@ -16541,6 +16562,7 @@
           "fields": {
             "age": 1.0,
             "brand": 1.0,
+            "discount_source": 1.0,
             "gender": 0.077,
             "image": 1.0,
             "lens_shape": 0.231,
@@ -16555,6 +16577,7 @@
             "bindings": 0.412,
             "brand": 1.0,
             "condition": 0.353,
+            "discount_source": 1.0,
             "gender": 0.059,
             "image": 1.0,
             "length": 1.0,
@@ -16572,6 +16595,7 @@
             "ability": 0.964,
             "brand": 1.0,
             "closure": 0.214,
+            "discount_source": 1.0,
             "flex": 0.929,
             "gender": 1.0,
             "image": 1.0,
@@ -16592,6 +16616,7 @@
             "age": 1.0,
             "brand": 1.0,
             "certification": 0.292,
+            "discount_source": 0.958,
             "gender": 1.0,
             "helmet_shell": 0.792,
             "helmet_style": 1.0,
@@ -16607,6 +16632,7 @@
           "fields": {
             "ability": 0.048,
             "brand": 1.0,
+            "discount_source": 1.0,
             "gender": 0.952,
             "image": 1.0,
             "kind": 0.857,
@@ -16618,6 +16644,7 @@
           "fields": {
             "age": 1.0,
             "brand": 1.0,
+            "discount_source": 1.0,
             "gender": 0.944,
             "goggle_fit": 0.083,
             "goggle_lens": 0.222,
@@ -16634,20 +16661,21 @@
         },
         "Utah Ski_Skis": {
           "fields": {
-            "ability": 0.933,
-            "bindings": 0.967,
+            "ability": 0.935,
+            "bindings": 0.935,
             "brand": 1.0,
+            "discount_source": 1.0,
             "gender": 1.0,
             "image": 1.0,
             "kind": 1.0,
-            "length": 0.833,
-            "lengths": 0.833,
-            "radius": 0.133,
-            "rocker": 0.967,
+            "length": 0.839,
+            "lengths": 0.839,
+            "radius": 0.129,
+            "rocker": 0.968,
             "ski_type": 1.0,
-            "waist": 0.933
+            "waist": 0.935
           },
-          "items": 30
+          "items": 31
         },
         "Willis Ski and Board_Bindings": {
           "fields": {
@@ -16656,6 +16684,7 @@
             "brand": 1.0,
             "condition": 0.087,
             "din": 0.957,
+            "discount_source": 0.957,
             "gender": 0.087,
             "image": 0.957,
             "kind": 0.13,
@@ -16670,6 +16699,7 @@
             "ability": 0.205,
             "brand": 1.0,
             "closure": 0.084,
+            "discount_source": 1.0,
             "flex": 0.855,
             "gender": 1.0,
             "image": 0.988,
@@ -16688,6 +16718,7 @@
             "age": 1.0,
             "brand": 1.0,
             "certification": 0.238,
+            "discount_source": 1.0,
             "gender": 0.571,
             "helmet_shell": 0.857,
             "helmet_style": 1.0,
@@ -16702,6 +16733,7 @@
           "fields": {
             "age": 1.0,
             "brand": 1.0,
+            "discount_source": 1.0,
             "gender": 0.2,
             "goggle_fit": 0.2,
             "goggle_lens": 0.467,
@@ -16718,6 +16750,7 @@
             "ability": 0.083,
             "bindings": 0.444,
             "brand": 1.0,
+            "discount_source": 0.972,
             "gender": 1.0,
             "image": 1.0,
             "kind": 0.028,
@@ -16736,6 +16769,7 @@
             "brake": 1.0,
             "brand": 1.0,
             "din": 1.0,
+            "discount_source": 0.955,
             "gender": 0.091,
             "image": 1.0,
             "kind": 0.045,
@@ -16749,44 +16783,47 @@
           "fields": {
             "ability": 0.08,
             "brand": 1.0,
-            "closure": 0.261,
-            "flex": 0.854,
-            "gender": 0.623,
+            "closure": 0.26,
+            "discount_source": 0.975,
+            "flex": 0.855,
+            "gender": 0.625,
             "image": 1.0,
-            "kind": 0.226,
-            "last": 0.402,
-            "link": 0.085,
+            "kind": 0.225,
+            "last": 0.4,
+            "link": 0.08,
             "mondo": 1.0,
             "sizes": 1.0,
-            "ski_type": 0.226,
-            "sole": 0.387,
+            "ski_type": 0.225,
+            "sole": 0.39,
             "versions": 0.015,
-            "walk": 0.246,
+            "walk": 0.245,
             "width": 0.005
           },
-          "items": 199
+          "items": 200
         },
         "evo_Helmets": {
           "fields": {
             "age": 1.0,
             "brand": 0.982,
             "certification": 0.036,
-            "gender": 0.252,
-            "helmet_shell": 0.405,
+            "discount_source": 0.973,
+            "gender": 0.25,
+            "helmet_shell": 0.402,
             "helmet_style": 1.0,
             "image": 1.0,
-            "link": 0.378,
+            "link": 0.375,
             "prot_size": 0.982,
             "protects": 1.0,
-            "rotational": 0.721,
+            "rotational": 0.723,
             "versions": 0.036,
             "width": 0.045
           },
-          "items": 111
+          "items": 112
         },
         "evo_Packs": {
           "fields": {
             "brand": 0.957,
+            "discount_source": 0.978,
             "gender": 0.217,
             "image": 1.0,
             "link": 0.304,
@@ -16799,6 +16836,7 @@
         "evo_Poles": {
           "fields": {
             "brand": 0.667,
+            "discount_source": 1.0,
             "gender": 0.067,
             "image": 1.0,
             "link": 0.2,
@@ -16811,36 +16849,38 @@
           "fields": {
             "age": 1.0,
             "brand": 0.978,
-            "gender": 0.112,
-            "goggle_fit": 0.258,
-            "goggle_lens": 0.157,
-            "goggle_size": 0.393,
+            "discount_source": 0.978,
+            "gender": 0.12,
+            "goggle_fit": 0.272,
+            "goggle_lens": 0.152,
+            "goggle_size": 0.391,
             "image": 1.0,
             "lens_shape": 0.326,
-            "link": 0.348,
-            "prot_size": 0.045,
-            "protection_sizes": 0.169,
+            "link": 0.261,
+            "prot_size": 0.043,
+            "protection_sizes": 0.163,
             "protects": 1.0,
             "versions": 0.022,
-            "width": 0.011
+            "width": 0.022
           },
-          "items": 89
+          "items": 92
         },
         "evo_Skis": {
           "fields": {
             "ability": 0.007,
-            "bindings": 0.029,
+            "bindings": 0.028,
             "brand": 1.0,
-            "gender": 0.264,
+            "discount_source": 0.979,
+            "gender": 0.266,
             "image": 1.0,
             "length": 1.0,
             "lengths": 1.0,
-            "link": 0.05,
-            "rocker": 0.093,
-            "ski_type": 0.05,
-            "waist": 0.8
+            "link": 0.049,
+            "rocker": 0.091,
+            "ski_type": 0.049,
+            "waist": 0.797
           },
-          "items": 140
+          "items": 143
         }
       }
     }
