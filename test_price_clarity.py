@@ -61,11 +61,8 @@ class CardPriceClarityTests(unittest.TestCase):
         self.assertIn("not a tracked market price", deck_card)
         self.assertIn("Now ", deck_card)
         cat = json.loads(html.split('<script type="application/json" id="catalogJson">', 1)[1].split("</script>", 1)[0])
-        bare_item = next(item for item in cat["items"].values() if "Independent Bolts" in item["name"])
-        self.assertNotIn("original", bare_item)
-        self.assertNotIn("discount", bare_item)
-        self.assertIn("No list price", html)
-        self.assertIn("no claimed discount", html)
+        # No list price, no proven markdown: not published (filters.deal_evidence_reason).
+        self.assertFalse(any("Independent Bolts" in item["name"] for item in cat["items"].values()))
 
     def test_claimed_chip_is_neutral_and_history_lines_fit_a_phone(self):
         css = Path("page.css").read_text(encoding="utf-8")

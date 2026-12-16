@@ -14,7 +14,7 @@ import urllib.request
 
 from bs4 import BeautifulSoup
 
-from filters import extract_deck_size, missing_was_price, normalize_product_name, normalize_url
+from filters import deal_evidence_reason, extract_deck_size, normalize_product_name, normalize_url
 from stores.base import Scraper
 from stores.browser import save_debug_file
 
@@ -263,6 +263,7 @@ class TacticsScraper(Scraper):
 
                 price_new = None
                 price_old = None
+                source = "strike"
                 
                 price_el = container.select_one(".browse-grid-item-sale-price, .browse-grid-item-price, .sale-price, [class*='price']")
                 if price_el:
@@ -282,6 +283,7 @@ class TacticsScraper(Scraper):
                             continue
                         try:
                             price_old = str(round(float(price_new) / (1 - percent_off_value / 100), 2))
+                            source = "badge"
                         except (ValueError, ZeroDivisionError, TypeError):
                             pass
                 
@@ -297,8 +299,8 @@ class TacticsScraper(Scraper):
                     continue
 
                 # No "% off" badge and no "was" price: a full-price tile
-                # (filters.WAS_PRICE_REQUIRED_HOSTS).
-                if missing_was_price(href, price_old):
+                # (filters.deal_evidence_reason).
+                if deal_evidence_reason(price_new, price_old):
                     self.full_price_tiles = getattr(self, "full_price_tiles", 0) + 1
                     continue
 
@@ -312,7 +314,8 @@ class TacticsScraper(Scraper):
                     "price_old": price_old,
                     "availability": "Check store",
                     "part": self.part,
-                    "store": "Tactics"
+                    "store": "Tactics",
+                    "discount_source": source,
                 }
                 if self.part == "Decks":
                     item["size"] = extract_deck_size(name)

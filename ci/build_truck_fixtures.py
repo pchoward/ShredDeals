@@ -20,12 +20,12 @@ def build(output):
         {'truck_size':'55','price':50,'compare_at_price':100,'available':True},
         {'truck_size':'66','price':150,'available':True},
         {'truck_size':'66','price':20,'compare_at_price':100,'available':False}])
-    item('wide','Ace AF1 80 SYNTHETIC',price_new=100)
+    item('wide','Ace AF1 80 SYNTHETIC',price_new=100,price_old=200)
     item('stage4','Independent Stage 4 Gonz 166 SYNTHETIC',price_new=90)
     item('legacy','Independent Stage 11 159 (8.75") SYNTHETIC',price_new=70)
     item('unverified','Thunder Team 149 SYNTHETIC',price_new=40)
     item('missing','Ace AF1 SYNTHETIC missing size',price_new=30)
-    item('classic','Ace Classic 66 SYNTHETIC',price_new=120)
+    item('classic','Ace Classic 66 SYNTHETIC',price_new=120,price_old=200)
     item('classic-small','Ace Classic 00 SYNTHETIC',price_new=40)
     page.ALERTS_UI_CONFIG = {}
     html = build_report_html({'TGM_Trucks':items},{},{},set(),generated_at='2026-11-07T10:00:00+00:00')
