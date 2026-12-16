@@ -5384,26 +5384,26 @@
           }
         },
         "Tactics_Bindings": {
-          "count": 8,
+          "count": 6,
           "failed": false,
           "diagnostics": {
             "expected_count": 2.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 0.0,
-            "actual_count": 8,
-            "percentage_change": 300.0,
+            "actual_count": 6,
+            "percentage_change": 200.0,
             "reason": "normal_variation"
           }
         },
         "Tactics_Boots": {
-          "count": 51,
+          "count": 48,
           "failed": false,
           "diagnostics": {
             "expected_count": 49.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 6.5,
-            "actual_count": 51,
-            "percentage_change": 4.1,
+            "actual_count": 48,
+            "percentage_change": -2.0,
             "reason": "normal_variation"
           }
         },
@@ -5411,24 +5411,23 @@
           "count": 28,
           "failed": false,
           "diagnostics": {
-            "expected_count": 0,
+            "expected_count": 36.0,
             "baseline_samples": 12,
             "median_absolute_deviation": 4.0,
-            "rule_excluded": 208,
             "actual_count": 28,
-            "percentage_change": null,
+            "percentage_change": -22.2,
             "reason": "normal_variation"
           }
         },
         "Tactics_Snowboards": {
-          "count": 13,
+          "count": 12,
           "failed": false,
           "diagnostics": {
             "expected_count": 13.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 1.0,
-            "actual_count": 13,
-            "percentage_change": 0.0,
+            "actual_count": 12,
+            "percentage_change": -7.7,
             "reason": "normal_variation"
           }
         },
@@ -5541,13 +5540,13 @@
           }
         }
       },
-      "scanned_at": "2026-12-16T01:28:08+00:00",
+      "scanned_at": "2026-12-16T16:14:55+00:00",
       "feeds": {
         "Aspen Ski and Board": 852,
         "Skipro": 2186,
         "The Pro Ski and Ride": 148,
-        "Utah Ski": 540,
-        "Willis Ski and Board": 648,
+        "Utah Ski": 541,
+        "Willis Ski and Board": 646,
         "Exodus": 622
       }
     }
@@ -5591,11 +5590,11 @@
     },
     "Tactics_Bindings": {
       "date": "2026-12-16",
-      "count": 8
+      "count": 6
     },
     "Tactics_Boots": {
       "date": "2026-12-16",
-      "count": 51
+      "count": 48
     },
     "Tactics_Protection": {
       "date": "2026-12-16",
@@ -5603,7 +5602,7 @@
     },
     "Tactics_Snowboards": {
       "date": "2026-12-16",
-      "count": 13
+      "count": 12
     },
     "The Pro Ski and Ride_Bindings": {
       "date": "2026-12-16",
@@ -6544,7 +6543,7 @@
       },
       {
         "date": "2026-12-16",
-        "count": 8
+        "count": 6
       }
     ],
     "Tactics_Boots": [
@@ -6602,7 +6601,7 @@
       },
       {
         "date": "2026-12-16",
-        "count": 51
+        "count": 48
       }
     ],
     "Tactics_Protection": [
@@ -6714,7 +6713,7 @@
       },
       {
         "date": "2026-12-16",
-        "count": 13
+        "count": 12
       }
     ],
     "The Pro Ski and Ride_Bindings": [
