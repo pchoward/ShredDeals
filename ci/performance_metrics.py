@@ -155,12 +155,37 @@ def size_comparisons(current, previous):
     return rows
 
 
+STRUCTURAL_BROWSER_METRICS = frozenset({"dom_nodes", "js_heap_bytes"})
+TIMING_REGRESSION_METRICS = frozenset({
+    "ready_ms", "filter_ms", "sort_ms", "search_ms",
+    "table_first_ms", "multi_total_ms", "multi_clear_all_ms",
+})
+PAYLOAD_REGRESSION_METRICS = ("html.gzip_bytes", "weight_per_product.gzip_bytes")
+MAD_SIGMA = 6.0
+MIN_ROLLING_SAMPLES = 3
+
+
+def _environment_matches(left, right, *, ignore_cpu=False):
+    if not ignore_cpu:
+        return left == right
+    return ({k: v for k, v in left.items() if k != "cpu"} ==
+            {k: v for k, v in right.items() if k != "cpu"})
+
+
 def compare(current, previous):
-    """Group browser medians only across like environments and workloads."""
-    def compatible(run, case):
+    """Group browser medians only across like environments and workloads.
+
+    Timing metrics require an identical runner environment (including CPU) so
+    hosted-runner hardware changes never create false timing deltas. Structural
+    metrics (``dom_nodes``, ``js_heap_bytes``) ignore CPU while still requiring
+    the same browser, Playwright, OS, arch, and schema.
+    """
+    def compatible(run, case, ignore_cpu=False):
         if not same_build_mode(run["build"], current["build"]):
             return None
-        if (run["browser"] or {}).get("environment") != current["browser"]["environment"]:
+        prior_env = (run["browser"] or {}).get("environment")
+        if prior_env is None or not _environment_matches(prior_env, current["browser"]["environment"],
+                                                         ignore_cpu=ignore_cpu):
             return None
         return next((entry for entry in run["browser"]["cases"]
                      if (entry["sport"], entry["width"]) == (case["sport"], case["width"])), None)
@@ -169,16 +194,19 @@ def compare(current, previous):
     for case in (current["browser"] or {}).get("cases", []):
         sport = case["sport"]
         for metric, value in case["metrics"].items():
+            ignore_cpu = metric in STRUCTURAL_BROWSER_METRICS
+
             def observations(runs):
                 candidates = []
                 for run in runs:
-                    earlier = compatible(run, case)
+                    earlier = compatible(run, case, ignore_cpu=ignore_cpu)
                     if not earlier or metric not in earlier["metrics"]:
                         continue
                     if metric == "filter_ms" and earlier.get("filter_target") != case.get("filter_target"):
                         continue
                     candidates.append(earlier["metrics"][metric])
                 return baseline(value, candidates)
+
             prior = [run for run in previous if run["id"] != current["id"]]
             matched = [run for run in prior if
                        run["build"]["sports"][sport]["catalog_digest"] ==
@@ -205,6 +233,146 @@ def filter_budget_excesses(rows, budgets):
     return excesses
 
 
+def _trial_mad(run, sport, width, metric):
+    if not run or not run.get("browser"):
+        return 0.0
+    case = next((entry for entry in run["browser"].get("cases", [])
+                 if (entry["sport"], entry["width"]) == (sport, width)), None)
+    if not case:
+        return 0.0
+    return float(((case.get("dispersion") or {}).get(metric) or {}).get("mad") or 0.0)
+
+
+def detect_regressions(current, rows, sizes):
+    """Flag empirical regressions from observed dispersion without arbitrary ms budgets.
+
+    - Payload efficiency (``html.gzip_bytes``, ``weight_per_product.gzip_bytes``)
+      is deterministic and CPU-independent, checked against rolling history
+      (>=3 runs, > median + max(6*MAD, 5%)) and the approved reference (>=10%
+      above a minimum byte floor).
+    - Structural browser metrics (``dom_nodes``, ``js_heap_bytes``) are
+      CPU-independent and normalized against catalog product-count growth so
+      larger daily sales do not trigger false alarms.
+    - Timing browser metrics are evaluated only against matched-CPU runs
+      (same-catalog or rolling history with >=3 samples, or matched-CPU
+      reference with recorded dispersion) and must exceed both 6*MAD and a
+      practical relative + 50 ms floor.
+    """
+    regressions = []
+    product_deltas = {}
+    for row in sizes:
+        if row["metric"] == "products":
+            product_deltas[row["sport"]] = {
+                source: (row[source]["delta_pct"] if row[source] and row[source]["delta_pct"] is not None else 0.0)
+                for source in ("rolling", "reference")
+            }
+
+    for row in sizes:
+        metric = row["metric"]
+        if metric not in PAYLOAD_REGRESSION_METRICS:
+            continue
+        sport, value = row["sport"], row["value"]
+        min_bytes = 1024.0 if metric == "html.gzip_bytes" else 5.0
+        rolling = row["rolling"]
+        reference = row["reference"]
+        picked = None
+        if rolling and rolling["samples"] >= MIN_ROLLING_SAMPLES:
+            med, mad, delta = rolling["median"], rolling["mad"], rolling["delta_pct"]
+            band = max(MAD_SIGMA * mad, 0.05 * med, min_bytes)
+            if value > med + band:
+                picked = ("rolling", rolling, mad)
+        if not picked and reference and reference["median"]:
+            med, delta = reference["median"], reference["delta_pct"]
+            if delta is not None and delta >= 10.0 and (value - med) >= min_bytes:
+                picked = ("reference", reference, 0.0)
+        if picked:
+            source, stats, spread = picked
+            regressions.append({
+                "kind": "payload",
+                "sport": sport,
+                "width": None,
+                "metric": metric,
+                "baseline": source,
+                "value": value,
+                "median": stats["median"],
+                "mad": round(spread, 2),
+                "delta_pct": stats["delta_pct"],
+                "samples": stats["samples"],
+            })
+
+    for row in rows:
+        sport, width, metric, value = row["sport"], row["width"], row["metric"], row["value"]
+        cur_mad = _trial_mad(current, sport, width, metric)
+        ref_mad = _trial_mad(current.get("reference"), sport, width, metric)
+
+        if metric in STRUCTURAL_BROWSER_METRICS:
+            rel_floor = 10.0 if metric == "dom_nodes" else 15.0
+            candidates = []
+            if row["same_catalog"] and row["same_catalog"]["samples"] >= MIN_ROLLING_SAMPLES:
+                candidates.append(("same_catalog", row["same_catalog"], max(row["same_catalog"]["mad"], cur_mad), 0.0))
+            elif row["rolling"] and row["rolling"]["samples"] >= MIN_ROLLING_SAMPLES:
+                growth = max(0.0, product_deltas.get(sport, {}).get("rolling", 0.0))
+                candidates.append(("rolling", row["rolling"], max(row["rolling"]["mad"], cur_mad), growth))
+            if row["reference"] and row["reference"]["median"]:
+                growth = max(0.0, product_deltas.get(sport, {}).get("reference", 0.0))
+                candidates.append(("reference", row["reference"], max(ref_mad, cur_mad), growth))
+            for source, stats, spread, growth in candidates:
+                delta = stats["delta_pct"]
+                if delta is None:
+                    continue
+                excess_pct = delta - growth
+                if excess_pct >= rel_floor and value > stats["median"] + MAD_SIGMA * spread:
+                    regressions.append({
+                        "kind": "structural",
+                        "sport": sport,
+                        "width": width,
+                        "metric": metric,
+                        "baseline": source,
+                        "value": round(value, 2),
+                        "median": round(stats["median"], 2),
+                        "mad": round(spread, 2),
+                        "delta_pct": delta,
+                        "excess_over_catalog_pct": round(excess_pct, 1),
+                        "samples": stats["samples"],
+                    })
+                    break
+        elif metric in TIMING_REGRESSION_METRICS:
+            candidates = []
+            if row["same_catalog"] and row["same_catalog"]["samples"] >= MIN_ROLLING_SAMPLES:
+                candidates.append(("same_catalog", row["same_catalog"], max(row["same_catalog"]["mad"], cur_mad), 20.0))
+            elif row["rolling"] and row["rolling"]["samples"] >= MIN_ROLLING_SAMPLES:
+                candidates.append(("rolling", row["rolling"], max(row["rolling"]["mad"], cur_mad), 20.0))
+            elif row["reference"] and row["reference"]["median"]:
+                candidates.append(("reference", row["reference"], max(ref_mad, cur_mad), 25.0))
+            for source, stats, spread, rel_floor in candidates:
+                delta = stats["delta_pct"]
+                if delta is None:
+                    continue
+                if delta >= rel_floor and (value - stats["median"]) >= 50.0 and value > stats["median"] + MAD_SIGMA * spread:
+                    regressions.append({
+                        "kind": "timing",
+                        "sport": sport,
+                        "width": width,
+                        "metric": metric,
+                        "baseline": source,
+                        "value": round(value, 2),
+                        "median": round(stats["median"], 2),
+                        "mad": round(spread, 2),
+                        "delta_pct": delta,
+                        "samples": stats["samples"],
+                    })
+                    break
+
+    return regressions
+
+
+def _format_regression(entry):
+    scope = f'{entry["sport"]}/{entry["width"]}px' if entry["width"] is not None else entry["sport"]
+    extra = f' (catalog-adjusted +{entry["excess_over_catalog_pct"]}%)' if "excess_over_catalog_pct" in entry else ""
+    return (f'{scope} {entry["metric"]} measured {entry["value"]} vs {entry["baseline"]} median '
+            f'{entry["median"]} ({entry["delta_pct"]:+g}%, MAD {entry["mad"]}){extra}')
+
+
 def summarize(output, build, browser, history, reference, run_id, budgets=None):
     if reference and not same_build_mode(reference["build"], build):
         raise ValueError("Reference schema or catalog delivery differs from the measured site")
@@ -215,8 +383,9 @@ def summarize(output, build, browser, history, reference, run_id, budgets=None):
     previous.append({**current, "reference": None})
     dump(output / "history.json", {"runs": previous[-KEEP_RUNS:]})
     excesses = filter_budget_excesses(rows, budgets or {})
+    regressions = detect_regressions(current, rows, sizes)
     dump(output / "report.json", {**current, "comparisons": rows, "size_comparisons": sizes,
-                                  "filter_budget_excesses": excesses})
+                                  "filter_budget_excesses": excesses, "regressions": regressions})
     reference_note = ""
     if browser and reference:
         prior_browser = reference.get("browser") or {}
@@ -224,11 +393,17 @@ def summarize(output, build, browser, history, reference, run_id, budgets=None):
         if prior_env != browser["environment"]:
             changed = sorted(key for key in prior_env.keys() | browser["environment"].keys()
                              if prior_env.get(key) != browser["environment"].get(key))
-            reference_note = ("Fixed browser comparisons skipped because the environment changed "
-                              f"({', '.join(changed)}). Payload comparisons remain available.")
+            if changed == ["cpu"]:
+                reference_note = ("Fixed browser timing comparisons skipped because the environment changed "
+                                  "(cpu). Payload and structural browser comparisons remain available.")
+            else:
+                reference_note = ("Fixed browser comparisons skipped because the environment changed "
+                                  f"({', '.join(changed)}). Payload comparisons remain available.")
     if os.getenv("GITHUB_ACTIONS") == "true":
         if reference_note:
             print(f"::notice title=Performance reference::{reference_note}")
+        for entry in regressions:
+            print(f"::warning title=Performance regression::{_format_regression(entry)} at {build['sha']}")
         for entry in excesses:
             print(f"::warning title=Filter performance budget::{entry['key']} "
                   f"measured {entry['median_ms']:.1f} ms against {entry['budget_ms']} ms at {build['sha']}")
@@ -254,6 +429,13 @@ def summarize(output, build, browser, history, reference, run_id, budgets=None):
                   "lazy sections (deferred data) are reported separately.", "",
                   "Reproduce with `SHRED_EXTERNAL_DATA=1 python ci/build_site.py /tmp/sd-perf` and "
                   "`node ci/performance_browser.cjs /tmp/sd-perf /tmp/browser.json 5`.", ""])
+    if regressions:
+        lines.extend(["### Regression observations", ""])
+        for entry in regressions:
+            lines.append(f'- {_format_regression(entry)}.')
+        lines.append("")
+    elif reference or len(previous) > MIN_ROLLING_SAMPLES:
+        lines.extend(["### Regression observations", "", "No performance regressions observed.", ""])
     deltas = [row for row in sizes if row["rolling"] or row["reference"]]
     if deltas:
         lines.extend(["", "| Sport | Size metric | Current | Rolling Δ | Fixed Δ |",

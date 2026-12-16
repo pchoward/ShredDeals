@@ -95,7 +95,11 @@ jobs:
             measured_sha="$GITHUB_SHA"
           fi
           echo "MEASURED_SHA=$measured_sha" >> "$GITHUB_ENV"
-          python ci/performance_metrics.py --require-split "$PERF_SITE" "$PERF_OUT/build" --sha "$measured_sha"
+          ref_args=()
+          if test "$GITHUB_EVENT_NAME" = "pull_request" && test -f docs/performance-reference.json; then
+            ref_args=(--reference docs/performance-reference.json)
+          fi
+          python ci/performance_metrics.py --require-split "$PERF_SITE" "$PERF_OUT/build" --sha "$measured_sha" "${ref_args[@]}"
           du -sh "$PERF_SITE" | tee "$PERF_OUT/disk-generated.txt"
 
       - name: Select browser sampling
