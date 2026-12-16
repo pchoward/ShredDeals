@@ -38789,25 +38789,25 @@
           }
         },
         "CCS_Trucks": {
-          "count": 0,
+          "count": 3,
           "failed": false,
           "diagnostics": {
             "expected_count": 1.5,
             "baseline_samples": 14,
             "median_absolute_deviation": 1.5,
-            "actual_count": 0,
-            "percentage_change": -100.0,
+            "actual_count": 3,
+            "percentage_change": 100.0,
             "reason": "normal_variation"
           }
         },
         "CCS_Wheels": {
-          "count": 0,
+          "count": 4,
           "failed": false,
           "diagnostics": {
             "expected_count": 0.0,
             "baseline_samples": 6,
             "median_absolute_deviation": 0.0,
-            "actual_count": 0,
+            "actual_count": 4,
             "percentage_change": null,
             "reason": "normal_variation"
           }
@@ -39691,14 +39691,14 @@
           }
         },
         "TGM_Decks": {
-          "count": 130,
+          "count": 129,
           "failed": false,
           "diagnostics": {
             "expected_count": 147.5,
             "baseline_samples": 14,
             "median_absolute_deviation": 6.0,
-            "actual_count": 130,
-            "percentage_change": -11.9,
+            "actual_count": 129,
+            "percentage_change": -12.5,
             "reason": "normal_variation"
           }
         },
@@ -39788,27 +39788,29 @@
           }
         },
         "Tactics_Completes": {
-          "count": 30,
-          "failed": false,
+          "count": 0,
+          "failed": true,
+          "suspect": true,
           "diagnostics": {
             "expected_count": 32.5,
             "baseline_samples": 14,
             "median_absolute_deviation": 2.0,
-            "actual_count": 30,
-            "percentage_change": -7.7,
-            "reason": "normal_variation"
+            "actual_count": 0,
+            "percentage_change": -100.0,
+            "reason": "empty_catalog_drop"
           }
         },
         "Tactics_Decks": {
-          "count": 39,
-          "failed": false,
+          "count": 0,
+          "failed": true,
+          "suspect": true,
           "diagnostics": {
             "expected_count": 42.5,
             "baseline_samples": 14,
             "median_absolute_deviation": 3.5,
-            "actual_count": 39,
-            "percentage_change": -8.2,
-            "reason": "normal_variation"
+            "actual_count": 0,
+            "percentage_change": -100.0,
+            "reason": "empty_catalog_drop"
           }
         },
         "Tactics_Packs": {
@@ -39824,15 +39826,16 @@
           }
         },
         "Tactics_Protection": {
-          "count": 7,
-          "failed": false,
+          "count": 0,
+          "failed": true,
+          "suspect": true,
           "diagnostics": {
             "expected_count": 7.0,
             "baseline_samples": 12,
             "median_absolute_deviation": 1.0,
-            "actual_count": 7,
-            "percentage_change": 0.0,
-            "reason": "normal_variation"
+            "actual_count": 2,
+            "percentage_change": -71.4,
+            "reason": "partial_catalog_drop"
           }
         },
         "Tactics_Sneakers": {
@@ -39848,26 +39851,26 @@
           }
         },
         "Tactics_Trucks": {
-          "count": 7,
+          "count": 112,
           "failed": false,
           "diagnostics": {
             "expected_count": 7.0,
             "baseline_samples": 12,
             "median_absolute_deviation": 0.0,
-            "actual_count": 7,
-            "percentage_change": 0.0,
+            "actual_count": 112,
+            "percentage_change": 1500.0,
             "reason": "normal_variation"
           }
         },
         "Tactics_Wheels": {
-          "count": 0,
+          "count": 73,
           "failed": false,
           "diagnostics": {
             "expected_count": 1.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 0.0,
-            "actual_count": 0,
-            "percentage_change": -100.0,
+            "actual_count": 73,
+            "percentage_change": 7200.0,
             "reason": "normal_variation"
           }
         },
@@ -40101,7 +40104,7 @@
           }
         }
       },
-      "scanned_at": "2026-12-16T02:55:45+00:00",
+      "scanned_at": "2026-12-16T06:06:19+00:00",
       "feeds": {
         "TGM": 25049,
         "Kinetic": 2215,
@@ -40177,7 +40180,7 @@
     },
     "TGM_Decks": {
       "date": "2026-12-16",
-      "count": 130
+      "count": 129
     },
     "TGM_Trucks": {
       "date": "2026-12-16",
@@ -40287,10 +40290,6 @@
       "date": "2026-12-16",
       "count": 201
     },
-    "Tactics_Completes": {
-      "date": "2026-12-16",
-      "count": 30
-    },
     "Zumiez_Decks": {
       "date": "2026-12-16",
       "count": 241
@@ -40335,13 +40334,9 @@
       "date": "2026-12-16",
       "count": 8
     },
-    "Tactics_Decks": {
-      "date": "2026-12-16",
-      "count": 39
-    },
     "Tactics_Wheels": {
-      "date": "2026-12-15",
-      "count": 1
+      "date": "2026-12-16",
+      "count": 73
     },
     "evo_Accessories": {
       "date": "2026-12-16",
@@ -40399,24 +40394,20 @@
       "date": "2026-12-16",
       "count": 13
     },
-    "Tactics_Protection": {
-      "date": "2026-12-16",
-      "count": 7
-    },
     "Tactics_Trucks": {
       "date": "2026-12-16",
-      "count": 7
+      "count": 112
     },
     "CCS_Decks": {
       "date": "2026-12-16",
       "count": 12
     },
     "CCS_Trucks": {
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "count": 3
     },
     "CCS_Wheels": {
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "count": 4
     }
   },
@@ -40882,7 +40873,7 @@
       },
       {
         "date": "2026-12-16",
-        "count": 0
+        "count": 3
       }
     ],
     "CCS_Wheels": [
@@ -40912,7 +40903,7 @@
       },
       {
         "date": "2026-12-16",
-        "count": 0
+        "count": 4
       }
     ],
     "Deathgear_Accessories": [
@@ -45262,7 +45253,7 @@
       },
       {
         "date": "2026-12-16",
-        "count": 130
+        "count": 129
       }
     ],
     "TGM_Packs": [
@@ -45673,6 +45664,10 @@
     ],
     "Tactics_Completes": [
       {
+        "date": "2026-12-02",
+        "count": 37
+      },
+      {
         "date": "2026-12-03",
         "count": 37
       },
@@ -45723,13 +45718,13 @@
       {
         "date": "2026-12-15",
         "count": 30
-      },
-      {
-        "date": "2026-12-16",
-        "count": 30
       }
     ],
     "Tactics_Decks": [
+      {
+        "date": "2026-12-02",
+        "count": 50
+      },
       {
         "date": "2026-12-03",
         "count": 49
@@ -45781,10 +45776,6 @@
       {
         "date": "2026-12-15",
         "count": 41
-      },
-      {
-        "date": "2026-12-16",
-        "count": 39
       }
     ],
     "Tactics_Packs": [
@@ -45893,10 +45884,6 @@
       {
         "date": "2026-12-15",
         "count": 5
-      },
-      {
-        "date": "2026-12-16",
-        "count": 7
       }
     ],
     "Tactics_Sneakers": [
@@ -46008,7 +45995,7 @@
       },
       {
         "date": "2026-12-16",
-        "count": 7
+        "count": 112
       }
     ],
     "Tactics_Wheels": [
@@ -46066,7 +46053,7 @@
       },
       {
         "date": "2026-12-16",
-        "count": 0
+        "count": 73
       }
     ],
     "Triple 8_Protection": [

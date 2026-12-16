@@ -1,10 +1,35 @@
 {
-  "checked_at": "2026-12-16T03:25:31+00:00",
+  "checked_at": "2026-12-16T06:38:55+00:00",
   "counts": {
     "action": 0,
-    "watch": 0
+    "watch": 3
   },
   "date": "2026-12-16",
-  "findings": [],
-  "last_scrape": "2026-12-16T02:55:45+00:00"
+  "findings": [
+    {
+      "key": "Tactics_Completes",
+      "kind": "held",
+      "level": "watch",
+      "reason": "empty_catalog_drop",
+      "runs": 1,
+      "store": "Tactics"
+    },
+    {
+      "key": "Tactics_Decks",
+      "kind": "held",
+      "level": "watch",
+      "reason": "empty_catalog_drop",
+      "runs": 1,
+      "store": "Tactics"
+    },
+    {
+      "key": "Tactics_Protection",
+      "kind": "held",
+      "level": "watch",
+      "reason": "partial_catalog_drop",
+      "runs": 1,
+      "store": "Tactics"
+    }
+  ],
+  "last_scrape": "2026-12-16T06:06:19+00:00"
 }
