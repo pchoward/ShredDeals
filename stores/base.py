@@ -2,7 +2,7 @@
 
 import logging
 
-from filters import filter_reason
+from filters import deal_evidence_reason, filter_reason
 from media import attach_listing_media
 
 from stores.browser import fetch_page
@@ -33,7 +33,7 @@ class Scraper:
 
     def _keep(self, name, url, price_new, price_old, description="", product_type=""):
         self.candidates += 1
-        reason = filter_reason(
+        reason = deal_evidence_reason(price_new, price_old) or filter_reason(
             name, self.part, url, price_new, price_old, description, product_type
         )
         if reason:

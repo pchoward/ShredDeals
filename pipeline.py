@@ -28,9 +28,9 @@ def _day(today):
 
 def rule_excluded_counts(previous_data):
     """{key: n} last run's listings that today's rules leave out (a rule
-    change, not a failed read). Uses the active sport's rules, plus the
-    stores whose listings need a "was" price; never raises."""
-    from filters import filter_reason, missing_was_price
+    change, not a failed read). Uses the active sport's rules and the deal
+    evidence rule; never raises."""
+    from filters import deal_evidence_reason, filter_reason
     counts = {}
     for key, items in (previous_data or {}).items():
         if not isinstance(items, list):
@@ -40,7 +40,7 @@ def rule_excluded_counts(previous_data):
             if not isinstance(item, dict):
                 continue
             try:
-                if missing_was_price(item.get("url"), item.get("price_old")):
+                if deal_evidence_reason(item.get("price_new"), item.get("price_old")):
                     n += 1
                 elif filter_reason(item.get("name"), item.get("part"), item.get("url") or "", item.get("price_new"),
                                  item.get("price_old"), "", item.get("product_type") or ""):

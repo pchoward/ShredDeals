@@ -93,10 +93,12 @@ class CardWasPriceTests(unittest.TestCase):
         flat_no_list = _deck("7.49", "https://example.com/flat-bare", "Bones Reds Bearings", old=None, part="Bearings")
         html = _page([flat_no_list], {flat_no_list["url"]: _history(flat_no_list, {"2026-10-31": 7.49, "2026-11-01": 7.49})})
         cat2 = json.loads(html.split('<script type="application/json" id="catalogJson">', 1)[1].split("</script>", 1)[0])
-        entry2 = next(v for v in cat2["items"].values() if v["url"] == flat_no_list["url"])
-        self.assertNotIn("avg", entry2)
+        self.assertFalse(any(v["url"] == flat_no_list["url"] for v in cat2["items"].values()),
+                         "no list price: not published (filters.deal_evidence_reason)")
 
-    def test_missing_list_price_has_no_was_line(self):
+    def test_missing_list_price_is_not_published(self):
+        """Deal evidence policy (docs/deal-integrity.md): a listing without a
+        list price isn't a proven deal, with or without price history."""
         import json
         one = _deck("2.50", "https://example.com/no-list", "Bones Reds Bearings", old=None, part="Bearings")
         two = _deck(
@@ -111,13 +113,8 @@ class CardWasPriceTests(unittest.TestCase):
         )
         cat = json.loads(html.split('<script type="application/json" id="catalogJson">', 1)[1].split("</script>", 1)[0])
         by_url = {v["url"]: v for v in cat["items"].values()}
-        short = by_url[one["url"]]
-        self.assertEqual(short["price"], 2.5)
-        self.assertNotIn("original", short)
-        self.assertNotIn("avg", short)
-        tracked = by_url[two["url"]]
-        self.assertEqual(tracked["avg"], 3.25)
-        self.assertNotIn("original", tracked)
+        self.assertNotIn(one["url"], by_url)
+        self.assertNotIn(two["url"], by_url)
 
     def test_client_repaint_matches_the_server_rule(self):
         source = Path("page.js").read_text(encoding="utf-8")

@@ -25,8 +25,8 @@ class FullPriceTileTests(unittest.TestCase):
         self.assertTrue(missing_was_price("https://www.tactics.com/x", None))
         self.assertTrue(missing_was_price("https://tactics.com/x", ""))
         self.assertFalse(missing_was_price("https://www.tactics.com/x", "70.00"))
-        self.assertFalse(missing_was_price("https://www.notactics.com/x", None))
-        self.assertFalse(missing_was_price("https://www.ccs.com/x", None))
+        # Every store needs one since the deal evidence rule (filters.deal_evidence_reason).
+        self.assertTrue(missing_was_price("https://www.ccs.com/x", None))
 
     def test_parse_keeps_only_the_markdown(self):
         scraper = tactics.TacticsScraper("Tactics", "https://www.tactics.com/skateboard-wheels/sale", "Wheels")

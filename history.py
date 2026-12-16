@@ -42,7 +42,7 @@ import logging
 
 from filters import is_meaningful_drop
 
-from filters import filter_reason, item_passes_filters, normalize_product_name, normalize_url
+from filters import deal_evidence_reason, filter_reason, item_passes_filters, normalize_product_name, normalize_url
 from history_identity import listing_identity, size_signature, sizes_conflict
 
 logger = logging.getLogger("history")
@@ -527,6 +527,9 @@ def _active_items(current_data):
     return active
 
 
+NO_EVIDENCE_SCOPE = "catalog scope: no markdown evidence"
+
+
 def _outside_catalog_scope(entry, url):
     # Intentional assortment changes are not retailer disappearances. Scope
     # reasons are opt-in; existing Skate rules never return this prefix.
@@ -893,6 +896,14 @@ def record_misses(previous_data, current_data, history, skip_keys=None, today=No
                 continue
             prev_urls.add(url)
             if _outside_catalog_scope(item, url) or _outside_catalog_scope(history.get(url) or {}, url):
+                continue
+            # A saved row without markdown evidence (deal_evidence_reason) was
+            # never a deal: it leaves at once and never counts as Disappeared.
+            # Its price history stays.
+            if "price_new" in item and deal_evidence_reason(item.get("price_new"), item.get("price_old")):
+                entry = history.get(url)
+                if isinstance(entry, dict) and url not in current_urls:
+                    entry["catalog_scope_reason"] = NO_EVIDENCE_SCOPE
                 continue
             if url in current_urls or url in moved:
                 continue

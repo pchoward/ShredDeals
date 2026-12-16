@@ -417,22 +417,45 @@ MIN_PERCENT_OFF = 5.0
 MIN_PRICE = 2.0
 
 
-# Stores whose sale pages can show full-price items next to markdowns, so a
-# listing from them counts only with a "was" price (or a "% off" badge the
-# scraper turns into one). Tactics (owner, 2026-12-16): from that morning its
-# wheel and truck sale pages listed the whole range, e.g. 19 Powell wheels at
-# their regular $49.95-$54.95, and its bearings sale page always held
-# full-price Bones Reds. Every real Tactics markdown carries a badge.
-WAS_PRICE_REQUIRED_HOSTS = ("tactics.com",)
+# Deal evidence (owner, 2026-12-16, deal integrity audit; policy in
+# docs/deal-integrity.md). Every listing, every sport and store, is a deal only
+# when the store states a regular price above the current one. A sale or
+# clearance page, a "SALE" label or a full catalog page is not evidence on its
+# own: on 2026-12-16 Tactics' wheel and truck sale pages listed 185 full-price
+# items, and SkateWarehouse's clearance trucks show no regular price at all.
+# Other evidence a store gives (a "% off" badge, "You save $X", an MSRP line
+# where the owner approved it) is turned into a regular price by the scraper,
+# which names it in the listing's ``discount_source``.
+DISCOUNT_SOURCES = ("compare_at", "strike", "badge", "savings", "msrp")
+
+
+def _amount(value):
+    try:
+        return float(str(value).replace("$", "").replace(",", "").strip())
+    except (TypeError, ValueError):
+        return None
+
+
+def deal_evidence_reason(price_new, price_old):
+    """None when the listing shows a markdown from a stated regular price, else why not.
+
+    Listing-level: scope-only checks (``filter_reason(name, part)``) and price
+    history pruning don't call this, so a history row is never dropped for it."""
+    new = _amount(price_new)
+    if new is None or new <= 0:
+        return "no price"
+    old = _amount(price_old)
+    if old is None or old <= 0:
+        return "no markdown evidence"
+    if old <= new:
+        return "not marked down"
+    return None
 
 
 def missing_was_price(url, price_old):
-    """True for a listing from a WAS_PRICE_REQUIRED_HOSTS store without a
-    "was" price: a full-price item, not a deal."""
-    if price_old not in (None, ""):
-        return False
-    host = re.sub(r"^https?://", "", str(url or ""), flags=re.I).split("/", 1)[0].casefold()
-    return any(host == h or host.endswith("." + h) for h in WAS_PRICE_REQUIRED_HOSTS)
+    """True for a listing without a "was" price (kept for older callers;
+    deal_evidence_reason is the rule). ``url`` is ignored: every store needs one."""
+    return _amount(price_old) is None or _amount(price_old) <= 0
 
 
 def _minimum_markdown_reason(price_new, price_old):
@@ -584,7 +607,11 @@ def passes_filters(name, part, url="", price_new=None, price_old=None, descripti
 
 
 def item_passes_filters(item):
+    """True when a scraped listing belongs in the catalog: in scope under its
+    sport's rules and backed by a markdown (deal_evidence_reason)."""
     if not item:
+        return False
+    if deal_evidence_reason(item.get("price_new"), item.get("price_old")):
         return False
     return passes_filters(
         item.get("name", ""),
