@@ -87,6 +87,20 @@ gear, drop placeholder images → health guards (`health.py`, `pipeline.py`)
 all-time lows, cross-store matching, site-sale detection → write the data
 files. Store parsers are in `stores/` (Skate) and `sports/<sport>/`.
 
+**Catalog protection** (`health.assess_run`, `pipeline.prepare_run`): a
+category that fails, or drops by half or more against its recent median,
+keeps its previous rows, marked `retained_since`. A drop is a sale that
+ended, and its rows leave at once, when the store's whole Shopify feed was
+read or when the scraper read at least as many listings as the category
+usually keeps (`scraper.listings_read`: listings that reached the filters plus
+tiles skipped as full price or a checkout-code badge). Rows are retained for
+at most `RETAIN_MAX_DAYS` (2) calendar days in a row; after that the category
+shows what the run found and stays a failed read, so price history and
+Disappeared are untouched until the next good read. Retained rows are never
+Top deals. Why 2 days: in the 30 runs before 2026-12-16, 217 of 236 failure
+streaks lasted 1-2 days, and every longer one was a store that had gone or a
+sale that had ended (docs/deal-integrity.md).
+
 **Listing rules** (`filters.py`, `sports/rules.py`): only real markdowns
 against the store's own regular price, at least 5% and $2 off (decks 10% for
 known brands, 15% unknown; apparel 20%). Every listing needs markdown

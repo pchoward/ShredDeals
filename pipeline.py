@@ -5,7 +5,7 @@ import logging
 
 from filters import item_passes_filters
 from health import (
-    assess_run, broken_store_warnings, empty_store_keys, record_run,
+    RETAIN_MAX_DAYS, assess_run, broken_store_warnings, empty_store_keys, failed_days_before, record_run,
     suspect_store_warnings,
 )
 from history import all_time_low_status, apply_lifecycle, prune_price_history, update_price_history
@@ -52,7 +52,8 @@ def rule_excluded_counts(previous_data):
     return counts
 
 
-def prepare_run(current_data, failed_keys, previous_data, health, today=None, feeds=None, previous_feeds=None):
+def prepare_run(current_data, failed_keys, previous_data, health, today=None, feeds=None, previous_feeds=None,
+                reads=None):
     """Classify raw fetches and retain unsafe categories before any catalog diff.
 
     Health results are captured before previous rows or first misses are carried
@@ -65,13 +66,26 @@ def prepare_run(current_data, failed_keys, previous_data, health, today=None, fe
                     if key not in failed_keys and isinstance(current_data.get(key), list)}
     results = assess_run(current_data, failed_keys, health, day, suspect_keys,
                          rule_excluded=rule_excluded_counts(previous_data),
-                         feeds=feeds, previous_feeds=previous_feeds)
+                         feeds=feeds, previous_feeds=previous_feeds, reads=reads)
     failed = {key for key, result in results.items() if result["failed"]}
     prepared = {key: list(items) if isinstance(items, list) else items
                 for key, items in (current_data or {}).items()}
     for key in sorted(failed):
         previous = (previous_data or {}).get(key)
-        prepared[key] = list(previous) if isinstance(previous, list) else []
+        # Retained rows say since when, and are kept RETAIN_MAX_DAYS days in a
+        # row at most: after that the category shows what this run found
+        # (failed reads give nothing), and stays failed so price history and
+        # Disappeared are left alone. They come back with the next good read.
+        streak = failed_days_before(health, key, day)
+        if streak >= RETAIN_MAX_DAYS:
+            current = (current_data or {}).get(key)
+            prepared[key] = list(current) if isinstance(current, list) else []
+            logger.warning("%s: failed %s days in a row; retention limit (%s days) reached, %s previous items not kept",
+                           key, streak + 1, RETAIN_MAX_DAYS, len(previous) if isinstance(previous, list) else 0)
+            continue
+        since = (datetime.date.fromisoformat(day) - datetime.timedelta(days=streak)).isoformat()
+        prepared[key] = [dict(item, retained_since=item.get("retained_since") or since) if isinstance(item, dict) else item
+                         for item in previous] if isinstance(previous, list) else []
         logger.warning("%s: %s; expected=%s actual=%s change_pct=%s; retained %s previous items",
                        key, results[key]["diagnostics"]["reason"],
                        results[key]["diagnostics"]["expected_count"],

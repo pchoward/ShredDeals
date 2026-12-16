@@ -6,12 +6,17 @@ import datetime
 from contextlib import ExitStack
 from unittest.mock import patch
 
-from health import record_run
+from health import RETAIN_MAX_DAYS, record_run
 from history import record_misses, update_price_history
 from report import compare_catalogs
 
 from pipeline import apply_run_updates, decorate_digest, prepare_run
 from report import Digest
+
+
+def _unmarked(rows):
+    """Rows without catalog protection's retained_since mark."""
+    return [{k: v for k, v in row.items() if k != "retained_since"} for row in rows]
 
 
 def _deck():
@@ -181,7 +186,13 @@ class CompletenessPipelineTests(unittest.TestCase):
             current = prepared["current_data"]
             failed = prepared["failed_keys"]
             self.assertEqual(failed, {self.key})
-            self.assertEqual(current[self.key], previous[self.key])
+            if offset <= RETAIN_MAX_DAYS:
+                # Retained, marked with the first failed day.
+                self.assertEqual(_unmarked(current[self.key]), _unmarked(previous[self.key]))
+                self.assertEqual({row["retained_since"] for row in current[self.key]}, {"2026-10-01"})
+            else:
+                # Retention limit: what this run read, still a failed key.
+                self.assertEqual(current[self.key], raw[self.key])
             record_misses(previous, current, history, failed, today=day)
             self.assertNotIn(self.key, compare_catalogs(previous, current, failed))
             updated = apply_run_updates(current, failed, history, health, today=day,
@@ -230,14 +241,14 @@ class CompletenessPipelineTests(unittest.TestCase):
         previous = self.catalog(100)
         for raw in [self.catalog(20), {}]:
             prepared = prepare_run(raw, {self.key}, previous, self.health(), today="2026-10-01")
-            self.assertEqual(prepared["current_data"], previous)
+            self.assertEqual({k: _unmarked(v) for k, v in prepared["current_data"].items()}, previous)
             self.assertEqual(prepared["health_results"][self.key]["count"], 0)
             self.assertEqual(prepared["health_results"][self.key]["diagnostics"]["reason"], "scrape_failed")
 
     def test_whole_store_empty_keeps_existing_aggregate_warning_and_diagnostics(self):
         previous = self.catalog(100)
         prepared = prepare_run({self.key: []}, set(), previous, self.health(), today="2026-10-01")
-        self.assertEqual(prepared["current_data"], previous)
+        self.assertEqual({k: _unmarked(v) for k, v in prepared["current_data"].items()}, previous)
         self.assertEqual(prepared["suspect_keys"], {self.key})
         result = apply_run_updates(prepared["current_data"], prepared["failed_keys"], {}, self.health(),
                                    today="2026-10-01", suspect_keys=prepared["suspect_keys"],

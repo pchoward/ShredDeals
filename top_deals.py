@@ -111,6 +111,10 @@ def candidates(sport, root="."):
                     continue
                 if item.get("stock") == "out_of_stock":
                     continue
+                # Kept by catalog protection after a failed read: not
+                # confirmed today, so not a top deal (pipeline.prepare_run).
+                if item.get("retained_since"):
+                    continue
                 new, old = _amount(item.get("price_new")), _amount(item.get("price_old"))
                 if new is None or old is None or not (MIN_PRICE <= new < old):
                     continue

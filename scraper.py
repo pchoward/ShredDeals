@@ -134,6 +134,18 @@ def _log_filter_counts(scrapers, results):
         logging.info("  %s total: before %s, after %s", name, bucket["before"], bucket["after"])
 
 
+def listings_read(scrapers):
+    """{key: listings a scraper read this run}: those that reached the shared
+    filters, plus tiles a store skipped as full price or as a checkout-code
+    badge. Lets the guard tell an ended sale from a short read (health.assess_run)."""
+    reads = {}
+    for scraper in scrapers:
+        key = f"{scraper.name}_{scraper.part}"
+        reads[key] = reads.get(key, 0) + sum(int(getattr(scraper, name, 0) or 0)
+                                             for name in ("candidates", "full_price_tiles", "code_badges"))
+    return reads
+
+
 def parse_args(argv=None):
     parser = argparse.ArgumentParser(description="Scrape one sport's stores and publish its page.")
     parser.add_argument("--sport", default="skate", choices=sorted(sports.SPORTS) + sorted(sports.SECTIONS),
@@ -196,7 +208,7 @@ def _run(args, sport):
     feeds = dict(_shopify.FEED_SUMMARIES)
     previous_feeds = load_previous_feeds()
     prepared = prepare_run(curr_data, failed_keys, prev_data, health_before, today=scanned_at[:10],
-                           feeds=feeds, previous_feeds=previous_feeds)
+                           feeds=feeds, previous_feeds=previous_feeds, reads=listings_read(scrapers))
     curr_data = prepared["current_data"]
     failed_keys = prepared["failed_keys"]
     suspect_keys = prepared["suspect_keys"]
