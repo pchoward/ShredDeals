@@ -417,6 +417,24 @@ MIN_PERCENT_OFF = 5.0
 MIN_PRICE = 2.0
 
 
+# Stores whose sale pages can show full-price items next to markdowns, so a
+# listing from them counts only with a "was" price (or a "% off" badge the
+# scraper turns into one). Tactics (owner, 2026-12-16): from that morning its
+# wheel and truck sale pages listed the whole range, e.g. 19 Powell wheels at
+# their regular $49.95-$54.95, and its bearings sale page always held
+# full-price Bones Reds. Every real Tactics markdown carries a badge.
+WAS_PRICE_REQUIRED_HOSTS = ("tactics.com",)
+
+
+def missing_was_price(url, price_old):
+    """True for a listing from a WAS_PRICE_REQUIRED_HOSTS store without a
+    "was" price: a full-price item, not a deal."""
+    if price_old not in (None, ""):
+        return False
+    host = re.sub(r"^https?://", "", str(url or ""), flags=re.I).split("/", 1)[0].casefold()
+    return any(host == h or host.endswith("." + h) for h in WAS_PRICE_REQUIRED_HOSTS)
+
+
 def _minimum_markdown_reason(price_new, price_old):
     """A reason when the price is under $2, or both prices are known and the
     markdown is under the minimum.
