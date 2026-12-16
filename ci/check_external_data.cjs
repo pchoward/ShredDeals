@@ -16,6 +16,7 @@ import sys
 from pathlib import Path
 sys.path.insert(0, ${JSON.stringify(ROOT)})
 import sports
+from ci.build_site import route_catalog_entry
 from page import write_page
 from previews.publish import publish
 from report import build_report_html
@@ -82,6 +83,9 @@ mtb_hist = {
 mtb_html = build_report_html(mtb_data, {}, mtb_hist, generated_at="2026-12-14T10:00:00+00:00", sport=sports.MTB)
 write_page(mtb_html, str(out / "mtb" / "sale_items_chart.html"), external_assets=True, external_data=True)
 
+(out / "standalone.html").write_bytes((out / "sale_items_chart.html").read_bytes())
+route_catalog_entry(out, "sale_items_chart.html", "skate")
+route_catalog_entry(out, "mtb/sale_items_chart.html", "mtb")
 publish(out, catalogs={"mtb": "mtb/sale_items_chart.html"}, search_misses=False, publisher_pages=False, pages=out)
 `;
   execFileSync('python3', ['-c', py], { cwd: ROOT, stdio: 'pipe' });
@@ -133,7 +137,7 @@ async function assertEventually(predicate, message = 'condition met') {
       });
       await page.route('**/*', r => new URL(r.request().url()).origin === base ? r.continue() : r.abort());
 
-      await page.goto(base + '/sale_items_chart.html', { waitUntil: 'load' });
+      await page.goto(base + '/standalone.html', { waitUntil: 'load' });
       await page.waitForFunction(() => Boolean(document.shredCatalogReady));
       assert(fetched.includes('/catalog.json'), 'Skate fetches catalog.json on load');
       assert.equal(fetched.filter(p => p === '/sections.json').length, 0, 'sections.json must NOT load on initial paint');
@@ -153,6 +157,42 @@ async function assertEventually(predicate, message = 'condition met') {
       assert.equal(fetched.filter(p => p === '/sections.json').length, 1, 'sections.json cached across drawers');
       assert.deepEqual(errors, [], `Skate page errors at ${width}px: ${errors.join('; ')}`);
       await page.close();
+
+      // Public bookmarks enter the shell, while that same catalog still loads in the frame.
+      const entry = await context.newPage();
+      await entry.route('**/*', r => new URL(r.request().url()).origin === base ? r.continue() : r.abort());
+      await entry.goto(base + '/mtb/sale_items_chart.html?type=helmets&utm_source=test', { waitUntil: 'commit' });
+      await entry.waitForSelector('#sport-mtb[aria-current="page"]');
+      await entry.waitForFunction(() => document.getElementById('skateFrame').contentDocument?.shredCatalogReady);
+      const home = new URL(entry.url());
+      assert.equal(home.pathname, '/');
+      assert.equal(home.searchParams.get('sport'), 'mtb');
+      assert.equal(home.searchParams.get('utm_source'), 'test');
+      assert.equal(await entry.locator('#sport-skate').getAttribute('href'), '?sport=skate');
+      const frameURL = new URL(entry.frames()[1].url());
+      assert.equal(frameURL.pathname, '/mtb/sale_items_chart.html');
+      assert.equal(frameURL.searchParams.get('type'), 'helmets');
+      await entry.close();
+
+      // Older email links must hand the fragment to the catalog exactly once.
+      for (const [key, apiPath] of [['manage', '/v1/preferences'], ['verify', '/v1/verify']]) {
+        const mail = await context.newPage();
+        const calls = [];
+        const { steps } = require('../tests/fixtures/alerts-api-examples.json');
+        await mail.route('**/*', route => {
+          const url = new URL(route.request().url());
+          if (url.pathname !== apiPath) return url.origin === base ? route.continue() : route.abort();
+          calls.push(url.pathname);
+          return route.fulfill({ headers: { 'Access-Control-Allow-Origin': base }, json: steps.find(step => step.request.path === apiPath).response.body });
+        });
+        await mail.goto(base + '/sale_items_chart.html#' + key + '=test', { waitUntil: 'commit' });
+        await mail.waitForSelector('#sport-skate[aria-current="page"]');
+        await mail.frameLocator('#skateFrame').locator('#alertsRoot').waitFor({ state: 'visible' });
+        await mail.waitForFunction(() => !location.hash && !document.getElementById('skateFrame').contentWindow.location.hash);
+        await assertEventually(() => calls.length > 0, key + ' link handled');
+        assert.deepEqual(calls, [apiPath]);
+        await mail.close();
+      }
 
       // 2. Shell + delayed /mtb/technical.json: stays loading past iframe load, does not cache empty rowList,
       //    then enables categories, search, My stuff, and SportSpecFilters once external data finishes.

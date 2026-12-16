@@ -21,7 +21,7 @@ import sys
 DEFAULTS = {
     "MODE": "staging",
     "PUBLIC_ORIGIN": "https://shreddeals.com",
-    "MANAGE_PAGE_URL": "https://shreddeals.com/sale_items_chart.html",
+    "MANAGE_PAGE_URL": "https://shreddeals.com/?sport=skate",
     "CONSENT_VERSION": "2026-10",
     "EMAIL_FROM": "ShredDeals <alerts@shreddeals.com>",
     "MAX_ACTIVE_SUBSCRIBERS": "200",
