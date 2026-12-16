@@ -14,7 +14,7 @@ import urllib.request
 
 from bs4 import BeautifulSoup
 
-from filters import extract_deck_size, normalize_product_name, normalize_url
+from filters import extract_deck_size, missing_was_price, normalize_product_name, normalize_url
 from stores.base import Scraper
 from stores.browser import save_debug_file
 
@@ -213,6 +213,9 @@ class TacticsScraper(Scraper):
         if getattr(self, "code_badges", 0):
             logging.info("Tactics %s: skipped %s tiles whose only discount is the live code's %s%%",
                          self.part, self.code_badges, live_code_percent())
+        if getattr(self, "full_price_tiles", 0):
+            logging.info("Tactics %s: skipped %s full-price tiles (no markdown shown)",
+                         self.part, self.full_price_tiles)
         return products
 
     def parse(self, html):
@@ -291,6 +294,12 @@ class TacticsScraper(Scraper):
                             price_old = all_prices[1]
 
                 if not price_new:
+                    continue
+
+                # No "% off" badge and no "was" price: a full-price tile
+                # (filters.WAS_PRICE_REQUIRED_HOSTS).
+                if missing_was_price(href, price_old):
+                    self.full_price_tiles = getattr(self, "full_price_tiles", 0) + 1
                     continue
 
                 if not self._keep(name, href, price_new, price_old):
