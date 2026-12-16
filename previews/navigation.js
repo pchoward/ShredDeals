@@ -1571,6 +1571,8 @@
         sportTabs.setAttribute('role', 'tablist');
         for (const item of config.sports) {
             const link = doc.getElementById('sport-' + item.id);
+            // Static hrefs serve script-free catalogs. New tabs should keep the shared menus.
+            link.setAttribute('href', '?sport=' + encodeURIComponent(item.id));
             link.setAttribute('role', 'tab');
             if (item.id !== 'top') link.setAttribute('aria-haspopup', 'true');
             link.setAttribute('aria-expanded', 'false');

@@ -93,6 +93,28 @@ def build_page(sport, work, root=ROOT, external_data=False, sections_root=None):
     return sport.page_path
 
 
+def route_catalog_entry(work, path, sport_id):
+    """Keep published catalog URLs usable as bookmarks and as shell frames."""
+    page = work / path
+    site_root = "../" * len(Path(path).parent.parts) or "./"
+    html = page.read_text(encoding="utf-8")
+    # Run before the catalog scripts. Transfer the fragment only once, even
+    # if the outgoing document finishes loading during a slow navigation.
+    script = f"""<script>
+if (window === window.top && /^https?:$/.test(location.protocol)) {{
+    const home = new URL({json.dumps(site_root)}, location.href);
+    home.search = location.search;
+    home.searchParams.set("sport", {json.dumps(sport_id)});
+    home.hash = location.hash;
+    if (home.hash) history.replaceState(null, "", location.pathname + location.search);
+    location.replace(home.href);
+}}
+</script>"""
+    if "<head>" not in html:
+        raise ValueError(f"Missing catalog head in {page}")
+    page.write_text(html.replace("<head>", "<head>" + script, 1), encoding="utf-8")
+
+
 def build_into(work, root=ROOT, external_data=None):
     """Write the site, unfiltered, into the empty folder ``work``."""
     import sports
@@ -120,6 +142,8 @@ def build_into(work, root=ROOT, external_data=None):
             path = build_page(sport, work, root, external_data)
             if path and not sport.is_default:
                 catalogs[sport.id] = path
+            if path and work != root:  # --checkout keeps standalone development pages
+                route_catalog_entry(work, path, sport.id)
         publish(work, catalogs=catalogs)
     finally:
         os.chdir(before)
