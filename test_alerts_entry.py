@@ -425,12 +425,15 @@ function press(key, extras) {
     await openAlerts();
     document.getElementById("alertsEmail").value = "rider@example.com";
     document.getElementById("alertsConsent").checked = true;
+    document.getElementById("alertsIncludeWeekly").checked = true;
     const beforeSaved = subscribeCalls().length;
     await document.getElementById("alertsForm").events.submit[0]({ preventDefault() {} });
     assert.equal(subscribeCalls().length, beforeSaved);
     const put = calls.filter(call => String(call.url).endsWith("/v1/preferences") && call.options.method === "PUT").pop();
     const saved = JSON.parse(put.options.body);
-    assert.deepEqual(saved.rules[0], { kind: "digest" });
+    assert.deepEqual(saved.rules[0], { kind: "digest", note: "old" });
+    assert.deepEqual(saved.rules[2], { kind: "weekly" });
+    assert.match(document.getElementById("alertsLive").textContent, /Existing alerts are unchanged/);
     assert.equal(saved.rules[0].id, undefined);
     assert.equal(saved.rules[0].product_key, undefined);
     assert.equal(saved.rules[1].brand, "Baker");
@@ -879,9 +882,17 @@ function fireChange(node) {
     await openAlerts({ fragment: readAlertsFragment("#manage=manage-secret") });
     assert.equal(document.getElementById("alertsLive").textContent, "");
 
-    // 3. Subscribe form with saved manage token: checking adds weekly via PUT, unchecking removes it
+    // 3. Repeat signup may add missing subscriptions, never rewrite existing preferences.
     sessionStorage.setItem("skatedeals.alerts.manage", "manage-secret");
-    serverRules = [{ id: "r_digest", kind: "digest" }];
+    const custom = { kind: "digest", parts: ["Decks"], min_width: 9.5, max_price: 150 };
+    serverRules = [{ id: "r_digest", ...custom }];
+    await openAlerts();
+    document.getElementById("alertsEmail").value = "rider@example.com";
+    document.getElementById("alertsConsent").checked = true;
+    await submitSignup();
+    assert.equal(putCalls().length, 0);
+    assert.equal(subscribeCalls().length, 2);
+    assert.match(document.getElementById("alertsLive").textContent, /unchanged/);
     await openAlerts();
     document.getElementById("alertsIncludeWeekly").checked = true;
     await fireChange(document.getElementById("alertsIncludeWeekly"));
@@ -891,24 +902,31 @@ function fireChange(node) {
     await document.getElementById("alertsForm").events.submit[0]({ preventDefault() {} });
     assert.equal(putCalls().length, 1);
     assert.deepEqual(JSON.parse(putCalls()[0].options.body).rules, [
-        { kind: "digest" },
+        custom,
         { kind: "weekly", sports: ["mtb"] }
     ]);
     assert.equal(document.getElementById("alertsTitle").textContent, "Manage alerts");
     assert.equal(document.getElementById("alertsManageWeekly").checked, true);
     assert.equal(document.getElementById("alertsManageWeeklySportmtb").checked, true);
 
-    // Unchecking Weekly on Subscribe with manage token removes the weekly rule via PUT
+    // An unchecked signup default must not remove the saved Weekly rule.
     await openAlerts();
     document.getElementById("alertsIncludeDigest").checked = true;
     document.getElementById("alertsIncludeWeekly").checked = false;
     document.getElementById("alertsEmail").value = "rider@example.com";
     document.getElementById("alertsConsent").checked = true;
     await document.getElementById("alertsForm").events.submit[0]({ preventDefault() {} });
-    assert.equal(putCalls().length, 2);
-    assert.deepEqual(JSON.parse(putCalls()[1].options.body).rules, [
-        { kind: "digest" }
-    ]);
+    assert.equal(putCalls().length, 1);
+    assert.equal(document.getElementById("alertsManageWeeklySportmtb").checked, true);
+    assert.match(document.getElementById("alertsLive").textContent, /unchanged/);
+
+    // Explicit removal in Manage alerts still works.
+    const off = document.getElementById("alertsManageWeekly");
+    off.checked = false;
+    await fireChange(off);
+    assert.deepEqual(JSON.parse(putCalls()[1].options.body).rules, [custom]);
+    serverRules = [{ id: "r_digest", kind: "digest" }];
+    await openAlerts({ manage: true });
 
     // 4. Manage page: check Weekly -> PUT adds weekly; toggle sport chips -> PUT updates in place; Edit -> updates max_price/note; uncheck -> removes weekly
     assert.equal(document.getElementById("alertsManageWeekly").checked, false);
@@ -918,6 +936,7 @@ function fireChange(node) {
     manageWeekly.checked = true;
     await fireChange(manageWeekly);
     assert.equal(putCalls().length, 3);
+    assert.equal(document.getElementById("alertsWeeklySaved").textContent, "Saved");
     assert.deepEqual(JSON.parse(putCalls()[2].options.body).rules, [
         { kind: "digest" },
         { kind: "weekly" }
@@ -930,7 +949,7 @@ function fireChange(node) {
     document.getElementById("alertsManageWeeklySportski").checked = true;
     await fireChange(document.getElementById("alertsManageWeeklySportski"));
     assert.equal(putCalls().length, 4);
-    assert.equal(document.getElementById("alertsLive").textContent, "Saved");
+    assert.equal(document.getElementById("alertsWeeklySaved").textContent, "Saved");
     assert.deepEqual(JSON.parse(putCalls()[3].options.body).rules, [
         { kind: "digest" },
         { kind: "weekly", sports: ["ski"] }
