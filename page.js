@@ -10539,6 +10539,17 @@ function paintWeeklyFields(parent, draft) {
     parent.appendChild(fieldWrap("alertsWeeklyNote", "Note (optional)", note));
 }
 
+function appendSavedAccountAction(actions, email) {
+    if (!readManageToken()) return;
+    const button = alertsEl("button", "alerts-secondary", "Add to saved account");
+    button.id = "alertsAddToSaved";
+    button.type = "submit";
+    const sync = () => setHidden(button, !!email.value.trim());
+    email.addEventListener("input", sync);
+    sync();
+    actions.appendChild(button);
+}
+
 function paintDigestSignup(body) {
     if (alertsUi.health && alertsUi.health.mode === "mock") {
         body.appendChild(alertsEl("p", "alerts-banner", "This is a local mock. No email is sent."));
@@ -10580,6 +10591,7 @@ function paintDigestSignup(body) {
     submit.id = "alertsSubmit";
     submit.type = "submit";
     actions.appendChild(submit);
+    appendSavedAccountAction(actions, email);
     if (readManageToken()) actions.appendChild(buttonEl("Manage alerts", "alerts-secondary", "manage-saved"));
     actions.appendChild(buttonEl("I already confirmed", "alerts-secondary", "relink"));
     form.appendChild(actions);
@@ -10687,6 +10699,7 @@ function paintProductSignup(body) {
     submit.id = "alertsSubmit";
     submit.type = "submit";
     actions.appendChild(submit);
+    appendSavedAccountAction(actions, email);
     actions.appendChild(buttonEl("I already confirmed", "alerts-secondary", "relink"));
     form.appendChild(actions);
     paintVerifyNote(form);
@@ -10913,10 +10926,12 @@ function readProductTrigger() {
     return alertsUi.trigger === "drop" ? "drop" : "below";
 }
 
-async function saveSignupRules(rules, captcha) {
+async function saveSignupRules(rules, captcha, useSaved) {
     const list = (Array.isArray(rules) ? rules : [rules]).filter(Boolean);
-    const token = readManageToken();
-    if (token) {
+    // Preferences expose a masked address. It cannot identify a typed email.
+    if (useSaved) {
+        const token = readManageToken();
+        if (!token) return { localError: "Request a new link to manage your alerts." };
         const got = await alertsUi.client.getPreferences(token);
         const active = got.status === 200 && got.body && got.body.status === "active" && Array.isArray(got.body.rules);
         if (active) {
@@ -10936,6 +10951,7 @@ async function saveSignupRules(rules, captcha) {
             };
         }
         if (got.status === 401 || (got.body && got.body.error === "invalid_token")) clearManageToken();
+        return { localError: alertsFailureMessage(got) };
     }
     return {
         subscribe: await alertsUi.client.subscribe({
@@ -10946,10 +10962,6 @@ async function saveSignupRules(rules, captcha) {
             turnstile_token: captcha
         })
     };
-}
-
-async function saveSignupRule(rule, captcha) {
-    return saveSignupRules([rule], captcha);
 }
 
 async function saveManageWeekly() {
@@ -11033,7 +11045,8 @@ async function submitSignup(event) {
     alertsUi.draft = draftFromForm(alertsUi.draft);
     alertsUi.active = false;
     if (alertsUi.entry === "product") alertsUi.trigger = readProductTrigger();
-    if (!validEmail(alertsUi.email)) {
+    const useSaved = event?.submitter?.id === "alertsAddToSaved" && !alertsUi.email.trim();
+    if (!useSaved && !validEmail(alertsUi.email)) {
         alertsUi.error = "Enter an email address. Nothing was saved.";
         paintAlerts("alertsEmail");
         return;
@@ -11099,7 +11112,7 @@ async function submitSignup(event) {
     markAlertsBusy("Sending…");
     alertsUi.error = "";
     try {
-        const saved = await saveSignupRules(rulesToSave, captcha);
+        const saved = await saveSignupRules(rulesToSave, captcha, useSaved);
         if (saved.localError) {
             alertsUi.error = saved.localError;
             alertsUi.active = false;

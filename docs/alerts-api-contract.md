@@ -38,7 +38,7 @@ Alert me, from a product quick view, sends one watch: `kind` `"watch"`, `product
 
 Search rules stay on Manage → Add alert for word matching: `brand`, `name`, `part` (`Decks`, `Wheels`, `Trucks`, `Bearings`), deck `width`, `max_price`, `alert_on_drop`, `alert_on_low`, `alert_on_stock`, `back_in_stock_width` (with a deck width and restock), and `note`. Numbers are JSON numbers. False flags are omitted. Part is required on a search rule because an omitted part becomes Decks on the server.
 
-If a manage token is already stored, Subscribe and Alert me load preferences and `PUT` the whole list (replacing the one digest, or appending a watch) instead of posting subscribe again. A repeat subscribe does not change rules. The page shows the subscription as active only when that preferences response has `status` `"active"`.
+Subscribe and Alert me always send a typed address to `POST /v1/subscribe` without a manage token, even in a signed-in tab. The response stays the same for new and existing subscribers. With an empty email field, **Add to saved account** explicitly uses the session to load preferences and add missing subscriptions or a watch. Only Manage alerts can edit or remove existing rules. A failed session lookup never falls back to signing up an address.
 
 ## Tokens
 
