@@ -1,10 +1,20 @@
 # Performance drift monitor
 
-The workflow is observation only. GitHub Actions emits nonblocking warning annotations for incomplete browser observations and configured multi-filter budget overruns. No performance delta fails a build or sends email. Setup and build errors still fail the corresponding workflow step. Successful browser observations and incomplete trials appear together in the report. This uses the Store Drift Monitor pattern of a bounded JSON history, a latest report, and a Markdown job summary. Review the Performance drift observations workflow alongside the Store Drift and scrape health summaries.
+The workflow is observation only. GitHub Actions emits nonblocking warning annotations for empirical performance regressions, incomplete browser observations, and any explicitly configured multi-filter budgets. No performance delta fails a build or sends email. Setup and build errors still fail the corresponding workflow step. Successful browser observations and incomplete trials appear together in the report. This uses the Store Drift Monitor pattern of a bounded JSON history, a latest report, and a Markdown job summary. Review the Performance drift observations workflow alongside the Store Drift and scrape health summaries.
+
+## Regression notifications
+
+Notifications derive from observed dispersion (median + 6×MAD) and catalog-normalized metrics rather than arbitrary millisecond budgets:
+
+- **Payload weight (CPU-independent, every PR and scheduled run):** Flags `html.gzip_bytes` or `weight_per_product.gzip_bytes` when a run exceeds rolling history (`>= 3` samples, above `median + max(6×MAD, 5%)`) or rises `>= 10%` above the approved reference (above a small byte floor). Because `weight_per_product` normalizes by listing count, normal daily sale growth does not trigger false alarms.
+- **Structural browser metrics (`dom_nodes`, `js_heap_bytes`, CPU-independent):** Compared across matching browser/OS/Playwright/schema runs regardless of hosted-runner CPU SKU, adjusted for catalog count growth, and flagged when excess growth exceeds `6×MAD` plus a practical floor (`+10%` DOM nodes, `+15%` JS heap).
+- **Timing browser metrics (`ready_ms`, `filter_ms`, `sort_ms`, `search_ms`, `table_first_ms`, `multi_total_ms`, `multi_clear_all_ms`):** Evaluated strictly within matching runner CPU environments (so GitHub's EPYC 9V45 / EPYC 7763 / Xeon runner rotation never causes false alarms), requiring `> median + 6×MAD`, `>= 50 ms` absolute increase, and `>= 20%` over rolling matched-CPU history (`>= 3` samples) or `>= 25%` over a matched-CPU reference.
+
+Regressions are recorded in `report.json` (`regressions`), summarized under `### Regression observations` in the Actions job summary, and emitted as nonblocking `::warning title=Performance regression::` annotations.
 
 ## What runs
 
-Relevant pull requests build the same split site as Pages from saved data and measure the generated files without a browser. Changes to the browser harness also run a single browser trial per case on the PR to verify instrumentation. A scheduled or manually dispatched run also measures five serial trials per sport and viewport using the existing pinned Playwright and Chromium. Each trial gets an isolated browser context and uses the local server. External requests are blocked to remove retailer image and analytics variability. These results describe catalog and rendering cost in the reference environment. They do not measure CDN compression, image-transfer weight, or real-user performance.
+Relevant pull requests build the same split site as Pages from saved data, measure the generated files without a browser, and compare payloads against `docs/performance-reference.json`. Changes to the browser harness also run a single browser trial per case on the PR to verify instrumentation. A scheduled or manually dispatched run also measures five serial trials per sport and viewport using the existing pinned Playwright and Chromium. Each trial gets an isolated browser context and uses the local server. External requests are blocked to remove retailer image and analytics variability. These results describe catalog and rendering cost in the reference environment. They do not measure CDN compression, image-transfer weight, or real-user performance.
 
 Each sport records catalog HTML and its compact search index. The Top deals tab shares the shell and records its feed and display cap. Gzip sizes use the same compression level and deterministic timestamp. Initial bytes per product use the shell and the main payload for that view. The catalog JSON column is independent of that calculation for sport pages because the compact search index loads on demand.
 
@@ -16,7 +26,7 @@ Each MTB and Ski trial also runs the matching scenario from `ci/bench_filter_lat
 
 The report summarizes `multi_*` step times and `multi_total_ms` (median of per-trial sums). Raw samples include the initial and per-step listing counts in `multi_filter`. A failed step makes that trial incomplete. Earlier reports without these metrics contribute no observations to their baselines.
 
-The optional repository variable `FILTER_BUDGETS_MS` accepts a JSON object mapping `sport.width.metric` to an approved millisecond limit. For example, the key for mobile Ski Clear All is `ski.390.multi_clear_all_ms`. Leave it unset until budgets are approved. Exceedances appear in `filter_budget_excesses`, the Actions summary and workflow warnings. No thresholds ship enabled.
+The optional repository variable `FILTER_BUDGETS_MS` accepts a JSON object mapping `sport.width.metric` to an approved millisecond limit. For example, the key for mobile Ski Clear All is `ski.390.multi_clear_all_ms`. Leave it unset until budgets are approved. Exceedances appear in `filter_budget_excesses`, the Actions summary and workflow warnings. No arbitrary thresholds ship enabled.
 
 Search measures the global results page through the first visible result and two animation frames. The harness restores the prior view before testing table preferences and sport switches.
 

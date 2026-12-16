@@ -97,6 +97,119 @@ class MeasureTests(unittest.TestCase):
         self.assertEqual(top["page_data"]["gzip_bytes"], 0)
         self.assertEqual(top["initial_weight"]["raw_bytes"], report["shell"]["raw_bytes"] + top["search_index"]["raw_bytes"])
 
+    def test_payload_and_structural_regressions_emit_nonblocking_warnings(self):
+        ref_build = self.measure(True)
+        cur_build = json.loads(json.dumps(ref_build))
+        # Bloat MTB HTML gzip and per-product weight noticeably above reference.
+        cur_build["sports"]["mtb"]["html"]["gzip_bytes"] = ref_build["sports"]["mtb"]["html"]["gzip_bytes"] + 5000
+        cur_build["sports"]["mtb"]["weight_per_product"]["gzip_bytes"] = ref_build["sports"]["mtb"]["weight_per_product"]["gzip_bytes"] * 1.25
+        # Structural browser metrics (dom_nodes) compare across different CPUs; timing metrics do not.
+        ref_browser = {
+            "environment": {"schema": 2, "chromium": "141", "cpu": "AMD EPYC 9V45"},
+            "cases": [{
+                "sport": "mtb", "width": 1440, "filter_target": "Bike",
+                "completed_trials": 5, "attempted_trials": 5,
+                "metrics": {"dom_nodes": 20000, "js_heap_bytes": 50_000_000, "ready_ms": 950.0},
+                "dispersion": {"dom_nodes": {"samples": 5, "mad": 2}, "js_heap_bytes": {"samples": 5, "mad": 2000},
+                               "ready_ms": {"samples": 5, "mad": 10.0}},
+            }],
+            "errors": [],
+        }
+        cur_browser = {
+            "environment": {"schema": 2, "chromium": "141", "cpu": "AMD EPYC 7763"},
+            "cases": [{
+                "sport": "mtb", "width": 1440, "filter_target": "Bike",
+                "completed_trials": 5, "attempted_trials": 5,
+                # DOM doubled without catalog growth -> regression; ready_ms slower on different CPU -> NOT flagged.
+                "metrics": {"dom_nodes": 40000, "js_heap_bytes": 50_500_000, "ready_ms": 1350.0},
+                "dispersion": {"dom_nodes": {"samples": 5, "mad": 2}, "js_heap_bytes": {"samples": 5, "mad": 2000},
+                               "ready_ms": {"samples": 5, "mad": 12.0}},
+            }],
+            "errors": [],
+        }
+        reference = {"id": "ref", "build": ref_build, "browser": ref_browser}
+        with tempfile.TemporaryDirectory() as folder, patch.dict("os.environ", {"GITHUB_ACTIONS": "true",
+                                                                               "GITHUB_STEP_SUMMARY": ""}):
+            output = Path(folder)
+            with redirect_stdout(io.StringIO()) as notices:
+                metrics.summarize(output, cur_build, cur_browser, [], reference, "cur")
+            report = json.loads((output / "report.json").read_text())
+            keys = {(r["sport"], r["metric"]) for r in report["regressions"]}
+            self.assertIn(("mtb", "html.gzip_bytes"), keys)
+            self.assertIn(("mtb", "weight_per_product.gzip_bytes"), keys)
+            self.assertIn(("mtb", "dom_nodes"), keys)
+            self.assertNotIn(("mtb", "ready_ms"), keys, "Different runner CPU must not trigger timing warning")
+            self.assertNotIn(("mtb", "js_heap_bytes"), keys)
+            self.assertIn("::warning title=Performance regression::mtb/1440px dom_nodes", notices.getvalue())
+            self.assertIn("### Regression observations", (output / "summary.md").read_text())
+
+    def test_catalog_growth_does_not_falsely_flag_dom_nodes(self):
+        ref_build = self.measure(True)
+        cur_build = json.loads(json.dumps(ref_build))
+        # Catalog grows +30% in products; DOM grows proportionally (+25%); per-product weight unchanged.
+        cur_build["sports"]["ski"]["products"] = round(ref_build["sports"]["ski"]["products"] * 1.30)
+        ref_browser = {
+            "environment": {"schema": 2, "chromium": "141", "cpu": "AMD EPYC 9V45"},
+            "cases": [{
+                "sport": "ski", "width": 1440, "filter_target": "Store",
+                "completed_trials": 5, "attempted_trials": 5,
+                "metrics": {"dom_nodes": 20000},
+                "dispersion": {"dom_nodes": {"samples": 5, "mad": 1}},
+            }],
+            "errors": [],
+        }
+        cur_browser = {
+            "environment": {"schema": 2, "chromium": "141", "cpu": "AMD EPYC 9V45"},
+            "cases": [{
+                "sport": "ski", "width": 1440, "filter_target": "Store",
+                "completed_trials": 5, "attempted_trials": 5,
+                "metrics": {"dom_nodes": 25000},
+                "dispersion": {"dom_nodes": {"samples": 5, "mad": 1}},
+            }],
+            "errors": [],
+        }
+        reference = {"id": "ref", "build": ref_build, "browser": ref_browser}
+        with tempfile.TemporaryDirectory() as folder, patch.dict("os.environ", {"GITHUB_STEP_SUMMARY": ""}):
+            output = Path(folder)
+            metrics.summarize(output, cur_build, cur_browser, [], reference, "cur")
+            report = json.loads((output / "report.json").read_text())
+            self.assertEqual(report["regressions"], [])
+            self.assertIn("No performance regressions observed.", (output / "summary.md").read_text())
+
+    def test_matched_cpu_timing_regression_uses_dispersion(self):
+        build = self.measure(True)
+        env = {"schema": 2, "chromium": "141", "cpu": "AMD EPYC 9V45"}
+
+        def mk_run(run_id, multi_ms, mad=10.0):
+            return {
+                "id": run_id,
+                "build": build,
+                "browser": {
+                    "environment": env,
+                    "cases": [{
+                        "sport": "mtb", "width": 1440, "filter_target": "Store",
+                        "completed_trials": 5, "attempted_trials": 5,
+                        "metrics": {"multi_total_ms": multi_ms},
+                        "dispersion": {"multi_total_ms": {"samples": 5, "mad": mad}},
+                    }],
+                    "errors": [],
+                },
+            }
+
+        history = [mk_run("r1", 720.0), mk_run("r2", 725.0), mk_run("r3", 730.0)]
+        # Small jitter (+8%) stays quiet; genuine jump (+35%, > 6*MAD and >= 50ms) triggers observation.
+        with tempfile.TemporaryDirectory() as folder, patch.dict("os.environ", {"GITHUB_STEP_SUMMARY": ""}):
+            out_ok = Path(folder) / "ok"
+            metrics.summarize(out_ok, build, mk_run("ok", 780.0)["browser"], history, None, "ok")
+            self.assertEqual(json.loads((out_ok / "report.json").read_text())["regressions"], [])
+
+            out_bad = Path(folder) / "bad"
+            metrics.summarize(out_bad, build, mk_run("bad", 980.0)["browser"], history, None, "bad")
+            regs = json.loads((out_bad / "report.json").read_text())["regressions"]
+            self.assertEqual(len(regs), 1)
+            self.assertEqual((regs[0]["kind"], regs[0]["baseline"], regs[0]["metric"]),
+                             ("timing", "same_catalog", "multi_total_ms"))
+
 
 if __name__ == "__main__":
     unittest.main()
