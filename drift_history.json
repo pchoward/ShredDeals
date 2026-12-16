@@ -6411,6 +6411,7 @@
         "CCS_Decks": {
           "fields": {
             "image": 1.0,
+            "retained_since": 1.0,
             "versions": 0.2
           },
           "items": 10
@@ -6445,6 +6446,7 @@
         "Demon_Protection": {
           "fields": {
             "brand": 1.0,
+            "discount_source": 1.0,
             "image": 1.0,
             "protection_sizes": 0.615,
             "protection_type": 1.0
@@ -6453,6 +6455,7 @@
         },
         "Exodus_Decks": {
           "fields": {
+            "discount_source": 1.0,
             "image": 1.0,
             "wheelbase": 0.5,
             "width": 1.0,
@@ -6462,6 +6465,7 @@
         },
         "Exodus_Sneakers": {
           "fields": {
+            "discount_source": 1.0,
             "image": 1.0,
             "link": 0.057,
             "shoe_compares": 0.029,
@@ -6472,6 +6476,7 @@
         },
         "Kinetic_Sneakers": {
           "fields": {
+            "discount_source": 0.944,
             "image": 1.0,
             "shoe_sizes": 1.0
           },
@@ -6479,12 +6484,14 @@
         },
         "NHS_Accessories": {
           "fields": {
+            "discount_source": 1.0,
             "image": 1.0
           },
           "items": 10
         },
         "NHS_Trucks": {
           "fields": {
+            "discount_source": 1.0,
             "image": 1.0,
             "truck_sizes": 1.0
           },
@@ -6494,6 +6501,7 @@
           "fields": {
             "diameter_mm": 1.0,
             "diameters_mm": 1.0,
+            "discount_source": 1.0,
             "durometers": 1.0,
             "image": 1.0,
             "spec_conflicts": 0.077
@@ -6502,6 +6510,7 @@
         },
         "SPoT_Sneakers": {
           "fields": {
+            "discount_source": 1.0,
             "image": 1.0,
             "shoe_sizes": 1.0,
             "width": 0.053
@@ -6511,20 +6520,12 @@
         "SkateWarehouse_Decks": {
           "fields": {
             "image": 1.0,
-            "size": 0.98,
+            "size": 0.982,
+            "wheelbase": 0.089,
             "width": 1.0,
             "widths": 1.0
           },
-          "items": 51
-        },
-        "SkateWarehouse_Trucks": {
-          "fields": {
-            "image": 1.0,
-            "truck_sizes": 1.0,
-            "versions": 0.167,
-            "width": 0.167
-          },
-          "items": 12
+          "items": 56
         },
         "SkateWarehouse_Wheels": {
           "fields": {
@@ -6546,6 +6547,7 @@
         },
         "Sourceboards_Decks": {
           "fields": {
+            "discount_source": 1.0,
             "image": 1.0,
             "size": 0.241,
             "spec_conflicts": 0.093,
@@ -6558,6 +6560,7 @@
         },
         "TGM_Accessories": {
           "fields": {
+            "discount_source": 1.0,
             "image": 1.0,
             "width": 1.0
           },
@@ -6565,6 +6568,7 @@
         },
         "TGM_Completes": {
           "fields": {
+            "discount_source": 1.0,
             "image": 1.0,
             "size": 1.0,
             "wheelbase": 0.782,
@@ -6575,6 +6579,7 @@
         },
         "TGM_Decks": {
           "fields": {
+            "discount_source": 0.941,
             "image": 1.0,
             "size": 1.0,
             "spec_conflicts": 0.007,
@@ -6586,6 +6591,7 @@
         },
         "TGM_Trucks": {
           "fields": {
+            "discount_source": 0.938,
             "image": 1.0,
             "width": 1.0
           },
@@ -6595,6 +6601,7 @@
           "fields": {
             "diameter_mm": 1.0,
             "diameters_mm": 1.0,
+            "discount_source": 0.969,
             "durometers": 1.0,
             "image": 1.0
           },
@@ -6619,6 +6626,7 @@
         },
         "Tactics_Packs": {
           "fields": {
+            "discount_source": 1.0,
             "image": 1.0,
             "pack_features": 0.4
           },
@@ -6626,30 +6634,16 @@
         },
         "Tactics_Sneakers": {
           "fields": {
+            "discount_source": 1.0,
             "image": 1.0,
             "width": 0.069
           },
           "items": 29
         },
-        "Tactics_Trucks": {
-          "fields": {
-            "image": 1.0,
-            "width": 0.339
-          },
-          "items": 115
-        },
-        "Tactics_Wheels": {
-          "fields": {
-            "diameter_mm": 0.203,
-            "diameters_mm": 0.203,
-            "durometers": 1.0,
-            "image": 1.0
-          },
-          "items": 74
-        },
         "Triple 8_Protection": {
           "fields": {
             "brand": 1.0,
+            "discount_source": 1.0,
             "image": 1.0,
             "protection_sizes": 0.9,
             "protection_type": 1.0
@@ -6682,6 +6676,7 @@
         },
         "evo_Trucks": {
           "fields": {
+            "discount_source": 1.0,
             "image": 1.0,
             "truck_sizes": 1.0,
             "width": 0.182
