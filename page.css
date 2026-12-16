@@ -2776,6 +2776,7 @@ body[data-sport] .deal-card .hero.ph svg {
     gap: 0.45rem;
 }
 .alerts-emails .alerts-legend { padding: 0 0.2rem; }
+.alerts-weekly-row { display: flex; align-items: center; justify-content: space-between; gap: 0.4rem; flex-wrap: wrap; font-size: 0.86rem; }
 .alerts-weekly-box {
     margin: 0 0 0.6rem;
     padding: 0.55rem 0.65rem;

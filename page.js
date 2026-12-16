@@ -10738,7 +10738,12 @@ function paintManage(body) {
     if (weeklyCheck && weeklyCheck.addEventListener) {
         weeklyCheck.addEventListener("change", () => saveManageWeekly());
     }
-    weeklyBox.appendChild(weeklyToggle);
+    const weeklyRow = alertsEl("div", "alerts-weekly-row");
+    const saved = alertsEl("strong", "", "");
+    saved.id = "alertsWeeklySaved";
+    saved.setAttribute("role", "status");
+    weeklyRow.append(weeklyToggle, saved);
+    weeklyBox.appendChild(weeklyRow);
     const weeklySportsWrap = alertsEl("div", "alerts-weekly-options");
     weeklySportsWrap.id = "alertsManageWeeklySports";
     paintWeeklySportChips(
@@ -10908,8 +10913,7 @@ function readProductTrigger() {
     return alertsUi.trigger === "drop" ? "drop" : "below";
 }
 
-async function saveSignupRules(rules, captcha, options) {
-    options = options || {};
+async function saveSignupRules(rules, captcha) {
     const list = (Array.isArray(rules) ? rules : [rules]).filter(Boolean);
     const token = readManageToken();
     if (token) {
@@ -10918,28 +10922,18 @@ async function saveSignupRules(rules, captcha, options) {
         if (active) {
             const max = got.body.max_rules || 10;
             const current = got.body.rules;
-            let next = current.map(cleanRule);
-            if (options.syncDigest && !options.wantDigest) {
-                next = next.filter(item => item && item.kind !== "digest");
-            }
-            if (options.syncWeekly && !options.wantWeekly) {
-                next = next.filter(item => item && item.kind !== "weekly");
-            }
-            for (let i = 0; i < list.length; i++) {
-                const rule = list[i];
-                if (rule.kind === "digest" || rule.kind === "weekly") {
-                    const index = next.findIndex(item => item && item.kind === rule.kind);
-                    if (index >= 0) next[index] = rule;
-                    else if (next.length >= max) return { localError: "This account is at its " + max + " alert limit." };
-                    else next.push(rule);
-                } else if (next.length >= max) {
-                    return { localError: "This account is at its " + max + " alert limit." };
-                } else {
-                    next.push(rule);
-                }
-            }
-            if (!next.length) return { localError: "Unsubscribe to remove the last alert." };
-            return { put: await alertsUi.client.putPreferences(token, next) };
+            // Signup defaults are not edits. Only Manage alerts can change
+            // an existing digest or remove an unchecked subscription.
+            const additions = list.filter(rule =>
+                (rule.kind !== "digest" && rule.kind !== "weekly") ||
+                !current.some(saved => saved.kind === rule.kind)
+            );
+            if (!additions.length) return { unchanged: got };
+            if (current.length + additions.length > max) return { localError: "This account is at its " + max + " alert limit." };
+            return {
+                put: await alertsUi.client.putPreferences(token, current.map(cleanRule).concat(additions)),
+                keptExisting: additions.length < list.length
+            };
         }
         if (got.status === 401 || (got.body && got.body.error === "invalid_token")) clearManageToken();
     }
@@ -11006,6 +11000,7 @@ async function saveManageWeekly() {
     }
     const token = readManageToken();
     alertsUi.busy = true;
+    document.getElementById("alertsWeeklySaved").textContent = "";
     toggle.disabled = true;
     ALERTS_WEEKLY_SPORTS.forEach(sport => {
         const box = document.getElementById("alertsManageWeeklySport" + sport);
@@ -11019,8 +11014,13 @@ async function saveManageWeekly() {
         paintAlerts();
         return;
     }
-    adoptAlerts(alertsApplyResult({ active: false }, "save", result));
+    adoptAlerts(alertsApplyResult({ active: false }, "preferences", result));
     paintAlerts("alertsManageWeekly");
+    const saved = document.getElementById("alertsWeeklySaved");
+    if (saved && alertsUi.active) {
+        saved.textContent = "Saved";
+        alertsUi.savedTimer = setTimeout(() => { saved.textContent = ""; }, 5000);
+    }
 }
 
 async function submitSignup(event) {
@@ -11044,7 +11044,6 @@ async function submitSignup(event) {
         return;
     }
     const rulesToSave = [];
-    let saveOptions = {};
     if (alertsUi.entry === "product") {
         const built = buildWatchRule(alertsUi.draft, alertsUi.trigger);
         if (!built.ok) {
@@ -11087,7 +11086,6 @@ async function submitSignup(event) {
             }
             rulesToSave.push(builtWeekly.rule);
         }
-        saveOptions = { syncDigest: true, syncWeekly: true, wantDigest: wantDigest, wantWeekly: wantWeekly };
     }
     const unverified = rejectUnverifiedTurnstile();
     if (unverified) {
@@ -11101,15 +11099,19 @@ async function submitSignup(event) {
     markAlertsBusy("Sending…");
     alertsUi.error = "";
     try {
-        const saved = await saveSignupRules(rulesToSave, captcha, saveOptions);
+        const saved = await saveSignupRules(rulesToSave, captcha);
         if (saved.localError) {
             alertsUi.error = saved.localError;
             alertsUi.active = false;
             alertsUi.view = "signup";
+        } else if (saved.unchanged) {
+            adoptAlerts(alertsApplyResult({}, "preferences", saved.unchanged));
+            alertsUi.message = "You’re already subscribed. Your alerts are unchanged. Choose Edit to change your settings.";
         } else if (saved.put) {
             const result = saved.put;
             if (result.status === 200 && result.body && result.body.status === "active") {
                 adoptAlerts(alertsApplyResult({ active: false }, "save", result));
+                if (saved.keptExisting) alertsUi.message = "New subscription saved. Existing alerts are unchanged.";
             } else {
                 alertsUi.error = alertsFailureMessage(result);
                 alertsUi.active = false;
