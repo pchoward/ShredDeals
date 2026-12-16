@@ -270,6 +270,43 @@ async function assertEventually(predicate, message = 'condition met') {
         await mail.close();
       }
 
+      // A saved session must never redirect a typed signup to a different inbox.
+      const signup = await context.newPage();
+      const posted = [];
+      const preferenceCalls = [];
+      await signup.route('**/*', route => {
+        const req = route.request();
+        const url = new URL(req.url());
+        const reply = (json, status = 200) => route.fulfill({
+          headers: { 'Access-Control-Allow-Origin': base }, json, status
+        });
+        if (url.pathname === '/v1/health') return reply({ ok: true, api_version: '1', mode: 'mock' });
+        if (url.pathname === '/v1/preferences') {
+          preferenceCalls.push(req.method());
+          return reply({ status: 'active', email_masked: 'r***@example.com', rules: [{ kind: 'digest' }] });
+        }
+        if (url.pathname === '/v1/subscribe') {
+          posted.push([req.postDataJSON().email, req.headers().authorization]);
+          return reply({ status: 'check_email' }, 202);
+        }
+        return url.origin === base ? route.continue() : route.abort();
+      });
+      await signup.goto(base + '/?sport=skate#manage=account-a', { waitUntil: 'domcontentloaded' });
+      const signupPanel = signup.frameLocator('#skateFrame').locator('#alertsRoot');
+      await signupPanel.getByText('Manage alerts', { exact: true }).waitFor();
+      await signupPanel.getByRole('button', { name: 'Close', exact: true }).click();
+      if (phone) await signup.locator('#headerMenuToggle').click();
+      await signup.locator('[data-catalog-control="navAlerts"]').click();
+      await signupPanel.locator('#alertsEmail').fill('Rider+second@example.com');
+      await signupPanel.locator('#alertsConsent').check();
+      await signupPanel.locator('#alertsSubmit').click();
+      await assertEventually(() => posted.length || preferenceCalls.length > 1, 'signup request');
+      assert.deepEqual(posted, [['rider+second@example.com', undefined]]);
+      assert.deepEqual(preferenceCalls, ['GET'], 'signup never reads or updates account A');
+      await signupPanel.getByText('Check your email', { exact: true }).waitFor();
+      assert.equal(await signup.evaluate(() => sessionStorage.getItem('skatedeals.alerts.manage')), 'account-a');
+      await signup.close();
+
       // 2. Shell + delayed /mtb/technical.json: stays loading past iframe load, does not cache empty rowList,
       //    then enables categories, search, My stuff, and SportSpecFilters once external data finishes.
       const shellDelayed = await context.newPage();

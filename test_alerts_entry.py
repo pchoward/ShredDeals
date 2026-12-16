@@ -423,11 +423,11 @@ function press(key, extras) {
 
     sessionStorage.setItem("skatedeals.alerts.manage", "manage-secret");
     await openAlerts();
-    document.getElementById("alertsEmail").value = "rider@example.com";
+    document.getElementById("alertsEmail").value = "";
     document.getElementById("alertsConsent").checked = true;
     document.getElementById("alertsIncludeWeekly").checked = true;
     const beforeSaved = subscribeCalls().length;
-    await document.getElementById("alertsForm").events.submit[0]({ preventDefault() {} });
+    await document.getElementById("alertsForm").events.submit[0]({ submitter: document.getElementById("alertsAddToSaved"), preventDefault() {} });
     assert.equal(subscribeCalls().length, beforeSaved);
     const put = calls.filter(call => String(call.url).endsWith("/v1/preferences") && call.options.method === "PUT").pop();
     const saved = JSON.parse(put.options.body);
@@ -443,9 +443,14 @@ function press(key, extras) {
 
     sessionStorage.setItem("skatedeals.alerts.manage", "dead-token");
     await openAlerts();
-    document.getElementById("alertsEmail").value = "rider@example.com";
+    document.getElementById("alertsEmail").value = "";
     document.getElementById("alertsConsent").checked = true;
-    await document.getElementById("alertsForm").events.submit[0]({ preventDefault() {} });
+    await document.getElementById("alertsForm").events.submit[0]({ submitter: document.getElementById("alertsAddToSaved"), preventDefault() {} });
+    assert.equal(subscribeCalls().length, beforeSaved);
+    assert.match(document.getElementById("alertsError").textContent, /invalid/);
+    document.getElementById("alertsEmail").value = "rider+second@example.com";
+    document.getElementById("alertsConsent").checked = true;
+    await submitSignup();
     assert.equal(subscribeCalls().length, beforeSaved + 1);
     assert.deepEqual(JSON.parse(subscribeCalls().pop().options.body).rules, [{ kind: "digest" }]);
     assert.equal(document.querySelector(".alerts-status"), null);
@@ -882,14 +887,14 @@ function fireChange(node) {
     await openAlerts({ fragment: readAlertsFragment("#manage=manage-secret") });
     assert.equal(document.getElementById("alertsLive").textContent, "");
 
-    // 3. Repeat signup may add missing subscriptions, never rewrite existing preferences.
+    // 3. Explicit Add to saved account may add missing subscriptions, never rewrite existing preferences.
     sessionStorage.setItem("skatedeals.alerts.manage", "manage-secret");
     const custom = { kind: "digest", parts: ["Decks"], min_width: 9.5, max_price: 150 };
     serverRules = [{ id: "r_digest", ...custom }];
     await openAlerts();
-    document.getElementById("alertsEmail").value = "rider@example.com";
+    document.getElementById("alertsEmail").value = "";
     document.getElementById("alertsConsent").checked = true;
-    await submitSignup();
+    await submitSignup({ submitter: document.getElementById("alertsAddToSaved") });
     assert.equal(putCalls().length, 0);
     assert.equal(subscribeCalls().length, 2);
     assert.match(document.getElementById("alertsLive").textContent, /unchanged/);
@@ -897,9 +902,9 @@ function fireChange(node) {
     document.getElementById("alertsIncludeWeekly").checked = true;
     await fireChange(document.getElementById("alertsIncludeWeekly"));
     document.getElementById("alertsWeeklySportmtb").checked = true;
-    document.getElementById("alertsEmail").value = "rider@example.com";
+    document.getElementById("alertsEmail").value = "";
     document.getElementById("alertsConsent").checked = true;
-    await document.getElementById("alertsForm").events.submit[0]({ preventDefault() {} });
+    await document.getElementById("alertsForm").events.submit[0]({ submitter: document.getElementById("alertsAddToSaved"), preventDefault() {} });
     assert.equal(putCalls().length, 1);
     assert.deepEqual(JSON.parse(putCalls()[0].options.body).rules, [
         custom,
@@ -913,9 +918,9 @@ function fireChange(node) {
     await openAlerts();
     document.getElementById("alertsIncludeDigest").checked = true;
     document.getElementById("alertsIncludeWeekly").checked = false;
-    document.getElementById("alertsEmail").value = "rider@example.com";
+    document.getElementById("alertsEmail").value = "";
     document.getElementById("alertsConsent").checked = true;
-    await document.getElementById("alertsForm").events.submit[0]({ preventDefault() {} });
+    await document.getElementById("alertsForm").events.submit[0]({ submitter: document.getElementById("alertsAddToSaved"), preventDefault() {} });
     assert.equal(putCalls().length, 1);
     assert.equal(document.getElementById("alertsManageWeeklySportmtb").checked, true);
     assert.match(document.getElementById("alertsLive").textContent, /unchanged/);
