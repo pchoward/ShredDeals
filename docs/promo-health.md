@@ -1,24 +1,24 @@
 # Promo health
 
-Written by every promo check (`promo-check.yml`, `promo_health.py`). Last check: 2026-12-15.
+Written by every promo check (`promo-check.yml`, `promo_health.py`). Last check: 2026-12-16.
 
 ## Summary
 
-- Offers listed: 9 (6 from store mail).
+- Offers listed: 9 (5 from store mail).
 - Store pages read: 56 of 56.
-- Browser read: 8 read, 1 blocked, 0 failed.
-- Store mail: 83 mails from the last 45 days.
+- Browser read: 5 read, 4 blocked, 0 failed.
+- Store mail: 84 mails from the last 45 days.
 
 ## Offers now
 
 | Store | Offer | Sports | Source | First seen |
 |---|---|---|---|---|
 | Cambria | 10% off with code MERRY10 | bmx, mtb | mail | 2026-12-15 |
-| Cambria | 10% off with code SRAM10, until Dec 15 | bmx, mtb | mail | 2026-12-15 |
 | Competitive Cyclist | Up to 20% off full-price items with code WINTERWATTS, until Dec 22 | mtb | mail | 2026-12-13 |
 | Dan's Comp | $12 off, orders $125+ with code DEC1226 | bmx | mail | 2026-11-30 |
 | Dan's Comp | $30 off, orders $350+ with code DEC3026 | bmx | mail | 2026-11-30 |
 | Dan's Comp | $5 off, orders $50+ with code DEC526 | bmx | mail | 2026-11-30 |
+| Deathgear | 10% off sale items with code XMAS10 | bmx, skate | store page | 2026-12-16 |
 | G-Form | 30% off sitewide, no code needed | bmx, mtb, skate | store page | 2026-12-12 |
 | NHS | 15% off sale items with code OUT15 | skate | store page | 2026-12-03 |
 | SkateWarehouse | 20% off sitewide, no code needed | skate | store page | 2026-12-12 |
@@ -31,7 +31,7 @@ Sale wording that gave no offer. Check whether it's a sale the rules miss; sign-
 |---|---|---|---|
 | Mail 2026-12-14 | Colorado Cyclist | 🔔 Holiday Bike Shipping Final Call | extra 10% |
 | Mail 2026-12-13 | Christy Sports | High quality rentals for every season! | coupon code |
-| Browser | Source BMX US | https://us.sourcebmx.com/ | in cart |
+| Browser | Peter Glenn | https://www.peterglenn.com/ | in cart |
 
 ## Inbox
 
@@ -88,8 +88,8 @@ Sale wording that gave no offer. Check whether it's a sale the rules miss; sign-
 | 45NRTH | 2026-12-06 | 4 | 0 |  |
 | Albe's BMX | 2026-12-13 | 1 | 0 |  |
 | Bikes Online | 2026-12-14 | 1 | 0 |  |
-| Cambria | 2026-12-15 | 5 | 2 |  |
-| CCS | 2026-12-14 | 2 | 0 |  |
+| Cambria | 2026-12-15 | 5 | 1 |  |
+| CCS | 2026-12-15 | 3 | 0 |  |
 | Christy Sports | 2026-12-13 | 1 | 0 |  |
 | Colorado Cyclist | 2026-12-14 | 2 | 0 |  |
 | Competitive Cyclist | 2026-12-15 | 28 | 1 |  |
@@ -112,12 +112,12 @@ None.
 
 | Store | Status | Pages |
 |---|---|---|
-| CCS | ok | 1 |
+| CCS | blocked | 0 |
 | Christy Sports | ok | 1 |
-| Peter Glenn | blocked | 0 |
+| Peter Glenn | ok | 1 |
 | SkateWarehouse | ok | 1 |
-| Source BMX US | ok | 1 |
+| Source BMX US | blocked | 0 |
 | Tactics | ok | 1 |
-| Worldwide Cyclery | ok | 1 |
+| Worldwide Cyclery | blocked | 0 |
 | Zumiez | ok | 1 |
-| evo | ok | 2 |
+| evo | blocked | 0 |
