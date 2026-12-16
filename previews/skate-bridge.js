@@ -101,9 +101,19 @@
         if (counts && freshness) counts.appendChild(freshness);
         if (tools && filters) tools.appendChild(filters);
         document.documentElement.classList.add('shred-embedded');
+        const syncAlerts = () => {
+            const frame = parent.getElementById('skateFrame');
+            if (frame.contentDocument === document && (frame.hasAttribute('data-loading') || frame.hasAttribute('data-error'))) {
+                app?.syncCatalogOverlay?.();
+            }
+        };
+        const alertsObserver = new MutationObserver(syncAlerts);
+        alertsObserver.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+        syncAlerts();
         sync();
         window.dispatchEvent(new Event('resize'));
         window.addEventListener('pagehide', () => {
+            alertsObserver.disconnect();
             sourceObserver.disconnect();
             frameObserver.disconnect();
             nav.remove();

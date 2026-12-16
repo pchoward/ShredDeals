@@ -380,6 +380,24 @@ function jsonResponse(status, body, headers) {
     };
     window.SKATEDEALS_ALERTS = { apiBase: "http://127.0.0.1:8787" };
     location.hostname = "localhost";
+    location.hash = "#manage=resume-test";
+    consumeAlertsFragment();
+    assert.equal(sessionStorage.getItem(ALERTS_SESSION_KEY), "resume-test");
+    assert.equal(location.hash, "");
+    // A reload during a verification request must never replay a one-time
+    // secret or reopen an unrelated previous management session.
+    location.hash = "#verify=single-use";
+    assert.equal(consumeAlertsFragment().token, "single-use");
+    assert.equal(location.hash, "");
+    assert.equal(readManageToken(), "");
+    assert.equal(JSON.stringify(memory).includes("single-use"), false);
+    const requestsBeforeResume = callsLive.length;
+    await openAlerts({ manage: true, resume: true });
+    assert.equal(callsLive.length, requestsBeforeResume);
+    assert.match(document.getElementById("alertsError").textContent, /Confirmation was interrupted/);
+    closeAlerts();
+    assert.equal(sessionStorage.getItem(ALERTS_RESUME_KEY), null);
+
     await openAlerts({ draft: alertDraftFromDataset({
         part: "Decks", size: "8.25", brand: "Baker", name: "Baker Figgy Deck 8.25",
         price: "49.99", url: "https://shop.ccs.com/products/baker-figgy-deck-8-25", store: "CCS"

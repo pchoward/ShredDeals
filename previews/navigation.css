@@ -162,7 +162,7 @@ main { flex:1; min-height:0; overflow:auto; }
 }
 
 #catalogViewport { position:relative; flex:1; min-height:0; display:flex; }
-#skateFrame[data-loading], #skateFrame[data-error] { opacity:0; pointer-events:none; }
+#skateFrame[data-blocked] { opacity:0; pointer-events:none; }
 #catalogLoading { position:absolute; inset:0; overflow:hidden; padding:12px; background:var(--ground); }
 #catalogError { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; padding:24px 16px; text-align:center; background:var(--ground); color:var(--ink); }
 #catalogError[hidden] { display:none; }

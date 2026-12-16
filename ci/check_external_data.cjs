@@ -174,23 +174,62 @@ async function assertEventually(predicate, message = 'condition met') {
       assert.equal(frameURL.searchParams.get('type'), 'helmets');
       await entry.close();
 
-      // Older email links must hand the fragment to the catalog exactly once.
+      // Exercise real clicks through the shell while the underlying catalog is pending.
       for (const [key, apiPath] of [['manage', '/v1/preferences'], ['verify', '/v1/verify']]) {
         const mail = await context.newPage();
         const calls = [];
+        const credentials = [];
         const { steps } = require('../tests/fixtures/alerts-api-examples.json');
-        await mail.route('**/*', route => {
+        let releaseCatalog;
+        const gate = new Promise(resolve => { releaseCatalog = resolve; });
+        let pending = false;
+        let failCatalog = false;
+        await mail.route('**/*', async route => {
           const url = new URL(route.request().url());
-          if (url.pathname !== apiPath) return url.origin === base ? route.continue() : route.abort();
+          if (url.origin === base && url.pathname === '/catalog.json') {
+            pending = true;
+            await gate;
+            if (failCatalog) return route.fulfill({ status: 503, body: 'Unavailable' });
+          }
+          if (!['/v1/preferences', '/v1/verify'].includes(url.pathname)) {
+            return url.origin === base ? route.continue() : route.abort();
+          }
           calls.push(url.pathname);
-          return route.fulfill({ headers: { 'Access-Control-Allow-Origin': base }, json: steps.find(step => step.request.path === apiPath).response.body });
+          if (url.pathname === '/v1/preferences') credentials.push(route.request().headers().authorization);
+          const reply = steps.find(step => step.request.path === url.pathname).response.body;
+          return route.fulfill({ headers: { 'Access-Control-Allow-Origin': base }, json: reply });
         });
-        await mail.goto(base + '/sale_items_chart.html#' + key + '=test', { waitUntil: 'commit' });
+        const link = key === 'manage' ? '/?sport=skate#manage=test&signup=1' : '/sale_items_chart.html#verify=test';
+        await mail.goto(base + link, { waitUntil: 'commit' });
         await mail.waitForSelector('#sport-skate[aria-current="page"]');
-        await mail.frameLocator('#skateFrame').locator('#alertsRoot').waitFor({ state: 'visible' });
+        const dialog = mail.frameLocator('#skateFrame').locator('#alertsRoot');
+        await dialog.getByText('Manage alerts', { exact: true }).waitFor();
         await mail.waitForFunction(() => !location.hash && !document.getElementById('skateFrame').contentWindow.location.hash);
-        await assertEventually(() => calls.length > 0, key + ' link handled');
+        await assertEventually(() => pending, 'catalog is pending');
         assert.deepEqual(calls, [apiPath]);
+        await dialog.getByRole('button', { name: 'Add alert' }).click();
+        await dialog.locator('#alertsBrand').fill('Test');
+        await dialog.getByRole('button', { name: 'Cancel' }).click();
+        await mail.reload({ waitUntil: 'domcontentloaded' });
+        await dialog.getByText('Manage alerts', { exact: true }).waitFor();
+        assert.deepEqual(calls, [apiPath, '/v1/preferences'], 'reload uses management credentials, never replays verification');
+        const exchanged = steps.find(step => step.name === 'verify').response.body.manage_token;
+        assert.deepEqual(credentials, key === 'manage' ? ['Bearer test', 'Bearer test'] : ['Bearer ' + exchanged]);
+        if (key === 'manage') {
+          failCatalog = true;
+          releaseCatalog();
+          await mail.waitForSelector('#skateFrame[data-error]');
+          await dialog.getByRole('button', { name: 'Close', exact: true }).click();
+          failCatalog = false;
+          await mail.locator('#catalogRetry').click();
+        } else {
+          await dialog.getByRole('button', { name: 'Close', exact: true }).click();
+          await mail.locator('#catalogLoading').waitFor({ state: 'visible' });
+          releaseCatalog();
+        }
+        await mail.waitForFunction(() => document.getElementById('skateFrame').contentDocument?.shredCatalogReady);
+        await mail.locator('#catalogLoading').waitFor({ state: 'hidden' });
+        assert.equal(await mail.evaluate(() => sessionStorage.getItem('skatedeals.alerts.manage.open')), null);
         await mail.close();
       }
 
