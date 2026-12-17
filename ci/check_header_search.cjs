@@ -633,6 +633,79 @@ async function checkContextualGlobalSearch(browser, base) {
     }
 }
 
+async function checkProductDetailFlow(browser, base) {
+    // Issue #219 PR A: First-party product detail view (?sport=<sport>&view=deal&u=<canonical_url>)
+    // - Entry from Global Search Quick View ("Full details ->") + reload persistence + Back returns to search
+    // - Entry from Sport-catalog Quick View (postMessage shreddeals:open-deal) + Back restores iframe
+    // - Graceful unavailable/expired listing fallback + zero horizontal overflow across 1440px, 390px, 320px.
+    for (const width of [1440, 390]) {
+        const phone = width <= 640;
+        const context = await browser.newContext({ viewport: { width, height: 844 }, isMobile: phone, hasTouch: phone });
+        const page = await context.newPage();
+        const errors = [];
+        page.on('pageerror', err => errors.push(String(err)));
+        await page.route('**/*', route => new URL(route.request().url()).origin === base ? route.continue() : route.abort());
+        try {
+            // 1. Global Search -> Quick View -> Full details -> hydrates product detail page
+            await page.goto(base + '/?sport=skate&view=search&q=Vans&gs_cat=skate%3ASneakers');
+            await page.locator('#globalSearchGrid .global-search-card .gs-card-qv-btn').first().click();
+            await page.locator('#globalSearchQuickView').waitFor({ state: 'visible' });
+            await page.locator('#gsQvBody .gs-qv-detail-btn').click();
+            await page.locator('#productDetail').waitFor({ state: 'visible' });
+            await page.locator('#productDetailBody .pd-hero').waitFor();
+            await page.waitForURL(u => u.searchParams.get('view') === 'deal' && Boolean(u.searchParams.get('u')));
+            assert(await page.locator('#productDetailBody .pd-shop-btn').count() === 1, 'Product detail has primary retailer CTA');
+            assert(await page.locator('#productDetailBody .pd-history-card').count() === 1, 'Product detail has price history card');
+            assert(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), `No detail overflow at ${width}px`);
+
+            // Watch button toggles and writes salesscraper2.stars
+            const starBtn = page.locator('#productDetailBody .pd-star-btn');
+            await starBtn.click();
+            assert.equal(await starBtn.getAttribute('aria-pressed'), 'true', 'Product detail Watch button toggles');
+            const detailUrlParam = new URL(page.url()).searchParams.get('u');
+            const stars = await page.evaluate(() => JSON.parse(localStorage.getItem('salesscraper2.stars') || '[]'));
+            assert(stars.includes(detailUrlParam), 'Product detail Watch persists canonical URL in salesscraper2.stars');
+
+            // 2. Direct page reload restores the exact same product detail view without server routing
+            const detailTitle = await page.locator('#productDetailTitle').textContent();
+            await page.reload();
+            await page.locator('#productDetailBody .pd-hero').waitFor();
+            assert.equal(await page.locator('#productDetailTitle').textContent(), detailTitle, 'Direct reload preserves product detail');
+
+            // 3. Back returns cleanly to Global Search with filters preserved
+            await page.goBack();
+            await page.locator('#globalSearch').waitFor({ state: 'visible' });
+            await page.waitForURL(u => u.searchParams.get('view') === 'search' && u.searchParams.get('q') === 'Vans' && u.searchParams.get('gs_cat') === 'skate:Sneakers');
+
+            // 4. Sport-catalog iframe Quick View -> Full details -> opens #productDetail via postMessage
+            await page.goto(base + '/?sport=skate');
+            const frame = await (await page.waitForSelector('#skateFrame')).contentFrame();
+            const firstCard = frame.locator('#cardGrid .deal-card:not(.filtered-out)').first();
+            await firstCard.waitFor();
+            await firstCard.hover();
+            await firstCard.locator('.card-quick').click();
+            await frame.locator('#quickView:not([hidden]) .quick-detail-link').click();
+            await page.locator('#productDetail').waitFor({ state: 'visible' });
+            await page.locator('#productDetailBody .pd-hero').waitFor();
+            await page.locator('#productDetailBack').click();
+            await page.locator('#productDetail').waitFor({ state: 'hidden' });
+            assert(await page.locator('#skateFrame').isVisible(), 'Back from detail restores Skate iframe');
+
+            // 5. Unavailable / expired listing degrades gracefully (zero dead end) & zero overflow at 320px
+            await page.goto(base + '/?sport=mtb&view=deal&u=' + encodeURIComponent('https://example.com/expired-shred-deal-999'));
+            await page.locator('#productDetailBody .pd-unavailable').waitFor();
+            assert.match(await page.locator('#productDetailTitle').textContent(), /no longer active/i);
+            if (phone) {
+                await page.setViewportSize({ width: 320, height: 844 });
+                assert(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), 'No product detail overflow at 320px');
+            }
+            assert.deepEqual(errors, [], `Product detail page errors at ${width}px: ${errors.join('; ')}`);
+        } finally {
+            await context.close();
+        }
+    }
+}
+
 async function main() {
     const [site, output] = process.argv.slice(2);
     fs.mkdirSync(output, {recursive:true});
@@ -646,6 +719,7 @@ async function main() {
         await checkTopDealsSearch(browser, base);
         await checkGlobalCrossSportSearch(browser, base);
         await checkContextualGlobalSearch(browser, base);
+        await checkProductDetailFlow(browser, base);
         for (const width of [1440, 390]) {
             const page = await browser.newPage({viewport:{width,height:1000}});
             const errors = [];

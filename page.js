@@ -6956,6 +6956,38 @@ function fillQuickView(card) {
     }
     const secondary = document.createElement("div");
     secondary.className = "quick-secondary";
+    const canonicalUrl = (card && card.dataset && card.dataset.url) || item.url || "";
+    if (canonicalUrl) {
+        const sportMatch = /\/(ski|snowboard|mtb|bmx)\//i.exec(String((typeof location !== "undefined" && location.pathname) || ""));
+        const sportId = sportMatch ? sportMatch[1].toLowerCase() : "skate";
+        const rootPrefix = sportMatch ? "../" : "./";
+        const activeHref = (card && card.dataset && card.dataset.activeLink) || "";
+        const vidMatch = /[?&]variant=(\d+)/.exec(activeHref);
+        const detailParams = new URLSearchParams({ sport: sportId, view: "deal", u: canonicalUrl });
+        if (vidMatch) detailParams.set("vid", vidMatch[1]);
+        const detailLink = document.createElement("a");
+        detailLink.className = "quick-detail-link";
+        detailLink.href = rootPrefix + "?" + detailParams.toString();
+        detailLink.target = "_top";
+        detailLink.textContent = "Full details →";
+        detailLink.addEventListener("click", event => {
+            if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+            try {
+                if (typeof window !== "undefined" && window.parent && window.parent !== window && typeof window.parent.postMessage === "function") {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    if (typeof closeQuickView === "function") closeQuickView(true);
+                    window.parent.postMessage({
+                        type: "shreddeals:open-deal",
+                        sport: sportId,
+                        url: canonicalUrl,
+                        vid: vidMatch ? vidMatch[1] : ""
+                    }, window.location.origin);
+                }
+            } catch (_) { /* standalone fallback follows href */ }
+        });
+        secondary.appendChild(detailLink);
+    }
     if (typeof appendQuickAlert === "function") appendQuickAlert(actions, card);
     const alert = actions.querySelector(".quick-alert");
     if (alert) secondary.appendChild(alert);
