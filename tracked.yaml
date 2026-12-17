@@ -39,6 +39,33 @@ sneakers:
       - Dunk High
       - SB Dunk
 
+# Only match these lines in a retailer's shoe types. Unlike sneakers above,
+# they never trigger another Zumiez browser query or match description copy.
+skate_footwear:
+  - Nike SB
+  - New Balance Numeric
+  - NB Numeric
+  - New Balance Andrew Reynolds 933
+  - New Balance Tom Knox 600
+  - Converse CONS
+  - Converse Louie Lopez
+  - Adidas Skateboarding
+  - Adidas Busenitz
+  - Adidas Tyshawn
+  - Adidas Puig
+  - Adidas Lucas Premiere
+  - Etnies
+  - Emerica
+  - Lakai
+  - éS
+  - Es Skateboard Shoes
+  - Es Shoes
+  - Globe Skateboard Shoes
+  - DC Shoes
+  - Globe Mahalo
+  - Last Resort AB
+  - Asics Skateboarding
+
 accessories:
   phrases:
     - grip tape

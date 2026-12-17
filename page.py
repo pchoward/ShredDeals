@@ -89,7 +89,8 @@ _BRANDS = {
     "wheels": WHEEL_BRANDS + ("Powell Peralta",),
     "trucks": TRUCK_BRANDS,
     "bearings": BEARING_BRANDS,
-    "sneakers": ("Nike SB", "Nike", "Vans"),
+    "sneakers": ("Nike SB", "Nike", "Vans", "New Balance Numeric", "NB Numeric", "New Balance", "Adidas", "Converse",
+                 "Etnies", "Emerica", "Lakai", "DC Shoes", "Globe", "Last Resort AB", "Asics"),
 }
 # Skate's menu, in shop order (Tactics' too): completes second, shoes last.
 PART_ORDER = ("Decks", "Completes", "Trucks", "Wheels", "Bearings", "Accessories", "Helmets", "Protection", "Packs",
@@ -961,10 +962,14 @@ def listing_brand(name, part):
     found = brand_table.from_title(name, str(_PROTECTION_BRANDS))
     if found:
         return found
+    if part == "Sneakers" and re.match(r"^(?:és|es)\b", name or "", re.I):
+        return "éS"
     brands = _BRANDS.get((part or "").strip().casefold(), ())
     found = find_brand(name, brands) if brands else None
     if not found:
         found = _title_brand(name)
+    if part == "Sneakers" and found in ("NB Numeric", "New Balance"):
+        return "New Balance Numeric"
     return _BRAND_ALIAS.get(found.casefold(), found)
 
 

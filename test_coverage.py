@@ -72,7 +72,7 @@ class StoreFixtureTests(unittest.TestCase):
         by_name = {item["name"]: item for item in sneakers}
         self.assertEqual(
             sorted(by_name),
-            ["Nike SB Dunk Low Pro", "Vans Skate Kyle Walker"],
+            ["Nike SB Dunk Low Pro", "Nike SB Zoom Blazer", "Vans Skate Kyle Walker"],
         )
         self.assertEqual(by_name["Vans Skate Kyle Walker"]["shoe_sizes"], ["10", "10.5"])
         self.assertEqual(by_name["Vans Skate Kyle Walker"]["price_new"], "79.95")
@@ -101,7 +101,8 @@ class StoreFixtureTests(unittest.TestCase):
                 "variants": [{"title": "10", "price": "70.00", "compare_at_price": "90.00", "available": True}],
             },
         ])
-        self.assertEqual([item["name"] for item in described], ["Vans Skate Old Skool"])
+        self.assertEqual([item["name"] for item in described], ["Vans Skate Old Skool", "Nike SB Zoom Blazer"])
+        self.assertEqual(described[1]["shoe_sizes"], ["10"])
         self.assertEqual(described[0]["shoe_sizes"], ["10", "11"])
 
     def test_catalog_fetch_failure_is_not_an_empty_sale(self):

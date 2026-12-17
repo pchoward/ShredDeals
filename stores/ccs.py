@@ -418,7 +418,7 @@ def _catalog_match(product, part):
             return True
         return False
     if part == "Sneakers":
-        return bool(sneaker_rule(title, description))
+        return bool(sneaker_rule(title, description, product_type=kind))
     if part == "Accessories":
         return bool(accessory_rule(title, kind))
     if part == "Protection":
