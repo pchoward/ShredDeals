@@ -194,5 +194,125 @@ class Sizes(unittest.TestCase):
         self.assertIsNone(footwear.gender("Five Ten Freerider Pink", "Shoes"))
 
 
+def cambria_shoe(title, kind, variants, tags=(), handle=None):
+    shoe = product(title, variants, product_type=kind, vendor=title.split(" ")[0], tags=tags,
+                   options=("Color", "Size"), handle=handle)
+    return shoe
+
+
+def sized(vid, color, size, price, compare, available=True, sku=None):
+    found = variant(vid, size, price, compare, available, color=color)
+    found["sku"] = sku or f"GM{vid}"
+    return found
+
+
+# Cambria's sale footwear, 2026-12-17 (trimmed).
+LEATT = cambria_shoe("Leatt 5.0 Clipless MTB Shoe - Stealth - Prior Season", "Shoes - MTB", [
+    sized(101, "Stealth", "US 6", "59.99", "139.99"), sized(102, "Stealth", "US 7", "59.99", "139.99"),
+    sized(103, "Stealth", "US 8", "69.99", "139.99"), sized(104, "Stealth", "US 9", "59.99", "139.99", available=False)],
+    tags=["Fgender_Female", "Fgender_Male", "Fgender_Unisex", "Fshoesize_US 6"], handle="leatt-5-0-clipless-stealth")
+TRI = cambria_shoe("Pearl Izumi Tri Fly Elite V6 Tri Shoe - White-Black", "Shoes - Tri", [
+    sized(111, "White - Black", "EU 39", "39.99", "225.00")], handle="tri-fly")
+URBAN = cambria_shoe("Pearl Izumi Canyon Urban Shoe - Sage-Berm Brown", "Casual Shoes", [
+    sized(121, "Sage", "EU 39", "49.99", "125.00")], handle="canyon-urban")
+X_ALP_W = cambria_shoe("Pearl Izumi X-Alp Canyon MTB Shoe - Womens - Port-Fiery Coral", "Shoes - MTB", [
+    sized(131, "Port - Fiery Coral", "EU 36", "39.99", "110.00"),
+    sized(132, "Port - Fiery Coral", "EU 41", "29.99", "110.00", available=False)],
+    tags=["Fgender_Female"], handle="x-alp-canyon-w")
+FOX = cambria_shoe("Fox Racing Union MTB Shoe - Dark Shadow", "Shoes - MTB", [
+    sized(141, "Dark Shadow", "EU 42", "129.99", "189.95", sku="GM042825-149"),
+    sized(142, "Dark Shadow", "EU 43", "129.99", "189.95", sku="GM042825-150")], handle="fox-racing-union-mtb-shoe-dark-shadow")
+
+
+class MtbShoeListings(unittest.TestCase):
+    def setUp(self):
+        from sports import footwear_stores
+        self.stores = footwear_stores
+        for shop in footwear_stores.MTB:
+            shop.cache.clear()
+
+    def _items(self, shop, products):
+        with sports.MTB.active():
+            return self.stores.FootwearScraper(shop, "Sneakers").products_from(products)
+
+    def test_mtb_shoes_only_with_offers(self):
+        items = self._items(self.stores.CAMBRIA, [LEATT, TRI, URBAN, X_ALP_W])
+        self.assertEqual([item["name"] for item in items],
+                         ["Leatt 5.0 Clipless MTB Shoe - Stealth - Prior Season",
+                          "Pearl Izumi X-Alp Canyon MTB Shoe - Womens - Port-Fiery Coral"])
+        leatt, women = items
+        self.assertEqual(leatt["technical_specs"]["pedal_type"], ["Clipless (MTB)"])
+        self.assertEqual(leatt["technical_specs"]["apparel_gender"], ["Unisex"])
+        self.assertEqual({o["specs"]["shoe_size"][0]: o["price"] for o in leatt["technical_offers"]},
+                         {"US 6": 59.99, "US 7": 59.99, "US 8": 69.99})
+        self.assertEqual(leatt["technical_offers"][0]["specs"]["color"], ["Stealth"])
+        # EU sizes stay EU; the sold-out EU 41 isn't offered at its lower price.
+        self.assertEqual([o["specs"]["shoe_size"] for o in women["technical_offers"]], [["EU 36"]])
+        self.assertEqual(women["technical_specs"]["apparel_gender"], ["Women's"])
+        self.assertEqual(women["price_new"], "39.99")
+        self.assertNotIn("pedal_type", women["technical_specs"])  # X-Alp Canyon doesn't say
+
+    def test_shared_catalog_listed_once(self):
+        colorado = self.stores.MTB[1]
+        self.stores.CAMBRIA.cache["products"] = [FOX]
+        same = dict(FOX, id=9)
+        self.assertEqual(self._items(colorado, [same]), [])
+        url = "https://www.coloradocyclist.com/products/fox-racing-union-mtb-shoe-dark-shadow"
+        self.assertEqual(colorado.cache["exclusions"][url], "catalog scope: same offer as Cambria")
+        # Cheaper at Colorado Cyclist: its own deal.
+        colorado.cache.clear()
+        cheaper = dict(FOX, id=9, variants=[dict(v, price="119.99") for v in FOX["variants"]])
+        self.assertEqual(len(self._items(colorado, [cheaper])), 1)
+        # Cambria unreadable this run: nothing to compare, Colorado's stays.
+        colorado.cache.clear()
+        self.stores.CAMBRIA.cache["products"] = None
+        self.assertEqual(len(self._items(colorado, [same])), 1)
+
+    def test_section_and_heading(self):
+        section = sports.get("mtb-footwear")
+        self.assertEqual(section.merge_into, "mtb")
+        self.assertEqual(section.data_dir, "catalogs/mtb/footwear")
+        self.assertNotIn("mtb-footwear", sports.SPORTS)
+        item = {"name": "Five Ten Freerider Pro", "part": "Sneakers"}
+        self.assertEqual(headings.heading("mtb", item), "Shoes")
+        self.assertEqual(headings.ALIASES["mtb"]["sneakers"], "Shoes")
+        with sports.MTB.active():
+            self.assertIsNone(filter_reason("Five Ten Freerider Pro", "Sneakers", "", "99.99", "150.00", "", "Shoes"))
+            self.assertTrue(filter_reason("Shimano SH-RC702 Shoe", "Sneakers", "", "99.99", "150.00", "", "Mountain Shoes"))
+            # The gear floor still applies: 3% off isn't a deal.
+            self.assertTrue(filter_reason("Five Ten Freerider Pro", "Sneakers", "", "145.50", "150.00", "", "Shoes"))
+
+    def test_mtb_page_shows_shoes_with_filters(self):
+        import tempfile, json, os
+        from sports import apparel_merge
+        leatt = self._items(self.stores.CAMBRIA, [LEATT])[0]
+        with tempfile.TemporaryDirectory() as root:
+            folder = os.path.join(root, "catalogs/mtb/footwear")
+            os.makedirs(folder)
+            with open(os.path.join(folder, "previous_data.json"), "w") as handle:
+                json.dump({"Cambria_Sneakers": [leatt]}, handle)
+            data, *_ = apparel_merge.merged(sports.MTB, {}, {}, {}, [], root=root)
+        self.assertEqual(data["Cambria_Sneakers"][0]["name"], leatt["name"])
+        from sports.facets import payload
+        shown = headings.regroup(data, "mtb")
+        with sports.MTB.active():
+            config = payload(shown, sports.MTB)
+        keys = {field["key"]: field["values"] for field in config["fields"]}
+        self.assertEqual(keys["shoe_size"], ["US 6", "US 7", "US 8"])
+        self.assertEqual(keys["pedal_type"], ["Clipless (MTB)"])
+
+
+class SearchFacet(unittest.TestCase):
+    def test_global_search_reads_shoe_sizes_under_shoes(self):
+        import search_index
+        catalog = {"order": [1, 2], "items": {
+            1: {"name": "Vans Half Cab Wafflecup BMX Shoe", "part": "Shoes", "shoesize": "9,10"},
+            2: {"name": "Nike SB Dunk Low", "part": "Sneakers", "shoesize": "10.5"}}}
+        facets, rows = search_index._catalog_facet_defs_and_rows(catalog)
+        sizes = next(facet for facet in facets if facet["key"] == "shoesize")
+        self.assertEqual([value["value"] for value in sizes["values"]], ["9", "10", "10.5"])
+        self.assertEqual(rows["1"], "shoesize=9|shoesize=10")
+
+
 if __name__ == "__main__":
     unittest.main()

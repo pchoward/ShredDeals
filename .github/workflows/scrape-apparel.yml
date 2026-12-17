@@ -64,6 +64,12 @@ jobs:
             python scraper.py --sport "$SPORT-apparel" || echo "::warning::$SPORT apparel scrape failed; keeping its previous data"
             echo "::endgroup::"
           done
+          # MTB Shoes (1.1, owner 2026-12-17; sports/footwear_stores.py): a
+          # section like Apparel, into catalogs/mtb/footwear. Here rather than
+          # the gear scrape, which runs close to its time limit.
+          echo "::group::Scrape MTB shoes"
+          python scraper.py --sport mtb-footwear || echo "::warning::MTB shoes scrape failed; keeping its previous data"
+          echo "::endgroup::"
 
       - name: Save subscriber watch journals (not published)
         if: always() && (vars.ALERTS_DELIVERY_ENABLED == '1' || vars.ALERTS_DELIVERY_ENABLED == 'true') && hashFiles('alerts_state/*/manifest.json') != ''
@@ -84,9 +90,10 @@ jobs:
           for SPORT in mtb ski bmx skate snowboard; do
             if [ -e "catalogs/$SPORT/apparel" ]; then git add -A -- "catalogs/$SPORT/apparel"; fi
           done
+          if [ -e "catalogs/mtb/footwear" ]; then git add -A -- "catalogs/mtb/footwear"; fi
           # The built pages, homepage and navigation/ are not committed: the
           # deploy builds them from this data (ci/build_site.py, track 8 step 2).
-          git diff --quiet --cached || git commit -m "Update apparel $(date +'%Y-%m-%d %H:%M')"
+          git diff --quiet --cached || git commit -m "Update apparel and MTB shoes $(date +'%Y-%m-%d %H:%M')"
           for attempt in 1 2 3 4; do
             git pull --rebase origin main && git push && break
             git rebase --abort 2>/dev/null || true

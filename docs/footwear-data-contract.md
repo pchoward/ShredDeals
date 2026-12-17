@@ -9,8 +9,8 @@ it is shown. Rules: `sports/footwear.py`. Tests: `test_footwear.py`.
 | Sport | Stored category (`part`) | Menu heading | Status |
 |---|---|---|---|
 | Skate | `Sneakers` | Sneakers | unchanged (page.py / page.js shoe-size filter) |
-| BMX | `Sneakers` | **Shoes** | live with this contract |
-| MTB | `Sneakers` | **Shoes** | next (its own `mtb-footwear` section) |
+| BMX | `Sneakers` | **Shoes** | live (#566), from the BMX scrape |
+| MTB | `Sneakers` | **Shoes** | its own `mtb-footwear` section (`catalogs/mtb/footwear`), scraped in the apparel run |
 
 Stored data keeps `Sneakers` everywhere, so price history, alerts and old
 links don't change. `sports/headings.py` renames it to Shoes on BMX and MTB;
@@ -52,7 +52,9 @@ item.technical_specs = union of the offers' specs
 | `color` | Color | `bmx_color` | every BMX heading |
 | `pedal_type` | Pedal type | `mtb_pedal` | Pedals and Shoes (MTB) |
 
-No page.js change is needed for these to work. Requests for Antigravity
+No page.js change is needed for these to work. Global search
+(`search_index.py`) lists the catalog's `shoesize` (US men's numbers) for
+rows under `Sneakers` or `Shoes`. Requests for Antigravity
 (not blocking):
 
 1. When a `shoe_size` filter is on, show the matching offer's price and
