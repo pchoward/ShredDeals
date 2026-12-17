@@ -1,17 +1,17 @@
 {
-  "checked_at": "2026-12-16T20:07:26+00:00",
+  "checked_at": "2026-12-17T02:29:51+00:00",
   "counts": {
-    "action": 1,
-    "watch": 1
+    "action": 3,
+    "watch": 0
   },
-  "date": "2026-12-16",
+  "date": "2026-12-17",
   "findings": [
     {
       "key": "Tactics_Protection",
       "kind": "held",
-      "level": "watch",
+      "level": "action",
       "reason": "empty_catalog_drop",
-      "runs": 1,
+      "runs": 2,
       "store": "Tactics"
     },
     {
@@ -21,7 +21,41 @@
       "level": "action",
       "median": 17,
       "store": "Circuit BMX"
+    },
+    {
+      "count": 7,
+      "examples": [
+        {
+          "name": "Vans Skate Old Skool Wafflecup BMX Shoe",
+          "part": "Sneakers",
+          "store": "Meseroll"
+        },
+        {
+          "name": "Vans Wafflecup BMX Proof Shoe",
+          "part": "Sneakers",
+          "store": "Meseroll"
+        },
+        {
+          "name": "Vans x Odyssey 40th Anniversary Slip-On Wafflecup BMX Shoe",
+          "part": "Sneakers",
+          "store": "Meseroll"
+        },
+        {
+          "name": "Vans Half Cab Wafflecup BMX Shoe Red/Black/Grey",
+          "part": "Sneakers",
+          "store": "Meseroll"
+        },
+        {
+          "name": "Vans Half Cab Wafflecup BMX Shoe Black/Peyote",
+          "part": "Sneakers",
+          "store": "Meseroll"
+        }
+      ],
+      "field": "kind",
+      "kind": "new_unclassified",
+      "label": "Type",
+      "level": "action"
     }
   ],
-  "last_scrape": "2026-12-16T19:33:01+00:00"
+  "last_scrape": "2026-12-17T01:54:12+00:00"
 }
