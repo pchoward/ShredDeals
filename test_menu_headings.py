@@ -37,7 +37,7 @@ class HeadingTest(unittest.TestCase):
         for sport_id, menu in headings.HEADINGS.items():
             menu = tuple(name for name in menu if name != "Apparel")  # Apparel comes last (owner, 2026-11-29)
             size = len(headings.GEAR)
-            self.assertEqual(menu[-size:] if sport_id != "skate" else menu[-size - 1:-1], headings._gear(sport_id), sport_id)
+            self.assertEqual(menu[-size:] if sport_id not in ("skate", "bmx") else menu[-size - 1:-1], headings._gear(sport_id), sport_id)
 
     def test_renames_and_merges(self):
         self.assertEqual(headings.heading("mtb", _item("RockShox ZEB", "Forks & Shocks")), "Suspension")

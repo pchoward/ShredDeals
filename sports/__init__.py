@@ -140,7 +140,7 @@ BMX = Sport(
     brand="ShredDeals BMX",
     # Tools & Care (owner, 2026-11-26): tools, pumps, lubes and cleaners.
     parts=("Bikes", "Frames & Forks", "Steering", "Drivetrain", "Wheels", "Wheel Parts", "Tires", "Seating", "Braking",
-           "Tools & Care", "Protection", "Packs"),
+           "Tools & Care", "Protection", "Packs", "Sneakers"),
     default_part="all",
     data_dir="catalogs/bmx",
     page_path="bmx/sale_items_chart.html",

@@ -81,6 +81,7 @@ assert.equal(S.normalize("O.J.s"), "oj");
 assert.equal(S.normalize("bonez"), "bones");
 assert.equal(S.normalize("f4"), "formula four");
 assert.equal(S.normalize("Formula 4"), "formula four");
+assert.equal(S.normalize("Forumla Four"), "formula four");
 assert.equal(S.normalize("big head"), "bighead");
 assert.equal(S.normalize("Powell-Peralta"), "powell peralta");
 assert.equal(S.normalize("Powell Peralta"), "powell peralta", "never powell peralta peralta");
