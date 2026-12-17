@@ -270,8 +270,17 @@
         const observer=new MutationObserver(sync);observer.observe(tools,{subtree:true,childList:true,attributes:true});
         const count=document.getElementById('statusCounts');if(count)observer.observe(count,{subtree:true,childList:true,characterData:true});
         const receive=event=>{
-            if(!isCurrent()||event.origin!==location.origin||event.source!==window.parent||event.data?.catalog!==location.pathname)return;
-            const data=event.data,name=typeof data.name==='string'?data.name.trim().slice(0,80):'';
+            if(!isCurrent()||event.origin!==location.origin||event.source!==window.parent)return;
+            const data=event.data;
+            if(!data)return;
+            if(data.type==='shreddeals:sync-stars'){
+                if(typeof applyStars==='function')applyStars();
+                if(typeof state!=='undefined'&&state.watching&&typeof applyFilters==='function')applyFilters();
+                sync();
+                return;
+            }
+            if(data.catalog!==location.pathname)return;
+            const name=typeof data.name==='string'?data.name.trim().slice(0,80):'';
             if(data.type==='shreddeals:save-view'&&name)saveCurrentView(name);
             else if(data.type==='shreddeals:apply-view'&&typeof data.query==='string'&&views().some(view=>view.query===data.query))applySnapshot(decodeQuery(data.query));
             else if(data.type==='shreddeals:rename-view'&&name&&customViews().some(view=>view.id===data.id))commitRename(data.id,name);
