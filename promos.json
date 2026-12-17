@@ -4,22 +4,21 @@
   {
    "code": "",
    "auto": true,
-   "ends": "",
+   "ends": "2026-12-17",
    "percent": 10,
    "tiers": [
     {
      "percent": 10,
-     "on": "Fox",
+     "on": "Leatt",
      "extra": true
     }
    ],
-   "store": "Cambria",
    "url": "https://cambriabike.com/",
+   "store": "Cambria",
    "sports": [
     "bmx",
     "mtb"
    ],
-   "source": "email",
    "first_seen": "2026-12-16",
    "last_seen": "2026-12-17"
   },
@@ -27,6 +26,7 @@
    "code": "MERRY10",
    "ends": "",
    "percent": 10,
+   "applies_to": "bikes",
    "store": "Cambria",
    "url": "https://cambriabike.com/",
    "sports": [
@@ -35,6 +35,21 @@
    ],
    "source": "email",
    "first_seen": "2026-12-15",
+   "last_seen": "2026-12-17"
+  },
+  {
+   "code": "XMAS10",
+   "ends": "",
+   "percent": 10,
+   "reach": "eligible items",
+   "store": "Colorado Cyclist",
+   "url": "https://www.coloradocyclist.com/",
+   "sports": [
+    "bmx",
+    "mtb"
+   ],
+   "source": "email",
+   "first_seen": "2026-12-17",
    "last_seen": "2026-12-17"
   },
   {
@@ -96,9 +111,10 @@
   },
   {
    "code": "XMAS10",
-   "ends": "",
+   "ends": "2027-01-05",
    "percent": 10,
-   "reach": "sale items",
+   "applies_to": "decks",
+   "reach": "full-price items",
    "url": "https://www.deathgearproducts.com/",
    "store": "Deathgear",
    "sports": [
@@ -106,19 +122,6 @@
     "skate"
    ],
    "first_seen": "2026-12-16",
-   "last_seen": "2026-12-17"
-  },
-  {
-   "code": "OUT15",
-   "ends": "",
-   "percent": 15,
-   "reach": "sale items",
-   "url": "https://nhsskatedirect.com/",
-   "store": "NHS",
-   "sports": [
-    "skate"
-   ],
-   "first_seen": "2026-12-03",
    "last_seen": "2026-12-17"
   },
   {
@@ -138,6 +141,55 @@
     "skate"
    ],
    "first_seen": "2026-12-12",
+   "last_seen": "2026-12-17"
+  },
+  {
+   "code": "",
+   "auto": true,
+   "ends": "2026-12-18",
+   "percent": 15,
+   "tiers": [
+    {
+     "percent": 15,
+     "on": "orders"
+    }
+   ],
+   "store": "SoCal",
+   "url": "https://socalskateshop.com/",
+   "sports": [
+    "bmx",
+    "skate"
+   ],
+   "source": "email",
+   "first_seen": "2026-12-17",
+   "last_seen": "2026-12-17"
+  },
+  {
+   "code": "ONEOFFCOPY",
+   "ends": "",
+   "percent": 10,
+   "applies_to": "bikes",
+   "url": "https://us.sourcebmx.com/pages/source-bmx-discount-codes",
+   "via": "browser",
+   "store": "Source BMX US",
+   "sports": [
+    "bmx"
+   ],
+   "first_seen": "2026-12-17",
+   "last_seen": "2026-12-17"
+  },
+  {
+   "code": "TIGHTSPOKESCOPY",
+   "ends": "",
+   "percent": 10,
+   "applies_to": "wheels",
+   "url": "https://us.sourcebmx.com/pages/source-bmx-discount-codes",
+   "via": "browser",
+   "store": "Source BMX US",
+   "sports": [
+    "bmx"
+   ],
+   "first_seen": "2026-12-17",
    "last_seen": "2026-12-17"
   }
  ]
