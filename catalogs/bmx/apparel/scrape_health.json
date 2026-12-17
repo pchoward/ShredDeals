@@ -1174,14 +1174,14 @@
           }
         },
         "Kink_Apparel": {
-          "count": 2,
+          "count": 1,
           "failed": false,
           "diagnostics": {
             "expected_count": 3.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 0.0,
-            "actual_count": 2,
-            "percentage_change": -33.3,
+            "actual_count": 1,
+            "percentage_change": -66.7,
             "reason": "normal_variation"
           }
         },
@@ -1211,7 +1211,7 @@
           }
         }
       },
-      "scanned_at": "2026-12-17T04:11:01+00:00",
+      "scanned_at": "2026-12-17T18:28:54+00:00",
       "feeds": {
         "Circuit BMX": 72,
         "Empire BMX": 0,
@@ -1224,7 +1224,7 @@
   "baseline": {
     "Kink_Apparel": {
       "date": "2026-12-17",
-      "count": 2
+      "count": 1
     },
     "Powers BMX_Apparel": {
       "date": "2026-12-17",
@@ -1407,7 +1407,7 @@
       },
       {
         "date": "2026-12-17",
-        "count": 2
+        "count": 1
       }
     ],
     "Powers BMX_Apparel": [

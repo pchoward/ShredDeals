@@ -1473,14 +1473,14 @@
       "date": "2026-12-17",
       "results": {
         "Aspen Ski and Board_Apparel": {
-          "count": 194,
+          "count": 193,
           "failed": false,
           "diagnostics": {
             "expected_count": 209.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 9.5,
-            "actual_count": 194,
-            "percentage_change": -7.2,
+            "actual_count": 193,
+            "percentage_change": -7.7,
             "reason": "normal_variation"
           }
         },
@@ -1497,14 +1497,14 @@
           }
         },
         "Peter Glenn_Apparel": {
-          "count": 701,
+          "count": 697,
           "failed": false,
           "diagnostics": {
             "expected_count": 736,
             "baseline_samples": 11,
             "median_absolute_deviation": 7,
-            "actual_count": 701,
-            "percentage_change": -4.8,
+            "actual_count": 697,
+            "percentage_change": -5.3,
             "reason": "normal_variation"
           }
         },
@@ -1557,12 +1557,12 @@
           }
         }
       },
-      "scanned_at": "2026-12-17T04:08:13+00:00",
+      "scanned_at": "2026-12-17T18:26:02+00:00",
       "feeds": {
-        "Aspen Ski and Board": 848,
+        "Aspen Ski and Board": 845,
         "Skipro": 2180,
         "The Pro Ski and Ride": 149,
-        "Utah Ski": 541,
+        "Utah Ski": 539,
         "Willis Ski and Board": 646,
         "Dakine": 34
       }
@@ -1571,7 +1571,7 @@
   "baseline": {
     "Aspen Ski and Board_Apparel": {
       "date": "2026-12-17",
-      "count": 194
+      "count": 193
     },
     "Dakine_Apparel": {
       "date": "2026-12-17",
@@ -1595,7 +1595,7 @@
     },
     "Peter Glenn_Apparel": {
       "date": "2026-12-17",
-      "count": 701
+      "count": 697
     }
   },
   "completeness_baseline": {
@@ -1654,7 +1654,7 @@
       },
       {
         "date": "2026-12-17",
-        "count": 194
+        "count": 193
       }
     ],
     "Dakine_Apparel": [
@@ -1762,7 +1762,7 @@
       },
       {
         "date": "2026-12-17",
-        "count": 701
+        "count": 697
       }
     ],
     "Skipro_Apparel": [

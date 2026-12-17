@@ -1,5 +1,5 @@
 {
-  "scanned_at": "2026-12-17T04:12:00+00:00",
+  "scanned_at": "2026-12-17T18:29:56+00:00",
   "stores": {
     "Aspen Ski and Board": {
       "excluded": {
@@ -42,8 +42,8 @@
           ]
         }
       },
-      "marked_down": 609,
-      "products": 848,
+      "marked_down": 606,
+      "products": 845,
       "sold_out": 2,
       "unmapped_samples": {
         "(none)": [
@@ -195,18 +195,18 @@
         ],
         "Goggles": [
           {
-            "name": "Treviso Vigilante Goggle Adult",
-            "pct": 50,
-            "price": "49.99",
-            "url": "https://aspenskiandboard.com/products/treviso-vigilante-goggle-adult-2023",
-            "was": "99.99"
-          },
-          {
             "name": "Treviso Shim Goggle Adult",
             "pct": 50,
             "price": "74.99",
             "url": "https://aspenskiandboard.com/products/treviso-shim-goggle-adult",
             "was": "149.99"
+          },
+          {
+            "name": "Treviso Vigilante Goggle Adult",
+            "pct": 50,
+            "price": "49.99",
+            "url": "https://aspenskiandboard.com/products/treviso-vigilante-goggle-adult-2023",
+            "was": "99.99"
           },
           {
             "name": "Smith Vogue Adult Ski Goggles (M007592) 2026",
@@ -597,7 +597,7 @@
       "unmapped_types": [
         [
           "Mid Width Ski Boots",
-          82
+          81
         ],
         [
           "Flat Skis",
@@ -613,7 +613,7 @@
         ],
         [
           "Snowboard Bindings",
-          24
+          23
         ],
         [
           "Ski Poles",
@@ -864,8 +864,8 @@
           ]
         }
       },
-      "marked_down": 574,
-      "products": 612,
+      "marked_down": 573,
+      "products": 611,
       "sold_out": 4,
       "unmapped_samples": {
         "Belts": [
@@ -1830,9 +1830,9 @@
           ]
         }
       },
-      "marked_down": 1638,
+      "marked_down": 1635,
       "products": 2180,
-      "sold_out": 533,
+      "sold_out": 536,
       "unmapped_samples": {
         "(none)": [
           {
@@ -2421,7 +2421,7 @@
         ],
         [
           "Snowboard Boots",
-          73
+          70
         ],
         [
           "Snowboard Bindings",
@@ -3039,8 +3039,8 @@
       ]
     },
     "Utah Ski": {
-      "marked_down": 541,
-      "products": 541,
+      "marked_down": 539,
+      "products": 539,
       "sold_out": 0,
       "unmapped_samples": {
         "A G M": [
@@ -3220,27 +3220,27 @@
             "was": "155.00"
           },
           {
-            "name": "Oakley Line Miner Pro M Goggles 2026",
+            "name": "Smith Squad XL Goggles 2026",
             "pct": 40,
-            "price": "190.20",
-            "url": "https://www.utahskis.com/products/oakley-line-miner-pro-m-goggles-2026",
-            "was": "317.00"
+            "price": "97.80",
+            "url": "https://www.utahskis.com/products/smith-squad-xl-goggles-2026",
+            "was": "163.00"
           }
         ],
         "H B M": [
-          {
-            "name": "Sims ATV Camber Snowboard 2023",
-            "pct": 52,
-            "price": "289.99",
-            "url": "https://www.utahskis.com/products/sims-atv-camber-snowboard-2023",
-            "was": "599.99"
-          },
           {
             "name": "Salomon Craft LTD Snowboard 2026",
             "pct": 31,
             "price": "329.97",
             "url": "https://www.utahskis.com/products/salomon-craft-ltd-snowboard-2026",
             "was": "479.95"
+          },
+          {
+            "name": "Sims ATV Camber Snowboard 2023",
+            "pct": 52,
+            "price": "289.99",
+            "url": "https://www.utahskis.com/products/sims-atv-camber-snowboard-2023",
+            "was": "599.99"
           },
           {
             "name": "Salomon Jetstream Mens Snowboard 2026",
@@ -3275,13 +3275,6 @@
         ],
         "H D M": [
           {
-            "name": "K2 Sonic Mens Snowboard Bindings 2026",
-            "pct": 40,
-            "price": "125.97",
-            "url": "https://www.utahskis.com/products/k2-sonic-mens-snowboard-bindings-2026",
-            "was": "209.95"
-          },
-          {
             "name": "Arbor Spruce Mens Snowboard Bindings 2026",
             "pct": 30,
             "price": "139.97",
@@ -3294,22 +3287,29 @@
             "price": "214.47",
             "url": "https://www.utahskis.com/products/burton-step-on-reflex-mens-snowboard-bindings-2026",
             "was": "329.95"
+          },
+          {
+            "name": "K2 Formula Mens Snowboard Bindings 2026",
+            "pct": 40,
+            "price": "167.97",
+            "url": "https://www.utahskis.com/products/k2-formula-mens-snowboard-bindings-2026",
+            "was": "279.95"
           }
         ],
         "H D W": [
-          {
-            "name": "Arbor Sequoia Womens Snowboard Bindings 2025",
-            "pct": 40,
-            "price": "149.97",
-            "url": "https://www.utahskis.com/products/arbor-sequoia-2025",
-            "was": "249.99"
-          },
           {
             "name": "Arbor Acacia Womens Snowboard Bindings 2026",
             "pct": 30,
             "price": "139.97",
             "url": "https://www.utahskis.com/products/arbor-acacia-snowboard-bindings-2026",
             "was": "199.95"
+          },
+          {
+            "name": "Arbor Sequoia Womens Snowboard Bindings 2025",
+            "pct": 40,
+            "price": "149.97",
+            "url": "https://www.utahskis.com/products/arbor-sequoia-2025",
+            "was": "249.99"
           },
           {
             "name": "K2 Cassette Womens Snowboard Bindings 2026",
@@ -3622,7 +3622,7 @@
       "unmapped_types": [
         [
           "E G A",
-          38
+          37
         ],
         [
           "H H M",
@@ -3681,10 +3681,6 @@
           7
         ],
         [
-          "H D M",
-          6
-        ],
-        [
           "H B M",
           6
         ],
@@ -3698,6 +3694,10 @@
         ],
         [
           "H O J",
+          5
+        ],
+        [
+          "H D M",
           5
         ],
         [
@@ -4037,11 +4037,11 @@
             "was": "170.00"
           },
           {
-            "name": "Atomic Hawx Jr R3 Ski Boots",
-            "pct": 50,
-            "price": "79.99",
-            "url": "https://www.willisskiandboard.com/products/atomic-hawx-jr-r3-ski-boots",
-            "was": "160.00"
+            "name": "Atomic Redster Sti 70 Ski Boots",
+            "pct": 51,
+            "price": "209.99",
+            "url": "https://www.willisskiandboard.com/products/atomic-redster-sti-70-ski-boots",
+            "was": "425.00"
           }
         ],
         "Junior Skis": [
