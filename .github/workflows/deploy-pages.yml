@@ -98,6 +98,9 @@ jobs:
         # track 3). Written only into the deployed site, never committed.
         run: python landing_pages.py _site
 
+      - name: Install Cloudflare Web Analytics
+        run: python ci/install_analytics.py _site
+
       - name: Configure Pages
         uses: actions/configure-pages@v5
 

@@ -97,7 +97,7 @@ class ProductionNavigationTests(unittest.TestCase):
                 ld = [json.loads(node.string) for node in soup.select('script[type="application/ld+json"]')]
                 self.assertEqual(ld, [{"@context": "https://schema.org", "@type": "WebSite",
                                        "name": "ShredDeals", "url": "https://shreddeals.com/"}])
-                # Cloudflare injects its analytics beacon at the edge; the CSP still allows it.
+                # Only the final Pages deployment installs analytics.
                 self.assertNotIn("data-cf-beacon", raw)
                 self.assertIn("https://static.cloudflareinsights.com", soup.select_one('meta[http-equiv="Content-Security-Policy"]')["content"])
                 # AvantLink's verification tag was temporary (#534, #546); keep it gone.
@@ -272,6 +272,29 @@ class ProductionNavigationTests(unittest.TestCase):
         self.assertFalse((SOURCE/'.github/workflows/rebuild-page.yml').exists())
         steps = [step.get('run', '') for step in deploy['jobs']['deploy']['steps']]
         self.assertLess(steps.index('python ci/build_site.py _site'), steps.index('python landing_pages.py _site'))
+
+        self.assertLess(steps.index('python landing_pages.py _site'), steps.index('python ci/install_analytics.py _site'))
+
+    def test_manual_analytics_counts_only_top_level_pages_once(self):
+        from ci.install_analytics import install
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for name in ("index.html", "mtb/helmets/index.html", "404.html",
+                         "sale_items_chart.html", "mtb/sale_items_chart.html"):
+                page = root / name
+                page.parent.mkdir(parents=True, exist_ok=True)
+                page.write_text("<body></body>")
+            install(root)
+            install(root)
+            for page in root.rglob("*.html"):
+                scripts = BeautifulSoup(page.read_text(), "html.parser").select("body script[data-cf-beacon]")
+                if page.name == "sale_items_chart.html":
+                    self.assertEqual(scripts, [])
+                    continue
+                self.assertEqual(len(scripts), 1)
+                self.assertEqual(scripts[0]["src"], "https://static.cloudflareinsights.com/beacon.min.js")
+                self.assertEqual(json.loads(scripts[0]["data-cf-beacon"])["token"],
+                                 "12d6efc0a2e3448180adc3bd25239d7d")
 
     def test_demo_output_rejects_symlinks_and_skate_only_has_no_entry(self):
         with tempfile.TemporaryDirectory() as directory:
