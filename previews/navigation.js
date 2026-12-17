@@ -790,7 +790,7 @@
         }
     }
 
-    function mountGlobalSearch(win, config, { crossSport, loadCards, loadSportDetailData, loadPromos, searchLabels, onClear, onOpenDeal }) {
+    function mountGlobalSearch(win, config, { crossSport, loadCards, loadSportDetailData, loadPromos, searchLabels, onClear, onOpenDeal, onStarsChanged }) {
         const doc = win.document;
         const panel = doc.getElementById("globalSearch");
         const title = doc.getElementById("globalSearchTitle");
@@ -878,14 +878,35 @@
                 }
             }
         }
+        function syncStars() {
+            const stars = readStars();
+            for (const btn of doc.querySelectorAll('.gs-star-btn[data-star-url]')) {
+                const starred = stars.has(btn.dataset.starUrl);
+                btn.setAttribute("aria-pressed", String(starred));
+                btn.setAttribute("aria-label", starred ? "Remove from watching" : "Watch this deal");
+                btn.textContent = starred ? "★" : "☆";
+                btn.classList.toggle("is-starred", starred);
+            }
+            if (qvBody) {
+                const qvBtn = qvBody.querySelector('.gs-qv-star-btn[data-star-url]');
+                if (qvBtn) {
+                    const starred = stars.has(qvBtn.dataset.starUrl);
+                    qvBtn.setAttribute("aria-pressed", String(starred));
+                    qvBtn.textContent = starred ? "★ Watching" : "☆ Watch deal";
+                    qvBtn.classList.toggle("is-starred", starred);
+                }
+            }
+        }
         function toggleStarUrl(url) {
             if (!url) return false;
+            const key = splitVariantUrl(url).canonical || url;
             const stars = readStars();
-            const next = !stars.has(url);
-            if (next) stars.add(url);
-            else stars.delete(url);
+            const next = !stars.has(key);
+            if (next) stars.add(key);
+            else stars.delete(key);
             writeStars(stars);
-            syncStarButtons(url, next);
+            syncStarButtons(key, next);
+            if (typeof onStarsChanged === "function") onStarsChanged();
             return next;
         }
 
@@ -1636,14 +1657,15 @@
                 shopLink.href = href;
                 shopLink.target = "_blank";
                 shopLink.rel = "noopener";
-                const starred = readStars().has(href);
+                const { canonical: qvCanonical, vid: qvVid } = splitVariantUrl(href);
+                const qvStarKey = qvCanonical || href;
+                const starred = readStars().has(qvStarKey);
                 const starBtn = el("button", "gs-qv-star-btn" + (starred ? " is-starred" : ""), starred ? "★ Watching" : "☆ Watch deal");
                 starBtn.type = "button";
-                starBtn.dataset.starUrl = href;
+                starBtn.dataset.starUrl = qvStarKey;
                 starBtn.setAttribute("aria-pressed", String(starred));
-                starBtn.addEventListener("click", () => toggleStarUrl(href));
-                const { canonical: qvCanonical, vid: qvVid } = splitVariantUrl(href);
-                const detailHref = dealURL(win.location.href, sport, qvCanonical || href, qvVid);
+                starBtn.addEventListener("click", () => toggleStarUrl(qvStarKey));
+                const detailHref = dealURL(win.location.href, sport, qvStarKey, qvVid);
                 if (detailHref && onOpenDeal) {
                     const detailLink = el("a", "gs-qv-detail-btn", "Full details →");
                     detailLink.href = detailHref;
@@ -1874,13 +1896,14 @@
             shopLink.setAttribute("aria-label", "View " + (row.name || "deal") + (row.store ? " at " + row.store : ""));
             actionGroup.append(qvBtn, shopLink);
 
-            const starred = stars.has(href);
+            const cardStarKey = cleanCardUrl || href;
+            const starred = stars.has(cardStarKey);
             const starBtn = el("button", "gs-star-btn" + (starred ? " is-starred" : ""), starred ? "★" : "☆");
             starBtn.type = "button";
-            starBtn.dataset.starUrl = href;
+            starBtn.dataset.starUrl = cardStarKey;
             starBtn.setAttribute("aria-pressed", String(starred));
             starBtn.setAttribute("aria-label", starred ? "Remove from watching" : "Watch this deal");
-            starBtn.addEventListener("click", () => toggleStarUrl(href));
+            starBtn.addEventListener("click", () => toggleStarUrl(cardStarKey));
 
             actions.append(actionGroup, starBtn);
             card.append(link, actions);
@@ -1906,20 +1929,21 @@
                 const tr = el("tr", "gs-table-row");
                 tr.dataset.sport = sport;
 
+                const { canonical: cleanRowUrl, vid: rowVid } = splitVariantUrl(href);
+                const rowStarKey = cleanRowUrl || href;
                 const starTd = el("td", "gs-table-star-cell");
-                const starred = stars.has(href);
+                const starred = stars.has(rowStarKey);
                 const starBtn = el("button", "gs-star-btn" + (starred ? " is-starred" : ""), starred ? "★" : "☆");
                 starBtn.type = "button";
-                starBtn.dataset.starUrl = href;
+                starBtn.dataset.starUrl = rowStarKey;
                 starBtn.setAttribute("aria-pressed", String(starred));
                 starBtn.setAttribute("aria-label", starred ? "Remove from watching" : "Watch this deal");
-                starBtn.addEventListener("click", () => toggleStarUrl(href));
+                starBtn.addEventListener("click", () => toggleStarUrl(rowStarKey));
                 starTd.append(starBtn);
 
                 const prodTd = el("td", "gs-table-prod-cell");
                 const prodLink = el("a", "gs-table-link", row.name || "");
-                const { canonical: cleanRowUrl, vid: rowVid } = splitVariantUrl(href);
-                const detailHref = dealURL(win.location.href, sport, cleanRowUrl || href, rowVid);
+                const detailHref = dealURL(win.location.href, sport, rowStarKey, rowVid);
                 if (detailHref && onOpenDeal) {
                     prodLink.href = detailHref;
                     prodLink.addEventListener("click", event => {
@@ -2194,10 +2218,10 @@
                 setDrawer(false);
             }
         });
-        return { setActive, show };
+        return { setActive, show, syncStars };
     }
 
-    function mountProductDetail(win, config, { loadSportDetailData, loadPromos, searchLabels, onBack, onOpenDeal, onBrowseSport, onSearchSimilar }) {
+    function mountProductDetail(win, config, { loadSportDetailData, loadPromos, searchLabels, onBack, onOpenDeal, onBrowseSport, onSearchSimilar, onStarsChanged }) {
         const doc = win.document;
         const panel = doc.getElementById("productDetail");
         const backBtn = doc.getElementById("productDetailBack");
@@ -2270,6 +2294,7 @@
                 btn.textContent = next ? "★ Watching" : "☆ Watch deal";
                 btn.classList.toggle("is-starred", next);
             }
+            if (typeof onStarsChanged === "function") onStarsChanged();
         }
         function buildInteractiveChart(dailyPoints, currency, firstSeen) {
             const pts = (Array.isArray(dailyPoints) ? dailyPoints : [])
@@ -3207,6 +3232,17 @@
             if (typeof win.scrollTo === "function") win.scrollTo(0, 0);
         }
         function onProductDetail() { return state(win.location.href, config).productDetail; }
+        let globalSearchView = null;
+        function syncAllStars() {
+            if (globalSearchView && typeof globalSearchView.syncStars === "function") {
+                globalSearchView.syncStars();
+            }
+            if (frame && frame.contentWindow) {
+                try {
+                    frame.contentWindow.postMessage({ type: "shreddeals:sync-stars" }, win.location.origin);
+                } catch (_) { /* ignore cross-origin or detached iframe */ }
+            }
+        }
         const productDetailView = mountProductDetail(win, config, {
             loadSportDetailData,
             loadPromos,
@@ -3221,8 +3257,9 @@
             onOpenDeal: (sportId, productUrl, vid) => openDeal(sportId, productUrl, vid),
             onBrowseSport: sportId => choose(sportId || config.defaultSport, "sport"),
             onSearchSimilar: query => submitGlobalSearch(query),
+            onStarsChanged: syncAllStars,
         });
-        const globalSearchView = mountGlobalSearch(win, config, {
+        globalSearchView = mountGlobalSearch(win, config, {
             crossSport,
             loadCards,
             loadSportDetailData,
@@ -3230,6 +3267,7 @@
             searchLabels,
             onClear: () => clearGlobalSearch({ push: true }),
             onOpenDeal: (sportId, productUrl, vid) => openDeal(sportId, productUrl, vid),
+            onStarsChanged: syncAllStars,
         });
         function submitGlobalSearch(rawQuery) {
             win.clearTimeout(globalSearchTimer);

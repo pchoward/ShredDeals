@@ -765,9 +765,19 @@ async function checkProductDetailFlow(browser, base) {
                 await page.locator('#productDetail').waitFor({ state: 'visible' });
                 await page.locator('#productDetailBody .pd-hero').waitFor();
                 assert.equal(unexpectedPopup, false, 'Clicking card surface opens first-party detail without spawning external popup');
+                // Toggle Watch on Product Detail -> returning to already-mounted Skate iframe reflects starred state immediately without reload.
+                const pdWatchBtn = page.locator('#productDetailBody .pd-star-btn');
+                const wasStarred = (await pdWatchBtn.getAttribute('aria-pressed')) === 'true';
+                await pdWatchBtn.click();
+                assert.equal(await pdWatchBtn.getAttribute('aria-pressed'), String(!wasStarred), 'Watch toggles on Product Detail');
                 await page.goBack();
                 await page.locator('#productDetail').waitFor({ state: 'hidden' });
                 assert(await page.locator('#skateFrame').isVisible(), 'Browser Back from card-opened detail restores Skate iframe');
+                assert.equal(await firstCard.locator('.star').getAttribute('aria-pressed'), String(!wasStarred),
+                    'Mounted Skate iframe star button syncs immediately after toggling Watch on Product Detail');
+                // Restore original star state cleanly
+                await firstCard.hover();
+                await firstCard.locator('.star').click();
             } finally {
                 page.off('popup', onPopup);
             }
