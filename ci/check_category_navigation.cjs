@@ -325,9 +325,11 @@ async function main(){
    await page.locator('#shellSearch').fill('');await child.waitForFunction(()=>document.querySelectorAll('.deal-row:not(.filtered-out)').length>0);await counts();
    await child.evaluate(()=>clearFilters());await counts();
    if(sport==='skate'){
-    await child.locator('#storeFilters .quick-chip[data-store="Tactics"]').click();
+    // A store that has wheels today (the sample row above is a Wheels row);
+    // a fixed store's chip is hidden on days it has none (Tactics, 12-17).
+    await child.locator(`#storeFilters .quick-chip[data-store="${sample.store}"]`).click();
     await child.evaluate(()=>filterByPart('Wheels'));await counts();
-    assert.equal(await child.locator('#storeSelect').inputValue(),'Tactics','sidebar category facet still preserves retailer');
+    assert.equal(await child.locator('#storeSelect').inputValue(),sample.store,'sidebar category facet still preserves retailer');
     await select('Wheels');
     assert.equal(await child.locator('#storeSelect').inputValue(),'all','top category choice clears retailer selection');
     await child.evaluate(()=>clearFilters());await counts();
