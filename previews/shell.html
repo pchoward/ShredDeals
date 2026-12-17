@@ -89,6 +89,11 @@ __TAGLINE__
 <div id="globalSearchSports" class="top-deal-pills global-search-sports" role="group" aria-label="Filter results by sport"></div>
 <div class="global-search-controls">
 <button id="globalSearchFilterToggle" type="button" class="global-search-filter-btn" aria-expanded="false" aria-controls="globalSearchSidebar">Filters<span id="globalSearchFilterBadge" class="global-search-badge" hidden>0</span></button>
+<button id="globalSearchGroup" type="button" class="global-search-toggle-btn" aria-pressed="false" title="Group matching deals across stores">Group stores</button>
+<div class="global-search-view-toggle" role="group" aria-label="Results layout">
+<button id="globalSearchViewCards" type="button" aria-pressed="true">Cards</button>
+<button id="globalSearchViewTable" type="button" aria-pressed="false">Table</button>
+</div>
 <label class="global-search-sort-wrap"><span class="sr-only">Sort results</span><select id="globalSearchSort" aria-label="Sort results">
 <option value="relevance">Sort: Relevance</option>
 <option value="discount">Biggest % off</option>
@@ -113,10 +118,22 @@ __TAGLINE__
 </aside>
 <div class="global-search-results">
 <div id="globalSearchGrid"></div>
+<div id="globalSearchTableWrap" class="global-search-table-wrap" hidden></div>
 <div id="globalSearchMoreWrap" class="global-search-more-wrap" hidden>
 <button id="globalSearchMore" type="button" class="top-deal-reset global-search-more">Show more results</button>
 </div>
 </div>
+</div>
+<div id="globalSearchQVBackdrop" class="gs-qv-backdrop" hidden></div>
+<div id="globalSearchQuickView" class="gs-qv-modal" role="dialog" aria-modal="true" aria-labelledby="gsQvTitle" hidden>
+<div class="gs-qv-head">
+<div class="gs-qv-head-meta">
+<span id="gsQvTag" class="top-deal-tag"></span>
+<h2 id="gsQvTitle">Deal details</h2>
+</div>
+<button id="gsQvClose" type="button" class="gs-qv-close" aria-label="Close quick view">×</button>
+</div>
+<div id="gsQvBody" class="gs-qv-body"></div>
 </div>
 </section>
 <p id="catalogUnavailable" role="status" hidden></p>

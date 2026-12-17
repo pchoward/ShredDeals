@@ -238,9 +238,9 @@ console.log(JSON.stringify(["bluebird", "blubird", "odyssey chain", "tires", "go
         self.assertIn("duro=99a", rows["2"]["sv"])
         facets = {f["param"]: f for f in search_index.catalog_facets_of(self.page)}
         self.assertEqual([v["value"] for v in facets["shoesize"]["values"]], ["8.5", "9", "10.5"])
-        self.assertEqual(facets["shoesize"]["categories"], ["Sneakers"])
+        self.assertEqual(facets["shoesize"]["categories"], ["Sneakers", "Shoes"])
         self.assertEqual([v["value"] for v in facets["diameter"]["values"]], ["53.5mm", "54mm"])
-        # When technical.json already defines prot_size, catalog protsize is omitted to avoid duplicate Size facets.
+        # When technical.json already defines prot_size / shoe_size, catalog protsize / shoesize are omitted to avoid duplicates.
         catalog["order"].append("3")
         catalog["items"]["3"] = {"name": "MTB Helmet", "url": "https://shop.example/h", "part": "Helmets", "protsize": "m,l"}
         Path(self.folder, "catalog.json").write_text(json.dumps(catalog), encoding="utf-8")
@@ -248,6 +248,12 @@ console.log(JSON.stringify(["bluebird", "blubird", "odyssey chain", "tires", "go
         facets_with_tech = {f["param"]: f for f in search_index.catalog_facets_of(self.page)}
         self.assertNotIn("protsize", facets_with_tech)
         self.assertIn("shoesize", facets_with_tech)
+        Path(self.folder, "technical.json").write_text(
+            json.dumps({"fields": [{"key": "prot_size", "param": "bmx_psize"}, {"key": "shoe_size", "param": "bmx_shoesize"}], "items": {}}),
+            encoding="utf-8",
+        )
+        facets_with_footwear_tech = {f["param"]: f for f in search_index.catalog_facets_of(self.page)}
+        self.assertNotIn("shoesize", facets_with_footwear_tech)
 
 
 if __name__ == "__main__":

@@ -482,16 +482,20 @@ async function checkContextualGlobalSearch(browser, base) {
             assert.equal(await page.locator('#globalSearchGrid .global-search-card').count(), vansCountBeforeReload, 'Reload restores Vans filtered count');
             assert.equal(await page.locator('#globalSearchSort').inputValue(), 'discount', 'Reload restores sort');
 
-            // 2. Half Cab -> distinct Skate · Shoes & BMX · Shoes -> BMX shoe size appears.
+            // 2. Half Cab -> distinct Skate · Shoes & BMX · Shoes (never merged across sports).
             await page.goto(base + '/?sport=skate&view=search&q=Half+Cab');
             await page.locator('#globalSearchGrid .global-search-card').first().waitFor();
             await openDrawer();
             assert.equal(await page.locator('#globalSearchFacets button[data-gs-cat="skate:Sneakers"]').count(), 1, 'Half Cab shows Skate · Shoes');
-            if (await page.locator('#globalSearchFacets button[data-gs-cat="bmx:Sneakers"]').count() === 1) {
-                await page.locator('#globalSearchFacets button[data-gs-cat="bmx:Sneakers"]').click();
-                await page.locator('#globalSearchFacets button[data-gs-spec-param="shoesize"]').first().waitFor();
+            const bmxShoeBtn = page.locator('#globalSearchFacets button[data-gs-cat="bmx:Shoes"], #globalSearchFacets button[data-gs-cat="bmx:Sneakers"]').first();
+            if (await bmxShoeBtn.count() === 1) {
+                await bmxShoeBtn.click();
+                await closeDrawer();
+                const bmxSports = await page.locator('#globalSearchGrid .global-search-card').evaluateAll(els => [...new Set(els.map(e => e.dataset.sport))]);
+                assert.deepEqual(bmxSports, ['bmx'], 'Selecting BMX · Shoes returns only BMX editions');
+            } else {
+                await closeDrawer();
             }
-            await closeDrawer();
 
             // 3. Spitfire -> Skate Wheels -> Diameter & Durometer appear cleanly (no .0mm).
             await page.goto(base + '/?sport=skate&view=search&q=Spitfire');
@@ -522,7 +526,74 @@ async function checkContextualGlobalSearch(browser, base) {
             assert(await page.locator('#globalSearchFacets button[data-gs-spec-param="mtb_psize"]').count() > 0, 'Canonical mtb_psize present on MTB Helmets');
             await closeDrawer();
 
-            // 6. Empty query -> clean empty state without errors.
+            // 6. Skateboard -> narrowing to Skate Decks excludes unrelated bicycle components.
+            await page.goto(base + '/?sport=skate&view=search&q=Skateboard');
+            await page.locator('#globalSearchGrid .global-search-card').first().waitFor();
+            await openDrawer();
+            const deckBtn = page.locator('#globalSearchFacets button[data-gs-cat="skate:Decks"]');
+            if (await deckBtn.count() === 1) {
+                await deckBtn.click();
+                await closeDrawer();
+                const deckSports = await page.locator('#globalSearchGrid .global-search-card').evaluateAll(els => [...new Set(els.map(e => e.dataset.sport))]);
+                assert.deepEqual(deckSports, ['skate'], 'Skate Decks filtering never leaks bicycle sports');
+            } else {
+                await closeDrawer();
+            }
+
+            // 7. Views (Cards <-> Table on-demand), Group stores (gs_group=1), Favorites (salesscraper2.stars), and Lazy Quick View.
+            const lazyFetches = [];
+            const onReq = req => {
+                const p = new URL(req.url()).pathname;
+                if (/\/(catalog|history|technical)\.json$/.test(p)) lazyFetches.push(p);
+            };
+            page.on('request', onReq);
+            try {
+                await page.goto(base + '/?sport=skate&view=search&q=Vans&gs_cat=skate%3ASneakers');
+                await page.locator('#globalSearchGrid .global-search-card').first().waitFor();
+                // Zero upfront sport catalog/history/technical fetches during search.
+                assert.equal(lazyFetches.length, 0, `No eager catalog/history fetches before Quick View: ${lazyFetches.join(', ')}`);
+                // Table DOM is empty while in Cards view.
+                assert.equal(await page.locator('#globalSearchTableWrap table').count(), 0, 'Table DOM absent in Cards mode');
+
+                // Star first item -> persists in salesscraper2.stars localStorage.
+                const firstStar = page.locator('#globalSearchGrid .global-search-card .gs-star-btn').first();
+                const starUrl = await firstStar.getAttribute('data-star-url');
+                await firstStar.click();
+                assert.equal(await firstStar.getAttribute('aria-pressed'), 'true', 'Star toggles pressed state');
+                const storedStars = await page.evaluate(() => JSON.parse(localStorage.getItem('salesscraper2.stars') || '[]'));
+                assert(storedStars.includes(starUrl), 'Starred URL persisted in salesscraper2.stars');
+
+                // Group stores toggle persists gs_group=1 in URL.
+                await page.locator('#globalSearchGroup').click();
+                await page.waitForURL(u => u.searchParams.get('gs_group') === '1');
+                assert.equal(await page.locator('#globalSearchGroup').getAttribute('aria-pressed'), 'true');
+
+                // Switch to Table view -> on-demand table renders & layout saved; switch back clears table DOM.
+                await page.locator('#globalSearchViewTable').click();
+                await page.locator('#globalSearchTableWrap table.gs-table tbody tr').first().waitFor();
+                assert.equal(await page.evaluate(() => localStorage.getItem('salesscraper2.layout')), 'table');
+                assert(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), `Zero overflow in Table mode at ${width}px`);
+
+                // Open Quick View from Table -> lazily fetches Skate catalog/history and shows details, Escape closes.
+                await page.locator('#globalSearchTableWrap .gs-card-qv-btn').first().click();
+                await page.locator('#globalSearchQuickView').waitFor({ state: 'visible' });
+                await page.waitForFunction(() => !document.querySelector('#gsQvBody .gs-qv-loading'));
+                assert(lazyFetches.some(p => p.endsWith('/catalog.json')), 'Quick View lazily loaded catalog.json');
+                assert(lazyFetches.some(p => p.endsWith('/history.json')), 'Quick View lazily loaded history.json');
+                assert.equal(await page.locator('#gsQvBody .gs-qv-shop-btn').count(), 1, 'Quick View renders primary Shop CTA');
+                assert(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), `Zero overflow with Quick View open at ${width}px`);
+                await page.keyboard.press('Escape');
+                await page.locator('#globalSearchQuickView').waitFor({ state: 'hidden' });
+
+                // Switch back to Cards -> table DOM removed cleanly.
+                await page.locator('#globalSearchViewCards').click();
+                await page.locator('#globalSearchGrid .global-search-card').first().waitFor();
+                assert.equal(await page.locator('#globalSearchTableWrap table').count(), 0, 'Table DOM cleared when returning to Cards');
+            } finally {
+                page.off('request', onReq);
+            }
+
+            // 8. Empty query -> clean empty state without errors.
             await page.goto(base + '/?sport=skate&view=search&q=zzz-no-such-shred-item-999');
             await page.locator('#globalSearchGrid .global-search-empty').waitFor();
 
@@ -533,7 +604,7 @@ async function checkContextualGlobalSearch(browser, base) {
         }
     }
 
-    // 7. Failed sport index shows incomplete banner and Retry recovers cleanly; zero overflow across 320..1280px.
+    // 9. Failed sport index shows incomplete banner and Retry recovers cleanly; zero overflow across 320..1280px.
     const ctx = await browser.newContext({ viewport: { width: 320, height: 844 }, isMobile: true, hasTouch: true });
     const page = await ctx.newPage();
     let failBmx = true;

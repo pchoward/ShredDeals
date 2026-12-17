@@ -297,9 +297,6 @@ def _catalog_facet_defs_and_rows(catalog, tech_keys=None):
         return str(v).replace("-", " ").title() if str(v).islower() else str(v)
 
     specs = [
-        ("shoesize", "shoesize", "Size", ("Sneakers",),
-         lambda it: _split_csv(it.get("shoesize")), lambda v: v,
-         lambda vals: sorted(vals, key=lambda s: (0, float(s)) if re.fullmatch(r"\d+(?:\.\d+)?", s) else (1, _natural_key(s)))),
         ("width", "width", "Deck width", ("Decks",),
          lambda it: [fmt_width(v) for v in _split_csv(it.get("widths"))], lambda v: v,
          lambda vals: sorted(vals, key=_natural_key)),
@@ -334,7 +331,13 @@ def _catalog_facet_defs_and_rows(catalog, tech_keys=None):
          lambda it: [bearing_labels.get(v, fmt_title(v)) for v in _split_csv(it.get("bearingtype"))], lambda v: v,
          lambda vals: sorted(vals, key=_natural_key)),
     ]
-    # Sports with technical.json protection/helmet/pack specs already expose canonical facets in `fields`.
+    # Sports with technical.json footwear/protection/helmet/pack specs already expose canonical facets in `fields`.
+    if "shoe_size" not in tech_keys:
+        specs.insert(0, (
+            "shoesize", "shoesize", "Size", ("Sneakers", "Shoes"),
+            lambda it: _split_csv(it.get("shoesize")), lambda v: v,
+            lambda vals: sorted(vals, key=lambda s: (0, float(s)) if re.fullmatch(r"\d+(?:\.\d+)?", s) else (1, _natural_key(s))),
+        ))
     if "prot_size" not in tech_keys:
         specs.extend([
             ("prottype", "prottype", "Protection type", ("Protection",),
