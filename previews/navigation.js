@@ -770,6 +770,26 @@
         return { canonical: clean, vid: "" };
     }
 
+    function trapTabKey(container, event, doc) {
+        if (!container || event.key !== "Tab") return;
+        const focusable = Array.from(container.querySelectorAll(
+            'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        )).filter(node => !node.hidden && node.getClientRects().length > 0);
+        if (!focusable.length) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        const activeEl = doc.activeElement;
+        if (event.shiftKey) {
+            if (activeEl === first || !container.contains(activeEl)) {
+                event.preventDefault();
+                last.focus();
+            }
+        } else if (activeEl === last || !container.contains(activeEl)) {
+            event.preventDefault();
+            first.focus();
+        }
+    }
+
     function mountGlobalSearch(win, config, { crossSport, loadCards, loadSportDetailData, loadPromos, searchLabels, onClear, onOpenDeal }) {
         const doc = win.document;
         const panel = doc.getElementById("globalSearch");
@@ -900,10 +920,23 @@
         }
         function setDrawer(open) {
             drawerOpen = Boolean(open);
-            if (sidebar) sidebar.classList.toggle("is-open", drawerOpen);
+            if (sidebar) {
+                sidebar.classList.toggle("is-open", drawerOpen);
+                if (drawerOpen) {
+                    sidebar.setAttribute("role", "dialog");
+                    sidebar.setAttribute("aria-modal", "true");
+                    sidebar.setAttribute("aria-labelledby", "globalSearchDrawerTitle");
+                } else {
+                    sidebar.removeAttribute("role");
+                    sidebar.removeAttribute("aria-modal");
+                    sidebar.removeAttribute("aria-labelledby");
+                }
+            }
             if (backdrop) backdrop.hidden = !drawerOpen;
             if (filterToggle) filterToggle.setAttribute("aria-expanded", String(drawerOpen));
-            if (!drawerOpen && filterToggle && doc.activeElement && sidebar && sidebar.contains(doc.activeElement)) {
+            if (drawerOpen && drawerDone && typeof drawerDone.focus === "function") {
+                drawerDone.focus({ preventScroll: true });
+            } else if (!drawerOpen && filterToggle && doc.activeElement && sidebar && sidebar.contains(doc.activeElement)) {
                 filterToggle.focus({ preventScroll: true });
             }
         }
@@ -2149,6 +2182,11 @@
         if (qvClose) qvClose.addEventListener("click", closeQuickView);
         if (qvBackdrop) qvBackdrop.addEventListener("click", closeQuickView);
         win.addEventListener("keydown", event => {
+            if (event.key === "Tab") {
+                if (qvOpen && qvModal) trapTabKey(qvModal, event, doc);
+                else if (drawerOpen && sidebar) trapTabKey(sidebar, event, doc);
+                return;
+            }
             if (event.key !== "Escape") return;
             if (qvOpen) {
                 closeQuickView();
@@ -2317,21 +2355,38 @@
                 svg.append(axisStart, axisEnd);
 
                 const readout = el("p", "pd-chart-readout", "Latest (" + lastDate + "): " + fmtMoney(pts[pts.length - 1][1], currency));
+                readout.setAttribute("aria-live", "polite");
+                let activeIdx = coords.length - 1;
+                const pickIdx = idx => {
+                    const clamped = Math.max(0, Math.min(coords.length - 1, idx));
+                    activeIdx = clamped;
+                    const c = coords[clamped];
+                    focusDot.setAttribute("cx", c[0].toFixed(1));
+                    focusDot.setAttribute("cy", c[1].toFixed(1));
+                    readout.textContent = c[2] + ": " + fmtMoney(c[3], currency);
+                };
                 const pickAt = clientX => {
                     const rect = svg.getBoundingClientRect();
                     if (!rect.width) return;
                     const relX = ((clientX - rect.left) / rect.width) * W;
-                    let best = coords[0], bestDist = Infinity;
-                    for (const c of coords) {
-                        const d = Math.abs(c[0] - relX);
-                        if (d < bestDist) { bestDist = d; best = c; }
+                    let bestIdx = 0, bestDist = Infinity;
+                    for (let i = 0; i < coords.length; i++) {
+                        const d = Math.abs(coords[i][0] - relX);
+                        if (d < bestDist) { bestDist = d; bestIdx = i; }
                     }
-                    focusDot.setAttribute("cx", best[0].toFixed(1));
-                    focusDot.setAttribute("cy", best[1].toFixed(1));
-                    readout.textContent = best[2] + ": " + fmtMoney(best[3], currency);
+                    pickIdx(bestIdx);
                 };
+                svg.setAttribute("tabindex", "0");
+                svg.setAttribute("role", "img");
+                svg.setAttribute("aria-label", "Price history chart from " + firstDate + " to " + lastDate + ". Use Left and Right arrow keys to inspect tracked prices.");
                 svg.addEventListener("pointermove", e => pickAt(e.clientX));
                 svg.addEventListener("click", e => pickAt(e.clientX));
+                svg.addEventListener("keydown", e => {
+                    if (e.key === "ArrowLeft") { e.preventDefault(); pickIdx(activeIdx - 1); }
+                    else if (e.key === "ArrowRight") { e.preventDefault(); pickIdx(activeIdx + 1); }
+                    else if (e.key === "Home") { e.preventDefault(); pickIdx(0); }
+                    else if (e.key === "End") { e.preventDefault(); pickIdx(coords.length - 1); }
+                });
                 card.append(svg, readout);
             } else {
                 card.append(el("p", "pd-muted", "Only one tracked price (" + fmtMoney(pts[0][1], currency) + " on " + firstDate + "). Not enough history to chart yet."));
@@ -2632,11 +2687,29 @@
                     btn.setAttribute("aria-pressed", String(idx === 0));
                     btn.setAttribute("aria-label", cName + ", " + fmtMoney(cPrice, currency));
                     btn.title = String(cName || "");
-                    const img = doc.createElement("img");
-                    img.src = safeWebURL(cImg);
-                    img.alt = "";
-                    img.loading = "lazy";
-                    btn.append(img);
+                    const swatchAbbr = String(cName || "")
+                        .split(/[\s/\-_]+/)
+                        .filter(Boolean)
+                        .slice(0, 2)
+                        .map(w => w[0])
+                        .join("")
+                        .toUpperCase() || String(idx + 1);
+                    const imgSrc = safeWebURL(cImg);
+                    if (imgSrc) {
+                        const img = doc.createElement("img");
+                        img.src = imgSrc;
+                        img.alt = "";
+                        img.loading = "lazy";
+                        img.addEventListener("error", () => {
+                            img.remove();
+                            if (!btn.querySelector(".pd-swatch-abbr")) {
+                                btn.append(el("span", "pd-swatch-abbr", swatchAbbr));
+                            }
+                        }, { once: true });
+                        btn.append(img);
+                    } else {
+                        btn.append(el("span", "pd-swatch-abbr", swatchAbbr));
+                    }
                     btn.addEventListener("click", () => {
                         swName.textContent = String(cName || "");
                         if (safeWebURL(cImg)) { mainImg.hidden = false; mainImg.src = safeWebURL(cImg); }
