@@ -81,10 +81,42 @@ __TAGLINE__
 <button id="globalSearchClear" type="button" class="top-deal-reset">Clear search</button>
 </div>
 </div>
+<div id="globalSearchWarning" class="global-search-warning" role="alert" hidden>
+<span id="globalSearchWarningText"></span>
+<button id="globalSearchRetry" type="button" class="top-deal-reset">Retry</button>
+</div>
+<div class="global-search-bar">
 <div id="globalSearchSports" class="top-deal-pills global-search-sports" role="group" aria-label="Filter results by sport"></div>
+<div class="global-search-controls">
+<button id="globalSearchFilterToggle" type="button" class="global-search-filter-btn" aria-expanded="false" aria-controls="globalSearchSidebar">Filters<span id="globalSearchFilterBadge" class="global-search-badge" hidden>0</span></button>
+<label class="global-search-sort-wrap"><span class="sr-only">Sort results</span><select id="globalSearchSort" aria-label="Sort results">
+<option value="relevance">Sort: Relevance</option>
+<option value="discount">Biggest % off</option>
+<option value="price-asc">Price: low to high</option>
+<option value="price-desc">Price: high to low</option>
+<option value="newest">Newest deals</option>
+</select></label>
+</div>
+</div>
+<div id="globalSearchChips" class="global-search-chips" aria-label="Active filters" hidden></div>
+<div id="globalSearchBackdrop" class="global-search-backdrop" hidden></div>
+<div class="global-search-layout">
+<aside id="globalSearchSidebar" class="global-search-sidebar" aria-label="Filter search results">
+<div class="global-search-drawer-head">
+<h3 id="globalSearchDrawerTitle">Filters</h3>
+<div class="global-search-drawer-actions">
+<button id="globalSearchResetDrawer" type="button" class="global-search-link-btn" hidden>Clear all</button>
+<button id="globalSearchDrawerDone" type="button" class="global-search-done-btn">Done</button>
+</div>
+</div>
+<div id="globalSearchFacets" class="global-search-facets"></div>
+</aside>
+<div class="global-search-results">
 <div id="globalSearchGrid"></div>
 <div id="globalSearchMoreWrap" class="global-search-more-wrap" hidden>
 <button id="globalSearchMore" type="button" class="top-deal-reset global-search-more">Show more results</button>
+</div>
+</div>
 </div>
 </section>
 <p id="catalogUnavailable" role="status" hidden></p>

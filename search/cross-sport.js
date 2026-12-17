@@ -12,7 +12,13 @@
                 }).then(data => {
                     const search = engine.createEngine();
                     search.configure(data.aliases, data.fields || []);
-                    return { search, rows: data.rows, index: search.createIndex(data.rows.map(search.docFromRow)) };
+                    return {
+                        search,
+                        rows: data.rows,
+                        fields: data.fields || [],
+                        facets: data.facets || [],
+                        index: search.createIndex(data.rows.map(search.docFromRow)),
+                    };
                 }).catch(() => {
                     catalogs.delete(sport);
                     return null;
@@ -26,7 +32,7 @@
             const sports = Object.keys(urls).filter(sport => sport !== exclude);
             return Promise.all(sports.map(async sport => {
                 const catalog = await load(sport);
-                if (!catalog) return { sport, matches: [], available: false };
+                if (!catalog) return { sport, matches: [], fields: [], facets: [], available: false };
                 if (catalog.query === query) return catalog.result;
                 const { search, rows, index } = catalog;
                 const { filters, remainingText, preferText } = search.parseQuery(query);
@@ -51,7 +57,13 @@
                 });
                 const narrow = found.filter(item => item.preferred);
                 catalog.query = query;
-                catalog.result = { sport, matches: narrow.length ? narrow : found, available: true };
+                catalog.result = {
+                    sport,
+                    matches: narrow.length ? narrow : found,
+                    fields: catalog.fields,
+                    facets: catalog.facets,
+                    available: true,
+                };
                 return catalog.result;
             }));
         }

@@ -3963,6 +3963,7 @@ SHARED_SEARCH_JS_FILES = (
     "search/vendor/minisearch.js",
     "search/search.js",
     "search/cross-sport.js",
+    "search/global-filters.js",
     "search/search-miss.js",
     "search/instant-preview.js",
 )

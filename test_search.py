@@ -401,6 +401,92 @@ const cs = CrossSport.create(async url => ({ ok: true, json: async () => fixture
 """)
         self.assertEqual(code, 0, out)
 
+    def test_global_search_filters_module(self):
+        code, out = run("""
+const GF = require("./search/global-filters.js");
+
+const items = [
+    { sport: "skate", row: { id: "1", name: "Vans Skate Half Cab", brand: "Vans", part: "Sneakers", store: "Tactics", price: "54", original: "85", discount: "36.5", score: "82", first: "2026-12-16", added: "1", lowest: "1", group: "vans-half-cab", sv: "shoesize=9|shoesize=10" } },
+    { sport: "skate", row: { id: "2", name: "Vans Skate Half Cab", brand: "Vans", part: "Sneakers", store: "CCS", price: "59", original: "85", discount: "30.6", score: "78", first: "2026-12-10", group: "vans-half-cab", sv: "shoesize=10|shoesize=11" } },
+    { sport: "bmx",   row: { id: "3", name: "Vans BMX Half Cab", brand: "Vans", part: "Sneakers", store: "Source BMX US", price: "49", original: "89", discount: "44.9", score: "88", first: "2026-12-15", drop: "1", sv: "shoesize=10" } },
+    { sport: "skate", row: { id: "4", name: "Spitfire F4 54mm 99a", brand: "Spitfire", part: "Wheels", store: "Tactics", price: "36", original: "48", discount: "25.0", score: "70", first: "2026-12-12", sv: "diameter=54mm|duro=99a" } },
+    { sport: "bmx",   row: { id: "5", name: "Odyssey Hazard Lite Wheel", brand: "Odyssey", part: "Wheels", store: "Albe's BMX", price: "180", original: "240", discount: "25.0", score: "72", first: "2026-12-14" } },
+];
+const meta = {
+    skate: {
+        fields: [],
+        facets: [
+            { key: "shoesize", param: "shoesize", label: "Size", categories: ["Sneakers"], values: [{ value: "9" }, { value: "10" }, { value: "11" }] },
+            { key: "diameter", param: "diameter", label: "Diameter", categories: ["Wheels"], values: [{ value: "54mm" }] },
+            { key: "duro", param: "duro", label: "Durometer", categories: ["Wheels"], values: [{ value: "99a" }] },
+        ],
+    },
+    bmx: {
+        fields: [],
+        facets: [
+            { key: "shoesize", param: "shoesize", label: "Size", categories: ["Sneakers"], values: [{ value: "10" }] },
+        ],
+    },
+};
+const labels = { skate: "Skate", bmx: "BMX" };
+
+// 1. Sport-disambiguated categories when multiple sports have Wheels / Shoes.
+const s0 = GF.emptyState();
+const f0 = GF.computeFacets(items, s0, meta, labels);
+const catByKey = Object.fromEntries(f0.categories.map(c => [c.key, c]));
+assert.equal(catByKey["skate:Wheels"].label, "Skate · Wheels");
+assert.equal(catByKey["bmx:Wheels"].label, "BMX · Wheels");
+assert.equal(catByKey["skate:Sneakers"].label, "Skate · Shoes");
+assert.equal(catByKey["bmx:Sneakers"].label, "BMX · Shoes");
+assert.equal(f0.technical.length, 0, "Contextual specs stay hidden across unrelated sports/categories");
+
+// 2. Selecting Skate · Shoes reveals contextual Size facet and preserves BMX Shoes count disjunctively.
+const s1 = GF.cloneState(s0);
+s1.categories = ["skate:Sneakers"];
+const f1 = GF.computeFacets(items, s1, meta, labels);
+assert.equal(f1.categories.find(c => c.key === "bmx:Sneakers").count, 1, "Disjunctive category count preserved");
+assert.equal(f1.technical.length, 1);
+assert.equal(f1.technical[0].param, "shoesize");
+assert.deepEqual(f1.technical[0].values, [{ value: "9", count: 1 }, { value: "10", count: 2 }, { value: "11", count: 1 }]);
+
+// 3. Narrowing to size 9 filters to Tactics only; disjunctive Size still shows 10 (2) and 11 (1).
+s1.specs = { shoesize: ["9"] };
+const res1 = GF.filterItems(items, s1);
+assert.equal(res1.length, 1);
+assert.equal(res1[0].row.id, "1");
+const f2 = GF.computeFacets(items, s1, meta, labels);
+assert.deepEqual(f2.technical[0].values, [{ value: "9", count: 1 }, { value: "10", count: 2 }, { value: "11", count: 1 }]);
+
+// 4. Sorting preserves Relevance, Biggest % off, Price asc/desc, and Newest.
+assert.deepEqual(GF.sortItems(items, "relevance").map(i => i.row.id), ["1", "2", "3", "4", "5"]);
+assert.deepEqual(GF.sortItems(items, "discount").map(i => i.row.id), ["3", "1", "2", "5", "4"]);
+assert.deepEqual(GF.sortItems(items, "price-asc").map(i => i.row.id), ["4", "3", "1", "2", "5"]);
+assert.deepEqual(GF.sortItems(items, "price-desc").map(i => i.row.id), ["5", "2", "1", "3", "4"]);
+assert.deepEqual(GF.sortItems(items, "newest").map(i => i.row.id)[0], "1");
+
+// 5. Grouping collapses same-sport group keys cleanly without merging BMX and Skate.
+const grouped = GF.groupItems(items, "price-asc");
+assert.equal(grouped.length, 4);
+const hc = grouped.find(g => g.row.id === "1");
+assert.equal(hc.groupOffers.length, 2);
+
+// 6. URL encode/decode round-trip preserves all filters, specs, sort, and group.
+const params = new URLSearchParams("sport=skate&view=search&q=Vans");
+s1.brands = ["Vans"];
+s1.stores = ["Tactics", "CCS"];
+s1.priceMin = 40;
+s1.priceMax = 80;
+s1.discountMin = 30;
+s1.signals = ["lowest"];
+s1.sort = "discount";
+s1.group = true;
+GF.encodeURL(params, s1);
+assert.equal(params.get("q"), "Vans");
+const decoded = GF.decodeURL(params);
+assert.deepEqual(decoded, s1);
+""")
+        self.assertEqual(code, 0, out)
+
 
 if __name__ == "__main__":
     unittest.main()
