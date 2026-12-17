@@ -65,3 +65,6 @@ On Mondays `search-misses.yml` commits `docs/search-misses.md`: queries at least
 - **"Found now" says it's there:** nothing to do; mention it only if it keeps coming back.
 Skip queries that look personal; the report shouldn't hold any, but if one slips through, say so on the issue rather than quoting it.
 
+## Coverage discovery (weekly, 1.1, 2026-12-17)
+The same Monday run commits `docs/coverage-discovery.md` (`coverage_discovery.py`): marked-down products in feeds we already read that aren't listed, from the saved feed summaries (no store requests). Observation only. On the first run after it changes, list under "Needs you" any **high**-confidence row that is new since last week: store, type, count, one example. Never change a rule or map a type from this report alone; a rule change goes through a PR with examples checked on the store's page.
+
