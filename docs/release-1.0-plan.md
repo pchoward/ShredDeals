@@ -2,6 +2,16 @@
 
 **Approved: December 14, 2026**
 
+## Final owner decision
+
+**The 1.0 milestone is closed.** The owner approved technical acceptance and authorized [ShredDeals v1.0.0](https://github.com/pchoward/ShredDeals/releases/tag/v1.0.0). These decisions supersede earlier pending items in the verification record.
+
+- **ShredDeals Operations** will investigate why Cloudflare Web Analytics still reports zero visits after the configuration correction. This does not block release.
+- **Public alerts** remain in staging with the allowlist enabled. Production activation is deferred to 1.1.
+- **ShredDeals Growth** will revisit AvantLink in several months. AvantLink declined the application because of limited traffic and website maturity. The owner accepted the Google Search Console configuration. Indexing continues under Growth.
+
+Development moves to 1.1 alongside ShredDeals Operations, ShredDeals Growth, and AI Engineering Orchestration.
+
 ## Objective
 
 After several months of development, ShredDeals is transitioning from continuous feature expansion toward its first formal commercial release.
@@ -97,8 +107,8 @@ Updated 2026-12-16 (Claude, Codex, Grok, Antigravity), through #559.
 - **§1 Wave C:** Complete. C-A1 to C-A8, C-C1 to C-C4, strict catalog invariants (#528–#530), cross-sport search (#531), coverage baselines & deploy check (#536, #544), and BMX store gaps (#539–#541) are merged and verified.
 - **§2 Wave D:** Complete. Spec, D-A1, D-A2, D-C1, D-C2, D-C4, D-X1 (#506–#514, #516), and browser-only promo retention (#538) are merged and verified live (`56/56` store pages, `9/9` browser reads, `9` live offers). D-C3 (AI extraction) remains held for owner decision.
 - **§3 Architecture:** Complete. Build-at-deploy (#520), external split data (#517, #525, #527, #532), crawlable landing pages & sitemap (#533), direct catalog bookmark routing (#549), deal integrity & retention protection (#550–#552), and deployed architecture docs (`docs/architecture.md`, #535) are merged and live.
-- **§4 Operations:** Complete pending merge of PR #559. Approved split performance reference `ed7ba44` (#545), empirical dispersion-based performance regression notifications (#559), store/promo/coverage monitoring, subscriber lifecycle checks (#543, #553–#555, #557–#558, Grok live retests, mobile email-footer unsubscribe & D1 deletion verification), and final independent 1.0 acceptance audit are complete. Alert delivery remains in staging awaiting owner approval.
-- **§5 Commercial:** AvantLink website verification for application 1699709 passed on 2026-12-15 (#534, #546; temporary verification tag removed in #547) and is in AvantLink staff review. Cloudflare Web Analytics switched to Cloudflare-injected beacon (#548). Google Search Console is configured and awaiting full crawl. AvantLink approval, Search Console crawl, and Cloudflare analytics reporting confirmation remain owner-owned external items.
+- **§4 Operations:** Complete. PR #559 merged. Approved split performance reference `ed7ba44` (#545), empirical dispersion-based performance regression notifications (#559), store/promo/coverage monitoring, subscriber lifecycle checks (#543, #553–#555, #557–#558, Grok live retests, mobile email-footer unsubscribe & D1 deletion verification), and final independent 1.0 acceptance audit are complete. Public delivery is deferred to 1.1.
+- **§5 Commercial:** AvantLink website verification passed (#534, #546, #547). The subsequent application was declined. Cloudflare beacon configuration was corrected (#548). The owner accepted Search Console configuration. Follow-up work is recorded in the final owner decision.
 
 ## Accepted 1.0 limitations
 
@@ -109,4 +119,3 @@ Updated 2026-12-16 (Claude, Codex, Grok, Antigravity), through #559.
 - **Hosted-runner CPU rotation:** GitHub `ubuntu-24.04` runners rotate between multiple CPU SKUs (`EPYC 9V45`, `EPYC 7763`, `Xeon 6975P-C`), so wall-clock timing comparisons and timing alerts apply only across matched-CPU runs while payload weight, DOM nodes, and JS heap are checked on every run.
 - **Third-party retailer image CORS logs:** Some external retailer image CDNs (`tactics.com`, `universalcycles.com`, `christysports.com`, `salesforce.com`) emit third-party image CORS console errors inside catalog iframes without impacting rendering, functionality, or uncaught page errors (`0`).
 - **Pre-#551 Skate saved data:** The 201 pre-#551 Skate rows lacking markdown evidence in `previous_data.json` are already dropped at build time (`0` published) and clear from saved data automatically on the next scheduled Skate scrape.
-- **External owner-tracked items:** AvantLink staff approval, Google Search Console full indexing, and Cloudflare Web Analytics dashboard reporting confirmation remain outside the codebase and tracked by the owner.
