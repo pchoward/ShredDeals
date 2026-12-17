@@ -1,5 +1,5 @@
 """MTB-owned specification field definitions; rendering is shared."""
-from sports import apparel, packs, protection
+from sports import apparel, footwear, packs, protection
 
 from sports.mtb import kinds
 
@@ -27,7 +27,8 @@ FIELDS = (
     {"key": "casing", "label": "Casing", "param": "mtb_casing", "categories": ("Tires",)},
     {"key": "tubeless", "label": "Tubeless", "param": "mtb_tubeless", "categories": ("Tires",)},
     # Pedal filters like Jenson's menu (owner, 2026-11-25).
-    {"key": "pedal_type", "label": "Pedal type", "param": "mtb_pedal", "categories": ("Pedals",),
+    # Shoes too (1.1): Flat or Clipless (MTB), only where the shoe states it (sports/footwear.py).
+    {"key": "pedal_type", "label": "Pedal type", "param": "mtb_pedal", "categories": ("Pedals", footwear.HEADING),
      "order": ["Flat", "Clipless (MTB)", "Hybrid (flat + clip)", "Clipless (road)", "Cleats", "Parts & accessories"]},
     {"key": "pedal_material", "label": "Material", "param": "mtb_pedalmat", "categories": ("Pedals",),
      "order": ["Aluminum", "Composite", "Magnesium", "Titanium"]},
@@ -47,8 +48,11 @@ FIELDS = (
     {"key": "pistons", "label": "Caliper pistons", "param": "mtb_pistons", "categories": ("Brakes",),
      "order": ["2-piston", "4-piston"]},
     {"key": "shock_size", "label": "Shock size (eye × stroke, mm)", "param": "mtb_shock", "categories": ("Suspension",)},
-) + protection.facet_fields("mtb", ("Protection", "Helmets", "Goggles", "Gloves")) + packs.facet_fields("mtb") \
-  + apparel.facet_fields("mtb", gender_categories=("Apparel", "Gloves", "Helmets", "Protection", "Packs & Hydration", "Packs"))  # owner, 2026-11-29
+) + protection.facet_fields("mtb", ("Protection", "Helmets", "Goggles", "Gloves")) \
+  + footwear.facet_fields("mtb") + ({"key": "color", "label": "Color", "param": "mtb_color", "categories": (footwear.HEADING,)},) \
+  + packs.facet_fields("mtb") \
+  + apparel.facet_fields("mtb", gender_categories=("Apparel", "Gloves", "Helmets", "Protection", "Packs & Hydration", "Packs",
+                                                   footwear.HEADING))  # owner, 2026-11-29
 
 # Each heading's filters in shopper order (Wave C C-C4, M4, as Ski does):
 # the thing's Type and its core sizes first. Fields a heading doesn't list,
@@ -63,6 +67,7 @@ ORDER = {
     "Brakes": ("kind", "rotor_mm", "rotor_mount", "pistons"),
     "Cockpit": ("kind", "clamp_mm", "stem_length_mm", "post_diameter_mm", "dropper_travel_mm"),
     "Pedals": ("pedal_type", "pedal_material", "pedal_thread"),
+    "Shoes": ("pedal_type", "shoe_size", "apparel_gender", "color"),
 }
 
 

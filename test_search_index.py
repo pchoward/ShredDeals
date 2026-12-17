@@ -238,6 +238,7 @@ console.log(JSON.stringify(["bluebird", "blubird", "odyssey chain", "tires", "go
         self.assertIn("duro=99a", rows["2"]["sv"])
         facets = {f["param"]: f for f in search_index.catalog_facets_of(self.page)}
         self.assertEqual([v["value"] for v in facets["shoesize"]["values"]], ["8.5", "9", "10.5"])
+        # BMX and MTB file shoes under Shoes (sports/footwear.py, 1.1).
         self.assertEqual(facets["shoesize"]["categories"], ["Sneakers", "Shoes"])
         self.assertEqual([v["value"] for v in facets["diameter"]["values"]], ["53.5mm", "54mm"])
         # When technical.json already defines prot_size / shoe_size, catalog protsize / shoesize are omitted to avoid duplicates.
@@ -248,12 +249,10 @@ console.log(JSON.stringify(["bluebird", "blubird", "odyssey chain", "tires", "go
         facets_with_tech = {f["param"]: f for f in search_index.catalog_facets_of(self.page)}
         self.assertNotIn("protsize", facets_with_tech)
         self.assertIn("shoesize", facets_with_tech)
-        Path(self.folder, "technical.json").write_text(
-            json.dumps({"fields": [{"key": "prot_size", "param": "bmx_psize"}, {"key": "shoe_size", "param": "bmx_shoesize"}], "items": {}}),
-            encoding="utf-8",
-        )
-        facets_with_footwear_tech = {f["param"]: f for f in search_index.catalog_facets_of(self.page)}
-        self.assertNotIn("shoesize", facets_with_footwear_tech)
+        # BMX and MTB shoes carry variant-accurate sizes in technical.json
+        # (shoe_size, sports/footwear.py): the catalog's US-only sizes step aside.
+        Path(self.folder, "technical.json").write_text(json.dumps({"fields": [{"key": "shoe_size", "param": "bmx_shoesize"}], "items": {}}), encoding="utf-8")
+        self.assertNotIn("shoesize", {f["param"]: f for f in search_index.catalog_facets_of(self.page)})
 
 
 if __name__ == "__main__":

@@ -174,7 +174,7 @@ MTB = Sport(
     brand="ShredDeals MTB",
     # Tools & Care (owner, 2026-11-26): tools, pumps, lubes and cleaners.
     parts=("Bikes", "Frames", "Forks & Shocks", "Wheels", "Tires", "Drivetrain", "Brakes", "Cockpit", "Pedals",
-           "Tools & Care", "Protection", "Packs", "Apparel"),
+           "Tools & Care", "Protection", "Packs", "Sneakers", "Apparel"),
     default_part="all",
     data_dir="catalogs/mtb",
     page_path="mtb/sale_items_chart.html",
@@ -229,7 +229,24 @@ BMX_APPAREL = _apparel(BMX, "sports.bmx.facets")
 SKATE_APPAREL = _apparel(SKATE, "")
 SNOWBOARD_APPAREL = _apparel(SNOWBOARD, "sports.snowboard.facets")  # jackets, pants, bibs
 
-SECTIONS = {section.id: section for section in (MTB_APPAREL, SKI_APPAREL, BMX_APPAREL, SKATE_APPAREL,
+# MTB Shoes (1.1, owner 2026-12-17; sports/footwear_stores.py): a section like
+# Apparel, scraped in the apparel run, shown under Shoes on the MTB page.
+MTB_FOOTWEAR = Sport(
+    id="mtb-footwear",
+    facets="sports.mtb.facets",
+    label="MTB Shoes",
+    brand=MTB.brand,
+    parts=("Sneakers",),
+    default_part="all",
+    data_dir="catalogs/mtb/footwear",
+    page_path="",
+    aliases=MTB.aliases,
+    scrapers="sports.footwear_stores:mtb",
+    rules=MTB.rules,
+    merge_into=MTB.id,
+)
+
+SECTIONS = {section.id: section for section in (MTB_APPAREL, MTB_FOOTWEAR, SKI_APPAREL, BMX_APPAREL, SKATE_APPAREL,
                                                        SNOWBOARD_APPAREL)}
 
 
