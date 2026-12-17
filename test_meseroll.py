@@ -12,7 +12,9 @@ class MeserollTests(unittest.TestCase):
         self.assertIn(stores.MESEROLL, stores.STORES)
         self.assertEqual(stores.MESEROLL.sale_jsons, [
             "https://meserollshop.com/collections/sale-items/products.json",
-            "https://meserollshop.com/collections/black-friday-2026/products.json"])
+            "https://meserollshop.com/collections/black-friday-2026/products.json",
+            # Its shoe shelf (1.1, sports/footwear.py): markdowns outside the sale collection.
+            "https://meserollshop.com/collections/shoes/products.json"])
 
     def test_files_bmx_parts_and_skips_clothing(self):
         with sports.BMX.active():

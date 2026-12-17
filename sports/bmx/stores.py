@@ -15,7 +15,7 @@ stores.preview()"`` shows what a live run would keep without saving anything.
 import re
 
 import sports
-from sports import brands, offers, protection, zeitbike
+from sports import brands, footwear, offers, protection, zeitbike
 from sports.bmx import dans, facets, specs
 from stores import shopify
 
@@ -108,9 +108,12 @@ def title_part(title):
 
 def details(item, product, kind_key):
     """kind and wheel_size for the filters (sports/bmx/specs.py)."""
-    if item.get("part") == "Sneakers":
-        # Never infer available sizes from description text if stock is unknown.
+    if item.get("part") == footwear.PART:
+        # Riding shoes (sports/footwear.py): one offer per buyable sale
+        # variant, with its own size, gender and colour. Sizes only where
+        # the store says the variant is in stock.
         item["shoe_sizes"] = []  # Shopify fills this from in-stock sale variants.
+        offers.attach(item, footwear.offers(product, shopify.sale_variants(product), item.get("name"), "bmx"))
         return
     kind = specs.kind_for(kind_key, item.get("name"), item.get("part"))
     if kind:
@@ -210,6 +213,13 @@ POWERS_PROTECTION = ("protection", "helmets", "freestyle-helmets", "race-helmets
                      "pads", "pad-sets", "gloves", "goggles", "padded-shirts")
 SOURCE_PROTECTION = ("bmx-protection", "bmx-helmets", "bmx-race-helmets", "bmx-pads", "bmx-gloves")
 
+# Riding shoes at the BMX-only shops (1.1, owner 2026-12-17; sports/footwear.py
+# decides which are BMX shoes). Their shoe types, and each shop's shoe
+# collection (store probe 2026-12-16: Source BMX 19 marked down, Powers 2,
+# Circuit 5, Meseroll 7). Albe's files shoes with clothing, so its title decides.
+SHOE_TYPES = {"shoes": footwear.PART, "shoe": footwear.PART, "footwear": footwear.PART, "footware": footwear.PART,
+              "bmx shoes": footwear.PART, "clothing shoes": shopify.BY_TITLE}
+
 ALBES = shopify.ShopifyStore(
     "Albe's BMX",
     "Albe's BMX",
@@ -218,7 +228,7 @@ ALBES = shopify.ShopifyStore(
     # Its separate bike sale holds ~30 bikes the combined collection misses
     # (store probe, 2026-11-01).
     more_collections=("bmx-bike-sale",) + ALBES_PROTECTION,
-    types=TYPES,
+    types=TYPES, extra_types=SHOE_TYPES,
     brand_of=brands.for_sport(sports.BMX),
     own_vendor="albe",  # the shop's own name as a vendor is not a brand
     title_part=title_part,
@@ -233,8 +243,8 @@ CIRCUIT = shopify.ShopifyStore(
     "Circuit BMX",
     "https://www.circuitbmx.com",
     collection="sale-items",
-    more_collections=("protective-wear-and-pads", "helmets"),
-    types=TYPES,
+    more_collections=("protective-wear-and-pads", "helmets", "shoe-1"),
+    types=TYPES, extra_types=SHOE_TYPES,
     brand_of=brands.for_sport(sports.BMX),
     own_vendor="circuit",
     title_part=title_part,
@@ -250,8 +260,8 @@ POWERS = shopify.ShopifyStore(
     "Powers BMX",
     "https://www.powersbmx.com",
     collection="clearance",
-    more_collections=("black-friday-deals",) + POWERS_PROTECTION,
-    types=TYPES,
+    more_collections=("black-friday-deals",) + POWERS_PROTECTION + ("shoes",),
+    types=TYPES, extra_types=SHOE_TYPES,
     brand_of=brands.for_sport(sports.BMX),
     own_vendor="powers",
     title_part=title_part,
@@ -268,7 +278,7 @@ SOURCE_US = shopify.ShopifyStore(
     "https://us.sourcebmx.com",
     collection="bmx-parts-sale",
     more_collections=("bmx-wheel-sale", "bmx-frame-sale", "bmx-bike-sale") + SOURCE_PROTECTION,
-    types=TYPES,
+    types=TYPES, extra_types=SHOE_TYPES,
     brand_of=brands.for_sport(sports.BMX),
     own_vendor="source",
     title_part=title_part,
@@ -436,8 +446,8 @@ MESEROLL = shopify.ShopifyStore(
     "Meseroll",
     "https://meserollshop.com",
     collection="sale-items",
-    more_collections=("black-friday-2026",),
-    types=TYPES, extra_types={"shoes": "Sneakers", "footwear": "Sneakers"},
+    more_collections=("black-friday-2026", "shoes"),
+    types=TYPES, extra_types=SHOE_TYPES,
     brand_of=brands.for_sport(sports.BMX),
     title_part=title_part,
     unknown_by_title=True,

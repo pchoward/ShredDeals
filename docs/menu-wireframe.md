@@ -76,3 +76,9 @@ filters. **Change the wireframe first, then the code.**
    heading, with quick filters (All / Hot / All-time lows / Just dropped) and
    sport tick-boxes. Ranking and caps (3 per heading, 24 per sport, 60 shown)
    come from `top_deals.py`; the feed is `navigation/top-deals.json`.
+11. **Shoes** (1.1, owner 2026-12-17) on BMX and MTB, before Apparel: riding
+   shoes only (`sports/footwear.py`). Stored as `Sneakers`, Skate's category,
+   so `?type=sneakers` opens Shoes. Filters: **Shoe size** in the store's own
+   systems (US, US W, US Youth, EU, UK; never converted), **Gender** and
+   **Color**; MTB adds **Pedal type** (Flat / Clipless (MTB)), only where the
+   shoe states it. Skate keeps its Sneakers heading and filters.
