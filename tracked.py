@@ -155,6 +155,10 @@ def sneaker_rule(name, description="", catalog=None, *, product_type=""):
     name = str(name or "").strip()
     # A brand alone cannot identify a shoe in a mixed clearance feed.
     kind = str(product_type or "").strip()
+    # Stores read from HTML (Tactics) give no type; their own title then says
+    # "Skate Shoes" for the skate line ("Lakai Telford Low Skate Shoes").
+    if not kind and re.search(r"\bskate(?:board(?:ing)?)?\s+shoes?\b", name, re.I):
+        kind = "skate shoes"
     if not re.fullmatch(r"(?:(?:men'?s|skate) )?shoes?|footwear(?: mid ?top)?", kind, re.I):
         return ""
     if re.search(r"\b(?:boots?|sandals?|slides?|slippers?|kids?|youth|toddler|women'?s?|bmx|mtb|acg|vibram|"
