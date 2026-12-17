@@ -311,6 +311,7 @@ def load_sale_products(store, fetch=None, sleep=time.sleep):
             log_feed_summary(store, products)
             if getattr(store, "track_exclusions", False):
                 store.cache["exclusions"] = exclusions(store, products)
+                note_exclusions(store, products, store.cache["exclusions"])
         return products
     if own_fetch:
         # robots.txt is checked on every run, not only when a store is added.
@@ -351,6 +352,7 @@ def load_sale_products(store, fetch=None, sleep=time.sleep):
         log_feed_summary(store, products)
         if getattr(store, "track_exclusions", False):
             store.cache["exclusions"] = exclusions(store, products)
+            note_exclusions(store, products, store.cache["exclusions"])
     return products
 
 
@@ -411,10 +413,30 @@ def _read_collection(store, sale_json, fetch, sleep):
     return None
 
 
+# Coverage discovery (1.1, owner 2026-12-17; coverage_discovery.py): a few
+# examples of each left-out product type and rule, so a report can show what
+# the feeds already hold without another request.
+SAMPLES_PER_GROUP = 3
+SAMPLED_GROUPS = 25
+
+
+def _sample(store, product):
+    """One left-out product as evidence: name, URL, price, regular price, % off."""
+    sale = sale_variants(product)
+    cheapest = min(sale, key=lambda variant: _amount(variant.get("price"))) if sale else {}
+    price, was = _amount(cheapest.get("price")), _amount(cheapest.get("compare_at_price"))
+    handle = str(product.get("handle") or "").strip()
+    return {"name": title_with_brand(product, store.own_vendor, getattr(store, "brand_of", None)),
+            "url": normalize_url(f"{store.base}/products/{handle}") if handle else "",
+            "price": _money(price) if price is not None else "", "was": _money(was) if was is not None else "",
+            "pct": round((was - price) / was * 100) if price is not None and was else None}
+
+
 def feed_summary(store, products):
     """What the sale feed held and why products were left out, before the filters."""
     marked, sold_out = 0, 0
     unmapped = collections.Counter()
+    samples = {}
     for product in products or []:
         if not isinstance(product, dict):
             continue
@@ -428,9 +450,43 @@ def feed_summary(store, products):
         marked += 1
         title = title_with_brand(product, store.own_vendor, store.brand_of)
         if part_for(store, product.get("product_type"), title, product.get("tags")) is None:
-            unmapped[str(product.get("product_type") or "(none)").strip() or "(none)"] += 1
-    return {"products": len(products or []), "marked_down": marked, "sold_out": sold_out,
-            "unmapped_types": unmapped.most_common()}
+            kind = str(product.get("product_type") or "(none)").strip() or "(none)"
+            unmapped[kind] += 1
+            found = samples.setdefault(kind, [])
+            if len(found) < SAMPLES_PER_GROUP:
+                found.append(_sample(store, product))
+    summary = {"products": len(products or []), "marked_down": marked, "sold_out": sold_out,
+               "unmapped_types": unmapped.most_common()}
+    if samples:
+        summary["unmapped_samples"] = {kind: samples[kind] for kind, _ in unmapped.most_common(SAMPLED_GROUPS)}
+    return summary
+
+
+def note_exclusions(store, products, found):
+    """Add this run's rule exclusions ({url: reason}) to the store's feed
+    summary: a count and a few examples per reason (coverage_discovery.py).
+    Logging only; never fails a run."""
+    summary = FEED_SUMMARIES.get(store.store)
+    if summary is None or not found:
+        return
+    try:
+        by_url = {normalize_url(f"{store.base}/products/{str(p.get('handle') or '').strip()}"): p
+                  for p in products or [] if isinstance(p, dict) and p.get("handle")}
+        reasons = collections.Counter()
+        samples = {}
+        for url, reason in found.items():
+            reason = str(reason).removeprefix("catalog scope: ")
+            if reason.startswith("no category for product type"):
+                continue  # already under unmapped_types
+            reasons[reason] += 1
+            group = samples.setdefault(reason, [])
+            if len(group) < SAMPLES_PER_GROUP and url in by_url:
+                group.append(_sample(store, by_url[url]))
+        if reasons:
+            summary["excluded"] = {reason: {"count": count, "samples": samples.get(reason, [])}
+                                   for reason, count in reasons.most_common(SAMPLED_GROUPS)}
+    except Exception as exc:  # logging only
+        logger.error("%s exclusion summary failed: %s", store.store, exc)
 
 
 # This run's feed summaries by store, saved by scraper.py as
