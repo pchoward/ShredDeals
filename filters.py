@@ -580,7 +580,7 @@ def _rule_reason(name, part, url="", price_new=None, price_old=None, description
         return None
 
     if part_key == "sneakers":
-        if not sneaker_rule(name, description):
+        if not sneaker_rule(name, description, product_type=product_type):
             return "not a tracked sneaker"
         return None
 

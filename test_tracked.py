@@ -28,6 +28,21 @@ class TrackedCatalogTests(unittest.TestCase):
         self.assertIn("grip tape", catalog["phrases"])
         self.assertIn("Hardware", catalog["types"])
 
+    def test_extra_skate_lines_require_footwear_and_a_matching_title(self):
+        for title in ("Adidas Superstar ADV", "Nike SB Zoom Nyjah 4", "New Balance Numeric 480",
+                      "Emerica OG-1", "éS TJ Rogers", "Es Skateboard Shoes Swift", "DC Shoes Lynx",
+                      "Etnies Marana", "Lakai Terrace", "Globe Skateboard Shoes Mahalo"):
+            with self.subTest(title=title):
+                self.assertTrue(sneaker_rule(title, product_type="Mens Shoes"))
+                self.assertFalse(sneaker_rule(title, product_type="Apparel"))
+                self.assertFalse(sneaker_rule("Other shoe", title, product_type="Footwear"))
+        for title in ("Adidas Gazelle", "Nike ACG", "Saucony Runner", "Globe Skateboard Shoes Vibram Boot",
+                      "Lakai Slide", "DC Shoes Sandals", "Etnies Kids Shoes", "Emerica Replacement Laces",
+                      "New Balance Numeric 440 Trail", "Etnies BMX Shoe"):
+            self.assertFalse(sneaker_rule(title, product_type="Footwear"), title)
+        self.assertEqual(listing_brand("ES Skateboard Shoes Swift", "Sneakers"), "éS")
+        self.assertEqual(listing_brand("New Balance Numeric 480", "Sneakers"), "New Balance Numeric")
+
     def test_broken_file_matches_nothing(self):
         with tempfile.TemporaryDirectory() as directory:
             path = os.path.join(directory, "tracked.yaml")

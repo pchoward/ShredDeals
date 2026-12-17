@@ -38,6 +38,7 @@ def _clean(value):
 def parse_tracked(text):
     """Parse the tracked-catalog subset. Raises ValueError when it is broken."""
     sneakers = []
+    footwear = []
     phrases = []
     types = []
     excludes = []
@@ -56,6 +57,9 @@ def parse_tracked(text):
                 current = None
             section = stripped[:-1]
             mode = None
+            continue
+        if section == "skate_footwear" and stripped.startswith("- "):
+            footwear.append(_clean(stripped[2:]))
             continue
         if section == "sneakers" and stripped.startswith("- id:"):
             if current:
@@ -90,7 +94,7 @@ def parse_tracked(text):
         raise ValueError(f"unexpected tracked catalog line: {stripped}")
     if current:
         sneakers.append(current)
-    return {"sneakers": sneakers, "phrases": phrases, "types": types, "exclude": excludes}
+    return {"sneakers": sneakers, "skate_footwear": footwear, "phrases": phrases, "types": types, "exclude": excludes}
 
 
 def load_tracked(path=None):
@@ -134,7 +138,7 @@ def _has(text, phrase):
     return bool(_phrase(phrase).search(text or ""))
 
 
-def sneaker_rule(name, description="", catalog=None):
+def sneaker_rule(name, description="", catalog=None, *, product_type=""):
     """Id of the sneaker rule that matches, or ``""``."""
     catalog = catalog if catalog is not None else load_tracked()
     text = f"{name or ''} {description or ''}"
@@ -148,6 +152,19 @@ def sneaker_rule(name, description="", catalog=None):
         if not required and not choices:
             continue
         return rule.get("id") or "sneaker"
+    name = str(name or "").strip()
+    # A brand alone cannot identify a shoe in a mixed clearance feed.
+    kind = str(product_type or "").strip()
+    if not re.fullmatch(r"(?:(?:men'?s|skate) )?shoes?|footwear(?: mid ?top)?", kind, re.I):
+        return ""
+    if re.search(r"\b(?:boots?|sandals?|slides?|slippers?|kids?|youth|toddler|women'?s?|bmx|mtb|acg|vibram|"
+                 r"insoles?|laces?|trail|running|hiking|lifestyle|flip flops?)\b", name, re.I):
+        return ""
+    lines = catalog.get("skate_footwear", ())
+    if any(line and _phrase(line).match(name) for line in lines):
+        return "skate-footwear"
+    if lines and re.search(r"^adidas\b.*\bADV\b", name, re.I):
+        return "adidas-adv"
     return ""
 
 
