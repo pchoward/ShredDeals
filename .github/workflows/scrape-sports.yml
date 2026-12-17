@@ -36,7 +36,10 @@ jobs:
     runs-on: ubuntu-24.04
     # 45, not 30 (2026-11-26): evo's collections are read in full since the
     # paging fix (#357), and a run reached evo MTB, the last store, at 29:50.
-    timeout-minutes: 45
+    # 60, not 45 (2026-12-17): full runs now take 34-37 minutes (BMX 12, Ski 12,
+    # MTB 11; BMX's re-read of skate shops' protection is about 8 of its 12),
+    # so a slow store day could reach 45 and lose the whole run's data.
+    timeout-minutes: 60
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
