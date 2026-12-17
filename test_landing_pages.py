@@ -53,7 +53,7 @@ class LandingPageTests(unittest.TestCase):
         self.assertIn('<link rel="stylesheet" href="/publisher.css">', page)
         self.assertIn('<a href="/mtb/" aria-current="page">MTB</a>', page)
         self.assertIn('<a href="/snowboard/">Snowboard</a>', page)
-        # Cloudflare injects its analytics beacon at the edge; pages carry none.
+        # Only the final Pages deployment installs analytics.
         self.assertNotIn("cloudflareinsights", page)
 
     def test_sitemap_lists_fixed_pages_hubs_and_landing_pages(self):
