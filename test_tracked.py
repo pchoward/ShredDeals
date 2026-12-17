@@ -43,6 +43,17 @@ class TrackedCatalogTests(unittest.TestCase):
         self.assertEqual(listing_brand("ES Skateboard Shoes Swift", "Sneakers"), "éS")
         self.assertEqual(listing_brand("New Balance Numeric 480", "Sneakers"), "New Balance Numeric")
 
+    def test_untyped_title_that_says_skate_shoes(self):
+        # Tactics reads from HTML (no type); 12-17 it dropped ~250 of these.
+        self.assertTrue(sneaker_rule("Lakai Telford Low Skate Shoes - grey suede"))
+        self.assertTrue(sneaker_rule("New Balance Numeric 306 Jamie Foy Skate Shoes - navy/black"))
+        for title in ("Vans Old Skool Shoes - navy", "New Balance 740 Shoes - medusa green",
+                      "Altra Women's Lone Peak 9 Trail Running Shoes", "Etnies Kids Marana Skate Shoes",
+                      "Birkenstock Milano Crosstown Slide Sandals", "Saucony Skate Shoes"):
+            self.assertFalse(sneaker_rule(title), title)
+        # A store type still wins over the title.
+        self.assertFalse(sneaker_rule("Lakai Telford Skate Shoes", product_type="Apparel"))
+
     def test_broken_file_matches_nothing(self):
         with tempfile.TemporaryDirectory() as directory:
             path = os.path.join(directory, "tracked.yaml")

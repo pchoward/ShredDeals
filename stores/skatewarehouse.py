@@ -104,7 +104,9 @@ class SkateWarehouseScraper(Scraper):
                 continue
 
             price_old = prices[1] if len(prices) > 1 else None
-            if not self._keep(name, href, prices[0], price_old):
+            # Its clearance shoe page holds skate shoes only (Clearance_Skate_Shoes).
+            kind = "Skate Shoes" if self.part == "Sneakers" else ""
+            if not self._keep(name, href, prices[0], price_old, product_type=kind):
                 continue
 
             seen.add(href)

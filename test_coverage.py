@@ -63,6 +63,20 @@ class StoreFixtureTests(unittest.TestCase):
         )
         self.assertEqual(_names(accessories, html), ["Bones Hardcore Bushings", "Mob Grip Tape"])
 
+    def test_skatewarehouse_clearance_page_is_skate_shoes(self):
+        # Its page is Clearance_Skate_Shoes: a skate line counts without "Skate"
+        # in the title (12-17: 21 such shoes were dropped). Lifestyle lines,
+        # kids' and non-skate brands still stay out.
+        html = """<html><body>
+  <a href="/nike-sb-force-58-shoes.html">Nike SB Force 58 Shoes Black/Smoke Grey $60.00 $85.00</a>
+  <a href="/nb-numeric-440v2-shoes.html">New Balance Numeric 440v2 Shoes Black/Gum $49.95 $80.00</a>
+  <a href="/adidas-aloha-super-shoes.html">Adidas Aloha Super Shoes Olive $49.95 $90.00</a>
+  <a href="/etnies-kids-marana-shoes.html">Etnies Kids Marana Shoes Black $29.95 $55.00</a>
+</body></html>"""
+        sneakers = SkateWarehouseScraper("SkateWarehouse", "https://www.skatewarehouse.com/shoes", "Sneakers")
+        self.assertEqual(_names(sneakers, html), ["New Balance Numeric 440v2 Shoes Black/Gum",
+                                                   "Nike SB Force 58 Shoes Black/Smoke Grey"])
+
     def test_ccs_clearance_cards_and_catalog_description(self):
         html = _read("ccs_clearance_cards.html")
         bearings = _names(CCSCatalogScraper("Bearings"), html)
