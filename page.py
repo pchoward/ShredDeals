@@ -4520,16 +4520,30 @@ def _removed_row_html(row, row_id):
     )
 
 
+def _card_detail_link(url, name, sport_id=None):
+    """Stretched first-party detail link. Action buttons stay siblings, not inside it."""
+    if not url:
+        return ""
+    sid = sport_id or _RENDER_SPORT_ID or "skate"
+    prefix = "./" if sid == "skate" else "../"
+    href = f"{prefix}?sport={quote(sid, safe='')}&view=deal&u={quote(url, safe='')}"
+    label = f"View details: {name}" if name else "View details"
+    return (
+        f'<a class="card-detail-link" href="{escape(href, quote=True)}" target="_top">'
+        f'<span class="sr-only">{escape(label)}</span></a>'
+    )
+
+
 def _card_store_link(url, name, store):
-    """Stretched retailer link. Action buttons stay siblings, not inside it."""
+    """Explicit external retailer CTA button inside card metadata."""
     if not url:
         return ""
     label = name or "Product"
     if store:
-        label = f"{label} at {store}"
+        label = f"View {label} at {store}"
     return (
-        f'<a class="card-store-link" href="{escape(url, quote=True)}" target="_blank" rel="noopener">'
-        f'<span class="sr-only">{escape(label)}</span></a>'
+        f'<a class="card-store-link" href="{escape(url, quote=True)}" target="_blank" rel="noopener" '
+        f'aria-label="{escape(label, quote=True)}">Shop ↗</a>'
     )
 
 
@@ -4549,7 +4563,7 @@ def _removed_card_html(row, row_id):
     price = _money(row.get("price"), row.get("currency"))
     return (
         f'<article class="deal-card filtered-out" {_removed_attrs(row, row_id)}>'
-        f'{_card_store_link(row["url"], name, store)}'
+        f'{_card_detail_link(row["url"], name)}'
         '<button type="button" class="star" aria-pressed="false" aria-label="Watch this item">☆</button>'
         '<button type="button" class="card-alert">Alert me</button>'
         f'<div class="media"><div class="card-photo">{_thumb(row.get("image"), name, large=True)}</div>'
@@ -4558,7 +4572,7 @@ def _removed_card_html(row, row_id):
         f'<h3 class="product-name">{escape(name)}</h3>'
         '<p class="gone-note">No longer in sale feed</p>'
         f'<p class="card-prices"><span class="now-price">Last {price}</span></p>'
-        f'<p class="card-meta">{escape(meta)}</p>'
+        f'<p class="card-meta"><span>{escape(meta)}</span>{_card_store_link(row["url"], name, store)}</p>'
         "</article>"
     )
 
@@ -4637,7 +4651,7 @@ def _card_html(record):
     swatches_html = _card_swatches_html(record.get("sw"), record.get("image"), item.get("price_new"), currency)
     return (
         f'<article class="deal-card{listed}" {_deal_attrs(record)}>'
-        f'{_card_store_link(record.get("link") or record["url"], name, store)}'
+        f'{_card_detail_link(record["url"], name)}'
         '<button type="button" class="star" aria-pressed="false" aria-label="Watch this item">☆</button>'
         '<button type="button" class="card-alert">Alert me</button>'
         f'<div class="media"><div class="card-photo">{_thumb(record["image"], name, large=True)}</div>'
@@ -4653,7 +4667,8 @@ def _card_html(record):
         f'{was_html}<span class="now-price">Now {_money(item.get("price_new"), currency)}</span></p>'
         f'<p class="card-average">{avg_html}</p></div>'
         f'{cmp_html}'
-        f'<p class="card-meta">{change_tag}<span>{escape(meta)}</span></p>'
+        f'<p class="card-meta">{change_tag}<span>{escape(meta)}</span>'
+        f'{_card_store_link(record.get("link") or record["url"], name, store)}</p>'
         f'<div class="card-score" hidden>{_why_html(record, dom_id="why-card-" + str(record["id"]))}</div>'
         "</article>"
     )

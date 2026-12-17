@@ -31,9 +31,11 @@ class QuickViewTests(unittest.TestCase):
         quick = page.split("def _card_quick_button", 1)[1].split("def _removed_card_html", 1)[0]
         self.assertIn("Quick view:", quick)
         card = page.split("def _card_html", 1)[1].split("def _spec_box", 1)[0]
+        self.assertIn("_card_detail_link(", card)
         self.assertIn("_card_store_link(", card)
         self.assertIn("_card_quick_button(", card)
         self.assertNotIn('tabindex="0"', card)
+        self.assertIn(".card-detail-link", css)
         self.assertIn(".card-store-link", css)
         self.assertIn("opacity: 1", mobile[mobile.index("Small Quick view control"):])
         script = Path(__file__).with_name("page.js").read_text(encoding="utf-8")

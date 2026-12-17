@@ -1651,9 +1651,19 @@
             if (row.part) card.dataset.part = row.part;
 
             const link = el("a", "gs-card-link");
-            link.href = href;
-            link.target = "_blank";
-            link.rel = "noopener";
+            const detailHref = dealURL(win.location.href, sport, href);
+            if (detailHref && onOpenDeal) {
+                link.href = detailHref;
+                link.addEventListener("click", event => {
+                    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+                    event.preventDefault();
+                    onOpenDeal(sport, href);
+                });
+            } else {
+                link.href = href;
+                link.target = "_blank";
+                link.rel = "noopener";
+            }
 
             const photo = el("div", "top-deal-photo", "No photo");
             const src = webURL(detail?.[1]);
@@ -1691,9 +1701,17 @@
             link.append(photo, details);
 
             const actions = el("div", "gs-card-actions");
+            const actionGroup = el("div", "gs-card-action-group");
             const qvBtn = el("button", "gs-card-qv-btn", "Quick view");
             qvBtn.type = "button";
             qvBtn.addEventListener("click", () => openQuickView(item, detail, qvBtn));
+
+            const shopLink = el("a", "gs-card-shop-link", "Shop ↗");
+            shopLink.href = href;
+            shopLink.target = "_blank";
+            shopLink.rel = "noopener";
+            shopLink.setAttribute("aria-label", "View " + (row.name || "deal") + (row.store ? " at " + row.store : ""));
+            actionGroup.append(qvBtn, shopLink);
 
             const starred = stars.has(href);
             const starBtn = el("button", "gs-star-btn" + (starred ? " is-starred" : ""), starred ? "★" : "☆");
@@ -1703,7 +1721,7 @@
             starBtn.setAttribute("aria-label", starred ? "Remove from watching" : "Watch this deal");
             starBtn.addEventListener("click", () => toggleStarUrl(href));
 
-            actions.append(qvBtn, starBtn);
+            actions.append(actionGroup, starBtn);
             card.append(link, actions);
             return card;
         }
@@ -1739,9 +1757,19 @@
 
                 const prodTd = el("td", "gs-table-prod-cell");
                 const prodLink = el("a", "gs-table-link", row.name || "");
-                prodLink.href = href;
-                prodLink.target = "_blank";
-                prodLink.rel = "noopener";
+                const detailHref = dealURL(win.location.href, sport, href);
+                if (detailHref && onOpenDeal) {
+                    prodLink.href = detailHref;
+                    prodLink.addEventListener("click", event => {
+                        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+                        event.preventDefault();
+                        onOpenDeal(sport, href);
+                    });
+                } else {
+                    prodLink.href = href;
+                    prodLink.target = "_blank";
+                    prodLink.rel = "noopener";
+                }
                 const metaLine = el("div", "gs-table-meta");
                 const tag = el("span", "top-deal-tag", (searchLabels[sport] || sport) + (catText ? " · " + catText : ""));
                 tag.dataset.sport = sport;
@@ -1770,10 +1798,17 @@
                 const discTd = el("td", "gs-table-num gs-table-disc", Number.isFinite(discNum) && discNum > 0 ? Math.round(discNum) + "%" : "—");
 
                 const actTd = el("td", "gs-table-act-cell");
+                const actGroup = el("div", "gs-card-action-group");
                 const qvBtn = el("button", "gs-card-qv-btn", "Quick view");
                 qvBtn.type = "button";
                 qvBtn.addEventListener("click", () => openQuickView(item, detail, qvBtn));
-                actTd.append(qvBtn);
+                const shopLink = el("a", "gs-card-shop-link", "Shop ↗");
+                shopLink.href = href;
+                shopLink.target = "_blank";
+                shopLink.rel = "noopener";
+                shopLink.setAttribute("aria-label", "View " + (row.name || "deal") + (row.store ? " at " + row.store : ""));
+                actGroup.append(qvBtn, shopLink);
+                actTd.append(actGroup);
 
                 tr.append(starTd, prodTd, storeTd, priceTd, discTd, actTd);
                 tbody.append(tr);

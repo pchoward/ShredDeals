@@ -5022,13 +5022,29 @@ function buildWhyElement(item, domId) {
     return div;
 }
 
+function cardDetailHref(canonicalUrl, activeHref) {
+    if (!canonicalUrl) return "";
+    const sportMatch = /\/(ski|snowboard|mtb|bmx)\//i.exec(String((typeof location !== "undefined" && location.pathname) || ""));
+    const sportId = sportMatch ? sportMatch[1].toLowerCase() : "skate";
+    const rootPrefix = sportMatch ? "../" : "./";
+    const vidMatch = /[?&]variant=(\d+)/.exec(String(activeHref || ""));
+    const params = new URLSearchParams({ sport: sportId, view: "deal", u: canonicalUrl });
+    if (vidMatch) params.set("vid", vidMatch[1]);
+    return rootPrefix + "?" + params.toString();
+}
+
 function buildDealCard(id, item, row) {
     const store = item.store || "";
     const name = item.name || "";
-    const href = item.link || item.url || "";
+    const canonicalUrl = item.url || "";
+    const href = item.link || canonicalUrl || "";
     const sym = String(item.currency || "USD").toUpperCase() === "EUR" ? "€" : "$";
+    const detailHref = cardDetailHref(canonicalUrl, href);
+    const detailLink = detailHref
+        ? '<a class="card-detail-link" href="' + escHtml(detailHref) + '" target="_top"><span class="sr-only">' + escHtml(name ? "View details: " + name : "View details") + "</span></a>"
+        : "";
     const storeLink = href
-        ? '<a class="card-store-link" href="' + escHtml(href) + '" target="_blank" rel="noopener"><span class="sr-only">' + escHtml(store ? (name || "Product") + " at " + store : (name || "Product")) + "</span></a>"
+        ? '<a class="card-store-link" href="' + escHtml(href) + '" target="_blank" rel="noopener" aria-label="' + escHtml(store ? "View " + (name || "Product") + " at " + store : (name || "Product")) + '">Shop ↗</a>'
         : "";
     const quickBtn = '<button type="button" class="card-quick" aria-expanded="false" aria-label="' + escHtml(name ? "Quick view: " + name : "Quick view") + '">Quick view</button>';
     const card = document.createElement("article");
@@ -5036,7 +5052,7 @@ function buildDealCard(id, item, row) {
         card.className = "deal-card filtered-out";
         const seen = monthDayLabel(item.seen || "");
         const meta = seen ? "Last seen " + seen + " · " + store : "Last seen · " + store;
-        card.innerHTML = storeLink +
+        card.innerHTML = detailLink +
             '<button type="button" class="star" aria-pressed="false" aria-label="Watch this item">☆</button>' +
             '<button type="button" class="card-alert">Alert me</button>' +
             '<div class="media"><div class="card-photo">' + thumbMarkup(item.image, name, true) + '</div>' +
@@ -5044,7 +5060,7 @@ function buildDealCard(id, item, row) {
             '<h3 class="product-name">' + escHtml(name) + "</h3>" +
             '<p class="gone-note">No longer in sale feed</p>' +
             '<p class="card-prices"><span class="now-price">Last ' + escHtml(moneyFmt(item.price, item.currency)) + "</span></p>" +
-            '<p class="card-meta">' + escHtml(meta) + "</p>";
+            '<p class="card-meta"><span>' + escHtml(meta) + "</span>" + storeLink + "</p>";
     } else {
         const hasPct = item.discount != null && item.original != null && Number(item.original) > 0;
         const pctLabel = hasPct ? Math.round(Number(item.discount)) + "%" : "N/A";
@@ -5085,7 +5101,7 @@ function buildDealCard(id, item, row) {
         }
         const swatchesHtml = cardSwatchesHtml(item, sym);
         card.className = "deal-card" + (item.listed ? " on-list" : "") + (item.soldout ? " sold-out" : "");
-        card.innerHTML = storeLink +
+        card.innerHTML = detailLink +
             '<button type="button" class="star" aria-pressed="false" aria-label="Watch this item">☆</button>' +
             '<button type="button" class="card-alert">Alert me</button>' +
             '<div class="media"><div class="card-photo">' + thumbMarkup(item.image, name, true) + "</div>" +
@@ -5099,7 +5115,7 @@ function buildDealCard(id, item, row) {
             '<p class="card-prices">' + wasHtml + '<span class="now-price">Now ' + escHtml(moneyFmt(item.price, item.currency)) + "</span></p>" +
             '<p class="card-average">' + avgHtml + "</p></div>" +
             cmpHtml +
-            '<p class="card-meta">' + changeTag + "<span>" + escHtml(meta) + "</span></p>";
+            '<p class="card-meta">' + changeTag + "<span>" + escHtml(meta) + "</span>" + storeLink + "</p>";
     }
     if (row && row.dataset) {
         Object.keys(row.dataset).forEach(k => { card.dataset[k] = row.dataset[k]; });
@@ -8130,6 +8146,27 @@ function closeScoreFloats(dismiss) {
 
 function wireDealEvents() {
     document.addEventListener("click", event => {
+        const detailLink = event.target.closest && event.target.closest(".card-detail-link");
+        if (detailLink && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey && event.button === 0) {
+            const card = detailLink.closest(".deal-card");
+            const canonicalUrl = card && card.dataset ? card.dataset.url : "";
+            if (canonicalUrl && typeof window !== "undefined" && window.parent && window.parent !== window && typeof window.parent.postMessage === "function") {
+                try {
+                    const sportMatch = /\/(ski|snowboard|mtb|bmx)\//i.exec(String((typeof location !== "undefined" && location.pathname) || ""));
+                    const sportId = sportMatch ? sportMatch[1].toLowerCase() : "skate";
+                    const activeHref = (card && card.dataset && card.dataset.activeLink) || "";
+                    const vidMatch = /[?&]variant=(\d+)/.exec(activeHref);
+                    event.preventDefault();
+                    window.parent.postMessage({
+                        type: "shreddeals:open-deal",
+                        sport: sportId,
+                        url: canonicalUrl,
+                        vid: vidMatch ? vidMatch[1] : ""
+                    }, window.location.origin);
+                    return;
+                } catch (_) { /* standalone fallback follows href */ }
+            }
+        }
         const swatchBtn = event.target.closest(".card-swatch");
         if (swatchBtn) {
             event.preventDefault();

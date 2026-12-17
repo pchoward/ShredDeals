@@ -3396,12 +3396,40 @@ body.alerts-open { overflow: hidden; }
     font-weight: 700;
     line-height: 1.25;
 }
-.deal-card .card-store-link {
+.deal-card .card-detail-link {
     position: absolute;
     inset: 0;
     z-index: 1;
     border-radius: inherit;
     cursor: pointer;
+}
+.deal-card .card-detail-link:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+.deal-card:hover .product-name {
+    text-decoration: underline;
+}
+.deal-card .card-store-link {
+    position: relative;
+    z-index: 3;
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    padding: 1px 6px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: #f8fafc;
+    color: var(--primary-dark);
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+.deal-card .card-store-link:hover {
+    background: #e8f1fb;
+    border-color: #6b93be;
 }
 .deal-card .card-store-link:focus-visible {
     outline: 2px solid var(--primary);

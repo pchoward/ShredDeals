@@ -368,16 +368,24 @@ async function checkGlobalCrossSportSearch(browser, base) {
             assert(allNames.slice(-2).every(name => /Hippie/i.test(name)), 'Incidental prefix matches appear at bottom');
             assert(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), `no global search overflow at ${width}px`);
 
-            // 3. Narrow by sport pill (MTB -> 2 results), verify URL persistence & individual card click opens retailer link.
+            // 3. Narrow by sport pill (MTB -> 2 results), verify URL persistence, explicit Shop ↗ external link, and card click -> Product Detail.
             await page.locator('#globalSearchSports .global-search-pill[data-sport="mtb"]').click();
             await page.waitForFunction(() => document.querySelectorAll('#globalSearchGrid .global-search-card').length === 2);
             await page.waitForURL(url => url.searchParams.get('gs_sport') === 'mtb');
             assert.match(await page.locator('#globalSearchStatus').textContent(), /2 results for "hip" in MTB/);
             const popupTab = page.waitForEvent('popup');
-            await page.locator('#globalSearchGrid .global-search-card').first().click();
+            await page.locator('#globalSearchGrid .global-search-card .gs-card-shop-link').first().click();
             const opened = await popupTab;
             await opened.waitForURL(/^https:\/\/fixture\.shop\/mtb\//);
             await opened.close();
+
+            // Clicking the card surface itself opens the first-party Product Detail Page and Back restores Global Search.
+            await page.locator('#globalSearchGrid .global-search-card .gs-card-link').first().click();
+            await page.locator('#productDetail').waitFor({ state: 'visible' });
+            await page.waitForURL(url => url.searchParams.get('view') === 'deal' && url.searchParams.get('sport') === 'mtb');
+            await page.goBack();
+            await globalPanel.waitFor({ state: 'visible' });
+            await page.waitForFunction(() => document.querySelectorAll('#globalSearchGrid .global-search-card').length === 2);
 
             // 4. Browser Back returns to Skate iframe cleanly; Forward restores global search with MTB filter preserved.
             await page.goBack();
@@ -690,6 +698,30 @@ async function checkProductDetailFlow(browser, base) {
             await page.locator('#productDetailBack').click();
             await page.locator('#productDetail').waitFor({ state: 'hidden' });
             assert(await page.locator('#skateFrame').isVisible(), 'Back from detail restores Skate iframe');
+
+            // 4b. Direct click on Skate card surface opens #productDetail with zero external popups; explicit Shop ↗ retains retailer URL.
+            let unexpectedPopup = false;
+            const onPopup = () => { unexpectedPopup = true; };
+            page.on('popup', onPopup);
+            try {
+                const storeCta = firstCard.locator('.card-store-link');
+                assert.equal(await storeCta.getAttribute('target'), '_blank', 'Explicit Shop ↗ CTA opens retailer in new tab');
+                assert.equal(await storeCta.getAttribute('href'), await firstCard.getAttribute('data-url'), 'Explicit Shop ↗ CTA preserves retailer URL');
+                const titlePos = await firstCard.evaluate(card => {
+                    const cr = card.getBoundingClientRect();
+                    const tr = card.querySelector('.product-name').getBoundingClientRect();
+                    return { x: Math.round(tr.left - cr.left + tr.width / 2), y: Math.round(tr.top - cr.top + tr.height / 2) };
+                });
+                await firstCard.locator('.card-detail-link').click({ position: titlePos });
+                await page.locator('#productDetail').waitFor({ state: 'visible' });
+                await page.locator('#productDetailBody .pd-hero').waitFor();
+                assert.equal(unexpectedPopup, false, 'Clicking card surface opens first-party detail without spawning external popup');
+                await page.goBack();
+                await page.locator('#productDetail').waitFor({ state: 'hidden' });
+                assert(await page.locator('#skateFrame').isVisible(), 'Browser Back from card-opened detail restores Skate iframe');
+            } finally {
+                page.off('popup', onPopup);
+            }
 
             // 5. Unavailable / expired listing degrades gracefully (zero dead end) & zero overflow at 320px
             await page.goto(base + '/?sport=mtb&view=deal&u=' + encodeURIComponent('https://example.com/expired-shred-deal-999'));
