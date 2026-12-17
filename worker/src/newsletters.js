@@ -174,8 +174,9 @@ export function discountCode(href) {
 
 /** Image alt text and discount-link codes: what a banner says when it is a picture. */
 function htmlExtras(html) {
+  const clean = String(html).replace(/<!--[\s\S]*?-->/g, " ");
   const out = [];
-  for (const tag of String(html).match(/<(?:img|a)\b[^>]*>/gi) || []) {
+  for (const tag of clean.match(/<(?:img|a)\b[^>]*>/gi) || []) {
     const alt = tag.toLowerCase().startsWith("<img") ? attr(tag, "alt").trim() : "";
     if (alt.length > 2) out.push(alt);
     const code = tag.toLowerCase().startsWith("<a") ? discountCode(attr(tag, "href")) : "";
@@ -186,6 +187,7 @@ function htmlExtras(html) {
 
 export function htmlToText(html) {
   return String(html)
+    .replace(/<!--[\s\S]*?-->/g, " ")
     .replace(/<(script|style|head)[\s\S]*?<\/\1>/gi, " ")
     // A banner that is a picture: its alt text is the offer ("20% OFF SITEWIDE").
     .replace(/<img\b[^>]*>/gi, (tag) => { const alt = attr(tag, "alt").trim(); return alt.length > 2 ? ` ${alt} ` : " "; })
@@ -195,7 +197,7 @@ export function htmlToText(html) {
     .replace(/<[^>]+>/g, " ")
     .replace(/&nbsp;/gi, " ").replace(/&amp;/gi, "&").replace(/&lt;/gi, "<").replace(/&gt;/gi, ">")
     .replace(/&quot;/gi, '"').replace(/&#39;|&apos;/gi, "'").replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n)))
-    .replace(/[ \t ]+/g, " ")
+    .replace(/[ \t\u00a0]+/g, " ")
     .replace(/\s*\n\s*/g, "\n")
     .trim();
 }

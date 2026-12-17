@@ -588,3 +588,89 @@ class ExtraPercentMail(unittest.TestCase):
         found = promos.newsletter_promos(mail, today=self.DAY)
         self.assertEqual([(p["store"], p["code"], p["percent"], p["source"]) for p in found],
                          [("Competitive Cyclist", "", 10, "email")])
+
+
+class PromoAuditRegressions(unittest.TestCase):
+    """Real-world defects discovered in the 1.1 promotion intelligence audit."""
+
+    DAY = datetime.date(2026, 12, 17)
+
+    def test_html_comments_with_nested_tags_and_discount_links_are_ignored(self):
+        raw = ('<div class="bar"><!-- <a href="/collections/sale"><span>15% OFF WITH CODE: OUT15</span></a> '
+               '<a href="/discount/SKATE20"><span>20% OFF SITEWIDE</span></a> --></div><p>Shop decks</p>')
+        self.assertEqual(promos.find(raw, self.DAY), [])
+
+    def test_negated_sale_exclusion_category_scope_and_date_range(self):
+        raw = ("<div>TIS THE SEASON CHRISTMAS SALE • 10% OFF ALL DECKS • "
+               "EXCLUDING SALE ITEMS • CODE: XMAS10 • 12/15-01/05</div>")
+        found = promos.find(raw, self.DAY)
+        self.assertEqual(found, [{
+            "code": "XMAS10", "ends": "2027-01-05", "percent": 10,
+            "applies_to": "decks", "reach": "full-price items",
+        }])
+        self.assertEqual(promos.describe(found[0]), "10% off full-price decks with code XMAS10, until Jan 5")
+
+    def test_daily_rotating_newsletter_expires_after_send_day(self):
+        import calendar
+        yesterday = calendar.timegm(datetime.datetime(2026, 12, 16, 15, 0).timetuple())
+        today_ts = calendar.timegm(datetime.datetime(2026, 12, 17, 15, 0).timetuple())
+        mail = [
+            {"store": "Cambria", "received_at": yesterday, "subject": "Day 10 - Extra 10% Off Fox Racing", "text": "Shop Fox."},
+            {"store": "Cambria", "received_at": today_ts, "subject": "Day 11 - Extra 10% Off Leatt", "text": "Shop Leatt."},
+        ]
+        found = promos.newsletter_promos(mail, today=self.DAY)
+        self.assertEqual(len(found), 1)
+        self.assertEqual(found[0]["tiers"], [{"percent": 10, "on": "Leatt", "extra": True}])
+        self.assertEqual(found[0]["ends"], "2026-12-17")
+
+    def test_guarded_banner_extra_captures_homepage_brand_promo_and_skips_signup(self):
+        home = "<header><div>DAY 11 - EXTRA 10% OFF LEATT</div></header><main><p>Bikes $999</p></main>"
+        fetch = {"https://cambriabike.com/robots.txt": "", "https://cambriabike.com/": home}.__getitem__
+        diag = {}
+        found, ok = promos.scan_store("Cambria", "https://cambriabike.com", fetch=fetch, sleep=lambda _: None,
+                                      today=self.DAY, sport_ids=["mtb", "bmx"], diag=diag)
+        self.assertTrue(ok)
+        self.assertEqual(diag["status"], "ok")
+        self.assertEqual(len(found), 1)
+        self.assertEqual(promos.describe(found[0]), "Extra 10% off Leatt, no code needed, until Dec 17")
+
+        # Sign-up extra offers must still be rejected in guarded banner mode.
+        signup = "<header><div>Sign up for texts and get an extra 10% off Leatt</div></header><main></main>"
+        found2, _ = promos.scan_store("Cambria", "https://cambriabike.com",
+                                      fetch={"https://cambriabike.com/robots.txt": "", "https://cambriabike.com/": signup}.__getitem__,
+                                      sleep=lambda _: None, today=self.DAY, sport_ids=["mtb"])
+        self.assertEqual(found2, [])
+
+    def test_mail_body_extra_fallback_and_no_duplicate_with_code(self):
+        import calendar
+        ts = calendar.timegm(datetime.datetime(2026, 12, 17, 15, 0).timetuple())
+        body_only = [{"store": "Colorado Cyclist", "received_at": ts, "subject": "Winter riding picks",
+                      "text": "Holiday sale\nExtra 10% off Fox gear\nEnds Dec 20"}]
+        found = promos.newsletter_promos(body_only, today=self.DAY)
+        self.assertEqual(len(found), 1)
+        self.assertEqual(promos.describe(found[0]), "Extra 10% off Fox, no code needed, until Dec 20")
+
+        # When the email already carries a code for the same percent, do not add a codeless duplicate.
+        with_code = [{"store": "Cambria", "received_at": ts, "subject": "Day 11 - Extra 10% Off Leatt",
+                      "text": "Take 10% off Leatt items with code LEATT10."}]
+        found2 = promos.newsletter_promos(with_code, today=self.DAY)
+        self.assertEqual([p["code"] for p in found2], ["LEATT10"])
+        self.assertEqual(found2[0]["ends"], "2026-12-17")
+
+    def test_http_200_bot_challenge_is_marked_blocked_not_ok(self):
+        challenge = "<html><head><title>Just a moment...</title></head><body>Verify you are human</body></html>"
+        diag = {}
+        found, ok = promos.scan_store("Jenson USA", "https://www.jensonusa.com",
+                                      fetch={"https://www.jensonusa.com/robots.txt": "",
+                                             "https://www.jensonusa.com/": challenge}.__getitem__,
+                                      sleep=lambda _: None, today=self.DAY, diag=diag)
+        self.assertFalse(ok)
+        self.assertEqual(found, [])
+        self.assertEqual(diag["status"], "blocked")
+        self.assertEqual(diag["detail"], "bot challenge")
+
+    def test_bundle_offer_and_verb_complete_are_not_sitewide_auto_sales(self):
+        christy = ("Bundle & Save 10% Complete your setup or outerwear kit and save 10% "
+                   "when you purchase qualifying gear together. Your discount is automatically applied in cart - no coupon code needed.")
+        self.assertEqual(promos.find(christy, self.DAY), [])
+

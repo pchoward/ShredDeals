@@ -64,13 +64,14 @@ _COUPON_LINK = re.compile(r"coupons?|promo[\s_-]*codes?|(?:^|[/_-])offers?(?:$|[
 PROMO_URLS = {
     "https://www.evo.com": ("/pages/evo-coupon-codes-current-offers",),  # 200, 2026-12-13
     "https://www.tactics.com": ("/info/coupons-and-promo-codes",),  # 200, 2026-12-14
+    "https://www.christysports.com": ("/learn/online-shopping-help/coupons-offers.html",),  # 200, 2026-12-17
+    "https://us.sourcebmx.com": ("/pages/source-bmx-discount-codes",),  # 200, 2026-12-17
 }
 # Flagship stores whose banners and pop-ups are also read in a real browser
 # (Wave D, D-C2; ``promo_capture.cjs``): an announcement bar or modal drawn
 # by script isn't in the HTML the plain read gets. Only the homepage and the
 # store's PROMO_URLS, robots.txt permitting; a store that answers with a bot
-# check is skipped, never worked around. Stores not read by any sport's
-# scrapers (Jenson USA, Dan's Comp, Competitive Cyclist) are left out.
+# check is skipped, never worked around.
 BROWSER_STORES = ("evo", "Tactics", "SkateWarehouse", "Zumiez", "CCS", "Jenson USA", "Dan's Comp",
                   "Competitive Cyclist", "Worldwide Cyclery", "Christy Sports", "Peter Glenn", "Source BMX US")
 TARGETS_FILE = "promo_targets.json"  # promos.py --capture-targets -> promo_capture.cjs (not committed)
@@ -103,6 +104,11 @@ _RENTAL = re.compile(r"\brent(?:al|als|ing)?\b|\brent\s+now\b", re.I)
 # sign-up words still rule a code out.
 _NOT_A_SALE_MAIL = re.compile(_NOT_A_SALE.pattern.replace(r"e-?mail|", ""), re.I)
 _ENDS_TODAY = re.compile(r"\b(?:ends?|expires?)\s+(?:tonight|today|at\s+midnight)\b|\btoday\s+only\b|\bone\s+day\s+only\b", re.I)
+_DAILY_EVENT = re.compile(r"\bday\s+\d{1,2}\b|\bdaily\s+deal\b|\b24[\s-]?hour\b|\ba\s+new\s+brand\s+every\s+day\b", re.I)
+_CHALLENGE = re.compile(
+    r"just\s+a\s+moment|attention\s+required|access\s+denied|request\s+blocked|are\s+you\s+a\s+(?:robot|human)|"
+    r"verify\s+you\s+are\s+(?:a\s+)?human|captcha|pardon\s+our\s+interruption|request\s+unsuccessful|"
+    r"bot\s+detection|security\s+check|performing\s+security\s+verification", re.I)
 _STOPWORDS = {"CODE", "HERE", "BELOW", "ABOVE", "AT", "CHECKOUT", "THE", "AND", "FOR", "OFF", "SALE", "NOW", "SHOP",
               "SAVE", "APPLY", "APPLIED", "AUTOMATICALLY", "DISCOUNT", "PROMO", "COUPON", "TODAY", "ONLY", "ALL",
               "YOUR", "ORDER", "ORDERS", "USD", "SHIPPING"}
@@ -110,12 +116,26 @@ _MONTHS = {name: number for number, name in enumerate(
     ("jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"), start=1)}
 
 
+def _strip_comments(raw):
+    return re.sub(r"(?s)<!--.*?-->", " ", str(raw or ""))
+
+
+def _is_challenge(raw):
+    """True when an HTTP 200 response is actually a bot-check / WAF block page."""
+    raw_s = str(raw or "")
+    title = re.search(r"(?is)<title[^>]*>(.*?)</title>", raw_s)
+    if title and _CHALLENGE.search(html_lib.unescape(title.group(1))):
+        return True
+    visible = page_text(raw_s)
+    return len(visible) < 2500 and bool(_CHALLENGE.search(visible))
+
+
 def page_text(raw):
     """Visible text plus the page description (Fanatik puts the code there)."""
-    raw = str(raw or "")
+    cleaned = _strip_comments(raw)
     described = " ".join(m.group(1) for m in re.finditer(
-        r'<meta[^>]+(?:name|property)="(?:description|og:description)"[^>]+content="([^"]*)"', raw, re.I))
-    body = re.sub(r"(?is)<(script|style|noscript|template)[^>]*>.*?</\1>", " ", raw)
+        r'<meta[^>]+(?:name|property)="(?:description|og:description)"[^>]+content="([^"]*)"', cleaned, re.I))
+    body = re.sub(r"(?is)<(script|style|noscript|template)[^>]*>.*?</\1>", " ", cleaned)
     # A banner that is a picture says its offer in the alt text, and an icon
     # button may say it in aria-label (Wave D, D-C2). Labels only when they
     # name a discount, so "Open menu" doesn't join the text.
@@ -135,29 +155,50 @@ def _valid_code(code):
 
 _ENDS_NUMERIC = re.compile(r"(?:ends?|through|thru|until|till|expires?)\s*(?:on\s+)?(\d{1,2})/(\d{1,2})(?:/(\d{2,4}))?\b",
                            re.I)
+# Explicit date ranges like "12/15-01/05" (Deathgear XMAS10, Dec 2026) or "Dec 15 - Jan 5".
+_ENDS_NUMERIC_RANGE = re.compile(
+    r"\b\d{1,2}/\d{1,2}(?:/\d{2,4})?\s*[-–—]\s*(\d{1,2})/(\d{1,2})(?:/(\d{2,4}))?\b")
+_ENDS_MONTH_RANGE = re.compile(
+    r"\b" + _MONTH + r"\.?\s+\d{1,2}(?:st|nd|rd|th)?\s*[-–—]\s*(" + _MONTH + r")\.?\s+(\d{1,2})(?:st|nd|rd|th)?(?:,?\s*(\d{4}))?\b",
+    re.I)
 
 
 def _end_date(text, today):
     match = _ENDS.search(text)
     numeric = _ENDS_NUMERIC.search(text)
+    num_range = _ENDS_NUMERIC_RANGE.search(text)
+    mon_range = _ENDS_MONTH_RANGE.search(text)
+    explicit_year = None
     if match:
         month = _MONTHS.get(match.group(1)[:3].lower())
         day = int(match.group(2))
-        year = int(match.group(3)) if match.group(3) else today.year
+        explicit_year = match.group(3)
+        year = int(explicit_year) if explicit_year else today.year
     elif numeric:
         month, day = int(numeric.group(1)), int(numeric.group(2))
-        year = int(numeric.group(3)) if numeric.group(3) else today.year
+        explicit_year = numeric.group(3)
+        year = int(explicit_year) if explicit_year else today.year
         if year < 100:
             year += 2000
-        match = numeric
+    elif mon_range:
+        month = _MONTHS.get(mon_range.group(1)[:3].lower())
+        day = int(mon_range.group(2))
+        explicit_year = mon_range.group(3)
+        year = int(explicit_year) if explicit_year else today.year
+    elif num_range:
+        month, day = int(num_range.group(1)), int(num_range.group(2))
+        explicit_year = num_range.group(3)
+        year = int(explicit_year) if explicit_year else today.year
+        if year < 100:
+            year += 2000
     else:
         return ""
     try:
         end = datetime.date(year, month, day)
     except (TypeError, ValueError):
         return ""
-    if not match.group(3) and end < today - datetime.timedelta(days=60):
-        end = end.replace(year=year + 1)  # "until Jan 5" read in December
+    if not explicit_year and end < today - datetime.timedelta(days=60):
+        end = end.replace(year=year + 1)  # "until Jan 5" / "12/15-01/05" read in December
     return end.isoformat()
 
 
@@ -188,6 +229,11 @@ def _discount(window, center=None):
 # What a code covers when the page says so (owner, 2026-11-21: "add if it's
 # up to or site wide"). One label per code, the most specific first; none
 # when the page doesn't say.
+_EXCLUDES_SALE = re.compile(
+    r"\b(?:exclud(?:es?|ing)|not\s+(?:valid|applicable)\s+on|except)\s+"
+    r"(?:all\s+|any\s+)?(?:sale|clearance|already[- ]reduced|discounted)\b", re.I)
+_NEGATION_BEFORE = re.compile(
+    r"\b(?:exclud(?:es?|ing)|not\s+(?:valid|applicable)\s+on|except)\s+(?:all\s+|any\s+)?$", re.I)
 _REACH = (
     ("full-price items", re.compile(r"\bfull[- ]price(?:d)?\b|\bregular[- ]price(?:d)?\s+(?:items|products|gear)\b", re.I)),
     ("sale items", re.compile(r"\b(?:on\s+)?(?:all\s+)?(?:sale|clearance|already[- ]reduced)\s+(?:items|products|gear|styles)\b|"
@@ -202,22 +248,35 @@ _MINIMUM = re.compile(r"\b(?:orders?|purchases?|spend(?:ing)?|subtotals?)\s+(?:o
 
 
 def _reach(near):
+    excludes_sale = bool(_EXCLUDES_SALE.search(near))
     for label, pattern in _REACH:
+        if label == "sale items":
+            if excludes_sale:
+                continue
+            for m in pattern.finditer(near):
+                prefix = near[max(0, m.start() - 36):m.start()]
+                if not _NEGATION_BEFORE.search(prefix):
+                    return label
+            continue
         if pattern.search(near):
             return label
+    if excludes_sale:
+        return "full-price items"
     return None
 
 
-def _minimum(near):
-    match = _MINIMUM.search(near)
-    if not match:
-        return None
-    # "Free Gift with Orders $275+" is another offer's threshold, not the
-    # code's (Smith, 2026-12-12: GRX30 sat beside it).
-    if re.search(r"\bfree\s+(?:gift|shipping|returns?)\b[^.]{0,25}$", near[:match.start()], re.I):
-        return None
-    value = int(match.group(1) or match.group(2))
-    return value if 20 <= value <= 2000 else None
+def _minimum(near, center=None):
+    center = len(near) // 2 if center is None else center
+    options = []
+    for match in _MINIMUM.finditer(near):
+        # "Free Gift with Orders $275+" is another offer's threshold, not the
+        # code's (Smith, 2026-12-12: GRX30 sat beside it).
+        if re.search(r"\bfree\s+(?:gift|shipping|returns?)\b[^.]{0,25}$", near[:match.start()], re.I):
+            continue
+        value = int(match.group(1) or match.group(2))
+        if 20 <= value <= 2000:
+            options.append((abs((match.start() + match.end()) // 2 - center), value))
+    return min(options, key=lambda option: option[0])[1] if options else None
 
 
 # "on KNOG products", "on all Freetown helmets": a code limited to one brand
@@ -237,6 +296,19 @@ def _scope(text):
     if words[0].upper() in _NOT_A_SCOPE:
         return ""
     return f"{match.group(1)} {match.group(2).lower()}"
+
+
+_OFF_CATEGORY = re.compile(r"(?:\d{1,2}\s?%\s*off|\$\s?\d{1,3}\s*off)\s+(?:all\s+)?([a-z][a-z\s,&/-]{1,40})", re.I)
+
+
+def _category_scope(text):
+    """Narrow category right after a discount ("10% OFF ALL DECKS" -> "decks")."""
+    for match in _OFF_CATEGORY.finditer(text):
+        tail = re.split(r"[.|!•]|\b(?:exclud|with|use|code|ends?|valid)\b", match.group(1), maxsplit=1, flags=re.I)[0]
+        label = _tier_label(tail)
+        if label and label != "sitewide":
+            return label
+    return ""
 
 
 # Sales with no code, taken off in the cart (owner, 2026-11-25: Skate
@@ -259,7 +331,7 @@ _TIER_WORDS = (
     ("clothing", r"cloth(?:ing|es)|apparel"),
     ("accessories", r"accessor(?:y|ies)"),
     ("decks", r"decks?"),
-    ("completes", r"completes?(?:\s+(?:skate)?boards?)?(?:\s+skateboards?)?"),
+    ("completes", r"completes(?:\s+(?:skate)?boards?)?|complete\s+(?:skate)?boards?"),
     ("parts", r"parts|hard\s*goods"),
     ("wheels", r"wheels?"),
     ("trucks", r"trucks?"),
@@ -306,6 +378,9 @@ _AUTO_FOR_WHOM = re.compile(
     r"first\s+(?:order|purchase|time)|sign\s*-?\s*up|subscribe|newsletter|e-?mail|\bsms\b|\btexts?\b|"
     r"\bapp\b|members?\b|student|military|teacher|nurse|first\s+responder|birthday|refer|loyalty|rewards?", re.I)
 _AUTO_ON_WHAT = re.compile(r"^\W*(?:on\s+)?(?:gift\s*cards?|shipping)\b", re.I)
+_AUTO_BUNDLE = re.compile(
+    r"\bbundle\s*(?:&|and)\s*save\b|\bbundle\s+deals?\b|\b(?:buy|purchase)\s+(?:two|2)\s+or\s+more\b|"
+    r"\bwhen\s+you\s+(?:buy|purchase)\s+[^.]{0,40}\btogether\b", re.I)
 
 
 def _auto_not_a_sale(text, marker):
@@ -330,6 +405,8 @@ def find_automatic(text, code_spots=(), today=None):
         if _auto_not_a_sale(text, marker):
             continue
         window = text[start:end]
+        if _AUTO_BUNDLE.search(window):
+            continue
         here = marker.start() - start
         # A sale page lists products next to its banner ("39% off ... $109.99
         # ... applied in cart", Christy Sports, 2026-11-25): a percent with a
@@ -436,7 +513,7 @@ def find(raw, today=None, sentences=False):
     for pattern in _CODE_PHRASES:
         for match in pattern.finditer(text):
             candidates.append((match.group(1), match.start(), match.end()))
-    for match in _DISCOUNT_LINK.finditer(str(raw or "")):
+    for match in _DISCOUNT_LINK.finditer(_strip_comments(raw)):
         code = urllib.parse.unquote(match.group(1)).upper()
         spot = text.upper().find(code)
         candidates.append((code, max(spot, 0), max(spot, 0) + len(code)))
@@ -463,21 +540,24 @@ def find(raw, today=None, sentences=False):
         discount = _discount(window, start - max(0, start - 180))
         if not discount:
             continue
-        scope = _scope(text[max(0, start - 140):end + 40])
+        scope_window = text[max(0, start - 140):end + 40]
+        scope = _scope(scope_window) or _category_scope(scope_window)
         # The end date usually follows the code ("... code X. Ends Dec 2"); a
         # date before it may belong to the promo above on the same page.
         ends = _end_date(text[start:end + 180], today) or _end_date(text[max(0, start - 120):start], today)
         if not ends and sentences and _ENDS_TODAY.search(text[max(0, start - 120):end + 180]):
             ends = today.isoformat()  # mail: "ends tonight" is the day it was sent
-        near = text[max(0, start - 160):end + 120]
+        near_start = max(0, start - 160)
+        near = text[near_start:end + 120]
         extra = {}
+        reach = _reach(near)
         if scope:
             extra["applies_to"] = scope
-        else:
-            reach = _reach(near)
-            if reach:
+            if reach in {"full-price items", "sale items"}:
                 extra["reach"] = reach
-        minimum = _minimum(near)
+        elif reach:
+            extra["reach"] = reach
+        minimum = _minimum(near, start - near_start)
         if minimum:
             extra["minimum"] = minimum
         promo = dict(code=code, ends=ends, **discount, **extra)
@@ -501,13 +581,15 @@ def sale_links(raw, base):
     """Same-site links on a homepage that look like sale pages, at most MAX_LINKS."""
     host = urllib.parse.urlsplit(base).netloc.lower()
     links = []
-    for match in re.finditer(r'href="([^"#]+)"', str(raw or ""), re.I):
+    for match in re.finditer(r'href="([^"#]+)"', _strip_comments(raw), re.I):
         url = urllib.parse.urljoin(base + "/", html_lib.unescape(match.group(1)))
         parts = urllib.parse.urlsplit(url)
         if parts.scheme != "https" or parts.netloc.lower() != host or parts.query:
             continue
-        # /info/: Tactics links its Black Friday page there (2026-11-26).
-        if not re.match(r"^/(?:[a-z]{2}(?:-[a-z]{2})?/)?(?:collections|pages|sale|deals|promotions?|black|info/)", parts.path, re.I):
+        # /info/: Tactics links its Black Friday page there (2026-11-26);
+        # /learn/: Christy Sports links /learn/online-shopping-help/coupons-offers.html.
+        if not re.match(r"^/(?:[a-z]{2}(?:-[a-z]{2})?/)?(?:collections|pages|sale|deals|promotions?|black|info/|learn/|help/)",
+                        parts.path, re.I):
             continue
         if parts.path.rstrip("/").endswith("/products.json") or "/products/" in parts.path:
             continue
@@ -538,31 +620,60 @@ def _robots(base, fetch):
     return parser
 
 
-def scan_store(name, base, fetch=None, sleep=time.sleep, today=None, captured=()):
+def _banner_text(page):
+    """Top announcement/hero text before <main>, bounded so product cards aren't read."""
+    return page_text(str(page or "").split("<main>", 1)[0])[:2500]
+
+
+def scan_store(name, base, fetch=None, sleep=time.sleep, today=None, captured=(), sport_ids=(), diag=None):
     """(promos, read_ok) for one store. Never raises. ``captured``: the
     store's pages as a browser drew them ([{"url", "html"}], from
-    ``saved_captures``), read after the plain pages."""
+    ``saved_captures``), read after the plain pages. ``diag``: optional dict
+    populated with plain-HTTP read status ("ok"|"blocked"|"robots"|"error"),
+    detail, and banner text for near-miss diagnostics."""
     fetch = fetch or _fetch
+    today = today or datetime.date.today()
+    home_url = base.rstrip("/") + "/"
     try:
         robots = _robots(base, fetch)
-        home_url = base.rstrip("/") + "/"
         if not robots.can_fetch(_UA, home_url):
+            if diag is not None:
+                diag.update(status="robots", detail="robots.txt disallowed", url=home_url)
             return [], False
         home = fetch(home_url)
     except Exception as exc:
-        logger.info("%s: homepage not read (%s)", name, type(exc).__name__)
+        code = getattr(exc, "code", None)
+        logger.info("%s: homepage not read (%s)", name, f"HTTP {code}" if code else type(exc).__name__)
+        if diag is not None:
+            status = "blocked" if code in {401, 403, 429, 503} else "error"
+            diag.update(status=status, detail=f"HTTP {code}" if code else type(exc).__name__, url=home_url)
         return [], False
+    if _is_challenge(home):
+        logger.info("%s: homepage returned a bot challenge", name)
+        if diag is not None:
+            diag.update(status="blocked", detail="bot challenge", url=home_url)
+        return [], False
+    if diag is not None:
+        diag.update(status="ok", detail="", url=home_url, banner=_banner_text(home))
     promos = {promo["code"]: dict(promo, url=home_url) for promo in find(home, today)}
     members = name in MEMBER_DEAL_STORES
 
-    def member_deal(page, url):
+    def member_deal(page, url, browser=False):
         if members and "" not in promos:
             deal = find_member(page_text(page), today)
             if deal:
-                promos[""] = dict(deal, url=url)
+                promos[""] = dict(deal, url=url, **({"via": "browser"} if browser else {}))
+
+    def banner_extra(page, url, browser=False):
+        if sport_ids and "" not in promos:
+            deal = find_extra(_banner_text(page), sport_ids, today, today, guarded=True)
+            if deal and not any(p.get("percent") == deal["percent"] for p in promos.values()):
+                promos[""] = dict(deal, url=url, **({"via": "browser"} if browser else {}))
 
     def read_page(page, url, browser=False):
-        member_deal(page, url)
+        if _is_challenge(page):
+            return
+        member_deal(page, url, browser=browser)
         for promo in find(page, today):
             known = promos.get(promo["code"])
             if known is None:
@@ -576,8 +687,10 @@ def scan_store(name, base, fetch=None, sleep=time.sleep, today=None, captured=()
             for key in ("ends", "applies_to", "reach", "minimum") + (("up_to",) if same else ()):
                 if promo.get(key) and not known.get(key):
                     known[key] = promo[key]
+        banner_extra(page, url, browser=browser)
 
     member_deal(home, home_url)
+    banner_extra(home, home_url)
     links = sale_links(home, base.rstrip("/"))
     extra = [base.rstrip("/") + path for path in PROMO_URLS.get(base.rstrip("/"), ())]
     for url in extra[::-1]:
@@ -739,15 +852,15 @@ NEWSLETTER_STORES = {
     "Bikes Online": ("https://www.bikesonline.com/", ["bmx", "mtb"]),
     "Cambria": ("https://cambriabike.com/", ["bmx", "mtb"]),
     "CCS": ("https://shop.ccs.com/", ["bmx", "skate"]),
-    "Christy Sports": ("https://www.christysports.com/", ["ski"]),
+    "Christy Sports": ("https://www.christysports.com/", ["ski", "snowboard"]),
     "Circuit BMX": ("https://www.circuitbmx.com/", ["bmx"]),
     "Colorado Cyclist": ("https://www.coloradocyclist.com/", ["bmx", "mtb"]),
-    "Dakine": ("https://www.dakine.com/", ["ski"]),
+    "Dakine": ("https://www.dakine.com/", ["mtb", "ski", "snowboard"]),
     "Deathgear": ("https://www.deathgearproducts.com/", ["bmx", "skate"]),
     "Demon": ("https://www.demonunited.com/", ["bmx", "mtb", "skate", "ski"]),
     "Empire BMX": ("https://www.empirebmx.com/", ["bmx"]),
     "Endura": ("https://www.endurasport.com/", ["mtb"]),
-    "evo": ("https://www.evo.com/", ["mtb", "skate", "ski"]),
+    "evo": ("https://www.evo.com/", ["mtb", "skate", "ski", "snowboard"]),
     "EVOC": ("https://evocsports.us/", ["mtb", "ski"]),
     "Exodus": ("https://exodusrideshop.com/", ["bmx", "skate", "snowboard"]),
     "Fanatik": ("https://www.fanatikbike.com/", ["mtb"]),
@@ -758,7 +871,7 @@ NEWSLETTER_STORES = {
     "Kali": ("https://www.kaliprotectives.com/", ["bmx", "mtb"]),
     "Kinetic": ("https://kineticskateboarding.com/", ["bmx", "skate"]),
     "Kink": ("https://www.kinkbmx.com/", ["bmx"]),
-    "Meseroll": ("https://meserollshop.com/", ["bmx"]),
+    "Meseroll": ("https://meserollshop.com/", ["bmx", "skate"]),
     "Mike's Bikes": ("https://mikesbikes.com/", ["mtb"]),
     "NHS": ("https://nhsskatedirect.com/", ["skate"]),
     "Peter Glenn": ("https://www.peterglenn.com/", ["ski", "snowboard"]),
@@ -767,7 +880,7 @@ NEWSLETTER_STORES = {
     "Shredly": ("https://shredly.com/", ["mtb"]),
     "Ski Essentials": ("https://www.skiessentials.com/", ["ski"]),
     "Skipro": ("https://skipro.com/", ["ski", "snowboard"]),
-    "Smith": ("https://www.smithoptics.com/", ["mtb", "ski"]),
+    "Smith": ("https://www.smithoptics.com/", ["mtb", "ski", "snowboard"]),
     "SoCal": ("https://socalskateshop.com/", ["bmx", "skate"]),
     "Source BMX US": ("https://us.sourcebmx.com/", ["bmx"]),
     "Sourceboards": ("https://www.sourceboards.com/", ["skate"]),
@@ -775,7 +888,7 @@ NEWSLETTER_STORES = {
     "SPoT": ("https://skateparkoftampa.com/", ["bmx", "skate"]),
     "Tactics": ("https://www.tactics.com/", ["bmx", "skate", "snowboard"]),
     "TGM": ("https://tgmskateboards.com/", ["bmx", "skate"]),
-    "The House": ("https://www.the-house.com/", ["ski"]),
+    "The House": ("https://www.the-house.com/", ["ski", "snowboard"]),
     "The Lost Co.": ("https://www.thelostco.com/", ["mtb"]),
     "The Pro Ski and Ride": ("https://theproskiandride.com/", ["ski", "snowboard"]),
     "Triple 8": ("https://www.triple8.com/", ["bmx", "skate", "ski"]),
@@ -784,7 +897,7 @@ NEWSLETTER_STORES = {
     "Willis Ski and Board": ("https://www.willisskiandboard.com/", ["ski", "snowboard"]),
     "Worldwide Cyclery": ("https://www.worldwidecyclery.com/", ["mtb"]),
     "Zeitbike": ("https://www.zeitbike.com/", ["bmx", "mtb", "skate", "ski"]),
-    "Zumiez": ("https://www.zumiez.com/", ["skate"]),
+    "Zumiez": ("https://www.zumiez.com/", ["skate", "snowboard"]),
 }
 NEWSLETTER_DAYS = 7  # a mailed code with no end date shows this long
 NEWSLETTER_LOOKBACK = 45  # days of mail read (the Worker keeps 45)
@@ -906,28 +1019,59 @@ def _brand_in(text, sport_ids):
     return ""
 
 
-def find_extra(subject, sport_ids, received, today=None):
-    """An "extra N% off" sale from a store mail's subject, or None."""
+def find_extra(subject, sport_ids, received, today=None, guarded=False):
+    """An "extra N% off" sale from a store mail's subject (or, with
+    ``guarded=True``, a store banner or short mail body line), or None."""
     today = today or datetime.date.today()
-    match = _EXTRA.search(subject or "")
-    if not match:
-        return None
-    percent = int(match.group(1))
-    if not 5 <= percent <= 80:
-        return None
-    after = re.split(r"[.!?|]|\bends?\b|\bthrough\b|\buntil\b|\bwith\b", subject[match.end():], maxsplit=1, flags=re.I)[0]
-    label = _tier_label(after)
-    if not label:
-        label = _brand_in(after, sport_ids) or _brand_in(subject[:match.start()], sport_ids)
-    if not label and re.search(r"\bselect\b", after, re.I):
-        label = "select items"
-    if not label and re.search(r"\bsale\b", after, re.I):
-        label = "sale items"
-    if not label:
-        return None
-    ends = _end_date(subject, received) or (received.isoformat() if _ENDS_TODAY.search(subject) else "")
-    return {"code": "", "auto": True, "ends": ends, "percent": percent,
-            "tiers": [{"percent": percent, "on": label, "extra": True}]}
+    text = str(subject or "")
+    for match in _EXTRA.finditer(text):
+        percent = int(match.group(1))
+        if not 5 <= percent <= 80:
+            continue
+        before = text[max(0, match.start() - 60):match.start()] if guarded else text[:match.start()]
+        after_raw = text[match.end():match.end() + 90] if guarded else text[match.end():]
+        if guarded:
+            if _AUTO_FOR_WHOM.search(before + match.group(0) + after_raw[:30]):
+                continue
+            if _PRICE.search(text[max(0, match.start() - 40):match.end() + 40]):
+                continue
+            if re.search(r"\bup\s+to\s*$", before, re.I):
+                continue
+            after = re.split(r"[.!?\n|•]|\b(?:ends?|through|until|with|exclud|shop|valid|free|shipping|code)\b",
+                             after_raw, maxsplit=1, flags=re.I)[0][:45]
+        else:
+            after = re.split(r"[.!?|]|\bends?\b|\bthrough\b|\buntil\b|\bwith\b", after_raw, maxsplit=1, flags=re.I)[0]
+        label = _tier_label(after)
+        if not label:
+            label = _brand_in(after, sport_ids) or _brand_in(before[-45:] if guarded else before, sport_ids)
+        if not label and re.search(r"\bselect\b", after, re.I):
+            label = "select items"
+        if not label and re.search(r"\bsale\b", after, re.I):
+            label = "sale items"
+        if not label:
+            continue
+        end_window = (before + match.group(0) + after_raw) if guarded else text
+        ends = _end_date(end_window, received)
+        if not ends and (_ENDS_TODAY.search(end_window) or _DAILY_EVENT.search(end_window)):
+            ends = received.isoformat()
+        return {"code": "", "auto": True, "ends": ends, "percent": percent,
+                "tiers": [{"percent": percent, "on": label, "extra": True}]}
+    return None
+
+
+def _mail_body_extra(body, sport_ids, received, today):
+    """Guarded fallback for mail bodies when the subject has no offer."""
+    lines = [" ".join(line.split()) for line in str(body or "").splitlines()[:40]]
+    for index, line in enumerate(lines):
+        if not line or len(line) > 160 or not _EXTRA.search(line):
+            continue
+        deal = find_extra(line, sport_ids, received, today, guarded=True)
+        if deal:
+            if not deal.get("ends") and index + 1 < len(lines):
+                nxt = lines[index + 1]
+                deal["ends"] = _end_date(nxt, received) or (received.isoformat() if _ENDS_TODAY.search(nxt) else "")
+            return deal
+    return None
 
 
 def newsletter_promos(mail, today=None, outcomes=None):
@@ -944,7 +1088,8 @@ def newsletter_promos(mail, today=None, outcomes=None):
             received = datetime.datetime.fromtimestamp(int(entry.get("received_at")), datetime.timezone.utc).date()
         except (TypeError, ValueError, OverflowError, OSError):
             continue
-        subject = " ".join(str(entry.get("subject") or "").split())[:90]
+        subject_raw = str(entry.get("subject") or "")
+        subject = " ".join(subject_raw.split())[:90]
         if _WELCOME_MAIL.search(subject):
             _log_mail(received, store, subject, "welcome mail, skipped")
             if outcomes is not None:
@@ -952,17 +1097,22 @@ def newsletter_promos(mail, today=None, outcomes=None):
                                  "found": 0, "welcome": True})
             continue
         home, sport_ids = NEWSLETTER_STORES[store]
-        text = html_lib.escape(f"{entry.get('subject') or ''}\n{entry.get('text') or ''}", quote=False)
+        body_raw = str(entry.get("text") or "")
+        text = html_lib.escape(f"{subject_raw}\n{body_raw}", quote=False)
         found = find(text, received, sentences=True)
         if not any(not promo["code"] for promo in found):
-            extra = find_extra(str(entry.get("subject") or ""), sport_ids, received, today)
-            if extra:
+            extra = find_extra(subject_raw, sport_ids, received, today) or _mail_body_extra(body_raw, sport_ids, received, today)
+            if extra and not any(promo.get("percent") == extra["percent"] for promo in found):
                 found.append(extra)
+        if _DAILY_EVENT.search(subject_raw):
+            for promo in found:
+                if not promo.get("ends"):
+                    promo["ends"] = received.isoformat()
         _log_mail(received, store, subject, ", ".join(promo["code"] or describe(promo, code=False) for promo in found)
                   or "no code")
         if outcomes is not None:
             outcomes.append({"store": store, "received": received, "subject": subject,
-                             "text": str(entry.get("text") or ""), "found": len(found)})
+                             "text": body_raw, "found": len(found)})
         for promo in found:
             if _WELCOME_CODE.match(promo.get("code") or ""):
                 continue
@@ -1020,10 +1170,16 @@ def all_stores():
 
 def capture_targets(stores=None, fetch=None):
     """[{"store", "urls"}] for ``promo_capture.cjs``: each BROWSER_STORES
-    store any sport reads, with its homepage and PROMO_URLS that robots.txt
+    store any sport reads (plus non-scraped flagship NEWSLETTER_STORES when
+    ``stores`` is None), with its homepage and PROMO_URLS that robots.txt
     allows. A store whose robots.txt can't be read is left out."""
     fetch = fetch or _fetch
-    stores = all_stores() if stores is None else stores
+    if stores is None:
+        stores = dict(all_stores())
+        seen_names = {name for name, _ in stores.values()}
+        for name, (home, sport_ids) in NEWSLETTER_STORES.items():
+            if name in BROWSER_STORES and name not in seen_names:
+                stores[home.rstrip("/")] = (name, list(sport_ids))
     targets = []
     for base, (name, _sports) in stores.items():
         if name not in BROWSER_STORES:
@@ -1100,12 +1256,18 @@ def run(stores=None, today=None, path=PATH, fetch=None, sleep=time.sleep, captur
             for name, entry in sorted(captures.items()):
                 logger.info("Browser capture %s: %s (%s pages)", name, entry["status"], len(entry["pages"]))
         found, read, unseen_by_browser = [], set(), set()
+        store_diags = {}
+        scanned_names = set()
         for index, (base, (name, sport_ids)) in enumerate(stores.items()):
+            scanned_names.add(name)
             if index:
                 sleep(DELAY)
             capture = (captures or {}).get(name)
+            diag = {}
             promos, ok = scan_store(name, base, fetch=fetch, sleep=sleep, today=today,
-                                    captured=(capture or {}).get("pages") or ())
+                                    captured=(capture or {}).get("pages") or (),
+                                    sport_ids=sport_ids, diag=diag)
+            store_diags[name] = diag
             status = (capture or {}).get("status", "error")
             if expected and name in targeted and status == "error":
                 ok = False
@@ -1117,6 +1279,29 @@ def run(stores=None, today=None, path=PATH, fetch=None, sleep=time.sleep, captur
             if ok:
                 read.add(name)
             found.extend(dict(promo, sports=sorted(sport_ids)) for promo in promos)
+        # Non-scraped flagship stores (Jenson USA, Dan's Comp, Competitive
+        # Cyclist) when browser capture succeeded for them.
+        for name, entry in sorted((captures or {}).items()):
+            if name in scanned_names or name not in NEWSLETTER_STORES:
+                continue
+            home, sport_ids = NEWSLETTER_STORES[name]
+            base = home.rstrip("/")
+            if entry.get("status") == "ok":
+                read.add(name)
+            elif expected and name in targeted and entry.get("status") == "blocked":
+                unseen_by_browser.add(name)
+            for page in entry.get("pages") or ():
+                if not isinstance(page, dict) or not page.get("html") or not str(page.get("url") or "").startswith(base):
+                    continue
+                if _is_challenge(page["html"]):
+                    continue
+                page_promos = find(page["html"], today)
+                if not any(not p["code"] for p in page_promos):
+                    deal = find_extra(_banner_text(page["html"]), sport_ids, today, today, guarded=True)
+                    if deal and not any(p.get("percent") == deal["percent"] for p in page_promos):
+                        page_promos.append(deal)
+                for promo in page_promos:
+                    found.append(dict(promo, store=name, url=str(page["url"]), via="browser", sports=sorted(sport_ids)))
         mail = saved_newsletters()
         outcomes = []
         if mail is not None:
@@ -1136,7 +1321,8 @@ def run(stores=None, today=None, path=PATH, fetch=None, sleep=time.sleep, captur
             try:
                 import promo_health
                 promo_health.write(health_path, today=today, current=current, stores=stores, read=read,
-                                   captures=captures, mail=mail, outcomes=outcomes, drops=saved_drops())
+                                   captures=captures, mail=mail, outcomes=outcomes, drops=saved_drops(),
+                                   store_diags=store_diags)
             except Exception as exc:
                 logger.warning("Promo health report not written (%s)", type(exc).__name__)
         return current
@@ -1183,7 +1369,13 @@ def describe(promo, code=True):
     if promo.get("up_to") and offer != "Discount":
         offer = "Up to " + offer
     if promo.get("applies_to"):
-        offer += f" {promo['applies_to']}"
+        applies = promo["applies_to"]
+        if promo.get("reach") == "full-price items" and "full-price" not in applies.lower():
+            offer += f" full-price {applies}"
+        elif promo.get("reach") == "sale items" and "sale" not in applies.lower():
+            offer += f" sale {applies}"
+        else:
+            offer += f" {applies}"
     elif promo.get("reach"):
         offer += f" {promo['reach']}"
     if promo.get("minimum"):

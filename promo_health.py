@@ -80,6 +80,32 @@ def banner_near_misses(captures, today):
     return misses
 
 
+def store_banner_near_misses(store_diags, current):
+    """[(store, url, word)] for plain-HTTP homepages whose top banner uses sale
+    words where the store has no current offer listed."""
+    active_stores = {p.get("store") for p in (current or ()) if p.get("source") != "email"}
+    misses = []
+    for store, diag in sorted((store_diags or {}).items()):
+        if not isinstance(diag, dict) or diag.get("status") != "ok" or store in active_stores:
+            continue
+        word = _near_word(diag.get("banner"))
+        if word:
+            misses.append((store, str(diag.get("url") or ""), word))
+    return misses
+
+
+def store_read_issues(store_diags):
+    """[(store, status, detail)] for plain-HTTP store reads that weren't ok."""
+    issues = []
+    for store, diag in sorted((store_diags or {}).items()):
+        if not isinstance(diag, dict):
+            continue
+        status = diag.get("status")
+        if status and status != "ok":
+            issues.append((store, status, str(diag.get("detail") or "")))
+    return issues
+
+
 def inbox(mail, current, today):
     """[(store, last mail date or None, mails, offers now, silent)] for every
     subscribed store, silent ones first."""
@@ -105,8 +131,9 @@ def inbox(mail, current, today):
     return sorted(rows, key=lambda row: (not row[4], row[0].lower()))
 
 
-def report(today, current, stores, read, captures, mail, outcomes, drops):
+def report(today, current, stores, read, captures, mail, outcomes, drops, store_diags=None):
     """The report as Markdown."""
+    issues = store_read_issues(store_diags)
     lines = [
         "# Promo health",
         "",
@@ -117,6 +144,12 @@ def report(today, current, stores, read, captures, mail, outcomes, drops):
         f"- Offers listed: {len(current or [])} ({sum(1 for p in current or [] if p.get('source') == 'email')} from store mail).",
         f"- Store pages read: {len(read or ())} of {len(stores or {})}.",
     ]
+    if issues:
+        counts = {}
+        for _, status, _ in issues:
+            counts[status] = counts.get(status, 0) + 1
+        parts = [f"{counts[k]} {k}" for k in ("blocked", "robots", "error") if counts.get(k)]
+        lines.append(f"- Store page read issues: {', '.join(parts)} (distinguished from stores with no active promo).")
     if captures is None:
         lines.append("- Browser read: didn't run this check.")
     else:
@@ -141,14 +174,25 @@ def report(today, current, stores, read, captures, mail, outcomes, drops):
               "markdown and shipping offers are skipped on purpose.", ""]
     mail_misses = mail_near_misses(outcomes, today)
     banner_misses = banner_near_misses(captures, today)
-    if mail_misses or banner_misses:
+    seen_banners = {(s, u) for s, u, _ in banner_misses}
+    store_misses = [m for m in store_banner_near_misses(store_diags, current) if (m[0], m[1]) not in seen_banners]
+    if mail_misses or banner_misses or store_misses:
         lines += ["| Where | Store | What | Sale word |", "|---|---|---|---|"]
         for received, store, subject, word in mail_misses[:60]:
             lines.append(f"| Mail {received.isoformat()} | {_cell(store)} | {_cell(subject)} | {_cell(word, 30)} |")
         for store, url, word in banner_misses[:40]:
             lines.append(f"| Browser | {_cell(store)} | {_cell(url, 120)} | {_cell(word, 30)} |")
+        for store, url, word in store_misses[:40]:
+            lines.append(f"| Store page | {_cell(store)} | {_cell(url, 120)} | {_cell(word, 30)} |")
     else:
         lines.append("None.")
+
+    if issues:
+        lines += ["", "## Store page read issues", "",
+                  "Stores that could not be read cleanly over plain HTTP (not counted as zero-promo).", "",
+                  "| Store | Status | Detail |", "|---|---|---|"]
+        for store, status, detail in issues:
+            lines.append(f"| {_cell(store)} | {_cell(status, 20)} | {_cell(detail, 80)} |")
 
     lines += ["", "## Inbox", ""]
     if mail is None:
@@ -191,8 +235,8 @@ def report(today, current, stores, read, captures, mail, outcomes, drops):
     return "\n".join(lines) + "\n"
 
 
-def write(path, today, current, stores, read, captures, mail, outcomes, drops):
-    text = report(today, current, stores, read, captures, mail, outcomes, drops)
+def write(path, today, current, stores, read, captures, mail, outcomes, drops, store_diags=None):
+    text = report(today, current, stores, read, captures, mail, outcomes, drops, store_diags=store_diags)
     folder = os.path.dirname(path)
     if folder:
         os.makedirs(folder, exist_ok=True)

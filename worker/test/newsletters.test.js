@@ -133,6 +133,15 @@ test("a full plain part keeps only the extras the HTML adds", () => {
   assert.equal(text, plain + "\nHoliday helmets\n/discount/HELMET15");
 });
 
+test("HTML comments with old codes and discount links are stripped", () => {
+  const { text } = mailText([
+    "Content-Type: text/html", "",
+    '<!-- <a href="/discount/DEAD20"><img alt="20% OFF WITH CODE DEAD20"></a> --><p>Shop winter gear.</p>',
+  ].join("\r\n"));
+  assert.doesNotMatch(text, /DEAD20/);
+  assert.match(text, /Shop winter gear/);
+});
+
 test("dropped mail is counted by day, domain and reason and listed with the mail", async () => {
   const e = env();
   assert.equal(await receiveEmail(mail({ from: "Shop <news@mail.newstore.example>", id: "<u1@x>" }), e, START), "unknown_sender");
