@@ -9,14 +9,35 @@
     }
 })(typeof window !== "undefined" ? window : globalThis, function () {
     "use strict";
-    const NAV_KEYS = ["sport", "discipline", "view", "scope"];
+    const NAV_KEYS = ["sport", "discipline", "view", "scope", "u", "vid"];
+    function safeWebURL(value) {
+        try {
+            const url = new URL(String(value || ""));
+            return ["https:", "http:"].includes(url.protocol) && !url.username && !url.password ? url.href : "";
+        } catch (_) { return ""; }
+    }
+    function dealURL(baseURL, sportId, productUrl, vid) {
+        const safe = safeWebURL(productUrl);
+        if (!safe) return "";
+        const next = new URL(baseURL);
+        next.search = "";
+        next.hash = "";
+        next.searchParams.set("sport", sportId || "skate");
+        next.searchParams.set("view", "deal");
+        next.searchParams.set("u", safe);
+        if (vid && /^\d+$/.test(String(vid).trim())) next.searchParams.set("vid", String(vid).trim());
+        return next.href;
+    }
     function state(url, config) {
         const parsed = new URL(url);
         const sport = config.sports.find(item => item.id === parsed.searchParams.get("sport")) || config.sports.find(item => item.id === config.defaultSport);
         const view = parsed.searchParams.get("view");
         const scope = (config.exploreScopes || []).find(item => item.sport === sport.id && item.id === parsed.searchParams.get("scope"));
         const globalSearch = view === "search" && Boolean((parsed.searchParams.get("q") || "").trim());
-        return { sport, scope: view === "explore" ? scope : null, globalSearch };
+        const dealUrl = view === "deal" ? safeWebURL(parsed.searchParams.get("u") || "") : "";
+        const dealVid = dealUrl ? (parsed.searchParams.get("vid") || "").trim() : "";
+        const productDetail = Boolean(dealUrl);
+        return { sport, scope: view === "explore" ? scope : null, globalSearch, productDetail, dealUrl, dealVid };
     }
     function clearCatalogQuery(params, config) {
         const keys = new Set(config.skateQueryKeys || []);
@@ -36,12 +57,14 @@
         // starts fresh. A sport without a catalog keeps them for the way back.
         const currentState = state(url, config);
         const current = currentState.sport;
-        if ((current.id !== sport.id || currentState.scope || currentState.globalSearch) && hasCatalog(current) && hasCatalog(sport)) clearCatalogQuery(next.searchParams, config);
+        if ((current.id !== sport.id || currentState.scope || currentState.globalSearch || currentState.productDetail) && hasCatalog(current) && hasCatalog(sport)) clearCatalogQuery(next.searchParams, config);
         if (currentState.globalSearch) next.searchParams.delete("q");
         next.searchParams.set("sport", sport.id);
         next.searchParams.delete("discipline");
         next.searchParams.delete("view");
         next.searchParams.delete("scope");
+        next.searchParams.delete("u");
+        next.searchParams.delete("vid");
         return next;
     }
     // Global category navigation starts fresh; sidebar category facets do not.
@@ -668,7 +691,7 @@
         return { setActive, setSearch, normKey };
     }
 
-    function mountGlobalSearch(win, config, { crossSport, loadCards, searchLabels, onClear }) {
+    function mountGlobalSearch(win, config, { crossSport, loadCards, loadSportDetailData, loadPromos, searchLabels, onClear, onOpenDeal }) {
         const doc = win.document;
         const panel = doc.getElementById("globalSearch");
         const title = doc.getElementById("globalSearchTitle");
@@ -787,53 +810,8 @@
         let priceTimer = null;
         const facetSearchQuery = { brands: "", stores: "" };
         const collapsedSections = new Set();
-        const sportDataCache = new Map();
-        let promosPromise = null;
 
-        function sportBaseURL(sportId) {
-            const entry = (config.sports || []).find(s => s.id === sportId);
-            if (!entry || !entry.catalog) return "";
-            try {
-                return new URL(entry.catalog, win.location.href).href;
-            } catch (_) { return ""; }
-        }
-        function fetchJsonSafe(url) {
-            if (!url) return Promise.resolve(null);
-            return win.fetch(url).then(res => (res.ok ? res.json() : null)).catch(() => null);
-        }
-        function loadSportDetailData(sportId) {
-            if (!sportDataCache.has(sportId)) {
-                const base = sportBaseURL(sportId);
-                if (!base) {
-                    sportDataCache.set(sportId, Promise.resolve({ catalog: null, history: null, technical: null }));
-                } else {
-                    const catUrl = new URL("catalog.json", base).href;
-                    const histUrl = new URL("history.json", base).href;
-                    const techUrl = new URL("technical.json", base).href;
-                    sportDataCache.set(sportId, Promise.all([
-                        fetchJsonSafe(catUrl),
-                        fetchJsonSafe(histUrl),
-                        fetchJsonSafe(techUrl),
-                    ]).then(([catalog, history, technical]) => ({ catalog, history, technical })));
-                }
-            }
-            return sportDataCache.get(sportId);
-        }
-        function loadPromos() {
-            if (!promosPromise) {
-                promosPromise = config.topDealsURL
-                    ? fetchJsonSafe(config.topDealsURL).then(data => (data && Array.isArray(data.promos) ? data.promos : []))
-                    : Promise.resolve([]);
-            }
-            return promosPromise;
-        }
-
-        function webURL(value) {
-            try {
-                const url = new URL(value);
-                return ["https:", "http:"].includes(url.protocol) && !url.username && !url.password ? url.href : "";
-            } catch (_) { return ""; }
-        }
+        function webURL(value) { return safeWebURL(value); }
         function el(tag, className, text) {
             const node = doc.createElement(tag);
             if (className) node.className = className;
@@ -1491,7 +1469,20 @@
                 starBtn.dataset.starUrl = href;
                 starBtn.setAttribute("aria-pressed", String(starred));
                 starBtn.addEventListener("click", () => toggleStarUrl(href));
-                ctaRow.append(shopLink, starBtn);
+                const detailHref = dealURL(win.location.href, sport, href);
+                if (detailHref && onOpenDeal) {
+                    const detailLink = el("a", "gs-qv-detail-btn", "Full details →");
+                    detailLink.href = detailHref;
+                    detailLink.addEventListener("click", event => {
+                        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+                        event.preventDefault();
+                        closeQuickView();
+                        onOpenDeal(sport, href);
+                    });
+                    ctaRow.append(shopLink, starBtn, detailLink);
+                } else {
+                    ctaRow.append(shopLink, starBtn);
+                }
                 summary.append(ctaRow);
                 hero.append(summary);
                 qvBody.append(hero);
@@ -2004,6 +1995,695 @@
         return { setActive, show };
     }
 
+    function mountProductDetail(win, config, { loadSportDetailData, loadPromos, searchLabels, onBack, onOpenDeal, onBrowseSport, onSearchSimilar }) {
+        const doc = win.document;
+        const panel = doc.getElementById("productDetail");
+        const backBtn = doc.getElementById("productDetailBack");
+        const crumbNav = doc.getElementById("productDetailCrumb");
+        const body = doc.getElementById("productDetailBody");
+        if (!panel || !body) return { setActive() {}, show() {} };
+
+        const STAR_KEY = "salesscraper2.stars";
+        const moneyUsd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
+        const gf = () => win.ShredGlobalFilters || null;
+
+        let active = false;
+        let runSeq = 0;
+        let currentSport = "";
+        let currentUrl = "";
+
+        function el(tag, className, text) {
+            const node = doc.createElement(tag);
+            if (className) node.className = className;
+            if (text != null) node.textContent = text;
+            return node;
+        }
+        function fmtMoney(val, currency) {
+            const num = Number(val);
+            if (!Number.isFinite(num)) return "";
+            if (String(currency || "USD").toUpperCase() === "EUR") return "€" + num.toFixed(2);
+            return moneyUsd.format(num);
+        }
+        function normalizeStoreKey(name) {
+            return String(name || "").toLowerCase().replace(/[^a-z0-9]+/g, "");
+        }
+        function shoeOfferMap(raw) {
+            const map = Object.create(null);
+            String(raw || "").split(",").forEach(part => {
+                const bits = part.split(":");
+                if (bits.length < 2) return;
+                const price = parseFloat(bits[1]);
+                if (!bits[0] || !Number.isFinite(price)) return;
+                map[bits[0].trim()] = price;
+            });
+            return map;
+        }
+        function offerVariantUrl(baseUrl, offer) {
+            const base = String(baseUrl || "");
+            const vid = offer && offer.vid ? String(offer.vid).trim() : "";
+            if (!vid || !/^\d+$/.test(vid) || !base.includes("/products/") || base.includes("?")) return safeWebURL(base);
+            return safeWebURL(base + "?variant=" + vid) || safeWebURL(base);
+        }
+        function readStars() {
+            try {
+                const raw = win.localStorage && win.localStorage.getItem(STAR_KEY);
+                const parsed = raw ? JSON.parse(raw) : [];
+                return new Set(Array.isArray(parsed) ? parsed : []);
+            } catch (_) { return new Set(); }
+        }
+        function writeStars(set) {
+            try {
+                if (win.localStorage) win.localStorage.setItem(STAR_KEY, JSON.stringify(Array.from(set)));
+            } catch (_) { /* ignore private mode */ }
+        }
+        function toggleStar(url, btn) {
+            if (!url) return;
+            const stars = readStars();
+            const next = !stars.has(url);
+            if (next) stars.add(url);
+            else stars.delete(url);
+            writeStars(stars);
+            if (btn) {
+                btn.setAttribute("aria-pressed", String(next));
+                btn.textContent = next ? "★ Watching" : "☆ Watch deal";
+                btn.classList.toggle("is-starred", next);
+            }
+        }
+        function buildInteractiveChart(dailyPoints, currency, firstSeen) {
+            const pts = (Array.isArray(dailyPoints) ? dailyPoints : [])
+                .map(p => (Array.isArray(p) && p.length >= 2 ? [String(p[0] || ""), Number(p[1])] : null))
+                .filter(p => p && Number.isFinite(p[1]) && p[1] > 0);
+            const card = el("section", "pd-card pd-history-card");
+            card.append(el("h2", "pd-card-title", "Price history"));
+            if (!pts.length) {
+                card.append(el("p", "pd-muted", firstSeen ? "First seen on " + firstSeen + ". No multi-day price history tracked yet." : "No tracked price history yet."));
+                return card;
+            }
+            const prices = pts.map(p => p[1]);
+            const low = Math.min(...prices);
+            const high = Math.max(...prices);
+            const avg = prices.reduce((s, n) => s + n, 0) / prices.length;
+            const firstDate = pts[0][0].slice(0, 10);
+            const lastDate = pts[pts.length - 1][0].slice(0, 10);
+
+            if (pts.length >= 2) {
+                const ns = "http://www.w3.org/2000/svg";
+                const W = 720, H = 150, padL = 14, padR = 14, padT = 14, padB = 22;
+                const svg = doc.createElementNS(ns, "svg");
+                svg.setAttribute("class", "pd-chart-svg");
+                svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+                svg.setAttribute("role", "img");
+                svg.setAttribute("aria-label", "Price history from " + firstDate + " to " + lastDate + ": low " + fmtMoney(low, currency) + ", avg " + fmtMoney(avg, currency) + ", high " + fmtMoney(high, currency));
+
+                const span = high - low;
+                const xFor = i => padL + (i / (pts.length - 1)) * (W - padL - padR);
+                const yFor = val => span < 0.01 ? (padT + (H - padB)) / 2 : (H - padB) - ((val - low) / span) * (H - padT - padB);
+
+                const avgY = yFor(avg).toFixed(1);
+                const avgLine = doc.createElementNS(ns, "line");
+                avgLine.setAttribute("x1", String(padL));
+                avgLine.setAttribute("x2", String(W - padR));
+                avgLine.setAttribute("y1", avgY);
+                avgLine.setAttribute("y2", avgY);
+                avgLine.setAttribute("class", "pd-chart-avg");
+                svg.append(avgLine);
+
+                const coords = pts.map((p, i) => [xFor(i), yFor(p[1]), p[0].slice(0, 10), p[1]]);
+                const lineD = coords.map((c, i) => (i === 0 ? "M" : "L") + c[0].toFixed(1) + "," + c[1].toFixed(1)).join(" ");
+                const areaD = lineD + " L" + coords[coords.length - 1][0].toFixed(1) + "," + (H - padB) +
+                    " L" + coords[0][0].toFixed(1) + "," + (H - padB) + " Z";
+                const area = doc.createElementNS(ns, "path");
+                area.setAttribute("d", areaD);
+                area.setAttribute("class", "pd-chart-area");
+                const path = doc.createElementNS(ns, "path");
+                path.setAttribute("d", lineD);
+                path.setAttribute("class", "pd-chart-line");
+                svg.append(area, path);
+
+                // Highlight earliest lowest-price point in gold
+                const lowIdx = prices.indexOf(low);
+                if (lowIdx >= 0) {
+                    const lowDot = doc.createElementNS(ns, "circle");
+                    lowDot.setAttribute("cx", coords[lowIdx][0].toFixed(1));
+                    lowDot.setAttribute("cy", coords[lowIdx][1].toFixed(1));
+                    lowDot.setAttribute("r", "4.5");
+                    lowDot.setAttribute("class", "pd-chart-low-dot");
+                    svg.append(lowDot);
+                }
+
+                // Interactive hover/tap indicator dot
+                const focusDot = doc.createElementNS(ns, "circle");
+                focusDot.setAttribute("cx", coords[coords.length - 1][0].toFixed(1));
+                focusDot.setAttribute("cy", coords[coords.length - 1][1].toFixed(1));
+                focusDot.setAttribute("r", "5");
+                focusDot.setAttribute("class", "pd-chart-focus-dot");
+                svg.append(focusDot);
+
+                const axisStart = doc.createElementNS(ns, "text");
+                axisStart.setAttribute("x", String(padL));
+                axisStart.setAttribute("y", String(H - 5));
+                axisStart.setAttribute("class", "pd-chart-axis");
+                axisStart.textContent = firstDate;
+                const axisEnd = doc.createElementNS(ns, "text");
+                axisEnd.setAttribute("x", String(W - padR));
+                axisEnd.setAttribute("y", String(H - 5));
+                axisEnd.setAttribute("text-anchor", "end");
+                axisEnd.setAttribute("class", "pd-chart-axis");
+                axisEnd.textContent = lastDate;
+                svg.append(axisStart, axisEnd);
+
+                const readout = el("p", "pd-chart-readout", "Latest (" + lastDate + "): " + fmtMoney(pts[pts.length - 1][1], currency));
+                const pickAt = clientX => {
+                    const rect = svg.getBoundingClientRect();
+                    if (!rect.width) return;
+                    const relX = ((clientX - rect.left) / rect.width) * W;
+                    let best = coords[0], bestDist = Infinity;
+                    for (const c of coords) {
+                        const d = Math.abs(c[0] - relX);
+                        if (d < bestDist) { bestDist = d; best = c; }
+                    }
+                    focusDot.setAttribute("cx", best[0].toFixed(1));
+                    focusDot.setAttribute("cy", best[1].toFixed(1));
+                    readout.textContent = best[2] + ": " + fmtMoney(best[3], currency);
+                };
+                svg.addEventListener("pointermove", e => pickAt(e.clientX));
+                svg.addEventListener("click", e => pickAt(e.clientX));
+                card.append(svg, readout);
+            } else {
+                card.append(el("p", "pd-muted", "Only one tracked price (" + fmtMoney(pts[0][1], currency) + " on " + firstDate + "). Not enough history to chart yet."));
+            }
+
+            const stats = el("div", "pd-stats-grid");
+            const addStat = (label, value) => {
+                const cell = el("div", "pd-stat");
+                cell.append(el("span", "pd-stat-label", label), el("strong", "pd-stat-val", value));
+                stats.append(cell);
+            };
+            addStat("Tracked low", fmtMoney(low, currency));
+            addStat("Tracked average", fmtMoney(avg, currency));
+            addStat("Tracked high", fmtMoney(high, currency));
+            addStat("Observation window", firstDate === lastDate ? firstDate : firstDate + " → " + lastDate);
+            card.append(stats);
+            return card;
+        }
+        function collectSpecs(catItem, techItem, techFields) {
+            const rows = [];
+            const seen = new Set();
+            const add = (label, value) => {
+                const txt = String(value == null ? "" : value).trim();
+                if (!txt || seen.has(label)) return;
+                seen.add(label);
+                rows.push([label, txt]);
+            };
+            if (catItem) {
+                add("Brand", catItem.brand);
+                add("Category", catItem.part);
+                add("Width", catItem.widths ? String(catItem.widths).split(",").map(v => v.trim().endsWith('"') ? v.trim() : v.trim() + '"').join(", ") : "");
+                add("Length", catItem.length);
+                add("Wheelbase", catItem.wheelbase);
+                add("Deck shape", catItem.deckshape);
+                add("Diameter", catItem.diameters ? String(catItem.diameters).split(",").map(v => v.trim() + "mm").join(", ") : "");
+                add("Durometer", catItem.duros);
+                add("Wheel shape", catItem.shape);
+                add("Truck size", catItem.trucksize);
+                add("Truck height", catItem.truckheight);
+                add("Construction", catItem.construction);
+                add("Bearing type", catItem.bearingtype);
+                add("Certification", catItem.helmetcert);
+                add("Rotational protection", catItem.helmetrot);
+                add("Gender", catItem.gender);
+                add("Condition", catItem.condition);
+            }
+            if (techItem && Array.isArray(techItem.offers) && techItem.offers.length) {
+                const fieldMap = new Map((techFields || []).map(f => [f.key, f.label || f.key]));
+                const aggregated = new Map();
+                for (const off of techItem.offers) {
+                    if (off.available === false) continue;
+                    const sp = off.specs || {};
+                    for (const [k, vals] of Object.entries(sp)) {
+                        if (k === "shoe_size") continue; // Shown in dedicated size chips
+                        if (!Array.isArray(vals) || !vals.length) continue;
+                        if (!aggregated.has(k)) aggregated.set(k, new Set());
+                        for (const v of vals) aggregated.get(k).add(String(v));
+                    }
+                }
+                for (const [k, set] of aggregated.entries()) {
+                    add(fieldMap.get(k) || k.replace(/_/g, " "), Array.from(set).join(", "));
+                }
+            }
+            return rows;
+        }
+        function buildScoreCard(catItem) {
+            if (!catItem || (!catItem.why && catItem.score == null)) return null;
+            const card = el("section", "pd-card");
+            const scoreNum = Number(catItem.score);
+            const titleText = Number.isFinite(scoreNum) ? "Deal score · " + Math.round(scoreNum) + " / 100" : "Deal score";
+            card.append(el("h2", "pd-card-title", titleText));
+            const why = catItem.why || {};
+            const parts = Array.isArray(why.p) ? why.p : [];
+            const detail = why.d || {};
+            const labels = parts.length === 3
+                ? [["Discount", parts[0], detail.d], ["Historical low", parts[1], detail.l], ["Recent price drop", parts[2], detail.r]]
+                : [["Discount", parts[0], detail.d], ["Historical low", parts[1], detail.l], ["Recent price drop", parts[2], detail.r], ["Popular size", parts[3], detail.s]];
+            if (parts.length) {
+                const dl = el("dl", "pd-spec-list");
+                for (const [lbl, pts, note] of labels) {
+                    if (pts == null) continue;
+                    const dt = el("dt", "", lbl);
+                    const dd = el("dd", "", "+" + pts + " pts" + (note ? " (" + note + ")" : ""));
+                    dl.append(dt, dd);
+                }
+                card.append(dl);
+            }
+            if (Array.isArray(why.n) && why.n.length) {
+                card.append(el("p", "pd-muted", why.n.join(" · ")));
+            }
+            return card;
+        }
+        function findRelated(catalog, sportId, selfId, catItem) {
+            if (!catalog || !catalog.items || !catItem || !catItem.brand || !catItem.part) return [];
+            const wantBrand = String(catItem.brand).toLowerCase();
+            const wantPart = String(catItem.part);
+            const out = [];
+            for (const id of catalog.order || []) {
+                if (id === selfId) continue;
+                const it = catalog.items[id];
+                if (!it || it.removed || it.soldout || !it.url || !it.name) continue;
+                if (it.url === catItem.url) continue;
+                if (String(it.part || "") !== wantPart) continue;
+                if (String(it.brand || "").toLowerCase() !== wantBrand) continue;
+                out.push({ id, item: it });
+                if (out.length >= 6) break;
+            }
+            return out;
+        }
+        function renderUnavailable(sportId, productUrl, histEntry) {
+            const sportName = searchLabels[sportId] || sportId;
+            if (crumbNav) {
+                crumbNav.replaceChildren();
+                const sportLink = el("a", "pd-crumb-link", sportName);
+                sportLink.href = navigate(win.location.href, config, sportId).href;
+                sportLink.addEventListener("click", e => { e.preventDefault(); onBrowseSport && onBrowseSport(sportId); });
+                crumbNav.append(sportLink, el("span", "pd-crumb-sep", "›"), el("span", "", "Unavailable deal"));
+            }
+            body.replaceChildren();
+            const box = el("section", "pd-card pd-unavailable");
+            const h1 = el("h1", "pd-title", "This deal is no longer active");
+            h1.id = "productDetailTitle";
+            box.append(h1);
+            box.append(el("p", "pd-muted", "This listing may have sold out or returned to full price since the last " + sportName + " catalog update."));
+            const ctas = el("div", "pd-ctas");
+            const checkStore = el("a", "pd-shop-btn", "Check at retailer ↗");
+            checkStore.href = productUrl;
+            checkStore.target = "_blank";
+            checkStore.rel = "noopener";
+            const browseBtn = el("button", "pd-secondary-btn", "Browse " + sportName + " deals");
+            browseBtn.type = "button";
+            browseBtn.addEventListener("click", () => onBrowseSport && onBrowseSport(sportId));
+            ctas.append(checkStore, browseBtn);
+            try {
+                const slug = new URL(productUrl).pathname.split("/").filter(Boolean).pop() || "";
+                const guessQuery = slug.replace(/[-_]+/g, " ").replace(/\b\d+\b/g, "").trim().split(/\s+/).slice(0, 4).join(" ");
+                if (guessQuery.length >= 3 && onSearchSimilar) {
+                    const searchBtn = el("button", "pd-secondary-btn", 'Search similar ("' + guessQuery + '")');
+                    searchBtn.type = "button";
+                    searchBtn.addEventListener("click", () => onSearchSimilar(guessQuery));
+                    ctas.append(searchBtn);
+                }
+            } catch (_) { /* ignore */ }
+            box.append(ctas);
+            body.append(box);
+            if (histEntry && Array.isArray(histEntry.daily) && histEntry.daily.length) {
+                body.append(buildInteractiveChart(histEntry.daily, "USD", ""));
+            }
+            doc.title = "Unavailable deal — " + config.brand.name;
+        }
+        async function show(sportId, productUrl, vid) {
+            const safeUrl = safeWebURL(productUrl);
+            if (!safeUrl) return;
+            currentSport = sportId || config.defaultSport;
+            currentUrl = safeUrl;
+            const seq = ++runSeq;
+            body.replaceChildren();
+            const loading = el("div", "pd-card pd-loading-card");
+            const h = el("h1", "pd-title", "Loading deal details…");
+            h.id = "productDetailTitle";
+            loading.append(h, el("p", "pd-muted", "Fetching catalog details, price history, and variant availability…"));
+            body.append(loading);
+
+            const [sportData, promos] = await Promise.all([
+                loadSportDetailData(currentSport),
+                loadPromos(),
+            ]);
+            if (seq !== runSeq || !active || currentUrl !== safeUrl) return;
+
+            const catalog = sportData && sportData.catalog;
+            const history = sportData && sportData.history;
+            const technical = sportData && sportData.technical;
+            let selfId = "";
+            let catItem = null;
+            if (catalog && catalog.items) {
+                for (const [id, it] of Object.entries(catalog.items)) {
+                    if (it && it.url === safeUrl) { selfId = id; catItem = it; break; }
+                }
+            }
+            const histItems = (history && history.items) || {};
+            const histEntry = histItems[safeUrl] || (selfId ? histItems["#" + selfId] : null) || null;
+            const techItems = (technical && technical.items) || {};
+            const techItem = techItems[safeUrl] || null;
+
+            if (!catItem) {
+                renderUnavailable(currentSport, safeUrl, histEntry);
+                return;
+            }
+
+            const sportName = searchLabels[currentSport] || currentSport;
+            const api = gf();
+            const catText = api ? api.partLabel(currentSport, catItem.part) : (catItem.part || "");
+            if (crumbNav) {
+                crumbNav.replaceChildren();
+                const sLink = el("a", "pd-crumb-link", sportName);
+                sLink.href = navigate(win.location.href, config, currentSport).href;
+                sLink.addEventListener("click", e => { e.preventDefault(); onBrowseSport && onBrowseSport(currentSport); });
+                crumbNav.append(sLink);
+                if (catText) {
+                    crumbNav.append(el("span", "pd-crumb-sep", "›"), el("span", "", catText));
+                }
+            }
+
+            doc.title = (catItem.name || "Deal") + " — " + config.brand.name;
+            body.replaceChildren();
+
+            const currency = catItem.currency || "USD";
+            const hero = el("section", "pd-card pd-hero");
+
+            // Left: gallery + thumbnails + color swatches
+            const mediaCol = el("div", "pd-media");
+            const photoFrame = el("div", "pd-photo-frame");
+            const mainImg = doc.createElement("img");
+            mainImg.alt = catItem.name || "Product photo";
+            const images = [];
+            const addImg = u => { const s = safeWebURL(u); if (s && !images.includes(s)) images.push(s); };
+            addImg(catItem.image);
+            if (histEntry && Array.isArray(histEntry.images)) histEntry.images.forEach(addImg);
+            if (images.length) {
+                const fallback = el("span", "pd-muted", "Photo unavailable");
+                fallback.hidden = true;
+                mainImg.src = images[0];
+                mainImg.addEventListener("error", () => { mainImg.hidden = true; fallback.hidden = false; });
+                photoFrame.append(mainImg, fallback);
+            } else {
+                photoFrame.append(el("span", "pd-muted", "Photo unavailable"));
+            }
+            mediaCol.append(photoFrame);
+
+            if (images.length > 1) {
+                const thumbs = el("div", "pd-thumbs");
+                images.slice(0, 6).forEach((src, i) => {
+                    const btn = el("button", "pd-thumb" + (i === 0 ? " is-active" : ""));
+                    btn.type = "button";
+                    btn.setAttribute("aria-label", "View photo " + (i + 1));
+                    const tImg = doc.createElement("img");
+                    tImg.src = src;
+                    tImg.alt = "";
+                    tImg.loading = "lazy";
+                    tImg.addEventListener("error", () => btn.remove(), { once: true });
+                    btn.append(tImg);
+                    btn.addEventListener("click", () => {
+                        mainImg.hidden = false;
+                        const fb = photoFrame.querySelector(".pd-muted");
+                        if (fb) fb.hidden = true;
+                        mainImg.src = src;
+                        thumbs.querySelectorAll(".pd-thumb").forEach(b => b.classList.toggle("is-active", b === btn));
+                    });
+                    thumbs.append(btn);
+                });
+                mediaCol.append(thumbs);
+            }
+
+            // Right: identity, pricing, promo, sizes, CTAs
+            const infoCol = el("div", "pd-info");
+            const tag = el("span", "top-deal-tag", sportName + (catText ? " · " + catText : ""));
+            tag.dataset.sport = currentSport;
+            const kicker = el("p", "pd-kicker", [catItem.store, catItem.brand].filter(Boolean).join(" · "));
+            const titleEl = el("h1", "pd-title", catItem.name || "Deal details");
+            titleEl.id = "productDetailTitle";
+
+            const priceRow = el("div", "pd-pricing");
+            const nowEl = el("strong", "pd-now", fmtMoney(catItem.price, currency));
+            const wasEl = el("span", "pd-was", Number(catItem.original) > Number(catItem.price) ? "Was " + fmtMoney(catItem.original, currency) : "");
+            if (!wasEl.textContent) wasEl.hidden = true;
+            const pctEl = el("span", "pd-pct", Number(catItem.discount) > 0 ? Math.round(Number(catItem.discount)) + "% off" : "");
+            if (!pctEl.textContent) pctEl.hidden = true;
+            priceRow.append(nowEl, wasEl, pctEl);
+
+            const badges = el("div", "pd-badges");
+            if (catItem.lowest) badges.append(el("span", "top-deal-badge top-deal-badge-low", "All-time low"));
+            if (catItem.drop) badges.append(el("span", "top-deal-badge top-deal-badge-drop", "Just dropped"));
+            if (catItem.added) badges.append(el("span", "top-deal-badge top-deal-badge-new", "New"));
+            if (catItem.soldout) badges.append(el("span", "pd-badge-soldout", "Sold out"));
+
+            infoCol.append(tag, kicker, titleEl, priceRow);
+            if (badges.childNodes.length) infoCol.append(badges);
+
+            // Interactive color swatches (catItem.sw)
+            if (Array.isArray(catItem.sw) && catItem.sw.length >= 2) {
+                const swBox = el("div", "pd-swatches");
+                const swHead = el("p", "pd-sublabel", "Sale colors: ");
+                const swName = el("strong", "", String(catItem.sw[0][0] || ""));
+                swHead.append(swName);
+                const swRow = el("div", "pd-swatch-row");
+                catItem.sw.forEach((entry, idx) => {
+                    const [cName, cImg, cPrice, cWas] = entry;
+                    const btn = el("button", "pd-swatch-btn" + (idx === 0 ? " is-selected" : ""));
+                    btn.type = "button";
+                    btn.setAttribute("aria-pressed", String(idx === 0));
+                    btn.setAttribute("aria-label", cName + ", " + fmtMoney(cPrice, currency));
+                    btn.title = String(cName || "");
+                    const img = doc.createElement("img");
+                    img.src = safeWebURL(cImg);
+                    img.alt = "";
+                    img.loading = "lazy";
+                    btn.append(img);
+                    btn.addEventListener("click", () => {
+                        swName.textContent = String(cName || "");
+                        if (safeWebURL(cImg)) { mainImg.hidden = false; mainImg.src = safeWebURL(cImg); }
+                        if (Number.isFinite(Number(cPrice))) nowEl.textContent = fmtMoney(cPrice, currency);
+                        if (Number.isFinite(Number(cWas)) && Number(cWas) > Number(cPrice)) {
+                            wasEl.textContent = "Was " + fmtMoney(cWas, currency);
+                            wasEl.hidden = false;
+                            pctEl.textContent = Math.round(100 * (1 - Number(cPrice) / Number(cWas))) + "% off";
+                            pctEl.hidden = false;
+                        }
+                        swRow.querySelectorAll(".pd-swatch-btn").forEach(b => {
+                            const on = b === btn;
+                            b.classList.toggle("is-selected", on);
+                            b.setAttribute("aria-pressed", String(on));
+                        });
+                    });
+                    swRow.append(btn);
+                });
+                swBox.append(swHead, swRow);
+                infoCol.append(swBox);
+            }
+
+            // Active Store Promo
+            const storeKey = normalizeStoreKey(catItem.store);
+            const matchedPromo = (promos || []).find(p => normalizeStoreKey(p.store) === storeKey);
+            if (matchedPromo) {
+                const promoBox = el("div", "gs-qv-promo");
+                const headline = matchedPromo.headline || (matchedPromo.percent ? matchedPromo.percent + "% off" : "Store promo");
+                promoBox.append(el("span", "gs-qv-promo-text", (matchedPromo.store || catItem.store) + " promo: " + headline));
+                if (matchedPromo.code) {
+                    const codeBtn = el("button", "gs-qv-promo-code", matchedPromo.code + " · Copy");
+                    codeBtn.type = "button";
+                    codeBtn.addEventListener("click", () => {
+                        if (win.navigator && win.navigator.clipboard) win.navigator.clipboard.writeText(matchedPromo.code).catch(() => {});
+                        codeBtn.textContent = matchedPromo.code + " · Copied";
+                    });
+                    promoBox.append(codeBtn);
+                }
+                infoCol.append(promoBox);
+            }
+
+            // In-stock sale sizes / variants
+            const sizeEntries = [];
+            const seenSz = new Set();
+            let primaryRetailerHref = safeWebURL(catItem.link || safeUrl) || safeUrl;
+            if (techItem && Array.isArray(techItem.offers) && techItem.offers.length) {
+                const avail = techItem.offers.every(o => o.available !== false)
+                    ? techItem.offers
+                    : techItem.offers.filter(o => o.available !== false);
+                for (const off of avail) {
+                    const rawLbl = off.size_label || (off.specs && (off.specs.shoe_size || off.specs.prot_size || off.specs.apparel_size ||
+                        off.specs.board_size || off.specs.length || off.specs.frame_size || off.specs.boot_size ||
+                        off.specs.mondo || off.specs.binding_size)) || "";
+                    const lbl = Array.isArray(rawLbl) ? String(rawLbl[0] || "").trim() : String(rawLbl || "").trim();
+                    if (!lbl) continue;
+                    const oPrice = Number(off.price);
+                    const key = lbl + "|" + (Number.isFinite(oPrice) ? oPrice.toFixed(2) : "");
+                    if (seenSz.has(key)) continue;
+                    seenSz.add(key);
+                    const vUrl = offerVariantUrl(safeUrl, off);
+                    const isPicked = Boolean(vid && off.vid && String(off.vid) === String(vid));
+                    if (isPicked && vUrl) primaryRetailerHref = vUrl;
+                    sizeEntries.push({ label: lbl, price: Number.isFinite(oPrice) && oPrice > 0 ? oPrice : null, url: vUrl, picked: isPicked });
+                }
+            } else if (catItem.shoesize) {
+                const sPrices = shoeOfferMap(catItem.shoeprices);
+                for (const sz of String(catItem.shoesize).split(",").map(s => s.trim()).filter(Boolean)) {
+                    if (seenSz.has(sz)) continue;
+                    seenSz.add(sz);
+                    const p = Object.prototype.hasOwnProperty.call(sPrices, sz) ? sPrices[sz] : null;
+                    sizeEntries.push({ label: sz, price: p, url: primaryRetailerHref, picked: false });
+                }
+            }
+            if (sizeEntries.length) {
+                const sizeBox = el("div", "pd-sizes-box");
+                sizeBox.append(el("p", "pd-sublabel", "In-stock sale sizes (" + sizeEntries.length + ")"));
+                const rowEl = el("div", "gs-qv-sizes");
+                const baseP = Number(catItem.price);
+                for (const entry of sizeEntries.slice(0, 40)) {
+                    const chip = el("a", "gs-qv-size-chip" + (entry.picked ? " is-picked" : ""));
+                    chip.href = entry.url || primaryRetailerHref;
+                    chip.target = "_blank";
+                    chip.rel = "noopener";
+                    chip.append(el("span", "gs-qv-size-label", entry.label));
+                    if (entry.price != null && (!Number.isFinite(baseP) || Math.abs(entry.price - baseP) >= 0.01)) {
+                        chip.append(el("span", "gs-qv-size-price", fmtMoney(entry.price, currency)));
+                    }
+                    rowEl.append(chip);
+                }
+                sizeBox.append(rowEl);
+                infoCol.append(sizeBox);
+            }
+
+            // Primary CTAs
+            const ctas = el("div", "pd-ctas");
+            const shopBtn = el("a", "pd-shop-btn", "View at " + (catItem.store || "retailer") + " ↗");
+            shopBtn.href = primaryRetailerHref;
+            shopBtn.target = "_blank";
+            shopBtn.rel = "noopener";
+
+            const starred = readStars().has(safeUrl);
+            const starBtn = el("button", "pd-secondary-btn pd-star-btn" + (starred ? " is-starred" : ""), starred ? "★ Watching" : "☆ Watch deal");
+            starBtn.type = "button";
+            starBtn.setAttribute("aria-pressed", String(starred));
+            starBtn.addEventListener("click", () => toggleStar(safeUrl, starBtn));
+
+            const shareBtn = el("button", "pd-secondary-btn", "Copy deal link");
+            shareBtn.type = "button";
+            shareBtn.addEventListener("click", () => {
+                const shareHref = dealURL(win.location.href, currentSport, safeUrl, vid) || win.location.href;
+                if (win.navigator && win.navigator.clipboard) win.navigator.clipboard.writeText(shareHref).catch(() => {});
+                shareBtn.textContent = "Link copied";
+            });
+            ctas.append(shopBtn, starBtn, shareBtn);
+            infoCol.append(ctas);
+
+            if (catItem.first) {
+                infoCol.append(el("p", "pd-meta-foot", "First tracked " + catItem.first + (catalog && catalog.generated ? " · Catalog updated " + String(catalog.generated).slice(0, 10) : "")));
+            }
+
+            hero.append(mediaCol, infoCol);
+            body.append(hero);
+
+            // Price History Card
+            body.append(buildInteractiveChart(histEntry && histEntry.daily, currency, catItem.first || ""));
+
+            // Deal Score + Specs two-column row
+            const scoreCard = buildScoreCard(catItem);
+            const specRows = collectSpecs(catItem, techItem, technical && technical.fields);
+            let specCard = null;
+            if (specRows.length) {
+                specCard = el("section", "pd-card");
+                specCard.append(el("h2", "pd-card-title", "Specifications"));
+                const dl = el("dl", "pd-spec-list");
+                for (const [k, v] of specRows) {
+                    dl.append(el("dt", "", k), el("dd", "", v));
+                }
+                specCard.append(dl);
+            }
+            if (scoreCard || specCard) {
+                const split = el("div", "pd-two-col");
+                if (scoreCard) split.append(scoreCard);
+                if (specCard) split.append(specCard);
+                body.append(split);
+            }
+
+            // Compare across stores
+            if (Array.isArray(catItem.offers) && catItem.offers.length > 1) {
+                const cmpCard = el("section", "pd-card");
+                cmpCard.append(el("h2", "pd-card-title", "Compare across stores (" + catItem.offers.length + ")"));
+                const sortedOffers = [...catItem.offers].sort((a, b) => (Number(a.price) || 1e9) - (Number(b.price) || 1e9));
+                const listEl = el("div", "gs-qv-offers");
+                for (const off of sortedOffers) {
+                    const oHref = safeWebURL(off.url);
+                    if (!oHref) continue;
+                    const row = el("a", "gs-qv-offer-row");
+                    row.href = oHref;
+                    row.target = "_blank";
+                    row.rel = "noopener";
+                    const left = el("span", "gs-qv-offer-store", (off.store || "Store") + (off.availability && off.availability !== "On sale" ? " · " + off.availability : ""));
+                    const right = el("span", "gs-qv-offer-price", fmtMoney(off.price, off.currency || currency));
+                    if (off.cheapest) right.append(el("span", "gs-qv-offer-best", "Cheapest"));
+                    row.append(left, right);
+                    listEl.append(row);
+                }
+                cmpCard.append(listEl);
+                body.append(cmpCard);
+            }
+
+            // Conservative related deals (same sport + category + brand)
+            const related = findRelated(catalog, currentSport, selfId, catItem);
+            if (related.length) {
+                const relCard = el("section", "pd-card");
+                relCard.append(el("h2", "pd-card-title", "More " + catItem.brand + " " + (catText || catItem.part || "deals")));
+                const grid = el("div", "pd-related-grid");
+                for (const { item: rel } of related) {
+                    const relHref = dealURL(win.location.href, currentSport, rel.url);
+                    if (!relHref) continue;
+                    const card = el("a", "top-deal-card pd-related-card");
+                    card.href = relHref;
+                    card.addEventListener("click", event => {
+                        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+                        event.preventDefault();
+                        onOpenDeal && onOpenDeal(currentSport, rel.url);
+                    });
+                    const ph = el("div", "top-deal-photo", "No photo");
+                    const rImg = safeWebURL(rel.image);
+                    if (rImg) {
+                        const img = doc.createElement("img");
+                        img.src = rImg;
+                        img.alt = "";
+                        img.loading = "lazy";
+                        img.addEventListener("error", () => img.remove(), { once: true });
+                        ph.append(img);
+                    }
+                    const det = el("div", "top-deal-details");
+                    det.append(el("div", "top-deal-store", rel.store || ""), el("h3", "top-deal-name", rel.name || ""));
+                    const pr = el("div", "top-deal-pricing");
+                    if (Number(rel.discount) > 0) pr.append(el("strong", "top-deal-percent", Math.round(Number(rel.discount)) + "% off"));
+                    if (Number(rel.price) > 0) pr.append(el("span", "top-deal-price", fmtMoney(rel.price, rel.currency || currency)));
+                    det.append(pr);
+                    card.append(ph, det);
+                    grid.append(card);
+                }
+                relCard.append(grid);
+                body.append(relCard);
+            }
+        }
+        function setActive(on) {
+            active = Boolean(on);
+            panel.hidden = !active;
+            if (!active) runSeq++;
+        }
+        if (backBtn) {
+            backBtn.addEventListener("click", () => onBack && onBack(currentSport));
+        }
+        return { setActive, show };
+    }
+
     function mount(win, config) {
         const cleanURL = new URL(win.location.href);
         if (cleanURL.searchParams.has("discipline")) {
@@ -2030,6 +2710,57 @@
                 }));
             }
             return cardCache.get(sport);
+        }
+        const sportDataCache = new Map();
+        let promosPromise = null;
+        function fetchJsonSafe(url) {
+            if (!url) return Promise.resolve(null);
+            return win.fetch(url).then(res => (res.ok ? res.json() : null)).catch(() => null);
+        }
+        function extractInlineJson(html, id) {
+            const re = new RegExp('<script[^>]*\\bid="' + id + '"[^>]*>([\\s\\S]*?)</script>', "i");
+            const m = re.exec(html);
+            if (!m) return null;
+            try { return JSON.parse(m[1]); } catch (_) { return null; }
+        }
+        function loadSportDetailData(sportId) {
+            if (!sportDataCache.has(sportId)) {
+                const entry = (config.sports || []).find(s => s.id === sportId);
+                let base = "";
+                try { base = entry && entry.catalog ? new URL(entry.catalog, win.location.href).href : ""; } catch (_) { base = ""; }
+                if (!base) {
+                    sportDataCache.set(sportId, Promise.resolve({ catalog: null, history: null, technical: null }));
+                } else {
+                    const catUrl = new URL("catalog.json", base).href;
+                    const histUrl = new URL("history.json", base).href;
+                    const techUrl = new URL("technical.json", base).href;
+                    sportDataCache.set(sportId, Promise.all([
+                        fetchJsonSafe(catUrl),
+                        fetchJsonSafe(histUrl),
+                        fetchJsonSafe(techUrl),
+                    ]).then(async ([catalog, history, technical]) => {
+                        // Inline preview builds keep #catalogJson/#technicalCatalog inside sale_items_chart.html.
+                        if (!catalog) {
+                            const html = await win.fetch(base).then(r => (r.ok ? r.text() : "")).catch(() => "");
+                            if (html) {
+                                catalog = extractInlineJson(html, "catalogJson");
+                                if (!technical) technical = extractInlineJson(html, "technicalCatalog");
+                                if (!history) history = extractInlineJson(html, "historyJson");
+                            }
+                        }
+                        return { catalog, history, technical };
+                    }));
+                }
+            }
+            return sportDataCache.get(sportId);
+        }
+        function loadPromos() {
+            if (!promosPromise) {
+                promosPromise = config.topDealsURL
+                    ? fetchJsonSafe(config.topDealsURL).then(data => (data && Array.isArray(data.promos) ? data.promos : []))
+                    : Promise.resolve([]);
+            }
+            return promosPromise;
         }
         const paintSearchCounts = (node, groups, query, sport, localCount) =>
             win.ShredCrossSport.paintCounts(node, groups, query, sport, localCount, searchLabels, win.location.href);
@@ -2234,11 +2965,39 @@
             render();
             shellSearch.focus({ preventScroll: true });
         }
+        let hadInternalHistory = false;
+        function openDeal(sportId, productUrl, vid) {
+            const target = dealURL(win.location.href, sportId, productUrl, vid);
+            if (!target) return;
+            hadInternalHistory = true;
+            win.history.pushState({ fromShredDeals: 1 }, "", target);
+            render();
+            if (typeof win.scrollTo === "function") win.scrollTo(0, 0);
+        }
+        function onProductDetail() { return state(win.location.href, config).productDetail; }
+        const productDetailView = mountProductDetail(win, config, {
+            loadSportDetailData,
+            loadPromos,
+            searchLabels,
+            onBack: sportId => {
+                if (hadInternalHistory && win.history.length > 1) {
+                    win.history.back();
+                } else {
+                    choose(sportId || config.defaultSport, "sport");
+                }
+            },
+            onOpenDeal: (sportId, productUrl, vid) => openDeal(sportId, productUrl, vid),
+            onBrowseSport: sportId => choose(sportId || config.defaultSport, "sport"),
+            onSearchSimilar: query => submitGlobalSearch(query),
+        });
         const globalSearchView = mountGlobalSearch(win, config, {
             crossSport,
             loadCards,
+            loadSportDetailData,
+            loadPromos,
             searchLabels,
             onClear: () => clearGlobalSearch({ push: true }),
+            onOpenDeal: (sportId, productUrl, vid) => openDeal(sportId, productUrl, vid),
         });
         function submitGlobalSearch(rawQuery) {
             win.clearTimeout(globalSearchTimer);
@@ -2259,21 +3018,24 @@
             if (prevQuery && prevQuery !== query) stripGlobalSearchParams(url.searchParams);
             url.searchParams.set("view", "search");
             url.searchParams.delete("scope");
+            url.searchParams.delete("u");
+            url.searchParams.delete("vid");
             url.searchParams.set("q", query);
+            hadInternalHistory = true;
             if (url.href !== win.location.href) win.history.pushState(win.history.state || {}, "", url);
             render();
         }
         function syncSearch(url, { skipValue = false } = {}) {
             const current = state(url, config);
             const params = new URL(url).searchParams;
-            const query = (hasCatalog(current.sport) || (crossSport && (current.sport.id === "top" || current.globalSearch))) ?
+            const query = (hasCatalog(current.sport) || (crossSport && (current.sport.id === "top" || current.globalSearch || current.productDetail))) ?
                 params.get(current.scope ? 'ex_query' : 'q') || '' : '';
             if (!skipValue) {
                 if (shellSearch.value !== query) instantPreview?.close();
                 shellSearch.value = query;
             }
-            shellSearch.disabled = !(hasCatalog(current.sport) || (crossSport && (current.sport.id === "top" || current.globalSearch))) ||
-                (!current.globalSearch && frame.hasAttribute("data-loading"));
+            shellSearch.disabled = !(hasCatalog(current.sport) || (crossSport && (current.sport.id === "top" || current.globalSearch || current.productDetail))) ||
+                (!current.globalSearch && !current.productDetail && frame.hasAttribute("data-loading"));
         }
         const topMatches = doc.getElementById("topSearchMatches");
         let topTimer, topSearchSeq = 0;
@@ -2888,44 +3650,49 @@
             doc.getElementById('myStuffSave').disabled=true;doc.getElementById('myStuffWatching').disabled=true;
             doc.getElementById('myStuffStars').textContent='';doc.getElementById('myStuffStatus').textContent='';
             const current = state(win.location.href, config);
-            const isGlobalSearch = current.globalSearch && Boolean(crossSport);
-            if(current.scope || !hasCatalog(current.sport) || isGlobalSearch)doc.getElementById('myStuffStatus').textContent='Personal tools are available in Deals. You can still bookmark this selection.';
+            const isProductDetail = current.productDetail;
+            const isGlobalSearch = !isProductDetail && current.globalSearch && Boolean(crossSport);
+            if(current.scope || !hasCatalog(current.sport) || isGlobalSearch || isProductDetail)doc.getElementById('myStuffStatus').textContent='Personal tools are available in Deals. You can still bookmark this selection.';
             closeCategories();
             menuSport = current.sport.id;
             const categories = doc.getElementById('categoryNavigation');
             categories.hidden = true;
             doc.getElementById('categoryToggle').disabled = true;
             syncSearch(win.location.href);
-            const unchangedCatalog = !isGlobalSearch && hasCatalog(current.sport) && frame.dataset.currentURL === catalogURL(win.location.href,config,current.sport.id).href;
-            if (!unchangedCatalog && !isGlobalSearch) doc.getElementById('categoryChoices').replaceChildren();
+            const unchangedCatalog = !isGlobalSearch && !isProductDetail && hasCatalog(current.sport) && frame.dataset.currentURL === catalogURL(win.location.href,config,current.sport.id).href;
+            if (!unchangedCatalog && !isGlobalSearch && !isProductDetail) doc.getElementById('categoryChoices').replaceChildren();
             if (unchangedCatalog && !current.scope && doc.querySelector('#categoryChoices button')) {
                 categories.hidden = false;
                 doc.getElementById('categoryToggle').disabled = false;
             }
             for (const link of sportTabs.querySelectorAll('a')) {
-                const selected = !isGlobalSearch && link.id === 'sport-' + current.sport.id;
+                const selected = !isGlobalSearch && !isProductDetail && link.id === 'sport-' + current.sport.id;
                 link.setAttribute('aria-selected', String(selected));
                 if (selected) link.setAttribute('aria-current', 'page');
                 else link.removeAttribute('aria-current');
-                link.tabIndex = selected || (isGlobalSearch && link.id === 'sport-' + current.sport.id) ? 0 : -1;
+                link.tabIndex = selected || ((isGlobalSearch || isProductDetail) && link.id === 'sport-' + current.sport.id) ? 0 : -1;
             }
             if (sportTabs.scrollWidth > sportTabs.clientWidth) {
                 const selectedTab = doc.getElementById("sport-" + current.sport.id);
                 selectedTab.scrollIntoView({ block:"nearest", inline:"nearest" });
             }
-            doc.getElementById("sportPanel").setAttribute("aria-labelledby", isGlobalSearch ? "globalSearchTitle" : "sport-" + current.sport.id);
-            if (!config.production) doc.title = config.brand.name + " · " + (isGlobalSearch ? "Search" : current.sport.label) + " preview";
-            const top = !isGlobalSearch && current.sport.id === 'top';
+            doc.getElementById("sportPanel").setAttribute("aria-labelledby", isProductDetail ? "productDetailTitle" : (isGlobalSearch ? "globalSearchTitle" : "sport-" + current.sport.id));
+            if (!config.production && !isProductDetail) doc.title = config.brand.name + " · " + (isGlobalSearch ? "Search" : current.sport.label) + " preview";
+            const top = !isGlobalSearch && !isProductDetail && current.sport.id === 'top';
             topDeals.setActive(top);
             searchTop(0);
             globalSearchView.setActive(isGlobalSearch);
             if (isGlobalSearch) {
                 globalSearchView.show(new URL(win.location.href).searchParams.get("q") || "");
             }
-            const skate = !isGlobalSearch && hasCatalog(current.sport);
+            productDetailView.setActive(isProductDetail);
+            if (isProductDetail) {
+                productDetailView.show(current.sport.id, current.dealUrl, current.dealVid);
+            }
+            const skate = !isGlobalSearch && !isProductDetail && hasCatalog(current.sport);
             if (viewport) viewport.hidden = !skate;
             frame.hidden = !skate;
-            unavailable.hidden = skate || top || isGlobalSearch;
+            unavailable.hidden = skate || top || isGlobalSearch || isProductDetail;
             unavailable.textContent = skate ? "" : current.sport.label + " catalog is unavailable. Choose another sport.";
             const note = doc.getElementById("contextNote");
             note.hidden = !!config.production;
@@ -2952,7 +3719,7 @@
             } else {
                 paintCatalogError(null);
                 paintCatalogLoading(false);
-                note.textContent = config.production ? "" : (isGlobalSearch ? "All sports · search results" : current.sport.label + " · navigation prototype");
+                note.textContent = config.production ? "" : (isProductDetail ? current.sport.label + " · deal details" : (isGlobalSearch ? "All sports · search results" : current.sport.label + " · navigation prototype"));
             }
             if (focusGroup) {
                 const target = doc.getElementById("sport-" + current.sport.id);
@@ -2976,13 +3743,18 @@
             const currentState = state(win.location.href, config);
             const current = currentState.sport;
             const currentSport = current.id;
+            if (event.data.type === "shreddeals:open-deal") {
+                const safe = safeWebURL(event.data.url);
+                if (safe) openDeal(event.data.sport || currentSport, safe, event.data.vid || "");
+                return;
+            }
             if(event.data.type==='shreddeals:my-stuff'){
-                if (currentState.globalSearch) return;
+                if (currentState.globalSearch || currentState.productDetail) return;
                 try {mergeSkateURL(win.location.href,event.data.href,config,currentSport);renderStuff(event.data);}catch(_){}
                 return;
             }
             if (event.data.type === "shreddeals:search-sync") {
-                if (currentState.globalSearch || !hasCatalog(current) || typeof event.data.query !== 'string') return;
+                if (currentState.globalSearch || currentState.productDetail || !hasCatalog(current) || typeof event.data.query !== 'string') return;
                 const seq = event.data.seq;
                 if (searchSeq > 0 && (typeof seq !== "number" || seq < searchSeq)) return;
                 try {
@@ -2993,11 +3765,11 @@
                 } catch (_) { /* Ignore a late load or foreign path. */ }
                 return;
             }
-            if (event.data.type === "shreddeals:back") { if (!currentState.globalSearch && hasCatalog(current)) win.history.back(); return; }
+            if (event.data.type === "shreddeals:back") { if (!currentState.globalSearch && !currentState.productDetail && hasCatalog(current)) win.history.back(); return; }
             if (event.data.type !== "shreddeals:skate-url") return;
             try {
-                if (currentState.globalSearch || !hasCatalog(current)) {
-                    // A late load while hidden must not rewrite global search or another active sport.
+                if (currentState.globalSearch || currentState.productDetail || !hasCatalog(current)) {
+                    // A late load while hidden must not rewrite global search, product detail, or another active sport.
                     frame.dataset.ready = "true";
                     return;
                 }
@@ -3018,8 +3790,8 @@
         });
         brand.addEventListener("click", () => choose("skate", "sport"));
         render();
-        return { render, choose, chooseView, state: () => state(win.location.href, config), closeCategories, registerCategories, catalogReady, catalogFailed, openPhoneFilters, closePhoneFilters, crossSport, paintSearchCounts,
+        return { render, choose, chooseView, openDeal, state: () => state(win.location.href, config), closeCategories, registerCategories, catalogReady, catalogFailed, openPhoneFilters, closePhoneFilters, crossSport, paintSearchCounts,
             handlesSearchPreview: () => instantPreview?.ownsPopup(), bridgeVersion: config.bridgeVersion };
     }
-    return { state, navigate, categoryURL, baseCategoryCounts, skateURL, catalogURL, mergeSkateURL, nextIndex, mount };
+    return { state, navigate, dealURL, categoryURL, baseCategoryCounts, skateURL, catalogURL, mergeSkateURL, nextIndex, mount };
 });

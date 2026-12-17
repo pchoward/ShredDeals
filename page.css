@@ -1026,7 +1026,18 @@ a.quick-size-chip:focus-visible { outline: 2px solid var(--primary-dark); outlin
 }
 #quickView .quick-view-link:hover { background: #d0e000; }
 #quickView .quick-view-link:focus-visible { outline: 2px solid var(--primary-dark); outline-offset: 2px; }
-.quick-secondary { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 2px; }
+.quick-secondary { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; margin-top: 4px; }
+.quick-detail-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2rem;
+    color: var(--primary-dark);
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+.quick-detail-link:hover { text-decoration: underline; }
+.quick-detail-link:focus-visible { outline: 2px solid var(--primary-dark); outline-offset: 2px; }
 .quick-more .quick-signal {
     display: flex;
     flex-direction: column;
