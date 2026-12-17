@@ -101,6 +101,24 @@ class ReportTests(unittest.TestCase):
                                          captures={}, health_path=health)
             self.assertEqual(current, [])
 
+    def test_plain_http_issues_and_banner_near_misses_are_reported(self):
+        store_diags = {
+            "BlockedShop": {"status": "blocked", "detail": "HTTP 403", "url": "https://blocked.example/"},
+            "RobotsShop": {"status": "robots", "detail": "robots.txt disallowed", "url": "https://robots.example/"},
+            "BannerShop": {"status": "ok", "detail": "", "url": "https://banner.example/",
+                           "banner": "Holiday sale — extra 15% off coming at checkout"},
+        }
+        text = promo_health.report(TODAY, [], {
+            "https://blocked.example": ("BlockedShop", ["mtb"]),
+            "https://robots.example": ("RobotsShop", ["ski"]),
+            "https://banner.example": ("BannerShop", ["skate"]),
+        }, {"BannerShop"}, {}, [], [], [], store_diags=store_diags)
+        self.assertIn("Store page read issues: 1 blocked, 1 robots", text)
+        self.assertIn("## Store page read issues", text)
+        self.assertIn("| BlockedShop | blocked | HTTP 403 |", text)
+        self.assertIn("| RobotsShop | robots | robots.txt disallowed |", text)
+        self.assertIn("| Store page | BannerShop | https://banner.example/ | extra 15% |", text)
+
 
 class DropsHandOffTests(unittest.TestCase):
     def test_drops_saved_for_the_promo_job(self):

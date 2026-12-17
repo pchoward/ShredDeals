@@ -60,5 +60,27 @@
       {"subject":"Gear picks","text":"Save 20% with code WINTER20."}
     ],
     "expected": [{"code":"WINTER20","percent":20,"ends":""}]
+  },
+  {
+    "store": "NHS",
+    "banner": "<div><!-- <a href=\"/collections/sale\"><span>15% OFF WITH CODE: OUT15</span></a> <a href=\"/discount/SKATE20\">20% OFF</a> --></div><main>Shop Skate</main>",
+    "expected": []
+  },
+  {
+    "store": "Deathgear",
+    "banner": "<div>“TIS THE SEASON CHRISTMAS SALE • 10% OFF ALL DECKS • EXCLUDING SALE ITEMS • CODE: XMAS10 • 12/15-01/05</div><main>Shop Decks</main>",
+    "expected": [{"code":"XMAS10","percent":10,"applies_to":"decks","reach":"full-price items","ends":"2027-01-05"}]
+  },
+  {
+    "store": "Christy Sports",
+    "banner": "<div>Bundle &amp; Save 10% Complete your setup or outerwear kit and save 10% when you purchase qualifying gear together. Your discount is automatically applied in cart - no coupon code needed.</div>",
+    "expected": []
+  },
+  {
+    "store": "Cambria",
+    "mail": [
+      {"subject":"Day 10 - Extra 10% Off Fox Racing","text":"Shop Fox Racing today only."}
+    ],
+    "expected": [{"code":"","auto":true,"percent":10,"ends":"2026-12-13","tiers":[{"percent":10,"on":"Fox","extra":true}]}]
   }
 ]
