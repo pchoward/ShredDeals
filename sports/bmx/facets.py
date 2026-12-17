@@ -1,5 +1,5 @@
 """BMX UI configuration. Offer extraction is owned by the BMX adapter."""
-from sports import apparel, packs, protection
+from sports import apparel, footwear, packs, protection
 
 FIELDS = (
     # "Type" (owner, 2026-11-26: shops say Type, not "Product kind"). The key
@@ -37,8 +37,9 @@ FIELDS = (
      "order": ["Race", "Freestyle"]},
     {"key": "material", "label": "Material", "param": "bmx_material", "categories": ()},
     {"key": "color", "label": "Color", "param": "bmx_color", "categories": ()},
-) + protection.facet_fields("bmx", ("Protection", "Helmets", "Goggles", "Gloves")) + packs.facet_fields("bmx") \
-  + apparel.facet_fields("bmx", gender_categories=("Apparel", "Protection", "Helmets", "Gloves"))
+) + protection.facet_fields("bmx", ("Protection", "Helmets", "Goggles", "Gloves")) \
+  + footwear.facet_fields("bmx") + packs.facet_fields("bmx") \
+  + apparel.facet_fields("bmx", gender_categories=("Apparel", "Protection", "Helmets", "Gloves", footwear.HEADING))
 
 
 # Each heading's filters, most asked-for first (Wave C M4, C-C4). Fields a
@@ -57,6 +58,7 @@ ORDER = {
     "Helmets": _GEAR,
     "Protection": _GEAR,
     "Gloves": _GEAR,
+    "Shoes": ("shoe_size", "apparel_gender", "color"),
 }
 
 

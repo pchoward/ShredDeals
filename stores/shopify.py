@@ -371,7 +371,9 @@ def exclusions(store, products):
             reason = "no category for product type " + repr(str(product.get("product_type") or ""))
         else:
             cheapest = min(sale_variants(product), key=lambda variant: _amount(variant.get("price")))
-            reason = filter_reason(title, part, "", _money(cheapest.get("price")), _money(cheapest.get("compare_at_price")),
+            # The product's own URL: a rule can depend on the shop (BMX shoes, sports/footwear.py).
+            reason = filter_reason(title, part, normalize_url(f"{store.base}/products/{handle}"),
+                                   _money(cheapest.get("price")), _money(cheapest.get("compare_at_price")),
                                    _plain(product.get("body_html") or ""), str(product.get("product_type") or ""))
         if reason:
             found[normalize_url(f"{store.base}/products/{handle}")] = "catalog scope: " + str(reason)
@@ -475,7 +477,8 @@ def enrich_stock(store, products, part, fetch=None, sleep=time.sleep, limit=MAX_
         if not sale or not handle:
             continue
         cheapest = min(sale, key=lambda variant: _amount(variant.get("price")))
-        if filter_reason(title, part, "", _money(cheapest.get("price")), _money(cheapest.get("compare_at_price")),
+        if filter_reason(title, part, normalize_url(f"{store.base}/products/{handle}"),
+                         _money(cheapest.get("price")), _money(cheapest.get("compare_at_price")),
                          _plain(product.get("body_html") or ""), str(product.get("product_type") or "")):
             continue
         if reads >= limit:

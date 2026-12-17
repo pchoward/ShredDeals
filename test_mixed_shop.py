@@ -52,4 +52,8 @@ class MixedShop(unittest.TestCase):
         html = build_report_html({"Meseroll_Sneakers": rows}, {}, {}, set(), sport=sports.BMX)
         soup = BeautifulSoup(html, "html.parser")
         self.assertIn("Shoes", soup.get_text())
-        self.assertIn("In-stock sizes as listed by the store.", html)
+        # BMX shows them under Shoes, with the sidebar's Shoe size filter
+        # (sports/footwear.py, 1.1): one value per in-stock sale size.
+        self.assertIn('data-tech-key="shoe_size"', html)
+        self.assertIn('data-value="US 10"', html)
+        self.assertNotIn('data-value="US 11"', html)

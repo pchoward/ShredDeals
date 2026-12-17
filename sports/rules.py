@@ -79,8 +79,13 @@ def bmx(name, part, url="", price_new=None, price_old=None, description="", prod
     apparel = _apparel(sports.BMX, name, part, product_type, price_new, price_old)
     if apparel is not False:
         return apparel
-    if part == "Sneakers" and not re.search(r"\bbmx\b", name or "", re.I):
-        return "no BMX footwear evidence"
+    if part == "Sneakers":
+        # Riding shoes (sports/footwear.py): BMX in the title, or a BMX
+        # shop's riding-shoe brands (1.1, owner 2026-12-17).
+        from sports import footwear
+        reason = footwear.bmx_reason(name, url, product_type, description)
+        if reason:
+            return reason
     if _EBIKE.search(f"{name} {product_type}"):
         return "electric bike"
     # Road and gravel parts the BMX shops also sell (owner review, 2026-12-06):

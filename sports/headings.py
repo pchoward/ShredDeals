@@ -54,7 +54,7 @@ HEADINGS = {
     "mtb": ("Bikes", "Frames", "Suspension", "Wheels", "Tires", "Drivetrain", "Brakes", "Cockpit", "Pedals",
             "Tools & Care") + _gear("mtb") + ("Apparel",),  # owner, 2026-11-29: sports/apparel.py
     "bmx": ("Bikes", "Frames & Forks", "Bars & Steering", "Drivetrain", "Wheels & Hubs", "Tires & Tubes",
-            "Seats & Posts", "Brakes", "Tools & Care") + _gear("bmx") + ("Sneakers", "Apparel"),
+            "Seats & Posts", "Brakes", "Tools & Care") + _gear("bmx") + ("Shoes", "Apparel"),
 }
 
 # Store category -> heading, where it is a plain rename or merge.
@@ -63,7 +63,9 @@ _RENAMED = {
     "snowboard": {PACKS: PACKS_HEADING["snowboard"]},
     "mtb": {"Forks & Shocks": "Suspension", PACKS: PACKS_HEADING["mtb"]},
     "bmx": {"Steering": "Bars & Steering", "Wheels": "Wheels & Hubs", "Wheel Parts": "Wheels & Hubs",
-            "Tires": "Tires & Tubes", "Seating": "Seats & Posts", "Braking": "Brakes", PACKS: PACKS_HEADING["bmx"]},
+            "Tires": "Tires & Tubes", "Seating": "Seats & Posts", "Braking": "Brakes", PACKS: PACKS_HEADING["bmx"],
+            # Riding shoes (1.1, owner 2026-12-17): stored as Sneakers, as on Skate.
+            "Sneakers": "Shoes"},
 }
 
 # Old ?type= links keep working: the old category's slug opens its heading.
@@ -73,7 +75,7 @@ ALIASES = {
     "mtb": {"forks-shocks": "Suspension", "packs": PACKS_HEADING["mtb"], "pack": PACKS_HEADING["mtb"]},
     "bmx": {"steering": "Bars & Steering", "wheels": "Wheels & Hubs", "wheel-parts": "Wheels & Hubs",
             "tires": "Tires & Tubes", "seating": "Seats & Posts", "braking": "Brakes", "pads-gloves": "Protection",
-            "packs": PACKS_HEADING["bmx"], "pack": PACKS_HEADING["bmx"]},
+            "packs": PACKS_HEADING["bmx"], "pack": PACKS_HEADING["bmx"], "sneakers": "Shoes", "sneaker": "Shoes"},
 }
 
 
@@ -148,7 +150,7 @@ def _mtb_place(item):
     return shown, kinds.kind(part, name, kind)
 
 
-_GEAR_PARTS = ("Protection", "Packs", "Bikes", "Frames")
+_GEAR_PARTS = ("Protection", "Packs", "Bikes", "Frames", "Sneakers")
 
 
 def _bmx_place(item):
