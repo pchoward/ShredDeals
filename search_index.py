@@ -267,13 +267,14 @@ def _split_csv(value):
     return [part.strip() for part in str(value or "").split(",") if part.strip()]
 
 
-def _catalog_facet_defs_and_rows(catalog):
+def _catalog_facet_defs_and_rows(catalog, tech_keys=None):
     """Extract contextual facets stored directly on catalog.json items (e.g.
     in-stock shoe sizes on Skate/BMX/MTB and Skate's hardware/helmet/protection
     specs). Published under ``facets`` + per-row ``sv`` so ``fields`` (used by
     SkateSearch.parseQuery) stays untouched."""
     if not catalog or not isinstance(catalog.get("items"), dict):
         return [], {}
+    tech_keys = set(tech_keys or ())
     from part_specs import BEARING_TYPES, CONSTRUCTION_LABELS, HEIGHT_LABELS, SHAPE_LABELS
     from protection import SIZES as PROTECTION_SIZES, SUBTYPE_TOKENS
     prot_labels = {token: label for label, token in SUBTYPE_TOKENS.items()}
@@ -285,16 +286,24 @@ def _catalog_facet_defs_and_rows(catalog):
         return v if v.endswith('"') else f'{v}"'
 
     def fmt_mm(v):
-        return v if v.lower().endswith("mm") else f"{v}mm"
+        raw = str(v).strip()
+        if raw.lower().endswith("mm"):
+            raw = raw[:-2].strip()
+        if re.fullmatch(r"\d+\.0+", raw):
+            raw = raw.split(".", 1)[0]
+        return f"{raw}mm"
 
     def fmt_title(v):
         return str(v).replace("-", " ").title() if str(v).islower() else str(v)
 
-    specs = [
-        # BMX and MTB show shoes under Shoes (sports/footwear.py, 1.1).
+    specs = [] if "shoe_size" in tech_keys else [
+        # BMX and MTB show shoes under Shoes (sports/footwear.py, 1.1). Where
+        # technical.json has their variant-accurate shoe_size, that is the facet.
         ("shoesize", "shoesize", "Size", ("Sneakers", "Shoes"),
          lambda it: _split_csv(it.get("shoesize")), lambda v: v,
          lambda vals: sorted(vals, key=lambda s: (0, float(s)) if re.fullmatch(r"\d+(?:\.\d+)?", s) else (1, _natural_key(s)))),
+    ]
+    specs += [
         ("width", "width", "Deck width", ("Decks",),
          lambda it: [fmt_width(v) for v in _split_csv(it.get("widths"))], lambda v: v,
          lambda vals: sorted(vals, key=_natural_key)),
@@ -328,25 +337,32 @@ def _catalog_facet_defs_and_rows(catalog):
         ("bearingtype", "bearingtype", "Bearing type", ("Bearings",),
          lambda it: [bearing_labels.get(v, fmt_title(v)) for v in _split_csv(it.get("bearingtype"))], lambda v: v,
          lambda vals: sorted(vals, key=_natural_key)),
-        ("prottype", "prottype", "Protection type", ("Protection",),
-         lambda it: [prot_labels.get(str(it["prottype"]), fmt_title(it["prottype"]))] if it.get("prottype") else [], lambda v: v,
-         lambda vals: sorted(vals, key=_natural_key)),
-        ("protsize", "protsize", "Size", ("Protection", "Helmets"),
-         lambda it: _split_csv(it.get("protsize")), lambda v: v,
-         lambda vals: sorted(vals, key=lambda v: (PROTECTION_SIZES.index(v) if v in PROTECTION_SIZES else len(PROTECTION_SIZES), _natural_key(v)))),
-        ("helmetcert", "helmetcert", "Certification", ("Helmets",),
-         lambda it: _split_csv(it.get("helmetcert")), lambda v: v,
-         lambda vals: sorted(vals, key=_natural_key)),
-        ("helmetrot", "helmetrot", "Rotational protection", ("Helmets",),
-         lambda it: _split_csv(it.get("helmetrot")), lambda v: v,
-         lambda vals: sorted(vals, key=_natural_key)),
-        ("packtype", "packtype", "Pack type", ("Packs",),
-         lambda it: [fmt_title(it["packtype"])] if it.get("packtype") else [], lambda v: v,
-         lambda vals: sorted(vals, key=_natural_key)),
-        ("packsize", "packsize", "Pack size", ("Packs",),
-         lambda it: [str(it["packsize"]).strip()] if it.get("packsize") else [], lambda v: v,
-         lambda vals: sorted(vals, key=_natural_key)),
     ]
+    # Sports with technical.json protection/helmet/pack specs already expose canonical facets in `fields`.
+    if "prot_size" not in tech_keys:
+        specs.extend([
+            ("prottype", "prottype", "Protection type", ("Protection",),
+             lambda it: [prot_labels.get(str(it["prottype"]), fmt_title(it["prottype"]))] if it.get("prottype") else [], lambda v: v,
+             lambda vals: sorted(vals, key=_natural_key)),
+            ("protsize", "protsize", "Size", ("Protection", "Helmets"),
+             lambda it: _split_csv(it.get("protsize")), lambda v: v,
+             lambda vals: sorted(vals, key=lambda v: (PROTECTION_SIZES.index(v) if v in PROTECTION_SIZES else len(PROTECTION_SIZES), _natural_key(v)))),
+            ("helmetcert", "helmetcert", "Certification", ("Helmets",),
+             lambda it: _split_csv(it.get("helmetcert")), lambda v: v,
+             lambda vals: sorted(vals, key=_natural_key)),
+            ("helmetrot", "helmetrot", "Rotational protection", ("Helmets",),
+             lambda it: _split_csv(it.get("helmetrot")), lambda v: v,
+             lambda vals: sorted(vals, key=_natural_key)),
+        ])
+    if "pack_type" not in tech_keys:
+        specs.extend([
+            ("packtype", "packtype", "Pack type", ("Packs",),
+             lambda it: [fmt_title(it["packtype"])] if it.get("packtype") else [], lambda v: v,
+             lambda vals: sorted(vals, key=_natural_key)),
+            ("packsize", "packsize", "Pack size", ("Packs",),
+             lambda it: [str(it["packsize"]).strip()] if it.get("packsize") else [], lambda v: v,
+             lambda vals: sorted(vals, key=_natural_key)),
+        ])
 
     found_vals = {param: set() for _, param, *_ in specs}
     row_sv = {}
@@ -385,12 +401,23 @@ def _catalog_facet_defs_and_rows(catalog):
     return facets, row_sv
 
 
+def _tech_field_keys(tech_text):
+    if not tech_text:
+        return set()
+    try:
+        catalog = json.loads(tech_text)
+    except ValueError:
+        return set()
+    return {f.get("key") for f in (catalog or {}).get("fields") or [] if isinstance(f, dict) and f.get("key")}
+
+
 def catalog_facets_of(page_path):
     """Catalog-derived contextual facet definitions for a built sport page."""
     with open(page_path, encoding="utf-8") as handle:
         text = handle.read()
+    tech_text = _tech_text(page_path, text)
     catalog = _catalog_of(text, page_path)
-    facets, _ = _catalog_facet_defs_and_rows(catalog)
+    facets, _ = _catalog_facet_defs_and_rows(catalog, _tech_field_keys(tech_text))
     return facets
 
 
@@ -403,7 +430,7 @@ def rows_of(page_path):
     values = _spec_values(tech_text) if tech_text else {}
     catalog = _catalog_of(text, page_path)
     if catalog is not None:
-        _, row_sv = _catalog_facet_defs_and_rows(catalog)
+        _, row_sv = _catalog_facet_defs_and_rows(catalog, _tech_field_keys(tech_text))
         items = catalog["items"]
         rows = []
         for row_id in catalog["order"]:
