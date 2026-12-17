@@ -219,7 +219,7 @@ console.log(JSON.stringify(["bluebird", "blubird", "odyssey chain", "tires", "go
                     "price": 36.0,
                     "original": 48.0,
                     "discount": 25.0,
-                    "diameters": "54",
+                    "diameters": "54.0,53.5",
                     "duros": "99a",
                     "shape": "conical",
                 },
@@ -234,11 +234,20 @@ console.log(JSON.stringify(["bluebird", "blubird", "odyssey chain", "tires", "go
         self.assertEqual(rows["1"]["group"], "vans-half-cab")
         self.assertEqual(rows["1"]["sv"], "shoesize=9|shoesize=10.5|shoesize=8.5")
         self.assertIn("diameter=54mm", rows["2"]["sv"])
+        self.assertIn("diameter=53.5mm", rows["2"]["sv"])
         self.assertIn("duro=99a", rows["2"]["sv"])
         facets = {f["param"]: f for f in search_index.catalog_facets_of(self.page)}
         self.assertEqual([v["value"] for v in facets["shoesize"]["values"]], ["8.5", "9", "10.5"])
         self.assertEqual(facets["shoesize"]["categories"], ["Sneakers"])
-        self.assertEqual([v["value"] for v in facets["diameter"]["values"]], ["54mm"])
+        self.assertEqual([v["value"] for v in facets["diameter"]["values"]], ["53.5mm", "54mm"])
+        # When technical.json already defines prot_size, catalog protsize is omitted to avoid duplicate Size facets.
+        catalog["order"].append("3")
+        catalog["items"]["3"] = {"name": "MTB Helmet", "url": "https://shop.example/h", "part": "Helmets", "protsize": "m,l"}
+        Path(self.folder, "catalog.json").write_text(json.dumps(catalog), encoding="utf-8")
+        Path(self.folder, "technical.json").write_text(json.dumps({"fields": [{"key": "prot_size", "param": "mtb_psize"}], "items": {}}), encoding="utf-8")
+        facets_with_tech = {f["param"]: f for f in search_index.catalog_facets_of(self.page)}
+        self.assertNotIn("protsize", facets_with_tech)
+        self.assertIn("shoesize", facets_with_tech)
 
 
 if __name__ == "__main__":
