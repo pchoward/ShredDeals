@@ -1,17 +1,32 @@
 # Store newsletter sign-ups
 
-Reconciled against live `deals@shreddeals.com` intake on **2026-12-17** (64 allowlisted retailers in `worker/src/newsletters.js` and `promos.py`: **19 active**, **0 gone silent**, **45 never received**).
+Reconciled against live `deals@shreddeals.com` Worker intake and Grok's independent subscription audit (**2026-12-17**):
 
-## Before signing up new stores
-1. **Enable automatic confirmation forwarding (recommended — no need to pause the Worker):**
-   - Add a GitHub repository variable `WORKER_CONFIRM_FORWARD_TO` set to your verified Cloudflare Email Routing destination address, then run **Alerts - Deploy Worker** once.
-   - The Worker will continue ingesting all newsletters to D1 AND automatically forward double-opt-in confirmation emails to you.
-   - *(Fallback if `WORKER_CONFIRM_FORWARD_TO` is unset: temporarily switch Cloudflare → `shreddeals.com` → Email → Email Routing → `deals@shreddeals.com` to **Send to an email**, click confirmations, then switch back to **Send to a Worker** → `skatedeals-alerts`.)*
-2. **Sign up in batches** (start with Section 1 — high-value multi-brand shops). On each site the form is usually in the footer or a welcome modal. Skip SMS/text-message boxes.
-3. **Click every confirmation link.** Most Klaviyo / Mailchimp shops require double opt-in before sending promotional mail.
-4. **Domain allowlist is already populated for all 64 stores below** in `worker/src/newsletters.js` and `promos.py` (including DKIM authentication fallback for the 3 stores without DMARC records). If a store sends from a new third-party subdomain, it will appear under `## Dropped mail` in `docs/promo-health.md`.
+- **64 allowlisted retailers** in `worker/src/newsletters.js` and `promos.py` (**66 direct sender domains** including legacy + current domains for Bern & Demon, plus **52 cryptographically pinned Shopify `shopId`s** for `store+<shopId>@[g.|t.]shopifyemail.com`).
+- **22 verified historical senders** across Gmail + Worker; **19 currently active in Worker** (96 stored emails as of Dec 17; 3+ previously active Gmail senders had not yet appeared in the Worker snapshot).
+- **25 silent multi-brand shops** (including 20 requiring attention/retry and 1–2 with no obvious homepage signup form) + **20 silent brand stores**.
 
-## Confirmed & actively receiving mail (19 / 64)
+## Rollout Order (Do Not Retry Signups Before Steps 1–2!)
+To permanently handle double-opt-in confirmations **without ever rerouting `deals@shreddeals.com` back to Gmail**:
+
+1. **Owner — Configure permanent confirmation forwarding (one-time):**
+   - Verify your personal destination email under **Cloudflare Dashboard → `shreddeals.com` → Email → Email Routing → Destination addresses**.
+   - In GitHub **Settings → Secrets and variables → Actions → Variables**, set `WORKER_CONFIRM_FORWARD_TO` to that verified address.
+2. **Owner — Deploy the updated Worker once:**
+   - Run **Actions → Alerts - Deploy Worker** (`dry_run = false`).
+   - This activates:
+     - Permanent confirmation forwarding (`CONFIRM_FORWARD_TO`) with observable failure logging (`confirm_unconfigured` / `confirm_forward_failed`).
+     - Cryptographically pinned Shopify shared-sender validation (`SHOPIFY_SHOPS`, 52 retailers including **Exodus**, **Circuit BMX**, **Aspen Ski and Board**, **Willis Ski and Board**) requiring strict `shopifyemail.com` DMARC pass + exact numeric `shopId`.
+     - Updated domains for **Bern** (`bernhelmets.com`) and **Demon** (`demon-united.com`), plus DKIM fallback for no-DMARC shops (`Circuit BMX`, `Deathgear`, `Exodus`).
+     - Live Worker intake health metadata in `docs/promo-health.md` (`confirmation forwarding enabled; drop logging (0005) verified`).
+3. **Verify readiness in `docs/promo-health.md` (next `promo-check.yml` run):**
+   - Confirm `## Inbox` reports `confirmation forwarding enabled; drop logging (0005) verified`.
+4. **Grok / Owner — Run signup retries in batches:**
+   - Start with Section 1 (Tier 1 flagship shops first). Skip SMS/text-message boxes.
+   - Click each forwarded confirmation email as it arrives in your verified inbox while `deals@shreddeals.com` stays permanently pointed at the `skatedeals-alerts` Worker.
+   - Check `## Dropped mail` in `docs/promo-health.md` after each batch: any retailer mailing from a new domain or unmapped Shopify ID appears there immediately (`unknown_sender`, `not_authenticated`, `shopify_unmapped_shop`).
+
+## Confirmed & actively receiving mail in Worker (19 / 64)
 Verified in live D1 intake (`2026-12-17`; 45-day lookback):
 
 ### Original batch (2026-11-29)
@@ -21,7 +36,7 @@ Verified in live D1 intake (`2026-12-17`; 45-day lookback):
 - [x] **45NRTH** (4 mails; last mail 2026-12-06)
 - [x] **Universal Cycles** (1 mail; last mail 2026-12-04 — note: sends a link-only stub to `universalcycles.com/newsletter/index.php` rather than full offer text)
 
-### Dec 10–12 Grok / owner signup batch (14 newly delivering)
+### Dec 10–12 Grok / owner signup batch (14 delivering in Worker)
 - [x] **Cambria**: https://cambriabike.com (bmx, mtb) — 6 mails, active offers
 - [x] **CCS**: https://shop.ccs.com (bmx, skate) — 4 mails
 - [x] **Colorado Cyclist**: https://www.coloradocyclist.com (bmx, mtb) — 3 mails, active offers
@@ -38,47 +53,47 @@ Verified in live D1 intake (`2026-12-17`; 45-day lookback):
 - [x] **Utah Ski**: https://www.utahskis.com (ski, snowboard) — 1 mail
 
 ## 1. Silent multi-brand shops — priority for next Grok / owner batch (25 remaining)
-All stores below have **0 received mails** as of 2026-12-17. Either never submitted, double-opt-in confirmation was missed after `deals@` returned to Worker (while `WORKER_CONFIRM_FORWARD_TO` was unset), or previously blocked by missing DMARC (noted below).
+All stores below had **0 received mails in the Worker** as of 2026-12-17 (3 of these previously emailed Gmail during the Dec 10–12 window; re-check after Worker redeploy).
 
 ### Tier 1 — Flagship / high promo value
 - [ ] **SkateWarehouse**: https://www.skatewarehouse.com (skate) — high priority; homepage occasionally omits cart-applied details
-- [ ] **Worldwide Cyclery**: https://www.worldwidecyclery.com (mtb)
-- [ ] **Source BMX US**: https://us.sourcebmx.com (bmx)
-- [ ] **Ski Essentials**: https://www.skiessentials.com (ski)
+- [ ] **Worldwide Cyclery**: https://www.worldwidecyclery.com (mtb) — Shopify `shopId=3497357` pinned
+- [ ] **Source BMX US**: https://us.sourcebmx.com (bmx) — Shopify `shopId=22283288640` pinned
+- [ ] **Ski Essentials**: https://www.skiessentials.com (ski) — Shopify `shopId=67051356456` pinned
 - [ ] **Peter Glenn**: https://www.peterglenn.com (ski, snowboard) — blocks plain HTTP; verify signup in browser
 - [ ] **The House**: https://www.the-house.com (ski)
-- [ ] **Mike's Bikes**: https://mikesbikes.com (mtb)
-- [ ] **The Lost Co.**: https://www.thelostco.com (mtb)
-- [ ] **Skipro**: https://skipro.com (ski, snowboard)
-- [ ] **TGM**: https://tgmskateboards.com (bmx, skate)
-- [ ] **Sourceboards**: https://www.sourceboards.com (skate)
-- [ ] **Zeitbike**: https://www.zeitbike.com (bmx, mtb, skate, ski)
+- [ ] **Mike's Bikes**: https://mikesbikes.com (mtb) — Shopify `shopId=1638563907` pinned
+- [ ] **The Lost Co.**: https://www.thelostco.com (mtb) — Shopify `shopId=1813741668` pinned
+- [ ] **Skipro**: https://skipro.com (ski, snowboard) — Shopify `shopId=56820203697` pinned
+- [ ] **TGM**: https://tgmskateboards.com (bmx, skate) — Shopify `shopId=66041708586` pinned
+- [ ] **Sourceboards**: https://www.sourceboards.com (skate) — Shopify `shopId=23893049424` pinned
+- [ ] **Zeitbike**: https://www.zeitbike.com (bmx, mtb, skate, ski) — Shopify `shopId=22809293` pinned
 
 ### Tier 2 — Additional multi-brand shops
-- [ ] **Aspen Ski and Board**: https://aspenskiandboard.com (ski, snowboard)
-- [ ] **Bicycle Warehouse**: https://bicyclewarehouse.com (mtb)
-- [ ] **Bike Mart**: https://www.bikemart.com (mtb)
-- [ ] **Circuit BMX**: https://www.circuitbmx.com (bmx) — *no `_dmarc` DNS record; unblocked by Worker DKIM fallback once deployed*
-- [ ] **Empire BMX**: https://www.empirebmx.com (bmx) — *no obvious newsletter form on homepage; check checkout/footer*
-- [ ] **Exodus**: https://exodusrideshop.com (bmx, skate, snowboard) — *no `_dmarc` DNS record; unblocked by Worker DKIM fallback once deployed*
-- [ ] **Gear West**: https://www.gearwest.com (ski)
-- [ ] **Kinetic**: https://kineticskateboarding.com (bmx, skate)
-- [ ] **Meseroll**: https://meserollshop.com (bmx, skate)
-- [ ] **Powers BMX**: https://www.powersbmx.com (bmx)
-- [ ] **Sparky's Brands**: https://www.sparkysbrands.com (bmx)
-- [ ] **The Pro Ski and Ride**: https://theproskiandride.com (ski, snowboard)
-- [ ] **Willis Ski and Board**: https://www.willisskiandboard.com (ski, snowboard)
+- [ ] **Aspen Ski and Board**: https://aspenskiandboard.com (ski, snowboard) — Shopify native mail; `shopId=9654642` pinned
+- [ ] **Bicycle Warehouse**: https://bicyclewarehouse.com (mtb) — Shopify `shopId=2861214` pinned
+- [ ] **Bike Mart**: https://www.bikemart.com (mtb) — Shopify `shopId=70589284605` pinned
+- [ ] **Circuit BMX**: https://www.circuitbmx.com (bmx) — no `_dmarc` DNS record + Shopify native mail; DKIM fallback + `shopId=457862` pinned
+- [ ] **Empire BMX**: https://www.empirebmx.com (bmx) — *no newsletter form identified on homepage* (`shopId=55413964887` pinned if found)
+- [ ] **Exodus**: https://exodusrideshop.com (bmx, skate, snowboard) — *uses Shopify shared sender (`store+1818329147@g.shopifyemail.com`)* + no `_dmarc`; pinned & unblocked once Worker is deployed
+- [ ] **Gear West**: https://www.gearwest.com (ski) — Shopify `shopId=56476205256` pinned
+- [ ] **Kinetic**: https://kineticskateboarding.com (bmx, skate) — Shopify `shopId=2673063` pinned
+- [ ] **Meseroll**: https://meserollshop.com (bmx, skate) — Shopify `shopId=14905954` pinned
+- [ ] **Powers BMX**: https://www.powersbmx.com (bmx) — Shopify `shopId=6897043` pinned
+- [ ] **Sparky's Brands**: https://www.sparkysbrands.com (bmx) — Shopify `shopId=61155442917` pinned
+- [ ] **The Pro Ski and Ride**: https://theproskiandride.com (ski, snowboard) — Shopify `shopId=27477311577` pinned
+- [ ] **Willis Ski and Board**: https://www.willisskiandboard.com (ski, snowboard) — Shopify native mail; `shopId=62160011469` pinned
 
-## 2. Silent brand stores (20 remaining — lower priority)
+## 2. Silent brand stores (20 remaining — lower priority, not yet subscribed)
 Their sales are usually marked down directly on site, so newsletters matter less than multi-brand shops.
 - [ ] **187 Killer Pads**: https://www.187killerpads.com (bmx, skate)
 - [ ] **7iDP**: https://7idp.com (bmx, mtb)
 - [ ] **7mesh**: https://www.7mesh.com (mtb)
 - [ ] **Alpinestars**: https://www.alpinestars.com (mtb)
-- [ ] **Bern**: https://www.bernunlimited.com (mtb, ski)
+- [ ] **Bern**: https://bernhelmets.com (mtb, ski) — *domain changed from `bernunlimited.com`; both domains + Shopify `shopId=2793799739` allowlisted*
 - [ ] **Dakine**: https://www.dakine.com (ski)
 - [ ] **Deathgear**: https://www.deathgearproducts.com (bmx, skate) — *no `_dmarc` DNS record; unblocked by Worker DKIM fallback once deployed*
-- [ ] **Demon**: https://www.demonunited.com (bmx, mtb, skate, ski)
+- [ ] **Demon**: https://demon-united.com (bmx, mtb, skate, ski) — *domain changed from `demonunited.com`; both domains + Shopify `shopId=7165935673` allowlisted*
 - [ ] **Endura**: https://www.endurasport.com (mtb)
 - [ ] **EVOC**: https://evocsports.us (mtb, ski)
 - [ ] **Fasthouse**: https://www.fasthouse.com (mtb)

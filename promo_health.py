@@ -201,7 +201,7 @@ def inbox(mail, current, today):
     return sorted(rows, key=lambda row: (not row[4], row[0].lower()))
 
 
-def report(today, current, stores, read, captures, mail, outcomes, drops, store_diags=None):
+def report(today, current, stores, read, captures, mail, outcomes, drops, store_diags=None, mail_meta=None):
     """The report as Markdown."""
     issues = store_read_issues(store_diags)
     lines = [
@@ -271,6 +271,19 @@ def report(today, current, stores, read, captures, mail, outcomes, drops, store_
         metrics = newsletter_metrics(mail, outcomes, drops, current, today)
         last_offers = inbox_last_offers(outcomes)
         drop_detail = ", ".join(f"{k}: {v}" for k, v in sorted(metrics["dropped_by_reason"].items())) or "none"
+        if isinstance(mail_meta, dict) and mail_meta:
+            fwd = ("enabled" if mail_meta.get("confirm_forwarding_configured")
+                   else "**DISABLED** (set `WORKER_CONFIRM_FORWARD_TO` and redeploy Worker)")
+            drops_ok = "verified" if mail_meta.get("drops_table_ok", True) else "**ERROR** (migration 0005 unreadable)"
+            mapped = []
+            if mail_meta.get("senders_count"):
+                mapped.append(f"{int(mail_meta['senders_count'])} domains")
+            if mail_meta.get("shopify_shops_mapped"):
+                mapped.append(f"{int(mail_meta['shopify_shops_mapped'])} pinned Shopify shop IDs")
+            commit = _cell(mail_meta.get("git_commit"), 12) if mail_meta.get("git_commit") else ""
+            extra_info = f"; {', '.join(mapped)}" if mapped else ""
+            commit_info = f" (Worker `{commit}`)" if commit else ""
+            lines.append(f"- Worker intake{commit_info}: confirmation forwarding {fwd}; drop logging (`0005`) {drops_ok}{extra_info}.")
         lines += [
             f"- Received: **{metrics['received_today']}** today, **{metrics['received_7d']}** in the last 7 days, "
             f"**{metrics['received_45d']}** in the last {promos.NEWSLETTER_LOOKBACK} days.",
@@ -279,7 +292,7 @@ def report(today, current, stores, read, captures, mail, outcomes, drops, store_
             f"{len(mail_misses)} near misses in last {NEAR_MISS_DAYS}d).",
             f"- Published & excluded: **{metrics['published_now']}** active email offers listed; "
             f"{metrics['expired_or_stale']} expired/stale and {metrics['welcome_code_filtered']} welcome codes filtered out.",
-            f"- Rejected by Worker (30d): **{metrics['dropped_total']}** ({drop_detail}).",
+            f"- Rejected / intake alerts (30d): **{metrics['dropped_total']}** ({drop_detail}).",
             f"- Subscription coverage ({metrics['stores_total']} stores): **{metrics['stores_active']}** active (<{SILENT_DAYS}d), "
             f"**{metrics['stores_gone_silent']}** gone silent (>={SILENT_DAYS}d), **{metrics['stores_never']}** never received (0 mails).",
             "",
@@ -298,7 +311,7 @@ def report(today, current, stores, read, captures, mail, outcomes, drops, store_
     elif not drops:
         lines.append("None.")
     else:
-        lines += ["| Sender domain | Reason | Count | Last | Last subject |", "|---|---|---|---|---|"]
+        lines += ["| Sender domain / ID | Reason | Count | Last | Last subject |", "|---|---|---|---|---|"]
         for drop in drops[:50]:
             try:
                 when = datetime.datetime.fromtimestamp(int(drop.get("last_at")), datetime.timezone.utc).date().isoformat()
@@ -321,8 +334,9 @@ def report(today, current, stores, read, captures, mail, outcomes, drops, store_
     return "\n".join(lines) + "\n"
 
 
-def write(path, today, current, stores, read, captures, mail, outcomes, drops, store_diags=None):
-    text = report(today, current, stores, read, captures, mail, outcomes, drops, store_diags=store_diags)
+def write(path, today, current, stores, read, captures, mail, outcomes, drops, store_diags=None, mail_meta=None):
+    text = report(today, current, stores, read, captures, mail, outcomes, drops,
+                  store_diags=store_diags, mail_meta=mail_meta)
     folder = os.path.dirname(path)
     if folder:
         os.makedirs(folder, exist_ok=True)

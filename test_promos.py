@@ -781,5 +781,22 @@ assert.deepEqual(nav.matchingPromosForItem(promos, { store: 'ExpiredShop', brand
         self.assertEqual(by_store["Cambria"]["valid_found"], 1)
         self.assertEqual(by_store["Cambria"]["expired_or_stale"], 1)
 
+    def test_confirmation_mail_body_skips_promo_extraction(self):
+        import calendar
+        ts = calendar.timegm(datetime.datetime(2026, 12, 17, 15, 0).timetuple())
+        mail = [{
+            "store": "Exodus",
+            "received_at": ts,
+            "subject": "Almost subscribed to Exodus Ride Shop",
+            "text": "Yes, subscribe me to this list and save 15% with code JOIN15.",
+        }]
+        outcomes = []
+        found = promos.newsletter_promos(mail, today=self.DAY, outcomes=outcomes)
+        self.assertEqual(found, [])
+        self.assertEqual(len(outcomes), 1)
+        self.assertTrue(outcomes[0]["confirmation"])
+        self.assertFalse(outcomes[0]["welcome"])
+
+
 
 
