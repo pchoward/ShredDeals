@@ -23,10 +23,15 @@ def _apparel(sport, name, part, product_type, price_new, price_old):
     return apparel.rule_reason(sport.id, name, product_type, price_new, price_old)
 
 
-def _basic(sport, name, part):
+def _basic(sport, name, part, product_type=""):
     name = normalize_product_name(name)
     if not name:
         return "missing name"
+    # Explicit Shopify types can bypass title classification. Keep shared
+    # pads, helmets and packs eligible, but never import skateboard hardware.
+    if sport.id in ("bmx", "mtb") and part in ("Wheels", "Wheel Parts", "Frames", "Frames & Forks", "Drivetrain"):
+        if re.search(r"\bskate\s?boards?\b", f"{name} {product_type}", re.I) or (product_type or "").strip().lower() == "skate":
+            return "skateboard hardware"
     if part not in sport.parts:
         return f"not a {sport.label} category"
     if part == "Packs":
@@ -74,6 +79,8 @@ def bmx(name, part, url="", price_new=None, price_old=None, description="", prod
     apparel = _apparel(sports.BMX, name, part, product_type, price_new, price_old)
     if apparel is not False:
         return apparel
+    if part == "Sneakers" and not re.search(r"\bbmx\b", name or "", re.I):
+        return "no BMX footwear evidence"
     if _EBIKE.search(f"{name} {product_type}"):
         return "electric bike"
     # Road and gravel parts the BMX shops also sell (owner review, 2026-12-06):
@@ -81,7 +88,7 @@ def bmx(name, part, url="", price_new=None, price_old=None, description="", prod
     # pedals. Not packs, whose colours can read "gravel".
     if part != "Packs" and _BMX_ROAD.search(name or ""):
         return "road or gravel part"
-    reason = _basic(sports.BMX, name, part)
+    reason = _basic(sports.BMX, name, part, product_type)
     if reason is None and part == "Protection":
         # Helmet replacement pads, visors, straps: protection only when it
         # says what it protects (owner, 2026-11-03).
@@ -160,4 +167,4 @@ def snowboard(name, part, url="", price_new=None, price_old=None, description=""
 
 def mtb(name, part, url="", price_new=None, price_old=None, description="", product_type=""):
     import sports
-    return _basic(sports.MTB, name, part)
+    return _basic(sports.MTB, name, part, product_type)

@@ -108,6 +108,10 @@ def title_part(title):
 
 def details(item, product, kind_key):
     """kind and wheel_size for the filters (sports/bmx/specs.py)."""
+    if item.get("part") == "Sneakers":
+        # Never infer available sizes from description text if stock is unknown.
+        item["shoe_sizes"] = []  # Shopify fills this from in-stock sale variants.
+        return
     kind = specs.kind_for(kind_key, item.get("name"), item.get("part"))
     if kind:
         item["kind"] = kind
@@ -433,7 +437,7 @@ MESEROLL = shopify.ShopifyStore(
     "https://meserollshop.com",
     collection="sale-items",
     more_collections=("black-friday-2026",),
-    types=TYPES,
+    types=TYPES, extra_types={"shoes": "Sneakers", "footwear": "Sneakers"},
     brand_of=brands.for_sport(sports.BMX),
     title_part=title_part,
     unknown_by_title=True,
@@ -520,7 +524,10 @@ def skate_shop_scrapers():
 def scrapers():
     # SkatePro was dropped 2026-11-26 (owner: it turned us away for 8+ runs);
     # skatepro.bmx_extra still tidies skate shops' protection (above).
-    shops = [scraper for store in STORES for scraper in shopify.scrapers_for(store, PARTS)]
+    shops = []
+    for store in STORES:
+        parts = [part for part in PARTS if part != "Sneakers" or part in store.types.values()]
+        shops.extend(shopify.scrapers_for(store, parts))
     return shops + skate_shop_scrapers()
 
 
