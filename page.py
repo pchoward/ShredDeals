@@ -1917,7 +1917,7 @@ def _promo_strip(sport_id, store_categories=None, all_categories=None):
             )
         member_tag = '<span class="promo-tag promo-tag-member">Free account</span>' if is_member else ""
         details = ""
-        needs_details = description.casefold() != headline.casefold() or is_member
+        needs_details = description.casefold() != headline.casefold() or is_member or bool(specific_scope)
         if needs_details:
             parts = [description]
             if is_member and "free account" not in description.lower():

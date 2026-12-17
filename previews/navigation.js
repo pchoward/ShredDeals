@@ -2395,11 +2395,16 @@
                 paintSportLink();
             }
             const seq = ++runSeq;
-            const [groups, loadedPromos] = await Promise.all([
-                crossSport.matches(trimmed),
-                cachedSearchPromos ? Promise.resolve(cachedSearchPromos) : (typeof loadPromos === "function" ? loadPromos() : Promise.resolve([])),
-            ]);
-            if (Array.isArray(loadedPromos)) cachedSearchPromos = loadedPromos;
+            if (!cachedSearchPromos && typeof loadPromos === "function") {
+                loadPromos().then(loadedPromos => {
+                    if (Array.isArray(loadedPromos)) cachedSearchPromos = loadedPromos;
+                    if (seq === runSeq && active && currentQuery === trimmed && allItems.length) {
+                        const apiNow = gf();
+                        paintSearchPromos(apiNow ? apiNow.filterItems(allItems, filterState) : allItems);
+                    }
+                }).catch(() => {});
+            }
+            const groups = await crossSport.matches(trimmed);
             if (seq !== runSeq || !active || currentQuery !== trimmed) return;
             const rankAll = win.ShredInstantPreview?.rankAll || win.ShredInstantPreview?.rank;
             allItems = rankAll ? rankAll(groups) : groups.flatMap(g => g.matches || []);
