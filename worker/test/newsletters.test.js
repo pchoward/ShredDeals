@@ -2,7 +2,18 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { API, client, HMAC_SECRET, makeEnv, START } from "./helpers.js";
-import { dmarcPassed, fromDomain, mailText, pruneNewsletters, receiveEmail, storeFor } from "../src/newsletters.js";
+import {
+  dmarcPassed,
+  fromDomain,
+  isConfirmation,
+  mailText,
+  pruneNewsletters,
+  receiveEmail,
+  resolveSender,
+  SENDERS,
+  SHOPIFY_SHOPS,
+  storeFor,
+} from "../src/newsletters.js";
 
 const INBOX = "deals@shreddeals.example";
 
@@ -233,3 +244,135 @@ test("DKIM-authenticated mail from a shop with no DMARC record is accepted, whil
   });
   assert.equal(await receiveEmail(badDomain, e, START), "not_authenticated");
 });
+
+test("Shopify shared senders require BOTH pinned shopId and shopifyemail.com DMARC pass (never wildcarded)", async () => {
+  const forwarded = [];
+  const e = env({ CONFIRM_FORWARD_TO: "owner@example.com", GIT_COMMIT: "abc123456789" });
+  const shopifyAuth = "mx.cloudflare.net; dkim=pass header.d=shopifyemail.com; dmarc=pass (p=reject) header.from=g.shopifyemail.com";
+
+  // 1. Pinned Exodus confirmation on g.shopifyemail.com -> stored as Exodus AND forwarded.
+  const exodusConfirm = {
+    ...htmlMail({
+      from: "Exodus Ride Shop <store+1818329147@g.shopifyemail.com>",
+      auth: shopifyAuth,
+      plain: "Yes, subscribe me to this list from Exodus Ride Shop.",
+      html: "<p>Yes, subscribe me to this list.</p>",
+      id: "<ex1@shopifyemail.com>",
+    }),
+    forward: async (to) => { forwarded.push(to); },
+  };
+  assert.equal(await receiveEmail(exodusConfirm, e, START), "stored");
+  assert.deepEqual(forwarded, ["owner@example.com"]);
+
+  // 2. Pinned Exodus campaign on t.shopifyemail.com -> stored as Exodus, not forwarded.
+  const exodusPromo = {
+    ...mail({
+      from: "Exodus Ride Shop <store+1818329147@t.shopifyemail.com>",
+      auth: "mx.cloudflare.net; dmarc=pass header.from=t.shopifyemail.com",
+      id: "<ex2@shopifyemail.com>",
+    }),
+    forward: async (to) => { forwarded.push(to); },
+  };
+  assert.equal(await receiveEmail(exodusPromo, e, START), "stored");
+  assert.equal(forwarded.length, 1);
+
+  // 3. Attacker's real Shopify trial store (unknown shopId, valid Shopify DMARC) -> REJECTED and NEVER forwarded.
+  const attackerStore = {
+    ...htmlMail({
+      from: "Exodus Ride Shop <store+99999999999@g.shopifyemail.com>",
+      auth: shopifyAuth,
+      plain: "Please confirm your subscription.",
+      html: "<p>Please confirm your subscription.</p>",
+      id: "<evil1@shopifyemail.com>",
+    }),
+    forward: async (to) => { forwarded.push(to); },
+  };
+  assert.equal(await receiveEmail(attackerStore, e, START), "shopify_unmapped_shop");
+  assert.equal(forwarded.length, 1);
+
+  // 4. Forged Exodus shopId failing DMARC (even with dmarc=none) -> REJECTED.
+  assert.equal(await receiveEmail(mail({
+    from: "Exodus <store+1818329147@g.shopifyemail.com>",
+    auth: "mx.cloudflare.net; dmarc=fail header.from=g.shopifyemail.com",
+    id: "<evil2@shopifyemail.com>",
+  }), e, START), "not_authenticated");
+  assert.equal(await receiveEmail(mail({
+    from: "Exodus <store+1818329147@g.shopifyemail.com>",
+    auth: "mx.cloudflare.net; dkim=pass header.d=shopifyemail.com; dmarc=none",
+    id: "<evil3@shopifyemail.com>",
+  }), e, START), "not_authenticated");
+
+  // 5. Lookalike domain or non-store+ address on shopifyemail.com -> REJECTED.
+  assert.equal(await receiveEmail(mail({
+    from: "Exodus <store+1818329147@shopify-email.com>",
+    auth: "mx.cloudflare.net; dmarc=pass header.from=shopify-email.com",
+    id: "<evil4@shopify-email.com>",
+  }), e, START), "unknown_sender");
+  assert.equal(await receiveEmail(mail({
+    from: "Random <marketing@g.shopifyemail.com>",
+    auth: shopifyAuth,
+    id: "<evil5@shopifyemail.com>",
+  }), e, START), "unknown_sender");
+
+  // Verify drops + privacy-safe meta from /v1/internal/newsletters.
+  const listed = await client(e).signed("GET", "/v1/internal/newsletters?since=0");
+  assert.equal(listed.status, 200);
+  assert.equal(listed.data.newsletters.length, 2);
+  assert.ok(listed.data.newsletters.every((m) => m.store === "Exodus"));
+  const reasons = new Map(listed.data.drops.map((d) => [`${d.domain}|${d.reason}`, d.count]));
+  assert.equal(reasons.get("shopify:99999999999|shopify_unmapped_shop"), 1);
+  assert.equal(reasons.get("shopify:1818329147|not_authenticated"), 2);
+  assert.equal(listed.data.meta.confirm_forwarding_configured, true);
+  assert.equal(listed.data.meta.drops_table_ok, true);
+  assert.equal(listed.data.meta.senders_count, Object.keys(SENDERS).length);
+  assert.equal(listed.data.meta.shopify_shops_mapped, Object.keys(SHOPIFY_SHOPS).length);
+  assert.equal(listed.data.meta.git_commit, "abc123456789");
+  // Never leak the actual forwarding destination address in meta!
+  assert.equal(JSON.stringify(listed.data.meta).includes("owner@example.com"), false);
+});
+
+test("Bern and Demon current domains are accepted and confirmation forwarding failures are recorded in drops", async () => {
+  assert.deepEqual(storeFor("mail.bernhelmets.com"), { domain: "bernhelmets.com", store: "Bern" });
+  assert.deepEqual(storeFor("demon-united.com"), { domain: "demon-united.com", store: "Demon" });
+  // Every SHOPIFY_SHOPS target must match a known store in SENDERS.
+  const validStores = new Set(Object.values(SENDERS));
+  for (const [id, store] of Object.entries(SHOPIFY_SHOPS)) {
+    assert.ok(validStores.has(store), `SHOPIFY_SHOPS[${id}] points to unknown store ${store}`);
+  }
+  assert.equal(isConfirmation({ subject: "Almost subscribed", text: "Click here to confirm" }), true);
+  assert.equal(isConfirmation({ subject: "20% Off Helmets", text: "Use code HELM20 at checkout" }), false);
+
+  // Unconfigured CONFIRM_FORWARD_TO records confirm_unconfigured without losing the mail.
+  const eOff = env();
+  const confirmMail = {
+    ...htmlMail({
+      from: "Bern <hello@bernhelmets.com>",
+      auth: "mx.cloudflare.net; dmarc=pass header.from=bernhelmets.com",
+      plain: "Please confirm your subscription to Bern.",
+      html: "<p>Please confirm your subscription.</p>",
+      id: "<b1@bernhelmets.com>",
+    }),
+    forward: async () => {},
+  };
+  assert.equal(await receiveEmail(confirmMail, eOff, START), "stored");
+  const listedOff = await client(eOff).signed("GET", "/v1/internal/newsletters?since=0");
+  assert.equal(listedOff.data.meta.confirm_forwarding_configured, false);
+  assert.ok(listedOff.data.drops.some((d) => d.domain === "bernhelmets.com" && d.reason === "confirm_unconfigured"));
+
+  // Failing forward() records confirm_forward_failed without losing the mail.
+  const eFail = env({ CONFIRM_FORWARD_TO: "unverified@example.com" });
+  const broken = {
+    ...htmlMail({
+      from: "Demon <info@demon-united.com>",
+      auth: "mx.cloudflare.net; dmarc=pass header.from=demon-united.com",
+      plain: "Confirm your opt-in to Demon United.",
+      html: "<p>Confirm your opt-in.</p>",
+      id: "<d1@demon-united.com>",
+    }),
+    forward: async () => { throw new Error("destination address not verified"); },
+  };
+  assert.equal(await receiveEmail(broken, eFail, START), "stored");
+  const listedFail = await client(eFail).signed("GET", "/v1/internal/newsletters?since=0");
+  assert.ok(listedFail.data.drops.some((d) => d.domain === "demon-united.com" && d.reason === "confirm_forward_failed"));
+});
+

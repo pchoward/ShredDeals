@@ -34,6 +34,7 @@ export const SENDERS = {
   "albes.com": "Albe's BMX",
   "alpinestars.com": "Alpinestars",
   "aspenskiandboard.com": "Aspen Ski and Board",
+  "bernhelmets.com": "Bern", // current domain (bernunlimited.com redirects here)
   "bernunlimited.com": "Bern",
   "bicyclewarehouse.com": "Bicycle Warehouse",
   "bikemart.com": "Bike Mart",
@@ -45,6 +46,7 @@ export const SENDERS = {
   "coloradocyclist.com": "Colorado Cyclist",
   "dakine.com": "Dakine",
   "deathgearproducts.com": "Deathgear",
+  "demon-united.com": "Demon", // current domain (demonunited.com redirects here)
   "demonunited.com": "Demon",
   "empirebmx.com": "Empire BMX",
   "endurasport.com": "Endura",
@@ -87,6 +89,75 @@ export const SENDERS = {
   "zeitbike.com": "Zeitbike",
   "zumiez.com": "Zumiez",
 };
+
+// Shopify shared sender domains used for store double-opt-in confirmations and
+// Shopify Email campaigns when a merchant hasn't configured custom DNS auth
+// (e.g. Exodus). NEVER broadly allowlisted: every message MUST pass strict
+// shopifyemail.com DMARC (p=reject) AND match an exact numeric store+<shopId>
+// pinned to a known retailer below.
+export const SHOPIFY_SHARED_DOMAINS = new Set([
+  "g.shopifyemail.com",
+  "t.shopifyemail.com",
+  "shopifyemail.com",
+]);
+
+// Immutable Shopify numeric shopId (verified from each storefront's live
+// homepage HTML) -> ShredDeals store name.
+export const SHOPIFY_SHOPS = {
+  "33541947532": "187 Killer Pads",
+  "68525588671": "45NRTH",
+  "50405802183": "7iDP",
+  "55588028598": "7mesh",
+  "29939672": "Albe's BMX",
+  "25891602490": "Alpinestars",
+  "9654642": "Aspen Ski and Board",
+  "2793799739": "Bern",
+  "2861214": "Bicycle Warehouse",
+  "70589284605": "Bike Mart",
+  "84740669732": "Bikes Online",
+  "51913883831": "CCS",
+  "3290234992": "Cambria",
+  "457862": "Circuit BMX",
+  "76135923952": "Colorado Cyclist",
+  "24231411792": "Dakine",
+  "7165935673": "Demon",
+  "53423210695": "EVOC",
+  "55413964887": "Empire BMX",
+  "95795183923": "Endura",
+  "1818329147": "Exodus",
+  "9044132": "Fanatik",
+  "2596401": "Fasthouse",
+  "67293315349": "G-Form",
+  "56476205256": "Gear West",
+  "15382827": "Haro",
+  "17288637": "Kali",
+  "2673063": "Kinetic",
+  "2786459757": "Kink",
+  "14905954": "Meseroll",
+  "1638563907": "Mike's Bikes",
+  "52750516381": "NHS",
+  "6897043": "Powers BMX",
+  "6399688786": "Race Face",
+  "78388560145": "SPoT",
+  "25083117615": "Shredly",
+  "67051356456": "Ski Essentials",
+  "56820203697": "Skipro",
+  "75180736750": "Smith",
+  "22283288640": "Source BMX US",
+  "23893049424": "Sourceboards",
+  "61155442917": "Sparky's Brands",
+  "66041708586": "TGM",
+  "1813741668": "The Lost Co.",
+  "27477311577": "The Pro Ski and Ride",
+  "27902771337": "Triple 8",
+  "24855871548": "Troy Lee Designs",
+  "58074103867": "Utah Ski",
+  "62160011469": "Willis Ski and Board",
+  "3497357": "Worldwide Cyclery",
+  "22809293": "Zeitbike",
+  "67978821782": "evo",
+};
+
 export const MAX_RAW = 1_000_000; // bytes; bigger mail is dropped
 export const MAX_TEXT = 20_000; // characters of text kept per mail
 const MAX_LIST = 600; // ~60 stores mailing near daily (2026-12-10)
@@ -104,11 +175,20 @@ export function storeFor(domain, senders = SENDERS) {
   return null;
 }
 
+/** Normalized { address, local, domain } of the address in a From header. */
+export function fromAddress(header) {
+  const raw = String(header || "").trim();
+  const match = raw.match(/<([^<>\s@]+)@([A-Za-z0-9.-]+)>\s*$/) ||
+    raw.match(/([^<>\s@]+)@([A-Za-z0-9.-]+)/);
+  if (!match) return { address: "", local: "", domain: "" };
+  const local = match[1].toLowerCase();
+  const domain = match[2].toLowerCase().replace(/\.$/, "");
+  return { address: `${local}@${domain}`, local, domain };
+}
+
 /** The domain of the first address in a From header. */
 export function fromDomain(header) {
-  const match = String(header || "").match(/<?[^<>\s@]+@([A-Za-z0-9.-]+)>?\s*$/) ||
-    String(header || "").match(/@([A-Za-z0-9.-]+)/);
-  return match ? match[1].toLowerCase() : "";
+  return fromAddress(header).domain;
 }
 
 /** True when Authentication-Results shows DMARC passing for `domain`. */
@@ -136,6 +216,38 @@ export function isAuthenticated(results, domain) {
     }
   }
   return false;
+}
+
+/**
+ * Resolve and cryptographically authenticate a sender from `From:` +
+ * Cloudflare `Authentication-Results`.
+ *
+ * Returns either:
+ *   { ok: true, store, domain, via }
+ * or:
+ *   { ok: false, reason, domain }
+ */
+export function resolveSender(fromHeader, results, senders = SENDERS, shopifyShops = SHOPIFY_SHOPS) {
+  const { local, domain } = fromAddress(fromHeader);
+  if (!domain) return { ok: false, reason: "unknown_sender", domain: "" };
+  // Path 1: Shopify shared sender (store+<shopId>@[g.|t.]shopifyemail.com).
+  // Strictly requires both a pinned numeric shopId AND shopifyemail.com DMARC pass.
+  if (SHOPIFY_SHARED_DOMAINS.has(domain)) {
+    const shopMatch = local.match(/^store\+(\d{4,15})$/);
+    if (!shopMatch) return { ok: false, reason: "unknown_sender", domain };
+    const shopId = shopMatch[1];
+    const store = shopifyShops[shopId];
+    if (!store) return { ok: false, reason: "shopify_unmapped_shop", domain: `shopify:${shopId}` };
+    if (!dmarcPassed(results, "shopifyemail.com")) {
+      return { ok: false, reason: "not_authenticated", domain: `shopify:${shopId}` };
+    }
+    return { ok: true, store, domain: `shopify:${shopId}`, via: "shopify_shop_id" };
+  }
+  // Path 2: Direct retailer domain (or subdomain) in SENDERS.
+  const direct = storeFor(domain, senders);
+  if (!direct) return { ok: false, reason: "unknown_sender", domain };
+  if (!isAuthenticated(results, direct.domain)) return { ok: false, reason: "not_authenticated", domain };
+  return { ok: true, store: direct.store, domain: direct.domain, via: "domain" };
 }
 
 function headerBlock(raw) {
@@ -331,17 +443,15 @@ export async function receiveEmail(message, env, now = Math.floor(Date.now() / 1
     const raw = await new Response(message.raw).text();
     if (raw.length > MAX_RAW) return drop(env, now, fromDomain(message.from), "too_big", "");
     const mail = mailText(raw);
-    const domain = fromDomain((mail.headers.from || [""])[0]);
-    const sender = storeFor(domain);
-    if (!sender) return drop(env, now, domain, "unknown_sender", mail.subject);
     const results = (message.headers && message.headers.get && message.headers.get("Authentication-Results")) ||
       mail.headers["authentication-results"] || [];
-    if (!isAuthenticated(results, sender.domain)) return drop(env, now, domain, "not_authenticated", mail.subject);
-    if (isConfirmation(mail)) await forwardConfirmation(message, env);
+    const resolved = resolveSender((mail.headers.from || [""])[0], results);
+    if (!resolved.ok) return drop(env, now, resolved.domain, resolved.reason, mail.subject);
+    if (isConfirmation(mail)) await forwardConfirmation(message, env, now, resolved, mail);
     const key = await sha256((mail.headers["message-id"] || [raw])[0]);
     const stored = await env.DB
       .prepare("INSERT OR IGNORE INTO newsletters (message_key, store, received_at, subject, body) VALUES (?, ?, ?, ?, ?)")
-      .bind(key, sender.store, now, mail.subject, mail.text)
+      .bind(key, resolved.store, now, mail.subject, mail.text)
       .run();
     return stored.meta && stored.meta.changes === 1 ? "stored" : "duplicate";
   } catch (error) {
@@ -352,20 +462,35 @@ export async function receiveEmail(message, env, now = Math.floor(Date.now() / 1
 }
 
 /** "Confirm your subscription" mail: the owner has to click its link. */
-const CONFIRM_SUBJECT = /\b(?:confirm|verify|verification|activate)\b.{0,40}\b(?:subscription|e-?mail|sign[\s-]?up|address|account)\b|\bplease\s+confirm\b|\bdouble[\s-]?opt[\s-]?in\b|\bone\s+more\s+step\b/i;
-const CONFIRM_BODY = /\b(?:confirm|verify)\s+(?:your\s+)?(?:subscription|e-?mail(?:\s+address)?|sign[\s-]?up)\b/i;
+const CONFIRM_SUBJECT = new RegExp(
+  "\\b(?:confirm|verify|verification|activate|complete)\\b.{0,40}\\b(?:subscription|e-?mail|sign[\\s-]?up|address|account|opt[\\s-]?in)\\b|" +
+  "\\bplease\\s+confirm\\b|\\bdouble[\\s-]?opt[\\s-]?in\\b|\\bone\\s+more\\s+step\\b|\\balmost\\s+(?:subscribed|there)\\b",
+  "i",
+);
+const CONFIRM_BODY = new RegExp(
+  "\\b(?:confirm|verify|complete)\\s+(?:your\\s+)?(?:subscription|e-?mail(?:\\s+address)?|sign[\\s-]?up|opt[\\s-]?in)\\b|" +
+  "\\byes,?\\s+(?:subscribe\\s+me|i\\s+want\\s+to\\s+subscribe)\\b|" +
+  "\\bconfirm\\s+(?:you\\s+want\\s+to\\s+receive|to\\s+subscribe)\\b|" +
+  "\\bclick\\s+(?:the\\s+(?:button|link)\\s+below|here)\\s+to\\s+confirm\\b",
+  "i",
+);
 
 export function isConfirmation(mail) {
-  return CONFIRM_SUBJECT.test(mail.subject || "") || CONFIRM_BODY.test(String(mail.text || "").slice(0, 3000));
+  return CONFIRM_SUBJECT.test(mail.subject || "") || CONFIRM_BODY.test(String(mail.text || "").slice(0, 4000));
 }
 
-async function forwardConfirmation(message, env) {
+async function forwardConfirmation(message, env, now, sender, mail) {
   const to = String(env.CONFIRM_FORWARD_TO || "").trim();
-  if (!to.includes("@") || typeof message.forward !== "function") return;
+  if (!to.includes("@")) {
+    await drop(env, now, sender.domain, "confirm_unconfigured", mail.subject);
+    return;
+  }
+  if (typeof message.forward !== "function") return;
   try {
     await message.forward(to);
   } catch (error) {
     console.log("confirmation not forwarded:", error && error.name);
+    await drop(env, now, sender.domain, "confirm_forward_failed", mail.subject);
   }
 }
 
@@ -373,11 +498,11 @@ function printable(text, limit) {
   return String(text || "").replace(/[^\x20-\x7E\u00A0-\uFFFF]/g, " ").replace(/\s+/g, " ").trim().slice(0, limit);
 }
 
-/** Counts a dropped mail by day, sender domain and reason; returns the reason. Never throws. */
+/** Counts a dropped mail or forwarding failure by day, sender domain/id and reason; returns the reason. Never throws. */
 async function drop(env, now, domain, reason, subject) {
   try {
     const day = Math.floor(now / 86400);
-    const host = String(domain || "").toLowerCase().replace(/[^a-z0-9.-]/g, "").slice(0, 120);
+    const host = String(domain || "").toLowerCase().replace(/[^a-z0-9.:-]/g, "").slice(0, 120);
     const updated = await env.DB
       .prepare("UPDATE newsletter_drops SET count = count + 1, last_subject = ?, last_at = ? WHERE day = ? AND from_domain = ? AND reason = ?")
       .bind(printable(subject, 80), now, day, host, reason).run();
@@ -424,18 +549,33 @@ export async function listNewsletters(request, env, now = Math.floor(Date.now() 
     const { results } = await env.DB
       .prepare("SELECT store, received_at, subject, body FROM newsletters WHERE received_at >= ? ORDER BY received_at DESC LIMIT ?")
       .bind(since, MAX_LIST).all();
-    const drops = await env.DB
-      .prepare("SELECT from_domain, reason, SUM(count) AS count, MAX(last_at) AS last_at, last_subject FROM newsletter_drops " +
-        "WHERE last_at >= ? GROUP BY from_domain, reason ORDER BY count DESC LIMIT 100")
-      .bind(since).all();
+    let dropRows = [];
+    let dropsTableOk = true;
+    try {
+      const drops = await env.DB
+        .prepare("SELECT from_domain, reason, SUM(count) AS count, MAX(last_at) AS last_at, last_subject FROM newsletter_drops " +
+          "WHERE last_at >= ? GROUP BY from_domain, reason ORDER BY count DESC LIMIT 100")
+        .bind(since).all();
+      dropRows = drops.results || [];
+    } catch {
+      dropsTableOk = false;
+    }
+    const commit = String(env.GIT_COMMIT || "").trim();
     return json(200, {
       newsletters: results.map((row) => ({
         store: row.store, received_at: row.received_at, subject: row.subject, text: row.body,
       })),
-      drops: drops.results.map((row) => ({
+      drops: dropRows.map((row) => ({
         domain: row.from_domain, reason: row.reason, count: Number(row.count), last_at: row.last_at,
         subject: row.last_subject,
       })),
+      meta: {
+        confirm_forwarding_configured: String(env.CONFIRM_FORWARD_TO || "").trim().includes("@"),
+        drops_table_ok: dropsTableOk,
+        senders_count: Object.keys(SENDERS).length,
+        shopify_shops_mapped: Object.keys(SHOPIFY_SHOPS).length,
+        git_commit: /^[0-9a-f]{7,40}$/.test(commit) ? commit : "",
+      },
     });
   } catch (error) {
     if (error instanceof HttpError) return json(error.status, { error: error.code || "unauthorized" });

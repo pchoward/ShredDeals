@@ -867,7 +867,7 @@ NEWSLETTER_STORES = {
     "Albe's BMX": ("https://www.albes.com/", ["bmx"]),
     "Alpinestars": ("https://www.alpinestars.com/", ["mtb"]),
     "Aspen Ski and Board": ("https://aspenskiandboard.com/", ["ski", "snowboard"]),
-    "Bern": ("https://www.bernunlimited.com/", ["mtb", "ski"]),
+    "Bern": ("https://bernhelmets.com/", ["mtb", "ski"]),
     "Bicycle Warehouse": ("https://bicyclewarehouse.com/", ["mtb"]),
     "Bike Mart": ("https://www.bikemart.com/", ["mtb"]),
     "Bikes Online": ("https://www.bikesonline.com/", ["bmx", "mtb"]),
@@ -878,7 +878,7 @@ NEWSLETTER_STORES = {
     "Colorado Cyclist": ("https://www.coloradocyclist.com/", ["bmx", "mtb"]),
     "Dakine": ("https://www.dakine.com/", ["mtb", "ski", "snowboard"]),
     "Deathgear": ("https://www.deathgearproducts.com/", ["bmx", "skate"]),
-    "Demon": ("https://www.demonunited.com/", ["bmx", "mtb", "skate", "ski"]),
+    "Demon": ("https://demon-united.com/", ["bmx", "mtb", "skate", "ski"]),
     "Empire BMX": ("https://www.empirebmx.com/", ["bmx"]),
     "Endura": ("https://www.endurasport.com/", ["mtb"]),
     "evo": ("https://www.evo.com/", ["mtb", "skate", "ski", "snowboard"]),
@@ -924,9 +924,10 @@ NEWSLETTER_DAYS = 7  # a mailed code with no end date shows this long
 NEWSLETTER_LOOKBACK = 45  # days of mail read (the Worker keeps 45)
 
 
-def fetch_newsletters(env=None, transport=None, now=None, drops_out=None):
+def fetch_newsletters(env=None, transport=None, now=None, drops_out=None, meta_out=None):
     """Stored store mail from the Worker, or None when not set up or unreachable.
-    ``drops_out``: a list the Worker's dropped-mail counts are added to."""
+    ``drops_out``: a list the Worker's dropped-mail counts are added to.
+    ``meta_out``: an optional dict populated with Worker intake metadata."""
     env = _os.environ if env is None else env
     if str(env.get("NEWSLETTERS_ENABLED") or "").strip().lower() not in {"1", "true"}:
         return None
@@ -947,9 +948,12 @@ def fetch_newsletters(env=None, transport=None, now=None, drops_out=None):
         return None
     mail = data.get("newsletters") if isinstance(data, dict) else None
     drops = data.get("drops") if isinstance(data, dict) else None
+    meta = data.get("meta") if isinstance(data, dict) else None
     _log_drops(drops)
     if drops_out is not None:
         drops_out.extend(drop for drop in drops or [] if isinstance(drop, dict))
+    if meta_out is not None and isinstance(meta, dict):
+        meta_out.update(meta)
     return [entry for entry in mail or [] if isinstance(entry, dict)]
 
 
@@ -1096,8 +1100,10 @@ def _mail_body_extra(body, sport_ids, received, today):
 
 
 _CONFIRM_MAIL = re.compile(
-    r"\b(?:confirm|verify|verification|activate)\b.{0,40}\b(?:subscription|e-?mail|sign[\s-]?up|address|account)\b|"
-    r"\bplease\s+confirm\b|\bdouble[\s-]?opt[\s-]?in\b|\bone\s+more\s+step\b", re.I)
+    r"\b(?:confirm|verify|verification|activate|complete)\b.{0,40}\b(?:subscription|e-?mail|sign[\s-]?up|address|account|opt[\s-]?in)\b|"
+    r"\bplease\s+confirm\b|\bdouble[\s-]?opt[\s-]?in\b|\bone\s+more\s+step\b|\balmost\s+(?:subscribed|there)\b|"
+    r"\byes,?\s+(?:subscribe\s+me|i\s+want\s+to\s+subscribe)\b|\bconfirm\s+(?:you\s+want\s+to\s+receive|to\s+subscribe)\b",
+    re.I)
 
 
 def newsletter_promos(mail, today=None, outcomes=None):
@@ -1117,12 +1123,13 @@ def newsletter_promos(mail, today=None, outcomes=None):
         subject_raw = str(entry.get("subject") or "")
         subject = " ".join(subject_raw.split())[:90]
         body_raw = str(entry.get("text") or "")
-        is_confirm = bool(_CONFIRM_MAIL.search(subject_raw) or _CONFIRM_MAIL.search(body_raw[:1500]))
-        if _WELCOME_MAIL.search(subject):
-            _log_mail(received, store, subject, "welcome mail, skipped")
+        is_confirm = bool(_CONFIRM_MAIL.search(subject_raw) or _CONFIRM_MAIL.search(body_raw[:2500]))
+        if _WELCOME_MAIL.search(subject) or is_confirm:
+            _log_mail(received, store, subject, "confirmation mail, skipped" if is_confirm else "welcome mail, skipped")
             if outcomes is not None:
                 outcomes.append({"store": store, "received": received, "subject": subject, "text": "",
-                                 "found": 0, "welcome": True, "confirmation": is_confirm,
+                                 "found": 0, "valid_found": 0,
+                                 "welcome": not is_confirm, "confirmation": is_confirm,
                                  "published": 0, "expired_or_stale": 0, "welcome_code_filtered": 0})
             continue
         home, sport_ids = NEWSLETTER_STORES[store]
@@ -1362,7 +1369,7 @@ def run(stores=None, today=None, path=PATH, fetch=None, sleep=time.sleep, captur
                 import promo_health
                 promo_health.write(health_path, today=today, current=current, stores=stores, read=read,
                                    captures=captures, mail=mail, outcomes=outcomes, drops=saved_drops(),
-                                   store_diags=store_diags)
+                                   store_diags=store_diags, mail_meta=saved_newsletter_meta())
             except Exception as exc:
                 logger.warning("Promo health report not written (%s)", type(exc).__name__)
         return current
@@ -1444,7 +1451,11 @@ def save_newsletters(path=MAIL_FILE, env=None):
     """The newsletter job: fetch stored mail and write it for the promo job.
     Reads no store pages. Writes nothing when not set up."""
     drops = []
-    mail = fetch_newsletters(env, drops_out=drops)
+    meta = {}
+    try:
+        mail = fetch_newsletters(env, drops_out=drops, meta_out=meta)
+    except TypeError:
+        mail = fetch_newsletters(env, drops_out=drops)
     reports = fetch_promo_reports(env)
     if mail is None and reports is None:
         return False
@@ -1452,6 +1463,8 @@ def save_newsletters(path=MAIL_FILE, env=None):
     if mail is not None:
         saved["newsletters"] = mail
         saved["newsletter_drops"] = drops
+        if meta:
+            saved["newsletter_meta"] = meta
     if reports is not None:
         saved["promo_reports"] = reports
     with open(path, "w", encoding="utf-8") as handle:
@@ -1485,6 +1498,16 @@ def saved_drops(path=MAIL_FILE):
     if drops is None:
         return None
     return [entry for entry in drops if isinstance(entry, dict)]
+
+
+def saved_newsletter_meta(path=MAIL_FILE):
+    """The Worker's privacy-safe intake metadata the newsletter job saved, or None."""
+    try:
+        with open(path, encoding="utf-8") as handle:
+            meta = json.load(handle).get("newsletter_meta")
+    except (OSError, ValueError, AttributeError):
+        return None
+    return meta if isinstance(meta, dict) else None
 
 
 def saved_reports(path=MAIL_FILE):

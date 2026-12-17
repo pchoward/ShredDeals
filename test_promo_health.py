@@ -97,13 +97,27 @@ class InboxTests(unittest.TestCase):
         self.assertEqual(last_offers["evo"], TODAY - datetime.timedelta(days=20))
         self.assertNotIn("Tactics", last_offers)
 
-        md = promo_health.report(TODAY, current, {}, set(), {}, mail, outcomes, drops)
+        md = promo_health.report(TODAY, current, {}, set(), {}, mail, outcomes, drops, mail_meta={
+            "confirm_forwarding_configured": False,
+            "drops_table_ok": True,
+            "senders_count": 66,
+            "shopify_shops_mapped": 52,
+            "git_commit": "abc123456789",
+        })
+        self.assertIn("Worker intake (Worker `abc123456789`): confirmation forwarding **DISABLED**", md)
+        self.assertIn("drop logging (`0005`) verified; 66 domains, 52 pinned Shopify shop IDs.", md)
         self.assertIn("Received: **1** today, **2** in the last 7 days, **3** in the last", md)
         self.assertIn("1 confirmation notices, 2 yielded offers", md)
-        self.assertIn("Rejected by Worker (30d): **3** (not_authenticated: 1, unknown_sender: 2).", md)
+        self.assertIn("Rejected / intake alerts (30d): **3** (not_authenticated: 1, unknown_sender: 2).", md)
         self.assertIn("| SoCal | 2026-12-11 | 1 | 2026-12-11 | 1 | active |", md)
         self.assertIn("| evo | 2026-11-24 | 1 | 2026-11-24 | 0 | gone silent |", md)
         self.assertIn("| Zumiez | never | 0 | — | 0 | never received |", md)
+
+        md_ok = promo_health.report(TODAY, current, {}, set(), {}, mail, outcomes, drops, mail_meta={
+            "confirm_forwarding_configured": True,
+            "drops_table_ok": True,
+        })
+        self.assertIn("confirmation forwarding enabled; drop logging (`0005`) verified.", md_ok)
 
 
 
@@ -170,9 +184,12 @@ class ReportTests(unittest.TestCase):
 class DropsHandOffTests(unittest.TestCase):
     def test_drops_saved_for_the_promo_job(self):
         drops = [{"domain": "x.com", "reason": "not_authenticated", "count": 1}]
+        meta = {"confirm_forwarding_configured": True, "drops_table_ok": True, "shopify_shops_mapped": 52}
 
-        def fake(env=None, transport=None, now=None, drops_out=None):
+        def fake(env=None, transport=None, now=None, drops_out=None, meta_out=None):
             drops_out.extend(drops)
+            if meta_out is not None:
+                meta_out.update(meta)
             return []
         with tempfile.TemporaryDirectory() as tmp:
             path = os.path.join(tmp, "mail.json")
@@ -180,7 +197,9 @@ class DropsHandOffTests(unittest.TestCase):
                     mock.patch.object(promos, "fetch_promo_reports", return_value=None):
                 promos.save_newsletters(path)
             self.assertEqual(promos.saved_drops(path), drops)
+            self.assertEqual(promos.saved_newsletter_meta(path), meta)
             self.assertIsNone(promos.saved_drops(os.path.join(tmp, "missing.json")))
+            self.assertIsNone(promos.saved_newsletter_meta(os.path.join(tmp, "missing.json")))
 
 
 class TopDealsPromoFeedTests(unittest.TestCase):
