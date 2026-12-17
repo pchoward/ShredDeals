@@ -6888,6 +6888,100 @@ function setQuickExpanded(on) {
     if (more) more.setAttribute("aria-expanded", "true");
 }
 
+function quickPromoMatchesScope(scope, haystack) {
+    const clean = String(scope || "").trim();
+    if (!clean) return true;
+    const hay = " " + String(haystack || "").toLowerCase().replace(/[^a-z0-9]+/g, " ") + " ";
+    const stripped = clean.replace(/\b(?:products?|gear|items?|styles?|collections?|equipment)\b/gi, "").trim();
+    const terms = stripped.split(/\s*(?:&|,|\band\b)\s*/i).map(t => t.trim().toLowerCase()).filter(Boolean);
+    if (!terms.length) return true;
+    for (const term of terms) {
+        const norm = term.replace(/[^a-z0-9]+/g, " ").trim();
+        if (!norm) continue;
+        if (hay.includes(" " + norm + " ")) return true;
+        if (norm.length >= 4 && norm.endsWith("s") && hay.includes(" " + norm.slice(0, -1) + " ")) return true;
+        if (!norm.endsWith("s") && hay.includes(" " + norm + "s ")) return true;
+    }
+    return false;
+}
+
+function appendQuickPromos(container, card, item) {
+    const strip = document.getElementById("promoStrip");
+    if (!strip || !strip.querySelectorAll) return;
+    const rawStore = (item && item.store) || (card && card.dataset && card.dataset.store) || "";
+    const normStore = s => String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, "");
+    const storeKey = normStore(rawStore);
+    if (!storeKey) return;
+    const now = new Date();
+    const today = [now.getFullYear(), now.getMonth() + 1, now.getDate()].map(v => String(v).padStart(2, "0")).join("-");
+    const haystack = [item && item.brand, item && item.name, card && card.dataset && card.dataset.part].filter(Boolean).join(" ");
+    const offers = Array.from(strip.querySelectorAll(".promo-offer")).filter(offer => {
+        if (!offer || !offer.dataset) return false;
+        if (normStore(offer.dataset.store) !== storeKey) return false;
+        if (offer.dataset.ends && offer.dataset.ends < today) return false;
+        if (offer.dataset.applies && !quickPromoMatchesScope(offer.dataset.applies, haystack)) return false;
+        return true;
+    });
+    if (!offers.length) return;
+    const list = document.createElement("div");
+    list.className = "quick-promo-list";
+    offers.forEach(offer => {
+        const storeName = offer.dataset.store || rawStore;
+        const desc = offer.dataset.description || (offer.querySelector(".promo-headline") ? offer.querySelector(".promo-headline").textContent : "") || "Store promo";
+        const codeEl = offer.querySelector("code");
+        const code = codeEl ? String(codeEl.textContent || "").trim() : "";
+        const isMember = offer.classList.contains("promo-member");
+        const urgentEl = offer.querySelector(".promo-tag-urgent");
+        const box = document.createElement("div");
+        box.className = "quick-promo" + (isMember ? " is-member" : "");
+        const main = document.createElement("div");
+        main.className = "quick-promo-main";
+        const head = document.createElement("div");
+        head.className = "quick-promo-head";
+        const text = document.createElement("span");
+        text.className = "quick-promo-text";
+        text.textContent = storeName + " promo: " + desc;
+        head.appendChild(text);
+        if (isMember) {
+            const tag = document.createElement("span");
+            tag.className = "quick-promo-tag is-member";
+            tag.textContent = "Free account";
+            head.appendChild(tag);
+        }
+        if (urgentEl && urgentEl.textContent) {
+            const tag = document.createElement("span");
+            tag.className = "quick-promo-tag is-urgent";
+            tag.textContent = urgentEl.textContent;
+            head.appendChild(tag);
+        }
+        const sub = document.createElement("div");
+        sub.className = "quick-promo-sub";
+        sub.textContent = code
+            ? "Applied at checkout — not reflected in listed price"
+            : "No code needed · Applied at checkout — not reflected in listed price";
+        main.append(head, sub);
+        box.appendChild(main);
+        if (code) {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "quick-promo-code";
+            btn.textContent = code + " · Copy";
+            btn.setAttribute("aria-label", "Copy code " + code);
+            btn.addEventListener("click", event => {
+                event.preventDefault();
+                event.stopPropagation();
+                if (navigator && navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(code).catch(() => {});
+                }
+                btn.textContent = code + " · Copied";
+            });
+            box.appendChild(btn);
+        }
+        list.appendChild(box);
+    });
+    container.appendChild(list);
+}
+
 function fillQuickView(card) {
     const panel = document.getElementById("quickView");
     const body = document.getElementById("quickBody");
@@ -6960,6 +7054,7 @@ function fillQuickView(card) {
     }
     appendQuickSpecTable(identity, facts.specs);
     appendQuickSizes(identity, card, item, facts);
+    if (typeof appendQuickPromos === "function") appendQuickPromos(identity, card, item);
     const actions = document.createElement("div");
     actions.className = "quick-actions";
     let viewLink = null;

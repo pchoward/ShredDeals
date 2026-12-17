@@ -176,10 +176,24 @@ class TopDealsPromoFeedTests(unittest.TestCase):
     def test_build_carries_the_feed(self):
         with mock.patch.object(top_deals, "candidates", return_value=[]), \
                 mock.patch.object(top_deals, "_latest", return_value="2026-12-14"), \
-                mock.patch.object(top_deals, "promo_feed", return_value=[{"store": "X"}]) as feed:
+                mock.patch.object(top_deals, "promo_feed", return_value=[{"store": "X"}]) as feed, \
+                mock.patch.object(top_deals, "all_promos_feed", return_value=[{"store": "X"}, {"store": "Y"}]) as all_feed:
             built = top_deals.build("root")
         self.assertEqual(built["promos"], [{"store": "X"}])
+        self.assertEqual(built["all_promos"], [{"store": "X"}, {"store": "Y"}])
         feed.assert_called_once_with("root", "2026-12-14")
+        all_feed.assert_called_once_with("root", "2026-12-14")
+
+    def test_all_promos_feed_keeps_narrow_and_under_20_percent_while_dropping_expired(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            with open(os.path.join(tmp, "promos.json"), "w", encoding="utf-8") as handle:
+                json.dump({"promos": self.PROMOS}, handle)
+            all_offers = top_deals.all_promos_feed(tmp, "2026-12-14")
+        pairs = [(p["store"], p["code"]) for p in all_offers]
+        self.assertIn(("Zeitbike", "KNOG25"), pairs)
+        self.assertIn(("NHS", "OUT15"), pairs)
+        self.assertNotIn(("Old", "GONE30"), pairs)
+        self.assertNotIn(("Dan's Comp", "NOV3026"), pairs)
 
 
 if __name__ == "__main__":

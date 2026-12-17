@@ -2609,6 +2609,59 @@ body[data-sport] .deal-card .hero.ph svg {
     border-radius: 10px;
 }
 
+.quick-promo-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 6px 0 4px;
+}
+.quick-promo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 7px 10px;
+    border: 1px solid #bfdbfe;
+    border-radius: 6px;
+    background: #eff6ff;
+    color: #1e3a5f;
+    font-size: 12px;
+}
+.quick-promo.is-member { background: #eef2ff; border-color: #a5b4fc; }
+.quick-promo-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1 1 160px; }
+.quick-promo-head { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+.quick-promo-text { font-weight: 600; }
+.quick-promo-sub { font-size: 11px; color: #475569; }
+.quick-promo-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 1px 6px;
+    border-radius: 999px;
+    font-size: 10.5px;
+    font-weight: 700;
+    line-height: 1.3;
+    white-space: nowrap;
+}
+.quick-promo-tag.is-member { background: #e0e7ff; color: #3730a3; }
+.quick-promo-tag.is-urgent { background: #fee2e2; color: #991b1b; }
+.quick-promo-code {
+    min-height: 28px;
+    padding: 2px 9px;
+    border: 1px dashed #3b82f6;
+    border-radius: 5px;
+    background: #fff;
+    color: #1d4ed8;
+    font-family: ui-monospace, monospace;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+}
+.quick-promo-code:hover { background: #dbeafe; }
+body.dark .quick-promo { background: #1e293b; border-color: #3b82f6; color: #e2e8f0; }
+body.dark .quick-promo-sub { color: #94a3b8; }
+body.dark .quick-promo-code { background: #0f172a; color: #93c5fd; border-color: #60a5fa; }
+
 .quick-actions {
     display: flex;
     flex-direction: column;

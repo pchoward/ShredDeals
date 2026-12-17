@@ -582,14 +582,27 @@ main { flex:1; min-height:0; overflow:auto; }
 .gs-qv-star-btn:hover { background:#f0f5fb; }
 .gs-qv-star-btn.is-starred { background:#fff8e6; border-color:#e4b968; color:#92400e; }
 .gs-qv-loading, .gs-qv-note { margin:0; color:var(--muted); font-size:13px; }
+.gs-qv-promo-list { display:flex; flex-direction:column; gap:6px; width:100%; }
 .gs-qv-promo {
  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;
  padding:8px 12px; border:1px solid #bfdbfe; border-radius:6px; background:#eff6ff; font-size:12.5px; color:#1e3a5f;
 }
+.gs-qv-promo.is-member { background:#eef2ff; border-color:#a5b4fc; }
+.gs-qv-promo-main { display:flex; flex-direction:column; gap:2px; min-width:0; flex:1 1 180px; }
+.gs-qv-promo-head { display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
+.gs-qv-promo-text { font-weight:600; }
+.gs-qv-promo-sub { font-size:11px; color:#475569; }
+.gs-qv-promo-tag {
+ display:inline-flex; align-items:center; padding:1px 6px; border-radius:999px;
+ font-size:10.5px; font-weight:700; line-height:1.35; white-space:nowrap;
+}
+.gs-qv-promo-tag.is-member { background:#e0e7ff; color:#3730a3; }
+.gs-qv-promo-tag.is-urgent { background:#fee2e2; color:#991b1b; }
 .gs-qv-promo-code {
  min-height:30px; padding:3px 10px; border:1px dashed #3b82f6; border-radius:5px;
  background:white; color:#1d4ed8; font-family:monospace; font-size:12px; font-weight:700; cursor:pointer;
 }
+.gs-qv-promo-code:hover { background:#dbeafe; }
 .gs-qv-section h3 {
  margin:0 0 8px; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.03em; color:#46576b;
 }
@@ -751,8 +764,21 @@ main { flex:1; min-height:0; overflow:auto; }
  outline-offset: -2px;
 }
 #topPromoToggle { min-height: 28px; color: var(--promo-muted); }
-#topPromoRow { display: flex; min-width: 0; }
-#topPromoOffers {
+.promo-all-btn {
+ min-height: 24px;
+ padding: 1px 8px;
+ border: 1px solid var(--promo-border);
+ border-radius: 999px;
+ background: var(--promo-surface);
+ color: var(--promo-link);
+ font-size: 11px;
+ font-weight: 600;
+}
+.promo-all-btn[aria-pressed="true"] { background: var(--promo-code-bg); border-color: var(--promo-coupon-border); }
+.gs-promo-strip { margin: 8px 0 6px; }
+.gs-promo-note { font-size: 11px; color: var(--promo-muted); }
+#topPromoRow, #gsPromoRow { display: flex; min-width: 0; }
+#topPromoOffers, .gs-promo-offers {
  display: flex;
  gap: 6px;
  flex: 1;
@@ -762,7 +788,7 @@ main { flex:1; min-height:0; overflow:auto; }
  scroll-snap-type: x proximity;
  white-space: nowrap;
 }
-#topPromoOffers::-webkit-scrollbar { display: none; }
+#topPromoOffers::-webkit-scrollbar, .gs-promo-offers::-webkit-scrollbar { display: none; }
 .top-promo-strip .promo-offer {
  display: flex;
  align-items: center;

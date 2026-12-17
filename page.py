@@ -1807,6 +1807,27 @@ def _promo_kind(promo, automatic, is_sitewide, is_extra, is_member):
     return "category_or_brand"
 
 
+_GENERIC_PROMO_SCOPES = {
+    "", "sitewide", "storewide", "site-wide", "store-wide", "everything",
+    "sale items", "select items", "eligible items", "full-price items",
+    "one full-price item", "1 full-price item",
+}
+
+
+def _promo_specific_scope(promo):
+    """Specific brand or category target ("Leatt", "decks", "KNOG products"),
+    or "" when the promo is broad/generic."""
+    applies = (promo.get("applies_to") or "").strip()
+    if applies and applies.lower() not in _GENERIC_PROMO_SCOPES and "full-price" not in applies.lower():
+        return applies
+    tiers = promo.get("tiers") or ()
+    if len(tiers) == 1 and isinstance(tiers[0], dict):
+        on = (tiers[0].get("on") or "").strip()
+        if on and on.lower() not in _GENERIC_PROMO_SCOPES:
+            return on
+    return ""
+
+
 def _promo_headline(promo, is_sitewide, is_extra):
     up_to = bool(promo.get("up_to") or len(promo.get("tiers") or ()) > 1)
     base = promos.describe(
@@ -1817,6 +1838,9 @@ def _promo_headline(promo, is_sitewide, is_extra):
         base = "Extra " + base
     if is_sitewide and base != "Discount":
         return f"{base} sitewide"
+    specific = _promo_specific_scope(promo)
+    if specific and len(specific) <= 24 and "item" not in specific.lower() and base != "Discount":
+        return f"{base} {specific}"
     reach = (promo.get("reach") or "").strip().lower()
     if reach == "sale items" and base != "Discount":
         return f"{base} sale"
@@ -1882,6 +1906,7 @@ def _promo_strip(sport_id, store_categories=None, all_categories=None):
         identity = escape(json.dumps([store, code]), quote=True)
         description = promos.describe(promo, code=False)
         headline = _promo_headline(promo, is_sitewide, is_extra)
+        specific_scope = _promo_specific_scope(promo)
         store_attr = escape(store, quote=True)
         if automatic:
             redemption = '<span class="promo-no-code">No code</span>'
@@ -1892,7 +1917,7 @@ def _promo_strip(sport_id, store_categories=None, all_categories=None):
             )
         member_tag = '<span class="promo-tag promo-tag-member">Free account</span>' if is_member else ""
         details = ""
-        needs_details = description.casefold() != headline.casefold() or is_member
+        needs_details = description.casefold() != headline.casefold() or is_member or bool(specific_scope)
         if needs_details:
             parts = [description]
             if is_member and "free account" not in description.lower():
@@ -1907,10 +1932,12 @@ def _promo_strip(sport_id, store_categories=None, all_categories=None):
             classes.append("promo-member")
         cats_attr = f' data-categories="{escape("|".join(cats), quote=True)}"' if cats else ""
         scope_attr = f' data-scope="{scope}"' if store_categories or cats else ""
+        applies_attr = f' data-applies="{escape(specific_scope, quote=True)}"' if specific_scope else ""
+        desc_attr = f' data-description="{escape(description, quote=True)}"' if description else ""
         rows.append(
             f'<div class="{" ".join(classes)}" data-promo-id="{identity}" '
             f'data-store="{store_attr}" data-ends="{escape(ends, quote=True)}" '
-            f'data-kind="{escape(kind, quote=True)}"{cats_attr}{scope_attr}>'
+            f'data-kind="{escape(kind, quote=True)}"{cats_attr}{scope_attr}{applies_attr}{desc_attr}>'
             f'<a href="{escape(url, quote=True)}" target="_blank" rel="noopener">{escape(store)}</a>'
             f'<span class="promo-headline">{escape(headline)}</span>'
             f'{redemption}{member_tag}{details}'

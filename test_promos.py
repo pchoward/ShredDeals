@@ -674,3 +674,50 @@ class PromoAuditRegressions(unittest.TestCase):
                    "when you purchase qualifying gear together. Your discount is automatically applied in cart - no coupon code needed.")
         self.assertEqual(promos.find(christy, self.DAY), [])
 
+    def test_promo_strip_inline_brand_and_category_scope_and_quick_view_attrs(self):
+        offers = [
+            {"store": "Cambria", "code": "", "auto": True, "percent": 10, "ends": "2099-12-17",
+             "tiers": [{"percent": 10, "on": "Leatt", "extra": True}], "url": "https://cambriabike.com/"},
+            {"store": "Deathgear", "code": "XMAS10", "percent": 10, "applies_to": "decks",
+             "reach": "full-price items", "ends": "2099-01-05", "url": "https://www.deathgearproducts.com/"},
+        ]
+        with mock.patch("promos.for_sport", return_value=offers):
+            markup = _promo_strip("mtb")
+        self.assertIn(">Extra 10% off Leatt</span>", markup)
+        self.assertIn('data-applies="Leatt"', markup)
+        self.assertIn(">10% off decks</span>", markup)
+        self.assertIn('data-applies="decks"', markup)
+        self.assertIn('data-description="10% off full-price decks, until Jan 5"', markup)
+
+    def test_navigation_js_promo_scope_matching_prevents_brand_and_category_leaks(self):
+        import subprocess
+        script = r"""
+const assert = require('node:assert/strict');
+const nav = require('./previews/navigation.js');
+const promos = [
+  { store: 'Cambria', code: '', auto: true, percent: 10, ends: '2099-12-17', tiers: [{ percent: 10, on: 'Leatt', extra: true }], url: 'https://cambriabike.com/' },
+  { store: 'Cambria', code: 'MERRY10', percent: 10, ends: '2099-12-25', url: 'https://cambriabike.com/' },
+  { store: 'Deathgear', code: 'XMAS10', percent: 10, applies_to: 'decks', reach: 'full-price items', ends: '2099-01-05', url: 'https://www.deathgearproducts.com/' },
+  { store: 'ExpiredShop', code: 'DEAD20', percent: 20, ends: '2000-01-01', url: 'https://expired.example/' },
+];
+assert.equal(nav.promoHeadline(promos[0]), 'Extra 10% off Leatt');
+assert.equal(nav.promoHeadline(promos[2]), '10% off decks');
+assert.equal(nav.promoDescription(promos[2]), '10% off full-price decks, until Jan 5');
+// Pearl Izumi shoe at Cambria must NOT receive Extra 10% off Leatt, but SHOULD receive broad MERRY10.
+const pearl = nav.matchingPromosForItem(promos, { store: 'Cambria', brand: 'Pearl Izumi', name: 'X-Project Elite MTB Shoe', part: 'Shoes' });
+assert.deepEqual(pearl.map(p => p.code), ['MERRY10']);
+// Leatt helmet at Cambria receives BOTH Extra 10% off Leatt AND MERRY10.
+const leatt = nav.matchingPromosForItem(promos, { store: 'Cambria', brand: 'Leatt', name: 'MTB Enduro 3.0 Helmet', part: 'Helmets' });
+assert.deepEqual(leatt.map(p => p.code), ['', 'MERRY10']);
+// Deathgear deck receives XMAS10; Deathgear shirt does NOT.
+const deck = nav.matchingPromosForItem(promos, { store: 'Deathgear', brand: 'Deathgear', name: 'Team 8.25 Deck', part: 'Decks' });
+assert.deepEqual(deck.map(p => p.code), ['XMAS10']);
+const shirt = nav.matchingPromosForItem(promos, { store: 'Deathgear', brand: 'Deathgear', name: 'Logo T-Shirt', part: 'Apparel' });
+assert.deepEqual(shirt, []);
+// Expired promos are excluded.
+assert.deepEqual(nav.matchingPromosForItem(promos, { store: 'ExpiredShop', brand: 'X', name: 'Y', part: 'Decks' }), []);
+"""
+        result = subprocess.run(["node", "-e", script], capture_output=True, text=True, check=False)
+        self.assertEqual(result.returncode, 0, result.stderr or result.stdout)
+
+

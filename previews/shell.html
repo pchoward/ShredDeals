@@ -34,7 +34,7 @@ __TAGLINE__
 <p class="top-intro">The best deals right now from every sport: biggest markdowns, all-time lows and fresh price drops.</p>
 <div id="topSearchMatches" class="search-other top-search-matches" aria-live="polite" hidden></div>
 <section id="topPromoStrip" class="promo-strip top-promo-strip" aria-labelledby="topPromoTitle" hidden>
-<div class="promo-heading"><strong id="topPromoTitle">Sales &amp; promos</strong><button id="topPromoToggle" type="button" aria-expanded="true" aria-controls="topPromoRow">Hide ▴</button><button type="button" id="topPromoAdvance" aria-controls="topPromoOffers" hidden></button></div>
+<div class="promo-heading"><strong id="topPromoTitle">Sales &amp; promos</strong><button id="topPromoAll" type="button" class="promo-all-btn" aria-pressed="false" hidden>Show all</button><button id="topPromoToggle" type="button" aria-expanded="true" aria-controls="topPromoRow">Hide ▴</button><button type="button" id="topPromoAdvance" aria-controls="topPromoOffers" hidden></button></div>
 <div id="topPromoRow"><div id="topPromoOffers" tabindex="0" role="group" aria-label="Active offers"></div></div>
 <div id="topPromoDetails" class="promo-popover" popover="manual" hidden></div>
 <div id="topPromoCopied" class="promo-popover" popover="manual" hidden>Copied!</div>
@@ -103,6 +103,11 @@ __TAGLINE__
 </select></label>
 </div>
 </div>
+<section id="globalSearchPromos" class="promo-strip top-promo-strip gs-promo-strip" aria-labelledby="gsPromoTitle" hidden>
+<div class="promo-heading"><strong id="gsPromoTitle">Matching store promos</strong><span class="gs-promo-note">Applied at checkout</span></div>
+<div id="gsPromoRow"><div id="gsPromoOffers" class="gs-promo-offers" tabindex="0" role="group" aria-label="Matching store promotions"></div></div>
+<span class="sr-only" role="status" aria-live="polite" id="gsPromoStatus"></span>
+</section>
 <div id="globalSearchChips" class="global-search-chips" aria-label="Active filters" hidden></div>
 <div id="globalSearchBackdrop" class="global-search-backdrop" hidden></div>
 <div class="global-search-layout">
