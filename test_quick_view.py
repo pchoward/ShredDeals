@@ -770,6 +770,70 @@ toggleStar = realToggle;
         result = subprocess.run(["node", "-e", script], capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stderr or result.stdout)
 
+    def test_quick_view_renders_footwear_size_labels_and_variant_links(self):
+        js = Path(__file__).with_name("page.js").read_text(encoding="utf-8")
+        extract = "\n".join([
+            js[js.index("function shoeOfferMap"):js.index("// Price and discount bounds")],
+            js[js.index("function quickSizeOffers"):js.index("function appendQuickKeyFacts")],
+        ])
+        script = r"""
+const assert = require("node:assert/strict");
+const createSportSpecFilters = require("./previews/sport-filters.js");
+const shoeUrl = "https://us.sourcebmx.com/products/vans-half-cab-bmx";
+global.SportSpecFilters = createSportSpecFilters({
+  fields: [{ key: "shoe_size", param: "bmx_shoesize", label: "Shoe size", categories: ["Shoes"], values: ["US 9", "US 10.5"] }],
+  items: {
+    [shoeUrl]: {
+      part: "Shoes",
+      offers: [
+        { price: 54.99, compare: 95, vid: "9001", size_label: "US 9 / EU 42", specs: { shoe_size: ["US 9"] } },
+        { price: 64.99, compare: 95, vid: "9002", size_label: "US 10.5", specs: { shoe_size: ["US 10.5"] } },
+      ],
+    },
+  },
+});
+global.SportSpecFilters.restore({ shoe_size: ["US 10.5"] });
+global.state = { shoeSizes: ["9"] };
+function quickMoney(sym, n) { return sym + Number(n).toFixed(2); }
+class El {
+  constructor(tag) { this.tag = tag; this.children = []; this.attrs = {}; this.className = ""; this.textContent = ""; }
+  setAttribute(k, v) { this.attrs[k] = String(v); }
+  append(...xs) { this.children.push(...xs); }
+  appendChild(x) { this.children.push(x); }
+}
+global.document = { createElement(tag) { return new El(tag); } };
+""" + extract + r"""
+const parent = new El("div");
+appendQuickSizes(parent, { dataset: { url: shoeUrl, part: "Shoes", price: "54.99" } }, { url: shoeUrl, link: shoeUrl }, { symbol: "$" });
+assert.equal(parent.children.length, 1, "BMX shoe renders quick-sizes-block");
+const chips = parent.children[0].children[1].children;
+assert.equal(chips.length, 2);
+assert.equal(chips[0].children[0].textContent, "US 9 / EU 42");
+assert.equal(chips[0].href, shoeUrl + "?variant=9001");
+assert.equal(chips[0].className.includes("is-matched"), false);
+assert.equal(chips[1].children[0].textContent, "US 10.5");
+assert.equal(chips[1].children[1].textContent, "$64.99", "variant price delta displayed on chip");
+assert.equal(chips[1].href, shoeUrl + "?variant=9002");
+assert.equal(chips[1].className.includes("is-matched"), true, "active shoe_size filter highlighted");
+
+// Skate fallback (catalog shoesize + shoeprices)
+const skateParent = new El("div");
+appendQuickSizes(
+  skateParent,
+  { dataset: { url: "https://tactics.com/vans-era", part: "Sneakers", price: "45.00", shoesize: "8.5,9", shoeprices: "8.5:45.00,9:49.99" } },
+  { url: "https://tactics.com/vans-era", link: "https://tactics.com/vans-era" },
+  { symbol: "$" }
+);
+const skateChips = skateParent.children[0].children[1].children;
+assert.equal(skateChips.length, 2);
+assert.equal(skateChips[1].children[0].textContent, "9");
+assert.equal(skateChips[1].children[1].textContent, "$49.99");
+assert.equal(skateChips[1].className.includes("is-matched"), true);
+"""
+        result = subprocess.run(["node", "-e", script], cwd=Path(__file__).parent, capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr or result.stdout)
+
 
 if __name__ == "__main__":
     unittest.main()
+
