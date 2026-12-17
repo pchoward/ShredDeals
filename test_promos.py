@@ -720,4 +720,66 @@ assert.deepEqual(nav.matchingPromosForItem(promos, { store: 'ExpiredShop', brand
         result = subprocess.run(["node", "-e", script], capture_output=True, text=True, check=False)
         self.assertEqual(result.returncode, 0, result.stderr or result.stdout)
 
+    def test_word_boundaries_stop_remember_and_preferences_from_killing_codes(self):
+        # Colorado Cyclist Dec 14: "Remember" previously matched unanchored "member",
+        # and "preferences" matched unanchored "refer".
+        text = ("Remember to use code XMAS10 for 10% off eligible bikes and everything in-between. "
+                "Update your preferences anytime.")
+        found = promos.find(text, self.DAY, sentences=True)
+        self.assertEqual(found, [{"code": "XMAS10", "ends": "", "percent": 10, "applies_to": "bikes"}])
+        # Actual member / referral codes remain blocked.
+        self.assertEqual(promos.find("Members get 10% off with code MEM10.", self.DAY, sentences=True), [])
+        self.assertEqual(promos.find("Refer a friend for 15% off with code REF15.", self.DAY, sentences=True), [])
+
+    def test_codeless_orders_sale_and_weekday_numeric_end_date(self):
+        # SoCal Skateshop Dec 14: "15% off orders until Friday 12/18/2026"
+        text = "Holiday Sale! Get 15% off orders until Friday 12/18/2026."
+        found = promos.find(text, self.DAY, sentences=True)
+        self.assertEqual(found, [{
+            "code": "", "auto": True, "ends": "2026-12-18", "percent": 15,
+            "tiers": [{"percent": 15, "on": "orders"}],
+        }])
+        self.assertEqual(promos.describe(found[0]), "15% off orders, no code needed, until Dec 18")
+
+    def test_bounded_sentence_window_and_subject_discount_fallback(self):
+        # Cambria Dec 16: code sits after punctuation-free nav links and before a
+        # product card containing "Military Green" 900+ chars later.
+        import calendar
+        ts = calendar.timegm(datetime.datetime(2026, 12, 16, 15, 0).timetuple())
+        padding = " ".join(["Fox Union Shoe"] * 40)
+        mail = [{
+            "store": "Cambria",
+            "received_at": ts,
+            "subject": "Day 10 - Extra 10% Off Fox Racing",
+            "text": f"Shop Bikes Gear Sale &shy; USE CODE: FOXHEAD10 {padding} Military Green $249.95",
+        }]
+        outcomes = []
+        found = promos.newsletter_promos(mail, today=datetime.date(2026, 12, 16), outcomes=outcomes)
+        self.assertEqual(len(found), 1)
+        self.assertEqual(found[0]["code"], "FOXHEAD10")
+        self.assertEqual(found[0]["percent"], 10)
+        self.assertEqual(found[0]["applies_to"], "Fox")
+        self.assertEqual(found[0]["ends"], "2026-12-16")
+        self.assertEqual(outcomes[0]["valid_found"], 1)
+        self.assertEqual(outcomes[0]["published"], 1)
+
+    def test_newsletter_outcomes_track_confirmations_and_expired_offers(self):
+        import calendar
+        old_ts = calendar.timegm(datetime.datetime(2026, 12, 10, 15, 0).timetuple())
+        new_ts = calendar.timegm(datetime.datetime(2026, 12, 17, 15, 0).timetuple())
+        mail = [
+            {"store": "Tactics", "received_at": new_ts,
+             "subject": "Please confirm your subscription", "text": "Click to verify your email address."},
+            {"store": "Cambria", "received_at": old_ts,
+             "subject": "Flash sale", "text": "20% off bikes with code OLD20. Ends Dec 12."},
+        ]
+        outcomes = []
+        found = promos.newsletter_promos(mail, today=self.DAY, outcomes=outcomes)
+        self.assertEqual(found, [])
+        by_store = {o["store"]: o for o in outcomes}
+        self.assertTrue(by_store["Tactics"]["confirmation"])
+        self.assertEqual(by_store["Cambria"]["valid_found"], 1)
+        self.assertEqual(by_store["Cambria"]["expired_or_stale"], 1)
+
+
 

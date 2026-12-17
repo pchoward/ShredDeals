@@ -93,22 +93,23 @@ _ENDS = re.compile(r"(?:ends?|through|thru|until|till|expires?|valid\s+through|r
                    r"(?:[a-z]+day,?\s+)?(" + _MONTH + r")\.?\s+(\d{1,2})(?:st|nd|rd|th)?(?:,?\s*(\d{4}))?", re.I)
 # Codes that aren't sales.
 _NOT_A_SALE = re.compile(
-    r"first\s+(?:order|purchase|time)|sign\s*-?\s*up|subscribe|newsletter|e-?mail|\bsms\b|\btexts?\b|"
-    r"\bapp\b|member|student|military|teacher|nurse|first\s+responder|birthday|refer|loyalty|rewards?|"
-    r"gift\s*card|free\s+shipping|shipping\s+code|"
+    r"\bfirst\s+(?:order|purchase|time)\b|\bsign\s*-?\s*up\b|\bsubscrib(?:e|ed|ing|er|ers)\b|\bnewsletter\b|\be-?mail\b|\bsms\b|\btexts?\b|"
+    r"\bapp\b|\bmembers?(?:hip)?\b|\b(?:student|military|teacher|nurse)s?\b|\bfirst\s+responder\b|\bbirthday\b|\brefer(?:ral|ring|red|s)?\b|\bloyalty\b|\brewards?\b|"
+    r"\bgift\s*cards?\b|\bfree\s+shipping\b|\bshipping\s+code\b|"
     # Not gear we list (owner, 2026-12-12): Christy's SEASON25 is 25% off a
     # season rental; Smith's GRX30 is prescription eyewear.
     r"\brent(?:al|als|ing)?\b|\bprescription\b|\brx\b", re.I)
 _RENTAL = re.compile(r"\brent(?:al|als|ing)?\b|\brent\s+now\b", re.I)
 # In store mail "View this email in your browser" is everywhere; the other
 # sign-up words still rule a code out.
-_NOT_A_SALE_MAIL = re.compile(_NOT_A_SALE.pattern.replace(r"e-?mail|", ""), re.I)
+_NOT_A_SALE_MAIL = re.compile(_NOT_A_SALE.pattern.replace(r"|\be-?mail\b", ""), re.I)
 _ENDS_TODAY = re.compile(r"\b(?:ends?|expires?)\s+(?:tonight|today|at\s+midnight)\b|\btoday\s+only\b|\bone\s+day\s+only\b", re.I)
 _DAILY_EVENT = re.compile(r"\bday\s+\d{1,2}\b|\bdaily\s+deal\b|\b24[\s-]?hour\b|\ba\s+new\s+brand\s+every\s+day\b", re.I)
 _CHALLENGE = re.compile(
     r"just\s+a\s+moment|attention\s+required|access\s+denied|request\s+blocked|are\s+you\s+a\s+(?:robot|human)|"
     r"verify\s+you\s+are\s+(?:a\s+)?human|captcha|pardon\s+our\s+interruption|request\s+unsuccessful|"
     r"bot\s+detection|security\s+check|performing\s+security\s+verification", re.I)
+_INVISIBLE_PADDING = re.compile(r"&shy;|[\u00ad\u200b\u200c\u200d\ufeff\u034f]", re.I)
 _STOPWORDS = {"CODE", "HERE", "BELOW", "ABOVE", "AT", "CHECKOUT", "THE", "AND", "FOR", "OFF", "SALE", "NOW", "SHOP",
               "SAVE", "APPLY", "APPLIED", "AUTOMATICALLY", "DISCOUNT", "PROMO", "COUPON", "TODAY", "ONLY", "ALL",
               "YOUR", "ORDER", "ORDERS", "USD", "SHIPPING"}
@@ -144,7 +145,8 @@ def page_text(raw):
                   lambda m: f" {m.group(1)} " if re.search(r"%|\$\s?\d|\bcode\b|\boff\b", m.group(1), re.I) else " ",
                   body)
     body = re.sub(r"<[^>]+>", " ", body)
-    return re.sub(r"\s+", " ", html_lib.unescape(described + " " + body)).strip()
+    text = _INVISIBLE_PADDING.sub("", html_lib.unescape(described + " " + body))
+    return re.sub(r"\s+", " ", text).strip()
 
 
 def _valid_code(code):
@@ -153,8 +155,9 @@ def _valid_code(code):
             and re.fullmatch(r"[A-Z0-9][A-Z0-9_-]*[A-Z0-9]", code) is not None and re.search(r"[A-Z0-9]{2}", code))
 
 
-_ENDS_NUMERIC = re.compile(r"(?:ends?|through|thru|until|till|expires?)\s*(?:on\s+)?(\d{1,2})/(\d{1,2})(?:/(\d{2,4}))?\b",
-                           re.I)
+_ENDS_NUMERIC = re.compile(
+    r"(?:ends?|through|thru|until|till|expires?)\s*(?:on\s+)?(?:[a-z]+day,?\s+)?(\d{1,2})/(\d{1,2})(?:/(\d{2,4}))?\b",
+    re.I)
 # Explicit date ranges like "12/15-01/05" (Deathgear XMAS10, Dec 2026) or "Dec 15 - Jan 5".
 _ENDS_NUMERIC_RANGE = re.compile(
     r"\b\d{1,2}/\d{1,2}(?:/\d{2,4})?\s*[-–—]\s*(\d{1,2})/(\d{1,2})(?:/(\d{2,4}))?\b")
@@ -238,9 +241,9 @@ _REACH = (
     ("full-price items", re.compile(r"\bfull[- ]price(?:d)?\b|\bregular[- ]price(?:d)?\s+(?:items|products|gear)\b", re.I)),
     ("sale items", re.compile(r"\b(?:on\s+)?(?:all\s+)?(?:sale|clearance|already[- ]reduced)\s+(?:items|products|gear|styles)\b|"
                               r"\boff\s+(?:all\s+)?(?:sale|clearance)\b", re.I)),
-    ("eligible items", re.compile(r"\beligible\s+(?:[a-z]+\s+){0,3}(?:items|products|parts|gear|styles|orders?)\b|\bselect(?:ed)?\s+(?:items|products|"
-                                  r"gear|styles)\b|\bexclusions\s+apply\b", re.I)),
-    ("sitewide", re.compile(r"\bsite[\s-]?wide\b|\bstore[\s-]?wide\b|\beverything\b|\b(?:your\s+)?entire\s+(?:order|purchase|"
+    ("eligible items", re.compile(r"\beligible\s+(?:[a-z]+\s+){0,3}(?:items|products|parts|gear|styles|orders?|bikes?|models?|decks?|skis|snowboards?|helmets?|shoes|apparel)\b|\bselect(?:ed)?\s+(?:items|products|"
+                                  r"gear|styles|bikes?|models?)\b|\bexclusions\s+apply\b", re.I)),
+    ("sitewide", re.compile(r"\bsite[\s-]?wide\b|\bstore[\s-]?wide\b|\beverything\b(?!\s+in[\s-]between)|\b(?:your\s+)?entire\s+(?:order|purchase|"
                             r"store|site)\b|\ball\s+(?:orders|products|items)\b|\banything\b", re.I)),
 )
 _MINIMUM = re.compile(r"\b(?:orders?|purchases?|spend(?:ing)?|subtotals?)\s+(?:of\s+)?(?:over|above|of|\$)\s*\$?\s?(\d{2,4})\b|"
@@ -306,7 +309,7 @@ def _category_scope(text):
     for match in _OFF_CATEGORY.finditer(text):
         tail = re.split(r"[.|!•]|\b(?:exclud|with|use|code|ends?|valid)\b", match.group(1), maxsplit=1, flags=re.I)[0]
         label = _tier_label(tail)
-        if label and label != "sitewide":
+        if label and label not in {"sitewide", "orders"}:
             return label
     return ""
 
@@ -322,6 +325,7 @@ def _category_scope(text):
 # still makes it that code's; "up to" percents are markdowns.
 _AUTO = re.compile(
     r"\b\d{1,2}\s?%\s*off\s+(?:si[td]e|store)[\s-]?wide\b|"
+    r"\b\d{1,2}\s?%\s*off\s+(?:all\s+|your\s+)?orders\b|"
     r"\bapplied\s+(?:automatically\s+)?(?:in|at)\s+(?:the\s+)?(?:cart|checkout|bag|basket)\b|"
     r"\bauto(?:matically)?[\s-]+applied\b|\bapplied\s+automatically\b|"
     r"\bno\s+(?:promo\s+|discount\s+|coupon\s+)?code\s+(?:is\s+)?(?:needed|required|necessary)\b", re.I)
@@ -344,6 +348,7 @@ _TIER_WORDS = (
     ("boots", r"boots?"),
     ("goggles", r"goggles?"),
     ("outerwear", r"outerwear|jackets?"),
+    ("orders", r"(?:all\s+)?orders"),
     ("sitewide", r"si[td]e[\s-]?wide|store[\s-]?wide|everything"),
 )
 _TIER_WORD = re.compile(r"\b(" + "|".join(f"(?:{pattern})" for _, pattern in _TIER_WORDS) + r")\b", re.I)
@@ -375,8 +380,8 @@ def _tier_label(segment):
 # cart", then "20% Off Sidewide *exclusions apply Free Shipping Over $60"),
 # so they only count when they follow the percent ("20% off gift cards").
 _AUTO_FOR_WHOM = re.compile(
-    r"first\s+(?:order|purchase|time)|sign\s*-?\s*up|subscribe|newsletter|e-?mail|\bsms\b|\btexts?\b|"
-    r"\bapp\b|members?\b|student|military|teacher|nurse|first\s+responder|birthday|refer|loyalty|rewards?", re.I)
+    r"\bfirst\s+(?:order|purchase|time)\b|\bsign\s*-?\s*up\b|\bsubscrib(?:e|ed|ing|er|ers)\b|\bnewsletter\b|\be-?mail\b|\bsms\b|\btexts?\b|"
+    r"\bapp\b|\bmembers?(?:hip)?\b|\b(?:student|military|teacher|nurse)s?\b|\bfirst\s+responder\b|\bbirthday\b|\brefer(?:ral|ring|red|s)?\b|\bloyalty\b|\brewards?\b", re.I)
 _AUTO_ON_WHAT = re.compile(r"^\W*(?:on\s+)?(?:gift\s*cards?|shipping)\b", re.I)
 _AUTO_BUNDLE = re.compile(
     r"\bbundle\s*(?:&|and)\s*save\b|\bbundle\s+deals?\b|\b(?:buy|purchase)\s+(?:two|2)\s+or\s+more\b|"
@@ -494,21 +499,26 @@ _SENTENCE_END = re.compile(r"[.!?](?=\s)|\s\|\s")
 
 def _sentences_around(text, start, end):
     """The text from the start of the sentence before the code's through the
-    end of the code's own sentence (newsletters: one line per offer)."""
+    end of the code's own sentence, bounded so punctuation-free product lists
+    after a code (e.g. 'Military Green' 900 chars later) don't bleed in."""
     ends = [m.end() for m in _SENTENCE_END.finditer(text)]
     before = [e for e in ends if e <= start]
     lead = before[-2] if len(before) >= 2 else 0
     after = [e for e in ends if e >= end]
-    return text[lead:after[0] if after else len(text)]
+    tail = after[0] if after else len(text)
+    return text[max(lead, start - 180):min(tail, end + 120)]
 
 
-def find(raw, today=None, sentences=False):
+def find(raw, today=None, sentences=False, subject="", sport_ids=()):
     """Promo codes in one page: [{"code", "percent"|"amount", "ends"}], plus
     at most one sale applied without a code (``find_automatic``).
     ``sentences``: judge sign-up wording by the code's sentence and the one
-    before it, not a fixed window (store mail, where offers sit close)."""
+    before it, not a fixed window (store mail, where offers sit close).
+    ``subject``: for store mail, fall back to the subject's discount/brand when
+    a body code sits far below an HTML-only stub or nav bar."""
     today = today or datetime.date.today()
     text = page_text(raw)
+    subject_text = page_text(subject) if subject else ""
     candidates = []
     for pattern in _CODE_PHRASES:
         for match in pattern.finditer(text):
@@ -537,14 +547,25 @@ def find(raw, today=None, sentences=False):
         # with code SEASON25").
         if _RENTAL.search(text[max(0, start - 200):start]):
             continue
+        subject_discount = (_discount(subject_text) if sentences and subject_text
+                            and not _NOT_A_SALE_MAIL.search(subject_text) else None)
         discount = _discount(window, start - max(0, start - 180))
+        from_subject = False
+        if not discount and subject_discount:
+            discount = subject_discount
+            from_subject = True
         if not discount:
             continue
         scope_window = text[max(0, start - 140):end + 40]
         scope = _scope(scope_window) or _category_scope(scope_window)
+        if not scope and (from_subject or (subject_discount and subject_discount == discount)):
+            scope = (_scope(subject_text) or _category_scope(subject_text)
+                     or (_brand_in(subject_text, sport_ids) if sport_ids else ""))
         # The end date usually follows the code ("... code X. Ends Dec 2"); a
         # date before it may belong to the promo above on the same page.
         ends = _end_date(text[start:end + 180], today) or _end_date(text[max(0, start - 120):start], today)
+        if not ends and from_subject:
+            ends = _end_date(subject_text, today)
         if not ends and sentences and _ENDS_TODAY.search(text[max(0, start - 120):end + 180]):
             ends = today.isoformat()  # mail: "ends tonight" is the day it was sent
         near_start = max(0, start - 160)
@@ -1074,10 +1095,15 @@ def _mail_body_extra(body, sport_ids, received, today):
     return None
 
 
+_CONFIRM_MAIL = re.compile(
+    r"\b(?:confirm|verify|verification|activate)\b.{0,40}\b(?:subscription|e-?mail|sign[\s-]?up|address|account)\b|"
+    r"\bplease\s+confirm\b|\bdouble[\s-]?opt[\s-]?in\b|\bone\s+more\s+step\b", re.I)
+
+
 def newsletter_promos(mail, today=None, outcomes=None):
     """Current promos from stored store mail, newest mail first per code.
-    ``outcomes``: a list each mail's {"store", "received", "subject", "text",
-    "found"} is added to, for the promo health report."""
+    ``outcomes``: a list each mail's non-PII processing record is added to,
+    for the promo health report."""
     today = today or datetime.date.today()
     current = {}
     for entry in sorted(mail or [], key=lambda e: e.get("received_at") or 0):
@@ -1090,16 +1116,18 @@ def newsletter_promos(mail, today=None, outcomes=None):
             continue
         subject_raw = str(entry.get("subject") or "")
         subject = " ".join(subject_raw.split())[:90]
+        body_raw = str(entry.get("text") or "")
+        is_confirm = bool(_CONFIRM_MAIL.search(subject_raw) or _CONFIRM_MAIL.search(body_raw[:1500]))
         if _WELCOME_MAIL.search(subject):
             _log_mail(received, store, subject, "welcome mail, skipped")
             if outcomes is not None:
                 outcomes.append({"store": store, "received": received, "subject": subject, "text": "",
-                                 "found": 0, "welcome": True})
+                                 "found": 0, "welcome": True, "confirmation": is_confirm,
+                                 "published": 0, "expired_or_stale": 0, "welcome_code_filtered": 0})
             continue
         home, sport_ids = NEWSLETTER_STORES[store]
-        body_raw = str(entry.get("text") or "")
-        text = html_lib.escape(f"{subject_raw}\n{body_raw}", quote=False)
-        found = find(text, received, sentences=True)
+        text = html_lib.escape(f"{subject_raw} | {body_raw}" if subject_raw else body_raw, quote=False)
+        found = find(text, received, sentences=True, subject=subject_raw, sport_ids=sport_ids)
         if not any(not promo["code"] for promo in found):
             extra = find_extra(subject_raw, sport_ids, received, today) or _mail_body_extra(body_raw, sport_ids, received, today)
             if extra and not any(promo.get("percent") == extra["percent"] for promo in found):
@@ -1110,18 +1138,30 @@ def newsletter_promos(mail, today=None, outcomes=None):
                     promo["ends"] = received.isoformat()
         _log_mail(received, store, subject, ", ".join(promo["code"] or describe(promo, code=False) for promo in found)
                   or "no code")
-        if outcomes is not None:
-            outcomes.append({"store": store, "received": received, "subject": subject,
-                             "text": body_raw, "found": len(found)})
+        published = 0
+        expired_or_stale = 0
+        welcome_code_filtered = 0
+        valid_found = 0
         for promo in found:
             if _WELCOME_CODE.match(promo.get("code") or ""):
+                welcome_code_filtered += 1
                 continue
+            valid_found += 1
             ends = promo.get("ends") or ""
             if ends and ends < today.isoformat():
+                expired_or_stale += 1
                 continue
             if not ends and (today - received).days > NEWSLETTER_DAYS:
+                expired_or_stale += 1
                 continue
+            published += 1
             current[(store, promo["code"])] = dict(promo, store=store, url=home, sports=list(sport_ids), source="email")
+        if outcomes is not None:
+            outcomes.append({"store": store, "received": received, "subject": subject,
+                             "text": body_raw, "found": len(found), "valid_found": valid_found,
+                             "welcome": False, "confirmation": is_confirm,
+                             "published": published, "expired_or_stale": expired_or_stale,
+                             "welcome_code_filtered": welcome_code_filtered})
     return list(current.values())
 
 

@@ -121,6 +121,23 @@ export function dmarcPassed(results, domain) {
   return false;
 }
 
+/**
+ * True when Authentication-Results proves the mail came from `domain`:
+ * DMARC pass for `domain`, OR (when no DMARC failure occurred, e.g. a small
+ * shop with no `_dmarc` DNS record) a passing DKIM signature for `domain`.
+ */
+export function isAuthenticated(results, domain) {
+  if (dmarcPassed(results, domain)) return true;
+  const headers = [].concat(results || []).map((h) => String(h).toLowerCase());
+  if (headers.some((text) => /\bdmarc=fail\b/.test(text))) return false;
+  for (const text of headers) {
+    for (const match of text.matchAll(/dkim=pass[^;]*?header\.d=([a-z0-9.-]+)/g)) {
+      if (match[1] === domain || match[1].endsWith("." + domain)) return true;
+    }
+  }
+  return false;
+}
+
 function headerBlock(raw) {
   const split = raw.search(/\r?\n\r?\n/);
   const head = split < 0 ? raw : raw.slice(0, split);
@@ -172,6 +189,9 @@ export function discountCode(href) {
   return found ? found[1] : "";
 }
 
+const INVISIBLE_PADDING = /&shy;|[\u00ad\u200b\u200c\u200d\ufeff\u034f]/gi;
+const HTML_ONLY_STUB = /\bsent\s+to\s+you\s+as\s+html[\s-]?only\b|\bview\s+(?:this\s+)?e-?mail\s+in\s+(?:your\s+)?browser\b/i;
+
 /** Image alt text and discount-link codes: what a banner says when it is a picture. */
 function htmlExtras(html) {
   const clean = String(html).replace(/<!--[\s\S]*?-->/g, " ");
@@ -197,9 +217,37 @@ export function htmlToText(html) {
     .replace(/<[^>]+>/g, " ")
     .replace(/&nbsp;/gi, " ").replace(/&amp;/gi, "&").replace(/&lt;/gi, "<").replace(/&gt;/gi, ">")
     .replace(/&quot;/gi, '"').replace(/&#39;|&apos;/gi, "'").replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n)))
+    .replace(INVISIBLE_PADDING, "")
     .replace(/[ \t\u00a0]+/g, " ")
     .replace(/\s*\n\s*/g, "\n")
     .trim();
+}
+
+/**
+ * Strip tracking URL bloat (which reached 88-93% of Dan's Comp & Zumiez plain
+ * text, truncating the bottom of mails and htmlExtras) and invisible preheader
+ * padding, while preserving Shopify /discount/CODE paths. If a text/plain part
+ * contains raw HTML markup (e.g. Christy Sports), convert it cleanly.
+ */
+export function cleanPlainText(raw) {
+  let text = String(raw || "").replace(/\r/g, "");
+  if (/<(?:table|tr|td|div|html|body)\b[^>]*>/i.test(text)) {
+    text = htmlToText(text);
+  }
+  const replaceUrl = (url) => {
+    const code = discountCode(url);
+    return code ? ` /discount/${code} ` : "";
+  };
+  text = text
+    .replace(/\[([^\]]{1,200})\]\((https?:\/\/[^)\s]+)\)/gi, (_, label, url) => `${label}${replaceUrl(url)}`)
+    .replace(/\(\s*(https?:\/\/[^)\s]{45,})\s*\)/gi, (_, url) => replaceUrl(url))
+    .replace(/https?:\/\/\S{45,}/gi, (url) => replaceUrl(url))
+    .replace(INVISIBLE_PADDING, "")
+    .replace(/[ \t\u00a0]+/g, " ")
+    .replace(/[ \t]*\n[ \t]*/g, "\n")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
+  return text;
 }
 
 /**
@@ -233,13 +281,23 @@ export function mailText(raw) {
     else if (type.startsWith("text/html")) html.push(text);
   })(headers, body, 0);
   const htmlText = htmlToText(html.join("\n"));
-  const plainText = plain.join("\n").trim();
+  const plainText = cleanPlainText(plain.join("\n"));
+  const isStub = Boolean(htmlText) && (
+    htmlText.length > 3 * plainText.length + 200 ||
+    (HTML_ONLY_STUB.test(plainText) && plainText.length < 700 && htmlText.length > plainText.length + 120)
+  );
   let text;
-  if (!plainText) text = htmlText;
-  else if (htmlText.length > 3 * plainText.length + 200) text = plainText + "\n" + htmlText; // stub plain part
+  if (!plainText) text = htmlText.slice(0, MAX_TEXT);
+  else if (isStub) text = (plainText + "\n" + htmlText).slice(0, MAX_TEXT);
   else {
     const extras = [...new Set(htmlExtras(html.join("\n")))].filter((extra) => !plainText.includes(extra));
-    text = extras.length ? plainText + "\n" + extras.join("\n").slice(0, MAX_EXTRAS) : plainText;
+    if (extras.length) {
+      const extrasBlock = extras.join("\n").slice(0, MAX_EXTRAS);
+      const room = Math.max(0, MAX_TEXT - extrasBlock.length - 1);
+      text = plainText.slice(0, room) + "\n" + extrasBlock;
+    } else {
+      text = plainText.slice(0, MAX_TEXT);
+    }
   }
   return { subject: subject.slice(0, 300), text: text.replace(/\r/g, "").slice(0, MAX_TEXT), headers };
 }
@@ -267,7 +325,8 @@ export function newslettersEnabled(env) {
 export async function receiveEmail(message, env, now = Math.floor(Date.now() / 1000)) {
   try {
     if (!newslettersEnabled(env)) return "disabled";
-    if (String(message.to || "").toLowerCase() !== String(env.NEWSLETTER_INBOX).toLowerCase()) return "not_inbox";
+    const recipient = String(message.to || "").trim().replace(/^<|>$/g, "").toLowerCase();
+    if (recipient !== String(env.NEWSLETTER_INBOX).trim().toLowerCase()) return "not_inbox";
     if (Number(message.rawSize || 0) > MAX_RAW) return drop(env, now, fromDomain(message.from), "too_big", "");
     const raw = await new Response(message.raw).text();
     if (raw.length > MAX_RAW) return drop(env, now, fromDomain(message.from), "too_big", "");
@@ -277,7 +336,7 @@ export async function receiveEmail(message, env, now = Math.floor(Date.now() / 1
     if (!sender) return drop(env, now, domain, "unknown_sender", mail.subject);
     const results = (message.headers && message.headers.get && message.headers.get("Authentication-Results")) ||
       mail.headers["authentication-results"] || [];
-    if (!dmarcPassed(results, sender.domain)) return drop(env, now, domain, "not_authenticated", mail.subject);
+    if (!isAuthenticated(results, sender.domain)) return drop(env, now, domain, "not_authenticated", mail.subject);
     if (isConfirmation(mail)) await forwardConfirmation(message, env);
     const key = await sha256((mail.headers["message-id"] || [raw])[0]);
     const stored = await env.DB
@@ -287,6 +346,7 @@ export async function receiveEmail(message, env, now = Math.floor(Date.now() / 1
     return stored.meta && stored.meta.changes === 1 ? "stored" : "duplicate";
   } catch (error) {
     console.log("newsletter dropped:", error && error.name);
+    await drop(env, now, fromDomain(message && message.from), "error", "");
     return "error";
   }
 }

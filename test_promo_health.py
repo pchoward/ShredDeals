@@ -59,6 +59,53 @@ class InboxTests(unittest.TestCase):
         self.assertTrue(all(row[4] for row in rows[:len(rows) - 1]))
         self.assertEqual(rows[-1][0], "Tactics")
 
+    def test_newsletter_metrics_and_inbox_last_offers_cover_pipeline_questions(self):
+        mail = [
+            {"store": "Tactics", "received_at": stamp(TODAY)},
+            {"store": "SoCal", "received_at": stamp(TODAY - datetime.timedelta(days=3))},
+            {"store": "evo", "received_at": stamp(TODAY - datetime.timedelta(days=20))},
+        ]
+        outcomes = [
+            {"store": "Tactics", "received": TODAY, "subject": "Confirm your subscription",
+             "text": "", "found": 0, "valid_found": 0, "confirmation": True},
+            {"store": "SoCal", "received": TODAY - datetime.timedelta(days=3), "subject": "Holiday sale",
+             "text": "", "found": 1, "valid_found": 1, "published": 1, "expired_or_stale": 0},
+            {"store": "evo", "received": TODAY - datetime.timedelta(days=20), "subject": "Old flash sale",
+             "text": "", "found": 0, "valid_found": 1, "published": 0, "expired_or_stale": 1},
+        ]
+        drops = [
+            {"domain": "unknown.example", "reason": "unknown_sender", "count": 2, "last_at": stamp(TODAY)},
+            {"domain": "nodmarc.example", "reason": "not_authenticated", "count": 1, "last_at": stamp(TODAY)},
+        ]
+        current = [{"store": "SoCal", "code": "", "auto": True, "percent": 15, "source": "email"}]
+        metrics = promo_health.newsletter_metrics(mail, outcomes, drops, current, TODAY)
+        self.assertEqual(metrics["received_today"], 1)
+        self.assertEqual(metrics["received_7d"], 2)
+        self.assertEqual(metrics["received_45d"], 3)
+        self.assertEqual(metrics["confirmations"], 1)
+        self.assertEqual(metrics["mails_with_offers"], 2)
+        self.assertEqual(metrics["published_now"], 1)
+        self.assertEqual(metrics["expired_or_stale"], 1)
+        self.assertEqual(metrics["dropped_total"], 3)
+        self.assertEqual(metrics["dropped_by_reason"], {"unknown_sender": 2, "not_authenticated": 1})
+        self.assertEqual(metrics["stores_active"], 2)
+        self.assertEqual(metrics["stores_gone_silent"], 1)
+        self.assertEqual(metrics["stores_never"], len(promos.NEWSLETTER_STORES) - 3)
+
+        last_offers = promo_health.inbox_last_offers(outcomes)
+        self.assertEqual(last_offers["SoCal"], TODAY - datetime.timedelta(days=3))
+        self.assertEqual(last_offers["evo"], TODAY - datetime.timedelta(days=20))
+        self.assertNotIn("Tactics", last_offers)
+
+        md = promo_health.report(TODAY, current, {}, set(), {}, mail, outcomes, drops)
+        self.assertIn("Received: **1** today, **2** in the last 7 days, **3** in the last", md)
+        self.assertIn("1 confirmation notices, 2 yielded offers", md)
+        self.assertIn("Rejected by Worker (30d): **3** (not_authenticated: 1, unknown_sender: 2).", md)
+        self.assertIn("| SoCal | 2026-12-11 | 1 | 2026-12-11 | 1 | active |", md)
+        self.assertIn("| evo | 2026-11-24 | 1 | 2026-11-24 | 0 | gone silent |", md)
+        self.assertIn("| Zumiez | never | 0 | — | 0 | never received |", md)
+
+
 
 class ReportTests(unittest.TestCase):
     def test_report_sections_and_escaping(self):
