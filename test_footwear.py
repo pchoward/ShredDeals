@@ -164,14 +164,35 @@ class MtbShoeRules(unittest.TestCase):
         self.assertEqual(footwear.pedal_system("Vans BMX Slip-On", tags=["Flat Shoe"]), footwear.FLAT)
         # Not every Five Ten is a flat shoe; not every cycling shoe clipless.
         self.assertIsNone(footwear.pedal_system("Five Ten Sleuth DLX Mid Hellcat"))
-        self.assertIsNone(footwear.pedal_system("Pearl Izumi X-Alp Seek VII MTB Shoe"))
+        self.assertIsNone(footwear.pedal_system("Fox Racing Union Shoes"))  # Union comes in both
+
+    def test_pedal_system_from_model_lines_and_store_text(self):
+        # Seen without a pedal on the first MTB Shoes scrape (12-17).
+        for title in ("Mavic XA Pro MTB Shoe - Black", "Mavic Deemax Pro AM MTB Shoe - Yellow",
+                      "Mavic Echappée Trail Elite II MTB Shoe - Womens", "Giro Ranger MTB Shoe - Womens",
+                      "Giro Manta Lace MTB Shoe", "Giro Cylinder Boa Women's Mountain Bike Shoes",
+                      "Pearl Izumi X-Alp Seek VII MTB Shoe", "Pearl Izumi X-Alp Summit MTB Shoe",
+                      "Bontrager Foray Mountain 37 Black Shoe", "Bontrager Evoke 36 Black Shoe"):
+            self.assertEqual(footwear.pedal_system(title), footwear.CLIPLESS, title)
+        for title in ("Leatt ProFlat 2.0 MTB Shoe - Black", "Five Ten Trailcross XT Shoes",
+                      "Mavic Deemax Elite Flat MTB Shoe"):
+            self.assertEqual(footwear.pedal_system(title), footwear.FLAT, title)
+        # Cambria's X-Alp Flow text names clipless only to deny it.
+        self.assertEqual(footwear.pedal_system("Pearl Izumi X-Alp Flow MTB Shoe", description=(
+            "provides the grip required for flat pedals. Flat pedal design, not clipless compatible")), footwear.FLAT)
+        self.assertEqual(footwear.pedal_system("Mavic Crossride MTB Shoe", description=(
+            "This shoe allows you to clip in but also to explore on foot.")), footwear.CLIPLESS)
+
+    def test_cleat_inserts_are_accessories(self):
+        self.assertTrue(footwear.mtb_reason("Pearl Izumi MTB Inserts - Carbon MTB", "Shoe Accessories"))
 
 
 class Sizes(unittest.TestCase):
     def test_store_systems_kept(self):
         cases = {"9": ["US 9"], "9.5 M": ["US 9.5"], "US 10": ["US 10"], "M 9 / W 10.5": ["US 9", "US W 10.5"],
                  "EU 42": ["EU 42"], "42.5": ["EU 42.5"], "Women's 8": ["US W 8"], "Youth 5": ["US Youth 5"],
-                 "UK 8": ["UK 8"], "45/10.5": ["EU 45", "US 10.5"], "8.9": [], "Wide": []}
+                 "UK 8": ["UK 8"], "45/10.5": ["EU 45", "US 10.5"], "8.9": [], "Wide": [],
+                 "39.5 (7 US)": ["EU 39.5", "US 7"]}  # Mike's Bikes
         for raw, labels in cases.items():
             self.assertEqual(footwear.size_labels(raw), labels, raw)
 
@@ -186,6 +207,15 @@ class Sizes(unittest.TestCase):
         self.assertEqual(footwear.variant_size(shoe, {"option1": "Black", "option2": "44"}), (["EU 44"], "44"))
         shoe = {"options": [{"name": "Color"}, {"name": "Size"}]}
         self.assertEqual(footwear.variant_color(shoe, {"option1": "Black - Red", "option2": "US 9"}), "Black - Red")
+
+    def test_size_in_a_one_variant_title(self):
+        # Bike Mart lists each size as its own product: "Foray Mountain 37".
+        single = {"variants": [{"title": "Default Title"}], "options": [{"name": "Title"}]}
+        self.assertEqual(footwear.title_size(single, "Bontrager Foray Mountain 37 Black Shoe"), ["EU 37"])
+        for title in ("Shimano SH-AM41 Shoe", "Fox Union BOA 50th LE", "Leatt 5.0 Shoe", "Evoke 36 / 37 Shoe"):
+            self.assertEqual(footwear.title_size(single, title), [], title)
+        sized = {"variants": [{}, {}], "options": [{"name": "Size"}]}
+        self.assertEqual(footwear.title_size(sized, "Bontrager Foray Mountain 37 Black Shoe"), [])
 
     def test_gender_from_store_tags_only(self):
         self.assertEqual(footwear.gender("Leatt 5.0 Clipless MTB Shoe", "Shoes - MTB",

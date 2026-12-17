@@ -44,7 +44,7 @@ _ACCESSORY = re.compile(
     r"\b(?:shoe\s*covers?|overshoes?|toe\s*covers?|booties|insoles?|footbeds?|foot\s*beds?|orthotics?|arch\s*supports?"
     r"|(?:replacement\s+|shoe\s*)?laces\b|\bshoelaces?|\blace\s+(?:kits?|sets?|packs?)|boa\s*(?:dials?|reels?|kits?|replacement)|replacement\s+(?:dials?|reels?|straps?|buckles?)"
     r"|cleats?|cleat\s*(?:covers?|kits?|shims?|wedges?)|spikes?|toe\s*studs?|studs?|shoe\s*bags?|shoe\s*(?:dryers?|deodori[sz]ers?|cleaners?|spray)"
-    r"|socks?|gaiters?|spare\s+parts?|heel\s*(?:pads?|cups?|grips?)|tongue\s*pads?)\b",
+    r"|socks?|gaiters?|spare\s+parts?|heel\s*(?:pads?|cups?|grips?)|tongue\s*pads?|inserts?|shoe\s*accessor(?:y|ies))\b",
     re.I)
 _NOT_RIDING = re.compile(
     r"\b(?:road|gravel|tri(?![- ]?colou?r)|triathlon|indoor|spin(?:ning)?|cyclocross|track|aero|time\s*trial"
@@ -207,11 +207,18 @@ _CLIP_WORDS = re.compile(r"\b(?:clipless|clip[- ]?in|clip|spd|2[- ]bolt|two[- ]b
 _FLAT_WORDS = re.compile(r"\b(?:flat|flats|flat[- ]pedal)\b", re.I)
 _CLIP_MODELS = re.compile(
     r"\b(?:sh-?)?(?:me|xc|am|mw)\s?\d{1,3}[a-z]?\b|\bkestrel\b|\bhellcat\b|\bmallet\b|\bchamber\b|\bventana\b|"
-    r"\bprivateer\b|\bterraduro\b|\brecon\b|\bx-?project\b|\bcrossmax\b|\bgravita\b|\bsidi\b|\bdmt\b|\blake\b",
+    r"\bprivateer\b|\bterraduro\b|\brecon\b|\bx-?project\b|\bcrossmax\b|\bgravita\b|\bsidi\b|\bdmt\b|\blake\b|"
+    # Clip-in model lines whose titles don't say so (a flat version says "Flat"
+    # in its title, which is read first): Mavic XA / Deemax / Crossride /
+    # Echappée Trail, Giro Ranger / Manta / Cylinder, Pearl Izumi X-Alp
+    # Summit / Seek / Elevate, Bontrager Foray / Evoke / Rally.
+    r"\bxa\b|\bdeemax\b|\bcrossride\b|\bech?app[ée]e\s+trail\b|\branger\b|\bmanta\b|\bcylinder\b|"
+    r"\bx-?alp\s+(?:summit|seek|elevate)\b|\bforay\b|\bevoke\b|\brally\b",
     re.I)
 _FLAT_MODELS = re.compile(
     r"\b(?:sh-?)?(?:ge|gf|gr)\s?\d{1,3}[a-z]?\b|\bfreerider\b|\bimpact\b|\bsleuth\b|\bstamp\b|\blatch\b|\btracker\b|"
-    r"\b(?:livewire|vice|hellion|powerline|wildcat|flume|tallac|accomplice|anthem|skyline|fury|roam|uplink)\b",
+    r"\b(?:livewire|vice|hellion|powerline|wildcat|flume|tallac|accomplice|anthem|skyline|fury|roam|uplink)\b|"
+    r"\bpro\s?flat\b|\btrailcross\b",
     re.I)
 
 
@@ -231,8 +238,9 @@ def pedal_system(name, product_type="", tags=None, description=""):
     if clip != flat:
         return CLIPLESS if clip else FLAT
     if description:
-        text = str(description)
-        clip = re.search(r"\b(?:clipless|spd|2[- ]bolt|two[- ]bolt)\b", text, re.I)
+        # "Flat pedal design, not clipless compatible" names clipless only to deny it.
+        text = re.sub(r"\b(?:not|non)[- ](?:clipless|spd)(?:[- ]compatible)?\b", " ", str(description), flags=re.I)
+        clip = re.search(r"\b(?:clipless|spd|2[- ]bolt|two[- ]bolt|clip[- ]in|like\s+clips)\b", text, re.I)
         flat = re.search(r"\bflat[- ]pedals?\b", text, re.I)
         if bool(clip) != bool(flat):
             return CLIPLESS if clip else FLAT
@@ -306,7 +314,8 @@ def size_labels(raw, who=None, system=None):
     if not text:
         return []
     found = []
-    for piece in re.split(r"\s*(?:/|\|)\s*", text):
+    # "39.5 (7 US)": the store's size, then the same size in another system.
+    for piece in re.split(r"\s*(?:/|\||\(|\))\s*", text):
         match = _PIECE.match(piece)
         if not match:
             continue
@@ -361,6 +370,24 @@ def variant_size(product, variant, who=None):
     return [], ""
 
 
+_TITLE_SIZE = re.compile(r"(?<![\w.])(3[4-9]|4\d|5[0-2])(\.5)?(?![\d.]|\s*(?:mm|cm|%|\"|th\b))")
+
+
+def title_size(product, title):
+    """The EU size a one-variant product names in its title ("Bontrager
+    Foray Mountain 37 Black Shoe": Bike Mart lists each size as its own
+    product). Only when the product has no options and the title names
+    exactly one number in the EU shoe range; otherwise []."""
+    variants = (product or {}).get("variants") or []
+    names = _option_names(product)
+    if len(variants) != 1 or any(name not in ("title", "") for name in names):
+        return []
+    found = _TITLE_SIZE.findall(str(title or ""))
+    if len(found) != 1:
+        return []
+    return [_eu(float(found[0][0]) + (0.5 if found[0][1] else 0))]
+
+
 def variant_color(product, variant):
     """The variant's colour option, or ""."""
     for name, value in zip(_option_names(product), [variant.get(f"option{index}") for index in (1, 2, 3)]):
@@ -393,6 +420,8 @@ def offers(product, variants, name="", sport_id="bmx"):
             continue
         specs = {}
         labels, raw = variant_size(product, variant, who)
+        if not labels:
+            labels = title_size(product, title)
         if labels and available is True:
             specs["shoe_size"] = labels
         if who:
