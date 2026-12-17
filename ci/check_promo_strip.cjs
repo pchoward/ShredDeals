@@ -127,6 +127,17 @@ const path = require('node:path');
       assert.deepEqual(await offers.locator('a').allTextContents(), ['SkateWarehouse', 'evo', 'G-Form']);
       assert.equal(await strip.locator('[data-store="evo"] .promo-tag-urgent').innerText(), 'Ends today');
 
+      // Sport-catalog Quick View surfaces active store promos from #promoStrip with checkout note.
+      const swCard = page.locator('.deal-card[data-store="SkateWarehouse"]').first();
+      if (await swCard.count()) {
+        await swCard.locator('.card-quick').click();
+        const qvPromo = page.locator('#quickView .quick-promo').first();
+        await qvPromo.waitFor({ state: 'visible' });
+        assert.match(await qvPromo.innerText(), /SkateWarehouse promo:.*20% off sitewide/);
+        assert.match(await qvPromo.innerText(), /Applied at checkout — not reflected in listed price/);
+        await page.keyboard.press('Escape');
+      }
+
       assert.deepEqual(errors, [], `page errors at ${width}px: ${errors.join('; ')}`);
       results.push({ width, suite: 'sport', status: 'pass', storesOnDecks, storesOnProtection, storesOnWheels });
       await context.close();
@@ -158,24 +169,33 @@ const path = require('node:path');
         ],
       };
       let includePromos = false;
+      let includeAllPromos = false;
+      const basePromos = [
+        { store: "Dan's Comp", code: 'DEC1226', amount: 12, minimum: 125, url: 'https://example.test/dc', sports: ['bmx'] },
+        { store: 'Competitive Cyclist', code: 'WINTERWATTS', percent: 20, up_to: true, reach: 'full-price items',
+          ends: todayIso, url: 'https://example.test/cc', sports: ['mtb'] },
+        { store: 'evo', code: '', auto: true, percent: 30, up_to: true, reach: 'one full-price item',
+          ends: tomorrowIso, requirement: 'free_account', kind: 'member_full_price',
+          url: 'https://example.test/evo', sports: ['skate', 'ski', 'mtb'] },
+        { store: 'SkateWarehouse', code: '', auto: true, percent: 20,
+          tiers: [{ percent: 20, on: 'sitewide' }], url: 'https://example.test/sw', sports: ['skate'] },
+        { store: 'ExpiredShop', code: 'OLD50', percent: 50, ends: '2000-01-01',
+          url: 'https://example.test/old', sports: ['skate'] },
+      ];
+      const extraAllPromos = [
+        { store: 'Deathgear', code: 'XMAS10', percent: 10, applies_to: 'decks', reach: 'full-price items',
+          ends: '2100-01-05', url: 'https://example.test/dg', sports: ['skate'] },
+        { store: 'Cambria', code: '', auto: true, percent: 10, ends: todayIso,
+          tiers: [{ percent: 10, on: 'Leatt', extra: true }], url: 'https://example.test/cb', sports: ['mtb'] },
+      ];
       await topPage.route('**/*', async route => {
         const url = new URL(route.request().url());
         if (url.origin !== base) return route.abort();
         if (url.pathname.endsWith('/navigation/top-deals.json')) {
           const payload = includePromos ? {
             ...topFeedBase,
-            promos: [
-              { store: "Dan's Comp", code: 'DEC1226', amount: 12, minimum: 125, url: 'https://example.test/dc', sports: ['bmx'] },
-              { store: 'Competitive Cyclist', code: 'WINTERWATTS', percent: 20, up_to: true, reach: 'full-price items',
-                ends: todayIso, url: 'https://example.test/cc', sports: ['mtb'] },
-              { store: 'evo', code: '', auto: true, percent: 30, up_to: true, reach: 'one full-price item',
-                ends: tomorrowIso, requirement: 'free_account', kind: 'member_full_price',
-                url: 'https://example.test/evo', sports: ['skate', 'ski', 'mtb'] },
-              { store: 'SkateWarehouse', code: '', auto: true, percent: 20,
-                tiers: [{ percent: 20, on: 'sitewide' }], url: 'https://example.test/sw', sports: ['skate'] },
-              { store: 'ExpiredShop', code: 'OLD50', percent: 50, ends: '2000-01-01',
-                url: 'https://example.test/old', sports: ['skate'] },
-            ],
+            promos: basePromos,
+            ...(includeAllPromos ? { all_promos: [...basePromos, ...extraAllPromos] } : {}),
           } : topFeedBase;
           return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(payload) });
         }
@@ -194,6 +214,7 @@ const path = require('node:path');
       await topStrip.waitFor({ state: 'visible' });
       const topOffers = topStrip.locator('.promo-offer:visible');
       assert.equal(await topStrip.locator('#topPromoTitle').textContent(), 'Sales & promos (4)');
+      assert.equal(await topStrip.locator('#topPromoAll').isVisible(), false);
       const topStores = await topOffers.locator('a').allTextContents();
       assert.deepEqual(topStores, ['SkateWarehouse', 'evo', 'Competitive Cyclist', "Dan's Comp"]);
       assert.equal(await topStrip.locator('[data-store="SkateWarehouse"] .promo-headline').textContent(), '20% off sitewide');
@@ -212,6 +233,20 @@ const path = require('node:path');
       assert(await topPage.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
         `no top promo horizontal overflow at ${width}px`);
 
+      // Expandable All promos toggle when all_promos carries extra store offers
+      includeAllPromos = true;
+      await topPage.reload({ waitUntil: 'load' });
+      await topStrip.waitFor({ state: 'visible' });
+      const allBtn = topStrip.locator('#topPromoAll');
+      await allBtn.waitFor({ state: 'visible' });
+      assert.equal(await allBtn.textContent(), 'All promos (6)');
+      await allBtn.click();
+      assert.equal(await topStrip.locator('#topPromoTitle').textContent(), 'Sales & promos (6)');
+      assert.equal(await topStrip.locator('[data-store="Deathgear"] .promo-headline').textContent(), '10% off decks');
+      assert.equal(await topStrip.locator('[data-store="Cambria"] .promo-headline').textContent(), 'Extra 10% off Leatt');
+      await allBtn.click();
+      assert.equal(await topStrip.locator('#topPromoTitle').textContent(), 'Sales & promos (4)');
+
       // Sport filter toggle updates promo strip live
       const bmxBox = topPage.locator('#topDealSports').getByRole('checkbox', { name: 'BMX', exact: true });
       await bmxBox.uncheck();
@@ -219,6 +254,20 @@ const path = require('node:path');
       assert.deepEqual(await topOffers.locator('a').allTextContents(), ['SkateWarehouse', 'evo', 'Competitive Cyclist']);
       await bmxBox.check();
       assert.equal(await topStrip.locator('#topPromoTitle').textContent(), 'Sales & promos (4)');
+
+      // Global Search matching store promos bar appears for stores in results with zero overflow
+      await topPage.goto(base + '/?sport=skate&view=search&q=deck', { waitUntil: 'load' });
+      await topPage.locator('#globalSearchGrid .top-deal-card').first().waitFor({ state: 'visible' });
+      const gsPromos = topPage.locator('#globalSearchPromos');
+      await gsPromos.waitFor({ state: 'visible' });
+      assert(await gsPromos.locator('.promo-offer').count() >= 1, `expected matching store promos in Global Search at ${width}px`);
+      assert(await topPage.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
+        `no Global Search promo horizontal overflow at ${width}px`);
+
+      // Return to Top deals for copy / popover / dismiss / collapse checks
+      includeAllPromos = false;
+      await topPage.goto(base + '/?sport=top', { waitUntil: 'load' });
+      await topStrip.waitFor({ state: 'visible' });
 
       // Copy code + popover details + dismiss + collapse reuse existing localStorage keys
       const copyBtn = topStrip.getByRole('button', { name: 'Copy code WINTERWATTS' });

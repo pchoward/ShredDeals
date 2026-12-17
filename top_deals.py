@@ -191,8 +191,9 @@ def _high_impact(promo):
     return _number(promo.get("percent")) >= PROMO_MIN_PERCENT or _number(promo.get("amount")) >= PROMO_MIN_AMOUNT
 
 
-def promo_feed(root=".", today=""):
-    """The current high-impact offers, store-wide first, then the biggest."""
+def _active_promos(root=".", today=""):
+    """All valid, non-expired, non-rejected offers from promos.json, sorted
+    sitewide-first, then highest discount, without internal bookkeeping keys."""
     import promos
     data = _load(os.path.join(root, "promos.json"), {})
     items = data.get("promos") if isinstance(data, dict) else None
@@ -206,12 +207,21 @@ def promo_feed(root=".", today=""):
         end = promos.assumed_end(promo)
         if today and end and end.isoformat() < today:
             continue
-        if not _high_impact(promo):
-            continue
         picked.append({key: value for key, value in promo.items() if key not in _PROMO_INTERNAL})
     picked.sort(key=lambda p: (not _sitewide(p), -max(_number(p.get("percent")), _number(p.get("amount")) / 5),
                                str(p.get("store")).lower(), str(p.get("code") or "")))
-    return picked[:PROMOS_SHOWN]
+    return picked
+
+
+def promo_feed(root=".", today=""):
+    """The current high-impact offers, store-wide first, then the biggest."""
+    return [p for p in _active_promos(root, today) if _high_impact(p)][:PROMOS_SHOWN]
+
+
+def all_promos_feed(root=".", today=""):
+    """Every current active store promo across all sports, for Product Detail,
+    Global Search, and Top Deals' expandable all-promos view."""
+    return _active_promos(root, today)
 
 
 def build(root="."):
@@ -225,7 +235,7 @@ def build(root="."):
             rows += candidates(sport, root)
     date = _latest(root)
     return {"date": date, "shown": SHOWN, "per_heading": PER_HEADING, "per_sport": PER_SPORT,
-            "deals": best(rows), "promos": promo_feed(root, date)}
+            "deals": best(rows), "promos": promo_feed(root, date), "all_promos": all_promos_feed(root, date)}
 
 
 def publish(output, root="."):
