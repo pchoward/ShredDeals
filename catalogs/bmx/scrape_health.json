@@ -86041,6 +86041,18 @@
             "reason": "normal_variation"
           }
         },
+        "Albe's BMX_Sneakers": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": null,
+            "baseline_samples": 0,
+            "median_absolute_deviation": null,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "insufficient_history"
+          }
+        },
         "Albe's BMX_Steering": {
           "count": 12,
           "failed": false,
@@ -86484,6 +86496,18 @@
             "actual_count": 0,
             "percentage_change": -100.0,
             "reason": "normal_variation"
+          }
+        },
+        "Circuit BMX_Sneakers": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": null,
+            "baseline_samples": 0,
+            "median_absolute_deviation": null,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "insufficient_history"
           }
         },
         "Circuit BMX_Steering": {
@@ -87830,6 +87854,18 @@
             "reason": "normal_variation"
           }
         },
+        "Powers BMX_Sneakers": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": null,
+            "baseline_samples": 0,
+            "median_absolute_deviation": null,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "insufficient_history"
+          }
+        },
         "Powers BMX_Steering": {
           "count": 14,
           "failed": false,
@@ -87997,6 +88033,18 @@
             "actual_count": 10,
             "percentage_change": 0.0,
             "reason": "normal_variation"
+          }
+        },
+        "Source BMX US_Sneakers": {
+          "count": 12,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": null,
+            "baseline_samples": 0,
+            "median_absolute_deviation": null,
+            "actual_count": 12,
+            "percentage_change": null,
+            "reason": "insufficient_history"
           }
         },
         "Source BMX US_Steering": {
@@ -88662,14 +88710,14 @@
           }
         }
       },
-      "scanned_at": "2026-12-17T01:54:12+00:00",
+      "scanned_at": "2026-12-17T03:53:36+00:00",
       "feeds": {
         "Albe's BMX": 3458,
-        "Circuit BMX": 73,
-        "Powers BMX": 340,
+        "Circuit BMX": 99,
+        "Powers BMX": 351,
         "Source BMX US": 2680,
         "Empire BMX": 1703,
-        "Meseroll": 53,
+        "Meseroll": 65,
         "Triple 8": 50,
         "187 Killer Pads": 74,
         "Kali": 165,
@@ -89019,6 +89067,10 @@
     "Meseroll_Sneakers": {
       "date": "2026-12-17",
       "count": 7
+    },
+    "Source BMX US_Sneakers": {
+      "date": "2026-12-17",
+      "count": 12
     }
   },
   "completeness_baseline": {
@@ -90818,6 +90870,12 @@
       {
         "date": "2026-12-17",
         "count": 18
+      }
+    ],
+    "Albe's BMX_Sneakers": [
+      {
+        "date": "2026-12-17",
+        "count": 0
       }
     ],
     "Albe's BMX_Steering": [
@@ -93021,6 +93079,12 @@
         "date": "2026-12-16",
         "count": 0
       },
+      {
+        "date": "2026-12-17",
+        "count": 0
+      }
+    ],
+    "Circuit BMX_Sneakers": [
       {
         "date": "2026-12-17",
         "count": 0
@@ -100114,6 +100178,12 @@
         "count": 21
       }
     ],
+    "Powers BMX_Sneakers": [
+      {
+        "date": "2026-12-17",
+        "count": 0
+      }
+    ],
     "Powers BMX_Steering": [
       {
         "date": "2026-12-04",
@@ -100982,6 +101052,12 @@
       {
         "date": "2026-12-17",
         "count": 10
+      }
+    ],
+    "Source BMX US_Sneakers": [
+      {
+        "date": "2026-12-17",
+        "count": 12
       }
     ],
     "Source BMX US_Steering": [
