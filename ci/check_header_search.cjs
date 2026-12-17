@@ -368,9 +368,10 @@ async function checkGlobalCrossSportSearch(browser, base) {
             assert(allNames.slice(-2).every(name => /Hippie/i.test(name)), 'Incidental prefix matches appear at bottom');
             assert(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), `no global search overflow at ${width}px`);
 
-            // 3. Narrow by sport pill (MTB -> 2 results) and verify individual card click opens retailer link.
+            // 3. Narrow by sport pill (MTB -> 2 results), verify URL persistence & individual card click opens retailer link.
             await page.locator('#globalSearchSports .global-search-pill[data-sport="mtb"]').click();
             await page.waitForFunction(() => document.querySelectorAll('#globalSearchGrid .global-search-card').length === 2);
+            await page.waitForURL(url => url.searchParams.get('gs_sport') === 'mtb');
             assert.match(await page.locator('#globalSearchStatus').textContent(), /2 results for "hip" in MTB/);
             const popupTab = page.waitForEvent('popup');
             await page.locator('#globalSearchGrid .global-search-card').first().click();
@@ -378,18 +379,38 @@ async function checkGlobalCrossSportSearch(browser, base) {
             await opened.waitForURL(/^https:\/\/fixture\.shop\/mtb\//);
             await opened.close();
 
-            // 4. Browser Back returns to Skate iframe cleanly; Forward returns to global search with 7 cards.
+            // 4. Browser Back returns to Skate iframe cleanly; Forward restores global search with MTB filter preserved.
             await page.goBack();
             await globalPanel.waitFor({ state: 'hidden' });
             assert(await page.locator('#skateFrame').isVisible(), 'Back restores origin Skate iframe');
             await page.goForward();
             await globalPanel.waitFor({ state: 'visible' });
-            await page.waitForFunction(() => document.querySelectorAll('#globalSearchGrid .global-search-card').length === 7);
+            await page.waitForFunction(() => document.querySelectorAll('#globalSearchGrid .global-search-card').length === 2);
+            assert.match(await page.locator('#globalSearchStatus').textContent(), /2 results for "hip" in MTB/);
 
-            // 5. Clear search exits back to Skate cleanly.
+            // 4b. Clear filters retains the search query and restores all 7 results; sort + brand/discount filters work.
+            await page.locator('#globalSearchClearFilters').click();
+            await page.waitForFunction(() => document.querySelectorAll('#globalSearchGrid .global-search-card').length === 7);
+            await page.locator('#globalSearchSort').selectOption('price-asc');
+            await page.waitForURL(url => url.searchParams.get('gs_sort') === 'price-asc');
+            const sortedFirst = await page.locator('#globalSearchGrid .global-search-card .top-deal-name').first().textContent();
+            assert.match(sortedFirst, /Hippie Skull.*Hat/, 'Price low-to-high puts cheapest item ($18) first');
+            if (width < 1024) {
+                await page.locator('#globalSearchFilterToggle').click();
+                await page.locator('#globalSearchSidebar.is-open').waitFor();
+            }
+            await page.locator('#globalSearchFacets .gs-mini-pill[data-gs-disc="40"]').click();
+            await page.waitForFunction(() => document.querySelectorAll('#globalSearchGrid .global-search-card').length === 1);
+            if (width < 1024) {
+                await page.locator('#globalSearchDrawerDone').click();
+                await page.waitForFunction(() => !document.getElementById('globalSearchSidebar').classList.contains('is-open'));
+            }
+            assert(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), `no filtered global search overflow at ${width}px`);
+
+            // 5. Clear search exits back to Skate cleanly (and removes gs_* params).
             await page.locator('#globalSearchClear').click();
             await globalPanel.waitFor({ state: 'hidden' });
-            await page.waitForURL(url => url.searchParams.get('sport') === 'skate' && !url.searchParams.has('view') && !url.searchParams.has('q'));
+            await page.waitForURL(url => url.searchParams.get('sport') === 'skate' && !url.searchParams.has('view') && !url.searchParams.has('q') && !url.searchParams.has('gs_disc'));
 
             // 6. Pressing Enter from another sport tab (BMX) also opens global cross-sport search.
             await page.locator('#sport-bmx').click();

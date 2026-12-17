@@ -190,6 +190,56 @@ console.log(JSON.stringify(["bluebird", "blubird", "odyssey chain", "tires", "go
         out = subprocess.run(["node", "-e", script], capture_output=True, text=True, check=True).stdout
         self.assertEqual(json.loads(out), [1, 1, 1, 1, 1, 1])
 
+    def test_catalog_facets_and_sort_fields(self):
+        catalog = {
+            "generated": "2026-12-16",
+            "order": ["1", "2"],
+            "items": {
+                "1": {
+                    "name": "Vans Skate Half Cab",
+                    "url": "https://shop.example/half-cab",
+                    "store": "Tactics",
+                    "part": "Sneakers",
+                    "brand": "Vans",
+                    "price": 54.0,
+                    "original": 85.0,
+                    "discount": 36.5,
+                    "first": "2026-12-16",
+                    "added": 1,
+                    "lowest": 1,
+                    "group": "vans-half-cab",
+                    "shoesize": "9,10.5,8.5",
+                },
+                "2": {
+                    "name": "Spitfire F4 54mm 99a",
+                    "url": "https://shop.example/f4",
+                    "store": "CCS",
+                    "part": "Wheels",
+                    "brand": "Spitfire",
+                    "price": 36.0,
+                    "original": 48.0,
+                    "discount": 25.0,
+                    "diameters": "54",
+                    "duros": "99a",
+                    "shape": "conical",
+                },
+            },
+        }
+        Path(self.page).write_text("<html><body></body></html>", encoding="utf-8")
+        Path(self.folder, "catalog.json").write_text(json.dumps(catalog), encoding="utf-8")
+        rows = {row["id"]: row for row in search_index.rows_of(self.page)}
+        self.assertEqual(rows["1"]["first"], "2026-12-16")
+        self.assertEqual(rows["1"]["added"], "1")
+        self.assertEqual(rows["1"]["lowest"], "1")
+        self.assertEqual(rows["1"]["group"], "vans-half-cab")
+        self.assertEqual(rows["1"]["sv"], "shoesize=9|shoesize=10.5|shoesize=8.5")
+        self.assertIn("diameter=54mm", rows["2"]["sv"])
+        self.assertIn("duro=99a", rows["2"]["sv"])
+        facets = {f["param"]: f for f in search_index.catalog_facets_of(self.page)}
+        self.assertEqual([v["value"] for v in facets["shoesize"]["values"]], ["8.5", "9", "10.5"])
+        self.assertEqual(facets["shoesize"]["categories"], ["Sneakers"])
+        self.assertEqual([v["value"] for v in facets["diameter"]["values"]], ["54mm"])
+
 
 if __name__ == "__main__":
     unittest.main()

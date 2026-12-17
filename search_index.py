@@ -29,7 +29,7 @@ from html.parser import HTMLParser
 # "40% off"). A truck's native sizes ("independent:159") stand in for its
 # offers, for "indy 159".
 FIELDS = ("id", "name", "brand", "part", "store", "shape", "duros", "size", "diameters", "widths",
-          "price", "original", "discount", "score")  # score: the deal score, for ranking previews
+          "price", "original", "discount", "score", "first", "added", "drop", "lowest", "group", "soldout")
 
 
 def _camel(attribute):
@@ -258,6 +258,141 @@ def _catalog_of(text, page_path=None):
     return data if isinstance(data, dict) and isinstance(data.get("order"), list) and isinstance(data.get("items"), dict) else None
 
 
+def _natural_key(value):
+    return [float(part) if re.fullmatch(r"\d+(?:\.\d+)?", part) else part.lower()
+            for part in re.split(r"(\d+(?:\.\d+)?)", str(value or "")) if part]
+
+
+def _split_csv(value):
+    return [part.strip() for part in str(value or "").split(",") if part.strip()]
+
+
+def _catalog_facet_defs_and_rows(catalog):
+    """Extract contextual facets stored directly on catalog.json items (e.g.
+    in-stock shoe sizes on Skate/BMX/MTB and Skate's hardware/helmet/protection
+    specs). Published under ``facets`` + per-row ``sv`` so ``fields`` (used by
+    SkateSearch.parseQuery) stays untouched."""
+    if not catalog or not isinstance(catalog.get("items"), dict):
+        return [], {}
+    from part_specs import BEARING_TYPES, CONSTRUCTION_LABELS, HEIGHT_LABELS, SHAPE_LABELS
+    from protection import SIZES as PROTECTION_SIZES, SUBTYPE_TOKENS
+    prot_labels = {token: label for label, token in SUBTYPE_TOKENS.items()}
+    bearing_labels = dict(BEARING_TYPES) if isinstance(BEARING_TYPES, dict) else {
+        k: k.title() for k in BEARING_TYPES
+    }
+
+    def fmt_width(v):
+        return v if v.endswith('"') else f'{v}"'
+
+    def fmt_mm(v):
+        return v if v.lower().endswith("mm") else f"{v}mm"
+
+    def fmt_title(v):
+        return str(v).replace("-", " ").title() if str(v).islower() else str(v)
+
+    specs = [
+        ("shoesize", "shoesize", "Size", ("Sneakers",),
+         lambda it: _split_csv(it.get("shoesize")), lambda v: v,
+         lambda vals: sorted(vals, key=lambda s: (0, float(s)) if re.fullmatch(r"\d+(?:\.\d+)?", s) else (1, _natural_key(s)))),
+        ("width", "width", "Deck width", ("Decks",),
+         lambda it: [fmt_width(v) for v in _split_csv(it.get("widths"))], lambda v: v,
+         lambda vals: sorted(vals, key=_natural_key)),
+        ("length", "length", "Deck length", ("Decks",),
+         lambda it: [str(it["length"]).strip()] if it.get("length") else [], lambda v: v,
+         lambda vals: sorted(vals, key=_natural_key)),
+        ("wheelbase", "wheelbase", "Wheelbase", ("Decks",),
+         lambda it: [str(it["wheelbase"]).strip()] if it.get("wheelbase") else [], lambda v: v,
+         lambda vals: sorted(vals, key=_natural_key)),
+        ("deckshape", "deckshape", "Deck shape", ("Decks",),
+         lambda it: [fmt_title(it["deckshape"])] if it.get("deckshape") else [], lambda v: v,
+         lambda vals: sorted(vals, key=_natural_key)),
+        ("diameter", "diameter", "Diameter", ("Wheels",),
+         lambda it: [fmt_mm(v) for v in _split_csv(it.get("diameters"))], lambda v: v,
+         lambda vals: sorted(vals, key=_natural_key)),
+        ("duro", "duro", "Durometer", ("Wheels",),
+         lambda it: _split_csv(it.get("duros")), lambda v: v,
+         lambda vals: sorted(vals, key=_natural_key)),
+        ("shape", "shape", "Wheel shape", ("Wheels",),
+         lambda it: [SHAPE_LABELS.get(str(it["shape"]).lower(), fmt_title(it["shape"]))] if it.get("shape") else [], lambda v: v,
+         lambda vals: sorted(vals, key=_natural_key)),
+        ("trucksize", "trucksize", "Axle width", ("Trucks",),
+         lambda it: [str(it["trucksize"]).strip()] if it.get("trucksize") else [], lambda v: v,
+         lambda vals: sorted(vals, key=_natural_key)),
+        ("truckheight", "truckheight", "Truck height", ("Trucks",),
+         lambda it: [HEIGHT_LABELS.get(str(it["truckheight"]).lower(), fmt_title(it["truckheight"]))] if it.get("truckheight") else [], lambda v: v,
+         lambda vals: sorted(vals, key=lambda v: (["Low", "Mid", "High"].index(v) if v in ("Low", "Mid", "High") else 9, v))),
+        ("construction", "construction", "Construction", ("Decks", "Trucks"),
+         lambda it: [CONSTRUCTION_LABELS.get(str(it["construction"]).lower(), fmt_title(it["construction"]))] if it.get("construction") else [], lambda v: v,
+         lambda vals: sorted(vals, key=_natural_key)),
+        ("bearingtype", "bearingtype", "Bearing type", ("Bearings",),
+         lambda it: [bearing_labels.get(v, fmt_title(v)) for v in _split_csv(it.get("bearingtype"))], lambda v: v,
+         lambda vals: sorted(vals, key=_natural_key)),
+        ("prottype", "prottype", "Protection type", ("Protection",),
+         lambda it: [prot_labels.get(str(it["prottype"]), fmt_title(it["prottype"]))] if it.get("prottype") else [], lambda v: v,
+         lambda vals: sorted(vals, key=_natural_key)),
+        ("protsize", "protsize", "Size", ("Protection", "Helmets"),
+         lambda it: _split_csv(it.get("protsize")), lambda v: v,
+         lambda vals: sorted(vals, key=lambda v: (PROTECTION_SIZES.index(v) if v in PROTECTION_SIZES else len(PROTECTION_SIZES), _natural_key(v)))),
+        ("helmetcert", "helmetcert", "Certification", ("Helmets",),
+         lambda it: _split_csv(it.get("helmetcert")), lambda v: v,
+         lambda vals: sorted(vals, key=_natural_key)),
+        ("helmetrot", "helmetrot", "Rotational protection", ("Helmets",),
+         lambda it: _split_csv(it.get("helmetrot")), lambda v: v,
+         lambda vals: sorted(vals, key=_natural_key)),
+        ("packtype", "packtype", "Pack type", ("Packs",),
+         lambda it: [fmt_title(it["packtype"])] if it.get("packtype") else [], lambda v: v,
+         lambda vals: sorted(vals, key=_natural_key)),
+        ("packsize", "packsize", "Pack size", ("Packs",),
+         lambda it: [str(it["packsize"]).strip()] if it.get("packsize") else [], lambda v: v,
+         lambda vals: sorted(vals, key=_natural_key)),
+    ]
+
+    found_vals = {param: set() for _, param, *_ in specs}
+    row_sv = {}
+    items = catalog["items"]
+    for row_id in catalog["order"]:
+        item = items.get(row_id)
+        if not isinstance(item, dict) or item.get("removed") or not item.get("name"):
+            continue
+        part = item.get("part") or ""
+        pairs = []
+        for _, param, _, cats, getter, _, _ in specs:
+            if part not in cats:
+                continue
+            for v in getter(item):
+                if not v:
+                    continue
+                found_vals[param].add(v)
+                pair = f"{param}={v}"
+                if pair not in pairs:
+                    pairs.append(pair)
+        if pairs:
+            row_sv[str(row_id)] = "|".join(pairs)
+
+    facets = []
+    for key, param, label, cats, _, _, sorter in specs:
+        vals = found_vals[param]
+        if not vals:
+            continue
+        facets.append({
+            "key": key,
+            "param": param,
+            "label": label,
+            "categories": list(cats),
+            "values": [{"value": v} for v in sorter(vals)],
+        })
+    return facets, row_sv
+
+
+def catalog_facets_of(page_path):
+    """Catalog-derived contextual facet definitions for a built sport page."""
+    with open(page_path, encoding="utf-8") as handle:
+        text = handle.read()
+    catalog = _catalog_of(text, page_path)
+    facets, _ = _catalog_facet_defs_and_rows(catalog)
+    return facets
+
+
 def rows_of(page_path):
     """The searchable rows of one built sport page."""
     with open(page_path, encoding="utf-8") as handle:
@@ -267,6 +402,7 @@ def rows_of(page_path):
     values = _spec_values(tech_text) if tech_text else {}
     catalog = _catalog_of(text, page_path)
     if catalog is not None:
+        _, row_sv = _catalog_facet_defs_and_rows(catalog)
         items = catalog["items"]
         rows = []
         for row_id in catalog["order"]:
@@ -294,6 +430,8 @@ def rows_of(page_path):
                 row["specs"] = specs[url]
             if values.get(url):
                 row["values"] = values[url]
+            if row_sv.get(str(row_id)):
+                row["sv"] = row_sv[str(row_id)]
             rows.append(row)
         return rows
     parser = _Rows()
@@ -390,14 +528,17 @@ def publish_cards(output, pages):
 
 
 def publish(output, pages):
-    """Write navigation/search-<sport>.json ({"aliases", "rows"}) for each
-    {sport id: page path}; returns {sport id: versioned URL}."""
+    """Write navigation/search-<sport>.json ({"aliases", "fields", "facets", "rows"})
+    for each {sport id: page path}; returns {sport id: versioned URL}."""
     urls = {}
     for sport_id, page in pages.items():
         if not page or not os.path.isfile(page):
             continue
-        payload = json.dumps({"aliases": vocabulary(sport_id), "fields": fields_of(page), "rows": rows_of(page)},
-                             ensure_ascii=False, separators=(",", ":")) + "\n"
+        data = {"aliases": vocabulary(sport_id), "fields": fields_of(page), "rows": rows_of(page)}
+        facets = catalog_facets_of(page)
+        if facets:
+            data["facets"] = facets
+        payload = json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n"
         relative = f"navigation/search-{sport_id}.json"
         target = os.path.join(str(output), relative)
         if os.path.islink(target):
