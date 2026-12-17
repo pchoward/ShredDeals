@@ -426,6 +426,142 @@ async function checkGlobalCrossSportSearch(browser, base) {
     }
 }
 
+async function checkContextualGlobalSearch(browser, base) {
+    // Real production-data acceptance checks for ShredDeals 1.1 contextual filters:
+    // Vans -> Skate Shoes -> size -> discount sort -> reload restore;
+    // Half Cab -> Skate vs BMX Shoes -> BMX shoe size;
+    // Spitfire -> Wheels -> diameter/duro (no .0mm);
+    // Fox -> MTB Suspension -> suspension specs;
+    // Helmet -> MTB Helmets -> canonical mtb_psize (no duplicate protsize) + Helmet type;
+    // Empty query recovery + failed sport index Retry + zero overflow across 320..1440px.
+    for (const width of [1440, 390]) {
+        const phone = width <= 640;
+        const context = await browser.newContext({ viewport: { width, height: 844 }, isMobile: phone, hasTouch: phone });
+        const page = await context.newPage();
+        const errors = [];
+        page.on('pageerror', err => errors.push(String(err)));
+        await page.route('**/*', route => new URL(route.request().url()).origin === base ? route.continue() : route.abort());
+        const openDrawer = async () => {
+            if (width < 1024) {
+                const open = await page.locator('#globalSearchSidebar').evaluate(el => el.classList.contains('is-open'));
+                if (!open) {
+                    await page.locator('#globalSearchFilterToggle').click();
+                    await page.locator('#globalSearchSidebar.is-open').waitFor();
+                }
+            }
+        };
+        const closeDrawer = async () => {
+            if (width < 1024) {
+                const open = await page.locator('#globalSearchSidebar').evaluate(el => el.classList.contains('is-open'));
+                if (open) {
+                    await page.locator('#globalSearchDrawerDone').click();
+                    await page.waitForFunction(() => !document.getElementById('globalSearchSidebar').classList.contains('is-open'));
+                }
+            }
+        };
+        try {
+            // 1. Vans -> Skate · Shoes -> pick first shoe size -> sort by Biggest % off -> reload restores URL state.
+            await page.goto(base + '/?sport=skate&view=search&q=Vans');
+            await page.locator('#globalSearchGrid .global-search-card').first().waitFor();
+            await openDrawer();
+            const skateShoesOpt = page.locator('#globalSearchFacets button[data-gs-cat="skate:Sneakers"]');
+            await skateShoesOpt.waitFor();
+            await skateShoesOpt.click();
+            const sizePill = page.locator('#globalSearchFacets button[data-gs-spec-param="shoesize"]').first();
+            await sizePill.waitFor();
+            const pickedSize = await sizePill.getAttribute('data-gs-spec-val');
+            await sizePill.click();
+            await closeDrawer();
+            await page.locator('#globalSearchSort').selectOption('discount');
+            await page.waitForURL(url => url.searchParams.get('gs_cat') === 'skate:Sneakers' &&
+                url.searchParams.get('gs_spec_shoesize') === pickedSize && url.searchParams.get('gs_sort') === 'discount');
+            const vansCountBeforeReload = await page.locator('#globalSearchGrid .global-search-card').count();
+            assert(vansCountBeforeReload > 0, `Vans Skate Shoes size ${pickedSize} returned results`);
+            await page.reload();
+            await page.locator('#globalSearchGrid .global-search-card').first().waitFor();
+            assert.equal(await page.locator('#globalSearchGrid .global-search-card').count(), vansCountBeforeReload, 'Reload restores Vans filtered count');
+            assert.equal(await page.locator('#globalSearchSort').inputValue(), 'discount', 'Reload restores sort');
+
+            // 2. Half Cab -> distinct Skate · Shoes & BMX · Shoes -> BMX shoe size appears.
+            await page.goto(base + '/?sport=skate&view=search&q=Half+Cab');
+            await page.locator('#globalSearchGrid .global-search-card').first().waitFor();
+            await openDrawer();
+            assert.equal(await page.locator('#globalSearchFacets button[data-gs-cat="skate:Sneakers"]').count(), 1, 'Half Cab shows Skate · Shoes');
+            if (await page.locator('#globalSearchFacets button[data-gs-cat="bmx:Sneakers"]').count() === 1) {
+                await page.locator('#globalSearchFacets button[data-gs-cat="bmx:Sneakers"]').click();
+                await page.locator('#globalSearchFacets button[data-gs-spec-param="shoesize"]').first().waitFor();
+            }
+            await closeDrawer();
+
+            // 3. Spitfire -> Skate Wheels -> Diameter & Durometer appear cleanly (no .0mm).
+            await page.goto(base + '/?sport=skate&view=search&q=Spitfire');
+            await page.locator('#globalSearchGrid .global-search-card').first().waitFor();
+            await openDrawer();
+            await page.locator('#globalSearchFacets button[data-gs-cat="skate:Wheels"]').click();
+            await page.locator('#globalSearchFacets button[data-gs-spec-param="diameter"]').first().waitFor();
+            const diamVals = await page.locator('#globalSearchFacets button[data-gs-spec-param="diameter"]').evaluateAll(els => els.map(e => e.dataset.gsSpecVal));
+            assert(diamVals.every(v => !/\.0mm$/.test(v)), `Clean mm diameter formatting: ${diamVals.join(', ')}`);
+            assert(await page.locator('#globalSearchFacets button[data-gs-spec-param="duro"]').count() > 0, 'Spitfire wheels show Durometer');
+            await closeDrawer();
+
+            // 4. Fox -> MTB Suspension -> suspension specs appear.
+            await page.goto(base + '/?sport=mtb&view=search&q=Fox');
+            await page.locator('#globalSearchGrid .global-search-card').first().waitFor();
+            await openDrawer();
+            await page.locator('#globalSearchFacets button[data-gs-cat="mtb:Suspension"]').click();
+            await page.locator('#globalSearchFacets button[data-gs-spec-param="mtb_type"]').first().waitFor();
+            await closeDrawer();
+
+            // 5. Helmet -> MTB Helmets -> canonical Size (mtb_psize), NO duplicate protsize, plus Helmet type.
+            await page.goto(base + '/?sport=skate&view=search&q=Helmet');
+            await page.locator('#globalSearchGrid .global-search-card').first().waitFor();
+            await openDrawer();
+            await page.locator('#globalSearchFacets button[data-gs-cat="mtb:Helmets"]').click();
+            await page.locator('#globalSearchFacets button[data-gs-spec-param="mtb_helmet"]').first().waitFor();
+            assert.equal(await page.locator('#globalSearchFacets button[data-gs-spec-param="protsize"]').count(), 0, 'No duplicate catalog protsize on MTB Helmets');
+            assert(await page.locator('#globalSearchFacets button[data-gs-spec-param="mtb_psize"]').count() > 0, 'Canonical mtb_psize present on MTB Helmets');
+            await closeDrawer();
+
+            // 6. Empty query -> clean empty state without errors.
+            await page.goto(base + '/?sport=skate&view=search&q=zzz-no-such-shred-item-999');
+            await page.locator('#globalSearchGrid .global-search-empty').waitFor();
+
+            assert(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), `No overflow at ${width}px`);
+            assert.deepEqual(errors, [], `Contextual global search errors at ${width}px: ${errors.join('; ')}`);
+        } finally {
+            await context.close();
+        }
+    }
+
+    // 7. Failed sport index shows incomplete banner and Retry recovers cleanly; zero overflow across 320..1280px.
+    const ctx = await browser.newContext({ viewport: { width: 320, height: 844 }, isMobile: true, hasTouch: true });
+    const page = await ctx.newPage();
+    let failBmx = true;
+    await page.route('**/*', route => {
+        const u = new URL(route.request().url());
+        if (u.origin !== base) return route.abort();
+        if (failBmx && /\/navigation\/search-bmx\.json/.test(u.pathname)) {
+            return route.fulfill({ status: 500, body: 'fail' });
+        }
+        return route.continue();
+    });
+    try {
+        await page.goto(base + '/?sport=skate&view=search&q=Helmet');
+        await page.locator('#globalSearchWarning').waitFor({ state: 'visible' });
+        assert.match(await page.locator('#globalSearchWarningText').textContent(), /BMX/);
+        failBmx = false;
+        await page.locator('#globalSearchRetry').click();
+        await page.locator('#globalSearchWarning').waitFor({ state: 'hidden' });
+        await page.locator('#globalSearchSports .global-search-pill[data-sport="bmx"]').waitFor();
+        for (const w of [320, 375, 430, 1280]) {
+            await page.setViewportSize({ width: w, height: 844 });
+            assert(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), `Zero horizontal overflow at ${w}px`);
+        }
+    } finally {
+        await ctx.close();
+    }
+}
+
 async function main() {
     const [site, output] = process.argv.slice(2);
     fs.mkdirSync(output, {recursive:true});
@@ -438,6 +574,7 @@ async function main() {
         await checkInstantPreview(browser, base, output);
         await checkTopDealsSearch(browser, base);
         await checkGlobalCrossSportSearch(browser, base);
+        await checkContextualGlobalSearch(browser, base);
         for (const width of [1440, 390]) {
             const page = await browser.newPage({viewport:{width,height:1000}});
             const errors = [];

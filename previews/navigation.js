@@ -980,7 +980,101 @@
                             applyFilterChange();
                         },
                     });
+                    if (!facets.technical.length && facets.categories.length > 1) {
+                        body.append(el("p", "gs-spec-hint", "Pick a category to show size & gear specs."));
+                    }
                 }));
+            }
+
+            // 1b. Contextual Technical Filters (shown automatically once narrowed to 1 sport + category)
+            const PILL_PARAMS = new Set([
+                "shoesize", "protsize", "diameter", "duro", "width", "length", "wheelbase",
+                "trucksize", "mtb_psize", "bmx_psize", "ski_psize", "snow_psize",
+                "mtb_wheel", "bmx_wheel", "mtb_fsize", "mtb_travel", "bmx_twidth", "bmx_crank",
+                "bmx_rise", "bmx_tt", "bmx_driver", "ski_length", "ski_waist", "ski_mondo",
+                "snow_size", "snow_bsize", "snow_bindsize", "apparel_size",
+            ]);
+            const visibleTechnical = (facets.technical || []).filter(field => {
+                const sel = (filterState.specs && filterState.specs[field.param]) || [];
+                if (sel.length) return true;
+                return field.values.length > 1 || (field.values.length === 1 && field.values[0].count < (facets.scopedCount || Infinity));
+            });
+            if (visibleTechnical.length && facets.contextualScope) {
+                const scope = facets.contextualScope;
+                const api = gf();
+                const sportName = searchLabels[scope.sport] || scope.sport;
+                const catNames = scope.parts.map(p => api ? api.partLabel(scope.sport, p) : p).join(", ");
+                const banner = el("div", "gs-spec-banner", sportName + " · " + catNames + " specs");
+                banner.id = "globalSearchSpecBanner";
+                facetsRoot.append(banner);
+                for (const field of visibleTechnical) {
+                    const selected = (filterState.specs && filterState.specs[field.param]) || [];
+                    const usePills = PILL_PARAMS.has(field.param) && field.values.every(v => String(v.value).length <= 16);
+                    facetsRoot.append(makeSection("spec:" + field.param, field.label, body => {
+                        const toggleSpec = (val) => {
+                            if (!filterState.specs[field.param]) filterState.specs[field.param] = [];
+                            toggleArray(filterState.specs[field.param], val);
+                            if (!filterState.specs[field.param].length) delete filterState.specs[field.param];
+                            applyFilterChange();
+                        };
+                        if (usePills) {
+                            const gridWrap = el("div", "gs-pill-grid");
+                            gridWrap.setAttribute("role", "group");
+                            gridWrap.setAttribute("aria-label", field.label);
+                            for (const opt of field.values) {
+                                const btn = el("button", "gs-spec-pill");
+                                btn.type = "button";
+                                btn.dataset.gsSpecParam = field.param;
+                                btn.dataset.gsSpecVal = opt.value;
+                                btn.setAttribute("aria-pressed", String(selected.includes(opt.value)));
+                                btn.append(
+                                    el("span", "", opt.value),
+                                    el("span", "gs-spec-pill-count", String(opt.count))
+                                );
+                                btn.addEventListener("click", () => toggleSpec(opt.value));
+                                gridWrap.append(btn);
+                            }
+                            body.append(gridWrap);
+                        } else {
+                            const skey = "spec:" + field.param;
+                            if (!(skey in facetSearchQuery)) facetSearchQuery[skey] = "";
+                            const listWrap = el("div", "gs-options");
+                            const paintSpecOpts = () => {
+                                const q = (facetSearchQuery[skey] || "").trim().toLowerCase();
+                                listWrap.replaceChildren();
+                                for (const opt of field.values) {
+                                    if (q && !String(opt.value).toLowerCase().includes(q) && !selected.includes(opt.value)) continue;
+                                    const btn = el("button", "gs-option");
+                                    btn.type = "button";
+                                    btn.dataset.gsSpecParam = field.param;
+                                    btn.dataset.gsSpecVal = opt.value;
+                                    btn.setAttribute("aria-pressed", String(selected.includes(opt.value)));
+                                    btn.append(
+                                        el("span", "gs-option-label", opt.value),
+                                        el("span", "gs-option-count", String(opt.count))
+                                    );
+                                    btn.addEventListener("click", () => toggleSpec(opt.value));
+                                    listWrap.append(btn);
+                                }
+                            };
+                            if (field.values.length > 10) {
+                                const inp = doc.createElement("input");
+                                inp.type = "search";
+                                inp.className = "gs-facet-search";
+                                inp.placeholder = "Filter " + field.label.toLowerCase() + "…";
+                                inp.setAttribute("aria-label", inp.placeholder);
+                                inp.value = facetSearchQuery[skey] || "";
+                                inp.addEventListener("input", () => {
+                                    facetSearchQuery[skey] = inp.value;
+                                    paintSpecOpts();
+                                });
+                                body.append(inp);
+                            }
+                            paintSpecOpts();
+                            body.append(listWrap);
+                        }
+                    }));
+                }
             }
 
             // 2. Price range
