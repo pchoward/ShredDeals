@@ -422,4 +422,52 @@ for (const sel of ['.card-store-link', '.product-link']) {
         )
         self.assertEqual(result.returncode, 0, result.stderr)
 
+    def test_footwear_offers_and_size_label(self):
+        shoe_url = 'https://us.sourcebmx.com/products/vans-half-cab-bmx'
+        data = {'sourcebmx_bmx': [{
+            'name': 'Vans Half Cab BMX Shoe',
+            'store': 'Source BMX',
+            'part': 'Shoes',
+            'url': shoe_url,
+            'price_new': '$54.99',
+            'price_old': '$95.00',
+            'technical_offers': [
+                {'variant_id': 9001, 'price': 54.99, 'compare': 95.0, 'available': True,
+                 'size_label': 'US 9 / EU 42', 'specs': {'shoe_size': ['US 9', 'EU 42']}},
+                {'variant_id': 9002, 'price': 64.99, 'compare': 95.0, 'available': True,
+                 'size_label': 'US 10.5', 'specs': {'shoe_size': ['US 10.5']}},
+                {'variant_id': 9003, 'price': 49.99, 'compare': 95.0, 'available': False,
+                 'size_label': 'US 8', 'specs': {'shoe_size': ['US 8']}},
+            ],
+        }]}
+        from unittest.mock import patch
+        with patch('sports.facets.item_passes_filters', return_value=True):
+            built = payload(data, sports.BMX)
+
+        script = r"""
+const assert = require('node:assert/strict');
+const create = require('./previews/sport-filters.js');
+const config = JSON.parse(process.argv[1]);
+const url = process.argv[2];
+const f = create(config);
+
+const live = f.offers(url, 'Shoes');
+assert.equal(live.length, 2, 'only available offers returned');
+assert.deepEqual(live.map(o => o.size_label), ['US 9 / EU 42', 'US 10.5']);
+assert.deepEqual(live.map(o => o.vid), ['9001', '9002']);
+
+f.restore({ shoe_size: ['US 10.5'] });
+const picked = f.price(url, undefined, undefined, 'Shoes');
+assert.deepEqual(picked, { price: 64.99, compare: 95.0, vid: '9002', size_label: 'US 10.5' });
+assert.equal(f.offerUrl(url, picked), url + '?variant=9002');
+"""
+        result = subprocess.run(
+            ['node', '-e', script, json.dumps(built), shoe_url],
+            cwd=Path(__file__).parent,
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+
 

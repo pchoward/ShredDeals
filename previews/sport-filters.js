@@ -227,6 +227,19 @@
                 }
                 return out;
             },
+            offers(url,part){
+                const item=(config.items||{})[url];
+                if(!item||!item.offers||!item.offers.length)return [];
+                const effectivePart=part===undefined?item.part:part;
+                if(effectivePart&&item.part&&effectivePart!==item.part)return [];
+                const live=item.offers.every(o=>o.available!==false)?item.offers:item.offers.filter(o=>o.available!==false);
+                return live.map(o=>{
+                    const copy={price:Number(o.price),compare:Number(o.compare),specs:o.specs||{}};
+                    if(o.vid)copy.vid=String(o.vid);
+                    if(o.size_label)copy.size_label=String(o.size_label);
+                    return copy;
+                });
+            },
             price(url,value,ranges,part){
                 const picked=value===undefined?selected:clean(value);
                 if(!active(url,picked,part).length)return null;
@@ -235,6 +248,7 @@
                 const best=offers.reduce((a,b)=>Number(a.price)<=Number(b.price)?a:b);
                 const out={price:Number(best.price),compare:Number(best.compare)};
                 if(best.vid)out.vid=String(best.vid);
+                if(best.size_label)out.size_label=String(best.size_label);
                 return out;
             },
             offerUrl(url,offer){

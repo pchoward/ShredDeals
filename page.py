@@ -3094,9 +3094,8 @@ def render_page(data, changes, price_history=None, failed_keys=None, generated_a
         "ABEC rating printed in the name.",
         sum(abec_counts.values()),
     )
-    size_label = "Store size" if sport.id == "bmx" else "US men's"
     shoe_buttons = [
-        _spec_button(token, token, shoe_size_counts[token], f"{size_label} {token}")
+        _spec_button(token, token, shoe_size_counts[token], f"US men's {token}")
         for token in sorted(shoe_size_counts, key=float)
     ]
     shoe_section = _gated(
@@ -3104,7 +3103,7 @@ def render_page(data, changes, price_history=None, failed_keys=None, generated_a
         "Size",
         "Sneakers",
         shoe_buttons,
-        "In-stock sizes as listed by the store." if sport.id == "bmx" else "US men's size only when that size is in stock.",
+        "US men's size only when that size is in stock.",
         shoe_hits,
     )
     prot_labels = {token: subtype for subtype, token in SUBTYPE_TOKENS.items()}

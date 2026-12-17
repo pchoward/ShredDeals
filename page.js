@@ -6940,6 +6940,7 @@ function fillQuickView(card) {
         identity.appendChild(quickSwatchBox);
     }
     appendQuickSpecTable(identity, facts.specs);
+    appendQuickSizes(identity, card, item, facts);
     const actions = document.createElement("div");
     actions.className = "quick-actions";
     let viewLink = null;
@@ -7179,6 +7180,95 @@ function appendQuickSpecTable(parent, specs) {
     });
     table.append(caption, tbody);
     parent.appendChild(table);
+}
+
+function quickSizeOffers(card, item) {
+    const ds = (card && card.dataset) || {};
+    const url = ds.url || (item && item.url) || "";
+    const baseHref = (item && item.link) || url;
+    const part = ds.part || (item && item.part) || "";
+    const out = [];
+    const seen = new Set();
+    if (typeof SportSpecFilters !== "undefined" && typeof SportSpecFilters.offers === "function" && url) {
+        const rawOffers = SportSpecFilters.offers(url, part);
+        const picked = typeof SportSpecFilters.capture === "function" ? SportSpecFilters.capture() : {};
+        const wantSizes = Array.isArray(picked.shoe_size)
+            ? picked.shoe_size
+            : (picked.shoe_size ? [String(picked.shoe_size)] : []);
+        for (let i = 0; i < rawOffers.length; i++) {
+            const offer = rawOffers[i];
+            const specs = offer.specs || {};
+            const shoeSpecs = Array.isArray(specs.shoe_size) ? specs.shoe_size : [];
+            const label = String(offer.size_label || shoeSpecs[0] || "").trim();
+            if (!label) continue;
+            const price = Number(offer.price);
+            const key = label + "|" + (Number.isFinite(price) && price > 0 ? price.toFixed(2) : "");
+            if (seen.has(key)) continue;
+            seen.add(key);
+            const variantHref = (typeof SportSpecFilters.offerUrl === "function" && SportSpecFilters.offerUrl(url, offer)) || baseHref;
+            const matched = wantSizes.length > 0 && shoeSpecs.some(s => wantSizes.indexOf(String(s)) >= 0);
+            out.push({
+                label: label,
+                price: Number.isFinite(price) && price > 0 ? price : null,
+                href: variantHref,
+                matched: matched
+            });
+        }
+    }
+    if (!out.length && String(ds.shoesize || "").trim()) {
+        const prices = typeof shoeOfferMap === "function" ? shoeOfferMap(ds.shoeprices) : {};
+        const selected = (typeof state !== "undefined" && Array.isArray(state.shoeSizes)) ? state.shoeSizes : [];
+        String(ds.shoesize).split(",").map(s => s.trim()).filter(Boolean).forEach(token => {
+            if (seen.has(token)) return;
+            seen.add(token);
+            const price = Object.prototype.hasOwnProperty.call(prices, token) ? prices[token] : null;
+            out.push({
+                label: token,
+                price: Number.isFinite(price) && price > 0 ? price : null,
+                href: baseHref,
+                matched: selected.indexOf(token) >= 0
+            });
+        });
+    }
+    return out;
+}
+
+function appendQuickSizes(parent, card, item, facts) {
+    const offers = quickSizeOffers(card, item);
+    if (!offers.length) return;
+    const symbol = (facts && facts.symbol) || "$";
+    const basePrice = Number((card && card.dataset && card.dataset.price) || NaN);
+    const block = document.createElement("div");
+    block.className = "quick-sizes-block";
+    const kicker = document.createElement("p");
+    kicker.className = "quick-kicker";
+    kicker.textContent = "In-stock sale sizes (" + offers.length + ")";
+    const row = document.createElement("div");
+    row.className = "quick-sizes-row";
+    row.setAttribute("role", "list");
+    offers.slice(0, 32).forEach(entry => {
+        const chip = document.createElement(entry.href ? "a" : "span");
+        chip.className = "quick-size-chip" + (entry.matched ? " is-matched" : "");
+        chip.setAttribute("role", "listitem");
+        if (entry.href) {
+            chip.href = entry.href;
+            chip.target = "_blank";
+            chip.rel = "noopener";
+        }
+        const lbl = document.createElement("span");
+        lbl.className = "quick-size-label";
+        lbl.textContent = entry.label;
+        chip.appendChild(lbl);
+        if (entry.price != null && (!Number.isFinite(basePrice) || Math.abs(entry.price - basePrice) >= 0.01)) {
+            const p = document.createElement("span");
+            p.className = "quick-size-price";
+            p.textContent = quickMoney(symbol, entry.price);
+            chip.appendChild(p);
+        }
+        row.appendChild(chip);
+    });
+    block.append(kicker, row);
+    parent.appendChild(block);
 }
 
 function appendQuickKeyFacts(parent, dataset, facts) {
