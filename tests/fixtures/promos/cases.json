@@ -82,5 +82,26 @@
       {"subject":"Day 10 - Extra 10% Off Fox Racing","text":"Shop Fox Racing today only."}
     ],
     "expected": [{"code":"","auto":true,"percent":10,"ends":"2026-12-13","tiers":[{"percent":10,"on":"Fox","extra":true}]}]
+  },
+  {
+    "store": "Colorado Cyclist",
+    "mail": [
+      {"subject":"Save an extra 10% on select bikes","text":"Remember to use code XMAS10 at checkout for 10% off eligible bikes and everything in-between. Update your preferences anytime."}
+    ],
+    "expected": [{"code":"XMAS10","percent":10,"applies_to":"bikes","ends":""}]
+  },
+  {
+    "store": "SoCal",
+    "mail": [
+      {"subject":"Holiday Skate Sale","text":"Get 15% off orders until Friday 12/18/2026 — automatically applied in cart."}
+    ],
+    "expected": [{"code":"","auto":true,"percent":15,"tiers":[{"percent":15,"on":"orders"}],"ends":"2026-12-18"}]
+  },
+  {
+    "store": "Cambria",
+    "mail": [
+      {"subject":"Day 10 - Extra 10% Off Fox Racing","text":"This email was sent to you as HTML-only. Shop Fox Bikes Gear Sale. USE CODE: FOXHEAD10 Fox Racing Rampage Pro Carbon Helmet $599.95 Fox Union Flat MTB Shoe $149.95 Fox Ranger Fire Jacket $189.95 Fox Union Boa Shoe Military Green $249.95"}
+    ],
+    "expected": [{"code":"FOXHEAD10","percent":10,"applies_to":"Fox","ends":"2026-12-13"}]
   }
 ]

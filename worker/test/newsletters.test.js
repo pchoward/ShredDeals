@@ -189,3 +189,47 @@ test("a known store's sign-up confirmation is forwarded when CONFIRM_FORWARD_TO 
   const broken = { ...confirm({ id: "<c5@jensonusa.com>" }), forward: async () => { throw new Error("unverified"); } };
   assert.equal(await receiveEmail(broken, e, START), "stored");
 });
+
+test("tracking URLs, raw HTML in text/plain, and preheader padding are cleaned without truncating htmlExtras", () => {
+  const longTrack = "https://links.e.zumiez.com/u/nrd.php?p=" + "a".repeat(320);
+  const bigPlain = Array.from({ length: 65 }, (_, i) => `Deal ${i}: ${longTrack}`).join("\n") +
+    "\nShop now (https://shop.example/discount/SAVE20?utm=1234567890123456789012345678901234567890)";
+  const { text } = mailText([
+    'Content-Type: multipart/alternative; boundary="b1"', "",
+    "--b1", "Content-Type: text/plain", "", `&shy;\u200c\u00ad ${bigPlain}`,
+    "--b1", "Content-Type: text/html", "", '<img alt="20% OFF SITEWIDE WITH CODE SAVE20"><p>Shop</p>', "--b1--",
+  ].join("\r\n"));
+  assert.doesNotMatch(text, /links\.e\.zumiez\.com/);
+  assert.doesNotMatch(text, /&shy;|\u200c|\u00ad/);
+  assert.match(text, /\/discount\/SAVE20/);
+  assert.match(text, /20% OFF SITEWIDE WITH CODE SAVE20/);
+  // Raw HTML embedded inside text/plain (as seen in Christy Sports) is stripped cleanly.
+  const rawHtmlInPlain = mailText('Content-Type: text/plain\r\n\r\n<table><tr><td><img alt="20% OFF">Shop</td></tr></table>');
+  assert.doesNotMatch(rawHtmlInPlain.text, /<table|<td/);
+  assert.match(rawHtmlInPlain.text, /20% OFF/);
+});
+
+test("DKIM-authenticated mail from a shop with no DMARC record is accepted, while dmarc=fail is rejected", async () => {
+  const e = env();
+  // Deathgear has no _dmarc record (dmarc=none) but valid DKIM for deathgearproducts.com -> stored.
+  const ok = mail({
+    from: "Deathgear <info@deathgearproducts.com>",
+    auth: "mx.cloudflare.net; spf=pass; dkim=pass header.d=deathgearproducts.com; dmarc=none",
+    id: "<dg1@deathgearproducts.com>",
+  });
+  assert.equal(await receiveEmail(ok, e, START), "stored");
+  // dmarc=fail must STILL be rejected even if DKIM passed.
+  const badFail = mail({
+    from: "Deathgear <info@deathgearproducts.com>",
+    auth: "mx.cloudflare.net; dkim=pass header.d=deathgearproducts.com; dmarc=fail header.from=deathgearproducts.com",
+    id: "<dg2@deathgearproducts.com>",
+  });
+  assert.equal(await receiveEmail(badFail, e, START), "not_authenticated");
+  // Wrong DKIM signing domain must be rejected.
+  const badDomain = mail({
+    from: "Deathgear <info@deathgearproducts.com>",
+    auth: "mx.cloudflare.net; dkim=pass header.d=evil.example; dmarc=none",
+    id: "<dg3@deathgearproducts.com>",
+  });
+  assert.equal(await receiveEmail(badDomain, e, START), "not_authenticated");
+});

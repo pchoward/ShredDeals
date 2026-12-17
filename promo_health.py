@@ -106,6 +106,76 @@ def store_read_issues(store_diags):
     return issues
 
 
+def inbox_last_offers(outcomes):
+    """{store: last date an email yielded a valid offer} from 45-day outcomes."""
+    last_offer = {}
+    for outcome in outcomes or ():
+        received = outcome.get("received")
+        if outcome.get("welcome") or not isinstance(received, datetime.date):
+            continue
+        valid = outcome.get("valid_found")
+        if valid is None:
+            valid = outcome.get("found") or 0
+        if valid <= 0:
+            continue
+        store = outcome.get("store")
+        if store and (store not in last_offer or received > last_offer[store]):
+            last_offer[store] = received
+    return last_offer
+
+
+def newsletter_metrics(mail, outcomes, drops, current, today):
+    """Structured pipeline intake & outcome counts for the health report."""
+    week_ago = today - datetime.timedelta(days=7)
+    today_count = 0
+    week_count = 0
+    for entry in mail or ():
+        try:
+            received = datetime.datetime.fromtimestamp(int(entry.get("received_at")), datetime.timezone.utc).date()
+        except (TypeError, ValueError, OverflowError, OSError):
+            continue
+        if received == today:
+            today_count += 1
+        if received >= week_ago:
+            week_count += 1
+    welcome_skipped = sum(1 for o in outcomes or () if o.get("welcome"))
+    confirmations = sum(1 for o in outcomes or () if o.get("confirmation"))
+    mails_with_offers = sum(1 for o in outcomes or () if not o.get("welcome") and (o.get("valid_found") if o.get("valid_found") is not None else (o.get("found") or 0)) > 0)
+    expired_or_stale = sum(int(o.get("expired_or_stale") or 0) for o in outcomes or ())
+    welcome_codes = sum(int(o.get("welcome_code_filtered") or 0) for o in outcomes or ())
+    published_now = sum(1 for p in current or () if p.get("source") == "email")
+    dropped_by_reason = {}
+    for d in drops or ():
+        reason = str(d.get("reason") or "unknown")
+        try:
+            cnt = int(d.get("count") or 0)
+        except (TypeError, ValueError):
+            cnt = 0
+        dropped_by_reason[reason] = dropped_by_reason.get(reason, 0) + cnt
+    rows = inbox(mail or [], current, today)
+    never = sum(1 for r in rows if r[1] is None)
+    gone_silent = sum(1 for r in rows if r[1] is not None and r[4])
+    active = len(rows) - never - gone_silent
+    return {
+        "received_today": today_count,
+        "received_7d": week_count,
+        "received_45d": len(mail or ()),
+        "processed": len(outcomes or ()),
+        "welcome_skipped": welcome_skipped,
+        "confirmations": confirmations,
+        "mails_with_offers": mails_with_offers,
+        "published_now": published_now,
+        "expired_or_stale": expired_or_stale,
+        "welcome_code_filtered": welcome_codes,
+        "dropped_total": sum(dropped_by_reason.values()),
+        "dropped_by_reason": dropped_by_reason,
+        "stores_active": active,
+        "stores_gone_silent": gone_silent,
+        "stores_never": never,
+        "stores_total": len(rows),
+    }
+
+
 def inbox(mail, current, today):
     """[(store, last mail date or None, mails, offers now, silent)] for every
     subscribed store, silent ones first."""
@@ -198,13 +268,29 @@ def report(today, current, stores, read, captures, mail, outcomes, drops, store_
     if mail is None:
         lines.append("Store mail wasn't read this check.")
     else:
-        silent = [row for row in inbox(mail, current, today) if row[4]]
-        lines.append(f"{len(silent)} of {len(promos.NEWSLETTER_STORES)} subscribed stores sent nothing in "
-                     f"{SILENT_DAYS} days.")
-        lines += ["", "| Store | Last mail | Mails | Offers now | |", "|---|---|---|---|---|"]
+        metrics = newsletter_metrics(mail, outcomes, drops, current, today)
+        last_offers = inbox_last_offers(outcomes)
+        drop_detail = ", ".join(f"{k}: {v}" for k, v in sorted(metrics["dropped_by_reason"].items())) or "none"
+        lines += [
+            f"- Received: **{metrics['received_today']}** today, **{metrics['received_7d']}** in the last 7 days, "
+            f"**{metrics['received_45d']}** in the last {promos.NEWSLETTER_LOOKBACK} days.",
+            f"- Processed: **{metrics['processed']}** mails ({metrics['welcome_skipped']} welcome skipped, "
+            f"{metrics['confirmations']} confirmation notices, {metrics['mails_with_offers']} yielded offers, "
+            f"{len(mail_misses)} near misses in last {NEAR_MISS_DAYS}d).",
+            f"- Published & excluded: **{metrics['published_now']}** active email offers listed; "
+            f"{metrics['expired_or_stale']} expired/stale and {metrics['welcome_code_filtered']} welcome codes filtered out.",
+            f"- Rejected by Worker (30d): **{metrics['dropped_total']}** ({drop_detail}).",
+            f"- Subscription coverage ({metrics['stores_total']} stores): **{metrics['stores_active']}** active (<{SILENT_DAYS}d), "
+            f"**{metrics['stores_gone_silent']}** gone silent (>={SILENT_DAYS}d), **{metrics['stores_never']}** never received (0 mails).",
+            "",
+            "| Store | Last mail | Mails | Last offer | Offers now | Status |",
+            "|---|---|---|---|---|---|",
+        ]
         for store, seen, mails, offers, quiet in inbox(mail, current, today):
-            lines.append(f"| {_cell(store)} | {seen.isoformat() if seen else 'never'} | {mails} | {offers} | "
-                         f"{'silent' if quiet else ''} |")
+            status = "never received" if seen is None else ("gone silent" if quiet else "active")
+            last_offer_date = last_offers.get(store)
+            lines.append(f"| {_cell(store)} | {seen.isoformat() if seen else 'never'} | {mails} | "
+                         f"{last_offer_date.isoformat() if last_offer_date else '—'} | {offers} | {status} |")
 
     lines += ["", "## Dropped mail", ""]
     if drops is None:
