@@ -691,6 +691,85 @@
         return { setActive, setSearch, normKey };
     }
 
+    function shoeSizeSystem(value) {
+        const text = String(value || "").trim();
+        if (/^US\s+Youth\b/i.test(text)) return { id: "youth", short: "Youth", label: "US Youth", order: 2 };
+        if (/^US\s+W\b/i.test(text)) return { id: "us-w", short: "Women's", label: "US Women's", order: 1 };
+        if (/^US\b/i.test(text)) return { id: "us", short: "US", label: "US Men's / Unisex", order: 0 };
+        if (/^UK\b/i.test(text)) return { id: "uk", short: "UK", label: "UK", order: 3 };
+        if (/^EU\b/i.test(text)) return { id: "eu", short: "EU", label: "EU", order: 4 };
+        if (/^\d+(?:\.\d+)?$/.test(text)) return { id: "us", short: "US", label: "US Men's / Unisex", order: 0 };
+        return { id: "other", short: "Other", label: "Other", order: 5 };
+    }
+
+    function shoeSizeCompare(a, b) {
+        const sa = shoeSizeSystem(a), sb = shoeSizeSystem(b);
+        if (sa.order !== sb.order) return sa.order - sb.order;
+        const na = String(a || "").match(/\d+(?:\.\d+)?/);
+        const nb = String(b || "").match(/\d+(?:\.\d+)?/);
+        if (na && nb) {
+            const da = Number(na[0]), db = Number(nb[0]);
+            if (da !== db) return da - db;
+        }
+        return String(a || "").localeCompare(String(b || ""));
+    }
+
+    function formatOfferSizeLabel(offer) {
+        const specs = (offer && offer.specs) || {};
+        const shoeSpecs = Array.isArray(specs.shoe_size) ? specs.shoe_size : [];
+        const rawSpec = specs.shoe_size || specs.prot_size || specs.apparel_size ||
+            specs.board_size || specs.length || specs.frame_size || specs.boot_size ||
+            specs.mondo || specs.binding_size || specs.goggle_size || "";
+        const raw = offer && offer.size_label ? String(offer.size_label).trim()
+            : (Array.isArray(rawSpec) ? String(rawSpec[0] || "").trim() : String(rawSpec || "").trim());
+        if (!raw) return "";
+        // Clarify bare numeric shoe sizes (e.g. "39" -> "EU 39") when canonical shoe_size supplies the system.
+        if (/^\d+(?:\.\d+)?$/.test(raw) && shoeSpecs.length === 1 && /^(?:EU|US|UK)\b/i.test(String(shoeSpecs[0]))) {
+            return String(shoeSpecs[0]).trim();
+        }
+        return raw;
+    }
+
+    function buildOfferSizeEntries(techItem, baseUrl, offerUrlFn, preferredVid) {
+        if (!techItem || !Array.isArray(techItem.offers) || !techItem.offers.length) return [];
+        const avail = techItem.offers.every(o => o.available !== false)
+            ? techItem.offers
+            : techItem.offers.filter(o => o.available !== false);
+        const byLabel = new Map();
+        for (const offer of avail) {
+            const label = formatOfferSizeLabel(offer);
+            if (!label) continue;
+            const oPrice = Number(offer.price);
+            const validPrice = Number.isFinite(oPrice) && oPrice > 0 ? oPrice : null;
+            const url = offerUrlFn(baseUrl, offer);
+            const picked = Boolean(preferredVid && offer.vid && String(offer.vid) === String(preferredVid));
+            const color = offer.specs && Array.isArray(offer.specs.color) && offer.specs.color.length
+                ? String(offer.specs.color[0]) : "";
+            const prev = byLabel.get(label);
+            // Keep the explicitly selected variant, otherwise the cheapest in-stock sale colorway per size.
+            if (!prev || (picked && !prev.picked) || (picked === prev.picked && validPrice != null && (prev.price == null || validPrice < prev.price))) {
+                byLabel.set(label, { label, price: validPrice, url, picked, color });
+            }
+        }
+        const list = Array.from(byLabel.values());
+        list.sort((a, b) => shoeSizeCompare(a.label, b.label));
+        return list;
+    }
+
+    function splitVariantUrl(rawUrl) {
+        const clean = safeWebURL(rawUrl);
+        if (!clean) return { canonical: "", vid: "" };
+        try {
+            const parsed = new URL(clean);
+            const v = parsed.searchParams.get("variant");
+            if (v && /^\d+$/.test(v.trim())) {
+                parsed.searchParams.delete("variant");
+                return { canonical: parsed.href, vid: v.trim() };
+            }
+        } catch (_) { /* ignore malformed URL */ }
+        return { canonical: clean, vid: "" };
+    }
+
     function mountGlobalSearch(win, config, { crossSport, loadCards, loadSportDetailData, loadPromos, searchLabels, onClear, onOpenDeal }) {
         const doc = win.document;
         const panel = doc.getElementById("globalSearch");
@@ -809,6 +888,7 @@
         let drawerOpen = false;
         let priceTimer = null;
         const facetSearchQuery = { brands: "", stores: "" };
+        const shoeSystemTab = {};
         const collapsedSections = new Set();
 
         function webURL(value) { return safeWebURL(value); }
@@ -1118,22 +1198,82 @@
                             applyFilterChange();
                         };
                         if (usePills) {
+                            const isShoeSize = /(?:^|_)shoesize$/.test(field.param);
+                            const orderedOpts = isShoeSize
+                                ? [...field.values].sort((a, b) => shoeSizeCompare(a.value, b.value))
+                                : field.values;
+                            const systems = [];
+                            const seenSys = new Set();
+                            if (isShoeSize) {
+                                for (const opt of orderedOpts) {
+                                    const sys = shoeSizeSystem(opt.value);
+                                    if (!seenSys.has(sys.id)) {
+                                        seenSys.add(sys.id);
+                                        systems.push(sys);
+                                    }
+                                }
+                            }
+                            let activeSys = shoeSystemTab[field.param] || "all";
+                            if (activeSys !== "all" && !seenSys.has(activeSys)) {
+                                activeSys = "all";
+                                shoeSystemTab[field.param] = "all";
+                            }
                             const gridWrap = el("div", "gs-pill-grid");
                             gridWrap.setAttribute("role", "group");
                             gridWrap.setAttribute("aria-label", field.label);
-                            for (const opt of field.values) {
-                                const btn = el("button", "gs-spec-pill");
-                                btn.type = "button";
-                                btn.dataset.gsSpecParam = field.param;
-                                btn.dataset.gsSpecVal = opt.value;
-                                btn.setAttribute("aria-pressed", String(selected.includes(opt.value)));
-                                btn.append(
-                                    el("span", "", opt.value),
-                                    el("span", "gs-spec-pill-count", String(opt.count))
-                                );
-                                btn.addEventListener("click", () => toggleSpec(opt.value));
-                                gridWrap.append(btn);
+                            const renderPills = () => {
+                                gridWrap.replaceChildren();
+                                let curSys = null;
+                                for (const opt of orderedOpts) {
+                                    const sys = isShoeSize ? shoeSizeSystem(opt.value) : null;
+                                    const isSel = selected.includes(opt.value);
+                                    if (isShoeSize && systems.length >= 2 && activeSys !== "all" && sys.id !== activeSys && !isSel) {
+                                        continue;
+                                    }
+                                    if (isShoeSize && systems.length >= 2 && activeSys === "all" && sys.id !== curSys) {
+                                        curSys = sys.id;
+                                        gridWrap.append(el("span", "gs-shoe-sys-heading", sys.label));
+                                    }
+                                    const btn = el("button", "gs-spec-pill");
+                                    btn.type = "button";
+                                    btn.dataset.gsSpecParam = field.param;
+                                    btn.dataset.gsSpecVal = opt.value;
+                                    btn.setAttribute("aria-pressed", String(isSel));
+                                    btn.append(
+                                        el("span", "", opt.value),
+                                        el("span", "gs-spec-pill-count", String(opt.count))
+                                    );
+                                    btn.addEventListener("click", () => toggleSpec(opt.value));
+                                    gridWrap.append(btn);
+                                }
+                            };
+                            if (isShoeSize && systems.length >= 2) {
+                                const tabs = el("div", "gs-shoe-sys-tabs");
+                                tabs.setAttribute("role", "group");
+                                tabs.setAttribute("aria-label", "Shoe sizing system");
+                                const syncTabBtns = () => {
+                                    for (const b of tabs.querySelectorAll(".gs-shoe-sys-tab")) {
+                                        b.setAttribute("aria-pressed", String(b.dataset.gsShoeSys === activeSys));
+                                    }
+                                };
+                                const makeTab = (id, label) => {
+                                    const b = el("button", "gs-shoe-sys-tab", label);
+                                    b.type = "button";
+                                    b.dataset.gsShoeSys = id;
+                                    b.setAttribute("aria-pressed", String(activeSys === id));
+                                    b.addEventListener("click", () => {
+                                        activeSys = id;
+                                        shoeSystemTab[field.param] = id;
+                                        syncTabBtns();
+                                        renderPills();
+                                    });
+                                    return b;
+                                };
+                                tabs.append(makeTab("all", "All"));
+                                for (const sys of systems) tabs.append(makeTab(sys.id, sys.short));
+                                body.append(tabs);
                             }
+                            renderPills();
                             body.append(gridWrap);
                         } else {
                             const skey = "spec:" + field.param;
@@ -1469,7 +1609,8 @@
                 starBtn.dataset.starUrl = href;
                 starBtn.setAttribute("aria-pressed", String(starred));
                 starBtn.addEventListener("click", () => toggleStarUrl(href));
-                const detailHref = dealURL(win.location.href, sport, href);
+                const { canonical: qvCanonical, vid: qvVid } = splitVariantUrl(href);
+                const detailHref = dealURL(win.location.href, sport, qvCanonical || href, qvVid);
                 if (detailHref && onOpenDeal) {
                     const detailLink = el("a", "gs-qv-detail-btn", "Full details →");
                     detailLink.href = detailHref;
@@ -1477,7 +1618,7 @@
                         if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
                         event.preventDefault();
                         closeQuickView();
-                        onOpenDeal(sport, href);
+                        onOpenDeal(sport, qvCanonical || href, qvVid);
                     });
                     ctaRow.append(shopLink, starBtn, detailLink);
                 } else {
@@ -1528,44 +1669,29 @@
                 qvBody.append(sparkSection);
 
                 // 3. Size-specific prices & availability (technical.json offers first, then catalog shoesize/shoeprices)
-                const sizeChips = [];
-                if (techItem && Array.isArray(techItem.offers) && techItem.offers.length) {
-                    const avail = techItem.offers.every(o => o.available !== false)
-                        ? techItem.offers
-                        : techItem.offers.filter(o => o.available !== false);
-                    const seenSizes = new Set();
-                    for (const offer of avail) {
-                        const rawLabel = offer.size_label || offer.shoe_size || offer.prot_size || offer.apparel_size ||
-                            offer.board_size || offer.length || offer.frame_size || offer.boot_size ||
-                            offer.mondo || offer.binding_size || offer.goggle_size || "";
-                        const label = Array.isArray(rawLabel) ? rawLabel[0] : String(rawLabel || "").trim();
-                        if (!label) continue;
-                        const oPrice = Number(offer.price);
-                        const key = label + "|" + (Number.isFinite(oPrice) ? oPrice.toFixed(2) : "");
-                        if (seenSizes.has(key)) continue;
-                        seenSizes.add(key);
-                        sizeChips.push({
-                            label,
-                            price: Number.isFinite(oPrice) && oPrice > 0 ? oPrice : null,
-                            url: offerVariantUrl(href, offer),
-                        });
-                    }
-                } else if (catItem && catItem.shoesize) {
+                let sizeChips = buildOfferSizeEntries(techItem, (catItem && safeWebURL(catItem.url)) || qvCanonical || href, offerVariantUrl, qvVid);
+                if (!sizeChips.length && catItem && catItem.shoesize) {
                     const sPrices = shoeOfferMap(catItem.shoeprices);
-                    for (const size of String(catItem.shoesize).split(",").map(s => s.trim()).filter(Boolean)) {
-                        const p = Object.prototype.hasOwnProperty.call(sPrices, size) ? sPrices[size] : null;
-                        sizeChips.push({ label: size, price: p, url: href });
-                    }
+                    sizeChips = String(catItem.shoesize).split(",").map(s => s.trim()).filter(Boolean).map(size => ({
+                        label: size,
+                        price: Object.prototype.hasOwnProperty.call(sPrices, size) ? sPrices[size] : null,
+                        url: href,
+                        color: "",
+                    }));
                 }
                 if (sizeChips.length) {
                     const sizeSec = el("section", "gs-qv-section");
-                    sizeSec.append(el("h3", "", "Available sizes (" + sizeChips.length + ")"));
+                    sizeSec.append(el("h3", "", "In-stock sale sizes (" + sizeChips.length + ")"));
                     const wrap = el("div", "gs-qv-sizes");
                     for (const sz of sizeChips.slice(0, 32)) {
                         const chip = el("a", "gs-qv-size-chip");
                         chip.href = sz.url || href;
                         chip.target = "_blank";
                         chip.rel = "noopener";
+                        const tipBits = [sz.label];
+                        if (sz.color) tipBits.push(sz.color);
+                        if (sz.price != null) tipBits.push(money.format(sz.price));
+                        if (tipBits.length > 1) chip.title = tipBits.join(" · ");
                         chip.append(el("span", "gs-qv-size-label", sz.label));
                         if (sz.price != null && Math.abs(sz.price - priceNum) >= 0.01) {
                             chip.append(el("span", "gs-qv-size-price", money.format(sz.price)));
@@ -1627,6 +1753,7 @@
             renderQuickViewContent({ catItem: null, histEntry: null, techItem: null, promos: [], loading: true });
             if (qvClose) qvClose.focus({ preventScroll: true });
 
+            const { canonical: cleanHref, vid: parsedVid } = splitVariantUrl(href);
             const [sportData, promos] = await Promise.all([
                 loadSportDetailData(sport),
                 loadPromos(),
@@ -1634,9 +1761,9 @@
             if (seq !== qvSeq || !qvOpen) return;
             const catItem = sportData?.catalog?.items?.[row.id] || null;
             const histItems = sportData?.history?.items || {};
-            const histEntry = histItems[href] || (catItem && catItem.url ? histItems[catItem.url] : null) || histItems["#" + row.id] || null;
+            const histEntry = histItems[cleanHref] || histItems[href] || (catItem && catItem.url ? histItems[catItem.url] : null) || histItems["#" + row.id] || null;
             const techItems = sportData?.technical?.items || {};
-            const techItem = techItems[href] || (catItem && catItem.url ? techItems[catItem.url] : null) || null;
+            const techItem = techItems[cleanHref] || techItems[href] || (catItem && catItem.url ? techItems[catItem.url] : null) || null;
             renderQuickViewContent({ catItem, histEntry, techItem, promos, loading: false });
         }
 
@@ -1651,13 +1778,14 @@
             if (row.part) card.dataset.part = row.part;
 
             const link = el("a", "gs-card-link");
-            const detailHref = dealURL(win.location.href, sport, href);
+            const { canonical: cleanCardUrl, vid: cardVid } = splitVariantUrl(href);
+            const detailHref = dealURL(win.location.href, sport, cleanCardUrl || href, cardVid);
             if (detailHref && onOpenDeal) {
                 link.href = detailHref;
                 link.addEventListener("click", event => {
                     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
                     event.preventDefault();
-                    onOpenDeal(sport, href);
+                    onOpenDeal(sport, cleanCardUrl || href, cardVid);
                 });
             } else {
                 link.href = href;
@@ -1757,13 +1885,14 @@
 
                 const prodTd = el("td", "gs-table-prod-cell");
                 const prodLink = el("a", "gs-table-link", row.name || "");
-                const detailHref = dealURL(win.location.href, sport, href);
+                const { canonical: cleanRowUrl, vid: rowVid } = splitVariantUrl(href);
+                const detailHref = dealURL(win.location.href, sport, cleanRowUrl || href, rowVid);
                 if (detailHref && onOpenDeal) {
                     prodLink.href = detailHref;
                     prodLink.addEventListener("click", event => {
                         if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
                         event.preventDefault();
-                        onOpenDeal(sport, href);
+                        onOpenDeal(sport, cleanRowUrl || href, rowVid);
                     });
                 } else {
                     prodLink.href = href;
@@ -2356,6 +2485,8 @@
         async function show(sportId, productUrl, vid) {
             const safeUrl = safeWebURL(productUrl);
             if (!safeUrl) return;
+            const { canonical: parsedCanonical, vid: parsedVid } = splitVariantUrl(safeUrl);
+            const effectiveVid = vid || parsedVid || "";
             currentSport = sportId || config.defaultSport;
             currentUrl = safeUrl;
             const seq = ++runSeq;
@@ -2379,16 +2510,22 @@
             let catItem = null;
             if (catalog && catalog.items) {
                 for (const [id, it] of Object.entries(catalog.items)) {
-                    if (it && it.url === safeUrl) { selfId = id; catItem = it; break; }
+                    if (!it) continue;
+                    if (it.url === safeUrl || (parsedCanonical && it.url === parsedCanonical) || it.link === safeUrl) {
+                        selfId = id;
+                        catItem = it;
+                        break;
+                    }
                 }
             }
+            const canonicalUrl = (catItem && safeWebURL(catItem.url)) || parsedCanonical || safeUrl;
             const histItems = (history && history.items) || {};
-            const histEntry = histItems[safeUrl] || (selfId ? histItems["#" + selfId] : null) || null;
+            const histEntry = histItems[canonicalUrl] || histItems[safeUrl] || (selfId ? histItems["#" + selfId] : null) || null;
             const techItems = (technical && technical.items) || {};
-            const techItem = techItems[safeUrl] || null;
+            const techItem = techItems[canonicalUrl] || techItems[safeUrl] || null;
 
             if (!catItem) {
-                renderUnavailable(currentSport, safeUrl, histEntry);
+                renderUnavailable(currentSport, canonicalUrl, histEntry);
                 return;
             }
 
@@ -2542,35 +2679,18 @@
             }
 
             // In-stock sale sizes / variants
-            const sizeEntries = [];
-            const seenSz = new Set();
-            let primaryRetailerHref = safeWebURL(catItem.link || safeUrl) || safeUrl;
-            if (techItem && Array.isArray(techItem.offers) && techItem.offers.length) {
-                const avail = techItem.offers.every(o => o.available !== false)
-                    ? techItem.offers
-                    : techItem.offers.filter(o => o.available !== false);
-                for (const off of avail) {
-                    const rawLbl = off.size_label || (off.specs && (off.specs.shoe_size || off.specs.prot_size || off.specs.apparel_size ||
-                        off.specs.board_size || off.specs.length || off.specs.frame_size || off.specs.boot_size ||
-                        off.specs.mondo || off.specs.binding_size)) || "";
-                    const lbl = Array.isArray(rawLbl) ? String(rawLbl[0] || "").trim() : String(rawLbl || "").trim();
-                    if (!lbl) continue;
-                    const oPrice = Number(off.price);
-                    const key = lbl + "|" + (Number.isFinite(oPrice) ? oPrice.toFixed(2) : "");
-                    if (seenSz.has(key)) continue;
-                    seenSz.add(key);
-                    const vUrl = offerVariantUrl(safeUrl, off);
-                    const isPicked = Boolean(vid && off.vid && String(off.vid) === String(vid));
-                    if (isPicked && vUrl) primaryRetailerHref = vUrl;
-                    sizeEntries.push({ label: lbl, price: Number.isFinite(oPrice) && oPrice > 0 ? oPrice : null, url: vUrl, picked: isPicked });
-                }
-            } else if (catItem.shoesize) {
+            let primaryRetailerHref = safeWebURL(catItem.link || canonicalUrl) || canonicalUrl;
+            let sizeEntries = buildOfferSizeEntries(techItem, canonicalUrl, offerVariantUrl, effectiveVid);
+            const pickedEntry = sizeEntries.find(e => e.picked && e.url);
+            if (pickedEntry) primaryRetailerHref = pickedEntry.url;
+            if (!sizeEntries.length && catItem.shoesize) {
+                const seenSz = new Set();
                 const sPrices = shoeOfferMap(catItem.shoeprices);
                 for (const sz of String(catItem.shoesize).split(",").map(s => s.trim()).filter(Boolean)) {
                     if (seenSz.has(sz)) continue;
                     seenSz.add(sz);
                     const p = Object.prototype.hasOwnProperty.call(sPrices, sz) ? sPrices[sz] : null;
-                    sizeEntries.push({ label: sz, price: p, url: primaryRetailerHref, picked: false });
+                    sizeEntries.push({ label: sz, price: p, url: primaryRetailerHref, picked: false, color: "" });
                 }
             }
             if (sizeEntries.length) {
@@ -2583,6 +2703,10 @@
                     chip.href = entry.url || primaryRetailerHref;
                     chip.target = "_blank";
                     chip.rel = "noopener";
+                    const tipBits = [entry.label];
+                    if (entry.color) tipBits.push(entry.color);
+                    if (entry.price != null) tipBits.push(fmtMoney(entry.price, currency));
+                    if (tipBits.length > 1) chip.title = tipBits.join(" · ");
                     chip.append(el("span", "gs-qv-size-label", entry.label));
                     if (entry.price != null && (!Number.isFinite(baseP) || Math.abs(entry.price - baseP) >= 0.01)) {
                         chip.append(el("span", "gs-qv-size-price", fmtMoney(entry.price, currency)));
@@ -2600,16 +2724,16 @@
             shopBtn.target = "_blank";
             shopBtn.rel = "noopener";
 
-            const starred = readStars().has(safeUrl);
+            const starred = readStars().has(canonicalUrl);
             const starBtn = el("button", "pd-secondary-btn pd-star-btn" + (starred ? " is-starred" : ""), starred ? "★ Watching" : "☆ Watch deal");
             starBtn.type = "button";
             starBtn.setAttribute("aria-pressed", String(starred));
-            starBtn.addEventListener("click", () => toggleStar(safeUrl, starBtn));
+            starBtn.addEventListener("click", () => toggleStar(canonicalUrl, starBtn));
 
             const shareBtn = el("button", "pd-secondary-btn", "Copy deal link");
             shareBtn.type = "button";
             shareBtn.addEventListener("click", () => {
-                const shareHref = dealURL(win.location.href, currentSport, safeUrl, vid) || win.location.href;
+                const shareHref = dealURL(win.location.href, currentSport, canonicalUrl, effectiveVid) || win.location.href;
                 if (win.navigator && win.navigator.clipboard) win.navigator.clipboard.writeText(shareHref).catch(() => {});
                 shareBtn.textContent = "Link copied";
             });

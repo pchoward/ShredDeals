@@ -665,6 +665,9 @@
     #filterDrawer #contextSpecs .spec-chip, #filterDrawer .spec-chip, #filterDrawer .width-chip, #filterDrawer .length-chip, #filterDrawer .wheelbase-chip { min-height:44px; min-width:0; white-space:normal; }
     #filterDrawer .spec-ranges.spec-grid-dense, #filterDrawer .width-ranges.spec-grid-dense, #filterDrawer .length-ranges.spec-grid-dense { grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; }
     #filterDrawer #tech-shoe_size { grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; }
+    #filterDrawer .shoe-sys-tabs { gap:6px; margin-bottom:8px; }
+    #filterDrawer .shoe-sys-tab { min-height:38px; padding:4px 10px; font-size:0.78rem; }
+    #filterDrawer .shoe-sys-heading { font-size:0.72rem; margin:6px 0 2px; }
     #filterDrawer .spec-grid-dense .spec-chip, #filterDrawer .spec-grid-dense .width-chip, #filterDrawer .spec-grid-dense .length-chip, #filterDrawer #tech-shoe_size .spec-chip { min-height:44px; flex-direction:column; align-items:center; justify-content:center; gap:2px; padding:4px 3px; border-radius:6px; font-variant-numeric:tabular-nums; white-space:nowrap; }
     #filterDrawer .spec-grid-dense .spec-chip[data-value=""], #filterDrawer .spec-grid-dense .spec-chip[data-value="all"], #filterDrawer .spec-grid-dense .length-chip[data-value="all"], #filterDrawer #tech-shoe_size .spec-chip[data-value=""] { grid-column:1 / -1; flex-direction:row; justify-content:space-between; padding:8px 12px; }
     #quickView .quick-size-chip { min-height:36px; padding:5px 10px; font-size:0.8rem; }

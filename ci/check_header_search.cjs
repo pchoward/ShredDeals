@@ -524,6 +524,31 @@ async function checkContextualGlobalSearch(browser, base) {
             await page.locator('#globalSearchFacets button[data-gs-spec-param="mtb_type"]').first().waitFor();
             await closeDrawer();
 
+            // 4b. Live MTB Shoes -> mixed US / US W / EU sizes grouped by system (never interleaved) with switcher tabs.
+            await page.goto(base + '/?sport=mtb&view=search&q=Shoe&gs_cat=mtb%3AShoes');
+            await page.locator('#globalSearchGrid .global-search-card').first().waitFor();
+            await openDrawer();
+            const mtbSizePills = page.locator('#globalSearchFacets button[data-gs-spec-param="mtb_shoesize"]');
+            if (await mtbSizePills.count() > 0) {
+                const sysTabs = page.locator('#globalSearchFacets .gs-shoe-sys-tab');
+                if (await sysTabs.count() >= 3) {
+                    // Verify US and US W sizes are cleanly grouped (not interleaved) in All view.
+                    const allSizeVals = await mtbSizePills.evaluateAll(els => els.map(e => e.dataset.gsSpecVal));
+                    const sysSeq = allSizeVals.map(v => /^US\s+W\b/i.test(v) ? 1 : /^US\b/i.test(v) ? 0 : /^EU\b/i.test(v) ? 4 : 3);
+                    for (let i = 1; i < sysSeq.length; i++) {
+                        assert(sysSeq[i] >= sysSeq[i - 1], `MTB shoe sizes grouped cleanly by system without interleaving: ${allSizeVals.join(', ')}`);
+                    }
+                    // Tap EU system tab -> only EU sizes remain visible.
+                    const euTab = page.locator('#globalSearchFacets .gs-shoe-sys-tab[data-gs-shoe-sys="eu"]');
+                    if (await euTab.count() === 1) {
+                        await euTab.click();
+                        const euVals = await mtbSizePills.evaluateAll(els => els.map(e => e.dataset.gsSpecVal));
+                        assert(euVals.length > 0 && euVals.every(v => /^EU\b/i.test(v)), `EU tab filters to EU sizes: ${euVals.join(', ')}`);
+                    }
+                }
+            }
+            await closeDrawer();
+
             // 5. Helmet -> MTB Helmets -> canonical Size (mtb_psize), NO duplicate protsize, plus Helmet type.
             await page.goto(base + '/?sport=skate&view=search&q=Helmet');
             await page.locator('#globalSearchGrid .global-search-card').first().waitFor();
