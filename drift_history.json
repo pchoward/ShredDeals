@@ -6524,6 +6524,13 @@
           },
           "items": 56
         },
+        "SkateWarehouse_Sneakers": {
+          "fields": {
+            "image": 1.0,
+            "shoe_sizes": 1.0
+          },
+          "items": 21
+        },
         "SkateWarehouse_Wheels": {
           "fields": {
             "diameter_mm": 0.692,
@@ -6579,12 +6586,12 @@
             "discount_source": 1.0,
             "image": 1.0,
             "size": 1.0,
-            "spec_conflicts": 0.008,
-            "wheelbase": 0.914,
+            "spec_conflicts": 0.007,
+            "wheelbase": 0.921,
             "width": 1.0,
             "widths": 1.0
           },
-          "items": 128
+          "items": 140
         },
         "TGM_Sneakers": {
           "fields": {
@@ -6625,9 +6632,9 @@
           "fields": {
             "discount_source": 1.0,
             "image": 1.0,
-            "width": 0.069
+            "width": 0.007
           },
-          "items": 29
+          "items": 279
         },
         "Triple 8_Protection": {
           "fields": {
@@ -6642,29 +6649,35 @@
         "Zumiez_Decks": {
           "fields": {
             "image": 1.0,
-            "retained_since": 1.0,
+            "retained_since": 0.017,
             "size": 1.0,
             "width": 1.0,
             "widths": 1.0
           },
-          "items": 241
+          "items": 237
         },
         "Zumiez_Packs": {
           "fields": {
             "image": 1.0,
             "pack_features": 0.043,
-            "retained_since": 1.0,
-            "width": 0.085
+            "retained_since": 0.022,
+            "width": 0.087
           },
-          "items": 47
+          "items": 46
+        },
+        "Zumiez_Sneakers": {
+          "fields": {
+            "image": 1.0,
+            "stock": 1.0
+          },
+          "items": 37
         },
         "Zumiez_Trucks": {
           "fields": {
             "image": 1.0,
-            "retained_since": 1.0,
-            "width": 0.457
+            "width": 0.441
           },
-          "items": 35
+          "items": 34
         },
         "evo_Trucks": {
           "fields": {
