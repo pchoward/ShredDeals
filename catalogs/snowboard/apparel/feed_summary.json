@@ -1,10 +1,599 @@
 {
-  "scanned_at": "2026-12-16T21:47:02+00:00",
+  "scanned_at": "2026-12-17T04:12:00+00:00",
   "stores": {
     "Aspen Ski and Board": {
-      "marked_down": 610,
-      "products": 849,
+      "excluded": {
+        "0% off (< 20% for apparel)": {
+          "count": 2,
+          "samples": [
+            {
+              "name": "Smartwool Ski Zero Cushion Extra Stretch (High Volume) OTC Socks",
+              "pct": 0,
+              "price": "26.95",
+              "url": "https://aspenskiandboard.com/products/smartwool-ski-zero-cushion-extra-stretch-high-volume-otc-socks-2027",
+              "was": "27.00"
+            },
+            {
+              "name": "XTM Pluto II Kids Pant",
+              "pct": 0,
+              "price": "99.95",
+              "url": "https://aspenskiandboard.com/products/xtm-pluto-ii-kids-pant-2026",
+              "was": "99.99"
+            }
+          ]
+        },
+        "not clothing we list": {
+          "count": 2,
+          "samples": [
+            {
+              "name": "Oakley B1B Gradient Patch Beanie",
+              "pct": 50,
+              "price": "14.94",
+              "url": "https://aspenskiandboard.com/products/oakley-b1b-gradient-patch-beanie",
+              "was": "30.00"
+            },
+            {
+              "name": "Boulder Gear In The Boot Pant Womens",
+              "pct": 50,
+              "price": "124.95",
+              "url": "https://aspenskiandboard.com/products/boulder-gear-in-the-boot-pant-womens-2027",
+              "was": "250.00"
+            }
+          ]
+        }
+      },
+      "marked_down": 609,
+      "products": 848,
       "sold_out": 2,
+      "unmapped_samples": {
+        "(none)": [
+          {
+            "name": "Volkl Deacon Jr. with Marker 4.5 Junior Ski Package",
+            "pct": 38,
+            "price": "209.95",
+            "url": "https://aspenskiandboard.com/products/volkl-deacon-jr-with-marker-4-5-junior-ski-package",
+            "was": "340.00"
+          },
+          {
+            "name": "Treviso Puffy Mitt Womens 2026",
+            "pct": 50,
+            "price": "49.98",
+            "url": "https://aspenskiandboard.com/products/treviso-puffy-mitt-womens-2026",
+            "was": "99.95"
+          }
+        ],
+        "Boot Accessories": [
+          {
+            "name": "Hotronic HT Bootcaps",
+            "pct": 0,
+            "price": "49.94",
+            "url": "https://aspenskiandboard.com/products/hotronic-ht-bootcaps",
+            "was": "50.00"
+          },
+          {
+            "name": "Dalbello Heel & Toe Grip Walk Junior",
+            "pct": 20,
+            "price": "39.94",
+            "url": "https://aspenskiandboard.com/products/dalbello-heel-toe-grip-walk-junior",
+            "was": "50.00"
+          },
+          {
+            "name": "Hotronic XLP Heat Elements",
+            "pct": 0,
+            "price": "45.94",
+            "url": "https://aspenskiandboard.com/products/hotronic-xlp-heat-elements",
+            "was": "46.00"
+          }
+        ],
+        "Cross Country Poles": [
+          {
+            "name": "Rossignol FT 500 Cross Country Ski Poles 2023",
+            "pct": 60,
+            "price": "19.97",
+            "url": "https://aspenskiandboard.com/products/rossignol-ft-500-cross-country-ski-poles-2023",
+            "was": "49.95"
+          },
+          {
+            "name": "Salomon Escape Aluminum Cross Country Poles Adult 2026",
+            "pct": 20,
+            "price": "39.92",
+            "url": "https://aspenskiandboard.com/products/salomon-escape-aluminum-cross-country-poles-adult-2026",
+            "was": "49.95"
+          }
+        ],
+        "Cross Country Ski Boots": [
+          {
+            "name": "Salomon RC7 Prolink Adult Cross Country Boots",
+            "pct": 47,
+            "price": "95.92",
+            "url": "https://aspenskiandboard.com/products/salomon-rc7-prolink-adult-cross-country-boots",
+            "was": "180.00"
+          },
+          {
+            "name": "Atomic Pro C1 Adult Cross Country Boots 2025",
+            "pct": 50,
+            "price": "79.95",
+            "url": "https://aspenskiandboard.com/products/atomic-pro-c1-adult-cross-country-boots-2025",
+            "was": "160.00"
+          },
+          {
+            "name": "Atomic Pro C1 W Womens Cross Country Boots 2025",
+            "pct": 50,
+            "price": "79.94",
+            "url": "https://aspenskiandboard.com/products/atomic-pro-c1-w-womens-cross-country-boots-2025",
+            "was": "160.00"
+          }
+        ],
+        "Cross Country Skis": [
+          {
+            "name": "Salomon Escape Outpath 64 (PM Prolink Bindings) Adult Cross Country Skis",
+            "pct": 34,
+            "price": "249.95",
+            "url": "https://aspenskiandboard.com/products/salomon-escape-outpath-64-pm-prolink-bindings-adult-cross-country-skis",
+            "was": "379.95"
+          },
+          {
+            "name": "Salomon Escape Snow 59 Grip (PM Prolink Bindings) Adult Cross Country Skis 2026",
+            "pct": 20,
+            "price": "207.91",
+            "url": "https://aspenskiandboard.com/products/salomon-escape-snow-59-grip-pm-prolink-bindings-adult-cross-country-skis-2026",
+            "was": "259.95"
+          },
+          {
+            "name": "Salomon Escape Outpath 64 Posi (PM Prolink Bindings) Adult Cross Country Skis 2025",
+            "pct": 34,
+            "price": "249.95",
+            "url": "https://aspenskiandboard.com/products/salomon-escape-outpath-64-posi-pm-prolink-bindings-adult-cross-country-skis",
+            "was": "379.95"
+          }
+        ],
+        "Flat Skis": [
+          {
+            "name": "SMC/Axis Axis Free Team Boys Flat Ski 2023",
+            "pct": 40,
+            "price": "132.00",
+            "url": "https://aspenskiandboard.com/products/axis-free-team-boys-flat-ski-2023",
+            "was": "220.00"
+          },
+          {
+            "name": "Volkl Revolt 100 Kids Skis (V2510290) 2026",
+            "pct": 40,
+            "price": "293.99",
+            "url": "https://aspenskiandboard.com/products/volkl-revolt-100-kids-flat-skis-v2510290-2026",
+            "was": "489.99"
+          },
+          {
+            "name": "Line Pandora 85 Adult Skis 2026",
+            "pct": 40,
+            "price": "299.94",
+            "url": "https://aspenskiandboard.com/products/line-pandora-85-adult-skis-2026",
+            "was": "499.95"
+          }
+        ],
+        "Gloves": [
+          {
+            "name": "Oakley B1B Glove (FOS901034) Mens 2026",
+            "pct": 62,
+            "price": "24.94",
+            "url": "https://aspenskiandboard.com/products/oakley-b1b-glove-fos901034-mens-2026",
+            "was": "65.00"
+          },
+          {
+            "name": "Auclair Horizon Mens Glove",
+            "pct": 50,
+            "price": "19.99",
+            "url": "https://aspenskiandboard.com/products/auclair-horizon-glove-2h029-mens",
+            "was": "40.00"
+          },
+          {
+            "name": "Oakley Factory Winter Gloves 2.0 Mens 2025",
+            "pct": 64,
+            "price": "28.94",
+            "url": "https://aspenskiandboard.com/products/oakley-factory-winter-gloves-20-mens-2025",
+            "was": "80.00"
+          }
+        ],
+        "Goggles": [
+          {
+            "name": "Treviso Vigilante Goggle Adult",
+            "pct": 50,
+            "price": "49.99",
+            "url": "https://aspenskiandboard.com/products/treviso-vigilante-goggle-adult-2023",
+            "was": "99.99"
+          },
+          {
+            "name": "Treviso Shim Goggle Adult",
+            "pct": 50,
+            "price": "74.99",
+            "url": "https://aspenskiandboard.com/products/treviso-shim-goggle-adult",
+            "was": "149.99"
+          },
+          {
+            "name": "Smith Vogue Adult Ski Goggles (M007592) 2026",
+            "pct": 40,
+            "price": "33.00",
+            "url": "https://aspenskiandboard.com/products/smith-vogue-adult-goggles-m007592-2026",
+            "was": "55.00"
+          }
+        ],
+        "Hand/Toe Warmers": [
+          {
+            "name": "Grabber Toe Warmer 8 pack",
+            "pct": 3,
+            "price": "13.58",
+            "url": "https://aspenskiandboard.com/products/grabber-toe-warmer-8-pack",
+            "was": "14.00"
+          },
+          {
+            "name": "Grabber Hand Warmer 10 pack",
+            "pct": 0,
+            "price": "12.98",
+            "url": "https://aspenskiandboard.com/products/grabber-hand-warmer-10-pack",
+            "was": "13.00"
+          }
+        ],
+        "Helmets": [
+          {
+            "name": "Marker Ampire 2 Adult Helmet 2026",
+            "pct": 50,
+            "price": "99.95",
+            "url": "https://aspenskiandboard.com/products/marker-ampire-2-adult-helmet-2026",
+            "was": "199.95"
+          },
+          {
+            "name": "Atomic Savor Amid Adult Helmet 2025",
+            "pct": 50,
+            "price": "84.94",
+            "url": "https://aspenskiandboard.com/products/atomic-savor-amid-adult-helmet-2025",
+            "was": "170.00"
+          },
+          {
+            "name": "K2 Virtue Mips Adult Helmet 2026",
+            "pct": 36,
+            "price": "139.92",
+            "url": "https://aspenskiandboard.com/products/k2-virtue-mips-adult-helmet-2026",
+            "was": "219.95"
+          }
+        ],
+        "Lifestyle Gloves": [
+          {
+            "name": "Oakley Factory Pilot Core Glove Mens 2026",
+            "pct": 50,
+            "price": "27.45",
+            "url": "https://aspenskiandboard.com/products/oakley-factory-pilot-core-glove-mens-2026",
+            "was": "55.00"
+          },
+          {
+            "name": "Dakine Youth Cross-X 2.0 Glove 2025",
+            "pct": 50,
+            "price": "18.49",
+            "url": "https://aspenskiandboard.com/products/dakine-youth-cross-x-2-0-glove-2025",
+            "was": "37.00"
+          },
+          {
+            "name": "Dakine Crossfire Glove 2025",
+            "pct": 56,
+            "price": "19.93",
+            "url": "https://aspenskiandboard.com/products/dakine-crossfire-glove-2025",
+            "was": "45.00"
+          }
+        ],
+        "Mid Width Ski Boots": [
+          {
+            "name": "Atomic Hawx Prime 95 BOA W Womens Ski Boots 2026",
+            "pct": 66,
+            "price": "259.94",
+            "url": "https://aspenskiandboard.com/products/atomic-hawx-prime-95-boa-w-womens-ski-boots-2026",
+            "was": "755.00"
+          },
+          {
+            "name": "Dalbello Cabrio MV Free 100 Mens Ski Boots 2026",
+            "pct": 59,
+            "price": "329.94",
+            "url": "https://aspenskiandboard.com/products/dalbello-cabrio-mv-free-100-mens-ski-boots-2026",
+            "was": "805.00"
+          },
+          {
+            "name": "Dalbello Cabrio MV 90 IF Ski Boots Mens 2026 | Sale Ski Boots",
+            "pct": 64,
+            "price": "197.95",
+            "url": "https://aspenskiandboard.com/products/dalbello-cabrio-mv-90-if-ski-boots-mens-2026",
+            "was": "550.00"
+          }
+        ],
+        "Mittens": [
+          {
+            "name": "Auclair Horizon Mens Mitten",
+            "pct": 50,
+            "price": "20.00",
+            "url": "https://aspenskiandboard.com/products/auclair-horizon-mens-mitten",
+            "was": "40.00"
+          },
+          {
+            "name": "Auclair Horizon Womens Mitten",
+            "pct": 50,
+            "price": "19.99",
+            "url": "https://aspenskiandboard.com/products/auclair-horizon-womens-mitten-2025",
+            "was": "40.00"
+          },
+          {
+            "name": "Oakley Factory Winter Mittens 2.0 Mens 2025",
+            "pct": 64,
+            "price": "28.94",
+            "url": "https://aspenskiandboard.com/products/oakley-factory-winter-mittens-2-0-mens-2025",
+            "was": "80.00"
+          }
+        ],
+        "Narrow Ski Boots": [
+          {
+            "name": "Dalbello IL Moro 110 GW Ski Boots Mens 2024 | Smaller Sizes",
+            "pct": 62,
+            "price": "189.94",
+            "url": "https://aspenskiandboard.com/products/dalbello-il-moro-110-gw-ski-boots-mens-2024",
+            "was": "499.99"
+          },
+          {
+            "name": "Dalbello Cabrio LV 130 IF Ski Boots Mens 2026 | Narrow",
+            "pct": 57,
+            "price": "369.88",
+            "url": "https://aspenskiandboard.com/products/dalbello-cabrio-lv-130-if-ski-boots-mens-2026",
+            "was": "860.00"
+          },
+          {
+            "name": "Dalbello IL Moro 90 3DWrap Ski Boots Mens 2026",
+            "pct": 64,
+            "price": "177.95",
+            "url": "https://aspenskiandboard.com/products/dalbello-il-moro-90-3dwrap-ski-boots-mens-2026",
+            "was": "495.00"
+          }
+        ],
+        "Ski Bindings": [
+          {
+            "name": "Salomon Stage GW 11 Ski Bindings",
+            "pct": 29,
+            "price": "151.91",
+            "url": "https://aspenskiandboard.com/products/salomon-stage-gw-11-ski-bindings-2024",
+            "was": "215.00"
+          },
+          {
+            "name": "Salomon Strive 12 GW Ski Bindings Adult 2026",
+            "pct": 11,
+            "price": "249.95",
+            "url": "https://aspenskiandboard.com/products/salomon-strive-12-gw-ski-bindings-adult-2026",
+            "was": "280.00"
+          },
+          {
+            "name": "Tyrolia Protector Attack LYT 13 GW Ski Bindings Adult 2026",
+            "pct": 33,
+            "price": "299.94",
+            "url": "https://aspenskiandboard.com/products/tyrolia-protector-attack-lyt-13-gw-ski-bindings-adult-2026",
+            "was": "450.00"
+          }
+        ],
+        "Ski Packages": [
+          {
+            "name": "Line Pandora 85 Womens Skis 2026 with Atomic Strive 12 Bindings Ski Package",
+            "pct": 45,
+            "price": "467.92",
+            "url": "https://aspenskiandboard.com/products/line-pandora-85-womens-skis-2026-with-atomic-strive-12-bindings-ski-package-1",
+            "was": "850.00"
+          },
+          {
+            "name": "Line Optic 88 Skis 2025 with Tyrolia Attack LYT 11 Bindings Ski Package",
+            "pct": 45,
+            "price": "499.95",
+            "url": "https://aspenskiandboard.com/products/line-optic-88-skis-2025-with-tyrolia-attack-11-bindings-ski-package",
+            "was": "905.00"
+          },
+          {
+            "name": "Elan Pinball Team 140cm with Marker 4.5 Binding Ski Package 2026",
+            "pct": 46,
+            "price": "189.95",
+            "url": "https://aspenskiandboard.com/products/elan-pinball-team-with-marker-4-5-binding-ski-package-2026",
+            "was": "350.00"
+          }
+        ],
+        "Ski Poles": [
+          {
+            "name": "Elan Hotrod Ski Poles",
+            "pct": 20,
+            "price": "31.91",
+            "url": "https://aspenskiandboard.com/products/elan-hotrod-ski-poles-2025",
+            "was": "39.99"
+          },
+          {
+            "name": "Salomon Brigade Junior Ski Poles Kids 2026",
+            "pct": 20,
+            "price": "35.91",
+            "url": "https://aspenskiandboard.com/products/salomon-brigade-junior-ski-poles-kids-2026",
+            "was": "44.95"
+          },
+          {
+            "name": "Salomon Hacker Adult Ski Poles",
+            "pct": 50,
+            "price": "24.98",
+            "url": "https://aspenskiandboard.com/products/salomon-hacker-ski-poles-adult-2025",
+            "was": "49.95"
+          }
+        ],
+        "Snowboard Bindings": [
+          {
+            "name": "Nitro Step-On Mens Mens Snowboard Bindings 2026",
+            "pct": 30,
+            "price": "209.97",
+            "url": "https://aspenskiandboard.com/products/nitro-step-on-mens-mens-snowboard-bindings-2026",
+            "was": "299.95"
+          },
+          {
+            "name": "Nitro Charger Mini Snowboard Binding Youth 2025",
+            "pct": 40,
+            "price": "89.96",
+            "url": "https://aspenskiandboard.com/products/nitro-charger-mini-snowboard-binding-youth-2025",
+            "was": "149.95"
+          },
+          {
+            "name": "K2 You+h Snowboard Bindings Youth 2026",
+            "pct": 45,
+            "price": "101.96",
+            "url": "https://aspenskiandboard.com/products/k2-you-h-snowboard-bindings-youth-2026",
+            "was": "184.95"
+          }
+        ],
+        "Snowboard Boots": [
+          {
+            "name": "Nitro Dynasty Step On BOA Snowboard Boots Womens 2025",
+            "pct": 40,
+            "price": "299.96",
+            "url": "https://aspenskiandboard.com/products/nitro-dynasty-step-on-boa-snowboard-boots-womens-2025",
+            "was": "499.95"
+          },
+          {
+            "name": "DC Lotus Step On Womens Snowboard Boot 2026",
+            "pct": 20,
+            "price": "328.00",
+            "url": "https://aspenskiandboard.com/products/dc-lotus-step-on-womens-snowboard-boot-2026",
+            "was": "410.00"
+          },
+          {
+            "name": "Burton Highshot Wide Step On Womens Snowboard Boots 2026",
+            "pct": 37,
+            "price": "239.95",
+            "url": "https://aspenskiandboard.com/products/burton-highshot-wide-step-on-womens-snowboard-boots-2026",
+            "was": "379.95"
+          }
+        ],
+        "Snowboard Packages": [
+          {
+            "name": "Burton Blossom Camber Adult Snowboard with Cartel Re:Flex Bindings Snowboard Package",
+            "pct": 10,
+            "price": "773.95",
+            "url": "https://aspenskiandboard.com/products/burton-blossom-camber-adult-snowboard-with-cartel-re-flex-bindings-snowboard-package-1",
+            "was": "859.90"
+          },
+          {
+            "name": "Burton Counterbalance Camber Adult Snowboard with Cartel Re:Flex Bindings Snowboard Package",
+            "pct": 10,
+            "price": "863.95",
+            "url": "https://aspenskiandboard.com/products/burton-counterbalance-camber-adult-snowboard-with-cartel-re-flex-bindings-snowboard-package-1",
+            "was": "959.90"
+          },
+          {
+            "name": "Burton Feelgood Womens Snowboard with Lexa X Re:Flex Bindings Snowboard Package",
+            "pct": 10,
+            "price": "899.95",
+            "url": "https://aspenskiandboard.com/products/burton-feelgood-womens-snowboard-with-lexa-x-re-flex-bindings-snowboard-package-1",
+            "was": "999.90"
+          }
+        ],
+        "Snowboards": [
+          {
+            "name": "Salomon Sleepwalker Grom Snowboard 2026",
+            "pct": 40,
+            "price": "185.94",
+            "url": "https://aspenskiandboard.com/products/salomon-sleepwalker-grom-snowboard-2026",
+            "was": "309.95"
+          },
+          {
+            "name": "Salomon Dancehaul Grom Snowboard 2026",
+            "pct": 40,
+            "price": "221.94",
+            "url": "https://aspenskiandboard.com/products/salomon-dancehaul-grom-snowboard-2026",
+            "was": "369.95"
+          },
+          {
+            "name": "Capita Scott Stevens Mini Youth Snowboard 2026",
+            "pct": 20,
+            "price": "223.95",
+            "url": "https://aspenskiandboard.com/products/capita-scott-stevens-mini-youth-snowboard-2026",
+            "was": "279.95"
+          }
+        ],
+        "System Skis": [
+          {
+            "name": "SMC/Axis Axis Luna (JRS 7.5 CA System Binding) Skis Kids 2025",
+            "pct": 40,
+            "price": "168.00",
+            "url": "https://aspenskiandboard.com/products/axis-luna-jrs-7-5-ca-system-binding-skis-kids-2025",
+            "was": "280.00"
+          },
+          {
+            "name": "Dynastar Lemon (Kid 4 System Binding) Girls Skis 2026",
+            "pct": 35,
+            "price": "179.93",
+            "url": "https://aspenskiandboard.com/products/dynastar-lemon-kid-4-system-binding-girls-skis-2026",
+            "was": "275.00"
+          },
+          {
+            "name": "Line Blade Optic 88 (Marker Quikclik GW System Binding) Adult Skis 2025",
+            "pct": 55,
+            "price": "379.94",
+            "url": "https://aspenskiandboard.com/products/line-blade-optic-88-marker-quikclik-gw-system-binding-adult-skis-2025",
+            "was": "850.00"
+          }
+        ],
+        "Tubes": [
+          {
+            "name": "Armada Scooby Multi Tube",
+            "pct": 60,
+            "price": "9.94",
+            "url": "https://aspenskiandboard.com/products/armada-scooby-multi-tube",
+            "was": "24.95"
+          },
+          {
+            "name": "Phunkshun Mistral Double Tube Facemask Adult",
+            "pct": 0,
+            "price": "25.94",
+            "url": "https://aspenskiandboard.com/products/phunkshun-mistral-double-tube-facemask-adult",
+            "was": "25.99"
+          },
+          {
+            "name": "Phunkshun Tempest Thermal Tube",
+            "pct": 60,
+            "price": "11.99",
+            "url": "https://aspenskiandboard.com/products/phunkshun-tempest-thermal-tube",
+            "was": "29.99"
+          }
+        ],
+        "Tuning Supplies": [
+          {
+            "name": "SMC/Axis Axis Apogee Waxing Iron",
+            "pct": 0,
+            "price": "49.95",
+            "url": "https://aspenskiandboard.com/products/axis-apogee-waxing-iron",
+            "was": "50.00"
+          },
+          {
+            "name": "SMC/Axis Axis Cork Block",
+            "pct": 1,
+            "price": "5.94",
+            "url": "https://aspenskiandboard.com/products/axis-cork-block",
+            "was": "6.00"
+          }
+        ],
+        "Wide Ski Boots": [
+          {
+            "name": "Dalbello IL Moro Jakk Ski Boot 2024 | Sale",
+            "pct": 67,
+            "price": "99.93",
+            "url": "https://aspenskiandboard.com/products/dalbello-il-moro-jakk-ski-boot-2024",
+            "was": "300.00"
+          },
+          {
+            "name": "Atomic Hawx Magna 95 W Womens Ski Boots 2026",
+            "pct": 58,
+            "price": "259.93",
+            "url": "https://aspenskiandboard.com/products/atomic-hawx-magna-95-w-womens-ski-boots-2026",
+            "was": "620.00"
+          },
+          {
+            "name": "Dalbello Cabrio Max IF Ski Boots Mens 2026",
+            "pct": 53,
+            "price": "269.96",
+            "url": "https://aspenskiandboard.com/products/dalbello-cabrio-max-if-ski-boots-mens-2026",
+            "was": "580.00"
+          }
+        ]
+      },
       "unmapped_types": [
         [
           "Mid Width Ski Boots",
@@ -44,7 +633,7 @@
         ],
         [
           "Helmets",
-          17
+          16
         ],
         [
           "Ski Packages",
@@ -157,13 +746,631 @@
       ]
     },
     "Exodus": {
-      "marked_down": 581,
-      "products": 619,
+      "excluded": {
+        "11% off (< 20% for apparel)": {
+          "count": 1,
+          "samples": [
+            {
+              "name": "Dickies Skateboarding Regular Fit Twill Pant - Brown Duck",
+              "pct": 11,
+              "price": "39.95",
+              "url": "https://exodusrideshop.com/products/dickies-skateboarding-wpsk67-regular-straight-skate-pant-brown-duct",
+              "was": "44.95"
+            }
+          ]
+        },
+        "18% off (< 20% for apparel)": {
+          "count": 4,
+          "samples": [
+            {
+              "name": "Nike SB Ishod Wair Tee - Grey Heather",
+              "pct": 18,
+              "price": "44.97",
+              "url": "https://exodusrideshop.com/products/nike-sb-ishod-wair-tee-grey-heather",
+              "was": "55.00"
+            },
+            {
+              "name": "Nike SB Ishod Wair Tee - Black",
+              "pct": 18,
+              "price": "44.97",
+              "url": "https://exodusrideshop.com/products/nike-sb-ishod-wair-tee-black",
+              "was": "55.00"
+            },
+            {
+              "name": "Cash Only Campus Zip-Up Hoodie - Black",
+              "pct": 18,
+              "price": "85.95",
+              "url": "https://exodusrideshop.com/products/cash-only-zip-up-hoodie-black",
+              "was": "105.00"
+            }
+          ]
+        },
+        "19% off (< 20% for apparel)": {
+          "count": 3,
+          "samples": [
+            {
+              "name": "Butter Goods Glint Nylon Applique Pullover Hoodie - Black",
+              "pct": 19,
+              "price": "86.95",
+              "url": "https://exodusrideshop.com/products/butter-goods-glint-nylon-applique-pullover-hoodie-black",
+              "was": "107.95"
+            },
+            {
+              "name": "Nike SB Full Zip Skate Fleece Hoodie - Black",
+              "pct": 19,
+              "price": "80.97",
+              "url": "https://exodusrideshop.com/products/nike-sb-full-zip-skate-fleece-hoodie-black",
+              "was": "100.00"
+            },
+            {
+              "name": "Thrasher Mag Logo Zip up Hoodie - Navy",
+              "pct": 19,
+              "price": "58.95",
+              "url": "https://exodusrideshop.com/products/thrasher-mag-logo-zip-up-hoodie-navy",
+              "was": "72.95"
+            }
+          ]
+        },
+        "another sport's clothing": {
+          "count": 5,
+          "samples": [
+            {
+              "name": "Nike SB Loose Denim Skate Pants - Football Grey",
+              "pct": 45,
+              "price": "60.00",
+              "url": "https://exodusrideshop.com/products/nike-sb-loose-denim-skate-pants-football-grey",
+              "was": "110.00"
+            },
+            {
+              "name": "Polar Surf Pants - Black",
+              "pct": 38,
+              "price": "75.00",
+              "url": "https://exodusrideshop.com/products/polar-surf-pants-black-1",
+              "was": "120.00"
+            },
+            {
+              "name": "Polar Acid Frank Surf Logo Hoodie - Light Green",
+              "pct": 52,
+              "price": "60.00",
+              "url": "https://exodusrideshop.com/products/polar-acid-frank-surf-logo-hoodie-light-green",
+              "was": "124.95"
+            }
+          ]
+        },
+        "not clothing we list": {
+          "count": 13,
+          "samples": [
+            {
+              "name": "Adidas Vintage Superfire Skateboarding Track Top Jacket - Black/Cream White",
+              "pct": 39,
+              "price": "55.00",
+              "url": "https://exodusrideshop.com/products/adidas-vintage-superfire-skateboarding-track-top-jacket-black-cream-white",
+              "was": "90.00"
+            },
+            {
+              "name": "Adidas Vintage Superfire Skateboarding Track Pants - Black/Cream White",
+              "pct": 34,
+              "price": "59.00",
+              "url": "https://exodusrideshop.com/products/adidas-vintage-superfire-skateboarding-track-pants-black-cream-white",
+              "was": "90.00"
+            },
+            {
+              "name": "Adidas x Kogancult Dragon Tee - Cream White/Lucid Ray Blue",
+              "pct": 40,
+              "price": "21.00",
+              "url": "https://exodusrideshop.com/products/adidas-x-kogancult-dragon-tee-cream-white-lucid-ray-blue",
+              "was": "35.00"
+            }
+          ]
+        }
+      },
+      "marked_down": 574,
+      "products": 612,
       "sold_out": 4,
+      "unmapped_samples": {
+        "Belts": [
+          {
+            "name": "Smooth Resort Belt",
+            "pct": 28,
+            "price": "39.00",
+            "url": "https://exodusrideshop.com/products/smooth-resort-belt",
+            "was": "53.95"
+          }
+        ],
+        "Boots": [
+          {
+            "name": "Vans Standard Mid 2.0 MTE Boots - Black/White",
+            "pct": 14,
+            "price": "154.95",
+            "url": "https://exodusrideshop.com/products/vans-standard-mid-2-0-mte-boots-black-white",
+            "was": "179.95"
+          }
+        ],
+        "Decks": [
+          {
+            "name": "Pass-Port Workers Reissue Skateboard Deck",
+            "pct": 12,
+            "price": "73.95",
+            "url": "https://exodusrideshop.com/products/pass-port-workers-reissue-skateboard-deck",
+            "was": "83.95"
+          },
+          {
+            "name": "Pass-Port Tea Pot Skateboard Deck",
+            "pct": 12,
+            "price": "73.95",
+            "url": "https://exodusrideshop.com/products/pass-port-tea-pot-skateboard-deck",
+            "was": "83.95"
+          },
+          {
+            "name": "Pass-Port One Speed Skateboard Deck",
+            "pct": 12,
+            "price": "73.95",
+            "url": "https://exodusrideshop.com/products/pass-port-one-speed-skateboard-deck",
+            "was": "83.95"
+          }
+        ],
+        "Facemasks": [
+          {
+            "name": "Autumn Cord Mask- Pink",
+            "pct": 25,
+            "price": "22.50",
+            "url": "https://exodusrideshop.com/products/autumn-cord-balaclava-pink",
+            "was": "29.95"
+          },
+          {
+            "name": "Airhole Standard 2-Layer Soft Shell Face Mask - Festival",
+            "pct": 30,
+            "price": "24.45",
+            "url": "https://exodusrideshop.com/products/airhole-standard-2-layer-soft-shell-face-mask-festival",
+            "was": "34.95"
+          }
+        ],
+        "Fingerboard Trucks": [
+          {
+            "name": "Exodus Stage II Fingerboard Trucks - Red",
+            "pct": 46,
+            "price": "6.95",
+            "url": "https://exodusrideshop.com/products/exodus-stage-ii-fingerboard-trucks-red",
+            "was": "12.95"
+          },
+          {
+            "name": "Exodus Stage II Fingerboard Trucks - Green",
+            "pct": 46,
+            "price": "6.95",
+            "url": "https://exodusrideshop.com/products/exodus-stage-ii-fingerboard-trucks-green",
+            "was": "12.95"
+          },
+          {
+            "name": "Exodus Stage II Fingerboard Trucks - Navy Blue",
+            "pct": 46,
+            "price": "6.95",
+            "url": "https://exodusrideshop.com/products/exodus-stage-ii-fingerboard-trucks-navy-blue",
+            "was": "12.95"
+          }
+        ],
+        "Goggles": [
+          {
+            "name": "Electric Pike Snowboard Goggles - Stealth Black Neuron/Onyx",
+            "pct": 30,
+            "price": "140.00",
+            "url": "https://exodusrideshop.com/products/electric-pike-snowboard-goggles-stealth-black-neuron-onyx",
+            "was": "200.00"
+          },
+          {
+            "name": "Electric Pike Snowboard Goggles - Black Tort Neuron/Crimson Photochromic",
+            "pct": 30,
+            "price": "154.00",
+            "url": "https://exodusrideshop.com/products/electric-pike-snowboard-goggles-black-tort-neuron-crimson-photochromic",
+            "was": "220.00"
+          },
+          {
+            "name": "Electric Hex Snowboard Goggles - Black Tort Neuron/Red Chrome",
+            "pct": 20,
+            "price": "104.00",
+            "url": "https://exodusrideshop.com/products/electric-hex-snowboard-goggles-black-tort-neuron-red-chrome-1",
+            "was": "130.00"
+          }
+        ],
+        "Hardware": [
+          {
+            "name": "Exodus Allen Skateboard Hardware",
+            "pct": 34,
+            "price": "3.95",
+            "url": "https://exodusrideshop.com/products/exodus-allen-skateboard-hardware",
+            "was": "6.00"
+          },
+          {
+            "name": "Exodus Phillips Skateboard Hardware",
+            "pct": 34,
+            "price": "3.95",
+            "url": "https://exodusrideshop.com/products/exodus-phillips-skateboard-hardware-red",
+            "was": "6.00"
+          },
+          {
+            "name": "Exodus Phillips/Allen Combo Skateboard Hardware - Black/Gold",
+            "pct": 34,
+            "price": "3.95",
+            "url": "https://exodusrideshop.com/products/exodus-phillips-allen-combo-skateboard-hardware-black-gold",
+            "was": "6.00"
+          }
+        ],
+        "Jeans": [
+          {
+            "name": "Dickies 1993 Regular Tapered Carpenter Jeans - Grey Wash Tinted",
+            "pct": 25,
+            "price": "44.95",
+            "url": "https://exodusrideshop.com/products/dickies-1993-regular-tapered-carpenter-jeans-grey-wash-tinted",
+            "was": "60.00"
+          },
+          {
+            "name": "Dickies Relaxed Straight Fit Work Jeans - Classic Blue",
+            "pct": 25,
+            "price": "44.95",
+            "url": "https://exodusrideshop.com/products/dickies-relaxed-straight-fit-work-jeans-classic-blue",
+            "was": "60.00"
+          },
+          {
+            "name": "Dickies Relaxed Straight Fit Work Jeans - Khaki Tinted Blue",
+            "pct": 25,
+            "price": "44.95",
+            "url": "https://exodusrideshop.com/products/dickies-relaxed-straight-fit-work-jeans-khaki-tinted-blue",
+            "was": "60.00"
+          }
+        ],
+        "Kids Shoes": [
+          {
+            "name": "New Balance Numeric Youth Jamie Foy 306 Skateboard Shoe - Carolina Blue/Gum",
+            "pct": 21,
+            "price": "54.95",
+            "url": "https://exodusrideshop.com/products/new-balance-numeric-youth-jamie-foy-306-skateboard-shoe-carolina-blue-gum",
+            "was": "70.00"
+          },
+          {
+            "name": "New Balance Numeric Kids 440 Skateboard Shoe - Black/Gum",
+            "pct": 31,
+            "price": "45.00",
+            "url": "https://exodusrideshop.com/products/new-balance-numeric-kids-440-skateboard-shoe-black-gum",
+            "was": "64.95"
+          },
+          {
+            "name": "Vans Skate Kids Kyle Walker Wafflecup Skateboard Shoe - Black/White",
+            "pct": 33,
+            "price": "39.95",
+            "url": "https://exodusrideshop.com/products/vans-skate-kids-kyle-walker-wafflecup-skateboard-shoe-black-white",
+            "was": "60.00"
+          }
+        ],
+        "Kids Snowboard Boots": [
+          {
+            "name": "Vans Kids Juvie OG Snowboard Boots - Orange/Black",
+            "pct": 41,
+            "price": "109.95",
+            "url": "https://exodusrideshop.com/products/vans-kids-juvie-og-snowboard-boots-orange-black",
+            "was": "185.00"
+          }
+        ],
+        "Longboard Trucks": [
+          {
+            "name": "Paris V3 50\u00b0 Longboard Trucks - Reflector Black",
+            "pct": 17,
+            "price": "49.95",
+            "url": "https://exodusrideshop.com/products/paris-v3-50-longboard-trucks-reflective-black",
+            "was": "59.95"
+          },
+          {
+            "name": "Paris V3 50\u00ba Longboard Trucks - Scarlet Red",
+            "pct": 17,
+            "price": "49.95",
+            "url": "https://exodusrideshop.com/products/paris-v3-180mm-longboard-trucks-scarlet-red",
+            "was": "59.95"
+          }
+        ],
+        "Longboard Wheels": [
+          {
+            "name": "Shark Wheel 78a DNA Formula Longboard Wheels - Turquoise",
+            "pct": 17,
+            "price": "49.95",
+            "url": "https://exodusrideshop.com/products/shark-wheel-78a-dna-formula-longboard-wheels-turquoise",
+            "was": "59.95"
+          },
+          {
+            "name": "Shark Wheel 78a California Roll Longboard Wheels - Turquoise",
+            "pct": 20,
+            "price": "39.95",
+            "url": "https://exodusrideshop.com/products/shark-wheel-78a-california-roll-longboard-wheels-turquoise",
+            "was": "49.95"
+          },
+          {
+            "name": "Shark Wheel 78a California Roll Longboard Wheels - Ibiza Blue",
+            "pct": 20,
+            "price": "39.95",
+            "url": "https://exodusrideshop.com/products/shark-wheel-78a-california-roll-longboard-wheels-ibiza-blue",
+            "was": "49.95"
+          }
+        ],
+        "Men's Snowboards": [
+          {
+            "name": "Forum Destroyer Snowboard 2026",
+            "pct": 30,
+            "price": "389.95",
+            "url": "https://exodusrideshop.com/products/forum-destroyer-snowboard-2026",
+            "was": "560.00"
+          },
+          {
+            "name": "Bataleon Tornado X Beyond Medals Snowboard 2026",
+            "pct": 42,
+            "price": "389.95",
+            "url": "https://exodusrideshop.com/products/bataleon-tornado-x-beyond-medals-snowboard-2026",
+            "was": "669.95"
+          },
+          {
+            "name": "Ride Benchwarmer Snowboard 2026",
+            "pct": 42,
+            "price": "349.95",
+            "url": "https://exodusrideshop.com/products/ride-benchwarmer-snowboard-2026",
+            "was": "600.00"
+          }
+        ],
+        "Skate Shoes": [
+          {
+            "name": "New Balance Numeric 417 Franky Villani Skateboard Shoe - Brown/White",
+            "pct": 38,
+            "price": "59.00",
+            "url": "https://exodusrideshop.com/products/new-balance-numeric-417-franky-villani-skateboard-shoe-brown-white",
+            "was": "95.00"
+          },
+          {
+            "name": "Nike SB Air Max Ishod Skateboard Shoe - Blue Void/Metallic Silver-Radiant Blue",
+            "pct": 30,
+            "price": "80.95",
+            "url": "https://exodusrideshop.com/products/nike-sb-air-max-ishod-skateboard-shoe-blue-void-metallic-silver-radiant-blue",
+            "was": "114.95"
+          },
+          {
+            "name": "Vans Skate AVE Classic Skate Shoe - Vintage Cocoa",
+            "pct": 27,
+            "price": "55.00",
+            "url": "https://exodusrideshop.com/products/vans-skate-ave-classic-skate-shoe-vintage-cocoa",
+            "was": "75.00"
+          }
+        ],
+        "Snowboard Bindings": [
+          {
+            "name": "Rome Trace HW Snowboard Bindings 2026 - Black",
+            "pct": 44,
+            "price": "145.00",
+            "url": "https://exodusrideshop.com/products/rome-trace-hw-snowboard-bindings-2026-black-copy",
+            "was": "259.95"
+          },
+          {
+            "name": "Union 2026 Flite Snowboard Bindings - White",
+            "pct": 34,
+            "price": "105.95",
+            "url": "https://exodusrideshop.com/products/union-2026-flite-snowboard-bindings-white",
+            "was": "160.00"
+          },
+          {
+            "name": "Union 2026 Flite Snowboard Bindings - Black",
+            "pct": 34,
+            "price": "105.95",
+            "url": "https://exodusrideshop.com/products/union-2026-flite-snowboard-bindings-black",
+            "was": "160.00"
+          }
+        ],
+        "Snowboard Boots": [
+          {
+            "name": "Vans Verse Blake Paul Snowboard Boots - Demitasse/Black",
+            "pct": 41,
+            "price": "269.95",
+            "url": "https://exodusrideshop.com/products/vans-verse-blake-paul-snowboard-boots-demitasse-black",
+            "was": "460.00"
+          },
+          {
+            "name": "Vans Hi-Standard Pro 30 Anniversary Snowboard Boots - Gray Olive",
+            "pct": 43,
+            "price": "169.95",
+            "url": "https://exodusrideshop.com/products/vans-hi-standard-pro-30-anniversary-snowboard-boots-gray-olive",
+            "was": "300.00"
+          },
+          {
+            "name": "ThirtyTwo Z1 x Zeb Powell Snowboard Boots 2026 - Black/Red",
+            "pct": 47,
+            "price": "200.00",
+            "url": "https://exodusrideshop.com/products/thirtytwo-z1-x-zeb-powell-snowboard-boots-2026-black-red",
+            "was": "379.95"
+          }
+        ],
+        "Snowboard Gloves": [
+          {
+            "name": "Crab Grab Slush Glove Snowboard Gloves - BlackRed",
+            "pct": 42,
+            "price": "32.00",
+            "url": "https://exodusrideshop.com/products/crab-grab-slush-glove-snowboard-gloves-blackred",
+            "was": "55.00"
+          }
+        ],
+        "Snowboard Helmets": [
+          {
+            "name": "Pro-Tec JR. Classic Certified Snowboard Helmet - Cool Blue",
+            "pct": 35,
+            "price": "59.00",
+            "url": "https://exodusrideshop.com/products/pro-tec-jr-classic-certified-snowboard-helmet-cool-blue",
+            "was": "91.00"
+          },
+          {
+            "name": "Pro-Tec JR. Classic Certified Snowboard Helmet - Spicy Lime",
+            "pct": 35,
+            "price": "59.00",
+            "url": "https://exodusrideshop.com/products/pro-tec-jr-classic-certified-snowboard-helmet-spicy-lime",
+            "was": "91.00"
+          },
+          {
+            "name": "Pro-Tec Old School W/Mips Snowboard Helmet - Matte Blue Lead",
+            "pct": 20,
+            "price": "95.95",
+            "url": "https://exodusrideshop.com/products/pro-tec-old-school-w-mips-snowboard-helmet-matte-blue-lead",
+            "was": "119.95"
+          }
+        ],
+        "Snowboard Mittens": [
+          {
+            "name": "Howl Down Snowboard Mitt - Blue",
+            "pct": 53,
+            "price": "49.00",
+            "url": "https://exodusrideshop.com/products/howl-down-snowboard-mitt-blue",
+            "was": "104.95"
+          },
+          {
+            "name": "Howl Down Snowboard Mitt - White",
+            "pct": 53,
+            "price": "49.00",
+            "url": "https://exodusrideshop.com/products/howl-down-snowboard-mitt-white",
+            "was": "105.00"
+          },
+          {
+            "name": "Exodus Rope Tow Mitt Snowboard Mittens - Black",
+            "pct": 13,
+            "price": "34.95",
+            "url": "https://exodusrideshop.com/products/exodus-heavyweight-rope-tow-mitt-snowboard-mittens",
+            "was": "40.00"
+          }
+        ],
+        "Stomp Pads": [
+          {
+            "name": "Crab Grab Peace of Foam Snowboard Traction Pad - White",
+            "pct": 20,
+            "price": "12.80",
+            "url": "https://exodusrideshop.com/products/crab-grab-peace-of-foam-snowboard-traction-pad-white",
+            "was": "16.00"
+          },
+          {
+            "name": "Crab Grab Peace of Foam Snowboard Traction Pad - Black",
+            "pct": 20,
+            "price": "12.80",
+            "url": "https://exodusrideshop.com/products/crab-grab-peace-of-foam-snowboard-traction-pad-black",
+            "was": "16.00"
+          },
+          {
+            "name": "Crab Grab Peace of Foam Snowboard Traction Pad - Blue Swirl",
+            "pct": 20,
+            "price": "12.80",
+            "url": "https://exodusrideshop.com/products/crab-grab-peace-of-foam-snowboard-traction-pad-blue-swirl",
+            "was": "16.00"
+          }
+        ],
+        "Toddler Shoes": [
+          {
+            "name": "Vans Toddler Half Cab Decon Elastic Lace Skateboard Shoe - Black/Blue",
+            "pct": 33,
+            "price": "29.95",
+            "url": "https://exodusrideshop.com/products/vans-toddler-half-cab-decon-elastic-lace-skateboard-shoe-black-blue",
+            "was": "45.00"
+          },
+          {
+            "name": "Vans Toddler Elastic Lace Knu Skool Shoe - Black/Racing Red",
+            "pct": 50,
+            "price": "20.00",
+            "url": "https://exodusrideshop.com/products/vans-toddler-elastic-lace-knu-skool-shoe-black-racing-red",
+            "was": "40.00"
+          },
+          {
+            "name": "Vans Toddler Elastic Lace Knu Skool Shoe - Black/True White",
+            "pct": 35,
+            "price": "29.00",
+            "url": "https://exodusrideshop.com/products/vans-toddler-knu-skool-shoe-black-true-white",
+            "was": "44.95"
+          }
+        ],
+        "Trucks": [
+          {
+            "name": "Ace Classic Skateboard Truck Assembly W/ Wheels/Bearings and Hardware - Set of 2",
+            "pct": 13,
+            "price": "64.95",
+            "url": "https://exodusrideshop.com/products/ace-classic-skateboard-truck-assembly-w-wheels-and-bearings-set-of-2",
+            "was": "75.00"
+          },
+          {
+            "name": "Thunder Tyshawn Endgame Pro Edition Skateboard Trucks",
+            "pct": 14,
+            "price": "47.95",
+            "url": "https://exodusrideshop.com/products/thunder-tyshawn-endgame-pro-edition-skateboard-trucks",
+            "was": "55.95"
+          },
+          {
+            "name": "Lurpiv Polished Skateboard Trucks",
+            "pct": 20,
+            "price": "55.95",
+            "url": "https://exodusrideshop.com/products/lurpiv-polished-skateboard-trucks",
+            "was": "70.00"
+          }
+        ],
+        "Wallets": [
+          {
+            "name": "Polar Bubblegum Wallet - Brown",
+            "pct": 40,
+            "price": "29.95",
+            "url": "https://exodusrideshop.com/products/polar-bubblegum-wallet-brown",
+            "was": "50.00"
+          },
+          {
+            "name": "Polar Bubblegum Wallet - Black",
+            "pct": 40,
+            "price": "29.95",
+            "url": "https://exodusrideshop.com/products/polar-bubblegum-wallet-black",
+            "was": "50.00"
+          }
+        ],
+        "Wheels": [
+          {
+            "name": "OJ 101a Eniz Fazliov Origanal EZ Edge Skateboard Wheels",
+            "pct": 38,
+            "price": "24.95",
+            "url": "https://exodusrideshop.com/products/oj-101a-eniz-fazliov-origanal-ez-edge-skateboard-wheels",
+            "was": "40.00"
+          },
+          {
+            "name": "OJ 101a Screaming Hand Original Chubbies Skateboard Wheels",
+            "pct": 46,
+            "price": "24.95",
+            "url": "https://exodusrideshop.com/products/oj-101a-screaming-hand-original-chubbies-skateboard-wheels",
+            "was": "45.95"
+          },
+          {
+            "name": "OJ 99a/95a Double Duro Chubbies Skateboard Wheels - Black/Gum",
+            "pct": 15,
+            "price": "55.00",
+            "url": "https://exodusrideshop.com/products/oj-99a-95a-double-duro-chubbies-skateboard-wheels-black-gum",
+            "was": "64.95"
+          }
+        ],
+        "Women's Snowboard Boots": [
+          {
+            "name": "Vans Women's Encore Pro Snowboard Boots - Black/Marshmallow",
+            "pct": 40,
+            "price": "185.95",
+            "url": "https://exodusrideshop.com/products/vans-womens-encore-pro-snowboard-boots-black-marshmallow-copy",
+            "was": "310.00"
+          },
+          {
+            "name": "DC Women's Phase BOA 2026 Snowboard Boots - Grey",
+            "pct": 40,
+            "price": "165.00",
+            "url": "https://exodusrideshop.com/products/dc-womens-phase-boa-2026-snowboard-boots-grey",
+            "was": "274.95"
+          },
+          {
+            "name": "Vans Women's Encore Pro Snowboard Boots - Black/Marshmallow",
+            "pct": 26,
+            "price": "229.95",
+            "url": "https://exodusrideshop.com/products/vans-womens-encore-pro-snowboard-boots-black-marshmallow",
+            "was": "309.95"
+          }
+        ]
+      },
       "unmapped_types": [
         [
           "Skate Shoes",
-          182
+          181
         ],
         [
           "Decks",
@@ -178,15 +1385,15 @@
           13
         ],
         [
-          "Snowboard Mittens",
-          10
-        ],
-        [
           "Trucks",
           9
         ],
         [
           "Snowboard Helmets",
+          9
+        ],
+        [
+          "Snowboard Mittens",
           9
         ],
         [
@@ -292,25 +1499,933 @@
       ]
     },
     "Skipro": {
-      "marked_down": 1632,
+      "excluded": {
+        "10% off (< 20% for apparel)": {
+          "count": 1,
+          "samples": [
+            {
+              "name": "Turbine Ladies Wilder Insulated Jacket 2024",
+              "pct": 10,
+              "price": "179.95",
+              "url": "https://skipro.com/products/turbine_ladies_wilder_insulated_jacket",
+              "was": "200.00"
+            }
+          ]
+        },
+        "11% off (< 20% for apparel)": {
+          "count": 7,
+          "samples": [
+            {
+              "name": "Turbine Women's Elevation Insulated Jacket 2025",
+              "pct": 11,
+              "price": "159.95",
+              "url": "https://skipro.com/products/elevation-ins-jacket-lds-45w",
+              "was": "180.00"
+            },
+            {
+              "name": "Turbine Flyway Insulated Jacket 2025",
+              "pct": 11,
+              "price": "159.95",
+              "url": "https://skipro.com/products/flyway-ins-jacket-mens-45w",
+              "was": "180.00"
+            },
+            {
+              "name": "Beyond Medals Culture Beanie 2024",
+              "pct": 11,
+              "price": "39.95",
+              "url": "https://skipro.com/products/beyond_medals_culture_beanie",
+              "was": "44.95"
+            }
+          ]
+        },
+        "12% off (< 20% for apparel)": {
+          "count": 2,
+          "samples": [
+            {
+              "name": "Endeavor Shelter Insulated Jacket 2024",
+              "pct": 12,
+              "price": "109.95",
+              "url": "https://skipro.com/products/endeavor_shelter_insulated_jacket",
+              "was": "125.00"
+            },
+            {
+              "name": "686 GLCR GORE-TEX GT Pant 2022",
+              "pct": 12,
+              "price": "279.98",
+              "url": "https://skipro.com/products/686_glcr_gore_tex_gt_pant",
+              "was": "319.95"
+            }
+          ]
+        },
+        "13% off (< 20% for apparel)": {
+          "count": 6,
+          "samples": [
+            {
+              "name": "Roxy Women's Winter Valley Hoodie 2024",
+              "pct": 13,
+              "price": "99.95",
+              "url": "https://skipro.com/products/roxy_ladies_winter_valley_hoodie",
+              "was": "114.95"
+            },
+            {
+              "name": "DC Banshee Insulated Pant 2024",
+              "pct": 13,
+              "price": "139.95",
+              "url": "https://skipro.com/products/dc_banshee_insulated_pant",
+              "was": "159.95"
+            },
+            {
+              "name": "Boulder Gear Kids Devon Insulated Jacket 2024",
+              "pct": 13,
+              "price": "99.95",
+              "url": "https://skipro.com/products/boulder_gear_kids_devon_insulated_jacket",
+              "was": "115.00"
+            }
+          ]
+        },
+        "14% off (< 20% for apparel)": {
+          "count": 13,
+          "samples": [
+            {
+              "name": "Turbine Mission II Bib 2025",
+              "pct": 14,
+              "price": "189.95",
+              "url": "https://skipro.com/products/mission-ii-mens-bib-45w",
+              "was": "220.00"
+            },
+            {
+              "name": "Roxy Girl's Frozey Beanie 2025",
+              "pct": 14,
+              "price": "29.95",
+              "url": "https://skipro.com/products/frozey-girl-beanie-45w",
+              "was": "34.95"
+            },
+            {
+              "name": "686 Women's Big Cuff Beanie 2025",
+              "pct": 14,
+              "price": "23.95",
+              "url": "https://skipro.com/products/big-cuff-beanie-ladies-45w",
+              "was": "27.95"
+            }
+          ]
+        },
+        "15% off (< 20% for apparel)": {
+          "count": 13,
+          "samples": [
+            {
+              "name": "Roxy Girls' Jetty Insulated Jacket 2025",
+              "pct": 15,
+              "price": "109.95",
+              "url": "https://skipro.com/products/roxy-jetty-ins-jkt-girls-45w",
+              "was": "129.00"
+            },
+            {
+              "name": "Volcom Men's Arthur 20K Shell Pant 2025",
+              "pct": 15,
+              "price": "169.95",
+              "url": "https://skipro.com/products/arthur-20k-shell-pant-mens-45w",
+              "was": "200.00"
+            },
+            {
+              "name": "686 Girl's Lola Insulated Pant 2025",
+              "pct": 15,
+              "price": "109.95",
+              "url": "https://skipro.com/products/lola-ins-pant-girls-45w",
+              "was": "129.95"
+            }
+          ]
+        },
+        "16% off (< 20% for apparel)": {
+          "count": 7,
+          "samples": [
+            {
+              "name": "Roxy Junior Girls' Non Stop Insulated Bib 2025",
+              "pct": 16,
+              "price": "99.95",
+              "url": "https://skipro.com/products/non-stop-ins-bib-jr-girls-45w",
+              "was": "119.00"
+            },
+            {
+              "name": "Roxy Women's Diversion Insulated Pant 2025",
+              "pct": 16,
+              "price": "159.95",
+              "url": "https://skipro.com/products/diversion-ins-pant-ladies-45w",
+              "was": "189.95"
+            },
+            {
+              "name": "Descente Roscoe Insulated Pant 2024",
+              "pct": 16,
+              "price": "399.95",
+              "url": "https://skipro.com/products/descente_roscoe_insulated_pant",
+              "was": "475.00"
+            }
+          ]
+        },
+        "17% off (< 20% for apparel)": {
+          "count": 36,
+          "samples": [
+            {
+              "name": "Killtec Girls KOW 350 Fleece Jacket 2025",
+              "pct": 17,
+              "price": "49.95",
+              "url": "https://skipro.com/products/kow-350-fleece-jkt-grls-45w",
+              "was": "60.00"
+            },
+            {
+              "name": "Killtec Junior's KOW 363 Fleece Jacket 2025",
+              "pct": 17,
+              "price": "49.95",
+              "url": "https://skipro.com/products/kow-363-fleece-jacket-45w",
+              "was": "60.00"
+            },
+            {
+              "name": "Airblaster Bruiser Shell Jacket 2025",
+              "pct": 17,
+              "price": "99.95",
+              "url": "https://skipro.com/products/bruiser-shell-jacket-mens-45w",
+              "was": "119.95"
+            }
+          ]
+        },
+        "18% off (< 20% for apparel)": {
+          "count": 21,
+          "samples": [
+            {
+              "name": "Turbine Women's Wander Insulated Jacket 2025",
+              "pct": 18,
+              "price": "179.95",
+              "url": "https://skipro.com/products/wander-ins-jacket-ladies-45w",
+              "was": "220.00"
+            },
+            {
+              "name": "Turbine Altitude Insulated Jacket 2025",
+              "pct": 18,
+              "price": "179.95",
+              "url": "https://skipro.com/products/altitude-ins-jacket-mens-45w",
+              "was": "220.00"
+            },
+            {
+              "name": "Roxy Women's Peak Chic Beanie 2025",
+              "pct": 18,
+              "price": "32.95",
+              "url": "https://skipro.com/products/peak-chic-beanie-ladies-45w",
+              "was": "39.95"
+            }
+          ]
+        },
+        "19% off (< 20% for apparel)": {
+          "count": 33,
+          "samples": [
+            {
+              "name": "Airblaster Junior's Trencher Insulated Jacket 2025",
+              "pct": 19,
+              "price": "129.95",
+              "url": "https://skipro.com/products/trencher-fz-ins-jkt-youth-45w",
+              "was": "159.95"
+            },
+            {
+              "name": "Roxy Women's Tonic Beanie 2025",
+              "pct": 19,
+              "price": "29.95",
+              "url": "https://skipro.com/products/tonic-beanie-ladies-45w",
+              "was": "36.95"
+            },
+            {
+              "name": "Roxy Women's Backyard Snow Pant 2025",
+              "pct": 19,
+              "price": "129.95",
+              "url": "https://skipro.com/products/backyard-ins-pant-ladies-45w",
+              "was": "159.95"
+            }
+          ]
+        },
+        "20% off (< 20% for apparel)": {
+          "count": 8,
+          "samples": [
+            {
+              "name": "Burton Cargo 2L Shell Pants 2025",
+              "pct": 20,
+              "price": "159.96",
+              "url": "https://skipro.com/products/cargo-2l-shell-pants-mens-45w",
+              "was": "199.95"
+            },
+            {
+              "name": "686 Women's GORE-TEX Willow Insulated Pant 2025",
+              "pct": 20,
+              "price": "264.95",
+              "url": "https://skipro.com/products/goretex-willow-ins-pnt-lds-45w",
+              "was": "329.95"
+            },
+            {
+              "name": "686 GORE-TEX Hydra Down Thermagraph\u00ae Jacket 2025",
+              "pct": 20,
+              "price": "384.95",
+              "url": "https://skipro.com/products/gtx-hydra-dwn-thrmgr-jk-mn-45w",
+              "was": "479.95"
+            }
+          ]
+        },
+        "9% off (< 20% for apparel)": {
+          "count": 1,
+          "samples": [
+            {
+              "name": "Airblaster Classic Ninja Suit 2022",
+              "pct": 9,
+              "price": "99.95",
+              "url": "https://skipro.com/products/airblaster_classic_ninja_suit_2022",
+              "was": "109.95"
+            }
+          ]
+        },
+        "another sport's clothing": {
+          "count": 10,
+          "samples": [
+            {
+              "name": "Airblaster Surf Stack Pullover Hoodie 2024",
+              "pct": 25,
+              "price": "59.95",
+              "url": "https://skipro.com/products/airblaster_surf_stack_pullover_hoodie",
+              "was": "79.95"
+            },
+            {
+              "name": "Hyperlite Surf Sock",
+              "pct": 17,
+              "price": "49.99",
+              "url": "https://skipro.com/products/hl-surf-sock",
+              "was": "60.00"
+            },
+            {
+              "name": "Arena Marbled Swim Brief",
+              "pct": 18,
+              "price": "39.95",
+              "url": "https://skipro.com/products/marbled-swim-brief-m",
+              "was": "49.00"
+            }
+          ]
+        },
+        "not clothing we list": {
+          "count": 7,
+          "samples": [
+            {
+              "name": "Killtec Women's Erielle Detachable Suspender Pant 2025",
+              "pct": 22,
+              "price": "139.95",
+              "url": "https://skipro.com/products/erielle-detch-sus-pnt-lds-45w",
+              "was": "180.00"
+            },
+            {
+              "name": "Killtec Enosh Detachable Suspender Pant 2025",
+              "pct": 25,
+              "price": "149.95",
+              "url": "https://skipro.com/products/enosh-pnt-detch-sus-mens-45w",
+              "was": "200.00"
+            },
+            {
+              "name": "Killtec Enosh Pant With Detachable Suspenders 2024",
+              "pct": 25,
+              "price": "149.95",
+              "url": "https://skipro.com/products/killtec_enosh_pant_with_detachable_suspenders",
+              "was": "200.00"
+            }
+          ]
+        }
+      },
+      "marked_down": 1638,
       "products": 2180,
-      "sold_out": 539,
+      "sold_out": 533,
+      "unmapped_samples": {
+        "(none)": [
+          {
+            "name": "Dakine KODIAK GORETEX MITT MENS 34W",
+            "pct": 19,
+            "price": "129.95",
+            "url": "https://skipro.com/products/kodiak-goretex-mitt-mens-34w",
+            "was": "160.00"
+          },
+          {
+            "name": "Ronix Supreme Wakeboard 2024",
+            "pct": 43,
+            "price": "359.95",
+            "url": "https://skipro.com/products/supreme-bwf-s24",
+            "was": "629.99"
+          },
+          {
+            "name": "Dynafit Radical 107 Skis 2024",
+            "pct": 37,
+            "price": "499.98",
+            "url": "https://skipro.com/products/dynafit_radical_107_skis",
+            "was": "799.95"
+          }
+        ],
+        "Boot Bags": [
+          {
+            "name": "Athalon Everything Boot Bag / Backpack 2025",
+            "pct": 16,
+            "price": "79.99",
+            "url": "https://skipro.com/products/everything-boot-bag",
+            "was": "95.00"
+          },
+          {
+            "name": "Treviso Ranger Mid Boot Bag 2024",
+            "pct": 40,
+            "price": "59.95",
+            "url": "https://skipro.com/products/ranger-mid-boot-bag",
+            "was": "100.00"
+          },
+          {
+            "name": "Transpack XTR Boot Bag 2024",
+            "pct": 20,
+            "price": "79.95",
+            "url": "https://skipro.com/products/transpack_xtr_boot_bag",
+            "was": "99.95"
+          }
+        ],
+        "Gloves & Mittens": [
+          {
+            "name": "Roxy Women's Jetty Mitt 2025",
+            "pct": 14,
+            "price": "42.95",
+            "url": "https://skipro.com/products/roxy-jetty-mitt-ladies-45w",
+            "was": "49.95"
+          },
+          {
+            "name": "Roxy Girl's Jetty Solid Mitt 2025",
+            "pct": 11,
+            "price": "39.95",
+            "url": "https://skipro.com/products/roxy-jetty-girl-solid-mitt-45w",
+            "was": "44.95"
+          },
+          {
+            "name": "Burton Women's Profile Glove 2025",
+            "pct": 20,
+            "price": "39.96",
+            "url": "https://skipro.com/products/profile-glove-ladies-45w",
+            "was": "49.95"
+          }
+        ],
+        "Helmets": [
+          {
+            "name": "Giro Ratio Helmet 2024",
+            "pct": 33,
+            "price": "79.95",
+            "url": "https://skipro.com/products/ratio-helmet",
+            "was": "120.00"
+          },
+          {
+            "name": "K2 Phase Pro Helmet 2027",
+            "pct": 26,
+            "price": "139.95",
+            "url": "https://skipro.com/products/phase-pro-helmet-45w",
+            "was": "190.00"
+          },
+          {
+            "name": "Sandbox Classic 2.0 Snow Helmet 2024",
+            "pct": 20,
+            "price": "119.95",
+            "url": "https://skipro.com/products/sandbox_classic_2_snow_helmet",
+            "was": "149.99"
+          }
+        ],
+        "Mid Layer - Tops": [
+          {
+            "name": "Killtec Women's KSW 320 Long Sleeve 1/4 Zip Top 2025",
+            "pct": 29,
+            "price": "49.95",
+            "url": "https://skipro.com/products/ksw-320-1-4-zip-t-ladies-45w",
+            "was": "69.95"
+          },
+          {
+            "name": "Roxy Women's Alabama Outer Layer 2024",
+            "pct": 18,
+            "price": "89.95",
+            "url": "https://skipro.com/products/roxy_ladies_alabama_outer_layer",
+            "was": "109.95"
+          },
+          {
+            "name": "Killtec Ladies KSW 54 Quarter Zip Top 2024",
+            "pct": 25,
+            "price": "59.95",
+            "url": "https://skipro.com/products/killtec_ladies_ksw_54_quarter_zip_top",
+            "was": "80.00"
+          }
+        ],
+        "NA": [
+          {
+            "name": "O'Neill Ladies Side Print Short Sleeve 2023",
+            "pct": 39,
+            "price": "29.95",
+            "url": "https://skipro.com/products/lds-side-print-s-s-s23",
+            "was": "48.95"
+          },
+          {
+            "name": "Dakine CONTINENTAL GT GLOVE MENS 01W",
+            "pct": 31,
+            "price": "99.98",
+            "url": "https://skipro.com/products/continental-gt-glove-mens-01w",
+            "was": "145.00"
+          },
+          {
+            "name": "Ronix Supreme Air Core 3 Wakeboard 2023",
+            "pct": 44,
+            "price": "349.95",
+            "url": "https://skipro.com/products/supreme-bwf-s23",
+            "was": "629.99"
+          }
+        ],
+        "One Piece Suits": [
+          {
+            "name": "Airblaster Women's Stretch Freedom Suit 2025",
+            "pct": 23,
+            "price": "309.95",
+            "url": "https://skipro.com/products/stretch-freedom-suit-lds-45w",
+            "was": "399.95"
+          },
+          {
+            "name": "Airblaster Women's Freedom Insulated Suit 2024",
+            "pct": 21,
+            "price": "329.95",
+            "url": "https://skipro.com/products/airblaster_ladies_freedom_insulated_suit",
+            "was": "419.95"
+          },
+          {
+            "name": "Airblaster Women's Freedom Stretch Suit 2024",
+            "pct": 20,
+            "price": "329.95",
+            "url": "https://skipro.com/products/airblaster_ladies_freedom_stretch_suit",
+            "was": "409.95"
+          }
+        ],
+        "Rash Guard": [
+          {
+            "name": "Ronix Girls UV Shade Long Sleeve 2021",
+            "pct": 63,
+            "price": "12.95",
+            "url": "https://skipro.com/products/girls-uv-shade-hoodie-l-s-s21",
+            "was": "35.00"
+          },
+          {
+            "name": "Ronix Boys UV Shade Long Sleeve 2021",
+            "pct": 63,
+            "price": "12.95",
+            "url": "https://skipro.com/products/boys-uv-shade-hoodie-l-s-s21",
+            "was": "35.00"
+          },
+          {
+            "name": "Hyperlite Protector Long Sleeve Hoodie 2022",
+            "pct": 53,
+            "price": "39.95",
+            "url": "https://skipro.com/products/protector-ls-tee-s22",
+            "was": "85.00"
+          }
+        ],
+        "Sandals": [
+          {
+            "name": "Reef Cushion Dawn Sandal 2022",
+            "pct": 23,
+            "price": "26.95",
+            "url": "https://skipro.com/products/cushion-dawn-sandal-m-s22",
+            "was": "35.00"
+          },
+          {
+            "name": "Reef Ortho-Seas Sandal 2022",
+            "pct": 39,
+            "price": "39.95",
+            "url": "https://skipro.com/products/ortho-seas-sandal-m-s22",
+            "was": "65.00"
+          },
+          {
+            "name": "Reef Women's X Life Is Good Sandal 2022",
+            "pct": 34,
+            "price": "24.95",
+            "url": "https://skipro.com/products/reef-x-life-is-good-sandal-s22",
+            "was": "38.00"
+          }
+        ],
+        "Ski Bindings": [
+          {
+            "name": "Salomon Strive 16 Multinorm Ski Bindings 2026",
+            "pct": 41,
+            "price": "279.95",
+            "url": "https://skipro.com/products/striver-16-mn-binding-56w",
+            "was": "475.00"
+          },
+          {
+            "name": "Atomic Stage 10 Ski Bindings 2026",
+            "pct": 20,
+            "price": "159.95",
+            "url": "https://skipro.com/products/stage-10-binding-56w-1",
+            "was": "200.00"
+          },
+          {
+            "name": "Atomic Strive 14 Ski Bindings 2026",
+            "pct": 30,
+            "price": "209.95",
+            "url": "https://skipro.com/products/strive-14-binding-56w-1",
+            "was": "300.00"
+          }
+        ],
+        "Ski Boots": [
+          {
+            "name": "Tecnica Junior Mach 1 Ski Boot 2027",
+            "pct": 19,
+            "price": "279.99",
+            "url": "https://skipro.com/products/mach-1-jr-boot-56w",
+            "was": "345.00"
+          },
+          {
+            "name": "Tecnica Women's Cochise 105 Ski Boot 2027",
+            "pct": 19,
+            "price": "729.99",
+            "url": "https://skipro.com/products/cochise-105-boot-lds-56w",
+            "was": "900.00"
+          },
+          {
+            "name": "Tecnica Women's Mach BOA MV 95 Boot 2026",
+            "pct": 42,
+            "price": "489.95",
+            "url": "https://skipro.com/products/mach-boa-mv-95-boot-lds-56w",
+            "was": "850.00"
+          }
+        ],
+        "Skis": [
+          {
+            "name": "Blizzard Zero G 105 Skis 2026",
+            "pct": 17,
+            "price": "949.99",
+            "url": "https://skipro.com/products/zero-g-105-flat-56w",
+            "was": "1150.00"
+          },
+          {
+            "name": "Blizzard Women's Sheeva 9 Skis 2027",
+            "pct": 18,
+            "price": "799.99",
+            "url": "https://skipro.com/products/sheeva-9-flat-lds-56w",
+            "was": "975.00"
+          },
+          {
+            "name": "Blizzard Rustler 9 Skis 2027",
+            "pct": 18,
+            "price": "799.99",
+            "url": "https://skipro.com/products/rustler-9-flat-56w",
+            "was": "975.00"
+          }
+        ],
+        "Snowboard Bindings": [
+          {
+            "name": "Fix Junior's Next Snowboard Binding 2024",
+            "pct": 33,
+            "price": "99.95",
+            "url": "https://skipro.com/products/next-kids-jr-binding-34w",
+            "was": "149.99"
+          },
+          {
+            "name": "Fix Women's January Snowboard Binding 2024",
+            "pct": 25,
+            "price": "149.95",
+            "url": "https://skipro.com/products/january-w-binding-34w",
+            "was": "199.99"
+          },
+          {
+            "name": "Flux Women's DS Step On Snowboard Binding 2025",
+            "pct": 29,
+            "price": "269.95",
+            "url": "https://skipro.com/products/ds-step-on-w-binding-45w",
+            "was": "379.95"
+          }
+        ],
+        "Snowboard Boots": [
+          {
+            "name": "ThirtyTwo Junior's BOA Snowboard Boot 2025",
+            "pct": 24,
+            "price": "109.95",
+            "url": "https://skipro.com/products/kids-boa-boot-45w",
+            "was": "144.95"
+          },
+          {
+            "name": "ThirtyTwo Women's Shifty BOA Snowboard Boot 2025",
+            "pct": 21,
+            "price": "189.95",
+            "url": "https://skipro.com/products/shifty-boa-w-boot-45w",
+            "was": "239.95"
+          },
+          {
+            "name": "ThirtyTwo Women's STW Double Boa Snowboard Boot 2025",
+            "pct": 24,
+            "price": "219.95",
+            "url": "https://skipro.com/products/stw-double-boa-w-boot-45w",
+            "was": "289.95"
+          }
+        ],
+        "Snowboards": [
+          {
+            "name": "Endeavor Sentinel Snowboard 2025",
+            "pct": 28,
+            "price": "249.95",
+            "url": "https://skipro.com/products/sentinel-snowboard-45w",
+            "was": "349.00"
+          },
+          {
+            "name": "Lib Tech T. Rice Pro Camber Snowboard 2025",
+            "pct": 24,
+            "price": "529.95",
+            "url": "https://skipro.com/products/t-rice-pro-camber-45w",
+            "was": "699.95"
+          },
+          {
+            "name": "Sims ATV Snowboard 2025",
+            "pct": 26,
+            "price": "399.95",
+            "url": "https://skipro.com/products/atv-45w",
+            "was": "539.95"
+          }
+        ],
+        "Swim Jammer": [
+          {
+            "name": "Arena Halftone Men's Swim Jammer Suit",
+            "pct": 17,
+            "price": "49.95",
+            "url": "https://skipro.com/products/halftone-jammer-suit-m",
+            "was": "60.00"
+          },
+          {
+            "name": "Speedo Edge Splice Jammer Swimsuit",
+            "pct": 24,
+            "price": "44.95",
+            "url": "https://skipro.com/products/edge-splice-jammer-m",
+            "was": "59.50"
+          },
+          {
+            "name": "Arena Swim Jammer Solid",
+            "pct": 7,
+            "price": "49.95",
+            "url": "https://skipro.com/products/team-swim-jammer-solid-m",
+            "was": "54.00"
+          }
+        ],
+        "Swim One Piece Suits": [
+          {
+            "name": "Jolyn Brandon Onesie Suit",
+            "pct": 12,
+            "price": "59.95",
+            "url": "https://skipro.com/products/brandon-onesie-suit-l",
+            "was": "68.00"
+          },
+          {
+            "name": "Arena Animalier Swim Tech Back Suit",
+            "pct": 39,
+            "price": "47.95",
+            "url": "https://skipro.com/products/animalier-swimtechbk-suit-l",
+            "was": "78.00"
+          },
+          {
+            "name": "TYR Women's Diamondfit Transient Swimsuit",
+            "pct": 14,
+            "price": "59.95",
+            "url": "https://skipro.com/products/diamondfit-transt-suit-l",
+            "was": "69.99"
+          }
+        ],
+        "System Skis": [
+          {
+            "name": "Salomon Women's Stance 80 Skis with M10 Bindings 2027",
+            "pct": 15,
+            "price": "549.95",
+            "url": "https://skipro.com/products/stance-80-m10-lds-56w",
+            "was": "650.00"
+          },
+          {
+            "name": "Atomic Women's Cloud Q9 Skis with M10 Bindings 2026",
+            "pct": 50,
+            "price": "359.95",
+            "url": "https://skipro.com/products/cloud-q9-m10-lds-56w",
+            "was": "725.00"
+          },
+          {
+            "name": "K2 Women's Disruption MTI Skis with ERC 11 Bindings 2024",
+            "pct": 56,
+            "price": "419.95",
+            "url": "https://skipro.com/products/disruption-mti-erc11-lds-34w",
+            "was": "950.00"
+          }
+        ],
+        "Wake Surf Boards": [
+          {
+            "name": "Ronix H.O.M.E Carbon Pro M50 Wakesurf Board 2025",
+            "pct": 20,
+            "price": "799.99",
+            "url": "https://skipro.com/products/h-o-m-e-carbon-pro-m50-s25",
+            "was": "999.99"
+          },
+          {
+            "name": "Ronix Blunt Nose Skimmer Wakesurf Board 2025",
+            "pct": 20,
+            "price": "639.99",
+            "url": "https://skipro.com/products/blunt-nose-skimmer-s25",
+            "was": "799.99"
+          },
+          {
+            "name": "Hyperlite Darkstar Wakesurf Board 2025",
+            "pct": 15,
+            "price": "845.75",
+            "url": "https://skipro.com/products/darkstar-surf-s25",
+            "was": "995.00"
+          }
+        ],
+        "Wake Surf Fins": [
+          {
+            "name": "Hyperlite 4.75 Carbon Surf Fin Set w/Key 2023",
+            "pct": 13,
+            "price": "99.99",
+            "url": "https://skipro.com/products/4-75-carbon-fin-set-w-key-s23",
+            "was": "115.00"
+          },
+          {
+            "name": "Hyperlite 4.5 Riot Carbon Surf Fin Set 2023",
+            "pct": 14,
+            "price": "89.99",
+            "url": "https://skipro.com/products/4-5-riot-carbon-fin-set-s23",
+            "was": "105.00"
+          },
+          {
+            "name": "Hyperlite 3.5 Flux Fin Set w/Key 2023",
+            "pct": 33,
+            "price": "69.95",
+            "url": "https://skipro.com/products/3-5-flux-fin-set-w-key-s23",
+            "was": "105.00"
+          }
+        ],
+        "Wakeboard Boots & Bindings": [
+          {
+            "name": "Hyperlite Women's Syn Wakeboard Binding 2025",
+            "pct": 39,
+            "price": "249.95",
+            "url": "https://skipro.com/products/syn-binding-s25",
+            "was": "410.00"
+          },
+          {
+            "name": "Hyperlite Team OT Wakeboard Binding 2025",
+            "pct": 10,
+            "price": "369.95",
+            "url": "https://skipro.com/products/team-ot-binding-s25",
+            "was": "410.00"
+          },
+          {
+            "name": "Ronix RXT BOA Wakeboard Bindings 2024",
+            "pct": 40,
+            "price": "379.95",
+            "url": "https://skipro.com/products/rxt-boa-wake-boot-s24",
+            "was": "629.99"
+          }
+        ],
+        "Wakeboards": [
+          {
+            "name": "Ronix Women's Quarter Til Midnight Wakeboard 2025",
+            "pct": 41,
+            "price": "219.95",
+            "url": "https://skipro.com/products/quarter-til-midnight-bwf-s25",
+            "was": "369.99"
+          },
+          {
+            "name": "Ronix Parks Modello Wakeboard 2025",
+            "pct": 27,
+            "price": "329.95",
+            "url": "https://skipro.com/products/parks-modello-bwf-s25",
+            "was": "449.99"
+          },
+          {
+            "name": "Hyperlite Venice Wakeboard 2024",
+            "pct": 46,
+            "price": "219.95",
+            "url": "https://skipro.com/products/venice-bwf-s24",
+            "was": "405.00"
+          }
+        ],
+        "Water Ski Bindings": [
+          {
+            "name": "Radar Vector BOA Rear Waterski Boot 2023",
+            "pct": 21,
+            "price": "212.49",
+            "url": "https://skipro.com/products/vector-boa-rear-boot-s23",
+            "was": "269.99"
+          },
+          {
+            "name": "Radar Vector BOA ARTP 2023",
+            "pct": 15,
+            "price": "118.99",
+            "url": "https://skipro.com/products/vector-boa-artp-s23",
+            "was": "139.99"
+          },
+          {
+            "name": "HO Sports Ladies Stance Adjustable Rear Toe Plate 2022",
+            "pct": 31,
+            "price": "89.95",
+            "url": "https://skipro.com/products/wmn-stance-adj-rear-toe-pt-s22",
+            "was": "130.00"
+          }
+        ],
+        "Water Skis": [
+          {
+            "name": "HO Jamie B Syndicate Alpha Water Ski 2023",
+            "pct": 51,
+            "price": "1099.95",
+            "url": "https://skipro.com/products/jamie-b-syndicate-alpha-s23",
+            "was": "2240.00"
+          },
+          {
+            "name": "HO Sports Excel Combo Water Ski With Horse Shoe Bindings 2022",
+            "pct": 13,
+            "price": "199.99",
+            "url": "https://skipro.com/products/excel-combo-w-hs-s22",
+            "was": "230.00"
+          },
+          {
+            "name": "HO Sports Blast Combo Water Ski With Blaze Bindings 2022",
+            "pct": 14,
+            "price": "219.99",
+            "url": "https://skipro.com/products/blast-combo-w-blaze-s22",
+            "was": "255.00"
+          }
+        ],
+        "Winter Shoes": [
+          {
+            "name": "ThirtyTwo Lounger X Volcom Shoe 2025",
+            "pct": 24,
+            "price": "64.95",
+            "url": "https://skipro.com/products/the-lounger-x-volcom-shoe-45w",
+            "was": "84.95"
+          },
+          {
+            "name": "DC Reach Insulated Water Resistant Boot 2024",
+            "pct": 28,
+            "price": "129.95",
+            "url": "https://skipro.com/products/dc_reach_ins_m_boot_34w",
+            "was": "180.00"
+          },
+          {
+            "name": "Northside Toddler Flurrie Insulated Boot 2024",
+            "pct": 11,
+            "price": "39.95",
+            "url": "https://skipro.com/products/northside_toddler_flurrie_insulated_boot",
+            "was": "45.00"
+          }
+        ]
+      },
       "unmapped_types": [
         [
           "Ski Boots",
-          239
+          238
         ],
         [
           "Skis",
-          121
+          119
+        ],
+        [
+          "Snowboard Boots",
+          73
         ],
         [
           "Snowboard Bindings",
           69
-        ],
-        [
-          "Snowboard Boots",
-          68
         ],
         [
           "Snowboards",
@@ -366,11 +2481,7 @@
         ],
         [
           "NA",
-          6
-        ],
-        [
-          "Winter Shoes",
-          5
+          7
         ],
         [
           "Water Skis",
@@ -379,6 +2490,14 @@
         [
           "Rash Guard",
           5
+        ],
+        [
+          "One Piece Suits",
+          4
+        ],
+        [
+          "Winter Shoes",
+          4
         ],
         [
           "Wake Surf Fins",
@@ -390,10 +2509,6 @@
         ],
         [
           "Boot Bags",
-          3
-        ],
-        [
-          "One Piece Suits",
           3
         ],
         [
@@ -491,9 +2606,367 @@
       ]
     },
     "The Pro Ski and Ride": {
+      "excluded": {
+        "another sport's clothing": {
+          "count": 1,
+          "samples": [
+            {
+              "name": "Hot Chillys Women's Micro-Elite Chamois Premiere Capri Tight (Final Sale)",
+              "pct": 85,
+              "price": "10.00",
+              "url": "https://theproskiandride.com/products/hot-chillys-womens-micro-elite-chamois-premiere-capri-tight",
+              "was": "65.00"
+            }
+          ]
+        }
+      },
       "marked_down": 138,
       "products": 149,
       "sold_out": 0,
+      "unmapped_samples": {
+        "Accessory": [
+          {
+            "name": "The Pro Ski and Ride Logo Sunscreen SPF 30 Lip Balm",
+            "pct": 50,
+            "price": "2.50",
+            "url": "https://theproskiandride.com/products/the-pro-logo-sunscreen-spf-30-lip-balm",
+            "was": "5.00"
+          },
+          {
+            "name": "The Pro Ski and Ride Logo Sunglasses",
+            "pct": 50,
+            "price": "10.00",
+            "url": "https://theproskiandride.com/products/the-pro-logo-sunglasses",
+            "was": "20.00"
+          },
+          {
+            "name": "The Pro Ski and Ride Logo Can Cooler",
+            "pct": 50,
+            "price": "5.00",
+            "url": "https://theproskiandride.com/products/the-pro-logo-can-cooler",
+            "was": "10.00"
+          }
+        ],
+        "Bindings": [
+          {
+            "name": "Marker Royal Family Ski Binding Brakes (Final Sale)",
+            "pct": 17,
+            "price": "50.00",
+            "url": "https://theproskiandride.com/products/marker-royal-family-ski-binding-brakes",
+            "was": "59.99"
+          },
+          {
+            "name": "St\u00f6ckli WRT WC DH-D40 Race Plate (Final Sale)",
+            "pct": 35,
+            "price": "150.00",
+            "url": "https://theproskiandride.com/products/stockli-wrt-wc-dh-d40-race-plate",
+            "was": "230.00"
+          }
+        ],
+        "Boot Fitting": [
+          {
+            "name": "Roxa Replacement Alpine Ski Boot Soles (Final Sale)",
+            "pct": 60,
+            "price": "20.00",
+            "url": "https://theproskiandride.com/products/roxa-replacement-alpine-soles-final-sale",
+            "was": "50.00"
+          },
+          {
+            "name": "Roxa Replacement GripWalk Ski Boot Soles (Final Sale)",
+            "pct": 40,
+            "price": "30.00",
+            "url": "https://theproskiandride.com/products/roxa-replacement-gripwalk-ski-boot-soles",
+            "was": "50.00"
+          },
+          {
+            "name": "Head Edge/Kaliber Alpine Heels and Toes (Final Sale)",
+            "pct": 50,
+            "price": "30.00",
+            "url": "https://theproskiandride.com/products/head-edge-and-kaliber-heels-and-toes-final-sale",
+            "was": "60.00"
+          }
+        ],
+        "Clothing": [
+          {
+            "name": "POC Skin GS Jr Ski Race Suit",
+            "pct": 20,
+            "price": "384.00",
+            "url": "https://theproskiandride.com/products/poc-skin-gs-jr-ski-race-suit",
+            "was": "480.00"
+          },
+          {
+            "name": "POC Skin GS Ski Race Suit",
+            "pct": 20,
+            "price": "584.00",
+            "url": "https://theproskiandride.com/products/poc-skin-gs-race-suit",
+            "was": "730.00"
+          }
+        ],
+        "Demo Ski Boots": [
+          {
+            "name": "Roxa Element 120 Demo Ski Boots 2026 (Final Sale)",
+            "pct": 77,
+            "price": "150.00",
+            "url": "https://theproskiandride.com/products/roxa-element-120-demo-ski-boots-2026-final-sale",
+            "was": "649.95"
+          }
+        ],
+        "Demo Skis": [
+          {
+            "name": "Volkl Mantra M7 96 Demo Skis 2026 - 170 cm",
+            "pct": 46,
+            "price": "650.00",
+            "url": "https://theproskiandride.com/products/volkl-mantra-m7-96-demo-skis-170-cm",
+            "was": "1200.00"
+          },
+          {
+            "name": "Fischer RC4 CT Demo Skis w/ RC4 Z17 Bindings - 175 cm",
+            "pct": 59,
+            "price": "700.00",
+            "url": "https://theproskiandride.com/products/fischer-rc4-ct-demo-skis-w-rc4-z17-bindings-175-cm",
+            "was": "1700.00"
+          },
+          {
+            "name": "Kastle MX88 Demo Skis 2027 - 181 cm",
+            "pct": 48,
+            "price": "700.00",
+            "url": "https://theproskiandride.com/products/kastle-mx88-demo-skis-181-cm",
+            "was": "1349.00"
+          }
+        ],
+        "Gear Bag": [
+          {
+            "name": "Athalon Tri-Athalon Boot Bag",
+            "pct": 30,
+            "price": "52.50",
+            "url": "https://theproskiandride.com/products/athalon-tri-athalon-boot-bag",
+            "was": "75.00"
+          },
+          {
+            "name": "Athalon Deluxe 2-Piece Ski & Boot Bag Set with Accessory Bag",
+            "pct": 30,
+            "price": "69.97",
+            "url": "https://theproskiandride.com/products/athalon-deluxe-2-piece-ski-boot-bag-set-with-accessory-bag",
+            "was": "99.95"
+          },
+          {
+            "name": "Athalon Snowboard Bag - 170 cm",
+            "pct": 30,
+            "price": "49.00",
+            "url": "https://theproskiandride.com/products/athalon-snowboard-bag-165-cm",
+            "was": "70.00"
+          }
+        ],
+        "Gloves & Mittens": [
+          {
+            "name": "Wells Lamont Lifty Glove",
+            "pct": 20,
+            "price": "47.99",
+            "url": "https://theproskiandride.com/products/wells-lamont-lifty-glove",
+            "was": "59.99"
+          },
+          {
+            "name": "Leki Copper 3D Pro Gloves",
+            "pct": 25,
+            "price": "105.00",
+            "url": "https://theproskiandride.com/products/leki-copper-3d-pro-gloves",
+            "was": "139.95"
+          },
+          {
+            "name": "Leki Copper S Women's Gloves",
+            "pct": 20,
+            "price": "95.96",
+            "url": "https://theproskiandride.com/products/leki-copper-s-womens-glove",
+            "was": "119.95"
+          }
+        ],
+        "Goggles": [
+          {
+            "name": "Giro Method Goggles (2 Lenses Included)",
+            "pct": 20,
+            "price": "120.00",
+            "url": "https://theproskiandride.com/products/giro-method-goggles",
+            "was": "150.00"
+          },
+          {
+            "name": "Giro Axis Goggles (2 Lenses Included)",
+            "pct": 20,
+            "price": "152.00",
+            "url": "https://theproskiandride.com/products/giro-axis-goggles-2-lenses-included",
+            "was": "190.00"
+          },
+          {
+            "name": "Giro Ella Goggles (2 Lenses Included)",
+            "pct": 20,
+            "price": "152.00",
+            "url": "https://theproskiandride.com/products/giro-ella-womens-goggles",
+            "was": "190.00"
+          }
+        ],
+        "Helmet": [
+          {
+            "name": "Giro Neo Mips Helmet 2025",
+            "pct": 20,
+            "price": "116.00",
+            "url": "https://theproskiandride.com/products/giro-neo-mips-helmet-2025",
+            "was": "145.00"
+          },
+          {
+            "name": "Giro Ratio Mips Helmet",
+            "pct": 20,
+            "price": "96.00",
+            "url": "https://theproskiandride.com/products/giro-ratio-mips-helmet",
+            "was": "120.00"
+          },
+          {
+            "name": "Giro Ceva Mips Helmet",
+            "pct": 20,
+            "price": "96.00",
+            "url": "https://theproskiandride.com/products/giro-ceva-mips-helmet",
+            "was": "120.00"
+          }
+        ],
+        "Poles": [
+          {
+            "name": "Leki WCR Lite SL 3D Poles 2026",
+            "pct": 21,
+            "price": "109.95",
+            "url": "https://theproskiandride.com/products/leki-wcr-lite-sl-3d-poles",
+            "was": "139.95"
+          },
+          {
+            "name": "Leki WCR Lite GS 3D Poles 2026",
+            "pct": 44,
+            "price": "90.00",
+            "url": "https://theproskiandride.com/products/leki-wcr-lite-gs-3d-poles",
+            "was": "159.95"
+          },
+          {
+            "name": "Leki WCR SL 3D Ski Poles 2026",
+            "pct": 43,
+            "price": "120.00",
+            "url": "https://theproskiandride.com/products/leki-wcr-sl-3d-poles",
+            "was": "209.95"
+          }
+        ],
+        "Shot Skis": [
+          {
+            "name": "The Pro Ski and Ride Bad Dog - Vintage Shot Skis",
+            "pct": 30,
+            "price": "105.00",
+            "url": "https://theproskiandride.com/products/woody-vintage-shot-skis",
+            "was": "150.00"
+          },
+          {
+            "name": "The Pro Ski and Ride Elan Yugo - Vintage Shot Skis",
+            "pct": 36,
+            "price": "80.00",
+            "url": "https://theproskiandride.com/products/elan-yugo-vintage-shot-skis",
+            "was": "125.00"
+          },
+          {
+            "name": "The Pro Ski and Ride Guanajuato - Vintage Shot Skis",
+            "pct": 43,
+            "price": "85.00",
+            "url": "https://theproskiandride.com/products/guanajuato-vintage-shot-skis",
+            "was": "150.00"
+          }
+        ],
+        "Ski Boots": [
+          {
+            "name": "Head Edge 130 GW Ski Boots 2025 (Final Sale)",
+            "pct": 66,
+            "price": "275.00",
+            "url": "https://theproskiandride.com/products/head-edge-130-gw-ski-boots-2025",
+            "was": "800.00"
+          },
+          {
+            "name": "Head Formula 95 W LV GW Ski Boots 2026",
+            "pct": 45,
+            "price": "399.95",
+            "url": "https://theproskiandride.com/products/head-formula-95-w-lv-gw-ski-boots-2026",
+            "was": "725.00"
+          },
+          {
+            "name": "Atomic Hawx Prime 105 S BOA W Ski Boots 2026",
+            "pct": 40,
+            "price": "499.95",
+            "url": "https://theproskiandride.com/products/atomic-hawx-prime-105-s-boa-w-ski-boots-2026",
+            "was": "830.00"
+          }
+        ],
+        "Skis": [
+          {
+            "name": "Kastle RX8 Skis 2025 (Bindings Mounted)",
+            "pct": 42,
+            "price": "350.00",
+            "url": "https://theproskiandride.com/products/kastle-rx8-skis-2025-bindings-included",
+            "was": "599.00"
+          },
+          {
+            "name": "Kastle M9 82 Skis 2026 (Bindings Included)",
+            "pct": 53,
+            "price": "465.99",
+            "url": "https://theproskiandride.com/products/kastle-m9-82-skis-2026-bindings-included",
+            "was": "985.00"
+          },
+          {
+            "name": "Elan Element 74 Blue Shift Skis 2026 (Bindings Mounted)",
+            "pct": 19,
+            "price": "349.00",
+            "url": "https://theproskiandride.com/products/elan-element-74-blue-shift-skis-2026-bindings-included",
+            "was": "429.99"
+          }
+        ],
+        "Snowboard Bindings": [
+          {
+            "name": "Nidecker Kaon Snowboard Bindings 2026",
+            "pct": 30,
+            "price": "174.96",
+            "url": "https://theproskiandride.com/products/nidecker-kaon-snowboard-bindings-2026",
+            "was": "249.95"
+          }
+        ],
+        "Snowboard Boots": [
+          {
+            "name": "Nidecker Sierra W Snowboard Boots 2025",
+            "pct": 32,
+            "price": "150.00",
+            "url": "https://theproskiandride.com/products/nidecker-sierra-w-snowboard-boots-2025",
+            "was": "219.95"
+          },
+          {
+            "name": "Deeluxe Unisex Team Pro Snowboard Boots (Final Sale)",
+            "pct": 40,
+            "price": "190.00",
+            "url": "https://theproskiandride.com/products/deeluxe-unisex-team-pro-snowboard-boots-2025",
+            "was": "319.00"
+          },
+          {
+            "name": "Deeluxe AREth Rin Snowboard Boots 2026 (Final Sale)",
+            "pct": 46,
+            "price": "200.00",
+            "url": "https://theproskiandride.com/products/deeluxe-areth-rin-snowboard-boots-2026",
+            "was": "370.00"
+          }
+        ],
+        "Snowboards": [
+          {
+            "name": "Nidecker Astral Snowboard 2026",
+            "pct": 41,
+            "price": "269.99",
+            "url": "https://theproskiandride.com/products/nidecker-astral-snowboard-2026",
+            "was": "459.95"
+          },
+          {
+            "name": "Arbor Coda Snowboard 2026",
+            "pct": 40,
+            "price": "359.95",
+            "url": "https://theproskiandride.com/products/arbor-coda-snowboard-2026",
+            "was": "600.00"
+          }
+        ]
+      },
       "unmapped_types": [
         [
           "Ski Boots",
@@ -569,6 +3042,583 @@
       "marked_down": 541,
       "products": 541,
       "sold_out": 0,
+      "unmapped_samples": {
+        "A G M": [
+          {
+            "name": "686 GORE-TEX Linear Glove 2025",
+            "pct": 40,
+            "price": "41.97",
+            "url": "https://www.utahskis.com/products/686-gore-tex-linear-glove-2025",
+            "was": "69.95"
+          },
+          {
+            "name": "Deathgrip Gloves Zombie Long Cut Glove 2025",
+            "pct": 40,
+            "price": "83.40",
+            "url": "https://www.utahskis.com/products/deathgrip-gloves-zombie-long-cut-glove-2025",
+            "was": "139.00"
+          },
+          {
+            "name": "Handout Gloves Pro Gloves 2024",
+            "pct": 40,
+            "price": "89.40",
+            "url": "https://www.utahskis.com/products/handout-gloves-pro-gloves-2024",
+            "was": "149.00"
+          }
+        ],
+        "A G W": [
+          {
+            "name": "686 Gore-Tex Smarty 3-In-1 Womens Gauntlet Glove 2025",
+            "pct": 40,
+            "price": "53.97",
+            "url": "https://www.utahskis.com/products/686-gore-tex-smarty-3-in-1-gauntlet-womens-glove-2025",
+            "was": "89.95"
+          },
+          {
+            "name": "Dakine Womens Sequoia Gore-Tex Glove 2026",
+            "pct": 40,
+            "price": "48.00",
+            "url": "https://www.utahskis.com/products/dakine-womens-sequoia-gore-tex-glove-2026",
+            "was": "80.00"
+          },
+          {
+            "name": "686 Gore-Tex Linear Womens Glove 2025",
+            "pct": 40,
+            "price": "41.97",
+            "url": "https://www.utahskis.com/products/686-w-gore-tex-linear-glove-2025",
+            "was": "69.95"
+          }
+        ],
+        "A H N": [
+          {
+            "name": "Roxy Blizzard Womens Collar 2025",
+            "pct": 40,
+            "price": "25.77",
+            "url": "https://www.utahskis.com/products/roxy-blizzard-womens-collar-2025",
+            "was": "42.95"
+          },
+          {
+            "name": "Roxy Winter Womens Collar 2024",
+            "pct": 40,
+            "price": "25.77",
+            "url": "https://www.utahskis.com/products/roxy-winter-womens-collar-2024",
+            "was": "42.95"
+          },
+          {
+            "name": "Roxy Winter Chunky Collar 2025",
+            "pct": 40,
+            "price": "25.77",
+            "url": "https://www.utahskis.com/products/roxy-winter-chunky-collar-2025",
+            "was": "42.95"
+          }
+        ],
+        "A M J": [
+          {
+            "name": "Dakine Kids Tracker Mitt 2025",
+            "pct": 40,
+            "price": "27.00",
+            "url": "https://www.utahskis.com/products/dakine-kids-tracker-mitt-2025",
+            "was": "45.00"
+          },
+          {
+            "name": "Dakine Kids Tracker Mitts 2026",
+            "pct": 40,
+            "price": "30.00",
+            "url": "https://www.utahskis.com/products/dakine-kids-tracker-mitts-2026",
+            "was": "50.00"
+          },
+          {
+            "name": "Dakine Kids Avenger Gore-Tex Mitts 2026",
+            "pct": 40,
+            "price": "43.20",
+            "url": "https://www.utahskis.com/products/dakine-kids-avenger-gore-tex-mitts-2026",
+            "was": "72.00"
+          }
+        ],
+        "A M M": [
+          {
+            "name": "Dakine Mens Titan Gore-Tex Mitts 2025",
+            "pct": 40,
+            "price": "48.00",
+            "url": "https://www.utahskis.com/products/dakine-mens-titan-gore-tex-mitts-2026",
+            "was": "80.00"
+          },
+          {
+            "name": "Dakine Nova Mitt 2025",
+            "pct": 40,
+            "price": "30.00",
+            "url": "https://www.utahskis.com/products/dakine-nova-mitt-2026",
+            "was": "50.00"
+          },
+          {
+            "name": "Dakine Fillmore Trigger Mitt 2023",
+            "pct": 40,
+            "price": "45.00",
+            "url": "https://www.utahskis.com/products/dakine-fillmore-trigger-mitt-2023",
+            "was": "75.00"
+          }
+        ],
+        "A M T": [
+          {
+            "name": "Dakine Toddler Scrambler Mitts 2025",
+            "pct": 40,
+            "price": "18.00",
+            "url": "https://www.utahskis.com/products/dakine-toddler-scrambler-mitts-2026",
+            "was": "30.00"
+          },
+          {
+            "name": "Dakine Toddler Brat Mitts 2025",
+            "pct": 40,
+            "price": "18.00",
+            "url": "https://www.utahskis.com/products/dakine-toddler-brat-mitts-2026",
+            "was": "30.00"
+          },
+          {
+            "name": "Dakine Toddler Scrambler Mitt 2025",
+            "pct": 40,
+            "price": "21.00",
+            "url": "https://www.utahskis.com/products/dakine-toddler-scrambler-mitt-2025",
+            "was": "35.00"
+          }
+        ],
+        "A M W": [
+          {
+            "name": "Dakine Womens Sequoia Gore-Tex Mitt 2025",
+            "pct": 40,
+            "price": "48.00",
+            "url": "https://www.utahskis.com/products/dakine-womens-sequoia-gore-tex-mitt-2026",
+            "was": "80.00"
+          },
+          {
+            "name": "Dakine Galaxy GORE-TEX Womens Mitt 2024",
+            "pct": 40,
+            "price": "66.00",
+            "url": "https://www.utahskis.com/products/dakine-galaxy-gore-tex-womens-mitt-2024",
+            "was": "110.00"
+          },
+          {
+            "name": "Burton Profile Womens Mittens 2024",
+            "pct": 40,
+            "price": "29.97",
+            "url": "https://www.utahskis.com/products/burton-profile-womens-mittens-2024",
+            "was": "49.95"
+          }
+        ],
+        "E G A": [
+          {
+            "name": "Smith Squad Goggles 2026",
+            "pct": 40,
+            "price": "77.40",
+            "url": "https://www.utahskis.com/products/smith-squad-goggles-2026",
+            "was": "129.00"
+          },
+          {
+            "name": "Smith Squad XL Goggles 2025",
+            "pct": 55,
+            "price": "69.95",
+            "url": "https://www.utahskis.com/products/smith-squad-xl-goggles-2025",
+            "was": "155.00"
+          },
+          {
+            "name": "Oakley Line Miner Pro M Goggles 2026",
+            "pct": 40,
+            "price": "190.20",
+            "url": "https://www.utahskis.com/products/oakley-line-miner-pro-m-goggles-2026",
+            "was": "317.00"
+          }
+        ],
+        "H B M": [
+          {
+            "name": "Sims ATV Camber Snowboard 2023",
+            "pct": 52,
+            "price": "289.99",
+            "url": "https://www.utahskis.com/products/sims-atv-camber-snowboard-2023",
+            "was": "599.99"
+          },
+          {
+            "name": "Salomon Craft LTD Snowboard 2026",
+            "pct": 31,
+            "price": "329.97",
+            "url": "https://www.utahskis.com/products/salomon-craft-ltd-snowboard-2026",
+            "was": "479.95"
+          },
+          {
+            "name": "Salomon Jetstream Mens Snowboard 2026",
+            "pct": 40,
+            "price": "389.97",
+            "url": "https://www.utahskis.com/products/0198720047518-0198720047532-0198720047563-hardgoods-l47945800-men-season-2026-snowboard-snowboards-width-regular-skill-level-advanced-skill-level-expert-snowboards-best-use-all-mountain-snowboards-best-use-freestyle-snowboards-shape-directional-flex-stiff",
+            "was": "649.95"
+          }
+        ],
+        "H B W": [
+          {
+            "name": "Nidecker Cheat Code Womens Snowboard 2026",
+            "pct": 40,
+            "price": "257.97",
+            "url": "https://www.utahskis.com/products/nidecker-cheat-code-womens-snowboard-2026",
+            "was": "429.95"
+          },
+          {
+            "name": "Burton Hideaway Womens Snowboard 2026",
+            "pct": 35,
+            "price": "305.47",
+            "url": "https://www.utahskis.com/products/burton-hideaway-womens-snowboard-2025",
+            "was": "469.95"
+          },
+          {
+            "name": "Burton Yeasayer Womens Snowboard 2026",
+            "pct": 35,
+            "price": "344.47",
+            "url": "https://www.utahskis.com/products/burton-yeasayer-womens-snowboard-2026",
+            "was": "529.95"
+          }
+        ],
+        "H D M": [
+          {
+            "name": "K2 Sonic Mens Snowboard Bindings 2026",
+            "pct": 40,
+            "price": "125.97",
+            "url": "https://www.utahskis.com/products/k2-sonic-mens-snowboard-bindings-2026",
+            "was": "209.95"
+          },
+          {
+            "name": "Arbor Spruce Mens Snowboard Bindings 2026",
+            "pct": 30,
+            "price": "139.97",
+            "url": "https://www.utahskis.com/products/arbor-spruce-snowboard-bindings-2026",
+            "was": "199.95"
+          },
+          {
+            "name": "Burton Step On Reflex Mens Snowboard Bindings 2026",
+            "pct": 35,
+            "price": "214.47",
+            "url": "https://www.utahskis.com/products/burton-step-on-reflex-mens-snowboard-bindings-2026",
+            "was": "329.95"
+          }
+        ],
+        "H D W": [
+          {
+            "name": "Arbor Sequoia Womens Snowboard Bindings 2025",
+            "pct": 40,
+            "price": "149.97",
+            "url": "https://www.utahskis.com/products/arbor-sequoia-2025",
+            "was": "249.99"
+          },
+          {
+            "name": "Arbor Acacia Womens Snowboard Bindings 2026",
+            "pct": 30,
+            "price": "139.97",
+            "url": "https://www.utahskis.com/products/arbor-acacia-snowboard-bindings-2026",
+            "was": "199.95"
+          },
+          {
+            "name": "K2 Cassette Womens Snowboard Bindings 2026",
+            "pct": 40,
+            "price": "125.97",
+            "url": "https://www.utahskis.com/products/k2-cassette-womens-snowboard-bindings-2026",
+            "was": "209.95"
+          }
+        ],
+        "H H M": [
+          {
+            "name": "Giro Scale Helmet 2025",
+            "pct": 17,
+            "price": "74.97",
+            "url": "https://www.utahskis.com/products/giro-scale-helmet-2025",
+            "was": "90.00"
+          },
+          {
+            "name": "Giro Ratio Men's Helmet 2025",
+            "pct": 55,
+            "price": "44.95",
+            "url": "https://www.utahskis.com/products/giro-ratio-mens-helmet-2025",
+            "was": "100.00"
+          },
+          {
+            "name": "Oakley Mod1 Pro Mips Helmet 2027",
+            "pct": 20,
+            "price": "124.00",
+            "url": "https://www.utahskis.com/products/oakley-mod1-pro-mips-helmet-2027",
+            "was": "155.00"
+          }
+        ],
+        "H H W": [
+          {
+            "name": "Smith Allure Mips Womens Helmet 2023",
+            "pct": 55,
+            "price": "69.00",
+            "url": "https://www.utahskis.com/products/smith-allure-mips-womens-helmet-22-23",
+            "was": "155.00"
+          },
+          {
+            "name": "Smith Vantage Mips Womens Helmet 2025",
+            "pct": 53,
+            "price": "129.00",
+            "url": "https://www.utahskis.com/products/smith-vantage-mips-womens-helmet-2025",
+            "was": "275.00"
+          },
+          {
+            "name": "Smith Descend MIPS Womens Helmet 2026",
+            "pct": 40,
+            "price": "96.00",
+            "url": "https://www.utahskis.com/products/smith-descend-mips-womens-helmet-2026",
+            "was": "160.00"
+          }
+        ],
+        "H M W": [
+          {
+            "name": "Swix Diamond Round Pocket Stone 2026",
+            "pct": 32,
+            "price": "16.99",
+            "url": "https://www.utahskis.com/products/swix-diamond-round-pocket-stone-2026",
+            "was": "25.00"
+          },
+          {
+            "name": "Swix The Pit Kit 2026",
+            "pct": 33,
+            "price": "39.99",
+            "url": "https://www.utahskis.com/products/swix-the-pit-kit-2026",
+            "was": "60.00"
+          },
+          {
+            "name": "Dakine High Octane Rub On Wax 2025",
+            "pct": 25,
+            "price": "18.74",
+            "url": "https://www.utahskis.com/products/dakine-high-octane-rub-on-wax",
+            "was": "24.99"
+          }
+        ],
+        "H O J": [
+          {
+            "name": "Rossignol Comp J4 Kids Ski Boots 2026",
+            "pct": 48,
+            "price": "98.97",
+            "url": "https://www.utahskis.com/products/rossignol-comp-j4-kids-ski-boots-2026",
+            "was": "189.95"
+          },
+          {
+            "name": "Rossignol Comp J3 Kids Ski Boots 2027",
+            "pct": 21,
+            "price": "134.95",
+            "url": "https://www.utahskis.com/products/rossignol-comp-j3-kids-ski-boots-2027",
+            "was": "169.95"
+          },
+          {
+            "name": "Rossignol Comp J4 Kids Ski Boots 2027",
+            "pct": 18,
+            "price": "154.95",
+            "url": "https://www.utahskis.com/products/rossignol-comp-j4-kids-ski-boots-2027",
+            "was": "189.95"
+          }
+        ],
+        "H O M": [
+          {
+            "name": "Atomic Hawx Prime 110 BOA Mens Ski Boots 2026",
+            "pct": 51,
+            "price": "369.97",
+            "url": "https://www.utahskis.com/products/atomic-hawx-prime-110-boa-mens-ski-boots-2026",
+            "was": "755.00"
+          },
+          {
+            "name": "Dalbello Sports Cabrio Max IF Mens Ski Boots 2025",
+            "pct": 50,
+            "price": "249.99",
+            "url": "https://www.utahskis.com/products/dalbello-sports-cabrio-max-if-mens-ski-boots-2025",
+            "was": "499.99"
+          },
+          {
+            "name": "Dalbello Sports Cabrio Lv Free 120 Ski Boots 2026",
+            "pct": 55,
+            "price": "349.99",
+            "url": "https://www.utahskis.com/products/dalbello-sports-cabrio-lv-free-120-ski-boots-2025",
+            "was": "779.99"
+          }
+        ],
+        "H O W": [
+          {
+            "name": "Rossignol Pure 70 Womens Ski Boots 2026",
+            "pct": 43,
+            "price": "199.95",
+            "url": "https://www.utahskis.com/products/rossignol-pure-70-womens-ski-boots-2026",
+            "was": "349.95"
+          },
+          {
+            "name": "Atomic Hawx Prime 85 BOA Womens Ski Boots 2026",
+            "pct": 52,
+            "price": "299.97",
+            "url": "https://www.utahskis.com/products/atomic-hawx-prime-85-boa-womens-ski-boots-2026",
+            "was": "620.00"
+          },
+          {
+            "name": "Salomon Select HV 70 Womens Ski Boots 2025",
+            "pct": 42,
+            "price": "219.00",
+            "url": "https://www.utahskis.com/products/salomon-select-hv-70-womens-ski-boots-2025",
+            "was": "379.95"
+          }
+        ],
+        "H P A": [
+          {
+            "name": "Scott 540 Pro Ski Poles 2025",
+            "pct": 52,
+            "price": "29.00",
+            "url": "https://www.utahskis.com/products/scott-540-pro-2025",
+            "was": "59.99"
+          },
+          {
+            "name": "Scott 540 Pro Ski Poles 2026",
+            "pct": 35,
+            "price": "39.00",
+            "url": "https://www.utahskis.com/products/scott-540-pro-ski-poles-2026",
+            "was": "60.00"
+          },
+          {
+            "name": "Scott Signature Ski Poles 2025",
+            "pct": 51,
+            "price": "39.00",
+            "url": "https://www.utahskis.com/products/scott-signature-ski-poles-2025",
+            "was": "80.00"
+          }
+        ],
+        "H P J": [
+          {
+            "name": "Swix Tech Jr. Kids Ski Poles 2026",
+            "pct": 36,
+            "price": "15.99",
+            "url": "https://www.utahskis.com/products/swix-tech-jr-kids-ski-poles-2026",
+            "was": "25.00"
+          },
+          {
+            "name": "Rossignol Tactic Jr Ski Poles 2026",
+            "pct": 35,
+            "price": "32.47",
+            "url": "https://www.utahskis.com/products/rossignol-tactic-junior-ski-poles-2026",
+            "was": "49.95"
+          },
+          {
+            "name": "Scott Element Jr Kids Ski Poles 2025",
+            "pct": 42,
+            "price": "29.00",
+            "url": "https://www.utahskis.com/products/scott-element-jr-kids-ski-poles-2025",
+            "was": "49.99"
+          }
+        ],
+        "H S J": [
+          {
+            "name": "Rossignol Soul Kid Skis + Team4 Bindings 2027",
+            "pct": 16,
+            "price": "209.97",
+            "url": "https://www.utahskis.com/products/rossignol-soul-kid-team-4-kids-skis-2027",
+            "was": "249.95"
+          },
+          {
+            "name": "Rossignol Sender Kid Skis + Team 4 Bindings 2027",
+            "pct": 16,
+            "price": "209.97",
+            "url": "https://www.utahskis.com/products/rossignol-sender-kid-team-4-skis-2027",
+            "was": "249.95"
+          },
+          {
+            "name": "Rossignol Sender Soul Jr Skis + Kid4 Bindings 2027",
+            "pct": 20,
+            "price": "219.97",
+            "url": "https://www.utahskis.com/products/rossignol-soul-jr-kid-4-kids-skis-2027",
+            "was": "274.95"
+          }
+        ],
+        "H S M": [
+          {
+            "name": "Rossignol Sender Soul Pro Mens Skis + XP10 Bindings 2026",
+            "pct": 36,
+            "price": "289.97",
+            "url": "https://www.utahskis.com/products/rossignol-sender-soul-pro-xp10-mens-skis-2026",
+            "was": "449.95"
+          },
+          {
+            "name": "Atomic Bent 100 Mens Skis 2026",
+            "pct": 40,
+            "price": "389.97",
+            "url": "https://www.utahskis.com/products/atomic-bent-100-mens-skis-2026",
+            "was": "649.95"
+          },
+          {
+            "name": "Atomic Bent Chetler 120 Mens Skis 2026",
+            "pct": 41,
+            "price": "499.97",
+            "url": "https://www.utahskis.com/products/atomic-bent-chetler-120-mens-skis-2026",
+            "was": "849.95"
+          }
+        ],
+        "H S W": [
+          {
+            "name": "Rossignol Rallybird Soul Pro Womens Skis + XP10 Bindings 2026",
+            "pct": 36,
+            "price": "289.97",
+            "url": "https://www.utahskis.com/products/rossignol-rallybird-soul-pro-xp10-womens-skis-2026",
+            "was": "449.95"
+          },
+          {
+            "name": "K2 Reckoner 102 Womens Skis 2027",
+            "pct": 40,
+            "price": "389.97",
+            "url": "https://www.utahskis.com/products/k2-reckoner-102-womens-skis-2027",
+            "was": "649.95"
+          },
+          {
+            "name": "Rossignol Rallybird Soul 92 Womens Skis 2026",
+            "pct": 25,
+            "price": "449.97",
+            "url": "https://www.utahskis.com/products/rossignol-rallybird-soul-92-womens-skis-2026",
+            "was": "599.95"
+          }
+        ],
+        "H T M": [
+          {
+            "name": "K2 Raider Mens Snowboard Boots 2026",
+            "pct": 40,
+            "price": "167.97",
+            "url": "https://www.utahskis.com/products/k2-raider-mens-snowboard-boots-2026",
+            "was": "279.95"
+          },
+          {
+            "name": "Burton Highshot Step On Snowboard Boots 2026",
+            "pct": 35,
+            "price": "259.97",
+            "url": "https://www.utahskis.com/products/burton-highshot-step-on-snowboard-boots-2026",
+            "was": "399.95"
+          },
+          {
+            "name": "Salomon Launch Mens BOA Snowboard Boots 2026",
+            "pct": 40,
+            "price": "227.97",
+            "url": "https://www.utahskis.com/products/0195751657778-0195751657792-0195751657839-0195751657846-0195751657860-0195751657884-black-hardgoods-l47403000-men-sbboot-season-2026-snowboard-boots-lacing-type-boa-skill-level-beginner-skill-level-intermediateflex-medium-snowboard-boots-wide-no-gender-me",
+            "was": "379.95"
+          }
+        ],
+        "H T W": [
+          {
+            "name": "Salomon Pearl BOA Womens Snowboard Boots 2026",
+            "pct": 40,
+            "price": "167.97",
+            "url": "https://www.utahskis.com/products/0195751014052-0195751014076-0195751014090-0195751014113-0195751014137-black-category-snowboard-boots-collection-snowboard-flex-soft-hardgoods-l41703900-sbboot-season-2026-skill-level-beginner-skill-level-intermediate-snowboard-boots-best-use-all-mountain",
+            "was": "279.95"
+          },
+          {
+            "name": "Ride Hera Womens Snowboard Boots 2026",
+            "pct": 40,
+            "price": "227.97",
+            "url": "https://www.utahskis.com/products/ride-hera-womens-snowboard-boots-2026",
+            "was": "379.95"
+          },
+          {
+            "name": "K2 Haven Womens Snowboard Boots 2026",
+            "pct": 40,
+            "price": "167.97",
+            "url": "https://www.utahskis.com/products/k2-haven-womens-snowboarad-boots-2026",
+            "was": "279.95"
+          }
+        ]
+      },
       "unmapped_types": [
         [
           "E G A",
@@ -793,9 +3843,631 @@
       ]
     },
     "Willis Ski and Board": {
+      "excluded": {
+        "11% off (< 20% for apparel)": {
+          "count": 1,
+          "samples": [
+            {
+              "name": "Armada Icon Tee Mens",
+              "pct": 11,
+              "price": "24.95",
+              "url": "https://www.willisskiandboard.com/products/armada-icon-tee-mens",
+              "was": "27.95"
+            }
+          ]
+        },
+        "20% off (< 20% for apparel)": {
+          "count": 3,
+          "samples": [
+            {
+              "name": "Armada Addisen Womens Jacket",
+              "pct": 20,
+              "price": "239.96",
+              "url": "https://www.willisskiandboard.com/products/armada-addisen-womens-jacket",
+              "was": "299.95"
+            },
+            {
+              "name": "Armada Utility Mens Jacket",
+              "pct": 20,
+              "price": "255.96",
+              "url": "https://www.willisskiandboard.com/products/armada-utility-mens-jacket",
+              "was": "319.95"
+            },
+            {
+              "name": "Armada Bergs Mens Jacket",
+              "pct": 20,
+              "price": "239.96",
+              "url": "https://www.willisskiandboard.com/products/armada-bergs-mens-jacket-2025",
+              "was": "299.95"
+            }
+          ]
+        },
+        "not clothing we list": {
+          "count": 2,
+          "samples": [
+            {
+              "name": "Oakley Gradient Patch Beanie",
+              "pct": 40,
+              "price": "15.00",
+              "url": "https://www.willisskiandboard.com/products/oakley-gradient-patch-beanie",
+              "was": "25.00"
+            },
+            {
+              "name": "Oakley B1b Gradient Patch Beanie",
+              "pct": 20,
+              "price": "20.00",
+              "url": "https://www.willisskiandboard.com/products/oakley-b1b-gradient-patch-beanie",
+              "was": "25.00"
+            }
+          ]
+        }
+      },
       "marked_down": 638,
       "products": 646,
       "sold_out": 3,
+      "unmapped_samples": {
+        "Accessories": [
+          {
+            "name": "Armada Stage Suspenders",
+            "pct": 40,
+            "price": "29.97",
+            "url": "https://www.willisskiandboard.com/products/armada-stage-suspenders-2024",
+            "was": "49.95"
+          },
+          {
+            "name": "Protest Nuno Suspender",
+            "pct": 30,
+            "price": "17.50",
+            "url": "https://www.willisskiandboard.com/products/protest-nuno-suspender",
+            "was": "25.00"
+          },
+          {
+            "name": "Lange Podium Shoes Retro",
+            "pct": 50,
+            "price": "49.98",
+            "url": "https://www.willisskiandboard.com/products/lange-podium-shoes-retro",
+            "was": "99.95"
+          }
+        ],
+        "After Ski": [
+          {
+            "name": "Northside Glacier Peak Mens Boot",
+            "pct": 60,
+            "price": "24.00",
+            "url": "https://www.willisskiandboard.com/products/northside-triple-t-glacier-peak-boot-ms-23",
+            "was": "60.00"
+          },
+          {
+            "name": "Sorel Mac Hill Lite Trace Wp",
+            "pct": 60,
+            "price": "72.00",
+            "url": "https://www.willisskiandboard.com/products/sorel-mac-hill-lite-trace-shoe",
+            "was": "180.00"
+          },
+          {
+            "name": "Sorel Out & About Iii Puffy Womens Shoes",
+            "pct": 60,
+            "price": "60.00",
+            "url": "https://www.willisskiandboard.com/products/sorel-out-about-womens-shoes",
+            "was": "150.00"
+          }
+        ],
+        "Goggles": [
+          {
+            "name": "Treviso Prime S Kids Goggles",
+            "pct": 22,
+            "price": "34.95",
+            "url": "https://www.willisskiandboard.com/products/treviso-prime-s-kids-goggles",
+            "was": "44.99"
+          },
+          {
+            "name": "Treviso Design Meteor 2 Junior Goggles",
+            "pct": 40,
+            "price": "20.97",
+            "url": "https://www.willisskiandboard.com/products/treviso-design-meteor-2-junior-goggles",
+            "was": "34.95"
+          },
+          {
+            "name": "Atomic Savor Gt Hd Photo Goggles",
+            "pct": 60,
+            "price": "67.98",
+            "url": "https://www.willisskiandboard.com/products/atomic-savor-gt-hd-photo-goggles",
+            "was": "169.95"
+          }
+        ],
+        "Helmets": [
+          {
+            "name": "Pret Cynic X2 Helmet",
+            "pct": 40,
+            "price": "95.97",
+            "url": "https://www.willisskiandboard.com/products/pret-cynic-x2-helmet",
+            "was": "159.95"
+          },
+          {
+            "name": "Atomic Savor Photo Visor Helmet",
+            "pct": 30,
+            "price": "202.97",
+            "url": "https://www.willisskiandboard.com/products/atomic-savor-photo-visor-helmet",
+            "was": "289.95"
+          },
+          {
+            "name": "Pret Epic X Helmet",
+            "pct": 40,
+            "price": "71.97",
+            "url": "https://www.willisskiandboard.com/products/pret-epic-x-helmet",
+            "was": "119.95"
+          }
+        ],
+        "Junior Helmets": [
+          {
+            "name": "Giro Spur Mips Helmet",
+            "pct": 26,
+            "price": "69.99",
+            "url": "https://www.willisskiandboard.com/products/giro-spur-mips-helmet",
+            "was": "94.95"
+          },
+          {
+            "name": "Giro Crue Mips Youth Helmet 2026",
+            "pct": 48,
+            "price": "56.97",
+            "url": "https://www.willisskiandboard.com/products/giro-crue-mips-youth-helmet",
+            "was": "109.95"
+          },
+          {
+            "name": "Giro Launch Plus Helmet",
+            "pct": 20,
+            "price": "79.96",
+            "url": "https://www.willisskiandboard.com/products/giro-launch-plus-helmet",
+            "was": "99.95"
+          }
+        ],
+        "Junior Ski Boots": [
+          {
+            "name": "Nordica Speedmachine J4 Junior Ski Boots",
+            "pct": 50,
+            "price": "119.99",
+            "url": "https://www.willisskiandboard.com/products/nordica-speedmachine-j4-junior-ski-boots",
+            "was": "240.00"
+          },
+          {
+            "name": "Nordica Speedmachine J2 Junior Ski Boots",
+            "pct": 47,
+            "price": "89.99",
+            "url": "https://www.willisskiandboard.com/products/nordica-speedmachine-j2-junior-ski-boots",
+            "was": "170.00"
+          },
+          {
+            "name": "Atomic Hawx Jr R3 Ski Boots",
+            "pct": 50,
+            "price": "79.99",
+            "url": "https://www.willisskiandboard.com/products/atomic-hawx-jr-r3-ski-boots",
+            "was": "160.00"
+          }
+        ],
+        "Junior Skis": [
+          {
+            "name": "Nordica Enforcer S 80 Skis 2026",
+            "pct": 42,
+            "price": "279.99",
+            "url": "https://www.willisskiandboard.com/products/nordica-enforcer-s-80-skis-2026",
+            "was": "480.00"
+          },
+          {
+            "name": "Elan Maxx Blue Jr Shift Skis W/ El 4.5 Gw Bindings 2026",
+            "pct": 24,
+            "price": "249.99",
+            "url": "https://www.willisskiandboard.com/products/elan-maxx-blue-jr-shift-skis-w-el-4-5-gw-bindings-2026",
+            "was": "330.00"
+          },
+          {
+            "name": "Atomic Redster G9 Fis J-rp\u00b2 Skis",
+            "pct": 58,
+            "price": "199.99",
+            "url": "https://www.willisskiandboard.com/products/atomic-redster-g9-fis-j-rp-skis-2023",
+            "was": "480.00"
+          }
+        ],
+        "Junior Snowboard Bindings": [
+          {
+            "name": "Rossignol Rookie S Snowboard Binding",
+            "pct": 36,
+            "price": "89.99",
+            "url": "https://www.willisskiandboard.com/products/rossignol-rookie-s-snowboard-binding-2023",
+            "was": "139.95"
+          },
+          {
+            "name": "Rome Ace Snowboard Bindings",
+            "pct": 43,
+            "price": "129.95",
+            "url": "https://www.willisskiandboard.com/products/rome-ace-snowboard-bindings",
+            "was": "229.95"
+          },
+          {
+            "name": "Salomon The Future Jr Snowboard Bindings",
+            "pct": 33,
+            "price": "99.99",
+            "url": "https://www.willisskiandboard.com/products/salomon-the-future-jr-snowboard-bindings-2024",
+            "was": "149.95"
+          }
+        ],
+        "Kids Gloves and Mittens": [
+          {
+            "name": "Boulder Gear Mougul Ii Junior Glove",
+            "pct": 17,
+            "price": "28.95",
+            "url": "https://www.willisskiandboard.com/products/boulder-gear-mougul-ii-junior-glove",
+            "was": "35.00"
+          },
+          {
+            "name": "Turbine Arya Junior Glove",
+            "pct": 25,
+            "price": "29.99",
+            "url": "https://www.willisskiandboard.com/products/turbine-arya-junior-glove",
+            "was": "40.00"
+          },
+          {
+            "name": "Boulder Gear Flurry Toddler Mitten",
+            "pct": 50,
+            "price": "17.50",
+            "url": "https://www.willisskiandboard.com/products/boulder-gear-flurry-toddler-mitten-2024",
+            "was": "35.00"
+          }
+        ],
+        "Mens Gloves": [
+          {
+            "name": "Gordini Gore Gauntlet Mens Glove",
+            "pct": 23,
+            "price": "49.95",
+            "url": "https://www.willisskiandboard.com/products/gordini-gore-gauntlet-mens-glove",
+            "was": "65.00"
+          },
+          {
+            "name": "Xtm Whisler Ii Mens Glove",
+            "pct": 40,
+            "price": "59.99",
+            "url": "https://www.willisskiandboard.com/products/xtm-whisler-ii-mens-glove",
+            "was": "99.99"
+          },
+          {
+            "name": "Dakine Leather Titan Gore Glove Mns",
+            "pct": 22,
+            "price": "89.99",
+            "url": "https://www.willisskiandboard.com/products/dakine-leather-titan-gore-glove-mns",
+            "was": "116.00"
+          }
+        ],
+        "Mens Mittens": [
+          {
+            "name": "Xtm Whistler Ii Mens Mitten",
+            "pct": 40,
+            "price": "59.99",
+            "url": "https://www.willisskiandboard.com/products/xtm-whistler-ii-mens-mitten",
+            "was": "99.99"
+          },
+          {
+            "name": "Dakine Leather Titan Mitt Mns",
+            "pct": 22,
+            "price": "89.99",
+            "url": "https://www.willisskiandboard.com/products/dakine-leather-titan-mitt-mns",
+            "was": "116.00"
+          },
+          {
+            "name": "686 Infiloft Recon Mens Mitten 2026",
+            "pct": 30,
+            "price": "56.00",
+            "url": "https://www.willisskiandboard.com/products/686-infiloft-recon-mens-mitten",
+            "was": "80.00"
+          }
+        ],
+        "Mens Ski Boots": [
+          {
+            "name": "Nordica Sportmachine 3 100 Boots",
+            "pct": 33,
+            "price": "299.99",
+            "url": "https://www.willisskiandboard.com/products/nordica-sportmachine-3-100-boots",
+            "was": "449.95"
+          },
+          {
+            "name": "Nordica Sportmachine 3 80 Ski Boots",
+            "pct": 30,
+            "price": "209.96",
+            "url": "https://www.willisskiandboard.com/products/nordica-sportmachine-3-80-ski-boots-2025",
+            "was": "299.95"
+          },
+          {
+            "name": "Atomic Hawx Magna 80 Ski Boots",
+            "pct": 54,
+            "price": "219.99",
+            "url": "https://www.willisskiandboard.com/products/atomic-hawx-magna-80-ski-boots",
+            "was": "480.00"
+          }
+        ],
+        "Mens Skis": [
+          {
+            "name": "Atomic Redster Q7.8 Revoshock C Skis Mi 12 Bindings",
+            "pct": 50,
+            "price": "489.95",
+            "url": "https://www.willisskiandboard.com/products/atomic-redster-q7-8-revoshock-c-skis-mi-12-bindings",
+            "was": "975.00"
+          },
+          {
+            "name": "Rossignol Sender Soul Pro Skis With Xpress 10 Bindings",
+            "pct": 36,
+            "price": "289.99",
+            "url": "https://www.willisskiandboard.com/products/rossignol-sender-soul-pro-skis-with-xpress-10-bindings",
+            "was": "449.95"
+          },
+          {
+            "name": "Elan Wingman 78 Lite Skis With El 10.0 Gw Shift Bindings 2026",
+            "pct": 51,
+            "price": "329.99",
+            "url": "https://www.willisskiandboard.com/products/elan-wingman-78-lite-skis-with-el-10-gw-shift-bindings-2026",
+            "was": "675.00"
+          }
+        ],
+        "Mens Snowboard Boots": [
+          {
+            "name": "Nidecker Rift Snowboard Boots",
+            "pct": 31,
+            "price": "239.99",
+            "url": "https://www.willisskiandboard.com/products/nidecker-rift-snowboard-boots-2025",
+            "was": "349.95"
+          },
+          {
+            "name": "Dc Premier Hybrid Snowboard Boots",
+            "pct": 29,
+            "price": "219.99",
+            "url": "https://www.willisskiandboard.com/products/dc-premier-hybrid-snowboard-boots-2025",
+            "was": "309.95"
+          }
+        ],
+        "Mens Sportwear": [
+          {
+            "name": "Descente Archer Mens T-neck",
+            "pct": 60,
+            "price": "52.00",
+            "url": "https://www.willisskiandboard.com/products/descente-archer-mens-t-neck",
+            "was": "129.99"
+          },
+          {
+            "name": "Descente Aecher Mens T-neck",
+            "pct": 50,
+            "price": "60.00",
+            "url": "https://www.willisskiandboard.com/products/descente-aecher-mens-t-neck",
+            "was": "120.00"
+          },
+          {
+            "name": "Rossignol Signature Rossignol Mens Knit",
+            "pct": 50,
+            "price": "117.50",
+            "url": "https://www.willisskiandboard.com/products/rossignol-signature-rossignol-mens-knit",
+            "was": "235.00"
+          }
+        ],
+        "Poles": [
+          {
+            "name": "Swix Techlite Poles",
+            "pct": 40,
+            "price": "29.95",
+            "url": "https://www.willisskiandboard.com/products/techlite-poles-2023",
+            "was": "50.00"
+          },
+          {
+            "name": "Atomic Amt Ski Poles",
+            "pct": 36,
+            "price": "34.95",
+            "url": "https://www.willisskiandboard.com/products/atomic-amt-ski-poles",
+            "was": "55.00"
+          },
+          {
+            "name": "Leki Rider Jr Ski Poles",
+            "pct": 22,
+            "price": "34.95",
+            "url": "https://www.willisskiandboard.com/products/leki-rider-junior-ski-pole",
+            "was": "45.00"
+          }
+        ],
+        "Ski Bindings": [
+          {
+            "name": "Atomic Colt 12 Ski Bindings",
+            "pct": 35,
+            "price": "139.99",
+            "url": "https://www.willisskiandboard.com/products/atomic-colt-12-ski-bindings",
+            "was": "215.00"
+          },
+          {
+            "name": "Atomic Stage 10 Gw Bindings",
+            "pct": 21,
+            "price": "169.95",
+            "url": "https://www.willisskiandboard.com/products/atomic-stage-10-gw-bindings",
+            "was": "215.00"
+          },
+          {
+            "name": "Look Spx 13 Gw Bindings",
+            "pct": 21,
+            "price": "279.95",
+            "url": "https://www.willisskiandboard.com/products/look-spx-13-gw-bindings",
+            "was": "355.00"
+          }
+        ],
+        "Snowboard Bindings": [
+          {
+            "name": "Rome Hydra Snowboard Bindings",
+            "pct": 37,
+            "price": "149.99",
+            "url": "https://www.willisskiandboard.com/products/rome-hydra-snowboard-bindings",
+            "was": "239.95"
+          },
+          {
+            "name": "Arbor Sequoia Snowboard Bindings",
+            "pct": 32,
+            "price": "169.99",
+            "url": "https://www.willisskiandboard.com/products/arbor-sequoia-snowboard-bindings-winter-24-25",
+            "was": "249.95"
+          },
+          {
+            "name": "Rossignol Battle Snowboard Bindings",
+            "pct": 50,
+            "price": "89.99",
+            "url": "https://www.willisskiandboard.com/products/rossignol-battle-snowboard-bindings",
+            "was": "179.95"
+          }
+        ],
+        "Womens Gloves": [
+          {
+            "name": "Gordini Gore-tex Womens Glove",
+            "pct": 23,
+            "price": "49.95",
+            "url": "https://www.willisskiandboard.com/products/gordini-gore-tex-womens-glove",
+            "was": "65.00"
+          },
+          {
+            "name": "Dakine Leather Sequoia Womens Glove",
+            "pct": 22,
+            "price": "89.99",
+            "url": "https://www.willisskiandboard.com/products/dakine-leather-sequoia-womens-glove",
+            "was": "116.00"
+          },
+          {
+            "name": "Xtm Whistler Ii Womens Glove",
+            "pct": 40,
+            "price": "59.99",
+            "url": "https://www.willisskiandboard.com/products/xtm-whistler-ii-womens-glove",
+            "was": "99.99"
+          }
+        ],
+        "Womens Helmets": [
+          {
+            "name": "Pret Sol Xhelmet",
+            "pct": 50,
+            "price": "59.98",
+            "url": "https://www.willisskiandboard.com/products/pret-sol-xhelmet",
+            "was": "119.95"
+          },
+          {
+            "name": "Pret Moxie X Helmet",
+            "pct": 48,
+            "price": "59.98",
+            "url": "https://www.willisskiandboard.com/products/pret-moxie-x-helmet",
+            "was": "114.95"
+          },
+          {
+            "name": "Pret Lyric X2 Helmet",
+            "pct": 40,
+            "price": "95.97",
+            "url": "https://www.willisskiandboard.com/products/pret-lyric-x2-helmet",
+            "was": "159.95"
+          }
+        ],
+        "Womens Mittens": [
+          {
+            "name": "Leki Glace 3d Women's Mitt",
+            "pct": 30,
+            "price": "125.96",
+            "url": "https://www.willisskiandboard.com/products/leki-glace-3d-womens-mitt",
+            "was": "179.95"
+          },
+          {
+            "name": "Gordini Gore Gauntlet Womens Mitten",
+            "pct": 23,
+            "price": "49.95",
+            "url": "https://www.willisskiandboard.com/products/gordini-gore-gauntlet-womens-mitten",
+            "was": "65.00"
+          }
+        ],
+        "Womens Ski Boots": [
+          {
+            "name": "Atomic Hawx Magna 75 W Ski Boots",
+            "pct": 58,
+            "price": "179.99",
+            "url": "https://www.willisskiandboard.com/products/atomic-hawx-magna-75-w-ski-boots",
+            "was": "425.00"
+          },
+          {
+            "name": "Atomic Hawx Prime 85 W Gw Ski Boots",
+            "pct": 54,
+            "price": "219.99",
+            "url": "https://www.willisskiandboard.com/products/atomic-hawx-prime-85-w-gw-ski-boots",
+            "was": "480.00"
+          },
+          {
+            "name": "Rossignol Pure Pro 80 Womens Ski Boots",
+            "pct": 44,
+            "price": "269.99",
+            "url": "https://www.willisskiandboard.com/products/rossignol-pure-pro-80-womens-ski-boots",
+            "was": "479.95"
+          }
+        ],
+        "Womens Skis": [
+          {
+            "name": "Atomic Maven 86 C Skis 2025",
+            "pct": 56,
+            "price": "299.99",
+            "url": "https://www.willisskiandboard.com/products/atomic-maven-86-c-womens-skis",
+            "was": "675.00"
+          },
+          {
+            "name": "Atomic Cloud C12 Revoshock C Skis With M10 Bindings",
+            "pct": 54,
+            "price": "449.99",
+            "url": "https://www.willisskiandboard.com/products/atomic-cloud-c12-revoshock-c-skis-with-m10-bindings",
+            "was": "975.00"
+          },
+          {
+            "name": "Atomic Maven 86 Skis",
+            "pct": 55,
+            "price": "249.99",
+            "url": "https://www.willisskiandboard.com/products/atomic-maven-86-skis",
+            "was": "550.00"
+          }
+        ],
+        "Womens Snowboard Boots": [
+          {
+            "name": "Head Zora Lyt Boa Snowboard Boots",
+            "pct": 38,
+            "price": "169.99",
+            "url": "https://www.willisskiandboard.com/products/head-zora-lyt-boa-snowboard-boots",
+            "was": "275.00"
+          },
+          {
+            "name": "Nidecker Rift W Snowboard Boots",
+            "pct": 40,
+            "price": "209.99",
+            "url": "https://www.willisskiandboard.com/products/nidecker-rift-womens-snowboard-boots",
+            "was": "349.95"
+          },
+          {
+            "name": "Salomon Ivy Boa Sj Snowboard Boots",
+            "pct": 35,
+            "price": "219.99",
+            "url": "https://www.willisskiandboard.com/products/salomon-ivy-boa-sj-snowboard-boots-2024",
+            "was": "339.95"
+          }
+        ],
+        "Womens Sportswear": [
+          {
+            "name": "Goldbergh Diane Womens Ski Pully",
+            "pct": 50,
+            "price": "109.50",
+            "url": "https://www.willisskiandboard.com/products/goldbergh-diane-womens-ski-pully",
+            "was": "219.00"
+          },
+          {
+            "name": "Goldbergh Calore Womens Sweater",
+            "pct": 50,
+            "price": "179.50",
+            "url": "https://www.willisskiandboard.com/products/goldbergh-calore-womens-sweater",
+            "was": "359.00"
+          },
+          {
+            "name": "Patagonia Lw Womens Synch Snap-t 2026",
+            "pct": 30,
+            "price": "97.30",
+            "url": "https://www.willisskiandboard.com/products/patagonia-lw-womens-synch-snap-t",
+            "was": "139.00"
+          }
+        ]
+      },
       "unmapped_types": [
         [
           "Womens Ski Boots",

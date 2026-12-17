@@ -1,10 +1,94 @@
 {
-  "scanned_at": "2026-12-16T21:41:48+00:00",
+  "scanned_at": "2026-12-17T04:06:46+00:00",
   "stores": {
     "7mesh": {
-      "marked_down": 201,
-      "products": 224,
-      "sold_out": 20,
+      "marked_down": 203,
+      "products": 225,
+      "sold_out": 19,
+      "unmapped_samples": {
+        "(none)": [
+          {
+            "name": "HDcap 7mesh x ciele",
+            "pct": 40,
+            "price": "45.00",
+            "url": "https://www.7mesh.com/products/hdcap-7mesh-x-ciele",
+            "was": "75.00"
+          }
+        ],
+        "Apparel": [
+          {
+            "name": "7mesh Men's Gryphon Long Sleeve Crew",
+            "pct": 50,
+            "price": "80.00",
+            "url": "https://www.7mesh.com/products/mens-gryphon-long-sleeve-crew",
+            "was": "160.00"
+          }
+        ],
+        "Men": [
+          {
+            "name": "7mesh Men's Gryphon Long Sleeve Crew - Honey",
+            "pct": 50,
+            "price": "80.00",
+            "url": "https://www.7mesh.com/products/mens-gryphon-crew-long-sleeve-honey",
+            "was": "160.00"
+          }
+        ],
+        "Neck Warmer": [
+          {
+            "name": "7mesh Chilco Neck Warmer - Deep Sea",
+            "pct": 20,
+            "price": "32.00",
+            "url": "https://www.7mesh.com/products/chilco-neck-warmer-deep-sea",
+            "was": "40.00"
+          }
+        ],
+        "Unisex": [
+          {
+            "name": "7mesh Chilco Neck Warmer",
+            "pct": 20,
+            "price": "32.00",
+            "url": "https://www.7mesh.com/products/chilco-neck-warmer",
+            "was": "40.00"
+          },
+          {
+            "name": "7mesh Colorado Leg Warmer - Black",
+            "pct": 50,
+            "price": "50.00",
+            "url": "https://www.7mesh.com/products/colorado-leg-warmer-black",
+            "was": "100.00"
+          },
+          {
+            "name": "7mesh Colorado Leg Warmer",
+            "pct": 50,
+            "price": "50.00",
+            "url": "https://www.7mesh.com/products/colorado-leg-warmer",
+            "was": "100.00"
+          }
+        ],
+        "Women": [
+          {
+            "name": "7mesh Women's Foundation Bike Boxer Brief - Bottle Blue",
+            "pct": 20,
+            "price": "48.00",
+            "url": "https://www.7mesh.com/products/womens-foundation-bike-boxer-brief-bottle-blue",
+            "was": "60.00"
+          },
+          {
+            "name": "7mesh Women's Northwoods V1 - Twilight",
+            "pct": 40,
+            "price": "138.00",
+            "url": "https://www.7mesh.com/products/womens-northwoods-jacket-v1-twilight",
+            "was": "230.00"
+          },
+          {
+            "name": "7mesh Women's Gryphon Long Sleeve Crew - Port",
+            "pct": 40,
+            "price": "96.00",
+            "url": "https://www.7mesh.com/products/womens-gryphon-crew-long-sleeve-port",
+            "was": "160.00"
+          }
+        ]
+      },
       "unmapped_types": [
         [
           "Unisex",
@@ -33,17 +117,789 @@
       ]
     },
     "Bicycle Warehouse": {
-      "marked_down": 469,
-      "products": 564,
+      "excluded": {
+        "11% off (< 20% for apparel)": {
+          "count": 3,
+          "samples": [
+            {
+              "name": "Fox 8\" Ranger MTB Socks",
+              "pct": 11,
+              "price": "16.95",
+              "url": "https://www.bicyclewarehouse.com/products/8-ranger-mtb-socks",
+              "was": "18.95"
+            },
+            {
+              "name": "Pearl Izumi Women's Quest Thermal Cycling Tights",
+              "pct": 11,
+              "price": "88.95",
+              "url": "https://www.bicyclewarehouse.com/products/womens-quest-thermal-cycling-tights",
+              "was": "100.00"
+            },
+            {
+              "name": "Liv Women's Fisso Bike Shorts",
+              "pct": 11,
+              "price": "74.95",
+              "url": "https://www.bicyclewarehouse.com/products/liv-womens-fisso-road-bike-shorts",
+              "was": "84.00"
+            }
+          ]
+        },
+        "13% off (< 20% for apparel)": {
+          "count": 1,
+          "samples": [
+            {
+              "name": "Fox Dispute Premium Tee",
+              "pct": 13,
+              "price": "25.95",
+              "url": "https://www.bicyclewarehouse.com/products/dispute-premium-tee",
+              "was": "29.95"
+            }
+          ]
+        },
+        "14% off (< 20% for apparel)": {
+          "count": 5,
+          "samples": [
+            {
+              "name": "Fasthouse Trail Liner - Black/Gray",
+              "pct": 14,
+              "price": "42.95",
+              "url": "https://www.bicyclewarehouse.com/products/trail-liner-black-gray",
+              "was": "50.00"
+            },
+            {
+              "name": "Fasthouse Tracker Packable Windbreaker",
+              "pct": 14,
+              "price": "59.95",
+              "url": "https://www.bicyclewarehouse.com/products/tracker-packable-windbreaker-black",
+              "was": "70.00"
+            },
+            {
+              "name": "Fox Non Stop Tech Flexfit Hat",
+              "pct": 14,
+              "price": "29.95",
+              "url": "https://www.bicyclewarehouse.com/products/non-stop-tech-flexfit-hat",
+              "was": "34.95"
+            }
+          ]
+        },
+        "15% off (< 20% for apparel)": {
+          "count": 10,
+          "samples": [
+            {
+              "name": "Fasthouse Crossline 2.0 Black Camo Shorts",
+              "pct": 15,
+              "price": "84.95",
+              "url": "https://www.bicyclewarehouse.com/products/crossline-2-0-short-black-camo",
+              "was": "100.00"
+            },
+            {
+              "name": "Fox Women's Flexair Lite Mountain Bike Shorts",
+              "pct": 15,
+              "price": "101.95",
+              "url": "https://www.bicyclewarehouse.com/products/womens-flexair-lite-shorts",
+              "was": "119.95"
+            },
+            {
+              "name": "Fox Ranger TruDri\u00ae Jersey",
+              "pct": 15,
+              "price": "54.95",
+              "url": "https://www.bicyclewarehouse.com/products/fox-ranger-trudri-mountain-bike-jersey",
+              "was": "64.95"
+            }
+          ]
+        },
+        "16% off (< 20% for apparel)": {
+          "count": 1,
+          "samples": [
+            {
+              "name": "Fox Instill Snapback 2.0 Hat",
+              "pct": 16,
+              "price": "26.95",
+              "url": "https://www.bicyclewarehouse.com/products/instill-snapback-2-0-hat",
+              "was": "31.95"
+            }
+          ]
+        },
+        "17% off (< 20% for apparel)": {
+          "count": 1,
+          "samples": [
+            {
+              "name": "Fox Ranger 8\" Mountain Bike Socks",
+              "pct": 17,
+              "price": "14.95",
+              "url": "https://www.bicyclewarehouse.com/products/fox-ranger-8-mountain-bike-socks-sp23",
+              "was": "17.95"
+            }
+          ]
+        },
+        "3% off (< 20% for apparel)": {
+          "count": 1,
+          "samples": [
+            {
+              "name": "Fox Non Stop Tech Tee",
+              "pct": 3,
+              "price": "33.95",
+              "url": "https://www.bicyclewarehouse.com/products/non-stop-tech-tee",
+              "was": "34.95"
+            }
+          ]
+        },
+        "5% off (< 20% for apparel)": {
+          "count": 2,
+          "samples": [
+            {
+              "name": "Youth Ranger Fox Head Jersey - Vintage Wash Blue",
+              "pct": 5,
+              "price": "37.95",
+              "url": "https://www.bicyclewarehouse.com/products/youth-ranger-fox-head-jersey-vintage-wash-blue",
+              "was": "39.95"
+            },
+            {
+              "name": "Fox 8\" Ranger Cushion Camo Mountain Bike Socks",
+              "pct": 5,
+              "price": "19.95",
+              "url": "https://www.bicyclewarehouse.com/products/8-ranger-cushion-camo-mountain-bike-socks",
+              "was": "20.99"
+            }
+          ]
+        },
+        "6% off (< 20% for apparel)": {
+          "count": 1,
+          "samples": [
+            {
+              "name": "Fox 6\" Ranger MTB Socks",
+              "pct": 6,
+              "price": "16.95",
+              "url": "https://www.bicyclewarehouse.com/products/6-ranger-mtb-socks",
+              "was": "17.95"
+            }
+          ]
+        },
+        "8% off (< 20% for apparel)": {
+          "count": 1,
+          "samples": [
+            {
+              "name": "Fox Ranger TruDri\u00ae Jersey - Dirt Brown",
+              "pct": 8,
+              "price": "59.95",
+              "url": "https://www.bicyclewarehouse.com/products/ranger-trudri-jersey-dirt-brown",
+              "was": "64.95"
+            }
+          ]
+        },
+        "9% off (< 20% for apparel)": {
+          "count": 1,
+          "samples": [
+            {
+              "name": "Liv Energize 3/4 Women's Mountain Bike Jersey",
+              "pct": 9,
+              "price": "79.95",
+              "url": "https://www.bicyclewarehouse.com/products/energize-3-4-womens-mountain-bike-jersey",
+              "was": "88.25"
+            }
+          ]
+        },
+        "another sport's clothing": {
+          "count": 10,
+          "samples": [
+            {
+              "name": "Specialized Soft Air Road Tall Sock - Hyper Green",
+              "pct": 36,
+              "price": "13.99",
+              "url": "https://www.bicyclewarehouse.com/products/soft-air-tall-logo-sock-hyper-green",
+              "was": "22.00"
+            },
+            {
+              "name": "World Jerseys Men's Formaggio 1965 World Champ Road Bike Jersey",
+              "pct": 43,
+              "price": "33.95",
+              "url": "https://www.bicyclewarehouse.com/products/world-jerseys-mens-formaggio-1965-world-champ-road-bike-jersey",
+              "was": "59.99"
+            },
+            {
+              "name": "World Jerseys Men's Colorado Road Bike Jersey",
+              "pct": 28,
+              "price": "42.95",
+              "url": "https://www.bicyclewarehouse.com/products/world-jerseys-colorado-road-bike-jersey-mens",
+              "was": "59.99"
+            }
+          ]
+        }
+      },
+      "marked_down": 464,
+      "products": 559,
       "sold_out": 21,
+      "unmapped_samples": {
+        "Bags": [
+          {
+            "name": "Specialized Fj\u00e4llr\u00e4ven Minicave Drybag - Black",
+            "pct": 30,
+            "price": "34.99",
+            "url": "https://www.bicyclewarehouse.com/products/specialized-s-f-microcave-drybag-black-8l",
+            "was": "50.00"
+          },
+          {
+            "name": "Giant H2Pro Handlebar Bike Bag",
+            "pct": 11,
+            "price": "84.95",
+            "url": "https://www.bicyclewarehouse.com/products/h2pro-accessories-bike-bag",
+            "was": "95.00"
+          }
+        ],
+        "Bikes - E-Full Suspension 29": [
+          {
+            "name": "Giant Stance E+ 1",
+            "pct": 11,
+            "price": "3999.00",
+            "url": "https://www.bicyclewarehouse.com/products/stance-e-1",
+            "was": "4500.00"
+          },
+          {
+            "name": "Specialized Turbo Levo 4 Comp (2026)",
+            "pct": 25,
+            "price": "5999.99",
+            "url": "https://www.bicyclewarehouse.com/products/turbo-levo-4-comp-2026",
+            "was": "8000.00"
+          },
+          {
+            "name": "Specialized S-Works Turbo Levo R (2026)",
+            "pct": 27,
+            "price": "8399.99",
+            "url": "https://www.bicyclewarehouse.com/products/2026-levo-r-s-works",
+            "was": "11500.00"
+          }
+        ],
+        "Bikes - E-Hybrid": [
+          {
+            "name": "Specialized Turbo Vado SL 2 5.0 EQ",
+            "pct": 23,
+            "price": "3299.99",
+            "url": "https://www.bicyclewarehouse.com/products/specialized-turbo-vado-sl-2-5-e-bike-2026",
+            "was": "4300.00"
+          },
+          {
+            "name": "Specialized Turbo Vado SL 2 4.0 Step-Through (2026)",
+            "pct": 25,
+            "price": "2999.99",
+            "url": "https://www.bicyclewarehouse.com/products/specialized-turbo-vado-sl-2-4-step-through-e-bike-2026",
+            "was": "4000.00"
+          },
+          {
+            "name": "Specialized Turbo Como 5.0 IGH (2026)",
+            "pct": 8,
+            "price": "5599.99",
+            "url": "https://www.bicyclewarehouse.com/products/turbo-como-5-0-igh-2026",
+            "was": "6100.00"
+          }
+        ],
+        "Bikes - E-Road": [
+          {
+            "name": "Specialized Turbo Creo 2 Comp E5 (2026)",
+            "pct": 12,
+            "price": "4499.99",
+            "url": "https://www.bicyclewarehouse.com/products/creo-sl-e5-comp-2026",
+            "was": "5100.00"
+          },
+          {
+            "name": "Specialized Turbo Creo 2 Expert - Shimano GRX Di2 (2027)",
+            "pct": 11,
+            "price": "7999.99",
+            "url": "https://www.bicyclewarehouse.com/products/turbo-creo-2-expert-shimano-grx-di2",
+            "was": "9000.00"
+          },
+          {
+            "name": "Specialized Turbo Creo 2 Comp E5 - SRAM Apex Eagle (2027)",
+            "pct": 12,
+            "price": "4499.99",
+            "url": "https://www.bicyclewarehouse.com/products/turbo-creo-2-comp-e5-sram-apex-eagle",
+            "was": "5100.00"
+          }
+        ],
+        "Bikes - Full Suspension 29": [
+          {
+            "name": "Specialized Epic 9 Pro",
+            "pct": 10,
+            "price": "10799.99",
+            "url": "https://www.bicyclewarehouse.com/products/epic-9-pro",
+            "was": "12000.00"
+          },
+          {
+            "name": "Specialized Epic 9 Expert",
+            "pct": 10,
+            "price": "6749.99",
+            "url": "https://www.bicyclewarehouse.com/products/epic-9-expert",
+            "was": "7500.00"
+          },
+          {
+            "name": "Giant Reign Advanced 2 (2025)",
+            "pct": 11,
+            "price": "3999.99",
+            "url": "https://www.bicyclewarehouse.com/products/reign-advanced-2-2025",
+            "was": "4499.99"
+          }
+        ],
+        "Bikes - Gravel": [
+          {
+            "name": "Specialized Diverge 4 Comp Alloy (2026)",
+            "pct": 15,
+            "price": "2299.99",
+            "url": "https://www.bicyclewarehouse.com/products/diverge-e5-comp-2026",
+            "was": "2700.00"
+          },
+          {
+            "name": "Specialized Diverge 4 Sport Carbon (2026)",
+            "pct": 14,
+            "price": "2999.99",
+            "url": "https://www.bicyclewarehouse.com/products/diverge-4-sport-carbon-2027",
+            "was": "3500.00"
+          },
+          {
+            "name": "Specialized Crux DSW Comp - SRAM Apex XPLR",
+            "pct": 21,
+            "price": "2199.99",
+            "url": "https://www.bicyclewarehouse.com/products/crux-dsw-comp-sram-apex-xplr",
+            "was": "2800.00"
+          }
+        ],
+        "Bikes - Hybrid": [
+          {
+            "name": "Specialized Roll 3.0 Fitness Bike",
+            "pct": 30,
+            "price": "699.99",
+            "url": "https://www.bicyclewarehouse.com/products/specialized-roll-3-0-fitness-road-bike",
+            "was": "1000.00"
+          },
+          {
+            "name": "Specialized Sirrus X 2.0 Step-Through (2025)",
+            "pct": 33,
+            "price": "599.99",
+            "url": "https://www.bicyclewarehouse.com/products/sirrus-x-2-0-step-through-2025",
+            "was": "900.00"
+          },
+          {
+            "name": "Specialized Sirrus X 3.0 Step-Through (2025)",
+            "pct": 36,
+            "price": "699.99",
+            "url": "https://www.bicyclewarehouse.com/products/sirrus-x-3-0-step-through-2025",
+            "was": "1100.00"
+          }
+        ],
+        "Bikes - Road": [
+          {
+            "name": "Specialized Roubaix SL8 Sport - Shimano 105 (2027)",
+            "pct": 14,
+            "price": "2999.99",
+            "url": "https://www.bicyclewarehouse.com/products/roubaix-sl8-sport-shimano-105",
+            "was": "3500.00"
+          },
+          {
+            "name": "Specialized Roubaix SL8 - Shimano Tiagra",
+            "pct": 17,
+            "price": "2499.99",
+            "url": "https://www.bicyclewarehouse.com/products/roubaix-sl8-shimano-tiagra",
+            "was": "3000.00"
+          },
+          {
+            "name": "Specialized Aethos Pro Di2 (2026)",
+            "pct": 6,
+            "price": "7999.99",
+            "url": "https://www.bicyclewarehouse.com/products/aethos-pro-di2-2026",
+            "was": "8500.00"
+          }
+        ],
+        "Brake Pads": [
+          {
+            "name": "Kool-Stop Continental Brake Pads - 1 Pair 45.5mm",
+            "pct": 16,
+            "price": "16.95",
+            "url": "https://www.bicyclewarehouse.com/products/koolstop-continental-1-pair-45-5mm-composite-wheels",
+            "was": "20.25"
+          },
+          {
+            "name": "Kool-Stop AT Threaded Pad 1 Pair Standard Offset",
+            "pct": 16,
+            "price": "16.95",
+            "url": "https://www.bicyclewarehouse.com/products/at-threaded-pad-1-pair-standard-offset",
+            "was": "20.25"
+          },
+          {
+            "name": "Kool-Stop BMX Brake Pads 1 Pair 78.5mm Standard Offset",
+            "pct": 16,
+            "price": "16.95",
+            "url": "https://www.bicyclewarehouse.com/products/bmx-brake-pads-1-pair-78-5mm-standard-offset",
+            "was": "20.25"
+          }
+        ],
+        "Bundles": [
+          {
+            "name": "Bicycle Warehouse MTB Core Premium Bundle",
+            "pct": 36,
+            "price": "239.85",
+            "url": "https://www.bicyclewarehouse.com/products/core-premium-bundle",
+            "was": "374.84"
+          },
+          {
+            "name": "Bicycle Warehouse MTB Core Premium Bundle",
+            "pct": 11,
+            "price": "334.99",
+            "url": "https://www.bicyclewarehouse.com/products/mtb-core-premium-bundle",
+            "was": "374.84"
+          },
+          {
+            "name": "Bicycle Warehouse MTB Core Bundle",
+            "pct": 24,
+            "price": "189.89",
+            "url": "https://www.bicyclewarehouse.com/products/core-bundle",
+            "was": "249.89"
+          }
+        ],
+        "Framesets": [
+          {
+            "name": "Specialized p.4 frm frame satin rusted red / white sage 27.5\"",
+            "pct": 50,
+            "price": "349.99",
+            "url": "https://www.bicyclewarehouse.com/products/specialized-p-4-frm-frame-satin-rusted-red-white-sage-27-5",
+            "was": "700.00"
+          },
+          {
+            "name": "Specialized S-Works Epic 9 Frameset",
+            "pct": 10,
+            "price": "6299.99",
+            "url": "https://www.bicyclewarehouse.com/products/s-works-epic-9-frameset",
+            "was": "7000.00"
+          },
+          {
+            "name": "Specialized S-Works Turbo Levo 4 Frameset",
+            "pct": 17,
+            "price": "4999.99",
+            "url": "https://www.bicyclewarehouse.com/products/levo-s-works-carbon-frameset",
+            "was": "6000.00"
+          }
+        ],
+        "Front Wheel": [
+          {
+            "name": "Specialized Roval Alpinist CL II 700c Front Bicycle Wheel",
+            "pct": 25,
+            "price": "534.99",
+            "url": "https://www.bicyclewarehouse.com/products/specialized-roval-alpinist-cl-ii-700c-front-bicycle-wheel",
+            "was": "710.00"
+          },
+          {
+            "name": "Specialized traverse hd 1/1 6b wheel satin carbon/gloss black 29 front",
+            "pct": 25,
+            "price": "489.99",
+            "url": "https://www.bicyclewarehouse.com/products/specialized-traverse-hd-1-1-6b-wheel-satin-carbon-gloss-black-29-front",
+            "was": "650.00"
+          },
+          {
+            "name": "Specialized traverse sl ii 1/1 6b wheel carbon/black 29 front",
+            "pct": 25,
+            "price": "489.99",
+            "url": "https://www.bicyclewarehouse.com/products/specialized-traverse-sl-ii-1-1-6b-wheel-carbon-black-29-front",
+            "was": "650.00"
+          }
+        ],
+        "Gloves": [
+          {
+            "name": "Specialized Men's Body Geometry Dual-Gel Long Finger Gloves",
+            "pct": 22,
+            "price": "34.99",
+            "url": "https://www.bicyclewarehouse.com/products/mens-body-geometry-dual-gel-long-finger-gloves",
+            "was": "45.00"
+          },
+          {
+            "name": "Specialized Women's Body Geometry Sport Gel Long Finger Gloves",
+            "pct": 60,
+            "price": "11.99",
+            "url": "https://www.bicyclewarehouse.com/products/womens-body-geometry-sport-gel-long-finger-gloves",
+            "was": "30.00"
+          },
+          {
+            "name": "Specialized Women's Softshell Thermal Gloves",
+            "pct": 60,
+            "price": "19.99",
+            "url": "https://www.bicyclewarehouse.com/products/womens-softshell-thermal-gloves",
+            "was": "50.00"
+          }
+        ],
+        "Gloves and Liners": [
+          {
+            "name": "Specialized trail air glove lf wmn dusk s",
+            "pct": 17,
+            "price": "24.99",
+            "url": "https://www.bicyclewarehouse.com/products/specialized-trail-air-glove-lf-wmn-dusk-s",
+            "was": "30.00"
+          },
+          {
+            "name": "Specialized trail air glove lf wmn dusk l",
+            "pct": 17,
+            "price": "24.99",
+            "url": "https://www.bicyclewarehouse.com/products/specialized-trail-air-glove-lf-wmn-dusk-l",
+            "was": "30.00"
+          },
+          {
+            "name": "Specialized trail air glove lf wmn dusk m",
+            "pct": 17,
+            "price": "24.99",
+            "url": "https://www.bicyclewarehouse.com/products/specialized-trail-air-glove-lf-wmn-dusk-m",
+            "was": "30.00"
+          }
+        ],
+        "Headwear": [
+          {
+            "name": "Specialized Prime Power Grid Neck Gaiter",
+            "pct": 69,
+            "price": "10.99",
+            "url": "https://www.bicyclewarehouse.com/products/prime-power-grid-neck-gaiter",
+            "was": "35.00"
+          },
+          {
+            "name": "Specialized Thermal Balaclava",
+            "pct": 57,
+            "price": "14.99",
+            "url": "https://www.bicyclewarehouse.com/products/specialized-thermal-cycling-balaclava",
+            "was": "35.00"
+          },
+          {
+            "name": "Specialized Thermal Cycling Headband",
+            "pct": 50,
+            "price": "14.99",
+            "url": "https://www.bicyclewarehouse.com/products/thermal-headband",
+            "was": "30.00"
+          }
+        ],
+        "Helmets": [
+          {
+            "name": "Specialized Camber Bike Helmet",
+            "pct": 69,
+            "price": "22.99",
+            "url": "https://www.bicyclewarehouse.com/products/camber",
+            "was": "75.00"
+          },
+          {
+            "name": "Specialized Mode Bike Helmet",
+            "pct": 58,
+            "price": "49.99",
+            "url": "https://www.bicyclewarehouse.com/products/specialized-mode-bike-helmet",
+            "was": "120.00"
+          },
+          {
+            "name": "Fox Rampage Matte Black Helmet",
+            "pct": 4,
+            "price": "220.95",
+            "url": "https://www.bicyclewarehouse.com/products/fox-rampage-matte-black-full-face-downhill-mountain-bike-helmet",
+            "was": "229.95"
+          }
+        ],
+        "Lights": [
+          {
+            "name": "Specialized Stix Switch Bike Headlight/Taillight",
+            "pct": 25,
+            "price": "29.99",
+            "url": "https://www.bicyclewarehouse.com/products/stix-switch-headlight-taillight",
+            "was": "40.00"
+          },
+          {
+            "name": "Giant Recon HL100/TL100 Combo Bike Light Set",
+            "pct": 20,
+            "price": "87.95",
+            "url": "https://www.bicyclewarehouse.com/products/recon-hl100-tl100-combo-bike-light-set",
+            "was": "110.00"
+          },
+          {
+            "name": "Giant Recon 600 LED USB Bike Headlight",
+            "pct": 24,
+            "price": "41.95",
+            "url": "https://www.bicyclewarehouse.com/products/recon-600-led-usb-bike-headlight",
+            "was": "55.00"
+          }
+        ],
+        "Protective": [
+          {
+            "name": "Fox Launch Knee/Shin Pads",
+            "pct": 15,
+            "price": "101.95",
+            "url": "https://www.bicyclewarehouse.com/products/launch-knee-shin-pads-2",
+            "was": "119.95"
+          },
+          {
+            "name": "Fox Youth Launch Knee Pads",
+            "pct": 14,
+            "price": "76.95",
+            "url": "https://www.bicyclewarehouse.com/products/youth-launch-knee-pads",
+            "was": "89.95"
+          },
+          {
+            "name": "Fox Youth Launch Elbow Pads",
+            "pct": 15,
+            "price": "67.95",
+            "url": "https://www.bicyclewarehouse.com/products/youth-launch-elbow-pads-1",
+            "was": "79.95"
+          }
+        ],
+        "Rear Wheel": [
+          {
+            "name": "Specialized Roval Alpinist CLX III 700C Rear Wheel",
+            "pct": 25,
+            "price": "1349.99",
+            "url": "https://www.bicyclewarehouse.com/products/alpinist-clx-iii-wheel-satin-carbon-gloss-black-700c-rear",
+            "was": "1800.00"
+          },
+          {
+            "name": "Specialized Roval Alpinist CLX III 700C Rear Wheel",
+            "pct": 25,
+            "price": "1349.99",
+            "url": "https://www.bicyclewarehouse.com/products/alpinist-clx-iii-wheel-gloss-carbon-gloss-white-700c-rear",
+            "was": "1800.00"
+          },
+          {
+            "name": "Specialized Roval Alpinist CL II 700c Rear Wheel",
+            "pct": 25,
+            "price": "744.99",
+            "url": "https://www.bicyclewarehouse.com/products/specialized-alpinist-cl-ii-wheel-satin-carbon-satin-black-700c-rear",
+            "was": "990.00"
+          }
+        ],
+        "Shoe Covers": [
+          {
+            "name": "Specialized Neoprene Tall Shoe Covers",
+            "pct": 50,
+            "price": "49.99",
+            "url": "https://www.bicyclewarehouse.com/products/neoprene-tall-shoe-covers",
+            "was": "100.00"
+          },
+          {
+            "name": "Specialized Neoprene Cycling Shoe Covers",
+            "pct": 41,
+            "price": "49.99",
+            "url": "https://www.bicyclewarehouse.com/products/neoprene-shoe-covers",
+            "was": "85.00"
+          },
+          {
+            "name": "Specialized Neoprene Toe Covers",
+            "pct": 30,
+            "price": "27.99",
+            "url": "https://www.bicyclewarehouse.com/products/specialized-neoprene-toe-covers-for-cycling-shoes",
+            "was": "40.00"
+          }
+        ],
+        "Shoes": [
+          {
+            "name": "Specialized Torch 2.0 Road Shoes",
+            "pct": 25,
+            "price": "149.99",
+            "url": "https://www.bicyclewarehouse.com/products/torch-2-0-shoe-white-sage",
+            "was": "200.00"
+          },
+          {
+            "name": "Specialized Torch 3.0 Road Shoes",
+            "pct": 25,
+            "price": "209.99",
+            "url": "https://www.bicyclewarehouse.com/products/torch-3-0-shoe-black",
+            "was": "280.00"
+          },
+          {
+            "name": "Specialized 2FO DH Clip Mountain Bike Shoes",
+            "pct": 73,
+            "price": "39.99",
+            "url": "https://www.bicyclewarehouse.com/products/2fo-dh-clip-mountain-bike-shoes",
+            "was": "150.00"
+          }
+        ],
+        "Tires": [
+          {
+            "name": "Specialized Hardrock'R Bike Tire - 26 x 2.0\"",
+            "pct": 29,
+            "price": "24.99",
+            "url": "https://www.bicyclewarehouse.com/products/hardrockr-26-bike-tire",
+            "was": "35.00"
+          },
+          {
+            "name": "Specialized Roadsport 700c Road Bike Tire",
+            "pct": 43,
+            "price": "19.99",
+            "url": "https://www.bicyclewarehouse.com/products/roadsport-700c-road-bike-tire",
+            "was": "35.00"
+          },
+          {
+            "name": "Specialized All Condition Armadillo 700c Bike Tire",
+            "pct": 20,
+            "price": "39.99",
+            "url": "https://www.bicyclewarehouse.com/products/all-condition-armadillo-bike-tire",
+            "was": "50.00"
+          }
+        ],
+        "Tubeless Sealants": [
+          {
+            "name": "Specialized 2Bliss Ready Bike Tire Sealant",
+            "pct": 50,
+            "price": "4.99",
+            "url": "https://www.bicyclewarehouse.com/products/specialized-2bliss-ready-tire-sealant",
+            "was": "10.00"
+          },
+          {
+            "name": "Specialized Airlock Tire Sealant 8oz Bottle",
+            "pct": 30,
+            "price": "6.99",
+            "url": "https://www.bicyclewarehouse.com/products/specialized-airlock-tube-tire-sealant-tire-accessory-one-color-8oz-bottle",
+            "was": "10.00"
+          }
+        ],
+        "Tubes": [
+          {
+            "name": "Specialized Standard Presta Valve 700c Road Bike Tube",
+            "pct": 50,
+            "price": "3.99",
+            "url": "https://www.bicyclewarehouse.com/products/standard-presta-valve-700c-road-bike-tube",
+            "was": "8.00"
+          },
+          {
+            "name": "Specialized Thorn-Resistant Schrader Valve 700c Bike Tube",
+            "pct": 50,
+            "price": "7.49",
+            "url": "https://www.bicyclewarehouse.com/products/thorn-resistant-schrader-valve-700c-bike-tube",
+            "was": "15.00"
+          },
+          {
+            "name": "Giant Presta Valve Bike Tube - 26 x 1.9-2.3\"",
+            "pct": 44,
+            "price": "4.99",
+            "url": "https://www.bicyclewarehouse.com/products/standard-26-presta-valve-bike-tube-copy",
+            "was": "8.99"
+          }
+        ],
+        "Warmers": [
+          {
+            "name": "Specialized Seamless Leg Warmers",
+            "pct": 29,
+            "price": "38.99",
+            "url": "https://www.bicyclewarehouse.com/products/seamless-leg-warmers",
+            "was": "55.00"
+          },
+          {
+            "name": "Specialized Seamless Knee Warmers",
+            "pct": 40,
+            "price": "29.99",
+            "url": "https://www.bicyclewarehouse.com/products/specialized-seamless-cycling-knee-warmers",
+            "was": "50.00"
+          },
+          {
+            "name": "Specialized Thermal Arm Warmers",
+            "pct": 30,
+            "price": "27.99",
+            "url": "https://www.bicyclewarehouse.com/products/thermal-arm-warmers",
+            "was": "40.00"
+          }
+        ]
+      },
       "unmapped_types": [
         [
           "Tires",
-          32
+          31
         ],
         [
           "Bikes - E-Hybrid",
-          29
+          28
         ],
         [
           "Gloves",
@@ -63,14 +919,14 @@
         ],
         [
           "Helmets",
-          11
-        ],
-        [
-          "Bikes - Hybrid",
-          9
+          10
         ],
         [
           "Bikes - Gravel",
+          10
+        ],
+        [
+          "Bikes - Hybrid",
           9
         ],
         [
@@ -170,10 +1026,6 @@
           1
         ],
         [
-          "Bikes - Full Suspension 27.5",
-          1
-        ],
-        [
           "Riser Bars",
           1
         ],
@@ -212,13 +1064,777 @@
       ]
     },
     "Bike Mart": {
-      "marked_down": 2917,
-      "products": 3742,
+      "excluded": {
+        "0% off (< 20% for apparel)": {
+          "count": 47,
+          "samples": [
+            {
+              "name": "Swiftwick Aspire No Show Socks - Circuit Pewter Small",
+              "pct": 0,
+              "price": "16.99",
+              "url": "https://www.bikemart.com/products/swiftwick-aspire-no-show-socks-circuit-pewter-small",
+              "was": "17.00"
+            },
+            {
+              "name": "Specialized 2021 Trail Short W/Liner Wmn",
+              "pct": 0,
+              "price": "119.99",
+              "url": "https://www.bikemart.com/products/2021-trail-short-w-liner-wmn",
+              "was": "120.00"
+            },
+            {
+              "name": "Specialized 2025 Graphic Relaxed Tee Ls",
+              "pct": 0,
+              "price": "54.99",
+              "url": "https://www.bikemart.com/products/2025-graphic-relaxed-tee-ls",
+              "was": "55.00"
+            }
+          ]
+        },
+        "10% off (< 20% for apparel)": {
+          "count": 199,
+          "samples": [
+            {
+              "name": "DeFeet Woolie Boolie 4\" D-Logo Socks - Charcoal",
+              "pct": 10,
+              "price": "22.49",
+              "url": "https://www.bikemart.com/products/defeet-woolie-boolie-4-d-logo-socks-charcoal",
+              "was": "24.99"
+            },
+            {
+              "name": "Sockguy Delivery Crew Socks",
+              "pct": 10,
+              "price": "12.55",
+              "url": "https://www.bikemart.com/products/sockguy-delivery-crew-socks",
+              "was": "13.95"
+            },
+            {
+              "name": "Sockguy Regall Crew 6\" Socks 5-9 Black",
+              "pct": 10,
+              "price": "13.45",
+              "url": "https://www.bikemart.com/products/sockguy-regall-crew-6-socks-5-9-black",
+              "was": "14.95"
+            }
+          ]
+        },
+        "14% off (< 20% for apparel)": {
+          "count": 4,
+          "samples": [
+            {
+              "name": "Hope Bore Cap Tool - Mono Large X2 E4 V4 Small Large RX4 Shimano Large",
+              "pct": 14,
+              "price": "10.10",
+              "url": "https://www.bikemart.com/products/hope-bore-cap-tool-mono-large-x2-e4-v4-small-large-rx4-shimano-large",
+              "was": "11.80"
+            },
+            {
+              "name": "Sun seeker Quill Adapter Cap Sun Seeker",
+              "pct": 14,
+              "price": "18.99",
+              "url": "https://www.bikemart.com/products/sun-seeker-quill-adapter-cap-sun-seeker",
+              "was": "21.99"
+            },
+            {
+              "name": "Sun seeker Keyed Fit Recumbent Rear Hub Retaining Bolt/Cap",
+              "pct": 14,
+              "price": "18.99",
+              "url": "https://www.bikemart.com/products/sun-seeker-keyed-fit-recumbent-rear-hub-retaining-bolt-cap",
+              "was": "21.99"
+            }
+          ]
+        },
+        "15% off (< 20% for apparel)": {
+          "count": 1,
+          "samples": [
+            {
+              "name": "Sockguy Fall Y'all Wool Socks - Gray",
+              "pct": 15,
+              "price": "14.35",
+              "url": "https://www.bikemart.com/products/sockguy-fall-yall-wool-socks-gray",
+              "was": "16.95"
+            }
+          ]
+        },
+        "8% off (< 20% for apparel)": {
+          "count": 1,
+          "samples": [
+            {
+              "name": "Troy Lee Designs Skyline Short Sleeve Ride Tee \u2013 Washed Out Dark Cloud Small",
+              "pct": 8,
+              "price": "54.00",
+              "url": "https://www.bikemart.com/products/troy-lee-designs-skyline-short-sleeve-ride-tee-washed-out-dark-cloud-small",
+              "was": "59.00"
+            }
+          ]
+        },
+        "9% off (< 20% for apparel)": {
+          "count": 1,
+          "samples": [
+            {
+              "name": "Defeet Aireator 6\" Cactus Socks - Tan",
+              "pct": 9,
+              "price": "13.59",
+              "url": "https://www.bikemart.com/products/defeet-aireator-6-cactus-socks-tan",
+              "was": "14.99"
+            }
+          ]
+        },
+        "another sport's clothing": {
+          "count": 13,
+          "samples": [
+            {
+              "name": "Specialized 2022 Hydrogen Aero Tall Sock",
+              "pct": 50,
+              "price": "14.95",
+              "url": "https://www.bikemart.com/products/2022-hydrogen-aero-tall-sock",
+              "was": "30.00"
+            },
+            {
+              "name": "Specialized 2026 Hydrogen Aero Tall Sock",
+              "pct": 33,
+              "price": "19.99",
+              "url": "https://www.bikemart.com/products/2026-hydrogen-aero-tall-sock",
+              "was": "30.00"
+            },
+            {
+              "name": "Capo Cycling Apparel Super Corsa Aero Socks",
+              "pct": 25,
+              "price": "45.00",
+              "url": "https://www.bikemart.com/products/super-corsa-aero-socks",
+              "was": "60.00"
+            }
+          ]
+        },
+        "not clothing we list": {
+          "count": 8,
+          "samples": [
+            {
+              "name": "Specialized Flag Graphic 6 Panel Dad Hat Black Osfa",
+              "pct": 30,
+              "price": "27.99",
+              "url": "https://www.bikemart.com/products/specialized-flag-graphic-6-panel-dad-hat-black-osfa",
+              "was": "40.00"
+            },
+            {
+              "name": "Specialized Flag Graphic 6 Panel Dad Hat White Mountains Osfa",
+              "pct": 25,
+              "price": "29.99",
+              "url": "https://www.bikemart.com/products/specialized-flag-graphic-6-panel-dad-hat-white-mountains-osfa",
+              "was": "40.00"
+            },
+            {
+              "name": "Swiftwick Aspire Knee High Socks - Circuit Black Medium",
+              "pct": 0,
+              "price": "29.99",
+              "url": "https://www.bikemart.com/products/swiftwick-aspire-knee-high-socks-circuit-black-medium",
+              "was": "30.00"
+            }
+          ]
+        },
+        "under $2": {
+          "count": 2,
+          "samples": [
+            {
+              "name": "Park Tool 238-2 Caliper Cap for TS-2.2/TS-4 Truing Stand: Sold Each",
+              "pct": 22,
+              "price": "0.53",
+              "url": "https://www.bikemart.com/products/park-tool-238-2-caliper-cap-for-ts-2-2-ts-4-truing-stand-sold-each",
+              "was": "0.68"
+            },
+            {
+              "name": "Park Tool Leg Cap for Repair Stand",
+              "pct": 21,
+              "price": "1.54",
+              "url": "https://www.bikemart.com/products/park-tool-leg-cap-for-repair-stand",
+              "was": "1.96"
+            }
+          ]
+        }
+      },
+      "marked_down": 2826,
+      "products": 3558,
       "sold_out": 63,
+      "unmapped_samples": {
+        "(none)": [
+          {
+            "name": "Specialized Standard Presta Valve Tube",
+            "pct": 64,
+            "price": "3.99",
+            "url": "https://www.bikemart.com/products/standard-presta-valve-tube",
+            "was": "10.99"
+          },
+          {
+            "name": "Specialized Camber",
+            "pct": 33,
+            "price": "49.99",
+            "url": "https://www.bikemart.com/products/camber",
+            "was": "75.00"
+          },
+          {
+            "name": "Garmin Edge 1050 GPS Cycling Computer",
+            "pct": 14,
+            "price": "599.99",
+            "url": "https://www.bikemart.com/products/edge-1050-gps-cycling-computer",
+            "was": "699.99"
+          }
+        ],
+        "Bells & horns": [
+          {
+            "name": "Sunlite Emoji Bell Lever Speed Monster Black",
+            "pct": 15,
+            "price": "17.49",
+            "url": "https://www.bikemart.com/products/sunlite-emoji-bell-lever-speed-monster-black",
+            "was": "20.49"
+          },
+          {
+            "name": "Origin8 Time Clock Bell Mallet Brass Brass 55mm",
+            "pct": 8,
+            "price": "20.89",
+            "url": "https://www.bikemart.com/products/origin8-time-clock-bell-mallet-brass-brass-55mm",
+            "was": "22.79"
+          },
+          {
+            "name": "Sunlite Squeeze Horns Squeeze Alligator",
+            "pct": 22,
+            "price": "17.99",
+            "url": "https://www.bikemart.com/products/sunlite-squeeze-horns-squeeze-alligator",
+            "was": "22.99"
+          }
+        ],
+        "Bottom Brackets": [
+          {
+            "name": "Odyssey Sealed Mid Bottom Bracket",
+            "pct": 4,
+            "price": "25.99",
+            "url": "https://www.bikemart.com/products/odyssey-sealed-mid-bottom-bracket",
+            "was": "26.99"
+          },
+          {
+            "name": "Sunlite One Piece BB Set Blk 24 tpi Bottom Bracket 68mm OPC",
+            "pct": 21,
+            "price": "16.49",
+            "url": "https://www.bikemart.com/products/sunlite-one-piece-bb-set-blk-24-tpi-bottom-bracket-68mm-opc",
+            "was": "20.99"
+          },
+          {
+            "name": "Origin8 TorqLite Outboard ENG Bottom Bracket 68/73mm Shimano HTII 24mm",
+            "pct": 10,
+            "price": "139.89",
+            "url": "https://www.bikemart.com/products/origin8-torqlite-outboard-eng-bottom-bracket-68-73mm-shimano-htii-24mm",
+            "was": "155.39"
+          }
+        ],
+        "Brake Pads": [
+          {
+            "name": "Tektro P422.11 Replacement Cartridge Brake Pads - 55mm x 10mm Black",
+            "pct": 12,
+            "price": "9.99",
+            "url": "https://www.bikemart.com/products/tektro-p422-11-replacement-cartridge-brake-pads-55mm-x-10mm-black",
+            "was": "11.30"
+          },
+          {
+            "name": "Origin8 SM-23 brake pad Tektro IOX- Lyra- Novella (Post-2010)",
+            "pct": 8,
+            "price": "21.09",
+            "url": "https://www.bikemart.com/products/origin8-sm-23-brake-pad-tektro-iox-lyra-novella-post-2010",
+            "was": "22.99"
+          },
+          {
+            "name": "Origin8 S-4 brake pad Avid Elixir 7- Elixir 9- X0 Trail / Sram G2 R- G2 RS- Guide- Guide G2 ULT- Guide R- Guide RS- Guide RSC- Guide T",
+            "pct": 10,
+            "price": "22.19",
+            "url": "https://www.bikemart.com/products/origin8-s-4-brake-pad-avid-elixir-7-elixir-9-x0-trail-sram-g2-r-g2-rs-guide-guide-g2-ult-guide-r-guide-rs-guide-rsc-guide-t",
+            "was": "24.59"
+          }
+        ],
+        "Brakes": [
+          {
+            "name": "Origin8 Road CenterLock Disc Adapter Black",
+            "pct": 10,
+            "price": "24.19",
+            "url": "https://www.bikemart.com/products/origin8-road-centerlock-disc-adapter-black",
+            "was": "26.79"
+          },
+          {
+            "name": "Origin8 SpeedCheck One-Piece Rotor 203mm Silver Rotor",
+            "pct": 10,
+            "price": "45.09",
+            "url": "https://www.bikemart.com/products/origin8-speedcheck-one-piece-rotor-203mm-silver-rotor",
+            "was": "49.99"
+          },
+          {
+            "name": "Origin8 SpeedCheck One-Piece Rotor 140mm Silver Rotor",
+            "pct": 10,
+            "price": "30.09",
+            "url": "https://www.bikemart.com/products/origin8-speedcheck-one-piece-rotor-140mm-silver-rotor",
+            "was": "33.39"
+          }
+        ],
+        "Cassettes and Cogs": [
+          {
+            "name": "Origin8 Track Cog 17T x 1/8`",
+            "pct": 10,
+            "price": "31.59",
+            "url": "https://www.bikemart.com/products/origin8-track-cog-17t-x-1-9",
+            "was": "34.99"
+          },
+          {
+            "name": "Origin8 Track Cog 16T x 1/8`",
+            "pct": 10,
+            "price": "27.59",
+            "url": "https://www.bikemart.com/products/origin8-track-cog-16t-x-1-9",
+            "was": "30.59"
+          },
+          {
+            "name": "Origin8 Track Cog 17T x 3/32`",
+            "pct": 10,
+            "price": "31.59",
+            "url": "https://www.bikemart.com/products/origin8-track-cog-17t-x-3-32",
+            "was": "34.99"
+          }
+        ],
+        "Chainrings": [
+          {
+            "name": "Origin8 Alloy Chainring 44T",
+            "pct": 10,
+            "price": "50.49",
+            "url": "https://www.bikemart.com/products/origin8-alloy-chainring-44t",
+            "was": "55.99"
+          },
+          {
+            "name": "Origin8 Double Chainring Bolts",
+            "pct": 10,
+            "price": "22.19",
+            "url": "https://www.bikemart.com/products/origin8-double-chainring-bolts-1",
+            "was": "24.59"
+          },
+          {
+            "name": "Origin8 Single Speed Chainring 38T",
+            "pct": 10,
+            "price": "35.99",
+            "url": "https://www.bikemart.com/products/origin8-single-speed-chainring-38t-1",
+            "was": "39.99"
+          }
+        ],
+        "Cranksets and Arms": [
+          {
+            "name": "Origin8 Alloy Triple Crank Arm Set 145mm 113.5mm Square Taper JIS crankset silver",
+            "pct": 10,
+            "price": "80.99",
+            "url": "https://www.bikemart.com/products/origin8-alloy-triple-crank-arm-set-145mm-113-5mm-square-taper-jis-crankset-silver",
+            "was": "89.99"
+          },
+          {
+            "name": "Origin8 Alloy Crank Set 155mm 107 SQR JIS crankset black",
+            "pct": 10,
+            "price": "88.19",
+            "url": "https://www.bikemart.com/products/origin8-alloy-crank-set-155mm-107-sqr-jis-crankset-black",
+            "was": "97.99"
+          },
+          {
+            "name": "Origin8 Alloy Crank Set 155mm 107 SQR JIS crankset silver",
+            "pct": 10,
+            "price": "88.19",
+            "url": "https://www.bikemart.com/products/origin8-alloy-crank-set-155mm-107-sqr-jis-crankset-silver",
+            "was": "97.99"
+          }
+        ],
+        "Electric Hybrid Bike": [
+          {
+            "name": "Specialized 2026 Turbo Vado 2 4.0 Step-Through Electric Hybrid Bike",
+            "pct": 13,
+            "price": "3499.99",
+            "url": "https://www.bikemart.com/products/2026-turbo-vado-2-4-0-step-through-electric-hybrid-bike",
+            "was": "3999.99"
+          },
+          {
+            "name": "Specialized 2026 Turbo Vado SL 2 4.0 EQ Electric Hybrid Bike",
+            "pct": 35,
+            "price": "2999.99",
+            "url": "https://www.bikemart.com/products/turbo-vado-sl-2-4-0-eq-electric-bike",
+            "was": "4599.99"
+          },
+          {
+            "name": "Trek 2026 Ponto Go! S Electric Hybrid Bike",
+            "pct": 26,
+            "price": "1999.97",
+            "url": "https://www.bikemart.com/products/2026-ponto-go-s-electric-hybrid-bike-1",
+            "was": "2699.99"
+          }
+        ],
+        "Exclude": [
+          {
+            "name": "Specialized Sticky Dots White N/A",
+            "pct": 50,
+            "price": "18.99",
+            "url": "https://www.bikemart.com/products/specialized-sticky-dots-fit-tool-white-one-size",
+            "was": "38.00"
+          },
+          {
+            "name": "Specialized Elastic Loop Set Black N/A",
+            "pct": 50,
+            "price": "14.99",
+            "url": "https://www.bikemart.com/products/specialized-elastic-loop-set-black-n-a",
+            "was": "30.00"
+          },
+          {
+            "name": "Specialized 2023 Grizips Grip",
+            "pct": 20,
+            "price": "19.99",
+            "url": "https://www.bikemart.com/products/2023-grizips-grip",
+            "was": "25.00"
+          }
+        ],
+        "Gloves and Liners": [
+          {
+            "name": "Trek Solstice Small Black Glove",
+            "pct": 91,
+            "price": "2.93",
+            "url": "https://www.bikemart.com/products/trek-solstice-small-black-glove",
+            "was": "32.99"
+          },
+          {
+            "name": "Bontrager Circuit Women Wind Cycling X-Small Black Glove",
+            "pct": 81,
+            "price": "9.93",
+            "url": "https://www.bikemart.com/products/bontrager-circuit-women-wind-cycling-x-small-black-glove",
+            "was": "51.99"
+          },
+          {
+            "name": "Trek Circuit Wind Cycling XX-Small Black Glove",
+            "pct": 89,
+            "price": "5.93",
+            "url": "https://www.bikemart.com/products/trek-circuit-wind-cycling-xx-small-black-glove",
+            "was": "54.99"
+          }
+        ],
+        "Grips": [
+          {
+            "name": "ODI Reflex v2.1 Lock-On Grips",
+            "pct": 10,
+            "price": "28.80",
+            "url": "https://www.bikemart.com/products/odi-reflex-v2-1-lock-on-grips-black-black",
+            "was": "32.00"
+          },
+          {
+            "name": "ODI Hucker Grips",
+            "pct": 10,
+            "price": "13.46",
+            "url": "https://www.bikemart.com/products/odi-hucker-grips",
+            "was": "14.95"
+          },
+          {
+            "name": "Grip Bontrager XR Trail Comp Recycled Plastic Volt",
+            "pct": 75,
+            "price": "4.93",
+            "url": "https://www.bikemart.com/products/grip-bontrager-xr-trail-comp-recycled-plastic-volt",
+            "was": "19.99"
+          }
+        ],
+        "Handlebars": [
+          {
+            "name": "Origin8 Stash Bar II 25.4mm 450mm 0mm Silver Polished Urban Flat AL6061",
+            "pct": 10,
+            "price": "34.29",
+            "url": "https://www.bikemart.com/products/origin8-stash-bar-ii-25-4mm-450mm-0mm-silver-polished-urban-flat-al6061",
+            "was": "37.99"
+          },
+          {
+            "name": "Origin8 Bullhorn-II 31.8mm 400mm 40mm Black Bullhorn Aluminum",
+            "pct": 10,
+            "price": "44.19",
+            "url": "https://www.bikemart.com/products/origin8-bullhorn-ii-31-8mm-400mm-40mm-black-bullhorn-aluminum",
+            "was": "48.99"
+          },
+          {
+            "name": "Origin8 All-Mountain Riser 25.4mm 625mm 40mm 10\u00ba Black Mountain Riser AL6061",
+            "pct": 10,
+            "price": "46.79",
+            "url": "https://www.bikemart.com/products/origin8-all-mountain-riser-25-4mm-625mm-40mm-10\u00ba-black-mountain-riser-al6061",
+            "was": "51.99"
+          }
+        ],
+        "Headsets": [
+          {
+            "name": "Origin8 Fusion Extra-Long Compression Plug SHIS",
+            "pct": 10,
+            "price": "30.09",
+            "url": "https://www.bikemart.com/products/origin8-fusion-extra-long-compression-plug-shis",
+            "was": "33.39"
+          },
+          {
+            "name": "Origin8 SSR Threadless EC34/28.6|EC34/30 Headset",
+            "pct": 10,
+            "price": "70.09",
+            "url": "https://www.bikemart.com/products/origin8-ssr-threadless-ec34-28-6-ec34-30-headset-4",
+            "was": "77.79"
+          },
+          {
+            "name": "Origin8 Pro Fit Threaded EC30/25.4-24tpi | EC30/26 Headset",
+            "pct": 10,
+            "price": "45.09",
+            "url": "https://www.bikemart.com/products/origin8-pro-fit-threaded-ec30-25-4-24tpi-ec30-26-headset-1",
+            "was": "49.99"
+          }
+        ],
+        "Hubs": [
+          {
+            "name": "Origin8 RD-2100 Road Hubs hub rear 36H 126",
+            "pct": 10,
+            "price": "38.99",
+            "url": "https://www.bikemart.com/products/origin8-rd-2100-road-hubs-hub-rear-36h-126",
+            "was": "43.49"
+          },
+          {
+            "name": "Origin8 RD-2100 Road Hubs hub front 36H 100",
+            "pct": 11,
+            "price": "36.49",
+            "url": "https://www.bikemart.com/products/origin8-rd-2100-road-hubs-hub-front-36h-100",
+            "was": "40.99"
+          },
+          {
+            "name": "Origin8 RD-1200 Road Hubs hub front 32H 100",
+            "pct": 10,
+            "price": "53.99",
+            "url": "https://www.bikemart.com/products/origin8-rd-1200-road-hubs-hub-front-32h-100",
+            "was": "59.99"
+          }
+        ],
+        "Pedals": [
+          {
+            "name": "OneUp Components Comp Platform Pedals",
+            "pct": 0,
+            "price": "49.98",
+            "url": "https://www.bikemart.com/products/oneup-components-comp-platform-pedals",
+            "was": "49.99"
+          },
+          {
+            "name": "Sunlite Nylon Sport 9/16` Loose Ball Black Composite 104x97x26mm",
+            "pct": 13,
+            "price": "19.49",
+            "url": "https://www.bikemart.com/products/sunlite-nylon-sport-9-16-loose-ball-black-composite-104x97x26mm",
+            "was": "22.49"
+          },
+          {
+            "name": "Origin8 Rascal XL Platform 9/16` 2 Sealed and 1 DU Sleeve Black Alloy 109x110x15mm",
+            "pct": 10,
+            "price": "81.09",
+            "url": "https://www.bikemart.com/products/origin8-rascal-xl-platform-9-16-2-sealed-and-1-du-sleeve-black-alloy-109x110x15mm",
+            "was": "89.99"
+          }
+        ],
+        "Repair Stands": [
+          {
+            "name": "Park PCS-9.3 Home Mechanic Repair Stand",
+            "pct": 21,
+            "price": "219.95",
+            "url": "https://www.bikemart.com/products/park-pcs-9-3-home-mechanic-repair-stand",
+            "was": "280.00"
+          },
+          {
+            "name": "Park Tool 1960 Replacement Jaw Cover: Pair",
+            "pct": 22,
+            "price": "9.37",
+            "url": "https://www.bikemart.com/products/park-tool-1960-replacement-jaw-cover-pair",
+            "was": "11.94"
+          },
+          {
+            "name": "Park Tool PCS-4 Repair Stand",
+            "pct": 21,
+            "price": "439.95",
+            "url": "https://www.bikemart.com/products/park-tool-pcs-4-repair-stand",
+            "was": "559.62"
+          }
+        ],
+        "Rims": [
+          {
+            "name": "Dt swiss G540 700C 24H Rim",
+            "pct": 8,
+            "price": "68.99",
+            "url": "https://www.bikemart.com/products/dt-swiss-g540-700c-24h-rim",
+            "was": "74.90"
+          },
+          {
+            "name": "Origin8 SL18 700C 32H Rim",
+            "pct": 10,
+            "price": "43.29",
+            "url": "https://www.bikemart.com/products/origin8-sl18-700c-32h-rim",
+            "was": "47.99"
+          },
+          {
+            "name": "Origin8 DAT-PRO-80 26in 36H Rim",
+            "pct": 10,
+            "price": "63.49",
+            "url": "https://www.bikemart.com/products/origin8-dat-pro-80-26in-36h-rim",
+            "was": "70.49"
+          }
+        ],
+        "Saddles": [
+          {
+            "name": "Sunlite MX Juvenile Juvenile Steel None White 9x5.5`",
+            "pct": 19,
+            "price": "19.49",
+            "url": "https://www.bikemart.com/products/sunlite-mx-juvenile-juvenile-steel-none-white-9x5-5",
+            "was": "23.99"
+          },
+          {
+            "name": "WTB Pure Saddle - Microfiber Black",
+            "pct": 3,
+            "price": "62.95",
+            "url": "https://www.bikemart.com/products/wtb-pure-saddle-microfiber-black",
+            "was": "64.95"
+          },
+          {
+            "name": "WTB Gravelier Saddle - Black",
+            "pct": 10,
+            "price": "94.95",
+            "url": "https://www.bikemart.com/products/wtb-gravelier-saddle",
+            "was": "104.95"
+          }
+        ],
+        "Seatpost": [
+          {
+            "name": "Seatpost Bontrager Speed Concept 335mm 15mm Offset",
+            "pct": 33,
+            "price": "139.99",
+            "url": "https://www.bikemart.com/products/seatpost-bontrager-speed-concept-335mm-15mm-offset",
+            "was": "209.99"
+          },
+          {
+            "name": "Specialized Single Bolt Clamp 7+9Mm Seatpost Black One Size",
+            "pct": 50,
+            "price": "17.49",
+            "url": "https://www.bikemart.com/products/specialized-single-bolt-clamp-7-9mm-seatpost-black-one-size",
+            "was": "35.00"
+          },
+          {
+            "name": "Origin8 Axys Carbon Seatpost 30.9mm 350mm Black UD Carbon 10mm",
+            "pct": 10,
+            "price": "99.99",
+            "url": "https://www.bikemart.com/products/origin8-axys-carbon-seatpost-30-9mm-350mm-black-ud-carbon-10mm",
+            "was": "110.99"
+          }
+        ],
+        "Shoe": [
+          {
+            "name": "Bontrager Solstice 48 Black Shoe",
+            "pct": 89,
+            "price": "8.93",
+            "url": "https://www.bikemart.com/products/bontrager-solstice-48-black-shoe",
+            "was": "84.99"
+          },
+          {
+            "name": "Bontrager Foray Mountain 37 Black Shoe",
+            "pct": 90,
+            "price": "16.93",
+            "url": "https://www.bikemart.com/products/bontrager-foray-mountain-37-black-shoe",
+            "was": "164.99"
+          },
+          {
+            "name": "Bontrager Solstice 36 Black Shoe",
+            "pct": 89,
+            "price": "8.93",
+            "url": "https://www.bikemart.com/products/bontrager-solstice-36-black-shoe",
+            "was": "84.99"
+          }
+        ],
+        "Shoes and Insoles": [
+          {
+            "name": "Five Ten Trailcross LT Shoes - Men's, Charcoal/Putty Gray/Oat",
+            "pct": 0,
+            "price": "119.95",
+            "url": "https://www.bikemart.com/products/trailcross-lt-shoes-mens-charcoal-putty-gray-oat",
+            "was": "120.00"
+          },
+          {
+            "name": "Sidi T5 Air Triathlon Shoes - Women's, Multicolor",
+            "pct": 7,
+            "price": "264.99",
+            "url": "https://www.bikemart.com/products/sidi-t5-air-triathlon-shoes-womens-multicolor",
+            "was": "285.99"
+          },
+          {
+            "name": "Five Ten Trailcross XT Flat Shoes - Men's, Gray Six/Core Black/Olive Strata",
+            "pct": 0,
+            "price": "159.95",
+            "url": "https://www.bikemart.com/products/five-ten-trailcross-xt-flat-shoes-mens-gray-six-core-black-olive-strata",
+            "was": "160.00"
+          }
+        ],
+        "Stems": [
+          {
+            "name": "Origin8 Pro Fit 4-Bolt MTB Quill Stem 90 31.8 Black",
+            "pct": 10,
+            "price": "44.99",
+            "url": "https://www.bikemart.com/products/origin8-pro-fit-4-bolt-mtb-quill-stem-90-31-8-black-1",
+            "was": "49.99"
+          },
+          {
+            "name": "Origin8 Pro Fit 4-Bolt MTB Quill Stem 110 31.8 Black",
+            "pct": 10,
+            "price": "44.99",
+            "url": "https://www.bikemart.com/products/origin8-pro-fit-4-bolt-mtb-quill-stem-110-31-8-black",
+            "was": "49.99"
+          },
+          {
+            "name": "Origin8 Everland MX/GX 40\u00b0 Stem Gravel/Road Headset",
+            "pct": 10,
+            "price": "40.45",
+            "url": "https://www.bikemart.com/products/origin8-everland-mx-gx-40-stem-gravel-road-headset",
+            "was": "44.99"
+          }
+        ],
+        "Tires": [
+          {
+            "name": "Schwalbe Thunder Burt Tire",
+            "pct": 7,
+            "price": "94.86",
+            "url": "https://www.bikemart.com/products/schwalbe-thunder-burt-tire",
+            "was": "102.00"
+          },
+          {
+            "name": "Maxxis Aspen Tire - 29\" Tubeless",
+            "pct": 9,
+            "price": "83.00",
+            "url": "https://www.bikemart.com/products/maxxis-aspen-tire-29-tubeless",
+            "was": "91.00"
+          },
+          {
+            "name": "Schwalbe Hurricane Tires",
+            "pct": 7,
+            "price": "37.20",
+            "url": "https://www.bikemart.com/products/schwalbe-hurricane-tires",
+            "was": "40.00"
+          }
+        ],
+        "Tube": [
+          {
+            "name": "WTB NanoAir TPU Tube - Presta Valve",
+            "pct": 12,
+            "price": "21.95",
+            "url": "https://www.bikemart.com/products/wtb-nanoair-tpu-tube",
+            "was": "24.95"
+          },
+          {
+            "name": "Pirelli Cinturato SmarTube Tube - 60mm Presta Valve",
+            "pct": 10,
+            "price": "37.71",
+            "url": "https://www.bikemart.com/products/pirelli-cinturato-smartube-tube",
+            "was": "41.90"
+          },
+          {
+            "name": "Pirelli P Zero SmarTube RS Tube - 700 x 26 - 35mm 42mm Presta Valve",
+            "pct": 10,
+            "price": "34.11",
+            "url": "https://www.bikemart.com/products/pirelli-p-zero-smartube-rs-tube-700-x-26-35mm-42mm-presta-valve",
+            "was": "37.90"
+          }
+        ]
+      },
       "unmapped_types": [
         [
           "Tires",
-          351
+          336
         ],
         [
           "Hubs",
@@ -226,19 +1842,15 @@
         ],
         [
           "Stems",
-          99
+          98
         ],
         [
           "Grips",
-          99
+          91
         ],
         [
           "Chainrings",
           76
-        ],
-        [
-          "Gloves and Liners",
-          73
         ],
         [
           "Seatpost",
@@ -246,15 +1858,19 @@
         ],
         [
           "Exclude",
-          71
+          67
+        ],
+        [
+          "Gloves and Liners",
+          67
         ],
         [
           "Tube",
-          59
+          56
         ],
         [
           "Repair Stands",
-          52
+          53
         ],
         [
           "(none)",
@@ -262,7 +1878,7 @@
         ],
         [
           "Bottom Brackets",
-          51
+          50
         ],
         [
           "Handlebars",
@@ -278,7 +1894,7 @@
         ],
         [
           "Rims",
-          38
+          37
         ],
         [
           "Shoes and Insoles",
@@ -305,12 +1921,12 @@
           30
         ],
         [
-          "Saddles",
-          29
-        ],
-        [
           "Bells & horns",
           28
+        ],
+        [
+          "Saddles",
+          27
         ],
         [
           "Electric Hybrid Bike",
@@ -326,7 +1942,7 @@
         ],
         [
           "Chains",
-          18
+          17
         ],
         [
           "Rear Derailleurs",
@@ -345,6 +1961,10 @@
           15
         ],
         [
+          "Headset Tools",
+          15
+        ],
+        [
           "Head & Steerer Tube Cutting Tool",
           15
         ],
@@ -354,14 +1974,6 @@
         ],
         [
           "Brake Levers",
-          14
-        ],
-        [
-          "Lights",
-          13
-        ],
-        [
-          "Headset Tools",
           13
         ],
         [
@@ -369,16 +1981,20 @@
           12
         ],
         [
+          "Lights",
+          12
+        ],
+        [
           "Ebike Tools",
           11
         ],
         [
-          "Disc Rotor",
+          "Racks for bikes",
           10
         ],
         [
-          "Racks for bikes",
-          10
+          "Disc Rotor",
+          9
         ],
         [
           "Freehubs",
@@ -397,15 +2013,11 @@
           9
         ],
         [
-          "Hybrid Bike",
-          8
-        ],
-        [
           "Air Compressor Tools",
           8
         ],
         [
-          "Stem Accessories",
+          "Rear Wheel",
           8
         ],
         [
@@ -417,19 +2029,11 @@
           8
         ],
         [
-          "Brake Tools",
-          7
-        ],
-        [
-          "Rear Wheel",
+          "Stem Accessories",
           7
         ],
         [
           "Tubeless Accessories",
-          7
-        ],
-        [
-          "Hex Wrench",
           7
         ],
         [
@@ -449,7 +2053,15 @@
           7
         ],
         [
+          "Hybrid Bike",
+          6
+        ],
+        [
           "Gravel Road Bike",
+          6
+        ],
+        [
+          "Brake Tools",
           6
         ],
         [
@@ -457,11 +2069,11 @@
           6
         ],
         [
-          "Pliers",
+          "Degreaser / Cleaner",
           6
         ],
         [
-          "Lock-On Grips",
+          "Pliers",
           6
         ],
         [
@@ -473,6 +2085,10 @@
           6
         ],
         [
+          "Hex Wrench",
+          6
+        ],
+        [
           "Endurance Road Bike",
           5
         ],
@@ -481,15 +2097,7 @@
           5
         ],
         [
-          "Degreaser / Cleaner",
-          5
-        ],
-        [
           "Rear Shock Parts & Service Kits",
-          5
-        ],
-        [
-          "Wheels",
           5
         ],
         [
@@ -502,10 +2110,6 @@
         ],
         [
           "Cleaning Tools",
-          5
-        ],
-        [
-          "Suspension Fork",
           5
         ],
         [
@@ -529,15 +2133,15 @@
           4
         ],
         [
-          "Crank Bolts and Parts",
-          4
-        ],
-        [
-          "Shock Mounting Hardware",
+          "Bottom Bracket Tools",
           4
         ],
         [
           "Tubeless Valves",
+          4
+        ],
+        [
+          "Wheels",
           4
         ],
         [
@@ -561,6 +2165,14 @@
           4
         ],
         [
+          "Lock-On Grips",
+          4
+        ],
+        [
+          "Suspension Fork",
+          4
+        ],
+        [
           "Single speed conversion",
           4
         ],
@@ -569,7 +2181,15 @@
           4
         ],
         [
-          "Disc Brake Calipers",
+          "Bells and Horns",
+          3
+        ],
+        [
+          "Benchtop Tools",
+          3
+        ],
+        [
+          "Disc Brake & Lever",
           3
         ],
         [
@@ -578,10 +2198,6 @@
         ],
         [
           "shoe cover",
-          3
-        ],
-        [
-          "Framesets",
           3
         ],
         [
@@ -598,6 +2214,10 @@
         ],
         [
           "Valve Caps & Parts",
+          3
+        ],
+        [
+          "Crank Bolts and Parts",
           3
         ],
         [
@@ -629,27 +2249,11 @@
           3
         ],
         [
-          "Bottom Bracket Tools",
-          3
-        ],
-        [
-          "Bells and Horns",
+          "Water Bottle Cage Parts",
           2
         ],
         [
           "Full Suspension Mountain Bike",
-          2
-        ],
-        [
-          "Shoes",
-          2
-        ],
-        [
-          "Mountain Bike",
-          2
-        ],
-        [
-          "Branded Sign/Banner",
           2
         ],
         [
@@ -658,10 +2262,6 @@
         ],
         [
           "Bottle",
-          2
-        ],
-        [
-          "Fork Service Kits",
           2
         ],
         [
@@ -697,11 +2297,7 @@
           2
         ],
         [
-          "Grease",
-          2
-        ],
-        [
-          "Frame Pump",
+          "Dropper Posts",
           2
         ],
         [
@@ -718,10 +2314,6 @@
         ],
         [
           "Endurance Road Frameset",
-          2
-        ],
-        [
-          "Disc Brake & Lever",
           2
         ],
         [
@@ -761,6 +2353,10 @@
           2
         ],
         [
+          "Shock Mounting Hardware",
+          2
+        ],
+        [
           "Caliper Brake Part",
           2
         ],
@@ -797,10 +2393,6 @@
           2
         ],
         [
-          "Benchtop Tools",
-          2
-        ],
-        [
           "Hub Tools",
           2
         ],
@@ -827,10 +2419,6 @@
         [
           "Pumps",
           2
-        ],
-        [
-          "Hardtail Mountain Bike",
-          1
         ],
         [
           "12-Inch Kids Bike",
@@ -865,10 +2453,6 @@
           1
         ],
         [
-          "BMX Cranksets",
-          1
-        ],
-        [
           "Lock part",
           1
         ],
@@ -877,15 +2461,15 @@
           1
         ],
         [
+          "Fork Service Kits",
+          1
+        ],
+        [
           "Triathlon Road Bike",
           1
         ],
         [
           "glove",
-          1
-        ],
-        [
-          "Water Bottle Cage Parts",
           1
         ],
         [
@@ -901,6 +2485,10 @@
           1
         ],
         [
+          "headwear",
+          1
+        ],
+        [
           "Cycling Glove",
           1
         ],
@@ -909,23 +2497,7 @@
           1
         ],
         [
-          "Bags & Storage",
-          1
-        ],
-        [
           "Gravel Tire",
-          1
-        ],
-        [
-          "Combination Wrenches",
-          1
-        ],
-        [
-          "Clip-On Fender",
-          1
-        ],
-        [
-          "Fat Bike",
           1
         ],
         [
@@ -1013,6 +2585,10 @@
           1
         ],
         [
+          "Branded Sign/Banner",
+          1
+        ],
+        [
           "Spoke Nipples",
           1
         ],
@@ -1038,10 +2614,6 @@
         ],
         [
           "Baskets and Accessories",
-          1
-        ],
-        [
-          "Dropper Posts",
           1
         ],
         [
@@ -1089,6 +2661,10 @@
           1
         ],
         [
+          "Grease",
+          1
+        ],
+        [
           "Screwdrivers",
           1
         ],
@@ -1127,9 +2703,630 @@
       ]
     },
     "Colorado Cyclist": {
-      "marked_down": 1413,
-      "products": 2236,
+      "excluded": {
+        "10% off (< 20% for apparel)": {
+          "count": 14,
+          "samples": [
+            {
+              "name": "SockGuy 1\" Low Cuff Sock - Womens - Orchard",
+              "pct": 10,
+              "price": "10.75",
+              "url": "https://www.coloradocyclist.com/products/sockguy-1-low-cuff-sock-womens-orchard",
+              "was": "11.95"
+            },
+            {
+              "name": "SockGuy 6\" Crew Sock - Bubbles",
+              "pct": 10,
+              "price": "13.45",
+              "url": "https://www.coloradocyclist.com/products/sockguy-6-crew-sock-bubbles",
+              "was": "14.95"
+            },
+            {
+              "name": "Swiftwick Vision Six Code Sock - Black White",
+              "pct": 10,
+              "price": "17.99",
+              "url": "https://www.coloradocyclist.com/products/swiftwick-vision-six-code-sock-black-white",
+              "was": "19.99"
+            }
+          ]
+        },
+        "12% off (< 20% for apparel)": {
+          "count": 1,
+          "samples": [
+            {
+              "name": "Pivot Rider Short Sleeve Tee - Womens - Mint",
+              "pct": 12,
+              "price": "21.99",
+              "url": "https://www.coloradocyclist.com/products/pivot-rider-short-sleeve-tee-womens-mint",
+              "was": "24.99"
+            }
+          ]
+        },
+        "13% off (< 20% for apparel)": {
+          "count": 2,
+          "samples": [
+            {
+              "name": "Royal Apex Pant - Limited Edition - Black",
+              "pct": 13,
+              "price": "199.99",
+              "url": "https://www.coloradocyclist.com/products/royal-apex-pant-limited-edition-black",
+              "was": "229.99"
+            },
+            {
+              "name": "Fox Racing Flexair Fire Cycling Vest - Moss",
+              "pct": 13,
+              "price": "191.99",
+              "url": "https://www.coloradocyclist.com/products/fox-racing-flexair-fire-cycling-vest-moss",
+              "was": "219.95"
+            }
+          ]
+        },
+        "14% off (< 20% for apparel)": {
+          "count": 3,
+          "samples": [
+            {
+              "name": "Royal Apex Sock - Limited Edition",
+              "pct": 14,
+              "price": "29.99",
+              "url": "https://www.coloradocyclist.com/products/royal-apex-sock-limited-edition",
+              "was": "34.99"
+            },
+            {
+              "name": "World Jerseys 6 Panel Lycra Short - Black",
+              "pct": 14,
+              "price": "29.95",
+              "url": "https://www.coloradocyclist.com/products/world-jerseys-6-panel-lycra-short-black",
+              "was": "34.95"
+            },
+            {
+              "name": "World Jerseys Moab Brewery Especial 3/4 Sleeve MTB Jersey - Black",
+              "pct": 14,
+              "price": "42.99",
+              "url": "https://www.coloradocyclist.com/products/world-jerseys-moab-brewery-especial-3-4-sleeve-mtb-jersey-black",
+              "was": "49.95"
+            }
+          ]
+        },
+        "17% off (< 20% for apparel)": {
+          "count": 1,
+          "samples": [
+            {
+              "name": "Royal Apex Long Sleeve MTB Jersey - Limited Edition - Black",
+              "pct": 17,
+              "price": "99.99",
+              "url": "https://www.coloradocyclist.com/products/royal-apex-long-sleeve-mtb-jersey-limited-edition-black",
+              "was": "119.99"
+            }
+          ]
+        },
+        "20% off (< 20% for apparel)": {
+          "count": 9,
+          "samples": [
+            {
+              "name": "Fox Racing Ranger MTB Short - With Liner - Midnight",
+              "pct": 20,
+              "price": "95.99",
+              "url": "https://www.coloradocyclist.com/products/fox-racing-ranger-mtb-short-with-liner-midnight",
+              "was": "119.95"
+            },
+            {
+              "name": "Fox Racing Ranger Pant - Midnight",
+              "pct": 20,
+              "price": "111.99",
+              "url": "https://www.coloradocyclist.com/products/fox-racing-ranger-pant-midnight",
+              "was": "139.95"
+            },
+            {
+              "name": "Fox Racing Ranger Tru Dri Long Sleeve MTB Jersey - Womens - Pine",
+              "pct": 20,
+              "price": "63.99",
+              "url": "https://www.coloradocyclist.com/products/fox-racing-ranger-tru-dri-long-sleeve-mtb-jersey-womens-pine",
+              "was": "79.95"
+            }
+          ]
+        },
+        "6% off (< 20% for apparel)": {
+          "count": 1,
+          "samples": [
+            {
+              "name": "Troy Lee Designs Lilium MTB Short - Womens - Black",
+              "pct": 6,
+              "price": "132.00",
+              "url": "https://www.coloradocyclist.com/products/troy-lee-designs-lilium-mtb-short-womens-black",
+              "was": "139.99"
+            }
+          ]
+        },
+        "9% off (< 20% for apparel)": {
+          "count": 2,
+          "samples": [
+            {
+              "name": "Swiftwick Pursuit Seven Ultralight Sock - Coal Blue",
+              "pct": 9,
+              "price": "19.99",
+              "url": "https://www.coloradocyclist.com/products/swiftwick-pursuit-seven-ultralight-sock-coal-blue",
+              "was": "21.99"
+            },
+            {
+              "name": "Swiftwick Pursuit Seven Ultralight Sock - Coal Red",
+              "pct": 9,
+              "price": "19.99",
+              "url": "https://www.coloradocyclist.com/products/swiftwick-pursuit-seven-ultralight-sock-coal-red",
+              "was": "21.99"
+            }
+          ]
+        },
+        "another sport's clothing": {
+          "count": 155,
+          "samples": [
+            {
+              "name": "Pearl Izumi Elite Escape Graphic Short Sleeve Road Jersey - Port-Midnight Navy Tidal",
+              "pct": 88,
+              "price": "14.99",
+              "url": "https://www.coloradocyclist.com/products/pearl-izumi-elite-escape-graphic-short-sleeve-road-jersey-port-midnight-navy-tidal",
+              "was": "120.00"
+            },
+            {
+              "name": "Pearl Izumi Select Pursuit Short Sleeve Road Jersey - Womens - Atlantis Whirl",
+              "pct": 83,
+              "price": "9.99",
+              "url": "https://www.coloradocyclist.com/products/pearl-izumi-select-pursuit-short-sleeve-road-jersey-womens-atlantis-whirl",
+              "was": "60.00"
+            },
+            {
+              "name": "Pearl Izumi Select Short Sleeve Road Jersey - Womens - Screaming Yellow-White",
+              "pct": 73,
+              "price": "14.99",
+              "url": "https://www.coloradocyclist.com/products/pearl-izumi-select-short-sleeve-road-jersey-womens-screaming-yellow-white",
+              "was": "55.00"
+            }
+          ]
+        },
+        "not clothing we list": {
+          "count": 4,
+          "samples": [
+            {
+              "name": "Pearl Izumi Attack Low Sock - Womens - 3 Pack - White",
+              "pct": 79,
+              "price": "4.99",
+              "url": "https://www.coloradocyclist.com/products/pearl-izumi-attack-low-sock-womens-3-pack-white",
+              "was": "24.00"
+            },
+            {
+              "name": "Fasthouse Crossline 2.0 MTB Short - Cream",
+              "pct": 60,
+              "price": "39.99",
+              "url": "https://www.coloradocyclist.com/products/fasthouse-crossline-2-0-mtb-short-cream",
+              "was": "100.00"
+            },
+            {
+              "name": "Swiftwick Vision Five Winter Lodge Sock - Cream Gray",
+              "pct": 20,
+              "price": "15.99",
+              "url": "https://www.coloradocyclist.com/products/swiftwick-vision-five-winter-lodge-sock-cream-gray",
+              "was": "19.99"
+            }
+          ]
+        }
+      },
+      "marked_down": 1412,
+      "products": 2232,
       "sold_out": 7,
+      "unmapped_samples": {
+        "Anti-Pollution Masks": [
+          {
+            "name": "Niner Serape Bandana - Black",
+            "pct": 33,
+            "price": "9.99",
+            "url": "https://www.coloradocyclist.com/products/niner-serape-bandana-black",
+            "was": "15.00"
+          },
+          {
+            "name": "Fox Racing Face Mask - Illmatik - Black",
+            "pct": 67,
+            "price": "4.99",
+            "url": "https://www.coloradocyclist.com/products/fox-racing-face-mask-illmatik-black",
+            "was": "14.95"
+          },
+          {
+            "name": "Troy Lee Designs Face Mask - Camo",
+            "pct": 70,
+            "price": "2.99",
+            "url": "https://www.coloradocyclist.com/products/troy-lee-designs-face-mask-camo",
+            "was": "10.00"
+          }
+        ],
+        "Arm Warmers": [
+          {
+            "name": "Pearl Izumi Elite Thermal Arm Warmer - Screaming Yellow",
+            "pct": 80,
+            "price": "7.00",
+            "url": "https://www.coloradocyclist.com/products/pearl-izumi-elite-thermal-arm-warmer-screaming-yellow",
+            "was": "35.00"
+          },
+          {
+            "name": "Louis Garneau Arm Warmers 3 - Black",
+            "pct": 43,
+            "price": "19.99",
+            "url": "https://www.coloradocyclist.com/products/louis-garneau-arm-warmers-3-black",
+            "was": "34.99"
+          },
+          {
+            "name": "Pearl Izumi Elite Thermal Arm Warmer - Yellow",
+            "pct": 57,
+            "price": "14.99",
+            "url": "https://www.coloradocyclist.com/products/pearl-izumi-elite-thermal-arm-warmer-yellow-2018",
+            "was": "35.00"
+          }
+        ],
+        "Bibshorts": [
+          {
+            "name": "Giro Chrono Sport Knicker - Womens - Black",
+            "pct": 37,
+            "price": "74.99",
+            "url": "https://www.coloradocyclist.com/products/giro-chrono-sport-knicker-womens-black",
+            "was": "119.95"
+          }
+        ],
+        "Casual Shoes": [
+          {
+            "name": "Pearl Izumi Canyon Urban Shoe - Sage-Berm Brown",
+            "pct": 60,
+            "price": "49.99",
+            "url": "https://www.coloradocyclist.com/products/pearl-izumi-canyon-urban-shoe-sage-berm-brown",
+            "was": "125.00"
+          }
+        ],
+        "Casual Tops": [
+          {
+            "name": "Pearl Izumi Scape Top - Womens - Black",
+            "pct": 82,
+            "price": "9.99",
+            "url": "https://www.coloradocyclist.com/products/pearl-izumi-scape-top-womens-black",
+            "was": "55.00"
+          },
+          {
+            "name": "Unit Prayn Muscle Top - Black",
+            "pct": 60,
+            "price": "19.99",
+            "url": "https://www.coloradocyclist.com/products/unit-prayn-muscle-top-black",
+            "was": "49.99"
+          },
+          {
+            "name": "Pivot Phoenix Baby Body Suit - Gray",
+            "pct": 11,
+            "price": "16.99",
+            "url": "https://www.coloradocyclist.com/products/pivot-phoenix-baby-body-suit-gray",
+            "was": "18.99"
+          }
+        ],
+        "Helmet Parts": [
+          {
+            "name": "7 iDP M1 Helmet Visor - Matt Burnt Orange",
+            "pct": 40,
+            "price": "14.99",
+            "url": "https://www.coloradocyclist.com/products/7-idp-m1-helmet-visor-matt-burnt-orange",
+            "was": "25.00"
+          }
+        ],
+        "High Visibility": [
+          {
+            "name": "Shimano High-Visible Helmet Cover - Neon Yellow",
+            "pct": 60,
+            "price": "7.99",
+            "url": "https://www.coloradocyclist.com/products/shimano-high-visible-helmet-cover-neon-yellow",
+            "was": "19.99"
+          }
+        ],
+        "Leg Warmers": [
+          {
+            "name": "Louis Garneau Leg Warmers 3 - Black",
+            "pct": 60,
+            "price": "17.99",
+            "url": "https://www.coloradocyclist.com/products/louis-garneau-leg-warmers-3-black",
+            "was": "44.99"
+          },
+          {
+            "name": "Fly Racing Action Leg Warmer - Black",
+            "pct": 70,
+            "price": "11.99",
+            "url": "https://www.coloradocyclist.com/products/fly-racing-action-leg-warmer-black",
+            "was": "39.95"
+          },
+          {
+            "name": "Mavic Essential Thigh Warmer - Black",
+            "pct": 62,
+            "price": "14.99",
+            "url": "https://www.coloradocyclist.com/products/mavic-essential-thigh-warmer-black",
+            "was": "39.95"
+          }
+        ],
+        "MTB Gloves": [
+          {
+            "name": "Pearl Izumi Elevate MTB Glove - Black",
+            "pct": 71,
+            "price": "9.99",
+            "url": "https://www.coloradocyclist.com/products/pearl-izumi-elevate-mtb-glove-black",
+            "was": "34.00"
+          },
+          {
+            "name": "Fasthouse Emil Johansson Signature Blitz Glove - Washed Black",
+            "pct": 61,
+            "price": "14.99",
+            "url": "https://www.coloradocyclist.com/products/fasthouse-emil-johansson-signature-blitz-glove-washed-black",
+            "was": "38.00"
+          },
+          {
+            "name": "Fasthouse Speed Style Ridgeline MTB Glove - Gray-Black",
+            "pct": 44,
+            "price": "19.99",
+            "url": "https://www.coloradocyclist.com/products/fasthouse-speed-style-ridgeline-mtb-glove-gray-black",
+            "was": "36.00"
+          }
+        ],
+        "MTB Long Sleeve": [
+          {
+            "name": "Fasthouse Classic Outland Long Sleeve MTB Jersey - Cream",
+            "pct": 57,
+            "price": "29.99",
+            "url": "https://www.coloradocyclist.com/products/fasthouse-classic-outland-long-sleeve-mtb-jersey-cream",
+            "was": "70.00"
+          },
+          {
+            "name": "Fox Racing Ranger Tru Dri Long Sleeve MTB Jersey - Womens - Cream",
+            "pct": 30,
+            "price": "55.99",
+            "url": "https://www.coloradocyclist.com/products/fox-racing-ranger-tru-dri-long-sleeve-mtb-jersey-womens-cream",
+            "was": "79.95"
+          },
+          {
+            "name": "Race Face Commit Long Sleeve Tech Top - Concrete",
+            "pct": 20,
+            "price": "48.00",
+            "url": "https://www.coloradocyclist.com/products/race-face-commit-long-sleeve-tech-top-concrete",
+            "was": "60.00"
+          }
+        ],
+        "MTB Short Sleeve": [
+          {
+            "name": "Club Ride Bella Vista Short Sleeve Cycling Top - Womens - Elderberry",
+            "pct": 69,
+            "price": "24.99",
+            "url": "https://www.coloradocyclist.com/products/club-ride-bella-vista-short-sleeve-cycling-top-womens-elderberry",
+            "was": "79.95"
+          },
+          {
+            "name": "Fox Racing Ranger Tru Dri Short Sleeve MTB Jersey - Womens - Cream",
+            "pct": 36,
+            "price": "44.99",
+            "url": "https://www.coloradocyclist.com/products/fox-racing-ranger-tru-dri-short-sleeve-mtb-jersey-womens-cream",
+            "was": "69.95"
+          },
+          {
+            "name": "Fox Racing Ranger Tru Dri Short Sleeve MTB Jersey - Cream",
+            "pct": 30,
+            "price": "48.99",
+            "url": "https://www.coloradocyclist.com/products/fox-racing-ranger-tru-dri-short-sleeve-mtb-jersey-cream",
+            "was": "69.95"
+          }
+        ],
+        "Road/XC Gloves": [
+          {
+            "name": "Pearl Izumi Cyclone Gel Glove - Black",
+            "pct": 75,
+            "price": "9.99",
+            "url": "https://www.coloradocyclist.com/products/pearl-izumi-cyclone-gel-glove-black",
+            "was": "40.00"
+          },
+          {
+            "name": "Shimano Transit Glove - Womens - Raven",
+            "pct": 60,
+            "price": "9.99",
+            "url": "https://www.coloradocyclist.com/products/shimano-transit-glove-womens-raven",
+            "was": "24.99"
+          },
+          {
+            "name": "Shimano Transit Glove - Womens - Alloy",
+            "pct": 50,
+            "price": "12.50",
+            "url": "https://www.coloradocyclist.com/products/shimano-transit-glove-womens-alloy",
+            "was": "24.99"
+          }
+        ],
+        "Sandals": [
+          {
+            "name": "Ride Concepts Coaster Sliders - Womens - Light Gray-Blue",
+            "pct": 50,
+            "price": "29.99",
+            "url": "https://www.coloradocyclist.com/products/ride-concepts-coaster-sliders-womens-light-gray-blue",
+            "was": "60.00"
+          },
+          {
+            "name": "Ride Concepts Coaster Sliders - Womens - Black-Gold",
+            "pct": 50,
+            "price": "29.99",
+            "url": "https://www.coloradocyclist.com/products/ride-concepts-coaster-sliders-womens-black-gold",
+            "was": "60.00"
+          }
+        ],
+        "Shoe Accessories": [
+          {
+            "name": "Pearl Izumi Replacement Road Heel Bumpers - Pair",
+            "pct": 75,
+            "price": "4.99",
+            "url": "https://www.coloradocyclist.com/products/pearl-izumi-replacement-road-heel-bumpers-pair",
+            "was": "20.00"
+          },
+          {
+            "name": "Pearl Izumi Pro Buckle",
+            "pct": 80,
+            "price": "4.99",
+            "url": "https://www.coloradocyclist.com/products/pearl-izumi-pro-buckle",
+            "was": "25.00"
+          },
+          {
+            "name": "Pearl Izumi F.I.T. Insole System",
+            "pct": 88,
+            "price": "4.99",
+            "url": "https://www.coloradocyclist.com/products/pearl-izumi-f-i-t-insole-system",
+            "was": "40.00"
+          }
+        ],
+        "Shoe Covers": [
+          {
+            "name": "Pearl Izumi P.R.O. Softshell WXB MTB Shoe Cover - Screaming Yellow-Black",
+            "pct": 90,
+            "price": "9.99",
+            "url": "https://www.coloradocyclist.com/products/pearl-izumi-p-r-o-softshell-wxb-mtb-shoe-cover-screaming-yellow-black",
+            "was": "100.00"
+          },
+          {
+            "name": "Mavic Ksyrium Pro Thermo+ Shoe Cover - Black",
+            "pct": 70,
+            "price": "29.99",
+            "url": "https://www.coloradocyclist.com/products/mavic-ksyrium-pro-thermo-plus-shoe-cover-black",
+            "was": "99.95"
+          },
+          {
+            "name": "Mavic Comete Hot Ride Bootie - Safety Yellow-Black",
+            "pct": 62,
+            "price": "29.99",
+            "url": "https://www.coloradocyclist.com/products/mavic-comete-hot-ride-bootie-safety-yellow-black",
+            "was": "79.95"
+          }
+        ],
+        "Shoes - MTB": [
+          {
+            "name": "Fox Racing Union BOA Flat MTB Shoe - Military Green",
+            "pct": 36,
+            "price": "159.99",
+            "url": "https://www.coloradocyclist.com/products/fox-racing-union-boa-flat-mtb-shoe-military-green",
+            "was": "249.95"
+          },
+          {
+            "name": "Fox Racing Union MTB Shoe - Military Green",
+            "pct": 40,
+            "price": "113.99",
+            "url": "https://www.coloradocyclist.com/products/fox-racing-union-mtb-shoe-military-green",
+            "was": "189.95"
+          },
+          {
+            "name": "Fox Racing Union MTB Shoe - Dark Shadow",
+            "pct": 40,
+            "price": "113.99",
+            "url": "https://www.coloradocyclist.com/products/fox-racing-union-mtb-shoe-dark-shadow",
+            "was": "189.95"
+          }
+        ],
+        "Shoes - Road": [
+          {
+            "name": "Pearl Izumi Elite v5 Road Shoe - Black-Shadow Gray",
+            "pct": 83,
+            "price": "39.99",
+            "url": "https://www.coloradocyclist.com/products/pearl-izumi-elite-v5-road-shoe-black-shadow-gray",
+            "was": "240.00"
+          },
+          {
+            "name": "Mavic Echapp\u00e9e Road Shoe - Womens - White-Black",
+            "pct": 75,
+            "price": "24.99",
+            "url": "https://www.coloradocyclist.com/products/mavic-echappee-road-shoe-womens-white-black",
+            "was": "100.00"
+          },
+          {
+            "name": "Bont Riot 24 Road Shoe - White",
+            "pct": 0,
+            "price": "229.00",
+            "url": "https://www.coloradocyclist.com/products/bont-riot-24-road-shoe-white",
+            "was": "229.95"
+          }
+        ],
+        "Shoes - Tri": [
+          {
+            "name": "Pearl Izumi Tri Fly Select V6 Tri Shoe - Black-Shadow Gray",
+            "pct": 60,
+            "price": "39.99",
+            "url": "https://www.coloradocyclist.com/products/pearl-izumi-tri-fly-select-v6-tri-shoe-black-shadow-gray",
+            "was": "100.00"
+          },
+          {
+            "name": "Pearl Izumi Tri Fly Elite V6 Tri Shoe - White-Black",
+            "pct": 82,
+            "price": "39.99",
+            "url": "https://www.coloradocyclist.com/products/pearl-izumi-tri-fly-elite-v6-tri-shoe-white-black",
+            "was": "225.00"
+          },
+          {
+            "name": "Shimano TR9 Elite Triathlon Shoe - Blue",
+            "pct": 82,
+            "price": "49.99",
+            "url": "https://www.coloradocyclist.com/products/shimano-tr9-elite-triathlon-shoe-blue",
+            "was": "275.00"
+          }
+        ],
+        "Sports Bras": [
+          {
+            "name": "Unit Energy Strap Sports Bra - Black-Gray",
+            "pct": 60,
+            "price": "19.99",
+            "url": "https://www.coloradocyclist.com/products/unit-energy-strap-sports-bra-black-gray",
+            "was": "49.99"
+          },
+          {
+            "name": "Unit Holiday One Piece Bodysuit - Womens - Military",
+            "pct": 57,
+            "price": "14.99",
+            "url": "https://www.coloradocyclist.com/products/unit-holiday-one-piece-bodysuit-womens-military",
+            "was": "34.99"
+          }
+        ],
+        "Tri Suits": [
+          {
+            "name": "Pearl Izumi Pro Sprint Tri Suit - Womens - Black",
+            "pct": 88,
+            "price": "29.99",
+            "url": "https://www.coloradocyclist.com/products/pearl-izumi-pro-sprint-tri-suit-womens-black",
+            "was": "260.00"
+          },
+          {
+            "name": "Pearl Izumi Elite Pursuit TRI Suit - Womens - Black-Screaming Pink",
+            "pct": 67,
+            "price": "29.99",
+            "url": "https://www.coloradocyclist.com/products/pearl-izumi-elite-pursuit-tri-suit-womens-black-screaming-pink",
+            "was": "90.00"
+          },
+          {
+            "name": "Pearl Izumi Elite Pursuit Tri Suit - Black-Screaming Yellow",
+            "pct": 79,
+            "price": "29.99",
+            "url": "https://www.coloradocyclist.com/products/pearl-izumi-elite-pursuit-tri-suit-black-screaming-yellow",
+            "was": "145.00"
+          }
+        ],
+        "Tri Tops": [
+          {
+            "name": "Pearl Izumi Pro InRCool Tri Singlet - Womens - Black-Aqua Fade",
+            "pct": 89,
+            "price": "14.99",
+            "url": "https://www.coloradocyclist.com/products/pearl-izumi-pro-inrcool-tri-singlet-womens-black-aqua-fade",
+            "was": "140.00"
+          },
+          {
+            "name": "Pearl Izumi Elite Pursuit Graphic Tri Singlet - Womens - Screaming Pink Composite",
+            "pct": 84,
+            "price": "14.99",
+            "url": "https://www.coloradocyclist.com/products/pearl-izumi-elite-pursuit-graphic-tri-singlet-womens-screaming-pink-composite",
+            "was": "95.00"
+          },
+          {
+            "name": "Pearl Izumi Elite Pursuit Graphic Tri Singlet - Screaming Green Plexus",
+            "pct": 84,
+            "price": "14.99",
+            "url": "https://www.coloradocyclist.com/products/pearl-izumi-elite-pursuit-graphic-tri-singlet-screaming-green-plexus",
+            "was": "95.00"
+          }
+        ]
+      },
       "unmapped_types": [
         [
           "MTB Gloves",
@@ -1218,9 +3415,103 @@
       ]
     },
     "Endura": {
+      "excluded": {
+        "not clothing we list": {
+          "count": 1,
+          "samples": [
+            {
+              "name": "Endura Women's Coolmax\u00ae Race 3-Pack Socks - Black",
+              "pct": 40,
+              "price": "12.00",
+              "url": "https://www.endurasport.com/products/womens-coolmax-race-3-pack-socks-black-re1265bk",
+              "was": "20.00"
+            }
+          ]
+        }
+      },
       "marked_down": 135,
       "products": 189,
       "sold_out": 40,
+      "unmapped_samples": {
+        "Accessories": [
+          {
+            "name": "Endura Shumba Glasses Set II - Bright Yellow",
+            "pct": 40,
+            "price": "45.00",
+            "url": "https://www.endurasport.com/products/shumba-glasses-set-ii-bright-yellow-re1292yv",
+            "was": "75.00"
+          }
+        ],
+        "Gloves": [
+          {
+            "name": "Hummvee Lite Icon Gloves - Atlantic",
+            "pct": 40,
+            "price": "15.00",
+            "url": "https://www.endurasport.com/products/hummvee-lite-icon-gloves-atlantic-re1258at",
+            "was": "25.00"
+          },
+          {
+            "name": "Loop Full Finger Gloves - Dreich Grey",
+            "pct": 50,
+            "price": "15.00",
+            "url": "https://www.endurasport.com/products/loop-full-finger-gloves-dreich-grey-re1163gd",
+            "was": "30.00"
+          },
+          {
+            "name": "Hummvee Lite Icon Gloves - Tweed Green",
+            "pct": 40,
+            "price": "15.00",
+            "url": "https://www.endurasport.com/products/hummvee-lite-icon-gloves-tweed-green-re1258tw",
+            "was": "25.00"
+          }
+        ],
+        "Helmets": [
+          {
+            "name": "MT500 Full Face Helmet - Dreich Grey",
+            "pct": 50,
+            "price": "115.00",
+            "url": "https://www.endurasport.com/products/mt500-full-face-helmet-dreich-grey-re1518gd",
+            "was": "230.00"
+          },
+          {
+            "name": "SingleTrack Full Face Helmet - White",
+            "pct": 40,
+            "price": "84.00",
+            "url": "https://www.endurasport.com/products/singletrack-full-face-helmet-white-re1572wh",
+            "was": "140.00"
+          },
+          {
+            "name": "SingleTrack Full Face Helmet - Black",
+            "pct": 40,
+            "price": "84.00",
+            "url": "https://www.endurasport.com/products/singletrack-full-face-helmet-black-re1572bk",
+            "was": "140.00"
+          }
+        ],
+        "Shoes": [
+          {
+            "name": "Hummvee XC Shoes - Pewter",
+            "pct": 50,
+            "price": "55.00",
+            "url": "https://www.endurasport.com/products/hummvee-xc-shoes-pewter-re9505pw",
+            "was": "110.00"
+          },
+          {
+            "name": "Hummvee Flat Shoes - Navy",
+            "pct": 50,
+            "price": "45.00",
+            "url": "https://www.endurasport.com/products/hummvee-flat-shoes-navy-re9500na",
+            "was": "90.00"
+          },
+          {
+            "name": "MT500 Burner Clipless Shoes - Dreich Grey",
+            "pct": 40,
+            "price": "84.00",
+            "url": "https://www.endurasport.com/products/mt500-burner-clipless-shoes-dreich-grey-re9501gd",
+            "was": "140.00"
+          }
+        ]
+      },
       "unmapped_types": [
         [
           "Gloves",
@@ -1244,6 +3535,144 @@
       "marked_down": 16,
       "products": 17,
       "sold_out": 0,
+      "unmapped_samples": {
+        "AM/Enduro Bikes": [
+          {
+            "name": "Ibis Ripmo V3 XT Demo - Large - Purple Complete Bike - Fanatik Outlet",
+            "pct": 31,
+            "price": "4500.00",
+            "url": "https://www.fanatikbike.com/products/ibis-ripmo-v3-xt-demo-large-purple-complete-bike-fanatik-outlet",
+            "was": "6499.00"
+          }
+        ],
+        "AM/Enduro Frames": [
+          {
+            "name": "Ibis Ripmo V3 Frame - 2025 - Green - SM - Fanatik Outlet",
+            "pct": 21,
+            "price": "2999.00",
+            "url": "https://www.fanatikbike.com/products/ibis-ripmo-v3-frame-2025-green-sm-fanatik-outlet",
+            "was": "3799.00"
+          }
+        ],
+        "Chainrings": [
+          {
+            "name": "Hope R22 E-MTB DM Chainring 55mm CL For Bosch Gen 4 Black 36T - Fanatik Outlet",
+            "pct": 20,
+            "price": "78.50",
+            "url": "https://www.fanatikbike.com/products/hope-r22-e-mtb-dm-chainring-55mm-cl-for-bosch-gen-4-black-36t-fanatik-outlet",
+            "was": "98.11"
+          }
+        ],
+        "Cranksets": [
+          {
+            "name": "Hope Evo Superboost Crankset - 73mm - 55mm Chainline - 155mm - Silver - Fanatik Outlet",
+            "pct": 26,
+            "price": "275.00",
+            "url": "https://www.fanatikbike.com/products/hope-evo-superboost-crankset-73mm-55mm-chainline-155mm-silver-fanatik-outlet",
+            "was": "372.90"
+          }
+        ],
+        "Front Hub": [
+          {
+            "name": "Onyx Vesper Front and Rear Hub - Gold - 32h - Microspline - Fanatik Outlet",
+            "pct": 20,
+            "price": "590.00",
+            "url": "https://www.fanatikbike.com/products/onyx-vesper-front-and-rear-hub-gold-32h-microspline-fanatik-outlet",
+            "was": "740.00"
+          },
+          {
+            "name": "Chris King Boost Centerlock 15x110mm 32h 50th Anniversary Gold Front Hub - Fanatik Outlet",
+            "pct": 16,
+            "price": "260.00",
+            "url": "https://www.fanatikbike.com/products/chris-king-boost-centerlock-15x110mm-32h-50th-anniversary-gold-front-hub-fanatik-outlet",
+            "was": "311.00"
+          }
+        ],
+        "Handlebars": [
+          {
+            "name": "Race Face Era Carbon Handlebar - 55mm Rise - 780mm - Red - Fanatik Outlet",
+            "pct": 25,
+            "price": "135.00",
+            "url": "https://www.fanatikbike.com/products/race-face-era-carbon-handlebar-55mm-rise-780mm-red-fanatik-outlet",
+            "was": "178.99"
+          },
+          {
+            "name": "Tenet Bodem V3 Handlebar - Silver - 30mm - Icon Grips - Fanatik Outlet",
+            "pct": 25,
+            "price": "95.00",
+            "url": "https://www.fanatikbike.com/products/tenet-bodem-v3-handlebar-silver-30mm-icon-grips-fanatik-outlet",
+            "was": "126.00"
+          },
+          {
+            "name": "Deity Skywire 35 Handlebar Blue 15mm - Fanatik Outlet",
+            "pct": 47,
+            "price": "95.00",
+            "url": "https://www.fanatikbike.com/products/deity-skywire-35-handlebar-blue-15mm-fanatik-outlet",
+            "was": "179.99"
+          }
+        ],
+        "Helmets": [
+          {
+            "name": "Fox Dropframe Pro Helmet Matte Black Small - Fanatik Outlet",
+            "pct": 43,
+            "price": "195.00",
+            "url": "https://www.fanatikbike.com/products/fox-dropframe-pro-helmet-matte-black-small-fanatik-outlet",
+            "was": "339.95"
+          }
+        ],
+        "Rear Hubs": [
+          {
+            "name": "Industry Nine Hydra 2 Classic 12x148mm 32H Rear Hub - Purple - Microspline - Fanatik Outlet",
+            "pct": 22,
+            "price": "400.00",
+            "url": "https://www.fanatikbike.com/products/industry-nine-hydra-2-classic-12x148mm-32h-rear-hub-purple-microspline-fanatik-outlet",
+            "was": "510.00"
+          }
+        ],
+        "Rear Shocks": [
+          {
+            "name": "RockShox Vivid Coil Select+ Rear Shock - 250mm x 75mm - Fanatik Outlet",
+            "pct": 33,
+            "price": "400.00",
+            "url": "https://www.fanatikbike.com/products/rockshox-vivid-coil-select-rear-shock-250mm-x-75mm-fanatik-outlet",
+            "was": "600.00"
+          }
+        ],
+        "Shifters": [
+          {
+            "name": "SRAM Eagle 90 Transmission Single-Click 12-Speed Shifter - Fanatik Outlet",
+            "pct": 36,
+            "price": "35.00",
+            "url": "https://www.fanatikbike.com/products/sram-eagle-90-transmission-single-click-12-speed-shifter-fanatik-outlet",
+            "was": "55.00"
+          },
+          {
+            "name": "Shimano Deore M6100 Shifter I-Spec EV - Fanatik Outlet",
+            "pct": 53,
+            "price": "15.00",
+            "url": "https://www.fanatikbike.com/products/shimano-deore-m6100-shifter-i-spec-ev-fanatik-outlet",
+            "was": "31.99"
+          }
+        ],
+        "Stems": [
+          {
+            "name": "Deity Copperhead 35 - 42mm - Silver - Fanatik Outlet",
+            "pct": 19,
+            "price": "85.00",
+            "url": "https://www.fanatikbike.com/products/deity-copperhead-35-42mm-silver-fanatik-outlet",
+            "was": "105.00"
+          }
+        ],
+        "Wheelsets": [
+          {
+            "name": "Crankbrothers Synthesis E-MTB Alloy 2.0 Wheelset - XD Driver - MX - Fanatik Outlet",
+            "pct": 29,
+            "price": "495.00",
+            "url": "https://www.fanatikbike.com/products/crank-brothers-synthesis-e-mtb-alloy-2-0-wheelset-xd-driver-mx-fanatik-outlet",
+            "was": "700.00"
+          }
+        ]
+      },
       "unmapped_types": [
         [
           "Handlebars",
@@ -1296,9 +3725,64 @@
       ]
     },
     "Fasthouse": {
+      "excluded": {
+        "not clothing we list": {
+          "count": 8,
+          "samples": [
+            {
+              "name": "Fasthouse Alloy Ronin SS Youth Jersey - Cream",
+              "pct": 50,
+              "price": "25.00",
+              "url": "https://www.fasthouse.com/products/ronin-alloy-ss-youth-jersey-cream",
+              "was": "50.00"
+            },
+            {
+              "name": "Fasthouse Alloy Sidewinder LS Youth Jersey - Cream/Red",
+              "pct": 50,
+              "price": "30.00",
+              "url": "https://www.fasthouse.com/products/sidewinder-alloy-ls-youth-jersey-cream-red",
+              "was": "60.00"
+            },
+            {
+              "name": "Fasthouse Classic Swift SS Jersey - Cream",
+              "pct": 50,
+              "price": "30.00",
+              "url": "https://www.fasthouse.com/products/swift-classic-ss-jersey-cream",
+              "was": "60.00"
+            }
+          ]
+        }
+      },
       "marked_down": 26,
       "products": 26,
       "sold_out": 0,
+      "unmapped_samples": {
+        "Gloves": [
+          {
+            "name": "Fasthouse A/C Elrod Air Youth Glove - White",
+            "pct": 38,
+            "price": "20.00",
+            "url": "https://www.fasthouse.com/products/a-c-elrod-air-youth-glove-white",
+            "was": "32.00"
+          },
+          {
+            "name": "Fasthouse Speed Style Akin Youth Glove - Black/Red",
+            "pct": 50,
+            "price": "13.00",
+            "url": "https://www.fasthouse.com/products/speed-style-akin-youth-glove-black-red",
+            "was": "26.00"
+          }
+        ],
+        "Liner": [
+          {
+            "name": "Fasthouse Trail Liner - Black/Gray",
+            "pct": 50,
+            "price": "25.00",
+            "url": "https://www.fasthouse.com/products/trail-liner-black-gray",
+            "was": "50.00"
+          }
+        ]
+      },
       "unmapped_types": [
         [
           "Gloves",
@@ -1311,9 +3795,297 @@
       ]
     },
     "Mike's Bikes": {
+      "excluded": {
+        "13% off (< 20% for apparel)": {
+          "count": 1,
+          "samples": [
+            {
+              "name": "Giro Chrono Sport Halter Bib Short",
+              "pct": 13,
+              "price": "103.95",
+              "url": "https://www.mikesbikes.com/products/giro-chrono-sport-halter-bib-short",
+              "was": "119.99"
+            }
+          ]
+        },
+        "15% off (< 20% for apparel)": {
+          "count": 1,
+          "samples": [
+            {
+              "name": "Rapha Trail Cargo Bib Liner",
+              "pct": 15,
+              "price": "139.95",
+              "url": "https://www.mikesbikes.com/products/rapha-trail-cargo-bib-liner",
+              "was": "165.00"
+            }
+          ]
+        },
+        "18% off (< 20% for apparel)": {
+          "count": 1,
+          "samples": [
+            {
+              "name": "Giro HRC+ Grip Socks",
+              "pct": 18,
+              "price": "22.95",
+              "url": "https://www.mikesbikes.com/products/giro-hrc-grip-sock",
+              "was": "27.99"
+            }
+          ]
+        },
+        "19% off (< 20% for apparel)": {
+          "count": 1,
+          "samples": [
+            {
+              "name": "Rapha Pro Team Gilet II",
+              "pct": 19,
+              "price": "122.00",
+              "url": "https://www.mikesbikes.com/products/rapha-pro-team-gilet-ii",
+              "was": "150.00"
+            }
+          ]
+        },
+        "another sport's clothing": {
+          "count": 1,
+          "samples": [
+            {
+              "name": "Sportful Velodrome Jersey (Women's)",
+              "pct": 60,
+              "price": "40.00",
+              "url": "https://www.mikesbikes.com/products/sportful-womens-velodrome-ss-jersey",
+              "was": "99.99"
+            }
+          ]
+        }
+      },
       "marked_down": 163,
       "products": 166,
       "sold_out": 3,
+      "unmapped_samples": {
+        "APPAREL/BOTTOMS/KNICKERS": [
+          {
+            "name": "Pearl Izumi Sugar Crop (Women's)",
+            "pct": 62,
+            "price": "30.00",
+            "url": "https://www.mikesbikes.com/products/pearl-izumi-sugar-crop-womens",
+            "was": "79.99"
+          },
+          {
+            "name": "Specialized RBX Comp Thermal Knickers (Women's)",
+            "pct": 64,
+            "price": "40.00",
+            "url": "https://www.mikesbikes.com/products/specialized-rbx-comp-thermal-knickers-womens",
+            "was": "109.99"
+          }
+        ],
+        "APPAREL/BOTTOMS/SHORTS": [
+          {
+            "name": "Sportful Giara Overshorts",
+            "pct": 65,
+            "price": "30.00",
+            "url": "https://www.mikesbikes.com/products/sportful-giara-overshorts",
+            "was": "84.99"
+          },
+          {
+            "name": "Sportful Giara Overshorts (Women's)",
+            "pct": 62,
+            "price": "30.00",
+            "url": "https://www.mikesbikes.com/products/sportful-giara-overshorts-womens",
+            "was": "79.99"
+          }
+        ],
+        "APPAREL/GLOVES/LONG FINGER": [
+          {
+            "name": "SixSixOne Comp Vortex Gloves",
+            "pct": 84,
+            "price": "4.77",
+            "url": "https://www.mikesbikes.com/products/661-comp-vortex-gloves",
+            "was": "29.99"
+          },
+          {
+            "name": "Fox Ranger MTB Gloves (Women's)",
+            "pct": 34,
+            "price": "19.77",
+            "url": "https://www.mikesbikes.com/products/fox-ranger-mtb-gloves-womens",
+            "was": "29.99"
+          },
+          {
+            "name": "Pearl Izumi Expedition Gel Gloves",
+            "pct": 31,
+            "price": "27.77",
+            "url": "https://www.mikesbikes.com/products/pearl-izumi-expedition-gel-gloves",
+            "was": "39.99"
+          }
+        ],
+        "APPAREL/GLOVES/SHORT FINGER": [
+          {
+            "name": "Pearl Izumi Expedition Gel Gloves (Women's)",
+            "pct": 29,
+            "price": "24.77",
+            "url": "https://www.mikesbikes.com/products/pearl-izumi-expedition-gel-gloves-womens-1",
+            "was": "34.99"
+          }
+        ],
+        "APPAREL/PROTECTIVE GEAR/BODY ARMOR": [
+          {
+            "name": "Fox Baseframe Pro Sleeveless Chest Guard",
+            "pct": 30,
+            "price": "146.77",
+            "url": "https://www.mikesbikes.com/products/fox-baseframe-pro-sleeveless-chest-guard-2026",
+            "was": "209.99"
+          }
+        ],
+        "APPAREL/PROTECTIVE GEAR/ELBOW PADS": [
+          {
+            "name": "Fox Launch Pro D3O Elbow Guards",
+            "pct": 46,
+            "price": "64.95",
+            "url": "https://www.mikesbikes.com/products/launch-pro-d30-elbow",
+            "was": "119.99"
+          },
+          {
+            "name": "Fox Enduro Pro Elbow Guards",
+            "pct": 53,
+            "price": "49.77",
+            "url": "https://www.mikesbikes.com/products/fox-enduro-pro-elbow-guards",
+            "was": "104.99"
+          },
+          {
+            "name": "G-Form Terra Elbow Guards",
+            "pct": 30,
+            "price": "62.95",
+            "url": "https://www.mikesbikes.com/products/g-form-terra-elbow-guards",
+            "was": "89.99"
+          }
+        ],
+        "APPAREL/PROTECTIVE GEAR/KNEE PADS": [
+          {
+            "name": "Fox Launch Pro D3O Knee Guards",
+            "pct": 33,
+            "price": "99.95",
+            "url": "https://www.mikesbikes.com/products/launch-pro-d30-knee",
+            "was": "149.99"
+          },
+          {
+            "name": "G-Form X4 Mountain Bike Knee Guards",
+            "pct": 30,
+            "price": "62.95",
+            "url": "https://www.mikesbikes.com/products/g-form-x4-mountain-bike-knee-guards",
+            "was": "89.99"
+          },
+          {
+            "name": "G-Form Terra Knee Guards",
+            "pct": 30,
+            "price": "76.95",
+            "url": "https://www.mikesbikes.com/products/g-form-terra-knee-guards",
+            "was": "109.99"
+          }
+        ],
+        "APPAREL/SHOE COVERS/SHOE COVERS": [
+          {
+            "name": "Sportful Giara Thermal Booties",
+            "pct": 70,
+            "price": "15.00",
+            "url": "https://www.mikesbikes.com/products/giara-thermal-bootie",
+            "was": "49.99"
+          },
+          {
+            "name": "Velocio Signature Rain Booties",
+            "pct": 70,
+            "price": "30.00",
+            "url": "https://www.mikesbikes.com/products/signature-rain-bootie",
+            "was": "98.99"
+          },
+          {
+            "name": "Sportful ProRace Toe Cover",
+            "pct": 61,
+            "price": "9.77",
+            "url": "https://www.mikesbikes.com/products/prorace-toe-cover",
+            "was": "24.99"
+          }
+        ],
+        "APPAREL/SUNGLASSES/PERFORMANCE": [
+          {
+            "name": "Smith Bobcat Lisa Congdon Artist Series",
+            "pct": 40,
+            "price": "148.77",
+            "url": "https://www.mikesbikes.com/products/smith-bobcat-artist-lisa-congdon",
+            "was": "247.00"
+          },
+          {
+            "name": "Smith Momentum",
+            "pct": 40,
+            "price": "148.77",
+            "url": "https://www.mikesbikes.com/products/smith-momentum",
+            "was": "247.00"
+          }
+        ],
+        "APPAREL/SWIM": [
+          {
+            "name": "FORM Goggles Smart Swim 2 PRO",
+            "pct": 27,
+            "price": "189.99",
+            "url": "https://www.mikesbikes.com/products/form-smart-swim-2-pro",
+            "was": "258.99"
+          }
+        ],
+        "APPAREL/TOPS/JERSEYS": [
+          {
+            "name": "Sportful Flare Top (Women's)",
+            "pct": 60,
+            "price": "40.00",
+            "url": "https://www.mikesbikes.com/products/sportful-flare-top-womens",
+            "was": "99.99"
+          },
+          {
+            "name": "Velocio Signature Long Sleeve (Women's)",
+            "pct": 52,
+            "price": "90.00",
+            "url": "https://www.mikesbikes.com/products/velocio-signature-long-sleeve-womens",
+            "was": "188.99"
+          }
+        ],
+        "APPAREL/WARMERS/ARM": [
+          {
+            "name": "Andare Arm Warmers",
+            "pct": 51,
+            "price": "14.77",
+            "url": "https://www.mikesbikes.com/products/andare-arm-warmer",
+            "was": "29.99"
+          }
+        ],
+        "APPAREL/WARMERS/KNEE": [
+          {
+            "name": "Andare Knee Warmers",
+            "pct": 57,
+            "price": "10.77",
+            "url": "https://www.mikesbikes.com/products/andare-knee-warmers",
+            "was": "24.99"
+          }
+        ],
+        "APPAREL/WARMERS/LEG": [
+          {
+            "name": "Andare Leg Warmers",
+            "pct": 33,
+            "price": "24.77",
+            "url": "https://www.mikesbikes.com/products/andare-leg-warmer",
+            "was": "36.99"
+          },
+          {
+            "name": "Giro Chrono Knee Warmers",
+            "pct": 20,
+            "price": "43.95",
+            "url": "https://www.mikesbikes.com/products/chrono-knee",
+            "was": "54.99"
+          },
+          {
+            "name": "Capo Forma SL Roubaix Leg Warmers",
+            "pct": 49,
+            "price": "75.77",
+            "url": "https://www.mikesbikes.com/products/sl-roubaix-leg",
+            "was": "149.99"
+          }
+        ]
+      },
       "unmapped_types": [
         [
           "APPAREL/GLOVES/LONG FINGER",
@@ -1377,6 +4149,219 @@
       "marked_down": 72,
       "products": 80,
       "sold_out": 0,
+      "unmapped_samples": {
+        "Accessories": [
+          {
+            "name": "Race Face Mud Crutch",
+            "pct": 50,
+            "price": "7.50",
+            "url": "https://www.raceface.com/products/mud-crutch",
+            "was": "15.00"
+          },
+          {
+            "name": "Race Face Stash 3L Hip Bag",
+            "pct": 20,
+            "price": "72.00",
+            "url": "https://www.raceface.com/products/stash-3l-hip-bag",
+            "was": "90.00"
+          },
+          {
+            "name": "Race Face Stash Tool Wrap",
+            "pct": 35,
+            "price": "11.05",
+            "url": "https://www.raceface.com/products/stash-tool-wrap",
+            "was": "17.00"
+          }
+        ],
+        "Bundles": [
+          {
+            "name": "Race Face 31.8 Handlebar Bundle",
+            "pct": 10,
+            "price": "195.27",
+            "url": "https://www.raceface.com/products/31-8-handlebar-bundle",
+            "was": "216.97"
+          },
+          {
+            "name": "Race Face Alloy Enduro Handlebar Bundle",
+            "pct": 10,
+            "price": "228.57",
+            "url": "https://www.raceface.com/products/alloy-enduro-handlebar-bundle",
+            "was": "253.97"
+          },
+          {
+            "name": "Race Face Carbon Enduro Handlebar Bundle",
+            "pct": 10,
+            "price": "309.57",
+            "url": "https://www.raceface.com/products/carbon-enduro-handlebar-bundle",
+            "was": "343.97"
+          }
+        ],
+        "Cranks": [
+          {
+            "name": "Race Face Next SL Crankset",
+            "pct": 50,
+            "price": "236.50",
+            "url": "https://www.raceface.com/products/next-sl-crankset",
+            "was": "472.99"
+          }
+        ],
+        "Elbow Pads": [
+          {
+            "name": "Race Face Indy Elbow",
+            "pct": 65,
+            "price": "22.75",
+            "url": "https://www.raceface.com/products/indy-elbow",
+            "was": "65.00"
+          },
+          {
+            "name": "Race Face Ambush Elbow",
+            "pct": 70,
+            "price": "24.00",
+            "url": "https://www.raceface.com/products/ambush-elbow",
+            "was": "80.00"
+          },
+          {
+            "name": "Race Face Charge Elbow",
+            "pct": 60,
+            "price": "14.00",
+            "url": "https://www.raceface.com/products/charge-elbow",
+            "was": "35.00"
+          }
+        ],
+        "Gloves": [
+          {
+            "name": "Race Face Indy Glove",
+            "pct": 20,
+            "price": "30.40",
+            "url": "https://www.raceface.com/products/indy-glove",
+            "was": "38.00"
+          },
+          {
+            "name": "Race Face Stage Glove",
+            "pct": 50,
+            "price": "19.50",
+            "url": "https://www.raceface.com/products/stage-glove",
+            "was": "39.00"
+          },
+          {
+            "name": "Race Face Ruxton Glove",
+            "pct": 35,
+            "price": "29.25",
+            "url": "https://www.raceface.com/products/ruxton-glove",
+            "was": "45.00"
+          }
+        ],
+        "Handlebars": [
+          {
+            "name": "Race Face Aeffect 35 Handlebar",
+            "pct": 20,
+            "price": "42.39",
+            "url": "https://www.raceface.com/products/aeffect-35-handlebar-1",
+            "was": "52.99"
+          },
+          {
+            "name": "Race Face Atlas 35 Handlebar",
+            "pct": 20,
+            "price": "75.99",
+            "url": "https://www.raceface.com/products/atlas-35-handlebar",
+            "was": "94.99"
+          },
+          {
+            "name": "Race Face SixC Handlebar - 31.8",
+            "pct": 50,
+            "price": "94.50",
+            "url": "https://www.raceface.com/products/sixc-handlebar-31-8",
+            "was": "188.99"
+          }
+        ],
+        "Knee & Shin Pads": [
+          {
+            "name": "Race Face Covert Knee",
+            "pct": 65,
+            "price": "36.75",
+            "url": "https://www.raceface.com/products/covert-knee",
+            "was": "105.00"
+          },
+          {
+            "name": "Race Face Charge Knee",
+            "pct": 60,
+            "price": "22.00",
+            "url": "https://www.raceface.com/products/charge-knee",
+            "was": "55.00"
+          },
+          {
+            "name": "Race Face Ambush Knee",
+            "pct": 70,
+            "price": "36.00",
+            "url": "https://www.raceface.com/products/ambush-knee",
+            "was": "120.00"
+          }
+        ],
+        "Pedals": [
+          {
+            "name": "Race Face Chester Pedals 2020",
+            "pct": 15,
+            "price": "33.15",
+            "url": "https://www.raceface.com/products/chester-pedal-2020",
+            "was": "39.00"
+          },
+          {
+            "name": "Race Face Aeffect R Pedals",
+            "pct": 30,
+            "price": "95.89",
+            "url": "https://www.raceface.com/products/aeffect-r-pedal",
+            "was": "136.99"
+          }
+        ],
+        "Seatposts": [
+          {
+            "name": "Race Face Aeffect R Dropper Post",
+            "pct": 49,
+            "price": "85.16",
+            "url": "https://www.raceface.com/products/aeffect-r-dropper-post",
+            "was": "166.99"
+          },
+          {
+            "name": "Race Face Turbine SL Dropper Post",
+            "pct": 5,
+            "price": "329.00",
+            "url": "https://www.raceface.com/products/turbine-sl-dropper-post",
+            "was": "344.99"
+          }
+        ],
+        "Stems": [
+          {
+            "name": "Race Face Turbine R 35 Stem",
+            "pct": 30,
+            "price": "75.59",
+            "url": "https://www.raceface.com/products/turbine-r-35-stem",
+            "was": "107.99"
+          }
+        ],
+        "Wheels": [
+          {
+            "name": "Race Face Next R 31 Wheels",
+            "pct": 60,
+            "price": "320.00",
+            "url": "https://www.raceface.com/products/next-r-31-wheelset",
+            "was": "799.99"
+          },
+          {
+            "name": "Race Face Next R 36 Wheels",
+            "pct": 60,
+            "price": "336.00",
+            "url": "https://www.raceface.com/products/next-r-36-wheelset",
+            "was": "839.99"
+          },
+          {
+            "name": "Race Face Turbine R 35 Wheels",
+            "pct": 50,
+            "price": "210.00",
+            "url": "https://www.raceface.com/products/turbine-r-35-wheels",
+            "was": "419.99"
+          }
+        ]
+      },
       "unmapped_types": [
         [
           "Knee & Shin Pads",
@@ -1428,6 +4413,97 @@
       "marked_down": 49,
       "products": 56,
       "sold_out": 7,
+      "unmapped_samples": {
+        "(none)": [
+          {
+            "name": "Shredly Glove : Krisie",
+            "pct": 52,
+            "price": "13.98",
+            "url": "https://shredly.com/products/glove-krisie",
+            "was": "29.00"
+          },
+          {
+            "name": "Shredly Headband Trio",
+            "pct": 50,
+            "price": "9.98",
+            "url": "https://shredly.com/products/headband-trio-1",
+            "was": "20.00"
+          }
+        ],
+        "Bicycle Gloves": [
+          {
+            "name": "Shredly Glove : Galaxy Splatter",
+            "pct": 52,
+            "price": "13.98",
+            "url": "https://shredly.com/products/glove-galaxy-splatter",
+            "was": "29.00"
+          }
+        ],
+        "Bralette": [
+          {
+            "name": "Shredly Just Ruffle It Bra : Midnight Citron Ombre",
+            "pct": 71,
+            "price": "16.98",
+            "url": "https://shredly.com/products/just-ruffle-it-bra-midnight-citron-ombre",
+            "was": "58.00"
+          },
+          {
+            "name": "Shredly Just Ruffle It Bra : Citron",
+            "pct": 71,
+            "price": "16.98",
+            "url": "https://shredly.com/products/just-ruffle-it-bra-citron",
+            "was": "58.00"
+          },
+          {
+            "name": "Shredly Just Ruffle It Bra : Nebula Pink Shimmer",
+            "pct": 71,
+            "price": "16.98",
+            "url": "https://shredly.com/products/just-ruffle-it-bra-nebula-pink-shimmer",
+            "was": "58.00"
+          }
+        ],
+        "Leggings": [
+          {
+            "name": "Shredly Explorer Legging : Midnight",
+            "pct": 50,
+            "price": "49.00",
+            "url": "https://shredly.com/products/biker-legging-midnight",
+            "was": "98.00"
+          }
+        ],
+        "Raglan 3/4": [
+          {
+            "name": "Shredly Raglan 3/4 : Cloud Blue",
+            "pct": 71,
+            "price": "19.98",
+            "url": "https://shredly.com/products/raglan-3-4-cloud-blue",
+            "was": "68.00"
+          }
+        ],
+        "Trail Romper": [
+          {
+            "name": "Shredly Trail Romper : Clay Stars",
+            "pct": 50,
+            "price": "69.00",
+            "url": "https://shredly.com/products/trail-romper-clay-stars",
+            "was": "138.00"
+          },
+          {
+            "name": "Shredly Trail Romper : Galaxy Splatter",
+            "pct": 50,
+            "price": "69.00",
+            "url": "https://shredly.com/products/trail-romper-galaxy-splatter",
+            "was": "138.00"
+          },
+          {
+            "name": "Shredly Trail Romper : Midnight",
+            "pct": 50,
+            "price": "69.00",
+            "url": "https://shredly.com/products/trail-romper-midnight",
+            "was": "138.00"
+          }
+        ]
+      },
       "unmapped_types": [
         [
           "Trail Romper",
@@ -1459,6 +4535,72 @@
       "marked_down": 215,
       "products": 215,
       "sold_out": 0,
+      "unmapped_samples": {
+        "GLOVES": [
+          {
+            "name": "Troy Lee Designs Air Glove Solid Orange",
+            "pct": 40,
+            "price": "24.60",
+            "url": "https://www.troyleedesigns.com/products/20s-air-glove-solid-orange",
+            "was": "41.00"
+          },
+          {
+            "name": "Troy Lee Designs Womens Ace Glove Panther Black",
+            "pct": 40,
+            "price": "23.99",
+            "url": "https://www.troyleedesigns.com/products/sp22-womens-ace-20-panther-glove-black",
+            "was": "39.99"
+          },
+          {
+            "name": "Troy Lee Designs Womens Luxe Glove Rugby Black",
+            "pct": 40,
+            "price": "23.99",
+            "url": "https://www.troyleedesigns.com/products/sp22-womens-luxe-rugby-glove-black",
+            "was": "39.99"
+          }
+        ],
+        "HELMETS": [
+          {
+            "name": "Troy Lee Designs D4 Composite Helmet Omega White / Blue",
+            "pct": 40,
+            "price": "281.40",
+            "url": "https://www.troyleedesigns.com/products/su23-d4-composite-helmet-w-mips-omega-white-blue",
+            "was": "469.00"
+          }
+        ],
+        "PROTECTION": [
+          {
+            "name": "Troy Lee Designs Speed Knee Sleeve Solid Black",
+            "pct": 40,
+            "price": "41.40",
+            "url": "https://www.troyleedesigns.com/products/speed-knee-sleeve-black",
+            "was": "69.00"
+          },
+          {
+            "name": "Troy Lee Designs Stage Knee Guard Solid Black",
+            "pct": 40,
+            "price": "67.20",
+            "url": "https://www.troyleedesigns.com/products/20s-stage-knee-guards-black",
+            "was": "112.00"
+          },
+          {
+            "name": "Troy Lee Designs Speed Elbow Sleeve Solid Black",
+            "pct": 40,
+            "price": "29.40",
+            "url": "https://www.troyleedesigns.com/products/speed-elbow-sleeve-black",
+            "was": "49.00"
+          }
+        ],
+        "TECHNICAL SOFT GOODS": [
+          {
+            "name": "Troy Lee Designs Oversender Overall Mono Black",
+            "pct": 40,
+            "price": "78.00",
+            "url": "https://www.troyleedesigns.com/products/sp23-oversender-overall-mono-black",
+            "was": "130.00"
+          }
+        ]
+      },
       "unmapped_types": [
         [
           "GLOVES",
@@ -1479,9 +4621,112 @@
       ]
     },
     "Worldwide Cyclery": {
+      "excluded": {
+        "10% off (< 20% for apparel)": {
+          "count": 6,
+          "samples": [
+            {
+              "name": "Worldwide Cyclery Afternoon Delight T-Shirt, Grey - XL",
+              "pct": 10,
+              "price": "19.75",
+              "url": "https://www.worldwidecyclery.com/products/worldwide-cyclery-afternoon-delight-t-shirt-grey-xl",
+              "was": "21.95"
+            },
+            {
+              "name": "Worldwide Cyclery Afternoon Delight T-Shirt, Black - Medium",
+              "pct": 10,
+              "price": "19.75",
+              "url": "https://www.worldwidecyclery.com/products/worldwide-cyclery-afternoon-delight-t-shirt-black-medium",
+              "was": "21.95"
+            },
+            {
+              "name": "Worldwide Cyclery Longsleeve T-Shirt Black, XL",
+              "pct": 10,
+              "price": "26.00",
+              "url": "https://www.worldwidecyclery.com/products/worldwide-cyclery-longsleeve-t-shirt-black-xl",
+              "was": "28.98"
+            }
+          ]
+        }
+      },
       "marked_down": 32,
       "products": 78,
       "sold_out": 0,
+      "unmapped_samples": {
+        "Crankset": [
+          {
+            "name": "Shimano Dura-Ace FC-R9200 Crankset - 160mm, 12-Speed, 50/34t, Hollowtech II Spindle Interface, Black",
+            "pct": 10,
+            "price": "650.00",
+            "url": "https://www.worldwidecyclery.com/products/shimano-dura-ace-fc-r9200-crankset-160mm-12-speed-50-34t-hollowtech-ii-spindle-interface-black",
+            "was": "725.00"
+          }
+        ],
+        "Flat/Riser Handlebar": [
+          {
+            "name": "Trail One Components The Crockett Alloy Handlebar 31.8mm Diameter - 25mm Rise",
+            "pct": 47,
+            "price": "29.00",
+            "url": "https://www.worldwidecyclery.com/products/trail-one-components-the-crockett-alloy-handlebar-31-8mm-diameter-25mm-rise",
+            "was": "55.00"
+          }
+        ],
+        "Gloves": [
+          {
+            "name": "Worldwide Cyclery x HandUp Pro Performance Glove, Full Finger, Large",
+            "pct": 18,
+            "price": "32.00",
+            "url": "https://www.worldwidecyclery.com/products/worldwide-cyclery-x-handup-pro-performance-glove-full-finger-large",
+            "was": "39.00"
+          },
+          {
+            "name": "Worldwide Cyclery x HandUp Pro Performance Glove, Full Finger, X-Small",
+            "pct": 18,
+            "price": "32.00",
+            "url": "https://www.worldwidecyclery.com/products/worldwide-cyclery-x-handup-pro-performance-glove-full-finger-x-small",
+            "was": "39.00"
+          },
+          {
+            "name": "Worldwide Cyclery x HandUp Pro Performance Glove, Full Finger, Small",
+            "pct": 18,
+            "price": "32.00",
+            "url": "https://www.worldwidecyclery.com/products/worldwide-cyclery-x-handup-pro-performance-glove-full-finger-small",
+            "was": "39.00"
+          }
+        ],
+        "Headset Top Cap": [
+          {
+            "name": "Worldwide Cyclery Stemcap - Best Headset Top Cap On Planet Earth",
+            "pct": 64,
+            "price": "8.99",
+            "url": "https://www.worldwidecyclery.com/products/worldwide-cyclery-stemcap",
+            "was": "24.99"
+          },
+          {
+            "name": "Worldwide Cyclery Stemcap Stealth - Best Headset Top Cap On Planet Earth",
+            "pct": 64,
+            "price": "8.99",
+            "url": "https://www.worldwidecyclery.com/products/worldwide-cyclery-stemcap-stealth-best-headset-top-cap-on-planet-earth",
+            "was": "24.99"
+          }
+        ],
+        "Mountain Bike": [
+          {
+            "name": "Yeti SB140 29\" Carbon Series Complete Bike w/ C2 SRAM Series 90 T-Type Build Emerald",
+            "pct": 19,
+            "price": "5000.00",
+            "url": "https://www.worldwidecyclery.com/products/yeti-sb140-29-carbon-series-complete-bike-w-c2-sram-series-90-t-type-build-emerald",
+            "was": "6200.00"
+          },
+          {
+            "name": "Forestal Siryon Complete Bike w/ Halo Build, Yellow / Black",
+            "pct": 50,
+            "price": "3490.00",
+            "url": "https://www.worldwidecyclery.com/products/forestal-siryon-complete-bike-w-halo-build-yellow-black",
+            "was": "6999.00"
+          }
+        ]
+      },
       "unmapped_types": [
         [
           "Gloves",
