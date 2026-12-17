@@ -679,6 +679,9 @@
         const sportsBar = doc.getElementById("globalSearchSports");
         const filterToggle = doc.getElementById("globalSearchFilterToggle");
         const filterBadge = doc.getElementById("globalSearchFilterBadge");
+        const groupBtn = doc.getElementById("globalSearchGroup");
+        const viewCardsBtn = doc.getElementById("globalSearchViewCards");
+        const viewTableBtn = doc.getElementById("globalSearchViewTable");
         const sortSelect = doc.getElementById("globalSearchSort");
         const chipsBar = doc.getElementById("globalSearchChips");
         const backdrop = doc.getElementById("globalSearchBackdrop");
@@ -687,13 +690,22 @@
         const drawerDone = doc.getElementById("globalSearchDrawerDone");
         const drawerReset = doc.getElementById("globalSearchResetDrawer");
         const grid = doc.getElementById("globalSearchGrid");
+        const tableWrap = doc.getElementById("globalSearchTableWrap");
         const moreWrap = doc.getElementById("globalSearchMoreWrap");
         const moreBtn = doc.getElementById("globalSearchMore");
         const clearBtn = doc.getElementById("globalSearchClear");
         const sportLink = doc.getElementById("globalSearchSportLink");
+        const qvModal = doc.getElementById("globalSearchQuickView");
+        const qvBackdrop = doc.getElementById("globalSearchQVBackdrop");
+        const qvTag = doc.getElementById("gsQvTag");
+        const qvTitle = doc.getElementById("gsQvTitle");
+        const qvBody = doc.getElementById("gsQvBody");
+        const qvClose = doc.getElementById("gsQvClose");
         if (!panel || !grid) return { setActive() {}, show() {} };
 
         const PAGE_SIZE = 48;
+        const STAR_KEY = "salesscraper2.stars";
+        const LAYOUT_KEY = "salesscraper2.layout";
         const DISCOUNT_STEPS = [
             { value: null, label: "Any" },
             { value: 20, label: "20%+" },
@@ -703,6 +715,57 @@
         ];
         const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
         const gf = () => win.ShredGlobalFilters || null;
+
+        function readSavedLayout() {
+            try {
+                const raw = win.localStorage && win.localStorage.getItem(LAYOUT_KEY);
+                return raw === "table" ? "table" : "cards";
+            } catch (_) { return "cards"; }
+        }
+        function saveLayout(mode) {
+            try {
+                if (win.localStorage) win.localStorage.setItem(LAYOUT_KEY, mode);
+            } catch (_) { /* ignore private mode */ }
+        }
+        function readStars() {
+            try {
+                const raw = win.localStorage && win.localStorage.getItem(STAR_KEY);
+                const parsed = raw ? JSON.parse(raw) : [];
+                return new Set(Array.isArray(parsed) ? parsed : []);
+            } catch (_) { return new Set(); }
+        }
+        function writeStars(set) {
+            try {
+                if (win.localStorage) win.localStorage.setItem(STAR_KEY, JSON.stringify(Array.from(set)));
+            } catch (_) { /* ignore private mode */ }
+        }
+        function syncStarButtons(url, starred) {
+            for (const btn of doc.querySelectorAll('.gs-star-btn[data-star-url]')) {
+                if (btn.dataset.starUrl !== url) continue;
+                btn.setAttribute("aria-pressed", String(starred));
+                btn.setAttribute("aria-label", starred ? "Remove from watching" : "Watch this deal");
+                btn.textContent = starred ? "★" : "☆";
+                btn.classList.toggle("is-starred", starred);
+            }
+            if (qvBody) {
+                const qvBtn = qvBody.querySelector('.gs-qv-star-btn[data-star-url]');
+                if (qvBtn && qvBtn.dataset.starUrl === url) {
+                    qvBtn.setAttribute("aria-pressed", String(starred));
+                    qvBtn.textContent = starred ? "★ Watching" : "☆ Watch deal";
+                    qvBtn.classList.toggle("is-starred", starred);
+                }
+            }
+        }
+        function toggleStarUrl(url) {
+            if (!url) return false;
+            const stars = readStars();
+            const next = !stars.has(url);
+            if (next) stars.add(url);
+            else stars.delete(url);
+            writeStars(stars);
+            syncStarButtons(url, next);
+            return next;
+        }
 
         let active = false;
         let currentQuery = "";
@@ -714,12 +777,56 @@
             priceMin: null, priceMax: null, discountMin: null,
             signals: [], specs: {}, sort: "relevance", group: false,
         };
+        let viewMode = readSavedLayout();
         let shownCount = PAGE_SIZE;
         let runSeq = 0;
+        let qvSeq = 0;
+        let qvOpen = false;
+        let qvTrigger = null;
         let drawerOpen = false;
         let priceTimer = null;
         const facetSearchQuery = { brands: "", stores: "" };
         const collapsedSections = new Set();
+        const sportDataCache = new Map();
+        let promosPromise = null;
+
+        function sportBaseURL(sportId) {
+            const entry = (config.sports || []).find(s => s.id === sportId);
+            if (!entry || !entry.catalog) return "";
+            try {
+                return new URL(entry.catalog, win.location.href).href;
+            } catch (_) { return ""; }
+        }
+        function fetchJsonSafe(url) {
+            if (!url) return Promise.resolve(null);
+            return win.fetch(url).then(res => (res.ok ? res.json() : null)).catch(() => null);
+        }
+        function loadSportDetailData(sportId) {
+            if (!sportDataCache.has(sportId)) {
+                const base = sportBaseURL(sportId);
+                if (!base) {
+                    sportDataCache.set(sportId, Promise.resolve({ catalog: null, history: null, technical: null }));
+                } else {
+                    const catUrl = new URL("catalog.json", base).href;
+                    const histUrl = new URL("history.json", base).href;
+                    const techUrl = new URL("technical.json", base).href;
+                    sportDataCache.set(sportId, Promise.all([
+                        fetchJsonSafe(catUrl),
+                        fetchJsonSafe(histUrl),
+                        fetchJsonSafe(techUrl),
+                    ]).then(([catalog, history, technical]) => ({ catalog, history, technical })));
+                }
+            }
+            return sportDataCache.get(sportId);
+        }
+        function loadPromos() {
+            if (!promosPromise) {
+                promosPromise = config.topDealsURL
+                    ? fetchJsonSafe(config.topDealsURL).then(data => (data && Array.isArray(data.promos) ? data.promos : []))
+                    : Promise.resolve([]);
+            }
+            return promosPromise;
+        }
 
         function webURL(value) {
             try {
@@ -759,12 +866,14 @@
         function resetFiltersOnly() {
             const api = gf();
             const keepSort = filterState.sort;
+            const keepGroup = filterState.group;
             filterState = api ? api.emptyState() : {
                 sport: "all", categories: [], brands: [], stores: [],
                 priceMin: null, priceMax: null, discountMin: null,
                 signals: [], specs: {}, sort: "relevance", group: false,
             };
             filterState.sort = keepSort;
+            filterState.group = keepGroup;
             facetSearchQuery.brands = "";
             facetSearchQuery.stores = "";
             shownCount = PAGE_SIZE;
@@ -790,15 +899,25 @@
         }
         function paintSportLink() {
             if (!sportLink) return;
+            const api = gf();
             const targetSport = filterState.sport !== "all"
                 ? filterState.sport
-                : (filterState.categories.length === 1 && gf() ? (gf().parseCategoryKey(filterState.categories[0]) || {}).sport : "");
+                : (filterState.categories.length === 1 && api ? (api.parseCategoryKey(filterState.categories[0]) || {}).sport : "");
             if (!targetSport || !currentQuery) {
                 sportLink.hidden = true;
                 return;
             }
             const url = new URL(win.location.href);
             const params = new URLSearchParams({ sport: targetSport, q: currentQuery });
+            if (filterState.categories.length === 1 && api) {
+                const parsed = api.parseCategoryKey(filterState.categories[0]);
+                if (parsed && parsed.sport === targetSport && parsed.part) {
+                    params.set("part", parsed.part);
+                }
+            }
+            for (const [param, vals] of Object.entries(filterState.specs || {})) {
+                if (vals && vals.length) params.set(param, vals.join(","));
+            }
             url.search = params.toString();
             url.hash = "";
             sportLink.href = url.href;
@@ -841,6 +960,9 @@
                 filterBadge.hidden = count === 0;
             }
             if (drawerReset) drawerReset.hidden = count === 0;
+            if (groupBtn) groupBtn.setAttribute("aria-pressed", String(Boolean(filterState.group)));
+            if (viewCardsBtn) viewCardsBtn.setAttribute("aria-pressed", String(viewMode === "cards"));
+            if (viewTableBtn) viewTableBtn.setAttribute("aria-pressed", String(viewMode === "table"));
             if (sortSelect && sortSelect.value !== filterState.sort) {
                 sortSelect.value = filterState.sort;
             }
@@ -988,7 +1110,7 @@
 
             // 1b. Contextual Technical Filters (shown automatically once narrowed to 1 sport + category)
             const PILL_PARAMS = new Set([
-                "shoesize", "protsize", "diameter", "duro", "width", "length", "wheelbase",
+                "shoesize", "bmx_shoesize", "mtb_shoesize", "protsize", "diameter", "duro", "width", "length", "wheelbase",
                 "trucksize", "mtb_psize", "bmx_psize", "ski_psize", "snow_psize",
                 "mtb_wheel", "bmx_wheel", "mtb_fsize", "mtb_travel", "bmx_twidth", "bmx_crank",
                 "bmx_rise", "bmx_tt", "bmx_driver", "ski_length", "ski_waist", "ski_mondo",
@@ -1201,18 +1323,347 @@
                 }
             }
         }
-        function buildCard(item, detail) {
+        function shoeOfferMap(raw) {
+            const map = Object.create(null);
+            String(raw || "").split(",").forEach(part => {
+                const bits = part.split(":");
+                if (bits.length < 2) return;
+                const price = parseFloat(bits[1]);
+                if (!bits[0] || !Number.isFinite(price)) return;
+                map[bits[0].trim()] = price;
+            });
+            return map;
+        }
+        function offerVariantUrl(baseUrl, offer) {
+            const base = String(baseUrl || "");
+            const vid = offer && offer.vid ? String(offer.vid).trim() : "";
+            if (!vid || !/^\d+$/.test(vid) || !base.includes("/products/") || base.includes("?")) return webURL(base);
+            return webURL(base + "?variant=" + vid) || webURL(base);
+        }
+        function normalizeStoreKey(name) {
+            return String(name || "").toLowerCase().replace(/[^a-z0-9]+/g, "");
+        }
+        function buildSparklineSvg(dailyPoints) {
+            const pts = (Array.isArray(dailyPoints) ? dailyPoints : [])
+                .map(p => (Array.isArray(p) && p.length >= 2 ? [String(p[0] || ""), Number(p[1])] : null))
+                .filter(p => p && Number.isFinite(p[1]) && p[1] > 0);
+            if (!pts.length) return null;
+            const prices = pts.map(p => p[1]);
+            const low = Math.min(...prices);
+            const high = Math.max(...prices);
+            const avg = prices.reduce((s, n) => s + n, 0) / prices.length;
+            const firstDate = pts[0][0].slice(0, 10);
+            const lastDate = pts[pts.length - 1][0].slice(0, 10);
+            const wrap = el("div", "gs-qv-history");
+
+            if (pts.length >= 2) {
+                const ns = "http://www.w3.org/2000/svg";
+                const W = 600, H = 80, padX = 10, padY = 10;
+                const svg = doc.createElementNS(ns, "svg");
+                svg.setAttribute("class", "gs-qv-spark");
+                svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+                svg.setAttribute("role", "img");
+                svg.setAttribute("aria-label", "Price history from " + firstDate + " to " + lastDate + ": low " + money.format(low) + ", high " + money.format(high));
+
+                const span = high - low;
+                const xFor = i => padX + (i / (pts.length - 1)) * (W - padX * 2);
+                const yFor = val => span < 0.01 ? H / 2 : (H - padY) - ((val - low) / span) * (H - padY * 2);
+
+                const avgY = yFor(avg).toFixed(1);
+                const avgLine = doc.createElementNS(ns, "line");
+                avgLine.setAttribute("x1", String(padX));
+                avgLine.setAttribute("x2", String(W - padX));
+                avgLine.setAttribute("y1", avgY);
+                avgLine.setAttribute("y2", avgY);
+                avgLine.setAttribute("class", "gs-qv-spark-avg");
+                svg.append(avgLine);
+
+                const coords = pts.map((p, i) => [xFor(i), yFor(p[1])]);
+                const lineD = coords.map((c, i) => (i === 0 ? "M" : "L") + c[0].toFixed(1) + "," + c[1].toFixed(1)).join(" ");
+                const areaD = lineD + " L" + coords[coords.length - 1][0].toFixed(1) + "," + (H - padY) +
+                    " L" + coords[0][0].toFixed(1) + "," + (H - padY) + " Z";
+                const area = doc.createElementNS(ns, "path");
+                area.setAttribute("d", areaD);
+                area.setAttribute("class", "gs-qv-spark-area");
+                const path = doc.createElementNS(ns, "path");
+                path.setAttribute("d", lineD);
+                path.setAttribute("class", "gs-qv-spark-line");
+                const dot = doc.createElementNS(ns, "circle");
+                dot.setAttribute("cx", coords[coords.length - 1][0].toFixed(1));
+                dot.setAttribute("cy", coords[coords.length - 1][1].toFixed(1));
+                dot.setAttribute("r", "3.2");
+                dot.setAttribute("class", "gs-qv-spark-dot");
+                svg.append(area, path, dot);
+                wrap.append(svg);
+            }
+
+            const stats = el("div", "gs-qv-stats");
+            const addStat = (label, value) => {
+                const cell = el("div", "gs-qv-stat");
+                cell.append(el("span", "gs-qv-stat-label", label), el("strong", "gs-qv-stat-val", value));
+                stats.append(cell);
+            };
+            addStat("Tracked low", money.format(low));
+            addStat("Tracked avg", money.format(avg));
+            addStat("Tracked high", money.format(high));
+            if (firstDate) addStat("First seen", firstDate);
+            wrap.append(stats);
+            return wrap;
+        }
+        function closeQuickView() {
+            if (!qvOpen) return;
+            qvOpen = false;
+            qvSeq++;
+            if (qvModal) qvModal.hidden = true;
+            if (qvBackdrop) qvBackdrop.hidden = true;
+            if (qvTrigger && typeof qvTrigger.focus === "function" && doc.contains(qvTrigger)) {
+                qvTrigger.focus({ preventScroll: true });
+            }
+            qvTrigger = null;
+        }
+        async function openQuickView(item, detail, triggerEl) {
+            if (!qvModal || !qvBody) return;
+            const href = webURL(detail?.[0]);
+            if (!href) return;
+            const { row, sport } = item;
+            const api = gf();
+            const seq = ++qvSeq;
+            qvTrigger = triggerEl || doc.activeElement;
+            qvOpen = true;
+            if (qvBackdrop) qvBackdrop.hidden = false;
+            qvModal.hidden = false;
+
+            const catText = api ? api.partLabel(sport, row.part) : (row.part || "");
+            if (qvTag) {
+                qvTag.textContent = (searchLabels[sport] || sport) + (catText ? " · " + catText : "");
+                qvTag.dataset.sport = sport;
+            }
+            if (qvTitle) qvTitle.textContent = row.name || "Deal details";
+
+            const renderQuickViewContent = ({ catItem, histEntry, techItem, promos, loading }) => {
+                qvBody.replaceChildren();
+                const hero = el("div", "gs-qv-hero");
+                const imgSrc = webURL(detail?.[1]) || (histEntry && Array.isArray(histEntry.images) && webURL(histEntry.images[0])) || "";
+                if (imgSrc) {
+                    const imgBox = el("div", "gs-qv-photo");
+                    const img = doc.createElement("img");
+                    img.alt = "";
+                    img.src = imgSrc;
+                    img.addEventListener("error", () => imgBox.remove(), { once: true });
+                    imgBox.append(img);
+                    hero.append(imgBox);
+                }
+                const summary = el("div", "gs-qv-summary");
+                const storeLine = el("div", "gs-qv-store-line");
+                storeLine.append(el("span", "gs-qv-store", row.store || ""));
+                if (row.brand) storeLine.append(el("span", "gs-qv-brand", "· " + row.brand));
+                summary.append(storeLine);
+
+                const priceRow = el("div", "gs-qv-pricing");
+                const priceNum = Number(row.price);
+                const origNum = Number(row.original);
+                const discNum = Number(row.discount);
+                if (Number.isFinite(priceNum) && priceNum > 0) {
+                    priceRow.append(el("strong", "gs-qv-now", money.format(priceNum)));
+                }
+                if (Number.isFinite(origNum) && origNum > priceNum) {
+                    priceRow.append(el("span", "gs-qv-was", "was " + money.format(origNum)));
+                }
+                if (Number.isFinite(discNum) && discNum > 0) {
+                    priceRow.append(el("span", "gs-qv-pct", Math.round(discNum) + "% off"));
+                }
+                summary.append(priceRow);
+
+                const badgeRow = el("div", "gs-qv-badges");
+                if (row.lowest === "1") badgeRow.append(el("span", "top-deal-badge top-deal-badge-low", "All-time low"));
+                if (row.drop === "1") badgeRow.append(el("span", "top-deal-badge top-deal-badge-drop", "Just dropped"));
+                if (row.added === "1") badgeRow.append(el("span", "top-deal-badge top-deal-badge-new", "New"));
+                if (badgeRow.childNodes.length) summary.append(badgeRow);
+
+                const ctaRow = el("div", "gs-qv-ctas");
+                const shopLink = el("a", "gs-qv-shop-btn", "Shop at " + (row.store || "store") + " ↗");
+                shopLink.href = href;
+                shopLink.target = "_blank";
+                shopLink.rel = "noopener";
+                const starred = readStars().has(href);
+                const starBtn = el("button", "gs-qv-star-btn" + (starred ? " is-starred" : ""), starred ? "★ Watching" : "☆ Watch deal");
+                starBtn.type = "button";
+                starBtn.dataset.starUrl = href;
+                starBtn.setAttribute("aria-pressed", String(starred));
+                starBtn.addEventListener("click", () => toggleStarUrl(href));
+                ctaRow.append(shopLink, starBtn);
+                summary.append(ctaRow);
+                hero.append(summary);
+                qvBody.append(hero);
+
+                if (loading) {
+                    qvBody.append(el("p", "gs-qv-loading", "Loading price history, sizes & store offers…"));
+                    return;
+                }
+
+                // 1. Active Store Promo
+                const storeKey = normalizeStoreKey(row.store);
+                const matchedPromo = (promos || []).find(p => normalizeStoreKey(p.store) === storeKey);
+                if (matchedPromo) {
+                    const promoBox = el("div", "gs-qv-promo");
+                    const headline = matchedPromo.headline || (matchedPromo.percent ? matchedPromo.percent + "% off" : "Store promo");
+                    promoBox.append(el("span", "gs-qv-promo-text", (matchedPromo.store || row.store) + " promo: " + headline));
+                    if (matchedPromo.code) {
+                        const codeBtn = el("button", "gs-qv-promo-code", matchedPromo.code + " · Copy");
+                        codeBtn.type = "button";
+                        codeBtn.addEventListener("click", () => {
+                            if (win.navigator && win.navigator.clipboard) {
+                                win.navigator.clipboard.writeText(matchedPromo.code).catch(() => {});
+                            }
+                            codeBtn.textContent = matchedPromo.code + " · Copied";
+                        });
+                        promoBox.append(codeBtn);
+                    }
+                    qvBody.append(promoBox);
+                }
+
+                // 2. Price History Sparkline & Stats
+                const sparkSection = el("section", "gs-qv-section");
+                sparkSection.append(el("h3", "", "Price history"));
+                const sparkNode = buildSparklineSvg(histEntry && histEntry.daily);
+                if (sparkNode) {
+                    sparkSection.append(sparkNode);
+                } else {
+                    const fallbackBits = [];
+                    if (catItem && Number.isFinite(Number(catItem.avg))) fallbackBits.push("90d avg " + money.format(Number(catItem.avg)));
+                    if (row.first) fallbackBits.push("First seen " + row.first);
+                    sparkSection.append(el("p", "gs-qv-note", fallbackBits.length ? fallbackBits.join(" · ") : "Tracked since " + (row.first || "recently") + "."));
+                }
+                qvBody.append(sparkSection);
+
+                // 3. Size-specific prices & availability (technical.json offers first, then catalog shoesize/shoeprices)
+                const sizeChips = [];
+                if (techItem && Array.isArray(techItem.offers) && techItem.offers.length) {
+                    const avail = techItem.offers.every(o => o.available !== false)
+                        ? techItem.offers
+                        : techItem.offers.filter(o => o.available !== false);
+                    const seenSizes = new Set();
+                    for (const offer of avail) {
+                        const rawLabel = offer.size_label || offer.shoe_size || offer.prot_size || offer.apparel_size ||
+                            offer.board_size || offer.length || offer.frame_size || offer.boot_size ||
+                            offer.mondo || offer.binding_size || offer.goggle_size || "";
+                        const label = Array.isArray(rawLabel) ? rawLabel[0] : String(rawLabel || "").trim();
+                        if (!label) continue;
+                        const oPrice = Number(offer.price);
+                        const key = label + "|" + (Number.isFinite(oPrice) ? oPrice.toFixed(2) : "");
+                        if (seenSizes.has(key)) continue;
+                        seenSizes.add(key);
+                        sizeChips.push({
+                            label,
+                            price: Number.isFinite(oPrice) && oPrice > 0 ? oPrice : null,
+                            url: offerVariantUrl(href, offer),
+                        });
+                    }
+                } else if (catItem && catItem.shoesize) {
+                    const sPrices = shoeOfferMap(catItem.shoeprices);
+                    for (const size of String(catItem.shoesize).split(",").map(s => s.trim()).filter(Boolean)) {
+                        const p = Object.prototype.hasOwnProperty.call(sPrices, size) ? sPrices[size] : null;
+                        sizeChips.push({ label: size, price: p, url: href });
+                    }
+                }
+                if (sizeChips.length) {
+                    const sizeSec = el("section", "gs-qv-section");
+                    sizeSec.append(el("h3", "", "Available sizes (" + sizeChips.length + ")"));
+                    const wrap = el("div", "gs-qv-sizes");
+                    for (const sz of sizeChips.slice(0, 32)) {
+                        const chip = el("a", "gs-qv-size-chip");
+                        chip.href = sz.url || href;
+                        chip.target = "_blank";
+                        chip.rel = "noopener";
+                        chip.append(el("span", "gs-qv-size-label", sz.label));
+                        if (sz.price != null && Math.abs(sz.price - priceNum) >= 0.01) {
+                            chip.append(el("span", "gs-qv-size-price", money.format(sz.price)));
+                        }
+                        wrap.append(chip);
+                    }
+                    sizeSec.append(wrap);
+                    qvBody.append(sizeSec);
+                }
+
+                // 4. Compare across stores (grouped search offers + catalog offers)
+                const offersByUrl = new Map();
+                const addOffer = (storeName, offerUrl, offerPrice, availText) => {
+                    const safe = webURL(offerUrl);
+                    if (!safe || offersByUrl.has(safe)) return;
+                    offersByUrl.set(safe, {
+                        store: storeName || "Store",
+                        url: safe,
+                        price: Number.isFinite(Number(offerPrice)) ? Number(offerPrice) : null,
+                        availability: availText || "On sale",
+                    });
+                };
+                if (Array.isArray(item.groupedOffers) && item.groupedOffers.length > 1) {
+                    for (const member of item.groupedOffers) {
+                        const mRow = member.row || member;
+                        const mUrl = member.detailUrl || (mRow.id === row.id ? href : "");
+                        if (mUrl) addOffer(mRow.store, mUrl, mRow.price, "On sale");
+                    }
+                }
+                if (catItem && Array.isArray(catItem.offers) && catItem.offers.length > 1) {
+                    for (const off of catItem.offers) {
+                        addOffer(off.store, off.url, off.price, off.availability);
+                    }
+                }
+                if (offersByUrl.size > 1) {
+                    const list = Array.from(offersByUrl.values()).sort((a, b) => (a.price ?? 1e9) - (b.price ?? 1e9));
+                    const lowestOfferPrice = list[0].price;
+                    const cmpSec = el("section", "gs-qv-section");
+                    cmpSec.append(el("h3", "", "Compare across stores (" + list.length + ")"));
+                    const listEl = el("div", "gs-qv-offers");
+                    for (const off of list) {
+                        const link = el("a", "gs-qv-offer-row");
+                        link.href = off.url;
+                        link.target = "_blank";
+                        link.rel = "noopener";
+                        const left = el("span", "gs-qv-offer-store", off.store);
+                        const right = el("span", "gs-qv-offer-price", off.price != null ? money.format(off.price) : "See price");
+                        if (lowestOfferPrice != null && off.price != null && Math.abs(off.price - lowestOfferPrice) < 0.01) {
+                            right.append(el("span", "gs-qv-offer-best", "Best"));
+                        }
+                        link.append(left, right);
+                        listEl.append(link);
+                    }
+                    cmpSec.append(listEl);
+                    qvBody.append(cmpSec);
+                }
+            };
+
+            renderQuickViewContent({ catItem: null, histEntry: null, techItem: null, promos: [], loading: true });
+            if (qvClose) qvClose.focus({ preventScroll: true });
+
+            const [sportData, promos] = await Promise.all([
+                loadSportDetailData(sport),
+                loadPromos(),
+            ]);
+            if (seq !== qvSeq || !qvOpen) return;
+            const catItem = sportData?.catalog?.items?.[row.id] || null;
+            const histItems = sportData?.history?.items || {};
+            const histEntry = histItems[href] || (catItem && catItem.url ? histItems[catItem.url] : null) || histItems["#" + row.id] || null;
+            const techItems = sportData?.technical?.items || {};
+            const techItem = techItems[href] || (catItem && catItem.url ? techItems[catItem.url] : null) || null;
+            renderQuickViewContent({ catItem, histEntry, techItem, promos, loading: false });
+        }
+
+        function buildCard(item, detail, stars) {
             const href = webURL(detail?.[0]);
             if (!href) return null;
             const { row, sport } = item;
             const api = gf();
             const catText = api ? api.partLabel(sport, row.part) : (row.part || "");
-            const card = el("a", "top-deal-card global-search-card");
-            card.href = href;
-            card.target = "_blank";
-            card.rel = "noopener";
+            const card = el("article", "top-deal-card global-search-card");
             card.dataset.sport = sport;
             if (row.part) card.dataset.part = row.part;
+
+            const link = el("a", "gs-card-link");
+            link.href = href;
+            link.target = "_blank";
+            link.rel = "noopener";
+
             const photo = el("div", "top-deal-photo", "No photo");
             const src = webURL(detail?.[1]);
             if (src) {
@@ -1240,30 +1691,134 @@
                 pricing.append(el("span", "top-deal-price", priceText));
             }
             details.append(tag, store, name, pricing);
+            if (item.groupedCount > 1) {
+                details.append(el("span", "gs-stores-badge", item.groupedCount + " stores"));
+            }
             if (row.lowest === "1") details.append(el("span", "top-deal-badge top-deal-badge-low", "All-time low"));
             if (row.drop === "1") details.append(el("span", "top-deal-badge top-deal-badge-drop", "Just dropped"));
             if (row.added === "1") details.append(el("span", "top-deal-badge top-deal-badge-new", "New"));
-            card.append(photo, details);
+            link.append(photo, details);
+
+            const actions = el("div", "gs-card-actions");
+            const qvBtn = el("button", "gs-card-qv-btn", "Quick view");
+            qvBtn.type = "button";
+            qvBtn.addEventListener("click", () => openQuickView(item, detail, qvBtn));
+
+            const starred = stars.has(href);
+            const starBtn = el("button", "gs-star-btn" + (starred ? " is-starred" : ""), starred ? "★" : "☆");
+            starBtn.type = "button";
+            starBtn.dataset.starUrl = href;
+            starBtn.setAttribute("aria-pressed", String(starred));
+            starBtn.setAttribute("aria-label", starred ? "Remove from watching" : "Watch this deal");
+            starBtn.addEventListener("click", () => toggleStarUrl(href));
+
+            actions.append(qvBtn, starBtn);
+            card.append(link, actions);
             return card;
+        }
+        function buildTable(slice, bySport, stars) {
+            const api = gf();
+            const table = el("table", "gs-table");
+            const thead = doc.createElement("thead");
+            const headRow = doc.createElement("tr");
+            for (const label of ["Watch", "Product", "Retailer", "Price", "Off", "Details"]) {
+                headRow.append(el("th", "", label));
+            }
+            thead.append(headRow);
+            const tbody = doc.createElement("tbody");
+            for (const item of slice) {
+                const details = bySport.get(item.sport) || {};
+                const detail = details[item.row.id];
+                const href = webURL(detail?.[0]);
+                if (!href) continue;
+                const { row, sport } = item;
+                const catText = api ? api.partLabel(sport, row.part) : (row.part || "");
+                const tr = el("tr", "gs-table-row");
+                tr.dataset.sport = sport;
+
+                const starTd = el("td", "gs-table-star-cell");
+                const starred = stars.has(href);
+                const starBtn = el("button", "gs-star-btn" + (starred ? " is-starred" : ""), starred ? "★" : "☆");
+                starBtn.type = "button";
+                starBtn.dataset.starUrl = href;
+                starBtn.setAttribute("aria-pressed", String(starred));
+                starBtn.setAttribute("aria-label", starred ? "Remove from watching" : "Watch this deal");
+                starBtn.addEventListener("click", () => toggleStarUrl(href));
+                starTd.append(starBtn);
+
+                const prodTd = el("td", "gs-table-prod-cell");
+                const prodLink = el("a", "gs-table-link", row.name || "");
+                prodLink.href = href;
+                prodLink.target = "_blank";
+                prodLink.rel = "noopener";
+                const metaLine = el("div", "gs-table-meta");
+                const tag = el("span", "top-deal-tag", (searchLabels[sport] || sport) + (catText ? " · " + catText : ""));
+                tag.dataset.sport = sport;
+                metaLine.append(tag);
+                if (row.lowest === "1") metaLine.append(el("span", "top-deal-badge top-deal-badge-low", "All-time low"));
+                if (row.drop === "1") metaLine.append(el("span", "top-deal-badge top-deal-badge-drop", "Just dropped"));
+                if (row.added === "1") metaLine.append(el("span", "top-deal-badge top-deal-badge-new", "New"));
+                prodTd.append(prodLink, metaLine);
+
+                const storeTd = el("td", "gs-table-store-cell", row.store || "");
+                if (item.groupedCount > 1) {
+                    storeTd.append(" ", el("span", "gs-stores-badge", "+" + (item.groupedCount - 1) + " stores"));
+                }
+
+                const priceTd = el("td", "gs-table-num");
+                const priceNum = Number(row.price);
+                const origNum = Number(row.original);
+                if (Number.isFinite(priceNum) && priceNum > 0) {
+                    priceTd.append(el("strong", "", money.format(priceNum)));
+                    if (Number.isFinite(origNum) && origNum > priceNum) {
+                        priceTd.append(el("span", "gs-table-was", " " + money.format(origNum)));
+                    }
+                }
+
+                const discNum = Number(row.discount);
+                const discTd = el("td", "gs-table-num gs-table-disc", Number.isFinite(discNum) && discNum > 0 ? Math.round(discNum) + "%" : "—");
+
+                const actTd = el("td", "gs-table-act-cell");
+                const qvBtn = el("button", "gs-card-qv-btn", "Quick view");
+                qvBtn.type = "button";
+                qvBtn.addEventListener("click", () => openQuickView(item, detail, qvBtn));
+                actTd.append(qvBtn);
+
+                tr.append(starTd, prodTd, storeTd, priceTd, discTd, actTd);
+                tbody.append(tr);
+            }
+            table.append(thead, tbody);
+            return table;
         }
         async function paintGrid(filtered) {
             const seq = ++runSeq;
             const api = gf();
             const sorted = api ? api.sortItems(filtered, filterState.sort) : filtered;
-            const total = sorted.length;
-            const slice = sorted.slice(0, shownCount);
-            const neededSports = [...new Set(slice.map(item => item.sport))];
+            const listingTotal = sorted.length;
+            const displayItems = (filterState.group && api) ? api.groupItems(sorted) : sorted;
+            const total = displayItems.length;
+            const slice = displayItems.slice(0, shownCount);
+            const neededSports = [...new Set(slice.flatMap(item =>
+                Array.isArray(item.groupedOffers) ? item.groupedOffers.map(m => m.sport) : [item.sport]
+            ))];
             const loaded = await Promise.all(neededSports.map(async sport => [sport, await loadCards(sport)]));
             if (seq !== runSeq || !active) return;
             const bySport = new Map(loaded);
-            const cards = [];
             for (const item of slice) {
-                const details = bySport.get(item.sport) || {};
-                const node = buildCard(item, details[item.row.id]);
-                if (node) cards.push(node);
+                if (Array.isArray(item.groupedOffers)) {
+                    for (const m of item.groupedOffers) {
+                        const d = (bySport.get(m.sport) || {})[m.row.id];
+                        if (d && d[0]) m.detailUrl = d[0];
+                    }
+                }
             }
             grid.replaceChildren();
+            if (tableWrap) {
+                tableWrap.replaceChildren();
+                tableWrap.hidden = true;
+            }
             if (!total) {
+                grid.hidden = false;
                 const activeCount = api ? api.activeFilterCount(filterState) : 0;
                 const box = el("div", "global-search-empty-box");
                 if (allItems.length > 0 && activeCount > 0) {
@@ -1281,13 +1836,34 @@
                 moreWrap.hidden = true;
                 return;
             }
+            const stars = readStars();
+            let renderedCount = 0;
+            if (viewMode === "table" && tableWrap) {
+                grid.hidden = true;
+                const tbl = buildTable(slice, bySport, stars);
+                renderedCount = tbl.querySelectorAll("tbody tr").length;
+                tableWrap.append(tbl);
+                tableWrap.hidden = false;
+            } else {
+                grid.hidden = false;
+                const cards = [];
+                for (const item of slice) {
+                    const details = bySport.get(item.sport) || {};
+                    const node = buildCard(item, details[item.row.id], stars);
+                    if (node) cards.push(node);
+                }
+                renderedCount = cards.length;
+                grid.append(...cards);
+            }
             const scopeLabel = filterState.sport === "all"
                 ? "across all sports"
                 : "in " + (searchLabels[filterState.sport] || filterState.sport);
-            status.textContent = total > cards.length
-                ? "Showing " + cards.length + " of " + total + " results for \"" + currentQuery + "\" " + scopeLabel
-                : total + (total === 1 ? " result" : " results") + " for \"" + currentQuery + "\" " + scopeLabel;
-            grid.append(...cards);
+            const groupSuffix = filterState.group && listingTotal > total
+                ? " (" + listingTotal + " store listings grouped)"
+                : "";
+            status.textContent = (total > renderedCount
+                ? "Showing " + renderedCount + " of " + total + " results for \"" + currentQuery + "\" " + scopeLabel
+                : total + (total === 1 ? " result" : " results") + " for \"" + currentQuery + "\" " + scopeLabel) + groupSuffix;
             const remaining = total - slice.length;
             if (remaining > 0) {
                 moreBtn.textContent = "Show more results (" + remaining + " remaining)";
@@ -1314,6 +1890,7 @@
             const trimmed = String(query || "").trim();
             if (!trimmed || !crossSport) return;
             const api = gf();
+            viewMode = readSavedLayout();
             const sameQuery = !forceReload && trimmed === currentQuery && allItems.length > 0;
             currentQuery = trimmed;
             if (api) {
@@ -1330,6 +1907,7 @@
                 if (chipsBar) { chipsBar.replaceChildren(); chipsBar.hidden = true; }
                 if (warningBox) warningBox.hidden = true;
                 grid.replaceChildren();
+                if (tableWrap) { tableWrap.replaceChildren(); tableWrap.hidden = true; }
                 moreWrap.hidden = true;
                 paintSportLink();
             }
@@ -1354,8 +1932,18 @@
                 runSeq++;
                 win.clearTimeout(priceTimer);
                 setDrawer(false);
+                closeQuickView();
                 shownCount = PAGE_SIZE;
             }
+        }
+        function setViewMode(mode) {
+            const next = mode === "table" ? "table" : "cards";
+            if (next === viewMode) return;
+            viewMode = next;
+            saveLayout(viewMode);
+            paintToolbarMeta();
+            const api = gf();
+            paintGrid(api ? api.filterItems(allItems, filterState) : allItems);
         }
         if (moreBtn) {
             moreBtn.addEventListener("click", () => {
@@ -1370,6 +1958,18 @@
         if (retryBtn) {
             retryBtn.addEventListener("click", () => show(currentQuery, { forceReload: true }));
         }
+        if (groupBtn) {
+            groupBtn.addEventListener("click", () => {
+                filterState.group = !filterState.group;
+                shownCount = PAGE_SIZE;
+                syncURL();
+                paintToolbarMeta();
+                const api = gf();
+                paintGrid(api ? api.filterItems(allItems, filterState) : allItems);
+            });
+        }
+        if (viewCardsBtn) viewCardsBtn.addEventListener("click", () => setViewMode("cards"));
+        if (viewTableBtn) viewTableBtn.addEventListener("click", () => setViewMode("table"));
         if (sortSelect) {
             sortSelect.addEventListener("change", () => {
                 filterState.sort = sortSelect.value || "relevance";
@@ -1391,8 +1991,15 @@
         if (backdrop) {
             backdrop.addEventListener("click", () => setDrawer(false));
         }
+        if (qvClose) qvClose.addEventListener("click", closeQuickView);
+        if (qvBackdrop) qvBackdrop.addEventListener("click", closeQuickView);
         win.addEventListener("keydown", event => {
-            if (event.key === "Escape" && drawerOpen) setDrawer(false);
+            if (event.key !== "Escape") return;
+            if (qvOpen) {
+                closeQuickView();
+            } else if (drawerOpen) {
+                setDrawer(false);
+            }
         });
         return { setActive, show };
     }

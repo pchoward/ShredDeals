@@ -241,7 +241,7 @@ console.log(JSON.stringify(["bluebird", "blubird", "odyssey chain", "tires", "go
         # BMX and MTB file shoes under Shoes (sports/footwear.py, 1.1).
         self.assertEqual(facets["shoesize"]["categories"], ["Sneakers", "Shoes"])
         self.assertEqual([v["value"] for v in facets["diameter"]["values"]], ["53.5mm", "54mm"])
-        # When technical.json already defines prot_size, catalog protsize is omitted to avoid duplicate Size facets.
+        # When technical.json already defines prot_size / shoe_size, catalog protsize / shoesize are omitted to avoid duplicates.
         catalog["order"].append("3")
         catalog["items"]["3"] = {"name": "MTB Helmet", "url": "https://shop.example/h", "part": "Helmets", "protsize": "m,l"}
         Path(self.folder, "catalog.json").write_text(json.dumps(catalog), encoding="utf-8")
