@@ -1,10 +1,134 @@
 {
-  "checked_at": "2026-12-16T19:32:31+00:00",
+  "checked_at": "2026-12-17T09:37:52+00:00",
   "counts": {
     "action": 0,
-    "watch": 0
+    "watch": 16
   },
-  "date": "2026-12-16",
-  "findings": [],
-  "last_scrape": "2026-12-16T19:01:48+00:00"
+  "date": "2026-12-17",
+  "findings": [
+    {
+      "key": "Zumiez_Accessories",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "Zumiez"
+    },
+    {
+      "key": "Zumiez_Bearings",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "Zumiez"
+    },
+    {
+      "key": "Zumiez_Decks",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "Zumiez"
+    },
+    {
+      "key": "Zumiez_Packs",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "Zumiez"
+    },
+    {
+      "key": "Zumiez_Protection",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "Zumiez"
+    },
+    {
+      "key": "Zumiez_Sneakers",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "Zumiez"
+    },
+    {
+      "key": "Zumiez_Trucks",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "Zumiez"
+    },
+    {
+      "key": "Zumiez_Wheels",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "Zumiez"
+    },
+    {
+      "change": "rise",
+      "count": 177,
+      "kind": "volume",
+      "level": "watch",
+      "median": 71,
+      "store": "Exodus"
+    },
+    {
+      "change": "rise",
+      "count": 89,
+      "kind": "volume",
+      "level": "watch",
+      "median": 22,
+      "store": "Kinetic"
+    },
+    {
+      "change": "rise",
+      "count": 83,
+      "kind": "volume",
+      "level": "watch",
+      "median": 24,
+      "store": "SPoT"
+    },
+    {
+      "count": 7,
+      "kind": "new_unmapped",
+      "level": "watch",
+      "product_type": "Shoes",
+      "store": "Meseroll"
+    },
+    {
+      "count": 6,
+      "kind": "new_unmapped",
+      "level": "watch",
+      "product_type": "Frames",
+      "store": "Meseroll"
+    },
+    {
+      "count": 4,
+      "kind": "new_unmapped",
+      "level": "watch",
+      "product_type": "Pants",
+      "store": "Meseroll"
+    },
+    {
+      "count": 3,
+      "kind": "new_unmapped",
+      "level": "watch",
+      "product_type": "Hoodies",
+      "store": "Meseroll"
+    },
+    {
+      "count": 3,
+      "kind": "new_unmapped",
+      "level": "watch",
+      "product_type": "Shirts",
+      "store": "Meseroll"
+    }
+  ],
+  "last_scrape": "2026-12-17T09:08:00+00:00"
 }
