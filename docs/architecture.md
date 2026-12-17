@@ -45,6 +45,7 @@ technical filters (`facets`) and where its files live.
 | Skate | repository root | `/sale_items_chart.html` |
 | BMX, Ski, MTB, Snowboard | `catalogs/<sport>/` | `/<sport>/sale_items_chart.html` |
 | Apparel (per sport) | `catalogs/<sport>/apparel/` | merged into that sport's page at build (`sports/apparel_merge.py`) |
+| MTB Shoes (1.1) | `catalogs/mtb/footwear/` | merged into the MTB page at build, under Shoes (`sports/footwear_stores.py`) |
 
 Each data folder holds the same state files:
 
@@ -69,7 +70,7 @@ Repository-root extras: `promos.json` (store-wide codes) and
 | `scrape.yml` "Scraper - Skate" | `python scraper.py` | 07:17, backups to 18:53 |
 | `scrape-sports.yml` "Scraper - BMX, Ski, MTB" | `scraper.py --sport <id>` each | 21:37, backups 00:19, 03:23 |
 | `scrape-snowboard.yml` | Tactics + snow-shop Shopify sale collections | 05:29, backup 10:51 |
-| `scrape-apparel.yml` | every sport's Apparel section (20% minimum) | 13:11 |
+| `scrape-apparel.yml` | every sport's Apparel section (20% minimum), then the MTB Shoes section | 13:11 |
 | `sale-sniffer.yml` | cheap sale signals; starts an extra scrape on a jump | every 2 h |
 | `specialist-check.yml` | MTB specialist-shop coverage report | monthly, 2nd |
 

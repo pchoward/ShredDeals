@@ -237,7 +237,8 @@ console.log(JSON.stringify(["bluebird", "blubird", "odyssey chain", "tires", "go
         self.assertIn("duro=99a", rows["2"]["sv"])
         facets = {f["param"]: f for f in search_index.catalog_facets_of(self.page)}
         self.assertEqual([v["value"] for v in facets["shoesize"]["values"]], ["8.5", "9", "10.5"])
-        self.assertEqual(facets["shoesize"]["categories"], ["Sneakers"])
+        # BMX and MTB file shoes under Shoes (sports/footwear.py, 1.1).
+        self.assertEqual(facets["shoesize"]["categories"], ["Sneakers", "Shoes"])
         self.assertEqual([v["value"] for v in facets["diameter"]["values"]], ["54mm"])
 
 

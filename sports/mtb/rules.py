@@ -75,6 +75,10 @@ def filter_reason(name,part,url='',price_new=None,price_old=None,description='',
     if part=='Apparel':
         from sports import apparel
         return apparel.rule_reason('mtb',name,product_type,price_new,price_old)
+    # Shoes (1.1, owner 2026-12-17): their own section and rules (sports/footwear.py).
+    if part=='Sneakers':
+        from sports import footwear
+        return footwear.mtb_reason(name,product_type,description)
     if part not in PARTS:return 'not an MTB equipment category'
     # Backpacks and hydration packs (sports/packs.py): another sport's own
     # brands stay on that sport; apparel and road words don't apply.

@@ -97,8 +97,10 @@ class PedalDetailTests(unittest.TestCase):
 
     def test_filters_on_the_pedals_heading(self):
         fields = {field["key"]: field for field in facets.FIELDS}
-        for key in ("pedal_type", "pedal_material", "pedal_thread"):
+        for key in ("pedal_material", "pedal_thread"):
             self.assertEqual(fields[key]["categories"], ("Pedals",))
+        # Pedal type also sorts Shoes into flat and clipless (1.1, sports/footwear.py).
+        self.assertEqual(fields["pedal_type"]["categories"], ("Pedals", "Shoes"))
         self.assertEqual(fields["pedal_type"]["order"][:2], ["Flat", "Clipless (MTB)"])
         params = [field["param"] for field in facets.FIELDS]
         self.assertEqual(len(params), len(set(params)))

@@ -291,7 +291,8 @@ def _catalog_facet_defs_and_rows(catalog):
         return str(v).replace("-", " ").title() if str(v).islower() else str(v)
 
     specs = [
-        ("shoesize", "shoesize", "Size", ("Sneakers",),
+        # BMX and MTB show shoes under Shoes (sports/footwear.py, 1.1).
+        ("shoesize", "shoesize", "Size", ("Sneakers", "Shoes"),
          lambda it: _split_csv(it.get("shoesize")), lambda v: v,
          lambda vals: sorted(vals, key=lambda s: (0, float(s)) if re.fullmatch(r"\d+(?:\.\d+)?", s) else (1, _natural_key(s)))),
         ("width", "width", "Deck width", ("Decks",),
