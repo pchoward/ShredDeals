@@ -1546,6 +1546,9 @@ function paintTechnicalCounts() {
             section.style.display = section.hidden ? "none" : "";
         }
     });
+    if (typeof SportSpecFilters.syncShoeSystems === "function") {
+        SportSpecFilters.syncShoeSystems(tally.shoe_size);
+    }
 }
 
 function syncLengthChips() {
@@ -7230,40 +7233,72 @@ function appendQuickSpecTable(parent, specs) {
     parent.appendChild(table);
 }
 
+function formatQuickSizeLabel(offer) {
+    const specs = (offer && offer.specs) || {};
+    const shoeSpecs = Array.isArray(specs.shoe_size) ? specs.shoe_size : [];
+    const raw = String((offer && offer.size_label) || shoeSpecs[0] || "").trim();
+    if (!raw) return "";
+    // Bare numeric store labels (e.g. "39", "41.5") inherit their canonical system prefix ("EU 39")
+    // so shoppers immediately know whether the number is EU, US, US W, or UK.
+    if (/^\d+(?:\.\d+)?$/.test(raw) && shoeSpecs.length === 1 && /^(?:EU|US|UK)\b/i.test(String(shoeSpecs[0]))) {
+        return String(shoeSpecs[0]).trim();
+    }
+    return raw;
+}
+
+function quickShoeSizeOrder(label) {
+    const text = String(label || "").trim();
+    let sys = 5;
+    if (/^US\s+Youth\b/i.test(text)) sys = 2;
+    else if (/^US\s+W\b/i.test(text)) sys = 1;
+    else if (/^US\b/i.test(text)) sys = 0;
+    else if (/^UK\b/i.test(text)) sys = 3;
+    else if (/^EU\b/i.test(text)) sys = 4;
+    else if (/^\d+(?:\.\d+)?$/.test(text)) sys = 0;
+    const m = text.match(/\d+(?:\.\d+)?/);
+    return [sys, m ? Number(m[0]) : Infinity, text];
+}
+
 function quickSizeOffers(card, item) {
     const ds = (card && card.dataset) || {};
     const url = ds.url || (item && item.url) || "";
     const baseHref = (item && item.link) || url;
     const part = ds.part || (item && item.part) || "";
     const out = [];
-    const seen = new Set();
     if (typeof SportSpecFilters !== "undefined" && typeof SportSpecFilters.offers === "function" && url) {
         const rawOffers = SportSpecFilters.offers(url, part);
         const picked = typeof SportSpecFilters.capture === "function" ? SportSpecFilters.capture() : {};
         const wantSizes = Array.isArray(picked.shoe_size)
             ? picked.shoe_size
             : (picked.shoe_size ? [String(picked.shoe_size)] : []);
+        // Deduplicate multi-colorway offers per size by keeping the cheapest in-stock sale offer.
+        const byLabel = new Map();
         for (let i = 0; i < rawOffers.length; i++) {
             const offer = rawOffers[i];
             const specs = offer.specs || {};
             const shoeSpecs = Array.isArray(specs.shoe_size) ? specs.shoe_size : [];
-            const label = String(offer.size_label || shoeSpecs[0] || "").trim();
+            const label = formatQuickSizeLabel(offer);
             if (!label) continue;
             const price = Number(offer.price);
-            const key = label + "|" + (Number.isFinite(price) && price > 0 ? price.toFixed(2) : "");
-            if (seen.has(key)) continue;
-            seen.add(key);
+            const validPrice = Number.isFinite(price) && price > 0 ? price : null;
             const variantHref = (typeof SportSpecFilters.offerUrl === "function" && SportSpecFilters.offerUrl(url, offer)) || baseHref;
             const matched = wantSizes.length > 0 && shoeSpecs.some(s => wantSizes.indexOf(String(s)) >= 0);
-            out.push({
-                label: label,
-                price: Number.isFinite(price) && price > 0 ? price : null,
-                href: variantHref,
-                matched: matched
-            });
+            const color = Array.isArray(specs.color) && specs.color.length ? String(specs.color[0]) : "";
+            const prev = byLabel.get(label);
+            if (!prev || (matched && !prev.matched) || (matched === prev.matched && validPrice != null && (prev.price == null || validPrice < prev.price))) {
+                byLabel.set(label, { label, price: validPrice, href: variantHref, matched, color });
+            }
         }
+        byLabel.forEach(entry => out.push(entry));
+        out.sort((a, b) => {
+            const ka = quickShoeSizeOrder(a.label), kb = quickShoeSizeOrder(b.label);
+            if (ka[0] !== kb[0]) return ka[0] - kb[0];
+            if (ka[1] !== kb[1]) return ka[1] - kb[1];
+            return ka[2].localeCompare(kb[2]);
+        });
     }
     if (!out.length && String(ds.shoesize || "").trim()) {
+        const seen = new Set();
         const prices = typeof shoeOfferMap === "function" ? shoeOfferMap(ds.shoeprices) : {};
         const selected = (typeof state !== "undefined" && Array.isArray(state.shoeSizes)) ? state.shoeSizes : [];
         String(ds.shoesize).split(",").map(s => s.trim()).filter(Boolean).forEach(token => {
@@ -7274,7 +7309,8 @@ function quickSizeOffers(card, item) {
                 label: token,
                 price: Number.isFinite(price) && price > 0 ? price : null,
                 href: baseHref,
-                matched: selected.indexOf(token) >= 0
+                matched: selected.indexOf(token) >= 0,
+                color: ""
             });
         });
     }
@@ -7303,6 +7339,10 @@ function appendQuickSizes(parent, card, item, facts) {
             chip.target = "_blank";
             chip.rel = "noopener";
         }
+        const tipBits = [entry.label];
+        if (entry.color) tipBits.push(entry.color);
+        if (entry.price != null) tipBits.push(quickMoney(symbol, entry.price));
+        if (tipBits.length > 1) chip.title = tipBits.join(" · ");
         const lbl = document.createElement("span");
         lbl.className = "quick-size-label";
         lbl.textContent = entry.label;

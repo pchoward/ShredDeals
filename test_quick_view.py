@@ -776,20 +776,30 @@ toggleStar = realToggle;
         js = Path(__file__).with_name("page.js").read_text(encoding="utf-8")
         extract = "\n".join([
             js[js.index("function shoeOfferMap"):js.index("// Price and discount bounds")],
-            js[js.index("function quickSizeOffers"):js.index("function appendQuickKeyFacts")],
+            js[js.index("function formatQuickSizeLabel"):js.index("function appendQuickKeyFacts")],
         ])
         script = r"""
 const assert = require("node:assert/strict");
 const createSportSpecFilters = require("./previews/sport-filters.js");
 const shoeUrl = "https://us.sourcebmx.com/products/vans-half-cab-bmx";
+const mtbShoeUrl = "https://www.evo.com/products/giro-latch-bike-shoes";
 global.SportSpecFilters = createSportSpecFilters({
-  fields: [{ key: "shoe_size", param: "bmx_shoesize", label: "Shoe size", categories: ["Shoes"], values: ["US 9", "US 10.5"] }],
+  fields: [{ key: "shoe_size", param: "bmx_shoesize", label: "Shoe size", categories: ["Shoes"], values: ["US 9", "US 10.5", "EU 39", "EU 40", "EU 41"] }],
   items: {
     [shoeUrl]: {
       part: "Shoes",
       offers: [
         { price: 54.99, compare: 95, vid: "9001", size_label: "US 9 / EU 42", specs: { shoe_size: ["US 9"] } },
         { price: 64.99, compare: 95, vid: "9002", size_label: "US 10.5", specs: { shoe_size: ["US 10.5"] } },
+      ],
+    },
+    [mtbShoeUrl]: {
+      part: "Shoes",
+      offers: [
+        { price: 79.98, compare: 150, vid: "101", size_label: "40", specs: { shoe_size: ["EU 40"], color: ["Dark Shadow"] } },
+        { price: 57.95, compare: 150, vid: "102", size_label: "41", specs: { shoe_size: ["EU 41"], color: ["Black/Dark Shadow"] } },
+        { price: 57.95, compare: 150, vid: "103", size_label: "40", specs: { shoe_size: ["EU 40"], color: ["Black/Dark Shadow"] } },
+        { price: 57.95, compare: 150, vid: "104", size_label: "39", specs: { shoe_size: ["EU 39"], color: ["Black/Dark Shadow"] } },
       ],
     },
   },
@@ -817,6 +827,15 @@ assert.equal(chips[1].children[0].textContent, "US 10.5");
 assert.equal(chips[1].children[1].textContent, "$64.99", "variant price delta displayed on chip");
 assert.equal(chips[1].href, shoeUrl + "?variant=9002");
 assert.equal(chips[1].className.includes("is-matched"), true, "active shoe_size filter highlighted");
+
+// MTB shoe: bare numeric EU labels gain "EU " prefix, multi-colorway duplicates pick cheapest offer, sorted numerically
+global.SportSpecFilters.restore({});
+const mtbParent = new El("div");
+appendQuickSizes(mtbParent, { dataset: { url: mtbShoeUrl, part: "Shoes", price: "57.95" } }, { url: mtbShoeUrl, link: mtbShoeUrl }, { symbol: "$" });
+const mtbChips = mtbParent.children[0].children[1].children;
+assert.deepEqual(mtbChips.map(c => c.children[0].textContent), ["EU 39", "EU 40", "EU 41"], "bare EU numbers prefixed & sorted");
+assert.equal(mtbChips[1].href, mtbShoeUrl + "?variant=103", "deduplication keeps cheapest $57.95 colorway for EU 40");
+assert.equal(mtbChips[1].title, "EU 40 · Black/Dark Shadow · $57.95", "colorway tooltip attached");
 
 // Skate fallback (catalog shoesize + shoeprices)
 const skateParent = new El("div");

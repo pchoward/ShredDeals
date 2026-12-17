@@ -3942,7 +3942,7 @@ body.alerts-open { overflow: hidden; }
     gap: 1px;
     width: 100%;
     min-width: 0;
-    padding: 4px 3px;
+    padding: 4px 2px;
     border-radius: 6px;
     text-align: center;
     font-variant-numeric: tabular-nums;
@@ -3959,12 +3959,52 @@ body.alerts-open { overflow: hidden; }
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-    font-size: 0.68rem;
+    font-size: 0.63rem;
+    letter-spacing: -0.02em;
 }
 .sidebar #tech-shoe_size .spec-count {
     font-size: 0.6rem;
     line-height: 1;
 }
+.shoe-sys-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px;
+    margin-bottom: 6px;
+}
+.shoe-sys-tabs[hidden] { display: none; }
+.shoe-sys-tab {
+    flex: 1 1 auto;
+    min-height: 26px;
+    padding: 2px 5px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    background: #f8fafc;
+    color: var(--text-secondary);
+    font-size: 0.64rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+}
+.shoe-sys-tab[hidden] { display: none; }
+.shoe-sys-tab:hover { background: #edf3fa; color: var(--text-primary); }
+.shoe-sys-tab.active {
+    background: var(--text-primary);
+    border-color: var(--text-primary);
+    color: #fff;
+}
+.shoe-sys-tab:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.shoe-sys-heading {
+    grid-column: 1 / -1;
+    margin: 4px 0 1px;
+    font-size: 0.64rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+}
+.shoe-sys-heading[hidden] { display: none; }
+#tech-shoe_size .shoe-sys-hidden { display: none !important; }
 
 /* Color swatches sit in the same bordered section as the other chips.
    The name is the tooltip; the count sits beside the dot. */

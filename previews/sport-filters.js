@@ -101,6 +101,126 @@
         }
         function sync(part){if(doc)fields.forEach(f=>{const node=doc.querySelector('[data-technical-field="'+f.key+'"]');
             if(node){node.hidden=part!=='all'&&!applies(f,part);node.style.display=node.hidden||(node.dataset||{}).techEmpty?'none':'';}});}
+        function shoeSizeSystem(value){
+            const text=String(value||'').trim();
+            if(/^US\s+Youth\b/i.test(text))return {id:'youth',short:'Youth',label:'US Youth',order:2};
+            if(/^US\s+W\b/i.test(text))return {id:'us-w',short:"Women's",label:"US Women's",order:1};
+            if(/^US\b/i.test(text))return {id:'us',short:'US',label:"US Men's / Unisex",order:0};
+            if(/^UK\b/i.test(text))return {id:'uk',short:'UK',label:'UK',order:3};
+            if(/^EU\b/i.test(text))return {id:'eu',short:'EU',label:'EU',order:4};
+            return {id:'other',short:'Other',label:'Other',order:5};
+        }
+        function shoeSizeCompare(a,b){
+            const sa=shoeSizeSystem(a),sb=shoeSizeSystem(b);
+            if(sa.order!==sb.order)return sa.order-sb.order;
+            const na=String(a||'').match(/\d+(?:\.\d+)?/);
+            const nb=String(b||'').match(/\d+(?:\.\d+)?/);
+            if(na&&nb){
+                const da=Number(na[0]),db=Number(nb[0]);
+                if(da!==db)return da-db;
+            }
+            return String(a||'').localeCompare(String(b||''));
+        }
+        let activeShoeSys='all';
+        let lastShoeCounts=null;
+        let shoeSysTabsEl=null;
+        function syncShoeSystems(shoeCounts){
+            if(shoeCounts!==undefined)lastShoeCounts=shoeCounts;
+            if(!doc||typeof doc.getElementById!=='function')return;
+            const box=doc.getElementById('tech-shoe_size');
+            if(!box)return;
+            const chips=Array.from(box.querySelectorAll('.tech-chip[data-tech-key="shoe_size"]'));
+            const counts=lastShoeCounts;
+            const sysVisibleCount={};
+            chips.forEach(chip=>{
+                const val=chip.dataset.value||'';
+                if(!val)return;
+                const sysId=chip.dataset.shoeSys||'other';
+                const c=counts?Number(counts[val]||0):Number(chip.dataset.count||0);
+                const pressed=chip.getAttribute('aria-pressed')==='true';
+                if(c>0||pressed)sysVisibleCount[sysId]=(sysVisibleCount[sysId]||0)+1;
+            });
+            const liveSystems=Object.keys(sysVisibleCount).filter(id=>sysVisibleCount[id]>0);
+            if(activeShoeSys!=='all'&&!sysVisibleCount[activeShoeSys])activeShoeSys='all';
+            if(shoeSysTabsEl){
+                shoeSysTabsEl.hidden=liveSystems.length<2;
+                shoeSysTabsEl.querySelectorAll('.shoe-sys-tab').forEach(btn=>{
+                    const sid=btn.dataset.shoeSysTab;
+                    const active=sid===activeShoeSys;
+                    btn.classList.toggle('active',active);
+                    btn.setAttribute('aria-pressed',String(active));
+                    if(sid!=='all')btn.hidden=!sysVisibleCount[sid];
+                });
+            }
+            chips.forEach(chip=>{
+                const val=chip.dataset.value||'';
+                if(!val)return;
+                const sysId=chip.dataset.shoeSys||'other';
+                const pressed=chip.getAttribute('aria-pressed')==='true';
+                const hide=activeShoeSys!=='all'&&sysId!==activeShoeSys&&!pressed;
+                chip.classList.toggle('shoe-sys-hidden',hide);
+            });
+            box.querySelectorAll('.shoe-sys-heading').forEach(h=>{
+                const sid=h.dataset.shoeSysHeading;
+                h.hidden=activeShoeSys!=='all'||liveSystems.length<2||!sysVisibleCount[sid];
+            });
+        }
+        function initShoeSizeGroups(document){
+            if(!document||typeof document.getElementById!=='function')return;
+            const box=document.getElementById('tech-shoe_size');
+            if(!box||box.dataset.shoeGrouped==='1')return;
+            const chips=Array.from(box.querySelectorAll('.tech-chip[data-tech-key="shoe_size"]'));
+            const allChip=chips.find(c=>(c.dataset.value||'')==='');
+            const sizeChips=chips.filter(c=>(c.dataset.value||'')!=='');
+            if(sizeChips.length<2)return;
+            sizeChips.sort((a,b)=>shoeSizeCompare(a.dataset.value,b.dataset.value));
+            const systems=[];
+            const seenSys=new Set();
+            sizeChips.forEach(chip=>{
+                const sys=shoeSizeSystem(chip.dataset.value);
+                chip.dataset.shoeSys=sys.id;
+                if(!seenSys.has(sys.id)){seenSys.add(sys.id);systems.push(sys);}
+            });
+            const frag=document.createDocumentFragment();
+            if(allChip)frag.appendChild(allChip);
+            let curSys=null;
+            sizeChips.forEach(chip=>{
+                const sysId=chip.dataset.shoeSys;
+                if(systems.length>=2&&sysId!==curSys){
+                    curSys=sysId;
+                    const info=systems.find(s=>s.id===sysId);
+                    const heading=document.createElement('span');
+                    heading.className='shoe-sys-heading';
+                    heading.dataset.shoeSysHeading=sysId;
+                    heading.textContent=info?info.label:sysId;
+                    frag.appendChild(heading);
+                }
+                frag.appendChild(chip);
+            });
+            box.replaceChildren(frag);
+            box.dataset.shoeGrouped='1';
+            if(systems.length>=2&&box.parentNode){
+                const tabs=document.createElement('div');
+                tabs.className='shoe-sys-tabs';
+                tabs.setAttribute('role','group');
+                tabs.setAttribute('aria-label','Shoe sizing system');
+                const makeTab=(id,label)=>{
+                    const btn=document.createElement('button');
+                    btn.type='button';
+                    btn.className='shoe-sys-tab'+(id==='all'?' active':'');
+                    btn.dataset.shoeSysTab=id;
+                    btn.setAttribute('aria-pressed',String(id==='all'));
+                    btn.textContent=label;
+                    btn.addEventListener('click',()=>{activeShoeSys=id;syncShoeSystems();});
+                    return btn;
+                };
+                tabs.appendChild(makeTab('all','All'));
+                systems.forEach(sys=>tabs.appendChild(makeTab(sys.id,sys.short)));
+                box.parentNode.insertBefore(tabs,box);
+                shoeSysTabsEl=tabs;
+            }
+            syncShoeSystems();
+        }
         return {
             // One value reads back as a string (older links and callers), several as a list.
             capture(){const out={};Object.keys(selected).forEach(k=>{out[k]=selected[k].length===1?selected[k][0]:[...selected[k]];});return out;},
@@ -122,6 +242,7 @@
                 return {key:'technical:'+f.key+':'+value,label:f.label+': '+(value==='all'?'All':value),remaining};
             }));},
             sync,
+            syncShoeSystems,
             mainValues,
             resolve,
             typedSelection(specs){
@@ -275,7 +396,7 @@
                 was.textContent=offer&&Number.isFinite(offer.compare)?'Was '+symbol+offer.compare.toFixed(2):was.dataset.techBaseText;
             },
             mount(document){
-                doc=document;restore(selected);sync((doc.getElementById("partSelect")||{}).value||"all");
+                doc=document;initShoeSizeGroups(doc);restore(selected);sync((doc.getElementById("partSelect")||{}).value||"all");
                 if(typeof doc.addEventListener==='function')doc.addEventListener('click',event=>{
                     const chip=event.target.closest&&event.target.closest('.tech-chip');
                     if(!chip)return;
@@ -291,7 +412,7 @@
                     else picked.add(chip.dataset.value);
                     const next={...selected};
                     if(picked.size)next[key]=Array.from(picked);else delete next[key];
-                    selected=clean(next);paint();
+                    selected=clean(next);paint();syncShoeSystems();
                     if(typeof applyFilters==='function')applyFilters();
                 });
             }
