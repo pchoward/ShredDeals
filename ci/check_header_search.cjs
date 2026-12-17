@@ -615,13 +615,28 @@ async function checkContextualGlobalSearch(browser, base) {
                 assert(lazyFetches.some(p => p.endsWith('/history.json')), 'Quick View lazily loaded history.json');
                 assert.equal(await page.locator('#gsQvBody .gs-qv-shop-btn').count(), 1, 'Quick View renders primary Shop CTA');
                 assert(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), `Zero overflow with Quick View open at ${width}px`);
+                // Keyboard Tab trap stays strictly inside Quick View modal across full cycle.
+                for (let step = 0; step < 8; step++) {
+                    await page.keyboard.press('Tab');
+                    const insideQv = await page.evaluate(() => document.getElementById('globalSearchQuickView').contains(document.activeElement));
+                    assert.equal(insideQv, true, `Tab press ${step + 1} stays trapped inside Quick View modal`);
+                }
                 await page.keyboard.press('Escape');
                 await page.locator('#globalSearchQuickView').waitFor({ state: 'hidden' });
 
-                // Switch back to Cards -> table DOM removed cleanly.
+                // Switch back to Cards -> table DOM removed cleanly, mobile card action targets >= 36px.
                 await page.locator('#globalSearchViewCards').click();
                 await page.locator('#globalSearchGrid .global-search-card').first().waitFor();
                 assert.equal(await page.locator('#globalSearchTableWrap table').count(), 0, 'Table DOM cleared when returning to Cards');
+                if (phone) {
+                    const touchHeights = await page.locator('#globalSearchGrid .global-search-card').first().evaluate(c => ({
+                        qv: Math.round(c.querySelector('.gs-card-qv-btn').getBoundingClientRect().height),
+                        shop: Math.round(c.querySelector('.gs-card-shop-link').getBoundingClientRect().height),
+                        star: Math.round(c.querySelector('.gs-star-btn').getBoundingClientRect().height),
+                    }));
+                    assert(touchHeights.qv >= 36 && touchHeights.shop >= 36 && touchHeights.star >= 36,
+                        `Mobile card action touch targets >= 36px: ${JSON.stringify(touchHeights)}`);
+                }
             } finally {
                 page.off('request', onReq);
             }
@@ -704,6 +719,15 @@ async function checkProductDetailFlow(browser, base) {
             await page.reload();
             await page.locator('#productDetailBody .pd-hero').waitFor();
             assert.equal(await page.locator('#productDetailTitle').textContent(), detailTitle, 'Direct reload preserves product detail');
+            const chartSvg = page.locator('#productDetailBody .pd-chart-svg');
+            if (await chartSvg.count() === 1) {
+                assert.equal(await chartSvg.getAttribute('tabindex'), '0', 'Price history chart SVG is keyboard focusable');
+                const initialReadout = await page.locator('#productDetailBody .pd-chart-readout').textContent();
+                await chartSvg.focus();
+                await page.keyboard.press('Home');
+                const homeReadout = await page.locator('#productDetailBody .pd-chart-readout').textContent();
+                assert(homeReadout && homeReadout !== initialReadout, `Keyboard Home updates chart readout: ${initialReadout} -> ${homeReadout}`);
+            }
 
             // 3. Back returns cleanly to Global Search with filters preserved
             await page.goBack();

@@ -668,8 +668,9 @@ main { flex:1; min-height:0; overflow:auto; }
  .global-search-sort-wrap { flex:1 1 140px; min-width:0; }
  .global-search-sort-wrap select { min-height:40px; width:100%; font-size:13.5px; }
  .global-search-chip { min-height:36px; }
- .gs-card-qv-btn { min-height:34px; }
- .gs-star-btn { min-width:34px; min-height:34px; }
+ .gs-card-qv-btn, .gs-card-shop-link { min-height:36px; padding:4px 8px; font-size:11.5px; }
+ .gs-star-btn { min-width:36px; min-height:36px; }
+ .gs-qv-size-chip { min-height:38px; padding:5px 11px; font-size:13px; }
  #topDealGrid, #globalSearchGrid { grid-template-columns:repeat(2,minmax(0,1fr)); }
  .gs-qv-modal {
   top:auto; left:0; right:0; bottom:0; transform:none;
@@ -677,6 +678,12 @@ main { flex:1; min-height:0; overflow:auto; }
  }
  .gs-qv-hero { flex-direction:column; }
  .gs-qv-photo { flex:none; width:140px; max-width:140px; }
+}
+@media (max-width:360px) {
+ #globalSearchGrid { gap:6px; }
+ .global-search-card { padding:6px; }
+ .gs-card-action-group { gap:3px; }
+ .gs-card-qv-btn, .gs-card-shop-link { padding:4px 6px; font-size:11px; }
 }
 
 #topSearchMatches {
@@ -937,11 +944,13 @@ main { flex:1; min-height:0; overflow:auto; }
 .pd-sublabel { margin: 0 0 6px; font-size: 12px; font-weight: 700; color: #46576b; text-transform: uppercase; letter-spacing: .03em; }
 .pd-swatch-row { display: flex; flex-wrap: wrap; gap: 6px; }
 .pd-swatch-btn {
+ display: inline-flex; align-items: center; justify-content: center;
  width: 42px; height: 42px; padding: 2px; border: 1px solid #cfdbe8; border-radius: 6px;
  background: #f8fafd; cursor: pointer; overflow: hidden;
 }
 .pd-swatch-btn.is-selected { border-color: #235789; box-shadow: 0 0 0 1px #235789; }
 .pd-swatch-btn img { width: 100%; height: 100%; object-fit: contain; }
+.pd-swatch-abbr { font-size: 11px; font-weight: 700; color: #334155; letter-spacing: .02em; text-transform: uppercase; }
 .pd-ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 4px; width: 100%; }
 .pd-shop-btn {
  display: inline-flex; align-items: center; justify-content: center; min-height: 42px; padding: 8px 18px;
@@ -957,9 +966,10 @@ main { flex:1; min-height:0; overflow:auto; }
 .pd-star-btn.is-starred { background: #fff8e6; border-color: #e4b968; color: #92400e; }
 .pd-meta-foot, .pd-muted { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.45; }
 .pd-chart-svg {
- width: 100%; height: auto; display: block;
+ width: 100%; height: auto; display: block; touch-action: pan-y;
  border: 1px solid #e6edf5; border-radius: 8px; background: #fbfdff; cursor: crosshair;
 }
+.pd-chart-svg:focus-visible { outline: 2px solid #235789; outline-offset: 2px; }
 .pd-chart-avg { stroke: #94a3b8; stroke-width: 1.2; stroke-dasharray: 4 4; }
 .pd-chart-area { fill: rgba(35, 87, 137, .10); }
 .pd-chart-line { fill: none; stroke: #235789; stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
