@@ -47,6 +47,28 @@ class VariantLinkTests(unittest.TestCase):
         product["variants"][0]["available"] = False  # page opens on the next buyable one: the sale one
         self.assertNotIn("link", self.listing(product))
 
+    def test_sale_photo_matches_email_and_link_even_for_one_sale_color(self):
+        product = goggles()
+        black = "https://example.org/black.jpg"
+        gold = "https://example.org/gold.jpg"
+        product["images"] = [{"src": black}, {"src": gold, "variant_ids": ["222"]}]
+        item = self.listing(product)
+        self.assertEqual(notify._image_url(item), gold)
+        self.assertEqual(notify._product_url(item), URL + "?variant=222")
+        self.assertEqual(item["images"], [gold, black])
+        self.assertEqual(item["url"], URL)
+
+    def test_sold_out_default_photo_and_missing_variant_photo(self):
+        product = goggles()
+        product["variants"][0]["available"] = False
+        product["images"] = [{"src": "https://example.org/default.jpg"}]
+        sale = product["variants"][1]
+        self.assertEqual(notify._image_url(self.listing(product)), product["images"][0]["src"])
+        sale["featured_image"] = {"src": "https://example.org/gold.jpg"}
+        item = self.listing(product)
+        self.assertEqual(notify._image_url(item), sale["featured_image"]["src"])
+        self.assertEqual(notify._product_url(item), URL)
+
     def test_helper_edges(self):
         product = goggles()
         sale = product["variants"][1]
