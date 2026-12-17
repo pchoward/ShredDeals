@@ -1,13 +1,13 @@
 # Promo health
 
-Written by every promo check (`promo-check.yml`, `promo_health.py`). Last check: 2026-12-16.
+Written by every promo check (`promo-check.yml`, `promo_health.py`). Last check: 2026-12-17.
 
 ## Summary
 
 - Offers listed: 9 (6 from store mail).
 - Store pages read: 56 of 56.
-- Browser read: 8 read, 1 blocked, 0 failed.
-- Store mail: 90 mails from the last 45 days.
+- Browser read: 5 read, 4 blocked, 0 failed.
+- Store mail: 96 mails from the last 45 days.
 
 ## Offers now
 
@@ -29,9 +29,10 @@ Sale wording that gave no offer. Check whether it's a sale the rules miss; sign-
 
 | Where | Store | What | Sale word |
 |---|---|---|---|
+| Mail 2026-12-17 | Albe's BMX | Still time to order for X-mas at Albe’s! | at checkout |
 | Mail 2026-12-14 | Colorado Cyclist | 🔔 Holiday Bike Shipping Final Call | extra 10% |
 | Mail 2026-12-13 | Christy Sports | High quality rentals for every season! | coupon code |
-| Browser | Source BMX US | https://us.sourcebmx.com/ | in cart |
+| Browser | Peter Glenn | https://www.peterglenn.com/ | in cart |
 
 ## Inbox
 
@@ -85,24 +86,24 @@ Sale wording that gave no offer. Check whether it's a sale the rules miss; sign-
 | Worldwide Cyclery | never | 0 | 0 | silent |
 | Zeitbike | never | 0 | 0 | silent |
 | 45NRTH | 2026-12-06 | 4 | 0 |  |
-| Albe's BMX | 2026-12-13 | 1 | 0 |  |
+| Albe's BMX | 2026-12-17 | 2 | 0 |  |
 | Bikes Online | 2026-12-16 | 2 | 0 |  |
 | Cambria | 2026-12-16 | 6 | 2 |  |
-| CCS | 2026-12-15 | 3 | 0 |  |
+| CCS | 2026-12-16 | 4 | 0 |  |
 | Christy Sports | 2026-12-13 | 1 | 0 |  |
 | Colorado Cyclist | 2026-12-16 | 3 | 0 |  |
-| Competitive Cyclist | 2026-12-16 | 29 | 1 |  |
-| Dan's Comp | 2026-12-09 | 10 | 3 |  |
+| Competitive Cyclist | 2026-12-17 | 30 | 1 |  |
+| Dan's Comp | 2026-12-17 | 11 | 3 |  |
 | evo | 2026-12-16 | 1 | 0 |  |
 | Fanatik | 2026-12-14 | 1 | 0 |  |
-| Jenson USA | 2026-12-14 | 19 | 0 |  |
+| Jenson USA | 2026-12-16 | 20 | 0 |  |
 | NHS | 2026-12-16 | 2 | 0 |  |
 | SoCal | 2026-12-14 | 1 | 0 |  |
 | SPoT | 2026-12-15 | 2 | 0 |  |
 | Tactics | 2026-12-13 | 1 | 0 |  |
 | Universal Cycles | 2026-12-04 | 1 | 0 |  |
 | Utah Ski | 2026-12-13 | 1 | 0 |  |
-| Zumiez | 2026-12-15 | 2 | 0 |  |
+| Zumiez | 2026-12-16 | 3 | 0 |  |
 
 ## Dropped mail
 
@@ -112,12 +113,12 @@ None.
 
 | Store | Status | Pages |
 |---|---|---|
-| CCS | ok | 1 |
+| CCS | blocked | 0 |
 | Christy Sports | ok | 1 |
-| Peter Glenn | blocked | 0 |
+| Peter Glenn | ok | 1 |
 | SkateWarehouse | ok | 1 |
-| Source BMX US | ok | 1 |
+| Source BMX US | blocked | 0 |
 | Tactics | ok | 1 |
-| Worldwide Cyclery | ok | 1 |
+| Worldwide Cyclery | blocked | 0 |
 | Zumiez | ok | 1 |
-| evo | ok | 2 |
+| evo | blocked | 0 |
