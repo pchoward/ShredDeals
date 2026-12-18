@@ -10,7 +10,8 @@ impact shorts, padded tops and vests, back protectors, wrist guards,
 shoulder pads, and soft knee pads and sleeves that go under snow pants.
 Left out: helmets, goggles and gloves (their own headings), hard-cap skate
 knee pads, knee/shin guards, elbow-only pads, and anything the snow page's
-own rules drop (titles naming MTB or bike gear, other sports).
+own rules drop (titles naming MTB or bike gear, other sports), and the
+motorcycle shops' back protectors (owner, 2026-12-18: those are for MTB).
 """
 
 import json
@@ -19,7 +20,7 @@ import re
 from pathlib import Path
 
 import sports
-from sports import protection
+from sports import back_protectors, protection
 
 logger = logging.getLogger("snow_armor")
 
@@ -156,7 +157,7 @@ def merged(sport_id, data, history, root=None):
             store, _, _ = str(key).rpartition("_")
             for item in items:
                 if (not isinstance(item, dict) or item.get("url") in have or item.get("part") != "Protection"
-                        or not snow_armor(item)):
+                        or not snow_armor(item) or item.get("store") in back_protectors.MOTO_STORES):
                     continue
                 if item.get("url") in apparel:
                     for key, items in data.items():

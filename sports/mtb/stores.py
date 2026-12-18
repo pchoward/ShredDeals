@@ -385,12 +385,21 @@ class MtbShopifyScraper(shopify.ShopifyScraper):
         return item
 
 
+# Motorcycle shops' back protectors (owner, 2026-12-18: "more in the mtb
+# sport"; sports/back_protectors.py). Protection only.
+from sports import back_protectors
+MOTO_STORES=back_protectors.mtb_stores()
+
+
 def scrapers():
-    return [MtbShopifyScraper(store,part) for store in STORES for part in PARTS]
+    return ([MtbShopifyScraper(store,part) for store in STORES for part in PARTS]
+            +[MtbShopifyScraper(store,part) for store in MOTO_STORES for part in back_protectors.PARTS])
 
 
 def all_scrapers():
     """Every MTB scraper for a run: the Shopify stores above, plus Universal
-    Cycles (owner, 2026-11-29), whose "Specials" page isn't Shopify."""
-    from sports.mtb import universal_cycles
-    return scrapers()+universal_cycles.scrapers()
+    Cycles (owner, 2026-11-29), whose "Specials" page isn't Shopify, and
+    RevZilla's back protectors (owner, 2026-12-18)."""
+    from sports.mtb import revzilla, universal_cycles
+    # RevZilla's motorcycle back protectors (owner, 2026-12-18; sports/mtb/revzilla.py).
+    return scrapers()+universal_cycles.scrapers()+revzilla.scrapers()

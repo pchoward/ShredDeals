@@ -311,6 +311,10 @@ from sports import evoc
 
 EVOC = evoc.store(sports.SKI, evoc.SKI_TYPES)  # owner, 2026-11-14: snow backpacks
 
+from sports import back_protectors  # noqa: E402
+
+RIDING_STORES = back_protectors.ski_stores(details)
+
 STORES = (GEAR_WEST, UTAH_SKI, EVO) + BRAND_STORES + (SMITH,) + SKI_SHOPS + (SKI_ESSENTIALS, EVOC)
 
 
@@ -319,6 +323,9 @@ def scrapers():
     from sports.ski import christy, the_house
 
     shopify_scrapers = [scraper for store in STORES for scraper in shopify.scrapers_for(store, PARTS)]
+    # Horse-riding shops' back protectors (owner, 2026-12-18; sports/back_protectors.py).
+    shopify_scrapers += [scraper for store in RIDING_STORES
+                         for scraper in shopify.scrapers_for(store, back_protectors.PARTS)]
     # SkatePro was dropped 2026-11-26 (owner: it turned us away for 8+ runs).
     # Peter Glenn added 2026-12-05 (owner: "yes add it").
     return shopify_scrapers + the_house.scrapers() + christy.scrapers() + peterglenn.scrapers("ski")
