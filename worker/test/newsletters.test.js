@@ -334,6 +334,7 @@ test("Shopify shared senders require BOTH pinned shopId and shopifyemail.com DMA
 test("Bern and Demon current domains are accepted and confirmation forwarding failures are recorded in drops", async () => {
   assert.deepEqual(storeFor("mail.bernhelmets.com"), { domain: "bernhelmets.com", store: "Bern" });
   assert.deepEqual(storeFor("demon-united.com"), { domain: "demon-united.com", store: "Demon" });
+  assert.deepEqual(storeFor("sparkysdistribution.com"), { domain: "sparkysdistribution.com", store: "Sparky's Brands" });
   // Every SHOPIFY_SHOPS target must match a known store in SENDERS.
   const validStores = new Set(Object.values(SENDERS));
   for (const [id, store] of Object.entries(SHOPIFY_SHOPS)) {
