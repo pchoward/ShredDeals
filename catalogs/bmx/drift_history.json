@@ -11131,34 +11131,34 @@
         "Bikes Online_Protection": {
           "fields": {
             "age": 1.0,
-            "apparel_gender": 0.294,
+            "apparel_gender": 0.333,
             "brand": 1.0,
-            "certification": 0.471,
-            "color": 0.471,
+            "certification": 0.444,
+            "color": 0.444,
             "discount_source": 1.0,
-            "helmet_style": 0.118,
+            "helmet_style": 0.111,
             "image": 1.0,
-            "kind": 0.882,
-            "link": 0.059,
-            "prot_size": 0.824,
-            "protection_sizes": 0.824,
-            "protection_type": 0.941,
+            "kind": 0.889,
+            "link": 0.056,
+            "prot_size": 0.833,
+            "protection_sizes": 0.833,
+            "protection_type": 0.944,
             "protects": 1.0,
-            "rotational": 0.118
+            "rotational": 0.111
           },
-          "items": 17
+          "items": 18
         },
         "CCS_Protection": {
           "fields": {
             "age": 1.0,
-            "brand": 1.0,
+            "brand": 0.688,
             "image": 1.0,
-            "kind": 1.0,
-            "protection_sizes": 1.0,
+            "kind": 0.688,
+            "protection_sizes": 0.688,
             "protection_type": 1.0,
             "protects": 1.0
           },
-          "items": 11
+          "items": 16
         },
         "Cambria_Protection": {
           "fields": {
@@ -11184,39 +11184,56 @@
         "Colorado Cyclist_Protection": {
           "fields": {
             "age": 1.0,
-            "apparel_gender": 0.194,
+            "apparel_gender": 0.185,
             "brand": 1.0,
-            "certification": 0.495,
-            "color": 0.903,
+            "certification": 0.5,
+            "color": 0.902,
             "discount_source": 1.0,
-            "helmet_style": 0.376,
+            "helmet_style": 0.38,
             "image": 1.0,
-            "kind": 0.925,
-            "material": 0.032,
+            "kind": 0.935,
+            "material": 0.033,
             "prot_size": 0.957,
             "protection_sizes": 0.957,
-            "protection_type": 0.935,
+            "protection_type": 0.957,
             "protects": 1.0,
-            "rotational": 0.183
+            "rotational": 0.185
           },
-          "items": 93
+          "items": 92
         },
         "Demon_Protection": {
           "fields": {
             "age": 1.0,
-            "apparel_gender": 0.105,
+            "apparel_gender": 0.136,
             "brand": 1.0,
-            "certification": 0.842,
+            "certification": 0.818,
             "discount_source": 1.0,
             "image": 1.0,
-            "kind": 0.842,
-            "prot_size": 0.737,
-            "protection_sizes": 0.737,
-            "protection_type": 0.789,
+            "kind": 0.727,
+            "prot_size": 0.682,
+            "protection_sizes": 0.682,
+            "protection_type": 0.955,
             "protects": 1.0,
-            "rotational": 0.053
+            "rotational": 0.045
           },
-          "items": 19
+          "items": 22
+        },
+        "G-Form_Protection": {
+          "fields": {
+            "age": 0.941,
+            "apparel_gender": 0.235,
+            "brand": 1.0,
+            "color": 0.882,
+            "discount_source": 1.0,
+            "image": 1.0,
+            "kind": 0.824,
+            "prot_size": 0.824,
+            "protection_sizes": 0.824,
+            "protection_type": 0.706,
+            "protects": 0.941,
+            "versions": 0.118
+          },
+          "items": 17
         },
         "Haro_Seating": {
           "fields": {
@@ -11347,17 +11364,17 @@
         "Source BMX US_Drivetrain": {
           "fields": {
             "brand": 1.0,
-            "color": 0.444,
-            "crank_length": 0.111,
+            "color": 0.565,
+            "crank_length": 0.087,
             "discount_source": 1.0,
-            "drive_side": 0.111,
+            "drive_side": 0.087,
             "image": 1.0,
             "kind": 1.0,
-            "link": 0.111,
-            "teeth": 0.222,
-            "width": 0.056
+            "link": 0.13,
+            "teeth": 0.348,
+            "width": 0.043
           },
-          "items": 18
+          "items": 23
         },
         "Source BMX US_Frames & Forks": {
           "fields": {
@@ -11391,15 +11408,15 @@
         "Source BMX US_Seating": {
           "fields": {
             "brand": 1.0,
-            "color": 0.9,
+            "color": 0.769,
             "discount_source": 1.0,
             "image": 1.0,
             "kind": 1.0,
-            "link": 0.1,
-            "material": 0.2,
-            "seat_style": 0.7
+            "link": 0.154,
+            "material": 0.154,
+            "seat_style": 0.769
           },
-          "items": 10
+          "items": 13
         },
         "Source BMX US_Sneakers": {
           "fields": {
@@ -11414,52 +11431,61 @@
         },
         "Source BMX US_Steering": {
           "fields": {
-            "bar_rise": 0.105,
+            "bar_rise": 0.143,
             "brand": 1.0,
-            "color": 0.737,
+            "color": 0.762,
             "discount_source": 1.0,
             "image": 1.0,
             "kind": 1.0,
-            "link": 0.211,
-            "material": 0.053,
-            "stem_reach": 0.053,
-            "stem_type": 0.053,
-            "width": 0.105
+            "link": 0.238,
+            "material": 0.048,
+            "stem_reach": 0.048,
+            "stem_type": 0.048,
+            "width": 0.095
           },
-          "items": 19
+          "items": 21
         },
         "Source BMX US_Tires": {
           "fields": {
-            "brand": 0.417,
-            "color": 0.083,
+            "brand": 0.562,
+            "color": 0.062,
             "discount_source": 1.0,
             "image": 1.0,
             "kind": 1.0,
-            "link": 0.083,
-            "tire_width": 0.083,
-            "wheel_size": 0.917,
-            "width": 0.5
+            "link": 0.062,
+            "tire_width": 0.062,
+            "wheel_size": 0.938,
+            "width": 0.406
           },
-          "items": 24
+          "items": 32
+        },
+        "Source BMX US_Tools & Care": {
+          "fields": {
+            "brand": 0.6,
+            "discount_source": 1.0,
+            "image": 1.0,
+            "kind": 0.3
+          },
+          "items": 10
         },
         "Source BMX US_Wheel Parts": {
           "fields": {
-            "axle": 0.087,
+            "axle": 0.083,
             "brand": 0.986,
-            "color": 0.406,
+            "color": 0.417,
             "discount_source": 1.0,
-            "drive_side": 0.217,
-            "driver": 0.072,
-            "hub_holes": 0.072,
-            "hub_type": 0.275,
-            "image": 0.942,
+            "drive_side": 0.236,
+            "driver": 0.083,
+            "hub_holes": 0.069,
+            "hub_type": 0.278,
+            "image": 0.944,
             "kind": 1.0,
-            "link": 0.029,
-            "material": 0.159,
-            "wheel_size": 0.145,
-            "width": 0.101
+            "link": 0.028,
+            "material": 0.153,
+            "wheel_size": 0.139,
+            "width": 0.097
           },
-          "items": 69
+          "items": 72
         },
         "Triple 8_Protection": {
           "fields": {
@@ -11474,7 +11500,7 @@
             "kind": 0.8,
             "prot_size": 0.9,
             "protection_sizes": 0.9,
-            "protection_type": 0.9,
+            "protection_type": 1.0,
             "protects": 1.0
           },
           "items": 10

@@ -16510,13 +16510,13 @@
             "age": 1.0,
             "brand": 1.0,
             "gender": 1.0,
-            "goggle_fit": 0.143,
-            "goggle_lens": 0.071,
-            "goggle_size": 0.429,
+            "goggle_fit": 0.133,
+            "goggle_lens": 0.067,
+            "goggle_size": 0.467,
             "image": 1.0,
             "protects": 1.0
           },
-          "items": 14
+          "items": 15
         },
         "Peter Glenn_Skis": {
           "fields": {
@@ -16582,23 +16582,23 @@
         },
         "Ski Essentials_Skis": {
           "fields": {
-            "ability": 0.849,
-            "bindings": 0.635,
+            "ability": 0.85,
+            "bindings": 0.638,
             "brand": 1.0,
             "discount_source": 1.0,
             "gender": 1.0,
             "image": 1.0,
             "kind": 0.921,
-            "length": 0.246,
-            "lengths": 0.246,
+            "length": 0.244,
+            "lengths": 0.244,
             "link": 0.008,
             "radius": 0.016,
-            "rocker": 0.27,
+            "rocker": 0.268,
             "ski_type": 1.0,
             "versions": 0.008,
             "waist": 0.992
           },
-          "items": 126
+          "items": 127
         },
         "Skipro_Bindings": {
           "fields": {
@@ -16999,57 +16999,57 @@
         },
         "evo_Boots": {
           "fields": {
-            "ability": 0.087,
+            "ability": 0.091,
             "brand": 1.0,
-            "closure": 0.262,
+            "closure": 0.269,
             "discount_source": 1.0,
-            "flex": 0.859,
-            "gender": 0.626,
+            "flex": 0.861,
+            "gender": 0.62,
             "image": 1.0,
-            "kind": 0.223,
-            "last": 0.408,
-            "link": 0.068,
+            "kind": 0.221,
+            "last": 0.409,
+            "link": 0.072,
             "mondo": 1.0,
             "sizes": 1.0,
-            "ski_type": 0.223,
-            "sole": 0.379,
-            "versions": 0.015,
-            "walk": 0.248,
+            "ski_type": 0.221,
+            "sole": 0.375,
+            "versions": 0.014,
+            "walk": 0.245,
             "width": 0.005
           },
-          "items": 206
+          "items": 208
         },
         "evo_Helmets": {
           "fields": {
             "age": 1.0,
-            "brand": 0.982,
+            "brand": 0.983,
             "certification": 0.035,
             "discount_source": 1.0,
-            "gender": 0.239,
-            "helmet_shell": 0.407,
+            "gender": 0.243,
+            "helmet_shell": 0.4,
             "helmet_style": 1.0,
             "image": 1.0,
-            "link": 0.381,
-            "prot_size": 0.982,
+            "link": 0.365,
+            "prot_size": 0.983,
             "protects": 1.0,
-            "rotational": 0.726,
+            "rotational": 0.722,
             "versions": 0.035,
-            "width": 0.044
+            "width": 0.043
           },
-          "items": 113
+          "items": 115
         },
         "evo_Packs": {
           "fields": {
-            "brand": 0.959,
+            "brand": 0.96,
             "discount_source": 1.0,
-            "gender": 0.204,
+            "gender": 0.2,
             "image": 1.0,
-            "link": 0.327,
-            "pack_features": 0.347,
+            "link": 0.32,
+            "pack_features": 0.34,
             "versions": 0.02,
-            "width": 0.102
+            "width": 0.1
           },
-          "items": 49
+          "items": 50
         },
         "evo_Poles": {
           "fields": {
@@ -17068,20 +17068,21 @@
             "age": 1.0,
             "brand": 0.978,
             "discount_source": 1.0,
-            "gender": 0.133,
-            "goggle_fit": 0.278,
-            "goggle_lens": 0.144,
-            "goggle_size": 0.378,
+            "gender": 0.132,
+            "goggle_fit": 0.286,
+            "goggle_lens": 0.143,
+            "goggle_size": 0.374,
             "image": 1.0,
-            "lens_shape": 0.333,
-            "link": 0.289,
-            "prot_size": 0.056,
-            "protection_sizes": 0.178,
+            "lens_shape": 0.33,
+            "link": 0.286,
+            "prot_size": 0.055,
+            "protection_sizes": 0.176,
+            "protection_type": 0.011,
             "protects": 1.0,
             "versions": 0.022,
             "width": 0.022
           },
-          "items": 90
+          "items": 91
         },
         "evo_Skis": {
           "fields": {
@@ -17089,16 +17090,16 @@
             "bindings": 0.028,
             "brand": 1.0,
             "discount_source": 1.0,
-            "gender": 0.278,
+            "gender": 0.276,
             "image": 1.0,
             "length": 1.0,
             "lengths": 1.0,
-            "link": 0.062,
+            "link": 0.048,
             "rocker": 0.09,
-            "ski_type": 0.049,
-            "waist": 0.785
+            "ski_type": 0.048,
+            "waist": 0.786
           },
-          "items": 144
+          "items": 145
         }
       }
     }
@@ -17199,6 +17200,15 @@
       "Seat Bags",
       "Snow Gear Bags",
       "Tailgate Pads"
+    ],
+    "GS Equestrian": [
+      "(none)",
+      "Clothing & Footwear",
+      "Gifts",
+      "Grooming",
+      "Horse",
+      "Pets",
+      "Stable & Yard"
     ],
     "Gear West": [
       "(none)",
@@ -17350,9 +17360,13 @@
       "Wheels, Ferrules & Accessories",
       "Women's Clothing"
     ],
+    "Schneiders": [
+      "(none)"
+    ],
     "Ski Essentials": [
       "Alpine Ski > Headwear > Winter Hat",
       "Alpine Ski > Sock > Over The Calf",
+      "Biking > Protection > Elbow",
       "Nordic > Boot > Classic",
       "Nordic > Boot > Combi",
       "Nordic > Boot > Touring",

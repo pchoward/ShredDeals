@@ -1,11 +1,18 @@
 {
-  "scanned_at": "2026-12-18T05:36:30+00:00",
+  "scanned_at": "2026-12-18T16:50:52+00:00",
   "stores": {
     "Aspen Ski and Board": {
       "excluded": {
         "0% off (< 5%)": {
-          "count": 1,
+          "count": 2,
           "samples": [
+            {
+              "name": "Seirus Jam Master Exo",
+              "pct": 0,
+              "price": "29.94",
+              "url": "https://aspenskiandboard.com/products/seirus-jam-master-exo",
+              "was": "30.00"
+            },
             {
               "name": "SMC/Axis Axis AXR Junior Ski Boots",
               "pct": 0,
@@ -754,10 +761,6 @@
           1
         ],
         [
-          "Protective Equipment",
-          1
-        ],
-        [
           "Lifestyle Shorts",
           1
         ],
@@ -821,9 +824,9 @@
       ]
     },
     "Demon": {
-      "marked_down": 43,
+      "marked_down": 42,
       "products": 217,
-      "sold_out": 8,
+      "sold_out": 9,
       "unmapped_samples": {
         "Accessories": [
           {
@@ -866,13 +869,6 @@
         ],
         "Bundle": [
           {
-            "name": "Demon Apex Core Kit \u2014 Women's X V7 Top + Shorts",
-            "pct": 5,
-            "price": "359.99",
-            "url": "https://www.demonunited.com/products/apex-core-kit-womens-x-v7-top-shorts",
-            "was": "379.98"
-          },
-          {
             "name": "Demon Ground Zero Kit \u2014 Zero RF Padded Shorts + Knee Pads",
             "pct": 5,
             "price": "141.99",
@@ -885,6 +881,13 @@
             "price": "179.99",
             "url": "https://www.demonunited.com/products/crossover-kit-x-v7-shorts-zero-rf-knee-pads",
             "was": "189.98"
+          },
+          {
+            "name": "Demon Hard Landing Kit \u2014 Women's X V7 Shorts + Hyper X V7 Knee Pads",
+            "pct": 5,
+            "price": "236.99",
+            "url": "https://www.demonunited.com/products/hard-landing-kit-womens-x-v7-shorts-hyper-knee-pads",
+            "was": "249.98"
           }
         ],
         "MTB/BMX": [
@@ -896,18 +899,18 @@
             "was": "114.99"
           },
           {
-            "name": "Padded Compression Shorts \u2014 Demon SKINN, Women's Base Layer",
-            "pct": 20,
-            "price": "44.00",
-            "url": "https://www.demonunited.com/products/demon-compression-skinn-womens-short",
-            "was": "55.00"
-          },
-          {
             "name": "Demon Extra Large Frame Replacement Straps",
             "pct": 20,
             "price": "15.99",
             "url": "https://www.demonunited.com/products/extra-large-frame-replacement-straps-backordered-until-aug-1",
             "was": "19.99"
+          },
+          {
+            "name": "Demon Mountain Bike Tailgate Pad",
+            "pct": 20,
+            "price": "87.99",
+            "url": "https://www.demonunited.com/products/demon-tailgate-pad",
+            "was": "109.99"
           }
         ],
         "SKI/SNOW": [
@@ -960,15 +963,11 @@
       "unmapped_types": [
         [
           "Bundle",
-          17
+          14
         ],
         [
           "Apparel",
           5
-        ],
-        [
-          "MTB/BMX",
-          4
         ],
         [
           "Sale",
@@ -977,6 +976,10 @@
         [
           "SKI/SNOW",
           4
+        ],
+        [
+          "MTB/BMX",
+          3
         ],
         [
           "Accessories",
@@ -1283,6 +1286,183 @@
         ],
         [
           "Bags Parts and Accessories",
+          1
+        ]
+      ]
+    },
+    "GS Equestrian": {
+      "marked_down": 646,
+      "products": 8477,
+      "sold_out": 5,
+      "unmapped_samples": {
+        "(none)": [
+          {
+            "name": "Alan Paine Men's Lockwood Waistcoat",
+            "pct": 39,
+            "price": "174.00",
+            "url": "https://us.gsequestrian.com/products/alan-paine-mens-lockwood-waistcoat",
+            "was": "284.00"
+          },
+          {
+            "name": "Charles Owen Halo Black Gloss/Black Gloss Riding Hat",
+            "pct": 29,
+            "price": "601.00",
+            "url": "https://us.gsequestrian.com/products/charles-owen-halo-black-gloss-black-gloss-riding-hat",
+            "was": "846.00"
+          },
+          {
+            "name": "Charles Owen Halo Black/Platinum Gloss Riding Hat",
+            "pct": 29,
+            "price": "601.00",
+            "url": "https://us.gsequestrian.com/products/charles-owen-halo-black-platinum-gloss-riding-hat",
+            "was": "846.00"
+          }
+        ],
+        "Clothing & Footwear": [
+          {
+            "name": "Alan Paine Aylsham Ladies Fleece Gilet",
+            "pct": 39,
+            "price": "95.00",
+            "url": "https://us.gsequestrian.com/products/alan-paine-alysham-ladies-fleece-gilet",
+            "was": "155.00"
+          },
+          {
+            "name": "Alan Paine Aylsham Ladies Fleece Jacket",
+            "pct": 39,
+            "price": "115.00",
+            "url": "https://us.gsequestrian.com/products/alan-paine-alysham-ladies-fleece-jacket",
+            "was": "189.00"
+          },
+          {
+            "name": "Alan Paine Aylsham Men's Fleece Gilet",
+            "pct": 39,
+            "price": "100.00",
+            "url": "https://us.gsequestrian.com/products/alan-paine-aylsham-mens-fleece-gilet",
+            "was": "163.00"
+          }
+        ],
+        "Gifts": [
+          {
+            "name": "Charles Owen Thermal Insulated Tumbler",
+            "pct": 26,
+            "price": "28.00",
+            "url": "https://us.gsequestrian.com/products/charles-owen-thermal-insulated-tumbler",
+            "was": "38.00"
+          },
+          {
+            "name": "GS Equestrian Childrens Pink Gift Box",
+            "pct": 31,
+            "price": "18.00",
+            "url": "https://us.gsequestrian.com/products/gs-equestrian-childrens-pink-gift-box",
+            "was": "26.00"
+          }
+        ],
+        "Grooming": [
+          {
+            "name": "Perry Equestrian Ergonomic Tail & Mane Brush",
+            "pct": 22,
+            "price": "7.00",
+            "url": "https://us.gsequestrian.com/products/perry-equestrian-ergonomic-tail-mane-brush",
+            "was": "9.00"
+          },
+          {
+            "name": "Perry Equestrian Two Tone Softened Dandy Brushes (45mm Bristle)",
+            "pct": 25,
+            "price": "6.00",
+            "url": "https://us.gsequestrian.com/products/perry-equestrian-two-tone-softened-dandy-brushes-45mm-bristle",
+            "was": "8.00"
+          },
+          {
+            "name": "Waldhausen Clasp For Grooming Box",
+            "pct": 50,
+            "price": "2.00",
+            "url": "https://us.gsequestrian.com/products/waldhausen-clasp-for-grooming-box-1541",
+            "was": "4.00"
+          }
+        ],
+        "Horse": [
+          {
+            "name": "Acavallo Bell Boots Eco-Leather & Hook-and-Loop Fastening",
+            "pct": 32,
+            "price": "59.00",
+            "url": "https://us.gsequestrian.com/products/acavallo-bell-boots-eco-leather-hook-and-loop-closure",
+            "was": "87.00"
+          },
+          {
+            "name": "Acavallo Calfskin Stirrup Leathers Encased Buckle",
+            "pct": 37,
+            "price": "115.00",
+            "url": "https://us.gsequestrian.com/products/acavallo-calfskin-stirrup-leathers-encased-buckle",
+            "was": "183.00"
+          },
+          {
+            "name": "Acavallo Dressage Girth Classic Gel Sheepskin",
+            "pct": 27,
+            "price": "217.00",
+            "url": "https://us.gsequestrian.com/products/acavallo-dressage-girth-classic-gel-sheepskin",
+            "was": "296.00"
+          }
+        ],
+        "Pets": [
+          {
+            "name": "Ancol Viva Padded Harness",
+            "pct": 52,
+            "price": "11.00",
+            "url": "https://us.gsequestrian.com/products/ancol-viva-padded-harness",
+            "was": "23.00"
+          },
+          {
+            "name": "HY Battles Benji & Flo Deluxe Padded Leather Dog Collar",
+            "pct": 18,
+            "price": "23.00",
+            "url": "https://us.gsequestrian.com/products/benji-flo-deluxe-padded-leather-dog-collar",
+            "was": "28.00"
+          },
+          {
+            "name": "Shires Digby & Fox Wax Greyhound Coat",
+            "pct": 40,
+            "price": "30.00",
+            "url": "https://us.gsequestrian.com/products/digby-fox-wax-greyhound-coat",
+            "was": "50.00"
+          }
+        ],
+        "Stable & Yard": [
+          {
+            "name": "Hillbrush Medium Small Tube Brush",
+            "pct": 25,
+            "price": "6.00",
+            "url": "https://us.gsequestrian.com/products/hillbrush-medium-small-tube-brush",
+            "was": "8.00"
+          }
+        ]
+      },
+      "unmapped_types": [
+        [
+          "Clothing & Footwear",
+          441
+        ],
+        [
+          "Horse",
+          160
+        ],
+        [
+          "Pets",
+          26
+        ],
+        [
+          "(none)",
+          13
+        ],
+        [
+          "Grooming",
+          3
+        ],
+        [
+          "Gifts",
+          2
+        ],
+        [
+          "Stable & Yard",
           1
         ]
       ]
@@ -2547,9 +2727,45 @@
         ]
       ]
     },
+    "Schneiders": {
+      "marked_down": 79,
+      "products": 126,
+      "sold_out": 1,
+      "unmapped_samples": {
+        "(none)": [
+          {
+            "name": "Schneiders ARMORFlex\u00ae Warrior II VTEK\u00ae Wither Relief 220g Medium Weight Turnout Blanket Neck Cover",
+            "pct": 66,
+            "price": "49.99",
+            "url": "https://www.sstack.com/products/armorflex-warrior-ii-vtek-wither-relief-220g-medium-weight-turnout-blanket-neck-cover",
+            "was": "144.99"
+          },
+          {
+            "name": "Schneiders ARMORFlex\u00ae Warrior II V-Free\u00ae Wither Relief Adjusta-Fit\u00ae Surcingle Turnout Sheet",
+            "pct": 37,
+            "price": "279.99",
+            "url": "https://www.sstack.com/products/armorflex-warrior-ii-v-free-wither-relief-adjusta-fit-surcingle-turnout-sheet",
+            "was": "444.99"
+          },
+          {
+            "name": "Schneiders Easy-Up\u00ae 5 Arm Vertical Pad Rack",
+            "pct": 30,
+            "price": "79.99",
+            "url": "https://www.sstack.com/products/easy-up-5-arm-vertical-pad-rack",
+            "was": "114.99"
+          }
+        ]
+      },
+      "unmapped_types": [
+        [
+          "(none)",
+          77
+        ]
+      ]
+    },
     "Ski Essentials": {
-      "marked_down": 238,
-      "products": 248,
+      "marked_down": 239,
+      "products": 296,
       "sold_out": 10,
       "unmapped_samples": {
         "Alpine Ski > Headwear > Winter Hat": [
@@ -2582,6 +2798,15 @@
             "price": "15.12",
             "url": "https://www.skiessentials.com/products/smartwool-targeted-cushion-women-s-otc-ski-sock-sw001862",
             "was": "28.00"
+          }
+        ],
+        "Biking > Protection > Elbow": [
+          {
+            "name": "Fox Launch Pro Elbow Guard",
+            "pct": 40,
+            "price": "71.97",
+            "url": "https://www.skiessentials.com/products/fox-launch-pro-elbow-guard-30605",
+            "was": "119.95"
           }
         ],
         "Nordic > Boot > Classic": [
@@ -2734,6 +2959,10 @@
         [
           "Alpine Ski > Headwear > Winter Hat",
           1
+        ],
+        [
+          "Biking > Protection > Elbow",
+          1
         ]
       ]
     },
@@ -2752,9 +2981,9 @@
           ]
         }
       },
-      "marked_down": 1636,
+      "marked_down": 1637,
       "products": 2180,
-      "sold_out": 535,
+      "sold_out": 534,
       "unmapped_samples": {
         "(none)": [
           {
@@ -3593,9 +3822,9 @@
           ]
         }
       },
-      "marked_down": 74,
+      "marked_down": 75,
       "products": 696,
-      "sold_out": 111,
+      "sold_out": 110,
       "unmapped_samples": {
         "Accessory": [
           {
@@ -3691,25 +3920,25 @@
             "was": "277.00"
           },
           {
+            "name": "Smith Momentum - Past Season",
+            "pct": 40,
+            "price": "148.20",
+            "url": "https://www.smithoptics.com/products/momentum-sale",
+            "was": "247.00"
+          },
+          {
             "name": "Smith Spinner - Past Season",
             "pct": 40,
             "price": "142.20",
             "url": "https://www.smithoptics.com/products/spinner-sale",
             "was": "237.00"
-          },
-          {
-            "name": "Smith Shift Split MAG - Past Season",
-            "pct": 40,
-            "price": "184.20",
-            "url": "https://www.smithoptics.com/products/shift-split-mag-sale",
-            "was": "307.00"
           }
         ]
       },
       "unmapped_types": [
         [
           "Sunglass",
-          30
+          31
         ],
         [
           "Helmet",
@@ -4051,9 +4280,9 @@
       ]
     },
     "Utah Ski": {
-      "marked_down": 538,
-      "products": 540,
-      "sold_out": 2,
+      "marked_down": 534,
+      "products": 537,
+      "sold_out": 3,
       "unmapped_samples": {
         "A B W": [
           {
@@ -4634,7 +4863,7 @@
       "unmapped_types": [
         [
           "C P W",
-          41
+          40
         ],
         [
           "C J W",
@@ -4942,8 +5171,8 @@
         }
       },
       "marked_down": 635,
-      "products": 645,
-      "sold_out": 5,
+      "products": 643,
+      "sold_out": 3,
       "unmapped_samples": {
         "Accessories": [
           {
@@ -5685,7 +5914,7 @@
           ]
         },
         "catalog scope: used": {
-          "count": 152,
+          "count": 151,
           "samples": [
             {
               "name": "Salomon QST 100 Skis 2026/2027 - Used",
@@ -5711,9 +5940,9 @@
           ]
         }
       },
-      "marked_down": 867,
+      "marked_down": 868,
       "products": 23805,
-      "sold_out": 18572,
+      "sold_out": 18571,
       "unmapped_samples": {
         "Bike Helmets": [
           {
@@ -5725,10 +5954,10 @@
           },
           {
             "name": "Troy Lee Designs Stage MIPS Bike Helmet",
-            "pct": 40,
+            "pct": 48,
             "price": "195.00",
             "url": "https://www.evo.com/products/145465-troy-lee-designs-stage-mips-bike-helmet",
-            "was": "325.00"
+            "was": "375.00"
           },
           {
             "name": "Specialized Camber MIPS Bike Helmet",
@@ -5822,7 +6051,7 @@
       "unmapped_types": [
         [
           "Bike Helmets",
-          59
+          60
         ],
         [
           "Goggle Accessories",

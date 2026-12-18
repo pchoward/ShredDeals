@@ -1,83 +1,30 @@
 {
-  "checked_at": "2026-12-18T05:57:51+00:00",
+  "checked_at": "2026-12-18T17:15:25+00:00",
   "counts": {
-    "action": 9,
+    "action": 1,
     "watch": 0
   },
   "date": "2026-12-18",
   "findings": [
     {
-      "key": "Universal Cycles_Brakes",
-      "kind": "held",
-      "level": "action",
-      "reason": "empty_catalog_drop",
-      "runs": 2,
-      "store": "Universal Cycles"
-    },
-    {
-      "key": "Universal Cycles_Cockpit",
-      "kind": "held",
-      "level": "action",
-      "reason": "empty_catalog_drop",
-      "runs": 2,
-      "store": "Universal Cycles"
-    },
-    {
-      "key": "Universal Cycles_Drivetrain",
-      "kind": "held",
-      "level": "action",
-      "reason": "empty_catalog_drop",
-      "runs": 2,
-      "store": "Universal Cycles"
-    },
-    {
-      "key": "Universal Cycles_Forks & Shocks",
-      "kind": "held",
-      "level": "action",
-      "reason": "empty_catalog_drop",
-      "runs": 2,
-      "store": "Universal Cycles"
-    },
-    {
-      "key": "Universal Cycles_Frames",
-      "kind": "held",
-      "level": "action",
-      "reason": "empty_catalog_drop",
-      "runs": 2,
-      "store": "Universal Cycles"
-    },
-    {
-      "key": "Universal Cycles_Pedals",
-      "kind": "held",
-      "level": "action",
-      "reason": "empty_catalog_drop",
-      "runs": 2,
-      "store": "Universal Cycles"
-    },
-    {
-      "key": "Universal Cycles_Protection",
-      "kind": "held",
-      "level": "action",
-      "reason": "empty_catalog_drop",
-      "runs": 2,
-      "store": "Universal Cycles"
-    },
-    {
-      "key": "Universal Cycles_Tires",
-      "kind": "held",
-      "level": "action",
-      "reason": "empty_catalog_drop",
-      "runs": 2,
-      "store": "Universal Cycles"
-    },
-    {
-      "key": "Universal Cycles_Wheels",
-      "kind": "held",
-      "level": "action",
-      "reason": "empty_catalog_drop",
-      "runs": 2,
-      "store": "Universal Cycles"
+      "count": 2,
+      "examples": [
+        {
+          "name": "Fox Racing Tecbase Liner Short - Womens - Black",
+          "part": "Protection",
+          "store": "Cambria"
+        },
+        {
+          "name": "Fox Racing Tecbase Liner Short - Womens - Black",
+          "part": "Protection",
+          "store": "Colorado Cyclist"
+        }
+      ],
+      "field": "protects",
+      "kind": "new_unclassified",
+      "label": "protection type",
+      "level": "action"
     }
   ],
-  "last_scrape": "2026-12-18T05:47:28+00:00"
+  "last_scrape": "2026-12-18T17:04:06+00:00"
 }

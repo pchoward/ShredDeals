@@ -19227,35 +19227,36 @@
           "fields": {
             "brand": 1.0,
             "discount_source": 1.0,
-            "frame_material": 0.429,
-            "frame_size": 0.964,
+            "frame_material": 0.414,
+            "frame_size": 0.931,
             "image": 1.0,
             "power": 1.0,
+            "riding_type": 0.034,
             "suspension": 1.0,
-            "travel_mm": 0.071,
+            "travel_mm": 0.069,
             "wheel_size": 1.0,
-            "width": 0.036
+            "width": 0.034
           },
-          "items": 28
+          "items": 29
         },
         "Bicycle Warehouse_Protection": {
           "fields": {
             "age": 1.0,
-            "apparel_gender": 0.214,
+            "apparel_gender": 0.2,
             "brand": 1.0,
-            "certification": 1.0,
+            "certification": 0.933,
             "discount_source": 1.0,
-            "helmet_style": 0.214,
+            "helmet_style": 0.267,
             "image": 1.0,
-            "link": 0.143,
-            "prot_size": 0.857,
-            "protection_sizes": 0.857,
+            "link": 0.133,
+            "prot_size": 0.867,
+            "protection_sizes": 0.867,
             "protection_type": 1.0,
             "protects": 1.0,
-            "rotational": 0.214,
-            "versions": 0.071
+            "rotational": 0.267,
+            "versions": 0.067
           },
-          "items": 14
+          "items": 15
         },
         "Bicycle Warehouse_Tires": {
           "fields": {
@@ -19274,16 +19275,18 @@
           "fields": {
             "brand": 1.0,
             "discount_source": 1.0,
-            "frame_material": 0.667,
+            "frame_material": 0.471,
             "frame_size": 1.0,
             "image": 1.0,
-            "link": 0.167,
+            "link": 0.118,
             "power": 1.0,
-            "suspension": 0.917,
-            "travel_mm": 0.083,
-            "wheel_size": 0.167
+            "speed": 0.059,
+            "suspension": 0.941,
+            "travel_mm": 0.059,
+            "wheel_size": 0.118,
+            "width": 0.176
           },
-          "items": 12
+          "items": 17
         },
         "Bike Mart_Brakes": {
           "fields": {
@@ -19312,21 +19315,22 @@
             "brand": 1.0,
             "discount_source": 0.972,
             "image": 1.0,
-            "speed": 0.042,
-            "versions": 0.153,
+            "link": 0.007,
+            "speed": 0.048,
+            "versions": 0.152,
             "width": 0.021
           },
-          "items": 144
+          "items": 145
         },
         "Bike Mart_Forks & Shocks": {
           "fields": {
             "brand": 1.0,
-            "discount_source": 0.929,
+            "discount_source": 0.938,
             "image": 1.0,
-            "link": 0.071,
-            "width": 0.286
+            "link": 0.062,
+            "width": 0.25
           },
-          "items": 14
+          "items": 16
         },
         "Bike Mart_Pedals": {
           "fields": {
@@ -19343,17 +19347,17 @@
         "Bike Mart_Tires": {
           "fields": {
             "brand": 1.0,
-            "casing": 0.414,
+            "casing": 0.408,
             "discount_source": 0.993,
             "image": 1.0,
-            "link": 0.034,
-            "tire_width": 0.761,
-            "tubeless": 0.485,
+            "link": 0.033,
+            "tire_width": 0.765,
+            "tubeless": 0.478,
             "versions": 0.004,
-            "wheel_size": 0.772,
-            "width": 0.854
+            "wheel_size": 0.776,
+            "width": 0.842
           },
-          "items": 268
+          "items": 272
         },
         "Bike Mart_Wheels": {
           "fields": {
@@ -19362,14 +19366,14 @@
             "diameter_mm": 0.164,
             "diameters_mm": 0.164,
             "discount_source": 0.995,
-            "durometers": 0.052,
+            "durometers": 0.051,
             "image": 0.995,
             "link": 0.009,
-            "versions": 0.066,
-            "wheel_size": 0.113,
+            "versions": 0.065,
+            "wheel_size": 0.112,
             "width": 0.005
           },
-          "items": 213
+          "items": 214
         },
         "Bikes Online_Bikes": {
           "fields": {
@@ -19441,21 +19445,21 @@
         "Bikes Online_Protection": {
           "fields": {
             "age": 1.0,
-            "apparel_gender": 0.054,
+            "apparel_gender": 0.079,
             "brand": 1.0,
-            "certification": 0.514,
+            "certification": 0.5,
             "discount_source": 1.0,
-            "helmet_style": 0.351,
+            "helmet_style": 0.342,
             "image": 1.0,
-            "link": 0.216,
-            "prot_size": 0.892,
-            "protection_sizes": 0.892,
-            "protection_type": 0.838,
+            "link": 0.211,
+            "prot_size": 0.895,
+            "protection_sizes": 0.895,
+            "protection_type": 0.842,
             "protects": 1.0,
-            "rotational": 0.541,
-            "width": 0.054
+            "rotational": 0.526,
+            "width": 0.053
           },
-          "items": 37
+          "items": 38
         },
         "Bikes Online_Tires": {
           "fields": {
@@ -19547,7 +19551,7 @@
         },
         "Cambria_Protection": {
           "fields": {
-            "age": 0.978,
+            "age": 0.967,
             "apparel_gender": 0.111,
             "brand": 1.0,
             "certification": 0.533,
@@ -19556,8 +19560,8 @@
             "link": 0.011,
             "prot_size": 0.856,
             "protection_sizes": 0.856,
-            "protection_type": 0.8,
-            "protects": 1.0,
+            "protection_type": 0.811,
+            "protects": 0.989,
             "width": 0.144
           },
           "items": 90
@@ -19590,7 +19594,7 @@
         },
         "Colorado Cyclist_Protection": {
           "fields": {
-            "age": 0.99,
+            "age": 0.985,
             "apparel_gender": 0.41,
             "brand": 1.0,
             "certification": 0.537,
@@ -19599,8 +19603,8 @@
             "image": 1.0,
             "prot_size": 0.971,
             "protection_sizes": 0.971,
-            "protection_type": 0.951,
-            "protects": 1.0,
+            "protection_type": 0.956,
+            "protects": 0.995,
             "rotational": 0.463
           },
           "items": 205
@@ -19622,19 +19626,19 @@
         "Demon_Protection": {
           "fields": {
             "age": 1.0,
-            "apparel_gender": 0.1,
+            "apparel_gender": 0.13,
             "brand": 1.0,
-            "certification": 0.85,
+            "certification": 0.826,
             "discount_source": 1.0,
-            "helmet_style": 0.05,
+            "helmet_style": 0.043,
             "image": 1.0,
-            "prot_size": 0.75,
-            "protection_sizes": 0.75,
-            "protection_type": 0.8,
+            "prot_size": 0.696,
+            "protection_sizes": 0.696,
+            "protection_type": 0.957,
             "protects": 1.0,
-            "rotational": 0.1
+            "rotational": 0.087
           },
-          "items": 20
+          "items": 23
         },
         "EVOC_Packs": {
           "fields": {
@@ -19895,9 +19899,9 @@
             "brand": 1.0,
             "discount_source": 1.0,
             "image": 1.0,
-            "link": 0.01
+            "link": 0.009
           },
-          "items": 104
+          "items": 107
         },
         "The Lost Co._Drivetrain": {
           "fields": {
@@ -19959,28 +19963,28 @@
         "Troy Lee Designs_Protection": {
           "fields": {
             "age": 1.0,
-            "apparel_gender": 0.913,
+            "apparel_gender": 0.917,
             "brand": 1.0,
             "discount_source": 1.0,
-            "helmet_style": 0.043,
+            "helmet_style": 0.042,
             "image": 1.0,
             "prot_size": 1.0,
             "protection_sizes": 1.0,
-            "protection_type": 0.087,
+            "protection_type": 0.083,
             "protects": 1.0,
-            "riding_type": 0.174,
-            "rotational": 0.043,
-            "versions": 0.043,
-            "width": 0.174
+            "riding_type": 0.167,
+            "rotational": 0.042,
+            "versions": 0.042,
+            "width": 0.167
           },
-          "items": 23
+          "items": 24
         },
         "Universal Cycles_Brakes": {
           "fields": {
             "brand": 0.806,
             "discount_source": 0.97,
             "image": 1.0,
-            "retained_since": 1.0
+            "retained_since": 0.03
           },
           "items": 67
         },
@@ -19989,7 +19993,7 @@
             "brand": 0.256,
             "discount_source": 0.977,
             "image": 1.0,
-            "retained_since": 1.0,
+            "retained_since": 0.023,
             "versions": 0.012
           },
           "items": 86
@@ -19999,25 +20003,23 @@
             "brand": 0.785,
             "discount_source": 0.918,
             "image": 1.0,
-            "retained_since": 1.0
+            "retained_since": 0.087
           },
           "items": 219
         },
         "Universal Cycles_Forks & Shocks": {
           "fields": {
-            "brand": 0.561,
+            "brand": 0.554,
             "discount_source": 1.0,
-            "image": 1.0,
-            "retained_since": 1.0
+            "image": 1.0
           },
-          "items": 57
+          "items": 56
         },
         "Universal Cycles_Pedals": {
           "fields": {
             "brand": 0.417,
             "discount_source": 1.0,
-            "image": 1.0,
-            "retained_since": 1.0
+            "image": 1.0
           },
           "items": 36
         },
@@ -20025,26 +20027,24 @@
           "fields": {
             "brand": 0.537,
             "discount_source": 1.0,
-            "image": 1.0,
-            "retained_since": 1.0
+            "image": 1.0
           },
           "items": 41
         },
         "Universal Cycles_Tires": {
           "fields": {
-            "brand": 0.529,
+            "brand": 0.533,
             "discount_source": 0.947,
             "image": 1.0,
-            "retained_since": 1.0
+            "retained_since": 0.059
           },
-          "items": 170
+          "items": 169
         },
         "Universal Cycles_Wheels": {
           "fields": {
             "brand": 0.738,
             "discount_source": 1.0,
-            "image": 1.0,
-            "retained_since": 1.0
+            "image": 1.0
           },
           "items": 65
         },
@@ -20110,22 +20110,22 @@
         "evo_Protection": {
           "fields": {
             "age": 1.0,
-            "apparel_gender": 0.23,
-            "brand": 0.96,
+            "apparel_gender": 0.228,
+            "brand": 0.961,
             "certification": 0.071,
             "discount_source": 1.0,
-            "helmet_style": 0.302,
+            "helmet_style": 0.307,
             "image": 1.0,
-            "link": 0.405,
-            "prot_size": 0.833,
-            "protection_sizes": 0.833,
-            "protection_type": 0.492,
+            "link": 0.394,
+            "prot_size": 0.835,
+            "protection_sizes": 0.835,
+            "protection_type": 0.496,
             "protects": 1.0,
-            "rotational": 0.373,
+            "rotational": 0.378,
             "versions": 0.063,
             "width": 0.087
           },
-          "items": 126
+          "items": 127
         },
         "evo_Tires": {
           "fields": {
@@ -20201,7 +20201,9 @@
     ],
     "protects": [
       "https://www.fanatikbike.com/products/gloworm-universal-helmet-mount",
-      "https://www.fanatikbike.com/products/troy-lee-designs-d3-headliner-black"
+      "https://www.fanatikbike.com/products/troy-lee-designs-d3-headliner-black",
+      "https://cambriabike.com/products/fox-racing-tecbase-liner-short-womens-black",
+      "https://www.coloradocyclist.com/products/fox-racing-tecbase-liner-short-womens-black"
     ]
   },
   "unmapped_seen": {
