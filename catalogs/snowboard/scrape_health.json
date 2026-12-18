@@ -5899,95 +5899,447 @@
         "Willis Ski and Board": 646,
         "Exodus": 612
       }
+    },
+    {
+      "date": "2026-12-18",
+      "results": {
+        "Aspen Ski and Board_Bindings": {
+          "count": 33,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 38.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 3.0,
+            "actual_count": 33,
+            "percentage_change": -13.2,
+            "reason": "normal_variation"
+          }
+        },
+        "Aspen Ski and Board_Boots": {
+          "count": 32,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 34.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 2.0,
+            "actual_count": 32,
+            "percentage_change": -5.9,
+            "reason": "normal_variation"
+          }
+        },
+        "Aspen Ski and Board_Snowboards": {
+          "count": 7,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 9.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 1.0,
+            "actual_count": 7,
+            "percentage_change": -22.2,
+            "reason": "normal_variation"
+          }
+        },
+        "Exodus_Bindings": {
+          "count": 6,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 8.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 1.5,
+            "actual_count": 6,
+            "percentage_change": -25.0,
+            "reason": "normal_variation"
+          }
+        },
+        "Exodus_Boots": {
+          "count": 9,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 9.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 9,
+            "percentage_change": 0.0,
+            "reason": "normal_variation"
+          }
+        },
+        "Exodus_Snowboards": {
+          "count": 11,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 11.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 11,
+            "percentage_change": 0.0,
+            "reason": "normal_variation"
+          }
+        },
+        "Peter Glenn_Bindings": {
+          "count": 0,
+          "failed": true,
+          "diagnostics": {
+            "expected_count": 13,
+            "baseline_samples": 13,
+            "median_absolute_deviation": 0,
+            "actual_count": 0,
+            "percentage_change": -100.0,
+            "reason": "scrape_failed"
+          }
+        },
+        "Peter Glenn_Boots": {
+          "count": 0,
+          "failed": true,
+          "diagnostics": {
+            "expected_count": 21,
+            "baseline_samples": 13,
+            "median_absolute_deviation": 2,
+            "actual_count": 0,
+            "percentage_change": -100.0,
+            "reason": "scrape_failed"
+          }
+        },
+        "Peter Glenn_Helmets": {
+          "count": 0,
+          "failed": true,
+          "suspect": true,
+          "diagnostics": {
+            "expected_count": 24,
+            "baseline_samples": 13,
+            "median_absolute_deviation": 0,
+            "actual_count": 1,
+            "percentage_change": -95.8,
+            "reason": "partial_catalog_drop"
+          }
+        },
+        "Peter Glenn_Packs": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 1,
+            "baseline_samples": 13,
+            "median_absolute_deviation": 0,
+            "actual_count": 0,
+            "percentage_change": -100.0,
+            "reason": "normal_variation"
+          }
+        },
+        "Peter Glenn_Protection": {
+          "count": 0,
+          "failed": true,
+          "suspect": true,
+          "diagnostics": {
+            "expected_count": 45,
+            "baseline_samples": 13,
+            "median_absolute_deviation": 1,
+            "actual_count": 1,
+            "percentage_change": -97.8,
+            "reason": "partial_catalog_drop"
+          }
+        },
+        "Peter Glenn_Snowboards": {
+          "count": 0,
+          "failed": true,
+          "diagnostics": {
+            "expected_count": 20,
+            "baseline_samples": 13,
+            "median_absolute_deviation": 0,
+            "actual_count": 0,
+            "percentage_change": -100.0,
+            "reason": "scrape_failed"
+          }
+        },
+        "Skipro_Bindings": {
+          "count": 67,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 70.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 2.0,
+            "actual_count": 67,
+            "percentage_change": -4.3,
+            "reason": "normal_variation"
+          }
+        },
+        "Skipro_Boots": {
+          "count": 74,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 68.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.5,
+            "actual_count": 74,
+            "percentage_change": 8.8,
+            "reason": "normal_variation"
+          }
+        },
+        "Skipro_Snowboards": {
+          "count": 64,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 73.5,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 3.5,
+            "actual_count": 64,
+            "percentage_change": -12.9,
+            "reason": "normal_variation"
+          }
+        },
+        "Tactics_Bindings": {
+          "count": 2,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 2.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 2,
+            "percentage_change": 0.0,
+            "reason": "normal_variation"
+          }
+        },
+        "Tactics_Boots": {
+          "count": 42,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 47.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 4.0,
+            "actual_count": 42,
+            "percentage_change": -10.6,
+            "reason": "normal_variation"
+          }
+        },
+        "Tactics_Protection": {
+          "count": 43,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 36.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 4.5,
+            "actual_count": 43,
+            "percentage_change": 19.4,
+            "reason": "normal_variation"
+          }
+        },
+        "Tactics_Snowboards": {
+          "count": 11,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 13.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 1.0,
+            "actual_count": 11,
+            "percentage_change": -15.4,
+            "reason": "normal_variation"
+          }
+        },
+        "The Pro Ski and Ride_Bindings": {
+          "count": 1,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 1.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 1,
+            "percentage_change": 0.0,
+            "reason": "normal_variation"
+          }
+        },
+        "The Pro Ski and Ride_Boots": {
+          "count": 10,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 10.5,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.5,
+            "actual_count": 10,
+            "percentage_change": -4.8,
+            "reason": "normal_variation"
+          }
+        },
+        "The Pro Ski and Ride_Snowboards": {
+          "count": 2,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 2.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 2,
+            "percentage_change": 0.0,
+            "reason": "normal_variation"
+          }
+        },
+        "Utah Ski_Bindings": {
+          "count": 10,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 11.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 10,
+            "percentage_change": -9.1,
+            "reason": "normal_variation"
+          }
+        },
+        "Utah Ski_Boots": {
+          "count": 18,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 19.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 1.0,
+            "actual_count": 18,
+            "percentage_change": -5.3,
+            "reason": "normal_variation"
+          }
+        },
+        "Utah Ski_Snowboards": {
+          "count": 12,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 14.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 1.0,
+            "actual_count": 12,
+            "percentage_change": -14.3,
+            "reason": "normal_variation"
+          }
+        },
+        "Willis Ski and Board_Bindings": {
+          "count": 17,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 18.5,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 1.5,
+            "actual_count": 17,
+            "percentage_change": -8.1,
+            "reason": "normal_variation"
+          }
+        },
+        "Willis Ski and Board_Boots": {
+          "count": 11,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 11.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 11,
+            "percentage_change": 0.0,
+            "reason": "normal_variation"
+          }
+        },
+        "Willis Ski and Board_Snowboards": {
+          "count": 3,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 3.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 3,
+            "percentage_change": 0.0,
+            "reason": "normal_variation"
+          }
+        }
+      },
+      "scanned_at": "2026-12-18T11:33:01+00:00",
+      "feeds": {
+        "Aspen Ski and Board": 841,
+        "Skipro": 2180,
+        "The Pro Ski and Ride": 149,
+        "Utah Ski": 538,
+        "Willis Ski and Board": 645,
+        "Exodus": 606
+      }
     }
   ],
   "baseline": {
     "Aspen Ski and Board_Bindings": {
-      "date": "2026-12-17",
+      "date": "2026-12-18",
       "count": 33
     },
     "Aspen Ski and Board_Boots": {
-      "date": "2026-12-17",
+      "date": "2026-12-18",
       "count": 32
     },
     "Aspen Ski and Board_Snowboards": {
-      "date": "2026-12-17",
+      "date": "2026-12-18",
       "count": 7
     },
     "Exodus_Bindings": {
-      "date": "2026-12-17",
+      "date": "2026-12-18",
       "count": 6
     },
     "Exodus_Boots": {
-      "date": "2026-12-17",
+      "date": "2026-12-18",
       "count": 9
     },
     "Exodus_Snowboards": {
-      "date": "2026-12-17",
+      "date": "2026-12-18",
       "count": 11
     },
     "Skipro_Bindings": {
-      "date": "2026-12-17",
-      "count": 68
+      "date": "2026-12-18",
+      "count": 67
     },
     "Skipro_Boots": {
-      "date": "2026-12-17",
+      "date": "2026-12-18",
       "count": 74
     },
     "Skipro_Snowboards": {
-      "date": "2026-12-17",
+      "date": "2026-12-18",
       "count": 64
     },
     "Tactics_Bindings": {
-      "date": "2026-12-17",
-      "count": 4
+      "date": "2026-12-18",
+      "count": 2
     },
     "Tactics_Boots": {
-      "date": "2026-12-17",
-      "count": 46
+      "date": "2026-12-18",
+      "count": 42
     },
     "Tactics_Protection": {
-      "date": "2026-12-17",
+      "date": "2026-12-18",
       "count": 43
     },
     "Tactics_Snowboards": {
-      "date": "2026-12-17",
-      "count": 14
+      "date": "2026-12-18",
+      "count": 11
     },
     "The Pro Ski and Ride_Bindings": {
-      "date": "2026-12-17",
+      "date": "2026-12-18",
       "count": 1
     },
     "The Pro Ski and Ride_Boots": {
-      "date": "2026-12-17",
+      "date": "2026-12-18",
       "count": 10
     },
     "The Pro Ski and Ride_Snowboards": {
-      "date": "2026-12-17",
+      "date": "2026-12-18",
       "count": 2
     },
     "Utah Ski_Bindings": {
-      "date": "2026-12-17",
-      "count": 11
+      "date": "2026-12-18",
+      "count": 10
     },
     "Utah Ski_Boots": {
-      "date": "2026-12-17",
+      "date": "2026-12-18",
       "count": 18
     },
     "Utah Ski_Snowboards": {
-      "date": "2026-12-17",
+      "date": "2026-12-18",
       "count": 12
     },
     "Willis Ski and Board_Bindings": {
-      "date": "2026-12-17",
+      "date": "2026-12-18",
       "count": 17
     },
     "Willis Ski and Board_Boots": {
-      "date": "2026-12-17",
+      "date": "2026-12-18",
       "count": 11
     },
     "Willis Ski and Board_Snowboards": {
-      "date": "2026-12-17",
+      "date": "2026-12-18",
       "count": 3
     },
     "Peter Glenn_Bindings": {
@@ -6018,10 +6370,6 @@
   "completeness_baseline": {
     "Aspen Ski and Board_Bindings": [
       {
-        "date": "2026-12-03",
-        "count": 41
-      },
-      {
         "date": "2026-12-04",
         "count": 41
       },
@@ -6071,15 +6419,15 @@
       },
       {
         "date": "2026-12-17",
+        "count": 33
+      },
+      {
+        "date": "2026-12-18",
         "count": 33
       }
     ],
     "Aspen Ski and Board_Boots": [
       {
-        "date": "2026-12-03",
-        "count": 37
-      },
-      {
         "date": "2026-12-04",
         "count": 37
       },
@@ -6130,13 +6478,13 @@
       {
         "date": "2026-12-17",
         "count": 32
+      },
+      {
+        "date": "2026-12-18",
+        "count": 32
       }
     ],
     "Aspen Ski and Board_Snowboards": [
-      {
-        "date": "2026-12-03",
-        "count": 12
-      },
       {
         "date": "2026-12-04",
         "count": 11
@@ -6187,15 +6535,15 @@
       },
       {
         "date": "2026-12-17",
+        "count": 7
+      },
+      {
+        "date": "2026-12-18",
         "count": 7
       }
     ],
     "Exodus_Bindings": [
       {
-        "date": "2026-12-03",
-        "count": 10
-      },
-      {
         "date": "2026-12-04",
         "count": 9
       },
@@ -6245,15 +6593,15 @@
       },
       {
         "date": "2026-12-17",
+        "count": 6
+      },
+      {
+        "date": "2026-12-18",
         "count": 6
       }
     ],
     "Exodus_Boots": [
       {
-        "date": "2026-12-03",
-        "count": 10
-      },
-      {
         "date": "2026-12-04",
         "count": 10
       },
@@ -6304,13 +6652,13 @@
       {
         "date": "2026-12-17",
         "count": 9
+      },
+      {
+        "date": "2026-12-18",
+        "count": 9
       }
     ],
     "Exodus_Snowboards": [
-      {
-        "date": "2026-12-03",
-        "count": 12
-      },
       {
         "date": "2026-12-04",
         "count": 12
@@ -6361,6 +6709,10 @@
       },
       {
         "date": "2026-12-17",
+        "count": 11
+      },
+      {
+        "date": "2026-12-18",
         "count": 11
       }
     ],
@@ -6578,6 +6930,10 @@
       {
         "date": "2026-12-17",
         "count": 1
+      },
+      {
+        "date": "2026-12-18",
+        "count": 0
       }
     ],
     "Peter Glenn_Protection": [
@@ -6690,10 +7046,6 @@
     ],
     "Skipro_Bindings": [
       {
-        "date": "2026-12-03",
-        "count": 75
-      },
-      {
         "date": "2026-12-04",
         "count": 74
       },
@@ -6744,13 +7096,13 @@
       {
         "date": "2026-12-17",
         "count": 68
+      },
+      {
+        "date": "2026-12-18",
+        "count": 67
       }
     ],
     "Skipro_Boots": [
-      {
-        "date": "2026-12-03",
-        "count": 69
-      },
       {
         "date": "2026-12-04",
         "count": 68
@@ -6802,13 +7154,13 @@
       {
         "date": "2026-12-17",
         "count": 74
+      },
+      {
+        "date": "2026-12-18",
+        "count": 74
       }
     ],
     "Skipro_Snowboards": [
-      {
-        "date": "2026-12-03",
-        "count": 76
-      },
       {
         "date": "2026-12-04",
         "count": 77
@@ -6860,13 +7212,13 @@
       {
         "date": "2026-12-17",
         "count": 64
+      },
+      {
+        "date": "2026-12-18",
+        "count": 64
       }
     ],
     "Tactics_Bindings": [
-      {
-        "date": "2026-12-04",
-        "count": 2
-      },
       {
         "date": "2026-12-05",
         "count": 2
@@ -6918,13 +7270,13 @@
       {
         "date": "2026-12-17",
         "count": 4
+      },
+      {
+        "date": "2026-12-18",
+        "count": 2
       }
     ],
     "Tactics_Boots": [
-      {
-        "date": "2026-12-04",
-        "count": 55
-      },
       {
         "date": "2026-12-05",
         "count": 53
@@ -6976,13 +7328,13 @@
       {
         "date": "2026-12-17",
         "count": 46
+      },
+      {
+        "date": "2026-12-18",
+        "count": 42
       }
     ],
     "Tactics_Protection": [
-      {
-        "date": "2026-12-04",
-        "count": 43
-      },
       {
         "date": "2026-12-05",
         "count": 41
@@ -7034,13 +7386,13 @@
       {
         "date": "2026-12-17",
         "count": 43
+      },
+      {
+        "date": "2026-12-18",
+        "count": 43
       }
     ],
     "Tactics_Snowboards": [
-      {
-        "date": "2026-12-04",
-        "count": 14
-      },
       {
         "date": "2026-12-05",
         "count": 13
@@ -7092,13 +7444,13 @@
       {
         "date": "2026-12-17",
         "count": 14
+      },
+      {
+        "date": "2026-12-18",
+        "count": 11
       }
     ],
     "The Pro Ski and Ride_Bindings": [
-      {
-        "date": "2026-12-03",
-        "count": 1
-      },
       {
         "date": "2026-12-04",
         "count": 1
@@ -7149,15 +7501,15 @@
       },
       {
         "date": "2026-12-17",
+        "count": 1
+      },
+      {
+        "date": "2026-12-18",
         "count": 1
       }
     ],
     "The Pro Ski and Ride_Boots": [
       {
-        "date": "2026-12-03",
-        "count": 12
-      },
-      {
         "date": "2026-12-04",
         "count": 12
       },
@@ -7207,15 +7559,15 @@
       },
       {
         "date": "2026-12-17",
+        "count": 10
+      },
+      {
+        "date": "2026-12-18",
         "count": 10
       }
     ],
     "The Pro Ski and Ride_Snowboards": [
       {
-        "date": "2026-12-03",
-        "count": 3
-      },
-      {
         "date": "2026-12-04",
         "count": 2
       },
@@ -7265,15 +7617,15 @@
       },
       {
         "date": "2026-12-17",
+        "count": 2
+      },
+      {
+        "date": "2026-12-18",
         "count": 2
       }
     ],
     "Utah Ski_Bindings": [
       {
-        "date": "2026-12-03",
-        "count": 13
-      },
-      {
         "date": "2026-12-04",
         "count": 12
       },
@@ -7324,14 +7676,14 @@
       {
         "date": "2026-12-17",
         "count": 11
+      },
+      {
+        "date": "2026-12-18",
+        "count": 10
       }
     ],
     "Utah Ski_Boots": [
       {
-        "date": "2026-12-03",
-        "count": 20
-      },
-      {
         "date": "2026-12-04",
         "count": 21
       },
@@ -7381,15 +7733,15 @@
       },
       {
         "date": "2026-12-17",
+        "count": 18
+      },
+      {
+        "date": "2026-12-18",
         "count": 18
       }
     ],
     "Utah Ski_Snowboards": [
       {
-        "date": "2026-12-03",
-        "count": 15
-      },
-      {
         "date": "2026-12-04",
         "count": 16
       },
@@ -7440,13 +7792,13 @@
       {
         "date": "2026-12-17",
         "count": 12
+      },
+      {
+        "date": "2026-12-18",
+        "count": 12
       }
     ],
     "Willis Ski and Board_Bindings": [
-      {
-        "date": "2026-12-03",
-        "count": 20
-      },
       {
         "date": "2026-12-04",
         "count": 20
@@ -7498,13 +7850,13 @@
       {
         "date": "2026-12-17",
         "count": 17
+      },
+      {
+        "date": "2026-12-18",
+        "count": 17
       }
     ],
     "Willis Ski and Board_Boots": [
-      {
-        "date": "2026-12-03",
-        "count": 11
-      },
       {
         "date": "2026-12-04",
         "count": 11
@@ -7555,15 +7907,15 @@
       },
       {
         "date": "2026-12-17",
+        "count": 11
+      },
+      {
+        "date": "2026-12-18",
         "count": 11
       }
     ],
     "Willis Ski and Board_Snowboards": [
       {
-        "date": "2026-12-03",
-        "count": 3
-      },
-      {
         "date": "2026-12-04",
         "count": 3
       },
@@ -7613,6 +7965,10 @@
       },
       {
         "date": "2026-12-17",
+        "count": 3
+      },
+      {
+        "date": "2026-12-18",
         "count": 3
       }
     ]
