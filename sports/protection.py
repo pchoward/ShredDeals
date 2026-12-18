@@ -54,9 +54,6 @@ _CHAMOIS = re.compile(r"\bchamois\b|\bbibs?\b|\bcycling\s+shorts?\b|\bliner\s+sh
 _IMPACT_WORDS = re.compile(r"\bimpact\b|\bd3o\b|\bvpd\b|\b3df\b|\bsmartflex\b|\bg-?form\b|\barmou?r|\bcrash\b|\bprotect\w*"
                            r"|\bhips?\s*(?:pads?|protectors?)\b|\btailbone\b|\bbum\s*savers?\b|\bbumsavers?\b", re.I)
 _NOT_PADDED = re.compile(r"\bpicture\b.*\bimpact\s+pants\b", re.I)
-# Hockey girdles are impact shorts that skiers and skaters wear too
-# (owner, 2026-12-18), so "hockey" doesn't send them to another sport.
-_GIRDLE = re.compile(r"\bgirdles?\b", re.I)
 
 # Helmet style, from the title + type, then the description.
 HELMET_STYLES = (
@@ -323,8 +320,16 @@ def suits(sport_id, title, product_type=""):
     """True when a multisport brand's piece belongs in ``sport_id``'s Protection."""
     text = f" {title or ''} ; {product_type or ''} "
     kinds = set(protects(title, product_type))
-    if not kinds or (_OTHER_SPORTS.search(text) and not _GIRDLE.search(title or "")):
+    if not kinds:
         return False
+    # Gear made for another sport (hockey, horses, moto, team sports) is
+    # listed by the body zone it pads (owner, 2026-12-18; sports/crossover.py).
+    from sports import crossover
+    listed, made_for, _confidence, _reason = crossover.decide(sport_id, title, product_type, kinds=kinds)
+    if made_for is not None or listed is False:
+        return bool(listed)
+    if _OTHER_SPORTS.search(text):
+        return False  # a sport word crossover doesn't place (e.g. "batter's")
     # A store's "SKI/SNOW" category doesn't pin impact shorts or wrist guards
     # to snow; only the title saying so does.
     body_only = kinds <= _SNOW_BODY

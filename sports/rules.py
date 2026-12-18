@@ -45,6 +45,20 @@ def _basic(sport, name, part, product_type=""):
     return None
 
 
+def crossover_reason(sport_id, name, part, url="", description="", product_type=""):
+    """A catalog-scope reason when a Protection piece is left out by the
+    crossover policy (sports/crossover.py, docs/protection-policy.md): the
+    owner's exceptions list, gear made for another sport that isn't padding
+    or doesn't suit this sport. None keeps it."""
+    if part != "Protection":
+        return None
+    from sports import crossover
+    listed, _made_for, _confidence, reason = crossover.decide(sport_id, name, product_type, description, url)
+    if listed is False:
+        return "catalog scope: " + reason
+    return None
+
+
 # Electric bikes aren't BMX (owner, 2026-11-05: Haro Skwad Electric listed
 # under BMX Bikes from Albe's bike sale). "Electric" alone is often a colour
 # ("Electric Blue" grips), so it counts only next to bike/BMX.
@@ -93,7 +107,7 @@ def bmx(name, part, url="", price_new=None, price_old=None, description="", prod
     # pedals. Not packs, whose colours can read "gravel".
     if part != "Packs" and _BMX_ROAD.search(name or ""):
         return "road or gravel part"
-    reason = _basic(sports.BMX, name, part, product_type)
+    reason = _basic(sports.BMX, name, part, product_type) or crossover_reason("bmx", name, part, url, description, product_type)
     if reason is None and part == "Protection":
         # Helmet replacement pads, visors, straps: protection only when it
         # says what it protects (owner, 2026-11-03).
@@ -121,7 +135,7 @@ def ski(name, part, url="", price_new=None, price_old=None, description="", prod
         return "swim gear"
     if part in ("Helmets", "Protection") and _bike_only_helmet(name, part, description):
         return "bike helmet"
-    return _basic(sports.SKI, name, part)
+    return _basic(sports.SKI, name, part) or crossover_reason("ski", name, part, url, description, product_type)
 
 
 _SWIM = re.compile(r"\bswim(?:ming)?\b", re.I)
@@ -167,9 +181,9 @@ def snowboard(name, part, url="", price_new=None, price_old=None, description=""
     # Snowskates, sleds and kids' toy boards aren't snowboards.
     if part == "Snowboards" and re.search(r"\bsnow\s*skates?\b|\bsleds?\b|\bsnow\s*decks?\b|\btoy\b", name or "", re.I):
         return "not a snowboard"
-    return _basic(sports.SNOWBOARD, name, part)
+    return _basic(sports.SNOWBOARD, name, part) or crossover_reason("snowboard", name, part, url, description, product_type)
 
 
 def mtb(name, part, url="", price_new=None, price_old=None, description="", product_type=""):
     import sports
-    return _basic(sports.MTB, name, part, product_type)
+    return _basic(sports.MTB, name, part, product_type) or crossover_reason("mtb", name, part, url, description, product_type)

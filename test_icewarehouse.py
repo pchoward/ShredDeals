@@ -1,5 +1,6 @@
-"""Ice Warehouse girdles (owner, 2026-12-18): hockey and inline hockey
-girdles and padded shorts land in Skate's Protection, Hip & Tailbone."""
+"""Ice Warehouse (owner, 2026-12-18): hockey and inline hockey girdles and
+padded shorts land in Skate's Protection, Hip & Tailbone; hockey shoulder
+and elbow pads too (crossover policy, docs/protection-policy.md)."""
 
 import unittest
 from unittest import mock
@@ -28,6 +29,14 @@ PAGE = "<html><body>" + "".join([
     card("WGLV", "Warrior Alpha LX2 Hockey Gloves", "79.99", "129.99"),
 ]) + "</body></html>"
 
+PADS = "<html><body>" + "".join([
+    card("BSSP", "Bauer Supreme Mach Hockey Shoulder Pads - Senior", "149.99", "219.99"),
+    card("CTEP", "CCM Tacks XF Pro Hockey Elbow Pads - Senior", "69.99", "99.99"),
+    card("VGCA", "Vaughn Velocity V10 Goalie Chest & Arm Protector", "399.99", "549.99"),  # goalie gear
+    card("BSHG", "Bauer Vapor Hyperlite Hockey Shin Guards", "99.99", "149.99"),  # not asked for
+    card("BHLM", "Bauer Re-Akt 85 Hockey Helmet", "99.99", "149.99"),  # hockey-only
+]) + "</body></html>"
+
 
 class IceWarehouseTests(unittest.TestCase):
     def test_marked_down_girdles_and_padded_shorts_only(self):
@@ -40,8 +49,14 @@ class IceWarehouseTests(unittest.TestCase):
         self.assertEqual((first["part"], first["store"], first["protection_type"]),
                          ("Protection", "Ice Warehouse", "Hip & Tailbone"))
 
+    def test_shoulder_and_elbow_pads_too(self):
+        items = iw.card_items(iw.IceWarehouseScraper(), PADS)
+        self.assertEqual([(i["name"].split(" Hockey")[0], i["protection_type"]) for i in items],
+                         [("Bauer Supreme Mach", "Other"), ("CCM Tacks XF Pro", "Elbow Pads")])
+
     def test_reads_every_page_and_skips_unreadable_ones(self):
-        pages = {iw.URLS[0]: PAGE, iw.URLS[1]: None, iw.URLS[2]: PAGE}
+        pages = dict.fromkeys(iw.URLS)
+        pages.update({iw.URLS[0]: PAGE, iw.URLS[2]: PAGE})
         with mock.patch.object(iw, "fetch_page", side_effect=lambda url: pages[url]):
             items = iw.IceWarehouseScraper().scrape()
         self.assertEqual(len(items), 2, "a girdle on two pages is listed once")

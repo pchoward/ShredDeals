@@ -225,3 +225,13 @@ Full architecture, additive `promos.json` contract (`kind`, `requirement`, `cate
 
 **Wanted:** Once Claude's `D-C4` publishes active sitewide/high-impact promos in the Top deals feed (`navigation/top-deals.json` or sibling feed), render a compact dismissible promo strip above the Top deals grid matching the sport strip's design language at `1280 px` and `390 px`.
 
+
+---
+
+### P1. Crossover badge styling (owner, 2026-12-18; `docs/protection-policy.md`)
+**Why:** Protection gear made for another sport (hockey girdles and shoulder pads, equestrian back protectors, moto armor, G-Form's padded basketball tank) is now listed by the body zone it protects. Each such listing carries a badge, `["crossover", "HOCKEY GEAR"]` (labels: `HOCKEY GEAR`, `EQUESTRIAN GEAR`, `MOTO GEAR`, `TEAM SPORT GEAR`), in the record's `badges`, so it renders as `.pill.pill-crossover` with the base pill style today.
+
+**Wanted:**
+- A distinct, quiet `.pill-crossover` style in light and dark mode (not the deal colors: it's information, not a deal signal), on cards, table rows and Quick view.
+- A short tooltip or `title`: "Made for hockey; protects the same zones as our sport's armor."
+- No new URL parameter, saved-view or `localStorage` change. Keep 1280 px and 390 px layouts and `ci/audit_sports.cjs` passing.
