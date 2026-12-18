@@ -4,17 +4,15 @@ Written by every promo check (`promo-check.yml`, `promo_health.py`). Last check:
 
 ## Summary
 
-- Offers listed: 13 (8 from store mail).
-- Store pages read: 55 of 56.
-- Store page read issues: 1 blocked (distinguished from stores with no active promo).
-- Browser read: 5 read, 7 blocked, 0 failed.
-- Store mail: 105 mails from the last 45 days.
+- Offers listed: 10 (8 from store mail).
+- Store pages read: 56 of 56.
+- Browser read: 6 read, 6 blocked, 0 failed.
+- Store mail: 115 mails from the last 45 days.
 
 ## Offers now
 
 | Store | Offer | Sports | Source | First seen |
 |---|---|---|---|---|
-| Cambria | Extra 10% off Leatt, no code needed, until Dec 18 | bmx, mtb | store page | 2026-12-16 |
 | Cambria | 10% off with code LEATT10 | bmx, mtb | mail | 2026-12-18 |
 | Cambria | 10% off bikes with code MERRY10 | bmx, mtb | mail | 2026-12-15 |
 | Colorado Cyclist | 10% off eligible items with code XMAS10 | bmx, mtb | mail | 2026-12-17 |
@@ -25,8 +23,6 @@ Written by every promo check (`promo-check.yml`, `promo_health.py`). Last check:
 | Deathgear | 10% off full-price decks with code XMAS10, until Jan 5 | bmx, skate | store page | 2026-12-16 |
 | SkateWarehouse | 20% off sitewide, no code needed | skate | store page | 2026-12-12 |
 | SoCal | 15% off orders, no code needed, until Dec 18 | bmx, skate | mail | 2026-12-17 |
-| Source BMX US | 10% off bikes with code ONEOFFCOPY | bmx | store page | 2026-12-17 |
-| Source BMX US | 10% off wheels with code TIGHTSPOKESCOPY | bmx | store page | 2026-12-17 |
 
 ## Near misses (last 7 days)
 
@@ -42,6 +38,7 @@ Sale wording that gave no offer. Check whether it's a sale the rules miss; sign-
 | Store page | 45NRTH | https://www.45nrth.com/ | in cart |
 | Store page | Bern | https://www.bernunlimited.com/ | at checkout |
 | Store page | Bicycle Warehouse | https://bicyclewarehouse.com/ | at checkout |
+| Store page | Cambria | https://cambriabike.com/ | extra 10% |
 | Store page | EVOC | https://evocsports.us/ | at checkout |
 | Store page | G-Form | https://www.g-form.com/ | at checkout |
 | Store page | Haro | https://www.harobikes.com/ | in cart |
@@ -51,21 +48,14 @@ Sale wording that gave no offer. Check whether it's a sale the rules miss; sign-
 | Store page | Utah Ski | https://www.utahskis.com/ | in cart |
 | Store page | Zeitbike | https://www.zeitbike.com/ | in cart |
 
-## Store page read issues
-
-Stores that could not be read cleanly over plain HTTP (not counted as zero-promo).
-
-| Store | Status | Detail |
-|---|---|---|
-| Zumiez | blocked | HTTP 503 |
-
 ## Inbox
 
-- Received: **1** today, **50** in the last 7 days, **105** in the last 45 days.
-- Processed: **105** mails (6 welcome skipped, 0 confirmation notices, 28 yielded offers, 3 near misses in last 7d).
+- Worker intake (Worker `402d371ebee5`): confirmation forwarding enabled; drop logging (`0005`) verified; 66 domains, 52 pinned Shopify shop IDs.
+- Received: **11** today, **60** in the last 7 days, **115** in the last 45 days.
+- Processed: **115** mails (12 welcome skipped, 3 confirmation notices, 28 yielded offers, 3 near misses in last 7d).
 - Published & excluded: **8** active email offers listed; 26 expired/stale and 0 welcome codes filtered out.
-- Rejected / intake alerts (30d): **0** (none).
-- Subscription coverage (64 stores): **18** active (<14d), **1** gone silent (>=14d), **45** never received (0 mails).
+- Rejected / intake alerts (30d): **3** (unknown_sender: 3).
+- Subscription coverage (64 stores): **25** active (<14d), **1** gone silent (>=14d), **38** never received (0 mails).
 
 | Store | Last mail | Mails | Last offer | Offers now | Status |
 |---|---|---|---|---|---|
@@ -74,7 +64,6 @@ Stores that could not be read cleanly over plain HTTP (not counted as zero-promo
 | 7mesh | never | 0 | — | 0 | never received |
 | Alpinestars | never | 0 | — | 0 | never received |
 | Aspen Ski and Board | never | 0 | — | 0 | never received |
-| Bern | never | 0 | — | 0 | never received |
 | Bicycle Warehouse | never | 0 | — | 0 | never received |
 | Bike Mart | never | 0 | — | 0 | never received |
 | Circuit BMX | never | 0 | — | 0 | never received |
@@ -88,8 +77,6 @@ Stores that could not be read cleanly over plain HTTP (not counted as zero-promo
 | Fasthouse | never | 0 | — | 0 | never received |
 | G-Form | never | 0 | — | 0 | never received |
 | Gear West | never | 0 | — | 0 | never received |
-| Haro | never | 0 | — | 0 | never received |
-| Kali | never | 0 | — | 0 | never received |
 | Kinetic | never | 0 | — | 0 | never received |
 | Kink | never | 0 | — | 0 | never received |
 | Meseroll | never | 0 | — | 0 | never received |
@@ -98,14 +85,10 @@ Stores that could not be read cleanly over plain HTTP (not counted as zero-promo
 | Powers BMX | never | 0 | — | 0 | never received |
 | Race Face | never | 0 | — | 0 | never received |
 | Shredly | never | 0 | — | 0 | never received |
-| SkateWarehouse | never | 0 | — | 0 | never received |
-| Ski Essentials | never | 0 | — | 0 | never received |
-| Skipro | never | 0 | — | 0 | never received |
 | Smith | never | 0 | — | 0 | never received |
 | Source BMX US | never | 0 | — | 0 | never received |
 | Sourceboards | never | 0 | — | 0 | never received |
 | Sparky's Brands | never | 0 | — | 0 | never received |
-| TGM | never | 0 | — | 0 | never received |
 | The House | never | 0 | — | 0 | never received |
 | The Lost Co. | never | 0 | — | 0 | never received |
 | The Pro Ski and Ride | never | 0 | — | 0 | never received |
@@ -117,6 +100,7 @@ Stores that could not be read cleanly over plain HTTP (not counted as zero-promo
 | Zeitbike | never | 0 | — | 0 | never received |
 | 45NRTH | 2026-12-17 | 5 | — | 0 | active |
 | Albe's BMX | 2026-12-17 | 3 | — | 0 | active |
+| Bern | 2026-12-18 | 1 | — | 0 | active |
 | Bikes Online | 2026-12-16 | 2 | — | 0 | active |
 | Cambria | 2026-12-17 | 7 | 2026-12-17 | 2 | active |
 | CCS | 2026-12-17 | 6 | — | 0 | active |
@@ -126,23 +110,33 @@ Stores that could not be read cleanly over plain HTTP (not counted as zero-promo
 | Dan's Comp | 2026-12-17 | 11 | 2026-12-17 | 3 | active |
 | evo | 2026-12-16 | 1 | — | 0 | active |
 | Fanatik | 2026-12-17 | 2 | — | 0 | active |
+| Haro | 2026-12-18 | 2 | — | 0 | active |
 | Jenson USA | 2026-12-16 | 20 | 2026-12-04 | 0 | active |
+| Kali | 2026-12-18 | 2 | — | 0 | active |
 | NHS | 2026-12-16 | 2 | — | 0 | active |
+| SkateWarehouse | 2026-12-18 | 1 | — | 0 | active |
+| Ski Essentials | 2026-12-18 | 1 | — | 0 | active |
+| Skipro | 2026-12-18 | 1 | — | 0 | active |
 | SoCal | 2026-12-14 | 1 | 2026-12-14 | 1 | active |
 | SPoT | 2026-12-15 | 2 | — | 0 | active |
 | Tactics | 2026-12-13 | 1 | — | 0 | active |
+| TGM | 2026-12-18 | 1 | — | 0 | active |
 | Utah Ski | 2026-12-13 | 1 | — | 0 | active |
-| Zumiez | 2026-12-16 | 3 | — | 0 | active |
+| Zumiez | 2026-12-18 | 4 | — | 0 | active |
 
 ## Dropped mail
 
-None.
+| Sender domain / ID | Reason | Count | Last | Last subject |
+|---|---|---|---|---|
+| campaign-preferences.com | unknown_sender | 1 | 2026-12-18 | Confirm your subscription to DEATHGEAR PRODUCTS SK8 |
+| sparkysdistribution.com | unknown_sender | 1 | 2026-12-18 | Confirm you want to receive email marketing |
+| yotpo-loyalty.com | unknown_sender | 1 | 2026-12-18 | Congratulations - You advanced to the next tier. |
 
 ## Browser read
 
 | Store | Status | Pages |
 |---|---|---|
-| CCS | blocked | 0 |
+| CCS | ok | 1 |
 | Christy Sports | ok | 2 |
 | Competitive Cyclist | blocked | 0 |
 | Dan's Comp | blocked | 0 |
