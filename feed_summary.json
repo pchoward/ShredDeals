@@ -1,5 +1,5 @@
 {
-  "scanned_at": "2026-12-17T14:18:46+00:00",
+  "scanned_at": "2026-12-18T13:49:08+00:00",
   "stores": {
     "187 Killer Pads": {
       "excluded": {
@@ -50,7 +50,7 @@
     "Demon": {
       "excluded": {
         "not protective gear": {
-          "count": 4,
+          "count": 1,
           "samples": [
             {
               "name": "Demon Hyper Elbow D3O - NO ORIGINAL PACKAGING/TAGS",
@@ -58,27 +58,13 @@
               "price": "29.99",
               "url": "https://www.demonunited.com/products/hyper-elbow-d30-no-original-packaging-tags",
               "was": "49.99"
-            },
-            {
-              "name": "Demon United Steel Spine Kit \u2014 Zero PLUS Vest + Shorts",
-              "pct": 5,
-              "price": "226.99",
-              "url": "https://www.demonunited.com/products/steel-spine-kit-zero-plus-vest-shorts",
-              "was": "239.98"
-            },
-            {
-              "name": "Demon United Iron Core Kit \u2014 Padded Vest + Shorts",
-              "pct": 5,
-              "price": "198.99",
-              "url": "https://www.demonunited.com/products/demon-vest-shorts-kit",
-              "was": "209.98"
             }
           ]
         }
       },
       "marked_down": 42,
-      "products": 216,
-      "sold_out": 8,
+      "products": 217,
+      "sold_out": 9,
       "unmapped_samples": {
         "Accessories": [
           {
@@ -121,13 +107,6 @@
         ],
         "Bundle": [
           {
-            "name": "Demon United Apex Core Kit \u2014 Women's X V7 Top + Shorts",
-            "pct": 5,
-            "price": "359.99",
-            "url": "https://www.demonunited.com/products/apex-core-kit-womens-x-v7-top-shorts",
-            "was": "379.98"
-          },
-          {
             "name": "Demon United Cold Blooded Loadout \u2014 X V7 Top + Pants",
             "pct": 5,
             "price": "388.99",
@@ -135,11 +114,18 @@
             "was": "409.98"
           },
           {
-            "name": "Demon United Apex Core Kit \u2014 X V7 Top + Shorts",
+            "name": "Demon United Deep Freeze Kit \u2014 Zero PLUS Vest + Pants",
             "pct": 5,
-            "price": "359.99",
-            "url": "https://www.demonunited.com/products/apex-core-kit-x-v7-top-shorts",
-            "was": "379.98"
+            "price": "255.99",
+            "url": "https://www.demonunited.com/products/deep-freeze-kit-zero-plus-vest-pants",
+            "was": "269.98"
+          },
+          {
+            "name": "Demon United Whiteout Loadout \u2014 Zero PLUS Top + Pants",
+            "pct": 5,
+            "price": "312.99",
+            "url": "https://www.demonunited.com/products/whiteout-loadout-zero-plus-top-pants",
+            "was": "329.98"
           }
         ],
         "MTB/BMX": [
@@ -151,18 +137,18 @@
             "was": "114.99"
           },
           {
-            "name": "Demon United Padded Compression Shorts \u2014 Demon SKINN, Women's Base Layer",
-            "pct": 20,
-            "price": "44.00",
-            "url": "https://www.demonunited.com/products/demon-compression-skinn-womens-short",
-            "was": "55.00"
-          },
-          {
             "name": "Demon Extra Large Frame Replacement Straps",
             "pct": 20,
             "price": "15.99",
             "url": "https://www.demonunited.com/products/extra-large-frame-replacement-straps-backordered-until-aug-1",
             "was": "19.99"
+          },
+          {
+            "name": "Demon Mountain Bike Tailgate Pad",
+            "pct": 20,
+            "price": "87.99",
+            "url": "https://www.demonunited.com/products/demon-tailgate-pad",
+            "was": "109.99"
           }
         ],
         "SKI/SNOW": [
@@ -207,20 +193,20 @@
       },
       "unmapped_types": [
         [
-          "Bundle",
-          6
-        ],
-        [
-          "MTB/BMX",
-          5
-        ],
-        [
           "SKI/SNOW",
           5
         ],
         [
           "Apparel",
           5
+        ],
+        [
+          "MTB/BMX",
+          4
+        ],
+        [
+          "Bundle",
+          3
         ],
         [
           "Sale",
@@ -233,9 +219,9 @@
       ]
     },
     "Exodus": {
-      "marked_down": 574,
-      "products": 13852,
-      "sold_out": 4289,
+      "marked_down": 568,
+      "products": 13853,
+      "sold_out": 4296,
       "unmapped_samples": {
         "Beanies": [
           {
@@ -258,6 +244,29 @@
             "price": "25.00",
             "url": "https://exodusrideshop.com/products/corduroy-cosmos-ear-flap-beanie-pink",
             "was": "33.95"
+          }
+        ],
+        "Cargo Pants": [
+          {
+            "name": "Nike SB Kearny Cargo Pants - Light British Tan",
+            "pct": 35,
+            "price": "65.00",
+            "url": "https://exodusrideshop.com/products/nike-sb-kearny-cargo-pants-light-british-tan",
+            "was": "100.00"
+          },
+          {
+            "name": "Rothco BDU Cargo Pants - Olive Drab",
+            "pct": 25,
+            "price": "29.99",
+            "url": "https://exodusrideshop.com/products/rothco-bdu-cargo-pants-olive-drab",
+            "was": "39.99"
+          },
+          {
+            "name": "Rothco BDU Cargo Pants - Midnight Navy",
+            "pct": 62,
+            "price": "15.00",
+            "url": "https://exodusrideshop.com/products/rothco-bdu-cargo-pants-midnight-navy",
+            "was": "39.99"
           }
         ],
         "Chino Pants": [
@@ -419,29 +428,6 @@
             "price": "39.95",
             "url": "https://exodusrideshop.com/products/vans-skate-kids-kyle-walker-wafflecup-skateboard-shoe-black-white",
             "was": "60.00"
-          }
-        ],
-        "Kids Snowboard Pants": [
-          {
-            "name": "Volcom Youth Chaos Insulated Snow Pants - Bronze",
-            "pct": 40,
-            "price": "95.95",
-            "url": "https://exodusrideshop.com/products/volcom-youth-chaos-insulated-snow-pants-bronze",
-            "was": "160.00"
-          },
-          {
-            "name": "Volcom Youth Barkley Insulated Snowboard Bibs - Black",
-            "pct": 39,
-            "price": "109.95",
-            "url": "https://exodusrideshop.com/products/volcom-youth-barkley-insulated-snowboard-bibs-black",
-            "was": "180.00"
-          },
-          {
-            "name": "Volcom Youth Chaos Insulated Snow Pants - Black",
-            "pct": 44,
-            "price": "89.95",
-            "url": "https://exodusrideshop.com/products/volcom-youth-chaos-insulated-snow-pants-black",
-            "was": "160.00"
           }
         ],
         "Longboard Wheels": [
@@ -660,18 +646,18 @@
             "was": "181.95"
           },
           {
-            "name": "Smooth Chacolate Shellz Snowboard Pants",
-            "pct": 30,
-            "price": "126.95",
-            "url": "https://exodusrideshop.com/products/smooth-chacolate-shellz-snowboard-pants-copy-copy",
-            "was": "181.95"
-          },
-          {
             "name": "Beyond Medals Park Pants - Cord",
             "pct": 32,
             "price": "149.95",
             "url": "https://exodusrideshop.com/products/beyond-medals-park-pants-cord",
             "was": "219.95"
+          },
+          {
+            "name": "Souvenir Insulated Track Pant Snowboard Pants - Cool Grey",
+            "pct": 40,
+            "price": "113.95",
+            "url": "https://exodusrideshop.com/products/souvenir-insulated-track-pant-snow-pants-cool-grey",
+            "was": "189.95"
           }
         ],
         "Stomp Pads": [
@@ -820,7 +806,7 @@
         ],
         [
           "Hoodies & Sweatshirts",
-          44
+          43
         ],
         [
           "Jeans",
@@ -903,10 +889,6 @@
           3
         ],
         [
-          "Kids Snowboard Pants",
-          3
-        ],
-        [
           "Goggles",
           3
         ],
@@ -936,6 +918,10 @@
         ],
         [
           "Facemasks",
+          2
+        ],
+        [
+          "Kids Snowboard Pants",
           2
         ],
         [
@@ -1038,44 +1024,44 @@
         }
       },
       "marked_down": 39,
-      "products": 77,
+      "products": 79,
       "sold_out": 0,
       "unmapped_samples": {
         "(none)": [
           {
-            "name": "G-Form.com Alpha Baseball Elbow Guard (Adult)",
-            "pct": 50,
-            "price": "39.99",
-            "url": "https://www.g-form.com/products/alpha-baseball-elbow-guard-adult",
-            "was": "79.99"
+            "name": "G-Form.com Elite Speed Baseball Batter's Leg Guard",
+            "pct": 75,
+            "price": "14.99",
+            "url": "https://www.g-form.com/products/elite-speed-baseball-leg-guard-2025-on-field-colorways",
+            "was": "59.99"
           },
           {
-            "name": "G-Form.com Alpha Baseball Elbow Guard (Youth)",
-            "pct": 50,
-            "price": "32.49",
-            "url": "https://www.g-form.com/products/youth-alpha-baseball-elbow-guard",
-            "was": "64.99"
+            "name": "G-Form.com Elite Baseball Batter's Leg Guard (Adult)",
+            "pct": 75,
+            "price": "22.50",
+            "url": "https://www.g-form.com/products/elite-batters-leg-guard-2025-on-field-colorway",
+            "was": "89.99"
           },
           {
-            "name": "G-Form.com Surge Baseball Elbow Guard (Adult)",
-            "pct": 50,
-            "price": "32.49",
-            "url": "https://www.g-form.com/products/surge-elbow-guard-2025-on-field-colorways",
-            "was": "64.99"
+            "name": "G-Form.com Elite Baseball Hand Guard",
+            "pct": 75,
+            "price": "9.99",
+            "url": "https://www.g-form.com/products/elite-baseball-hand-guard",
+            "was": "39.99"
           }
         ]
       },
       "unmapped_types": [
         [
           "(none)",
-          35
+          21
         ]
       ]
     },
     "Kinetic": {
       "marked_down": 270,
-      "products": 2221,
-      "sold_out": 43,
+      "products": 2227,
+      "sold_out": 44,
       "unmapped_samples": {
         "(none)": [
           {
@@ -1481,7 +1467,7 @@
       "unmapped_types": [
         [
           "Apparel",
-          52
+          53
         ],
         [
           "Snowboards",
@@ -2040,9 +2026,9 @@
           ]
         }
       },
-      "marked_down": 334,
-      "products": 1344,
-      "sold_out": 139,
+      "marked_down": 339,
+      "products": 1345,
+      "sold_out": 138,
       "unmapped_samples": {
         "Apparel Accessory": [
           {
@@ -2255,15 +2241,15 @@
       "unmapped_types": [
         [
           "T-Shirt",
-          123
+          125
         ],
         [
           "Sweatshirt",
-          72
+          73
         ],
         [
           "Hat",
-          21
+          23
         ],
         [
           "General Accessories",
@@ -2292,9 +2278,9 @@
       ]
     },
     "SPoT": {
-      "marked_down": 253,
-      "products": 10803,
-      "sold_out": 3575,
+      "marked_down": 250,
+      "products": 10823,
+      "sold_out": 3578,
       "unmapped_samples": {
         "Accessory": [
           {
@@ -2331,13 +2317,6 @@
           }
         ],
         "Button Up": [
-          {
-            "name": "Vans Larkspur Plaid Flannel Shirt",
-            "pct": 40,
-            "price": "42.00",
-            "url": "https://skateparkoftampa.com/products/vans-larkspur-plaid-flannel-shirt",
-            "was": "70.00"
-          },
           {
             "name": "Welcome Skateboards x Harry Potter Burrow Burn Shirt",
             "pct": 38,
@@ -2600,7 +2579,7 @@
       "unmapped_types": [
         [
           "T Shirt",
-          35
+          34
         ],
         [
           "Pants",
@@ -2639,10 +2618,6 @@
           2
         ],
         [
-          "Button Up",
-          2
-        ],
-        [
           "Accessory",
           2
         ],
@@ -2665,19 +2640,23 @@
         [
           "Tank-Tops",
           1
+        ],
+        [
+          "Button Up",
+          1
         ]
       ]
     },
     "Sourceboards": {
-      "marked_down": 49,
-      "products": 96,
+      "marked_down": 48,
+      "products": 95,
       "sold_out": 33,
       "unmapped_types": []
     },
     "TGM": {
-      "marked_down": 1096,
+      "marked_down": 1105,
       "products": 25048,
-      "sold_out": 1420,
+      "sold_out": 1428,
       "unmapped_samples": {
         "Bags and Carts": [
           {
@@ -2828,17 +2807,17 @@
         ],
         "Rail": [
           {
-            "name": "Pig Rails 14.25\" Neon Pink",
-            "pct": 31,
-            "price": "8.95",
-            "url": "https://tgmskateboards.com/products/pig-rails-14-25-neon-pink",
-            "was": "12.95"
-          },
-          {
             "name": "Pig Rails 14.25\" Neon Yellow",
             "pct": 31,
             "price": "8.95",
             "url": "https://tgmskateboards.com/products/pig-rails-14-25-neon-yellow",
+            "was": "12.95"
+          },
+          {
+            "name": "Pig Rails 14.25\" Neon Pink",
+            "pct": 31,
+            "price": "8.95",
+            "url": "https://tgmskateboards.com/products/pig-rails-14-25-neon-pink",
             "was": "12.95"
           },
           {
@@ -2965,11 +2944,11 @@
       "unmapped_types": [
         [
           "Disc",
-          198
+          197
         ],
         [
           "Shirts",
-          70
+          69
         ],
         [
           "Hoodies and Sweatshirts",
@@ -3026,20 +3005,6 @@
       ]
     },
     "Triple 8": {
-      "excluded": {
-        "not protective gear": {
-          "count": 1,
-          "samples": [
-            {
-              "name": "Triple 8 BashGuard Padded Top",
-              "pct": 70,
-              "price": "33.59",
-              "url": "https://www.triple8.com/products/bashguard-padded-top",
-              "was": "111.99"
-            }
-          ]
-        }
-      },
       "marked_down": 24,
       "products": 50,
       "sold_out": 3,
@@ -3109,9 +3074,9 @@
       "unmapped_types": []
     },
     "evo": {
-      "marked_down": 48,
+      "marked_down": 45,
       "products": 4240,
-      "sold_out": 1438,
+      "sold_out": 1441,
       "unmapped_types": []
     }
   }
