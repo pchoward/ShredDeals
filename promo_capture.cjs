@@ -48,50 +48,66 @@ function collect({ maxBody, maxPart }) {
     const box = el.getBoundingClientRect();
     return box.width > 0 && box.height > 0;
   };
-  const regions = [];
-  const seen = new Set();
-  const selectors = [
-    "[role=dialog]", "[aria-modal=true]", "dialog[open]",
-    "[class*=announcement i]", "[id*=announcement i]", "[class*=promo i]", "[id*=promo i]",
-    "[class*=banner i]", "[id*=banner i]", "[class*=modal i]", "[class*=popup i]", "[class*=marquee i]",
-    "[class*=ticker i]", "[class*=topbar i]", "[class*=top-bar i]", "[class*=hero i]", "header",
-  ];
-  for (const el of document.querySelectorAll(selectors.join(","))) {
-    if (!visible(el)) continue;
-    const text = (el.innerText || "").replace(/\s+/g, " ").trim().slice(0, maxPart);
-    if (text.length < 4 || seen.has(text)) continue;
-    // A container that only repeats a region already kept adds nothing.
-    if ([...seen].some((kept) => text.includes(kept) && text.length < kept.length + 40)) continue;
-    seen.add(text);
-    regions.push(text);
-    if (regions.length >= 40) break;
+  // Adjacent inline elements + <button>COPY CODE</button> glue together in
+  // Chromium innerText (e.g. "DISCOUNT CODE: ONEOFFCOPY CODE"). Temporarily
+  // separate button boundaries with spaces while reading innerText, then undo.
+  const pads = [];
+  for (const btn of document.querySelectorAll("button, [role=button]")) {
+    if (!btn.parentNode) continue;
+    const before = document.createTextNode(" ");
+    const after = document.createTextNode(" ");
+    btn.parentNode.insertBefore(before, btn);
+    btn.parentNode.insertBefore(after, btn.nextSibling);
+    pads.push(before, after);
   }
-  const alts = [];
-  for (const img of document.querySelectorAll("img[alt]")) {
-    const alt = (img.getAttribute("alt") || "").replace(/\s+/g, " ").trim();
-    const box = img.getBoundingClientRect();
-    // Hero and banner pictures sit near the top; product grids further down.
-    if (alt.length >= 3 && alt.length <= 300 && box.top < 1600 && visible(img) && !alts.includes(alt)) alts.push(alt);
-    if (alts.length >= 40) break;
+  try {
+    const regions = [];
+    const seen = new Set();
+    const selectors = [
+      "[role=dialog]", "[aria-modal=true]", "dialog[open]",
+      "[class*=announcement i]", "[id*=announcement i]", "[class*=promo i]", "[id*=promo i]",
+      "[class*=banner i]", "[id*=banner i]", "[class*=modal i]", "[class*=popup i]", "[class*=marquee i]",
+      "[class*=ticker i]", "[class*=topbar i]", "[class*=top-bar i]", "[class*=hero i]", "header",
+    ];
+    for (const el of document.querySelectorAll(selectors.join(","))) {
+      if (!visible(el)) continue;
+      const text = (el.innerText || "").replace(/\s+/g, " ").trim().slice(0, maxPart);
+      if (text.length < 4 || seen.has(text)) continue;
+      // A container that only repeats a region already kept adds nothing.
+      if ([...seen].some((kept) => text.includes(kept) && text.length < kept.length + 40)) continue;
+      seen.add(text);
+      regions.push(text);
+      if (regions.length >= 40) break;
+    }
+    const alts = [];
+    for (const img of document.querySelectorAll("img[alt]")) {
+      const alt = (img.getAttribute("alt") || "").replace(/\s+/g, " ").trim();
+      const box = img.getBoundingClientRect();
+      // Hero and banner pictures sit near the top; product grids further down.
+      if (alt.length >= 3 && alt.length <= 300 && box.top < 1600 && visible(img) && !alts.includes(alt)) alts.push(alt);
+      if (alts.length >= 40) break;
+    }
+    // A Shopify /discount/<CODE> link, with the words around it (the banner
+    // it sits in says what the code takes off).
+    const discounts = [];
+    for (const a of document.querySelectorAll("a[href*='/discount/']")) {
+      const href = a.getAttribute("href") || "";
+      if (discounts.some((d) => d.href === href)) continue;
+      const box = a.closest("p,li,section,[class*=banner i],[class*=announcement i],[role=dialog],div") || a;
+      const words = [(box.innerText || "").replace(/\s+/g, " ").trim()];
+      for (const img of box.querySelectorAll("img[alt]")) words.push(img.getAttribute("alt") || "");
+      discounts.push({ href, context: words.join(" ").trim().slice(0, 400) });
+    }
+    return {
+      title: document.title || "",
+      regions,
+      alts,
+      discounts: discounts.slice(0, 20),
+      body: (document.body ? document.body.innerText : "").replace(/[ \t]+/g, " ").slice(0, maxBody),
+    };
+  } finally {
+    for (const pad of pads) pad.remove();
   }
-  // A Shopify /discount/<CODE> link, with the words around it (the banner
-  // it sits in says what the code takes off).
-  const discounts = [];
-  for (const a of document.querySelectorAll("a[href*='/discount/']")) {
-    const href = a.getAttribute("href") || "";
-    if (discounts.some((d) => d.href === href)) continue;
-    const box = a.closest("p,li,section,[class*=banner i],[class*=announcement i],[role=dialog],div") || a;
-    const words = [(box.innerText || "").replace(/\s+/g, " ").trim()];
-    for (const img of box.querySelectorAll("img[alt]")) words.push(img.getAttribute("alt") || "");
-    discounts.push({ href, context: words.join(" ").trim().slice(0, 400) });
-  }
-  return {
-    title: document.title || "",
-    regions,
-    alts,
-    discounts: discounts.slice(0, 20),
-    body: (document.body ? document.body.innerText : "").replace(/[ \t]+/g, " ").slice(0, maxBody),
-  };
 }
 
 function escapeText(text) {
