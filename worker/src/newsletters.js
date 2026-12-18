@@ -75,6 +75,7 @@ export const SENDERS = {
   "sourcebmx.com": "Source BMX US",
   "sourceboards.com": "Sourceboards",
   "sparkysbrands.com": "Sparky's Brands",
+  "sparkysdistribution.com": "Sparky's Brands", // corporate sending domain (caught live in newsletter_drops 2026-12-18)
   "skateparkoftampa.com": "SPoT",
   "tactics.com": "Tactics",
   "tgmskateboards.com": "TGM",
