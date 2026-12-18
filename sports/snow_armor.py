@@ -53,9 +53,7 @@ def snow_armor(item):
     """True when a bike or skate shop's protection piece is worn on snow."""
     name = str(item.get("name") or "")
     stored = _stored_kinds(item)
-    kinds = set(protection.protects(name, item.get("product_type") or "")) | stored
-    if _PADDED_SHORTS.search(name):
-        kinds.add("Hips & Tailbone")  # "Padded Shorts" isn't in protection's words
+    kinds = set(_kinds(item)) | stored
     if not kinds or kinds & _NOT_ARMOR:
         return False
     if _NOT_SNOW.search(name):
@@ -69,6 +67,52 @@ def snow_armor(item):
     if "Knees" in kinds:
         return bool(_SOFT.search(name)) and not _HARD.search(name)
     return False
+
+
+def _kinds(item):
+    name = str(item.get("name") or "")
+    kinds = protection.protects(name, item.get("product_type") or "")
+    if _PADDED_SHORTS.search(name) and "Hips & Tailbone" not in kinds:
+        kinds = kinds + ["Hips & Tailbone"]
+    return kinds
+
+
+def _with_specs(item):
+    """The snow page's Protects filter reads each listing's spec offers.
+    Skate listings have none (Skate files a single type), and a bike shop's
+    offers can predate today's words: say what the piece protects, so a
+    Demon kit with padded shorts is found under Hips & Tailbone on snow too
+    (owner, 2026-12-18)."""
+    kinds = _kinds(item)
+    offers = [offer for offer in item.get("technical_offers") or () if isinstance(offer, dict)]
+    if offers:
+        if all(set(kinds) <= set((offer.get("specs") or {}).get("protects") or ()) for offer in offers):
+            return item
+        item["technical_offers"] = [
+            dict(offer, specs=dict(offer.get("specs") or {},
+                                   protects=sorted(set((offer.get("specs") or {}).get("protects") or ()) | set(kinds),
+                                                   key=_ORDER.index)))
+            for offer in offers]
+        return item
+    price, compare = _amount(item.get("price_new")), _amount(item.get("price_old"))
+    if price is None or compare is None:
+        return item
+    specs = {"protects": kinds, "age": [protection.age(item.get("name") or "")]}
+    sizes = [size for size in item.get("protection_sizes") or () if size]
+    if sizes:
+        specs["prot_size"] = list(sizes)
+    item["technical_offers"] = [{"variant_id": None, "price": price, "compare": compare, "available": None, "specs": specs}]
+    return item
+
+
+_ORDER = [label for label, _ in protection.PARTS] + ["Goggle lenses", "Pad Sets"]
+
+
+def _amount(value):
+    try:
+        return float(str(value).replace("$", "").replace(",", ""))
+    except (TypeError, ValueError):
+        return None
 
 
 def _read(path, default):
@@ -91,6 +135,12 @@ def merged(sport_id, data, history, root=None):
     history = dict(history or {}) if isinstance(history, dict) else history
     have = {item.get("url") for items in data.values() if isinstance(items, list) for item in items
             if isinstance(item, dict)}
+    # A snow shop's apparel scrape can carry the same piece (Exodus files
+    # TSG's Crash Pant Carna shorts as clothing): the armor copy replaces it,
+    # so it is found under Protection.
+    apparel = {item.get("url") for key, items in data.items() if isinstance(items, list) and str(key).endswith("_Apparel")
+               for item in items if isinstance(item, dict) and item.get("part") == "Apparel"}
+    have -= apparel
     added = 0
     # The other snow sport's armor too (owner, 2026-12-18: Snowboard's Back &
     # Spine held 2 listings while Ski's held 6): a back protector sold as
@@ -108,7 +158,12 @@ def merged(sport_id, data, history, root=None):
                 if (not isinstance(item, dict) or item.get("url") in have or item.get("part") != "Protection"
                         or not snow_armor(item)):
                     continue
-                data.setdefault(f"{store}_Protection", []).append(dict(item, part="Protection"))
+                if item.get("url") in apparel:
+                    for key, items in data.items():
+                        if str(key).endswith("_Apparel") and isinstance(items, list):
+                            data[key] = [kept for kept in items if not (isinstance(kept, dict) and kept.get("url") == item.get("url"))]
+                    apparel.discard(item.get("url"))
+                data.setdefault(f"{store}_Protection", []).append(_with_specs(dict(item, part="Protection")))
                 have.add(item.get("url"))
                 if isinstance(history, dict) and isinstance(source_history, dict) and item.get("url") in source_history:
                     history.setdefault(item["url"], source_history[item["url"]])

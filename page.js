@@ -6644,8 +6644,10 @@ function quickFacts(dataset, item, generated) {
     }
     addSpec("ABEC", dataset.abec);
     // Labels inline: protection.SUBTYPE_TOKENS (PROT_TYPE_LABELS above).
-    addSpec("Type", ({ helmet: "Helmet", knee: "Knee Pads", elbow: "Elbow Pads", wrist: "Wrist Guards", hip: "Hip & Tailbone",
-        ankle: "Ankle Guards", shin: "Shin Guards", set: "Pad Set", other: "Other" })[dataset.prottype] || "");
+    // A kit can carry two tokens ("knee,hip": knee pads plus impact shorts).
+    const protTypeLabels = { helmet: "Helmet", knee: "Knee Pads", elbow: "Elbow Pads", wrist: "Wrist Guards", hip: "Hip & Tailbone",
+        ankle: "Ankle Guards", shin: "Shin Guards", set: "Pad Set", other: "Other" };
+    addSpec("Type", String(dataset.prottype || "").split(",").map(v => protTypeLabels[v.trim()]).filter(Boolean).join(", "));
     if (String(dataset.protsize || "").trim()) {
         addSpec("Sizes", String(dataset.protsize).split(",").map(size => size.trim().toUpperCase()).filter(Boolean).join(", "));
     }

@@ -27,9 +27,18 @@ PARTS = (
     ("Forearms", r"\bforearms?\b"),
     ("Wrists", r"\bwrists?\s*(?:guards?|braces?|pads?|protectors?|wraps?|supports?)\b|\bwristguards?\b"),
     ("Gloves", r"\bgloves?\b|\bmitts?\b|\bmittens?\b"),
-    ("Hips & Tailbone", r"\bhips?\s*(?:pads?|guards?|protectors?)\b|\btailbone\b|\bcrash\s*(?:pants|shorts?)\b"
-                        r"|\bimpact\s*(?:shorts?|pants|liners?|underwear)\b|\barmou?r\s*(?:underwear|shorts?|pants)\b"
-                        r"|\bprotective\s*(?:shorts?|pants|underwear)\b|\bbum\s*(?:pads?|savers?)\b|\bbumsavers?\b"),
+    # Impact shorts, crash pants and padded shorts, and hockey girdles
+    # (owner, 2026-12-18: skiers and skaters wear them). Models whose names
+    # don't say "impact" or "padded" are named as their makers sell them.
+    ("Hips & Tailbone", r"\bhips?\s*(?:pads?|guards?|protectors?|shorts?)\b|\btailbone\b|\bcrash\s*(?:pants?|shorts?)\b"
+                        r"|\bimpact\s*(?:shorts?|pants|liners?|underwear|tights?)\b|\barmou?r(?:ed)?\s*(?:underwear|shorts?|pants)\b"
+                        r"|\bprotect(?:ive|ion|or)\s*(?:(?:inner|under|base\s*layer|compression)\s+)?(?:shorts?|pants|underwear)\b"
+                        r"|\bpadded\s+(?:compression\s+|base\s*layer\s+|under\s*)?(?:shorts?|pants|underwear|tights?)\b"
+                        r"|\bbum\s*(?:pads?|savers?)\b|\bbumsavers?\b|\bgirdles?\b"
+                        r"|\b(?:d3o|vpd|3df|smartflex|sas-?tec|rheon)\b[^;]*\b(?:shorts?|pants|tights?|underwear)\b"
+                        r"|\bg-?form\b[^;]*\b(?:shorts?|pants)\b|\bamplifi\b[^;]*\b(?:salvo|mkx)\b"
+                        r"|\bdainese\b[^;]*\b(?:action|hard)\s+shorts?\b"
+                        r"|\bdemon\b[^;]*\b(?:x\s*v7|zero\s*(?:rf|plus|d3o)|flexforce|skinn)\b[^;]*\bshorts?\b"),
     ("Knees", r"\bknees?\b"),
     ("Shins", r"\bshins?\b"),
     ("Ankles", r"\bankles?\b"),
@@ -39,6 +48,15 @@ _PAD_SET = re.compile(r"\bpad\s*-?sets?\b|\bpadsets?\b|(?=.*\b(?:pads?|guards?|p
 # "Helmet Replacement Pads", "Visor", "Lens": parts for a piece, not the piece.
 _SPARE = re.compile(r"\breplacement\b|\bspare\b|\bvisors?\b|\bpeaks?\b|\bliners?\b(?!\s*(?:shorts|pants))(?!.*\bhelmet\b)|\bcheek\s*pads?\b"
                     r"|\blens(?:es)?\b|\bstraps?\b|\bbuckles?\b|\bmount\b|\bparts?\b", re.I)
+
+_CHAMOIS = re.compile(r"\bchamois\b|\bbibs?\b|\bcycling\s+shorts?\b|\bliner\s+shorts?\b|\bshorts?\s+liners?\b"
+                      r"|\bbike\s+shorts?\b|\bpadded\s+(?:bike|cycling|liner)\b", re.I)
+_IMPACT_WORDS = re.compile(r"\bimpact\b|\bd3o\b|\bvpd\b|\b3df\b|\bsmartflex\b|\bg-?form\b|\barmou?r|\bcrash\b|\bprotect\w*"
+                           r"|\bhips?\s*(?:pads?|protectors?)\b|\btailbone\b|\bbum\s*savers?\b|\bbumsavers?\b", re.I)
+_NOT_PADDED = re.compile(r"\bpicture\b.*\bimpact\s+pants\b", re.I)
+# Hockey girdles are impact shorts that skiers and skaters wear too
+# (owner, 2026-12-18), so "hockey" doesn't send them to another sport.
+_GIRDLE = re.compile(r"\bgirdles?\b", re.I)
 
 # Helmet style, from the title + type, then the description.
 HELMET_STYLES = (
@@ -168,6 +186,15 @@ def protects(title, product_type="", description=""):
     if (found and "Hips & Tailbone" not in found and re.search(r"\bshorts\b", title or "", re.I)
             and not re.search(r"\b(?:chamois|bibs?|liner|cycling\s+shorts)\b", title or "", re.I)):
         found.append("Hips & Tailbone")
+    # Cycling liner and chamois shorts are padded for the saddle, not for
+    # falls (Fox's "Tecbase Liner Short", a chamois liner Cambria files as
+    # "Body Armor Underwear"), unless the title names impact padding.
+    # Picture's "Impact Pants" are a 2-layer shell ski pant (Utah Ski's
+    # page, 2026-12-18), not padding.
+    if "Hips & Tailbone" in found and (
+            (_CHAMOIS.search(title or "") and not _IMPACT_WORDS.search(title or ""))
+            or _NOT_PADDED.search(title or "")):
+        found.remove("Hips & Tailbone")
     if not found and _PAD_SET.search(text):
         # "Saver Series Pad Set (3-Pack)": knees, elbows and wrists.
         found = ["Pad Sets"]
@@ -296,7 +323,7 @@ def suits(sport_id, title, product_type=""):
     """True when a multisport brand's piece belongs in ``sport_id``'s Protection."""
     text = f" {title or ''} ; {product_type or ''} "
     kinds = set(protects(title, product_type))
-    if not kinds or _OTHER_SPORTS.search(text):
+    if not kinds or (_OTHER_SPORTS.search(text) and not _GIRDLE.search(title or "")):
         return False
     # A store's "SKI/SNOW" category doesn't pin impact shorts or wrist guards
     # to snow; only the title saying so does.
