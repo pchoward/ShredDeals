@@ -226,9 +226,29 @@ _SHOP_SKIP = re.compile(r"snowboard|splitboard|wake|water|surf|swim|life jacket|
                         r"replacement|part|strap|leash|lens", re.I)
 
 
+# Back protectors and body armor (owner, 2026-12-18: the ski shops sell
+# them, but "vest" and "shirt" left every one out). A type or title naming
+# armor is Protection before the clothing words are checked.
+_SHOP_ARMOR_TYPE = re.compile(r"\bprotect(?:ive|ion|ors?)\b|\barmou?r\b|\bspine\b|\bimpact\s+shorts?\b", re.I)
+_SHOP_ARMOR_KINDS = {"Back & Spine", "Hips & Tailbone", "Wrists"}
+
+
+def _shop_armor(title):
+    """True when a ski shop's title names a back protector, impact shorts or
+    wrist guards (protection.protects), not a jacket's or a helmet's padding."""
+    from sports import protection
+    kinds = set(protection.protects(title))
+    return bool(kinds & _SHOP_ARMOR_KINDS) and not kinds & {"Helmets", "Goggles", "Gloves"}
+
+
 def ski_shop_part(type_key):
     """A ski shop's product type -> Ski category, or None to leave it out."""
     key = str(type_key or "")
+    if (key and _SHOP_ARMOR_TYPE.search(key)
+            and not re.search(r"\bhelmets?\b|\bgoggles?\b|eyewear|sunglass|lens|wake|water|surf|swim", key, re.I)):
+        # "Protective Gear", "Body Armor", "Back Protectors" (helmets and
+        # goggles keep their own types; the page sorts what a piece protects).
+        return "Protection"
     if not key or _SHOP_SKIP.search(key):
         return None
     for pattern, part in ((r"\bboots?\b", "Boots"), (r"\bhelmets?\b", "Helmets"), (r"\bgoggles?\b", "Protection"),
@@ -249,6 +269,8 @@ _SHOP_SKIP_TITLE = re.compile(r"\b(?:snowboards?|splitboards?|wake\w*|water|surf
 
 def ski_shop_title_part(title):
     """title_part for a ski shop's untyped products, minus clothing and accessories."""
+    if _shop_armor(title):
+        return "Protection"  # "Back Protector Vest", "Spine VPD Vest"
     if _SHOP_SKIP_TITLE.search(str(title or "")):
         return None
     part = title_part(title)
