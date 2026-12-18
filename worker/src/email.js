@@ -131,6 +131,12 @@ export const STORE_HOSTS = new Set([
   "www.zumiez.com",
   "zeitbike.com",
   "zumiez.com",
+  // Back protectors from riding and motorcycle shops (owner, 2026-12-18).
+  "revzilla.com",
+  "www.revzilla.com",
+  "sstack.com",
+  "www.sstack.com",
+  "us.gsequestrian.com",
 ]);
 
 export function escapeHtml(value) {
