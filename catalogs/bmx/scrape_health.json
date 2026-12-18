@@ -86820,12 +86820,11 @@
           "count": 92,
           "failed": false,
           "diagnostics": {
-            "expected_count": 94.0,
+            "expected_count": 95.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 0.0,
-            "rule_excluded": 1,
             "actual_count": 92,
-            "percentage_change": -2.1,
+            "percentage_change": -3.2,
             "reason": "normal_variation"
           }
         },
@@ -87565,12 +87564,11 @@
           "count": 1,
           "failed": false,
           "diagnostics": {
-            "expected_count": 1.0,
+            "expected_count": 2.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 0.0,
-            "rule_excluded": 1,
             "actual_count": 1,
-            "percentage_change": 0.0,
+            "percentage_change": -50.0,
             "reason": "normal_variation"
           }
         },
@@ -88140,13 +88138,13 @@
           }
         },
         "Source BMX US_Bikes": {
-          "count": 0,
+          "count": 1,
           "failed": false,
           "diagnostics": {
             "expected_count": 0.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 0.0,
-            "actual_count": 0,
+            "actual_count": 1,
             "percentage_change": null,
             "reason": "normal_variation"
           }
@@ -88164,14 +88162,14 @@
           }
         },
         "Source BMX US_Drivetrain": {
-          "count": 23,
+          "count": 31,
           "failed": false,
           "diagnostics": {
             "expected_count": 18.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 0.0,
-            "actual_count": 23,
-            "percentage_change": 27.8,
+            "actual_count": 31,
+            "percentage_change": 72.2,
             "reason": "normal_variation"
           }
         },
@@ -88200,26 +88198,26 @@
           }
         },
         "Source BMX US_Protection": {
-          "count": 42,
+          "count": 43,
           "failed": false,
           "diagnostics": {
             "expected_count": 43.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 0.0,
-            "actual_count": 42,
-            "percentage_change": -2.3,
+            "actual_count": 43,
+            "percentage_change": 0.0,
             "reason": "normal_variation"
           }
         },
         "Source BMX US_Seating": {
-          "count": 12,
+          "count": 15,
           "failed": false,
           "diagnostics": {
             "expected_count": 10.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 0.0,
-            "actual_count": 12,
-            "percentage_change": 20.0,
+            "actual_count": 15,
+            "percentage_change": 50.0,
             "reason": "normal_variation"
           }
         },
@@ -88236,26 +88234,26 @@
           }
         },
         "Source BMX US_Steering": {
-          "count": 21,
+          "count": 47,
           "failed": false,
           "diagnostics": {
             "expected_count": 19.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 0.0,
-            "actual_count": 21,
-            "percentage_change": 10.5,
+            "actual_count": 47,
+            "percentage_change": 147.4,
             "reason": "normal_variation"
           }
         },
         "Source BMX US_Tires": {
-          "count": 32,
+          "count": 39,
           "failed": false,
           "diagnostics": {
             "expected_count": 24.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 0.0,
-            "actual_count": 32,
-            "percentage_change": 33.3,
+            "actual_count": 39,
+            "percentage_change": 62.5,
             "reason": "normal_variation"
           }
         },
@@ -88272,26 +88270,26 @@
           }
         },
         "Source BMX US_Wheel Parts": {
-          "count": 72,
+          "count": 75,
           "failed": false,
           "diagnostics": {
             "expected_count": 70.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 0.5,
-            "actual_count": 72,
-            "percentage_change": 2.9,
+            "actual_count": 75,
+            "percentage_change": 7.1,
             "reason": "normal_variation"
           }
         },
         "Source BMX US_Wheels": {
-          "count": 4,
+          "count": 7,
           "failed": false,
           "diagnostics": {
             "expected_count": 1.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 0.0,
-            "actual_count": 4,
-            "percentage_change": 300.0,
+            "actual_count": 7,
+            "percentage_change": 600.0,
             "reason": "normal_variation"
           }
         },
@@ -88898,9 +88896,9 @@
           }
         }
       },
-      "scanned_at": "2026-12-18T16:39:11+00:00",
+      "scanned_at": "2026-12-18T20:56:44+00:00",
       "feeds": {
-        "Albe's BMX": 3459,
+        "Albe's BMX": 3460,
         "Circuit BMX": 99,
         "Powers BMX": 355,
         "Source BMX US": 2680,
@@ -88909,7 +88907,7 @@
         "Triple 8": 50,
         "187 Killer Pads": 74,
         "Kali": 165,
-        "Demon": 217,
+        "Demon": 216,
         "G-Form": 79,
         "Zeitbike": 101,
         "Colorado Cyclist": 488,
@@ -88920,10 +88918,10 @@
         "Kink": 18,
         "Haro": 34,
         "Sparky's Brands": 346,
-        "TGM": 25048,
-        "Kinetic": 2236,
-        "SPoT": 10823,
-        "Exodus": 13853
+        "TGM": 25047,
+        "Kinetic": 2238,
+        "SPoT": 10828,
+        "Exodus": 13854
       }
     }
   ],
@@ -89006,7 +89004,7 @@
     },
     "Source BMX US_Drivetrain": {
       "date": "2026-12-18",
-      "count": 23
+      "count": 31
     },
     "Source BMX US_Frames & Forks": {
       "date": "2026-12-18",
@@ -89014,23 +89012,23 @@
     },
     "Source BMX US_Seating": {
       "date": "2026-12-18",
-      "count": 12
+      "count": 15
     },
     "Source BMX US_Steering": {
       "date": "2026-12-18",
-      "count": 21
+      "count": 47
     },
     "Source BMX US_Tires": {
       "date": "2026-12-18",
-      "count": 32
+      "count": 39
     },
     "Source BMX US_Wheel Parts": {
       "date": "2026-12-18",
-      "count": 72
+      "count": 75
     },
     "Source BMX US_Wheels": {
       "date": "2026-12-18",
-      "count": 4
+      "count": 7
     },
     "Circuit BMX_Bikes": {
       "date": "2026-12-18",
@@ -89046,7 +89044,7 @@
     },
     "Source BMX US_Protection": {
       "date": "2026-12-18",
-      "count": 42
+      "count": 43
     },
     "Bern_Protection": {
       "date": "2026-11-03",
@@ -89153,8 +89151,8 @@
       "count": 2
     },
     "Source BMX US_Bikes": {
-      "date": "2026-12-01",
-      "count": 8
+      "date": "2026-12-18",
+      "count": 1
     },
     "TGM_Protection": {
       "date": "2026-12-18",
@@ -100907,7 +100905,7 @@
       },
       {
         "date": "2026-12-18",
-        "count": 0
+        "count": 1
       }
     ],
     "Source BMX US_Braking": [
@@ -101023,7 +101021,7 @@
       },
       {
         "date": "2026-12-18",
-        "count": 23
+        "count": 31
       }
     ],
     "Source BMX US_Frames & Forks": [
@@ -101197,7 +101195,7 @@
       },
       {
         "date": "2026-12-18",
-        "count": 42
+        "count": 43
       }
     ],
     "Source BMX US_Seating": [
@@ -101255,7 +101253,7 @@
       },
       {
         "date": "2026-12-18",
-        "count": 12
+        "count": 15
       }
     ],
     "Source BMX US_Sneakers": [
@@ -101323,7 +101321,7 @@
       },
       {
         "date": "2026-12-18",
-        "count": 21
+        "count": 47
       }
     ],
     "Source BMX US_Tires": [
@@ -101381,7 +101379,7 @@
       },
       {
         "date": "2026-12-18",
-        "count": 32
+        "count": 39
       }
     ],
     "Source BMX US_Tools & Care": [
@@ -101497,7 +101495,7 @@
       },
       {
         "date": "2026-12-18",
-        "count": 72
+        "count": 75
       }
     ],
     "Source BMX US_Wheels": [
@@ -101555,7 +101553,7 @@
       },
       {
         "date": "2026-12-18",
-        "count": 4
+        "count": 7
       }
     ],
     "Sparky's Brands_Bikes": [
