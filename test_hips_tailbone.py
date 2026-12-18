@@ -58,7 +58,8 @@ class Words(unittest.TestCase):
     def test_hockey_girdles_stay_on_our_sports(self):
         for sport in ("ski", "snowboard", "bmx", "mtb", "skate"):
             self.assertTrue(protection.suits(sport, "Mission Compression Inline Hockey Girdle"), sport)
-        self.assertFalse(protection.suits("ski", "Bauer Supreme Hockey Shoulder Pads"))
+        # Hockey shoulder pads too, since the crossover policy (owner, 2026-12-18).
+        self.assertTrue(protection.suits("ski", "Bauer Supreme Hockey Shoulder Pads"))
 
 
 class Skate(unittest.TestCase):

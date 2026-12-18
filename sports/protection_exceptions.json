@@ -1,0 +1,23 @@
+{
+  "_about": "Protection pieces decided by hand (docs/protection-policy.md). 'match' is a case-insensitive regex tried against 'title ; url'. 'exclude' wins over 'include'. An include may name 'made_for' (the crossover badge) and 'sports' (which of our pages list it; default: the made_for sport's homes in sports/crossover.py). Add the date and who decided.",
+  "include": [
+    {
+      "match": "team-pro-basketball-sport-tank-top",
+      "made_for": "Team sports",
+      "reason": "G-Form Padded Compression Shirt: a basketball tank with padded shoulders and ribs; some riders wear it as light upper armor",
+      "decided": "owner, 2026-12-18"
+    }
+  ],
+  "exclude": [
+    {
+      "match": "\\bpicture\\b.*\\bimpact\\s+pants\\b",
+      "reason": "Picture Impact Pants are a 2-layer shell ski pant, no padding (Utah Ski product page)",
+      "decided": "2026-12-18"
+    },
+    {
+      "match": "\\bfox\\b.*\\btecbase\\s+liner\\b",
+      "reason": "Fox Tecbase Liner Short is a chamois liner, not impact padding (evo product page)",
+      "decided": "2026-12-18"
+    }
+  ]
+}

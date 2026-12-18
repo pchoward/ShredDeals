@@ -6,6 +6,7 @@ from stores.ccs import scrapers as ccs_scrapers
 from stores.deathgear import scrapers as deathgear_scrapers
 from stores.evo_skate import scrapers as evo_skate_scrapers
 from stores.exodus import scrapers as exodus_scrapers
+from stores.hockeymonkey import scrapers as hockeymonkey_scrapers
 from stores.icewarehouse import scrapers as icewarehouse_scrapers
 from stores.kinetic import scrapers as kinetic_scrapers
 from stores.meseroll import scrapers as meseroll_scrapers
@@ -34,6 +35,7 @@ def build_scrapers():
     scrapers.extend(skatewarehouse_scrapers())
     # Hockey girdles worn as impact shorts (owner, 2026-12-18).
     scrapers.extend(icewarehouse_scrapers())
+    scrapers.extend(hockeymonkey_scrapers())
     scrapers.extend(ccs_scrapers())
     scrapers.extend(tactics_scrapers())
     scrapers.extend(tgm_scrapers())

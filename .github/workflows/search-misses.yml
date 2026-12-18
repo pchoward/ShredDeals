@@ -53,15 +53,20 @@ jobs:
         # but don't list, from the saved feed summaries. No store requests.
         run: python coverage_discovery.py
 
+      - name: Write the protection review list
+        # Crossover protection the rules couldn't settle (owner, 2026-12-18;
+        # docs/protection-policy.md). From saved data; no store requests.
+        run: python protection_review.py
+
       - name: Commit and push
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
-          for report in docs/search-misses.md docs/coverage-discovery.md; do
+          for report in docs/search-misses.md docs/coverage-discovery.md docs/protection-review.md; do
             if [ -e "$report" ]; then git add "$report"; fi
           done
           git diff --quiet --cached && exit 0
-          git commit -m "Search misses and coverage discovery reports $(date +'%Y-%m-%d')"
+          git commit -m "Search misses, coverage discovery and protection review reports $(date +'%Y-%m-%d')"
           for attempt in 1 2 3 4; do
             git pull --rebase origin main && git push && break
             git rebase --abort 2>/dev/null || true

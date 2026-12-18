@@ -536,6 +536,12 @@ def _rule_reason(name, part, url="", price_new=None, price_old=None, description
 
         if not classify(name, product_type):
             return "not protective gear"
+        # Gear made for another sport is listed by the zone it pads
+        # (sports/crossover.py, docs/protection-policy.md).
+        from sports.rules import crossover_reason
+        crossover = crossover_reason("skate", name, "Protection", url, description, product_type)
+        if crossover:
+            return crossover
         percent = percent_off_value(price_new, price_old)
         if percent is None or percent <= 0:
             return "no markdown"

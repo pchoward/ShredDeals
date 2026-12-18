@@ -23,7 +23,7 @@ Numbers are as of **2026-11-23**. Claude keeps this file current when stores or 
 Sources: `previous_data.json` (root for Skate, `catalogs/<sport>/` for the others) and `price_history.json`.
 
 **Stores:**
-- **Skate:** 187 Killer Pads, CCS, Deathgear, Demon, Exodus, Ice Warehouse, Kinetic, SPoT, SkatePro, Skate Warehouse, SoCal, Sourceboards, TGM, Tactics, Triple 8, Zumiez.
+- **Skate:** 187 Killer Pads, CCS, Deathgear, Demon, Exodus, Hockey Monkey, Ice Warehouse, Kinetic, SPoT, SkatePro, Skate Warehouse, SoCal, Sourceboards, TGM, Tactics, Triple 8, Zumiez.
 - **BMX:** 187 Killer Pads, 7iDP, Albe's BMX, Bikes Online, CCS, Cambria, Circuit BMX, Colorado Cyclist, Demon, Exodus, Fiend, G-Form, Haro, Kali, Kink, Powers BMX, SkatePro, SoCal, Source BMX US, Sparky's Brands, TGM, Tactics, Triple 8, Troy Lee Designs.
 - **Ski:** Aspen Ski and Board, Bern, Christy Sports, Demon, EVOC, evo, Gear West, GS Equestrian, Schneiders, SkatePro, Ski Essentials, Skipro, Smith, The House, The Pro Ski and Ride, Triple 8, Utah Ski, Willis Ski and Board.
 - **MTB:** 7iDP, Alpinestars, Bern, Bicycle Warehouse, Bike Mart, Bikes Online, Cambria, Colorado Cyclist, Demon, EVOC, evo, Fanatik, G-Form, Kali, Mike's Bikes, Race Face, RevZilla, Smith, The Lost Co., Troy Lee Designs, Worldwide Cyclery, Zeitbike.

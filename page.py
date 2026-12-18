@@ -23,6 +23,7 @@ import sports
 from sports.site import catalog_sport_nav, metadata
 from media import product_image_urls
 from badges import classify_badges
+from sports import crossover
 from charts import CHART_NOTE, listing_series
 from dimensions import dimension_key, extract_specs, parse_dimension
 from filters import (
@@ -2131,6 +2132,11 @@ def render_page(data, changes, price_history=None, failed_keys=None, generated_a
                 drop=drop,
                 today=today,
             )
+            # Gear made for another sport names it (sports/crossover.py).
+            crossover_badge = crossover.badge(item.get("name") or "", item.get("part") or "",
+                                              item.get("product_type") or "", item.get("url") or "")
+            if crossover_badge:
+                badges.append(crossover_badge)
             status = all_time_low_status(item, price_history)
             score = deal_score(
                 item,
