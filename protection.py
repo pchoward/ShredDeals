@@ -55,6 +55,25 @@ _NOT_GEAR = _RE(r"\briser\b|\bshock\s*pads?\b|\bgrip\b|\bhelmet\s*(?:stickers?|b
 _GEAR_TYPE = _RE(r"\b(?:protect\w*|pads?|helmets?|guards?|safety)\b")
 
 
+def hips(name):
+    """True when the name says the piece (or a kit with it) covers hips and
+    tailbone: impact, crash and padded shorts, hockey girdles. The bike,
+    ski and snowboard pages' words (sports.protection), so every sport files
+    the same piece the same way (owner, 2026-12-18)."""
+    from sports import protection as shared
+    return "Hips & Tailbone" in shared.protects(str(name or ""))
+
+
+def tokens(subtype, name):
+    """Filter tokens for a listing: its subtype's, plus ``hip`` when a kit
+    filed under another subtype includes impact shorts ("Send It Starter
+    Kit — Padded Shorts + Knee Pads" is knee pads and hip protection)."""
+    token = SUBTYPE_TOKENS.get(subtype or "", "")
+    if token in ("", "hip", "helmet") or not hips(name):
+        return token
+    return "hip" if token == "other" else f"{token},hip"
+
+
 def classify(name, product_type=""):
     """The subtype for a protective-gear listing, or None when it is not one."""
     name = str(name or "")
@@ -75,7 +94,7 @@ def classify(name, product_type=""):
         return "Elbow Pads"
     if _WRIST.search(text):
         return "Wrist Guards"
-    if _HIP.search(text):
+    if _HIP.search(text) or hips(name):
         return "Hip & Tailbone"
     if _ANKLE.search(text):
         return "Ankle Guards"

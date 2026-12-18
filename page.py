@@ -71,7 +71,7 @@ from part_specs import (
     wheel_specs,
 )
 from protection import SIZES as PROTECTION_SIZES
-from protection import SUBTYPE_TOKENS, ordered_sizes as ordered_protection_sizes
+from protection import SUBTYPE_TOKENS, ordered_sizes as ordered_protection_sizes, tokens as protection_tokens
 from protection import classify as classify_protection
 from protection import sizes_in as protection_sizes_in
 from query_state import STARTER_VIEWS, WIDTH_RANGES, bucket_for_width
@@ -2236,7 +2236,7 @@ def render_page(data, changes, price_history=None, failed_keys=None, generated_a
             prot_sizes = []
             if item.get("part") in PROTECTIVE_PARTS:
                 subtype = item.get("protection_type") or classify_protection(raw_name, item.get("product_type") or "")
-                prot_type = SUBTYPE_TOKENS.get(subtype or "", "")
+                prot_type = protection_tokens(subtype, raw_name)
                 # A store's size list is what it sells; else sizes printed in the name.
                 sizes = item.get("protection_sizes") if "protection_sizes" in item else protection_sizes_in(raw_name)
                 prot_sizes = [size.casefold() for size in ordered_protection_sizes(sizes)]
@@ -2602,6 +2602,7 @@ def render_page(data, changes, price_history=None, failed_keys=None, generated_a
     shoe_size_counts = {}
     shoe_hits = 0
     prot_type_counts = {}
+    prot_type_hits = 0
     prot_size_counts = {}
     prot_size_hits = 0
     helmet_cert_counts = {}
@@ -2660,7 +2661,9 @@ def render_page(data, changes, price_history=None, failed_keys=None, generated_a
         elif record["part"] in PROTECTIVE_PARTS:
             # Helmets have their own heading; the type chips are the rest.
             if record.get("prot_type") and record["part"] == "Protection":
-                prot_type_counts[record["prot_type"]] = prot_type_counts.get(record["prot_type"], 0) + 1
+                prot_type_hits += 1
+                for token in record["prot_type"].split(","):
+                    prot_type_counts[token] = prot_type_counts.get(token, 0) + 1
             if record.get("prot_sizes"):
                 prot_size_hits += 1
                 for token in record["prot_sizes"]:
@@ -3144,7 +3147,7 @@ def render_page(data, changes, price_history=None, failed_keys=None, generated_a
             if prot_type_counts.get(token)
         ],
         "Helmets, pads, wrist guards, pad sets, and other gear such as impact shorts.",
-        sum(prot_type_counts.values()),
+        prot_type_hits,
     )
     prot_size_section = _gated(
         "protsize",
