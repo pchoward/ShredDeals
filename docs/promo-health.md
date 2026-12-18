@@ -5,7 +5,8 @@ Written by every promo check (`promo-check.yml`, `promo_health.py`). Last check:
 ## Summary
 
 - Offers listed: 10 (8 from store mail).
-- Store pages read: 56 of 56.
+- Store pages read: 61 of 61.
+- Store page read issues: 1 blocked (distinguished from stores with no active promo).
 - Browser read: 6 read, 6 blocked, 0 failed.
 - Store mail: 115 mails from the last 45 days.
 
@@ -47,6 +48,14 @@ Sale wording that gave no offer. Check whether it's a sale the rules miss; sign-
 | Store page | Troy Lee Designs | https://www.troyleedesigns.com/ | at checkout |
 | Store page | Utah Ski | https://www.utahskis.com/ | in cart |
 | Store page | Zeitbike | https://www.zeitbike.com/ | in cart |
+
+## Store page read issues
+
+Stores that could not be read cleanly over plain HTTP (not counted as zero-promo).
+
+| Store | Status | Detail |
+|---|---|---|
+| RevZilla | blocked | HTTP 403 |
 
 ## Inbox
 
@@ -136,10 +145,10 @@ Sale wording that gave no offer. Check whether it's a sale the rules miss; sign-
 
 | Store | Status | Pages |
 |---|---|---|
-| CCS | ok | 1 |
+| CCS | blocked | 0 |
 | Christy Sports | ok | 2 |
 | Competitive Cyclist | blocked | 0 |
-| Dan's Comp | blocked | 0 |
+| Dan's Comp | ok | 1 |
 | Jenson USA | blocked | 0 |
 | Peter Glenn | ok | 1 |
 | SkateWarehouse | ok | 1 |
