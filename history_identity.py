@@ -84,8 +84,8 @@ def listing_identity(url):
             handle = match.group(1).lower()
             info["key"] = f"shopify:{host.removeprefix('www.')}:{handle}"
             info["basis"] = "shopify-handle"
-    elif host.endswith("skatewarehouse.com"):
-        info["retailer"] = "skatewarehouse"
+    elif host.endswith("skatewarehouse.com") or host.endswith("icewarehouse.com"):
+        info["retailer"] = "icewarehouse" if host.endswith("icewarehouse.com") else "skatewarehouse"
         match = _SKATEWAREHOUSE_CODE_RE.search(path)
         if match:
             info["retailer_code"] = match.group(1).upper()
