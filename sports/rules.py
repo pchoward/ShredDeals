@@ -27,7 +27,7 @@ def _apparel(sport, name, part, product_type, price_new, price_old):
 # "Padded Compression Shirt" on MTB and BMX was its basketball tank; only the
 # product's own address, "team-pro-basketball-sport-tank-top", says so).
 _TEAM_SPORT_URL = re.compile(r"/products/[^?#]*\b(?:basketball|volleyball|football|soccer|baseball|softball|lacrosse"
-                             r"|hockey|wrestling)\b", re.I)
+                             r"|wrestling)\b", re.I)
 
 
 def _basic(sport, name, part, product_type="", url=""):

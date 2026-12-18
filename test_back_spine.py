@@ -151,6 +151,9 @@ class TeamSportPads(unittest.TestCase):
         self.assertIsNone(rules.mtb("Troy Lee Designs Womens Luxe Glove Rugby Black", "Protection",
                                     "https://www.troyleedesigns.com/products/sp22-womens-luxe-rugby-glove-black",
                                     30.0, 60.0, "", ""))
+        # Hockey padding is welcome (owner, 2026-12-18: hockey impact shorts).
+        self.assertIsNone(rules.ski("Bauer Hockey Padded Shorts", "Protection",
+                                    "https://shop.test/products/bauer-hockey-padded-shorts", 30.0, 60.0, "", ""))
         # Only the product's own address counts, and only for protection.
         self.assertIsNone(rules.mtb("Fox Launch Knee Guard", "Protection",
                                     "https://shop.test/collections/football-sale/products/fox-launch-knee", 30.0, 60.0, "", ""))
