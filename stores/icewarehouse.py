@@ -9,7 +9,9 @@ hockey gear isn't ours. They are filed under Skate's Protection, and the
 Ski and Snowboard pages show them too (sports/snow_armor.py).
 
 robots.txt (2026-12-18) only disallows /zzz/, /mailings/, search pages and
-/SearchResults/; category pages are allowed.
+/SearchResults/; category pages are allowed. It answered a plain
+request from a cloud sandbox with 403 (2026-12-18); pages are read with the
+browser fetch Skate Warehouse uses, so check the first scrape's count.
 """
 
 import logging
