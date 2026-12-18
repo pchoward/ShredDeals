@@ -14,8 +14,8 @@ lists each product as a tile, probed with the store probe's page sample
 The page lists full-price pieces too; a tile counts only with a "was" price
 above the current one (the store's own regular price). Only back protectors
 are kept (back_protectors.is_back_protector: no jackets, chest add-ons or
-airbags). robots.txt is read first (it allows category and product pages;
-crawl delay 1 s) and pages are a few seconds apart.
+airbags). robots.txt is read first, as ShredDeals (it allows category and product
+pages; crawl delay 1 s) and pages are a few seconds apart.
 """
 
 import html as html_lib
@@ -33,8 +33,11 @@ BASE = "https://www.revzilla.com"
 PAGE = BASE + "/motorcycle-back-protectors?page={page}"
 MAX_PAGES = 10
 PAGE_DELAY = 3.0
-_USER_AGENT = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
-               "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36")
+# Our own name, as the store probe sends it: RevZilla answers it (robots.txt
+# and pages, 2026-12-18) and refuses the browser-style agent the Shopify
+# readers send (HTTP 403 on robots.txt). A refusal of this agent is a block:
+# the run fails closed and nothing is tried around it.
+_USER_AGENT = "ShredDeals/1.0 (+https://shreddeals.com; deal listings)"
 
 _TILE_START = re.compile(r'<a[^>]+class="[^"]*\bproduct-tile\b[^"]*"[^>]*>', re.I)
 _ATTR = re.compile(r'([\w-]+)="([^"]*)"')
@@ -43,6 +46,23 @@ _WAS = re.compile(r'product-tile__price-was[^>]*>(.*?)</span>\s*</span>\s*</span
 _MONEY = re.compile(r'\$\s*(?:</span>)?\s*([\d,]+(?:\.\d{2})?)')
 _PAGES = re.compile(r'[?&]page=(\d+)')
 _cache = {}
+
+
+def robots_policy():
+    """``(parser, delay)`` from RevZilla's robots.txt for our agent, or None."""
+    from urllib import robotparser
+    request = urllib.request.Request(BASE + "/robots.txt", headers={"User-Agent": _USER_AGENT, "Accept": "text/plain"})
+    try:
+        with urllib.request.urlopen(request, timeout=20) as response:
+            body = response.read(512_000).decode("utf-8", "replace")
+    except Exception as exc:
+        logger.warning("RevZilla: robots.txt unavailable (%s)", exc)
+        return None
+    if "user-agent:" not in body.lower():
+        return None
+    parser = robotparser.RobotFileParser()
+    parser.parse(body.splitlines())
+    return parser, max(PAGE_DELAY, parser.crawl_delay(_USER_AGENT) or 0)
 
 
 def _fetch(url, timeout=30):
@@ -100,8 +120,7 @@ def load(fetch=None, sleep=time.sleep, policy=None):
     if own and "tiles" in _cache:
         return _cache["tiles"]
     if policy is None:
-        from stores.shopify import robots_policy
-        policy = robots_policy(BASE)
+        policy = robots_policy()
     if policy is None:
         logger.error("RevZilla: robots.txt unreadable; not scraping this run")
         return None

@@ -145,7 +145,8 @@ class RidingAndMotoShops(unittest.TestCase):
         for title in ("Freejump Adult and Junior Airbag Vest", "Freejump Airbag Vest Replacement Cartridge",
                       "Hit Air Airbag Vest Body Protector", "Knox Urban Pro Jacket with back protector",
                       "Knox Micro-Lock Chest for Back Protector", "Charles Owen MS1 Pro Helmet", "Tipperary Eventer Vest",
-                      "Ovation Competition Pinny Number Holder for Eventing", "Horseware Amigo Turnout Blanket"):
+                      "Ovation Competition Pinny Number Holder for Eventing", "Horseware Amigo Turnout Blanket",
+                      "Acavallo Jumping Pony Half Pad - Twin-Sided Grip Gel Suede Cordura, Spine Clearance"):
             self.assertIsNone(back_protectors.part(title), title)
 
     def test_riding_shops_on_ski_moto_shops_on_mtb_protection_only(self):
@@ -154,11 +155,9 @@ class RidingAndMotoShops(unittest.TestCase):
         ski = {(s.shop.store, s.part) for s in ski_stores.scrapers() if getattr(s, "shop", None)
                and s.shop.store in {name for name, *_ in back_protectors.EQUESTRIAN}}
         self.assertEqual(ski, {(name, "Protection") for name, *_ in back_protectors.EQUESTRIAN})
-        moto = {name for name, *_ in back_protectors.MOTO}
-        mtb = {(s.shop.store, s.part) for s in mtb_stores.scrapers() if s.shop.store in moto}
-        self.assertEqual(mtb, {(name, "Protection") for name in moto})
-        self.assertIn(("RevZilla", "Protection"), {(s.name, s.part) for s in mtb_stores.all_scrapers()})
-        for store in ski_stores.RIDING_STORES + mtb_stores.MOTO_STORES:
+        mtb = {(s.name, s.part) for s in mtb_stores.all_scrapers() if s.name in back_protectors.MOTO_STORES}
+        self.assertEqual(mtb, {("RevZilla", "Protection")})
+        for store in ski_stores.RIDING_STORES:
             self.assertTrue(store.base.startswith("https://"), store.store)
             self.assertEqual(shopify_part(store, "SWING P24 Pro Back Protector"), "Protection")
             # Packs are filed before any title rule, but no Packs scraper runs here.
@@ -172,7 +171,7 @@ class RidingAndMotoShops(unittest.TestCase):
             (root / sport.data_dir / "previous_data.json").write_text("{}")
         (root / sports.MTB.data_dir).mkdir(parents=True, exist_ok=True)
         (root / sports.MTB.data_dir / "previous_data.json").write_text(json.dumps({
-            "Wind & Throttle_Protection": [armor("Knox Microlock Back Armor", "m1", ["Back & Spine"], "Wind & Throttle")],
+            "RevZilla_Protection": [armor("Knox Microlock Back Armor", "m1", ["Back & Spine"], "RevZilla")],
             "EVOC_Protection": [armor("EVOC Protector Vest Women", "m2", ["Back & Spine"], "EVOC")]}))
         data, _ = snow_armor.merged("snowboard", {}, {}, root=root)
         self.assertEqual([i["url"] for items in data.values() for i in items], ["m2"])
