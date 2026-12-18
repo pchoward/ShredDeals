@@ -46,6 +46,10 @@ _HIP = _RE(
 )
 _ANKLE = _RE(r"\bankle\s*(?:guards?|braces?|supports?|protectors?|pads?|savers?)\b")
 _SHIN = _RE(r"\bshin\s*(?:guards?|pads?|protectors?|savers?)\b")
+# Upper armor Skate has no type for (owner, 2026-12-18: skaters wear hockey
+# shoulder pads; docs/protection-policy.md): filed as Other.
+_UPPER = _RE(r"\bshoulder\s*(?:pads?|guards?|protectors?|armou?r)\b|\bchest\s*(?:protectors?|guards?)\b"
+             r"|\bback\s*protectors?\b|\bpadded\s+(?:shirts?|tops?|vests?)\b")
 # Pads that are not body protection: riser and shock pads are hardware.
 # Shoe care (owner, 2026-11-28: CCS's "Jason Markk Quick Wipes 3 Pack" read
 # as a pad set from "3 Pack") isn't protective gear.
@@ -100,6 +104,8 @@ def classify(name, product_type=""):
         return "Ankle Guards"
     if _SHIN.search(text):
         return "Shin Guards"
+    if _UPPER.search(name):
+        return "Other"
     if _GEAR_TYPE.search(kind) and re.search(r"\b(?:pads?|guards?|protect\w*)\b", name, re.IGNORECASE):
         return "Other"
     return None
