@@ -1,22 +1,24 @@
 # Promo health
 
-Written by every promo check (`promo-check.yml`, `promo_health.py`). Last check: 2026-12-17.
+Written by every promo check (`promo-check.yml`, `promo_health.py`). Last check: 2026-12-18.
 
 ## Summary
 
-- Offers listed: 12 (7 from store mail).
-- Store pages read: 56 of 56.
-- Browser read: 9 read, 3 blocked, 0 failed.
-- Store mail: 98 mails from the last 45 days.
+- Offers listed: 13 (8 from store mail).
+- Store pages read: 55 of 56.
+- Store page read issues: 1 blocked (distinguished from stores with no active promo).
+- Browser read: 5 read, 7 blocked, 0 failed.
+- Store mail: 105 mails from the last 45 days.
 
 ## Offers now
 
 | Store | Offer | Sports | Source | First seen |
 |---|---|---|---|---|
-| Cambria | Extra 10% off Leatt, no code needed, until Dec 17 | bmx, mtb | store page | 2026-12-16 |
+| Cambria | Extra 10% off Leatt, no code needed, until Dec 18 | bmx, mtb | store page | 2026-12-16 |
+| Cambria | 10% off with code LEATT10 | bmx, mtb | mail | 2026-12-18 |
 | Cambria | 10% off bikes with code MERRY10 | bmx, mtb | mail | 2026-12-15 |
 | Colorado Cyclist | 10% off eligible items with code XMAS10 | bmx, mtb | mail | 2026-12-17 |
-| Competitive Cyclist | Up to 20% off full-price items with code WINTERWATTS, until Dec 22 | mtb | mail | 2026-12-13 |
+| Competitive Cyclist | Up to 20% off full-price items with code WINTERWATTS | mtb | mail | 2026-12-13 |
 | Dan's Comp | $12 off, orders $125+ with code DEC1226 | bmx | mail | 2026-11-30 |
 | Dan's Comp | $30 off, orders $350+ with code DEC3026 | bmx | mail | 2026-11-30 |
 | Dan's Comp | $5 off, orders $50+ with code DEC526 | bmx | mail | 2026-11-30 |
@@ -37,7 +39,6 @@ Sale wording that gave no offer. Check whether it's a sale the rules miss; sign-
 | Mail 2026-12-13 | Christy Sports | High quality rentals for every season! | coupon code |
 | Browser | Christy Sports | https://www.christysports.com/learn/online-shopping-help/coupons-offers.html | coupon code |
 | Browser | Peter Glenn | https://www.peterglenn.com/ | in cart |
-| Browser | Source BMX US | https://us.sourcebmx.com/ | in cart |
 | Store page | 45NRTH | https://www.45nrth.com/ | in cart |
 | Store page | Bern | https://www.bernunlimited.com/ | at checkout |
 | Store page | Bicycle Warehouse | https://bicyclewarehouse.com/ | at checkout |
@@ -50,13 +51,21 @@ Sale wording that gave no offer. Check whether it's a sale the rules miss; sign-
 | Store page | Utah Ski | https://www.utahskis.com/ | in cart |
 | Store page | Zeitbike | https://www.zeitbike.com/ | in cart |
 
+## Store page read issues
+
+Stores that could not be read cleanly over plain HTTP (not counted as zero-promo).
+
+| Store | Status | Detail |
+|---|---|---|
+| Zumiez | blocked | HTTP 503 |
+
 ## Inbox
 
-- Received: **5** today, **43** in the last 7 days, **98** in the last 45 days.
-- Processed: **98** mails (6 welcome skipped, 0 confirmation notices, 25 yielded offers, 3 near misses in last 7d).
-- Published & excluded: **7** active email offers listed; 25 expired/stale and 0 welcome codes filtered out.
+- Received: **1** today, **50** in the last 7 days, **105** in the last 45 days.
+- Processed: **105** mails (6 welcome skipped, 0 confirmation notices, 28 yielded offers, 3 near misses in last 7d).
+- Published & excluded: **8** active email offers listed; 26 expired/stale and 0 welcome codes filtered out.
 - Rejected / intake alerts (30d): **0** (none).
-- Subscription coverage (64 stores): **19** active (<14d), **0** gone silent (>=14d), **45** never received (0 mails).
+- Subscription coverage (64 stores): **18** active (<14d), **1** gone silent (>=14d), **45** never received (0 mails).
 
 | Store | Last mail | Mails | Last offer | Offers now | Status |
 |---|---|---|---|---|---|
@@ -102,17 +111,18 @@ Sale wording that gave no offer. Check whether it's a sale the rules miss; sign-
 | The Pro Ski and Ride | never | 0 | — | 0 | never received |
 | Triple 8 | never | 0 | — | 0 | never received |
 | Troy Lee Designs | never | 0 | — | 0 | never received |
+| Universal Cycles | 2026-12-04 | 1 | — | 0 | gone silent |
 | Willis Ski and Board | never | 0 | — | 0 | never received |
 | Worldwide Cyclery | never | 0 | — | 0 | never received |
 | Zeitbike | never | 0 | — | 0 | never received |
-| 45NRTH | 2026-12-06 | 4 | — | 0 | active |
+| 45NRTH | 2026-12-17 | 5 | — | 0 | active |
 | Albe's BMX | 2026-12-17 | 3 | — | 0 | active |
 | Bikes Online | 2026-12-16 | 2 | — | 0 | active |
-| Cambria | 2026-12-16 | 6 | 2026-12-16 | 1 | active |
-| CCS | 2026-12-16 | 4 | — | 0 | active |
-| Christy Sports | 2026-12-13 | 1 | — | 0 | active |
+| Cambria | 2026-12-17 | 7 | 2026-12-17 | 2 | active |
+| CCS | 2026-12-17 | 6 | — | 0 | active |
+| Christy Sports | 2026-12-17 | 2 | — | 0 | active |
 | Colorado Cyclist | 2026-12-16 | 3 | 2026-12-14 | 1 | active |
-| Competitive Cyclist | 2026-12-17 | 30 | 2026-12-17 | 1 | active |
+| Competitive Cyclist | 2026-12-18 | 32 | 2026-12-18 | 1 | active |
 | Dan's Comp | 2026-12-17 | 11 | 2026-12-17 | 3 | active |
 | evo | 2026-12-16 | 1 | — | 0 | active |
 | Fanatik | 2026-12-17 | 2 | — | 0 | active |
@@ -121,7 +131,6 @@ Sale wording that gave no offer. Check whether it's a sale the rules miss; sign-
 | SoCal | 2026-12-14 | 1 | 2026-12-14 | 1 | active |
 | SPoT | 2026-12-15 | 2 | — | 0 | active |
 | Tactics | 2026-12-13 | 1 | — | 0 | active |
-| Universal Cycles | 2026-12-04 | 1 | — | 0 | active |
 | Utah Ski | 2026-12-13 | 1 | — | 0 | active |
 | Zumiez | 2026-12-16 | 3 | — | 0 | active |
 
@@ -133,15 +142,15 @@ None.
 
 | Store | Status | Pages |
 |---|---|---|
-| CCS | ok | 1 |
+| CCS | blocked | 0 |
 | Christy Sports | ok | 2 |
 | Competitive Cyclist | blocked | 0 |
 | Dan's Comp | blocked | 0 |
 | Jenson USA | blocked | 0 |
 | Peter Glenn | ok | 1 |
 | SkateWarehouse | ok | 1 |
-| Source BMX US | ok | 2 |
+| Source BMX US | blocked | 0 |
 | Tactics | ok | 1 |
-| Worldwide Cyclery | ok | 1 |
+| Worldwide Cyclery | blocked | 0 |
 | Zumiez | ok | 1 |
-| evo | ok | 2 |
+| evo | blocked | 0 |
