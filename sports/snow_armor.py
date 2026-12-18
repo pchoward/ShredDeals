@@ -3,7 +3,8 @@ Protection on Snowboard and Ski (owner, 2026-12-11: Snowboard had 1 armor
 listing, Ski 11, while the MTB, BMX and Skate pages held ~300 pads).
 
 When a snow page is built, Protection listings from the Skate, MTB and BMX
-catalogs that snowboarders and skiers wear are added, as saved; nothing is
+catalogs (and the other snow sport's, owner 2026-12-18) that snowboarders
+and skiers wear are added, as saved; nothing is
 scraped or stored twice (like sports/bmx_from_bike_shops.py). Kept:
 impact shorts, padded tops and vests, back protectors, wrist guards,
 shoulder pads, and soft knee pads and sleeves that go under snow pants.
@@ -34,18 +35,35 @@ _HARD = re.compile(r"\bshin\b|\bhard\s?(?:shell|cap)\b|\bcaps?\b|\bstreet\b|\bpa
 # Cycling liner shorts (a chamois, not padding) aren't either.
 _NOT_SNOW = re.compile(r"\bchest\s+guards?\b|\broost\b|\broller\s?skat\w*|\brollerskat\w*"
                        r"|\bliner\s+shorts?\b(?!.*\b(?:pad\w*|d3o|impact|armou?r)\b)", re.I)
+_CHEST_GUARD = re.compile(r"\bchest\s+guards?\b", re.I)
+_ROOST = re.compile(r"\broost\b|\bmoto\w*|\bmx\b", re.I)
 _PADDED_SHORTS = re.compile(r"\bpadded\s+(?:shorts?|pants|underwear)\b", re.I)
 _NOT_ARMOR = {"Helmets", "Goggles", "Goggle lenses", "Gloves", "Neck", "Ankles", "Shins", "Forearms"}
+
+
+def _stored_kinds(item):
+    """What the scrape found the piece protects (its description included:
+    a chest guard whose description names a back protector)."""
+    specs = item.get("technical_specs") if isinstance(item.get("technical_specs"), dict) else {}
+    found = specs.get("protects") or []
+    return set(found if isinstance(found, list) else [found])
 
 
 def snow_armor(item):
     """True when a bike or skate shop's protection piece is worn on snow."""
     name = str(item.get("name") or "")
-    kinds = set(protection.protects(name, item.get("product_type") or ""))
+    stored = _stored_kinds(item)
+    kinds = set(protection.protects(name, item.get("product_type") or "")) | stored
     if _PADDED_SHORTS.search(name):
         kinds.add("Hips & Tailbone")  # "Padded Shorts" isn't in protection's words
-    if not kinds or kinds & _NOT_ARMOR or _NOT_SNOW.search(name):
+    if not kinds or kinds & _NOT_ARMOR:
         return False
+    if _NOT_SNOW.search(name):
+        # A chest guard that is mostly a back protector (Fox Baseframe Pro
+        # Chest Guard: "EN1621-1 level 1 back protection") is worn on snow;
+        # roost guards and roller-skate gear aren't (owner, 2026-12-18).
+        if not ("Back & Spine" in stored and _CHEST_GUARD.search(name) and not _ROOST.search(name)):
+            return False
     if kinds & BODY:
         return True
     if "Knees" in kinds:
@@ -74,7 +92,11 @@ def merged(sport_id, data, history, root=None):
     have = {item.get("url") for items in data.values() if isinstance(items, list) for item in items
             if isinstance(item, dict)}
     added = 0
-    for source in (sports.SKATE, sports.MTB, sports.BMX):
+    # The other snow sport's armor too (owner, 2026-12-18: Snowboard's Back &
+    # Spine held 2 listings while Ski's held 6): a back protector sold as
+    # ski gear is worn snowboarding, and the other way round.
+    other = tuple(sport for sport in (sports.SNOWBOARD, sports.SKI) if sport.id != sport_id)
+    for source in (sports.SKATE, sports.MTB, sports.BMX) + other:
         folder = root / source.data_dir
         catalog = _read(folder / "previous_data.json", {})
         source_history = _read(folder / "price_history.json", {})
