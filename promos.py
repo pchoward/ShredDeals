@@ -146,7 +146,10 @@ def page_text(raw):
                   body)
     body = re.sub(r"<[^>]+>", " ", body)
     text = _INVISIBLE_PADDING.sub("", html_lib.unescape(described + " " + body))
-    return re.sub(r"\s+", " ", text).strip()
+    text = re.sub(r"\s+", " ", text).strip()
+    # Guard against browser innerText gluing an adjacent "COPY CODE" button
+    # onto a code (e.g. Source BMX "DISCOUNT CODE: ONEOFFCOPY CODE").
+    return re.sub(r"\b([A-Z0-9][A-Z0-9_-]{2,20})COPY(?=\s+CODE\b)", r"\1 COPY", text)
 
 
 def _valid_code(code):
@@ -305,13 +308,15 @@ _OFF_CATEGORY = re.compile(r"(?:\d{1,2}\s?%\s*off|\$\s?\d{1,3}\s*off)\s+(?:all\s
 
 
 def _category_scope(text):
-    """Narrow category right after a discount ("10% OFF ALL DECKS" -> "decks")."""
+    """Narrow category right after a discount ("10% OFF ALL DECKS" -> "decks").
+    When two offers sit within one lookback window, keep the nearest one."""
+    best = ""
     for match in _OFF_CATEGORY.finditer(text):
         tail = re.split(r"[.|!•]|\b(?:exclud|with|use|code|ends?|valid)\b", match.group(1), maxsplit=1, flags=re.I)[0]
         label = _tier_label(tail)
         if label and label not in {"sitewide", "orders"}:
-            return label
-    return ""
+            best = label
+    return best
 
 
 # Sales with no code, taken off in the cart (owner, 2026-11-25: Skate
@@ -758,6 +763,10 @@ REJECTED_CODES = {
     # Owner, 2026-12-02: worked over the Black Friday weekend, refused now,
     # though NHS's pages still show it.
     ("NHS", "SKATE20"): "2026-12-02",
+    # Malformed browser captures where adjacent "COPY CODE" buttons glued onto
+    # the real codes ONEOFF and TIGHTSPOKES (fixed in promo_capture.cjs & page_text).
+    ("Source BMX US", "ONEOFFCOPY"): "2026-12-18",
+    ("Source BMX US", "TIGHTSPOKESCOPY"): "2026-12-18",
 }
 
 
@@ -816,6 +825,47 @@ def _expired(promo, today):
     return bool(end and end < today)
 
 
+def _dedup_codeless_against_codes(items):
+    """When one store has both a codeless single-tier extra banner (e.g.
+    Cambria homepage 'Extra 10% off Leatt') and a coded offer for the same
+    brand & percent (email 'LEATT10'), copy the brand scope and end date onto
+    the coded offer and drop the misleading 'no code needed' duplicate."""
+    by_store = {}
+    for p in items:
+        by_store.setdefault(p.get("store"), []).append(p)
+    drop = set()
+    for store, group in by_store.items():
+        coded = [p for p in group if p.get("code")]
+        for auto in group:
+            if auto.get("code") or not auto.get("auto"):
+                continue
+            tiers = auto.get("tiers") or []
+            if len(tiers) != 1 or not tiers[0].get("extra"):
+                continue
+            on = str(tiers[0].get("on") or "").strip()
+            on_slug = re.sub(r"[^a-z0-9]+", "", on.lower())
+            if not on_slug or on.lower() in {"sitewide", "orders", "select items", "sale items"}:
+                continue
+            pct = auto.get("percent")
+            matches = [
+                c for c in coded
+                if c.get("percent") == pct and (
+                    re.sub(r"[^a-z0-9]+", "", str(c.get("applies_to") or "").lower()) == on_slug
+                    or (not c.get("applies_to") and len(on_slug) >= 3
+                        and on_slug in re.sub(r"[^a-z0-9]+", "", str(c.get("code") or "").lower()))
+                )
+            ]
+            if not matches:
+                continue
+            for c in matches:
+                if not c.get("applies_to"):
+                    c["applies_to"] = on
+                if not c.get("ends") and auto.get("ends"):
+                    c["ends"] = auto["ends"]
+            drop.add((store, ""))
+    return [p for p in items if (p.get("store"), p.get("code") or "") not in drop]
+
+
 def merge(previous, found, read, today, unseen_by_browser=()):
     """Today's promo list from the last one and this run's reads.
 
@@ -840,9 +890,10 @@ def merge(previous, found, read, today, unseen_by_browser=()):
             continue
         if (promo.get("last_seen") or "") >= oldest:
             result[key] = promo
-    return sorted((p for p in result.values()
-                   if (not p.get("ends") or p["ends"] >= today_s) and not _expired(p, today)),
-                  key=lambda p: (p.get("store") or "", p.get("code") or ""))
+    active = [p for p in result.values()
+              if (not p.get("ends") or p["ends"] >= today_s) and not _expired(p, today)]
+    active = _dedup_codeless_against_codes(active)
+    return sorted(active, key=lambda p: (p.get("store") or "", p.get("code") or ""))
 
 
 # Store newsletters (owner, 2026-11-27): stores we can't scrape email their

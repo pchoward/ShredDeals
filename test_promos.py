@@ -797,6 +797,40 @@ assert.deepEqual(nav.matchingPromosForItem(promos, { store: 'ExpiredShop', brand
         self.assertTrue(outcomes[0]["confirmation"])
         self.assertFalse(outcomes[0]["welcome"])
 
+    def test_glued_copy_code_button_splits_cleanly(self):
+        # Source BMX US browser capture glued inline <button>COPY CODE</button>
+        # directly onto the code ("ONEOFFCOPY CODE", "TIGHTSPOKESCOPY CODE").
+        raw = ("<main>10% OFF CUSTOM BIKES DISCOUNT CODE: ONEOFFCOPY CODE Build your dream custom BMX bike. "
+               "10% OFF CUSTOM WHEELS DISCOUNT CODE: TIGHTSPOKESCOPY CODE Build custom wheels.</main>")
+        found = promos.find(raw, self.DAY)
+        self.assertEqual([(p["code"], p["percent"], p.get("applies_to")) for p in found], [
+            ("ONEOFF", 10, "bikes"),
+            ("TIGHTSPOKES", 10, "wheels"),
+        ])
+
+    def test_merge_deduplicates_codeless_brand_banner_against_email_code(self):
+        day = datetime.date(2026, 12, 18)
+        found = [
+            {"store": "Cambria", "code": "", "auto": True, "ends": "2026-12-18", "percent": 10,
+             "tiers": [{"percent": 10, "on": "Leatt", "extra": True}], "sports": ["bmx", "mtb"]},
+            {"store": "Cambria", "code": "LEATT10", "ends": "", "percent": 10,
+             "source": "email", "sports": ["bmx", "mtb"]},
+            {"store": "Cambria", "code": "MERRY10", "ends": "", "percent": 10, "applies_to": "bikes",
+             "source": "email", "sports": ["bmx", "mtb"]},
+            # Distinct sitewide codeless sale must NOT be removed.
+            {"store": "SkateWarehouse", "code": "", "auto": True, "ends": "", "percent": 20,
+             "tiers": [{"percent": 20, "on": "sitewide"}], "sports": ["skate"]},
+        ]
+        merged = promos.merge([], found, {"Cambria", "SkateWarehouse"}, day)
+        cambria = [p for p in merged if p["store"] == "Cambria"]
+        self.assertEqual([p["code"] for p in cambria], ["LEATT10", "MERRY10"])
+        leatt = next(p for p in cambria if p["code"] == "LEATT10")
+        self.assertEqual(leatt["applies_to"], "Leatt")
+        self.assertEqual(leatt["ends"], "2026-12-18")
+        self.assertEqual(promos.describe(leatt), "10% off Leatt with code LEATT10, until Dec 18")
+        self.assertEqual(len([p for p in merged if p["store"] == "SkateWarehouse"]), 1)
+
+
 
 
 
