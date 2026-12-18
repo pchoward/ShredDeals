@@ -186,7 +186,8 @@ class RevZillaScraper(Scraper):
             if not self._keep(name, url, f"{price:.2f}", f"{was:.2f}"):
                 continue
             item = {"name": name, "url": url, "price_new": f"{price:.2f}", "price_old": f"{was:.2f}",
-                    "availability": "Check store", "part": self.part, "store": STORE, "discount_source": "was_price"}
+                    "availability": "Check store", "part": self.part, "store": STORE, "discount_source": "was_price",
+                    "product_type": back_protectors.MOTO_TYPE}
             if tile["brand"]:
                 item["brand"] = tile["brand"]
             if tile["image"]:

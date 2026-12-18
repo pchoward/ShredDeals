@@ -161,8 +161,12 @@ class RidingAndMotoShops(unittest.TestCase):
             self.assertTrue(store.base.startswith("https://"), store.store)
             self.assertEqual(shopify_part(store, "SWING P24 Pro Back Protector"), "Protection")
             # Packs are filed before any title rule, but no Packs scraper runs here.
-            self.assertNotEqual(shopify_part(store, "Dover Saddlery Hiking Backpack 25L"), "Protection")
+            self.assertNotEqual(shopify_part(store, "Osprey Hiking Backpack 25L"), "Protection")
             self.assertIsNone(shopify_part(store, "Ariat Heritage Paddock Boots"))
+            item = {"part": "Protection"}
+            store.details(item, {"title": "SWING P24 Pro Back Protector", "product_type": "Clothing & Footwear",
+                                 "variants": [], "tags": []}, "clothing footwear")
+            self.assertEqual(item["product_type"], "Equestrian body protector")
 
     def test_moto_back_protectors_stay_off_snow_pages(self):
         root = Path(tempfile.mkdtemp())
@@ -220,6 +224,7 @@ class RevZillaReader(unittest.TestCase):
         self.assertEqual((item["price_new"], item["price_old"], item["store"]), ("89.99", "119.99", "RevZilla"))
         self.assertEqual(item["url"], "https://www.revzilla.com/motorcycle/knox-microlock-back-protector")
         self.assertIn("Back & Spine", item["technical_specs"]["protects"])
+        self.assertEqual(item["product_type"], "Motorcycle back protector")
 
     def test_load_follows_pages_and_robots(self):
         from urllib.robotparser import RobotFileParser

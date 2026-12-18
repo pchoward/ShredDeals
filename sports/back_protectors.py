@@ -41,10 +41,9 @@ def part(title):
 # (name, base, collection, more collections, max pages). Whole catalogs where
 # protectors have no sale collection of their own: only marked-down
 # variants count, as in any sale feed.
+# Dover Saddlery was tried 2026-12-18 and left out: its collection feeds and
+# whole catalog came back empty to our reader.
 EQUESTRIAN = (
-    # Dover Saddlery: protectors sit in helmets-protective-gear, whose feed
-    # (and "all"'s) is empty; its whole catalog (products.json) is read too.
-    ("Dover Saddlery", "https://www.doversaddlery.com", "helmets-protective-gear", (), 100),
     # Schneiders Saddlery: equestrian safety vests, plus its markdowns.
     ("Schneiders", "https://www.sstack.com", "equestrian-safety-vests", ("all-markdowns",), shopify.MAX_PAGES),
     # GS Equestrian US: Swing back protectors (P24 Flex, Pro, Max).
@@ -56,13 +55,9 @@ EQUESTRIAN = (
 MOTO_STORES = frozenset({"RevZilla"})
 
 
-_WHOLE_SITE = {"Dover Saddlery"}
-
-
 def _store(spec, sport, **options):
     name, base, collection, more, max_pages = spec
     return shopify.ShopifyStore(name, name, base, collection=collection, more_collections=more, types={},
-                                whole_site=name in _WHOLE_SITE,
                                 type_part=lambda kind: shopify.BY_TITLE, title_part=part, unknown_by_title=True,
                                 brand_of=brands.for_sport(sport), max_pages=max_pages,
                                 **options)
@@ -73,7 +68,17 @@ def _store(spec, sport, **options):
 PARTS = ("Protection",)
 
 
+# The sport a shop's pieces are made for, as their product type, so the
+# crossover rules (sports/crossover.py, PR 591) route and badge them even
+# when the title doesn't say "equestrian" or "motorcycle".
+EQUESTRIAN_TYPE = "Equestrian body protector"
+MOTO_TYPE = "Motorcycle back protector"
+
+
 def ski_stores(details):
     """The horse-riding shops, read for Ski."""
-    return tuple(_store(spec, sports.SKI, details=details) for spec in EQUESTRIAN)
+    def riding_details(item, product, type_key):
+        details(item, product, type_key)
+        item["product_type"] = EQUESTRIAN_TYPE
+    return tuple(_store(spec, sports.SKI, details=riding_details) for spec in EQUESTRIAN)
 
