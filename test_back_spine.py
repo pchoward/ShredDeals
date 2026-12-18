@@ -135,5 +135,26 @@ class SkiShopsReadBackProtectors(unittest.TestCase):
         self.assertIn("accessories-body-armor", skiessentials.COLLECTIONS)
 
 
+class TeamSportPads(unittest.TestCase):
+    def test_basketball_tank_left_out_everywhere(self):
+        from sports import rules
+        url = "https://www.g-form.com/products/team-pro-basketball-sport-tank-top"
+        for rule in (rules.mtb, rules.bmx, rules.ski, rules.snowboard):
+            reason = rule("G-Form Padded Compression Shirt", "Protection", url, 30.0, 60.0, "", "")
+            self.assertEqual(reason, "catalog scope: another sport's protection", rule.__name__)
+
+    def test_riding_pads_and_other_parts_kept(self):
+        from sports import rules
+        self.assertIsNone(rules.mtb("G-Form Pro-X3 Knee Guard", "Protection",
+                                    "https://www.g-form.com/products/pro-x3-knee-guard", 30.0, 60.0, "", ""))
+        # "Rugby" is a Troy Lee colourway, not a sport here.
+        self.assertIsNone(rules.mtb("Troy Lee Designs Womens Luxe Glove Rugby Black", "Protection",
+                                    "https://www.troyleedesigns.com/products/sp22-womens-luxe-rugby-glove-black",
+                                    30.0, 60.0, "", ""))
+        # Only the product's own address counts, and only for protection.
+        self.assertIsNone(rules.mtb("Fox Launch Knee Guard", "Protection",
+                                    "https://shop.test/collections/football-sale/products/fox-launch-knee", 30.0, 60.0, "", ""))
+
+
 if __name__ == "__main__":
     unittest.main()

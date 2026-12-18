@@ -23,10 +23,19 @@ def _apparel(sport, name, part, product_type, price_new, price_old):
     return apparel.rule_reason(sport.id, name, product_type, price_new, price_old)
 
 
-def _basic(sport, name, part, product_type=""):
+# Team-sport pads from the multisport brands (owner, 2026-12-18: G-Form's
+# "Padded Compression Shirt" on MTB and BMX was its basketball tank; only the
+# product's own address, "team-pro-basketball-sport-tank-top", says so).
+_TEAM_SPORT_URL = re.compile(r"/products/[^?#]*\b(?:basketball|volleyball|football|soccer|baseball|softball|lacrosse"
+                             r"|hockey|wrestling)\b", re.I)
+
+
+def _basic(sport, name, part, product_type="", url=""):
     name = normalize_product_name(name)
     if not name:
         return "missing name"
+    if part == "Protection" and _TEAM_SPORT_URL.search(str(url or "")):
+        return "catalog scope: another sport's protection"
     # Explicit Shopify types can bypass title classification. Keep shared
     # pads, helmets and packs eligible, but never import skateboard hardware.
     if sport.id in ("bmx", "mtb") and part in ("Wheels", "Wheel Parts", "Frames", "Frames & Forks", "Drivetrain"):
@@ -93,7 +102,7 @@ def bmx(name, part, url="", price_new=None, price_old=None, description="", prod
     # pedals. Not packs, whose colours can read "gravel".
     if part != "Packs" and _BMX_ROAD.search(name or ""):
         return "road or gravel part"
-    reason = _basic(sports.BMX, name, part, product_type)
+    reason = _basic(sports.BMX, name, part, product_type, url)
     if reason is None and part == "Protection":
         # Helmet replacement pads, visors, straps: protection only when it
         # says what it protects (owner, 2026-11-03).
@@ -121,7 +130,7 @@ def ski(name, part, url="", price_new=None, price_old=None, description="", prod
         return "swim gear"
     if part in ("Helmets", "Protection") and _bike_only_helmet(name, part, description):
         return "bike helmet"
-    return _basic(sports.SKI, name, part)
+    return _basic(sports.SKI, name, part, url=url)
 
 
 _SWIM = re.compile(r"\bswim(?:ming)?\b", re.I)
@@ -167,9 +176,9 @@ def snowboard(name, part, url="", price_new=None, price_old=None, description=""
     # Snowskates, sleds and kids' toy boards aren't snowboards.
     if part == "Snowboards" and re.search(r"\bsnow\s*skates?\b|\bsleds?\b|\bsnow\s*decks?\b|\btoy\b", name or "", re.I):
         return "not a snowboard"
-    return _basic(sports.SNOWBOARD, name, part)
+    return _basic(sports.SNOWBOARD, name, part, url=url)
 
 
 def mtb(name, part, url="", price_new=None, price_old=None, description="", product_type=""):
     import sports
-    return _basic(sports.MTB, name, part, product_type)
+    return _basic(sports.MTB, name, part, product_type, url)
