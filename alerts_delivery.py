@@ -111,6 +111,8 @@ STORE_HOSTS = frozenset({
     "www.theproskiandride.com", "www.triple8.com", "www.troyleedesigns.com", "www.universalcycles.com",
     "www.utahskis.com", "www.willisskiandboard.com", "www.worldwidecyclery.com", "www.zeitbike.com",
     "www.zumiez.com", "zeitbike.com", "zumiez.com",
+    # Back protectors from riding and motorcycle shops (owner, 2026-12-18).
+    "revzilla.com", "www.revzilla.com", "sstack.com", "www.sstack.com", "us.gsequestrian.com",
 })
 _TEXT = {"brand": 60, "name": 80, "note": 80, "label": 120}
 _WIDTHS = ("width", "min_width", "max_width", "back_in_stock_width")
