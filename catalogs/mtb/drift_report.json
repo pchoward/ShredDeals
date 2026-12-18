@@ -1,107 +1,83 @@
 {
-  "checked_at": "2026-12-17T06:25:04+00:00",
+  "checked_at": "2026-12-18T01:30:39+00:00",
   "counts": {
-    "action": 0,
-    "watch": 12
+    "action": 9,
+    "watch": 0
   },
-  "date": "2026-12-17",
+  "date": "2026-12-18",
   "findings": [
-    {
-      "key": "Universal Cycles_Bikes",
-      "kind": "held",
-      "level": "watch",
-      "reason": "whole_store_empty",
-      "runs": 1,
-      "store": "Universal Cycles"
-    },
     {
       "key": "Universal Cycles_Brakes",
       "kind": "held",
-      "level": "watch",
-      "reason": "whole_store_empty",
-      "runs": 1,
+      "level": "action",
+      "reason": "empty_catalog_drop",
+      "runs": 2,
       "store": "Universal Cycles"
     },
     {
       "key": "Universal Cycles_Cockpit",
       "kind": "held",
-      "level": "watch",
-      "reason": "whole_store_empty",
-      "runs": 1,
+      "level": "action",
+      "reason": "empty_catalog_drop",
+      "runs": 2,
       "store": "Universal Cycles"
     },
     {
       "key": "Universal Cycles_Drivetrain",
       "kind": "held",
-      "level": "watch",
-      "reason": "whole_store_empty",
-      "runs": 1,
+      "level": "action",
+      "reason": "empty_catalog_drop",
+      "runs": 2,
       "store": "Universal Cycles"
     },
     {
       "key": "Universal Cycles_Forks & Shocks",
       "kind": "held",
-      "level": "watch",
-      "reason": "whole_store_empty",
-      "runs": 1,
+      "level": "action",
+      "reason": "empty_catalog_drop",
+      "runs": 2,
       "store": "Universal Cycles"
     },
     {
       "key": "Universal Cycles_Frames",
       "kind": "held",
-      "level": "watch",
-      "reason": "whole_store_empty",
-      "runs": 1,
-      "store": "Universal Cycles"
-    },
-    {
-      "key": "Universal Cycles_Packs",
-      "kind": "held",
-      "level": "watch",
-      "reason": "whole_store_empty",
-      "runs": 1,
+      "level": "action",
+      "reason": "empty_catalog_drop",
+      "runs": 2,
       "store": "Universal Cycles"
     },
     {
       "key": "Universal Cycles_Pedals",
       "kind": "held",
-      "level": "watch",
-      "reason": "whole_store_empty",
-      "runs": 1,
+      "level": "action",
+      "reason": "empty_catalog_drop",
+      "runs": 2,
       "store": "Universal Cycles"
     },
     {
       "key": "Universal Cycles_Protection",
       "kind": "held",
-      "level": "watch",
-      "reason": "whole_store_empty",
-      "runs": 1,
+      "level": "action",
+      "reason": "empty_catalog_drop",
+      "runs": 2,
       "store": "Universal Cycles"
     },
     {
       "key": "Universal Cycles_Tires",
       "kind": "held",
-      "level": "watch",
-      "reason": "whole_store_empty",
-      "runs": 1,
-      "store": "Universal Cycles"
-    },
-    {
-      "key": "Universal Cycles_Tools & Care",
-      "kind": "held",
-      "level": "watch",
-      "reason": "whole_store_empty",
-      "runs": 1,
+      "level": "action",
+      "reason": "empty_catalog_drop",
+      "runs": 2,
       "store": "Universal Cycles"
     },
     {
       "key": "Universal Cycles_Wheels",
       "kind": "held",
-      "level": "watch",
-      "reason": "whole_store_empty",
-      "runs": 1,
+      "level": "action",
+      "reason": "empty_catalog_drop",
+      "runs": 2,
       "store": "Universal Cycles"
     }
   ],
-  "last_scrape": "2026-12-17T06:15:45+00:00"
+  "last_scrape": "2026-12-18T01:19:55+00:00"
 }
