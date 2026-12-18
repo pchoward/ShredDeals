@@ -30,11 +30,17 @@ BASE = "https://www.skiessentials.com"
 # packages 66, bindings 24, helmets 33, goggles 8; then the outlet. Each is
 # read to its first 48, so big ones (skis) are only partly covered.
 COLLECTIONS = ("sale-alpine-skis", "sale-alpine-ski-boots", "sale-alpine-ski-bindings",
-               "sale-alpine-ski-binding-combos", "sale-alpine-ski-packages", "sale-helmets", "sale-goggles", "outlet")
+               "sale-alpine-ski-binding-combos", "sale-alpine-ski-packages", "sale-helmets", "sale-goggles", "outlet",
+               # Back protectors and race armor (owner, 2026-12-18: none of its
+               # POC, Shred or Leki vests were listed). Not a sale collection:
+               # only its marked-down pieces are kept, as everywhere.
+               "accessories-body-armor")
 PAGE_DELAY = 2.0
 
 _PATH_PARTS = ((r">\s*ski\b", "Skis"), (r">\s*boot\b", "Boots"), (r">\s*binding", "Bindings"),
-               (r">\s*pole", "Poles"), (r">\s*helmet", "Helmets"), (r">\s*goggle", "Protection"))
+               (r">\s*pole", "Poles"), (r">\s*helmet", "Helmets"), (r">\s*goggle", "Protection"),
+               # "Alpine Ski > Protection > Race > Back Protector" (POC Spine VPD Vest).
+               (r">\s*protection\b", "Protection"))
 
 
 def path_part(product_type):

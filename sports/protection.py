@@ -224,6 +224,45 @@ def rotational(title, product_type="", description=""):
     return [label for label, pattern in _ROTATIONAL if pattern.search(text)]
 
 
+# Upper-body armor that also covers the back (owner, 2026-12-18: tops filed
+# only under Chest & Ribs). Titles rarely say it ("Fox Baseframe Pro Chest
+# Guard", "Leatt 3.0 Fusion Vest", "iXS Hammer Evo Upper Protective"); the
+# maker's description does: "EN1621-1 level 1 back protection", "Back, spine,
+# shoulders, chest, and elbows in one garment", "sliding hard shell covering
+# chest and back", "Armadillo spinal protection", "level 2 back protector".
+# EN 1621-2 is the back protector standard. A top whose description names
+# no back padding (Triple 8 BashGuard: "sternum, rib, and shoulders") stays
+# Chest & Ribs only.
+_BODY_LIST = r"(?:chest|sternum|shoulders?|elbows?|ribs?|neck|flank|collarbones?|forearms?|abdomen|hips?|kidneys?)"
+_BACK_IN_DESCRIPTION = re.compile(
+    r"\ben[\s-]?1621-2\b"
+    r"|\b(?:back|spine|spinal)\s*(?:protectors?|protection|pads?|plates?|guards?|armou?r|inserts?|shells?|foam)\b"
+    r"|\bspinal\b|\bspine\b"
+    rf"|\b{_BODY_LIST}(?:\s*(?:,|&|/|\band\b)\s*(?:the\s+)?(?:\w+\s*(?:,|&|/|\band\b)\s*){{0,5}})back\b"
+    r"(?!\s*(?:pockets?|panels?|zips?|of\b|to\b|side|seams?|hem|length|vents?))"
+    rf"|\bback\s*(?:,|&|/|\band\b)\s*(?:the\s+)?{_BODY_LIST}\b",
+    re.I)
+# Pieces worn on the torso, whose description is read for back protection.
+_TORSO = {"Chest & Ribs", "Shoulders"}
+
+
+def covers_back(description):
+    """True when a torso piece's description says it protects the back."""
+    return bool(_BACK_IN_DESCRIPTION.search(str(description or "")[:3000]))
+
+
+def _with_back(kinds, title, description):
+    """``kinds`` plus Back & Spine when an upper-body top's description
+    names back protection (see _BACK_IN_DESCRIPTION), in sidebar order."""
+    if "Back & Spine" in kinds or not set(kinds) & _TORSO or not covers_back(description):
+        return kinds
+    if re.search(r"\broost\b", str(title or ""), re.I):
+        return kinds  # moto roost deflectors: a back plate is for roost, not falls
+    order = [label for label, _ in PARTS]
+    return sorted(set(kinds) | {"Back & Spine"},
+                  key=lambda label: order.index(label) if label in order else len(order))
+
+
 def fields(title, product_type="", description="", sport="", default=None):
     """{filter key: [values]} for one protection listing. ``default`` names
     the kind when the store's category already says it (Ski "Helmets")."""
@@ -231,6 +270,9 @@ def fields(title, product_type="", description="", sport="", default=None):
     # When the store's category already names the kind, its description is
     # not mined for others ("...pairs well with our gloves").
     kinds = (protects(title, product_type) or [default]) if default else protects(title, product_type, description)
+    # A chest guard or padded top whose description says it protects the back
+    # too also shows under Back & Spine.
+    kinds = _with_back(kinds, title, description)
     if kinds:
         found["protects"] = kinds
         found["age"] = [age(title)]
