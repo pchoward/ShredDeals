@@ -223,31 +223,143 @@
         "Fanatik": 18,
         "Bike Mart": 3666
       }
+    },
+    {
+      "date": "2026-12-19",
+      "results": {
+        "Bicycle Warehouse_Sneakers": {
+          "count": 10,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 10.0,
+            "baseline_samples": 2,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 10,
+            "percentage_change": 0.0,
+            "reason": "insufficient_history"
+          }
+        },
+        "Bike Mart_Sneakers": {
+          "count": 15,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 16.5,
+            "baseline_samples": 2,
+            "median_absolute_deviation": 0.5,
+            "actual_count": 15,
+            "percentage_change": -9.1,
+            "reason": "insufficient_history"
+          }
+        },
+        "Cambria_Sneakers": {
+          "count": 110,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 110.0,
+            "baseline_samples": 2,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 110,
+            "percentage_change": 0.0,
+            "reason": "insufficient_history"
+          }
+        },
+        "Colorado Cyclist_Sneakers": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 0.0,
+            "baseline_samples": 2,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "insufficient_history"
+          }
+        },
+        "Endura_Sneakers": {
+          "count": 6,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 6.0,
+            "baseline_samples": 2,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 6,
+            "percentage_change": 0.0,
+            "reason": "insufficient_history"
+          }
+        },
+        "Fanatik_Sneakers": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 0.0,
+            "baseline_samples": 2,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "insufficient_history"
+          }
+        },
+        "Mike's Bikes_Sneakers": {
+          "count": 6,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 6.0,
+            "baseline_samples": 2,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 6,
+            "percentage_change": 0.0,
+            "reason": "insufficient_history"
+          }
+        },
+        "evo_Sneakers": {
+          "count": 27,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 27.0,
+            "baseline_samples": 2,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 27,
+            "percentage_change": 0.0,
+            "reason": "insufficient_history"
+          }
+        }
+      },
+      "scanned_at": "2026-12-19T17:43:32+00:00",
+      "feeds": {
+        "Cambria": 366,
+        "Colorado Cyclist": 297,
+        "evo": 319,
+        "Endura": 15,
+        "Mike's Bikes": 605,
+        "Bicycle Warehouse": 562,
+        "Fanatik": 22,
+        "Bike Mart": 3619
+      }
     }
   ],
   "baseline": {
     "Bicycle Warehouse_Sneakers": {
-      "date": "2026-12-18",
+      "date": "2026-12-19",
       "count": 10
     },
     "Bike Mart_Sneakers": {
-      "date": "2026-12-18",
-      "count": 16
+      "date": "2026-12-19",
+      "count": 15
     },
     "Cambria_Sneakers": {
-      "date": "2026-12-18",
+      "date": "2026-12-19",
       "count": 110
     },
     "Endura_Sneakers": {
-      "date": "2026-12-18",
+      "date": "2026-12-19",
       "count": 6
     },
     "Mike's Bikes_Sneakers": {
-      "date": "2026-12-18",
+      "date": "2026-12-19",
       "count": 6
     },
     "evo_Sneakers": {
-      "date": "2026-12-18",
+      "date": "2026-12-19",
       "count": 27
     }
   },
@@ -260,6 +372,10 @@
       {
         "date": "2026-12-18",
         "count": 10
+      },
+      {
+        "date": "2026-12-19",
+        "count": 10
       }
     ],
     "Bike Mart_Sneakers": [
@@ -270,6 +386,10 @@
       {
         "date": "2026-12-18",
         "count": 16
+      },
+      {
+        "date": "2026-12-19",
+        "count": 15
       }
     ],
     "Cambria_Sneakers": [
@@ -279,6 +399,10 @@
       },
       {
         "date": "2026-12-18",
+        "count": 110
+      },
+      {
+        "date": "2026-12-19",
         "count": 110
       }
     ],
@@ -290,6 +414,10 @@
       {
         "date": "2026-12-18",
         "count": 0
+      },
+      {
+        "date": "2026-12-19",
+        "count": 0
       }
     ],
     "Endura_Sneakers": [
@@ -299,6 +427,10 @@
       },
       {
         "date": "2026-12-18",
+        "count": 6
+      },
+      {
+        "date": "2026-12-19",
         "count": 6
       }
     ],
@@ -310,6 +442,10 @@
       {
         "date": "2026-12-18",
         "count": 0
+      },
+      {
+        "date": "2026-12-19",
+        "count": 0
       }
     ],
     "Mike's Bikes_Sneakers": [
@@ -320,6 +456,10 @@
       {
         "date": "2026-12-18",
         "count": 6
+      },
+      {
+        "date": "2026-12-19",
+        "count": 6
       }
     ],
     "evo_Sneakers": [
@@ -329,6 +469,10 @@
       },
       {
         "date": "2026-12-18",
+        "count": 27
+      },
+      {
+        "date": "2026-12-19",
         "count": 27
       }
     ]

@@ -1037,32 +1037,88 @@
         "Kinetic": 272,
         "NHS": 1345
       }
+    },
+    {
+      "date": "2026-12-19",
+      "results": {
+        "Exodus_Apparel": {
+          "count": 211,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 235.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 11.5,
+            "actual_count": 211,
+            "percentage_change": -10.2,
+            "reason": "normal_variation"
+          }
+        },
+        "Kinetic_Apparel": {
+          "count": 66,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 73.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 3.0,
+            "actual_count": 66,
+            "percentage_change": -9.6,
+            "reason": "normal_variation"
+          }
+        },
+        "NHS_Apparel": {
+          "count": 261,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 258.5,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 1.5,
+            "actual_count": 261,
+            "percentage_change": 1.0,
+            "reason": "normal_variation"
+          }
+        },
+        "SPoT_Apparel": {
+          "count": 99,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 98.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 2.0,
+            "actual_count": 99,
+            "percentage_change": 1.0,
+            "reason": "normal_variation"
+          }
+        }
+      },
+      "scanned_at": "2026-12-19T17:41:17+00:00",
+      "feeds": {
+        "SPoT": 252,
+        "Exodus": 1457,
+        "Kinetic": 272,
+        "NHS": 1346
+      }
     }
   ],
   "baseline": {
     "Exodus_Apparel": {
-      "date": "2026-12-18",
-      "count": 214
+      "date": "2026-12-19",
+      "count": 211
     },
     "Kinetic_Apparel": {
-      "date": "2026-12-18",
+      "date": "2026-12-19",
       "count": 66
     },
     "SPoT_Apparel": {
-      "date": "2026-12-18",
-      "count": 100
+      "date": "2026-12-19",
+      "count": 99
     },
     "NHS_Apparel": {
-      "date": "2026-12-18",
-      "count": 257
+      "date": "2026-12-19",
+      "count": 261
     }
   },
   "completeness_baseline": {
     "Exodus_Apparel": [
-      {
-        "date": "2026-12-03",
-        "count": 246
-      },
       {
         "date": "2026-12-04",
         "count": 244
@@ -1114,13 +1170,13 @@
       {
         "date": "2026-12-18",
         "count": 214
+      },
+      {
+        "date": "2026-12-19",
+        "count": 211
       }
     ],
     "Kinetic_Apparel": [
-      {
-        "date": "2026-12-03",
-        "count": 76
-      },
       {
         "date": "2026-12-04",
         "count": 76
@@ -1172,13 +1228,13 @@
       {
         "date": "2026-12-18",
         "count": 66
+      },
+      {
+        "date": "2026-12-19",
+        "count": 66
       }
     ],
     "NHS_Apparel": [
-      {
-        "date": "2026-12-03",
-        "count": 262
-      },
       {
         "date": "2026-12-04",
         "count": 262
@@ -1230,13 +1286,13 @@
       {
         "date": "2026-12-18",
         "count": 257
+      },
+      {
+        "date": "2026-12-19",
+        "count": 261
       }
     ],
     "SPoT_Apparel": [
-      {
-        "date": "2026-12-03",
-        "count": 98
-      },
       {
         "date": "2026-12-04",
         "count": 100
@@ -1288,6 +1344,10 @@
       {
         "date": "2026-12-18",
         "count": 100
+      },
+      {
+        "date": "2026-12-19",
+        "count": 99
       }
     ]
   }
