@@ -1,22 +1,22 @@
 {
-  "checked_at": "2026-12-18T14:26:23+00:00",
+  "checked_at": "2026-12-19T13:48:12+00:00",
   "counts": {
-    "action": 0,
-    "watch": 5
+    "action": 1,
+    "watch": 4
   },
-  "date": "2026-12-18",
+  "date": "2026-12-19",
   "findings": [
     {
       "key": "SkateWarehouse_Trucks",
       "kind": "held",
-      "level": "watch",
+      "level": "action",
       "reason": "partial_catalog_drop",
-      "runs": 1,
+      "runs": 2,
       "store": "SkateWarehouse"
     },
     {
       "change": "rise",
-      "count": 173,
+      "count": 171,
       "kind": "volume",
       "level": "watch",
       "median": 71,
@@ -24,7 +24,7 @@
     },
     {
       "change": "rise",
-      "count": 89,
+      "count": 88,
       "kind": "volume",
       "level": "watch",
       "median": 22,
@@ -40,12 +40,12 @@
     },
     {
       "change": "rise",
-      "count": 557,
+      "count": 553,
       "kind": "volume",
       "level": "watch",
       "median": 271,
       "store": "TGM"
     }
   ],
-  "last_scrape": "2026-12-18T13:49:08+00:00"
+  "last_scrape": "2026-12-19T13:12:44+00:00"
 }
