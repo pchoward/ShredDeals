@@ -86441,7 +86441,7 @@
     "observation_count": 30,
     "all_time_low": 5.93,
     "all_time_low_date": "2026-12-18",
-    "stage": "new",
+    "stage": "all_time_low",
     "image": "https://cdn.shopify.com/s/files/1/0705/8928/4605/files/bontrager-line-dropper-seatpost-cartridge-585442-1.png?v=1761060607",
     "prices": {
       "2026-11-12": 14.93,
@@ -86473,7 +86473,7 @@
       "2026-12-16": 16.93,
       "2026-12-17": 16.93,
       "2026-12-18": 5.93,
-      "2026-12-19": 16.93
+      "2026-12-19": 5.93
     }
   },
   "https://www.bikemart.com/products/maxxis-aggressor-tire-26x2-3-exo-tr": {
@@ -117915,6 +117915,7 @@
     "observation_count": 1,
     "all_time_low": 48.49,
     "all_time_low_date": "2026-12-19",
+    "stage": "new",
     "image": "https://cdn.shopify.com/s/files/1/0705/8928/4605/files/37539.jpg?v=1762269310",
     "spec_offers": [
       {
@@ -117928,8 +117929,7 @@
     ],
     "prices": {
       "2026-12-19": 48.49
-    },
-    "stage": "new"
+    }
   },
   "https://www.bikemart.com/products/origin8-ss-1101-single-speed-hubs-hub-front-36h-100": {
     "name": "Origin8 SS-1101 Single Speed Hubs hub front 36H 100",
@@ -126280,10 +126280,10 @@
     "first_seen": "2026-11-12",
     "last_seen": "2026-12-19",
     "observation_count": 38,
-    "all_time_low": 94.86,
-    "all_time_low_date": "2026-11-12",
+    "all_time_low": 93.93,
+    "all_time_low_date": "2026-12-19",
     "stage": "all_time_low",
-    "image": "https://cdn.shopify.com/s/files/1/0705/8928/4605/files/TR8934.jpg?v=1762253686",
+    "image": "https://cdn.shopify.com/s/files/1/0705/8928/4605/files/TR8932.jpg?v=1762253686",
     "prices": {
       "2026-11-12": 94.86,
       "2026-11-13": 94.86,
@@ -126322,7 +126322,7 @@
       "2026-12-16": 94.86,
       "2026-12-17": 94.86,
       "2026-12-18": 94.86,
-      "2026-12-19": 94.86
+      "2026-12-19": 93.93
     }
   },
   "https://www.bikemart.com/products/schwalbe-big-apple-tire-16-x-2-clincher-wire-blk-reflective-performance-endurance-raceguard": {
@@ -135985,6 +135985,22 @@
       "2026-12-19": 9.99
     }
   },
+  "https://www.bikemart.com/products/tektro-caliper-brake-for-beach-cruiser-26-wheel-79-99-mm-reach": {
+    "name": "Tektro Caliper Brake for Beach Cruiser - 26\" Wheel 79-99 mm Reach",
+    "store": "Bike Mart",
+    "part": "Brakes",
+    "first_seen": "2026-12-19",
+    "last_seen": "2026-12-19",
+    "observation_count": 1,
+    "all_time_low": 19.7,
+    "all_time_low_date": "2026-12-19",
+    "image": "https://cdn.shopify.com/s/files/1/0705/8928/4605/files/BR1050.jpg?v=1762299841",
+    "length": 26.0,
+    "prices": {
+      "2026-12-19": 19.7
+    },
+    "stage": "new"
+  },
   "https://www.bikemart.com/products/tektro-d40-11-disc-brake-pads-metal-ceramic-compound-for-use-dorado-hd-e710-disc-brakes": {
     "name": "Tektro D40.11 Disc Brake Pads - Metal/Ceramic Compound For Use Dorado HD-E710 Disc Brakes",
     "store": "Bike Mart",
@@ -139750,13 +139766,11 @@
     "store": "Bike Mart",
     "part": "Cockpit",
     "first_seen": "2026-11-14",
-    "last_seen": "2026-12-18",
-    "observation_count": 21,
+    "last_seen": "2026-12-19",
+    "observation_count": 22,
     "all_time_low": 94.95,
     "all_time_low_date": "2026-11-14",
     "stage": "all_time_low",
-    "miss_streak": 1,
-    "miss_day": "2026-12-19",
     "image": "https://cdn.shopify.com/s/files/1/0705/8928/4605/files/SA1191.jpg?v=1762331072",
     "prices": {
       "2026-11-14": 94.95,
@@ -139779,7 +139793,8 @@
       "2026-12-15": 94.95,
       "2026-12-16": 94.95,
       "2026-12-17": 94.95,
-      "2026-12-18": 94.95
+      "2026-12-18": 94.95,
+      "2026-12-19": 94.95
     }
   },
   "https://www.bikemart.com/products/wtb-groov-e-tire-29-x-2-4-clincher-wire-comp-dna-fg-w-reflective": {
@@ -148523,6 +148538,8 @@
     "all_time_low": 39.99,
     "all_time_low_date": "2026-11-26",
     "stage": "all_time_low",
+    "miss_streak": 1,
+    "miss_day": "2026-12-19",
     "image": "https://cdn.shopify.com/s/files/1/0847/4066/9732/files/ixs-hammer-evo-protection-jacket-liquid-life.jpg?v=1767211366",
     "prices": {
       "2026-11-03": 49.99,
@@ -200101,6 +200118,8 @@
     "all_time_low": 180.0,
     "all_time_low_date": "2026-11-27",
     "stage": "price_drop",
+    "miss_streak": 1,
+    "miss_day": "2026-12-19",
     "image": "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-708568.jpg?v=1767746143",
     "prices": {
       "2026-11-22": 195.0,
@@ -235891,6 +235910,8 @@
     "all_time_low": 135.0,
     "all_time_low_date": "2026-12-12",
     "stage": "all_time_low",
+    "miss_streak": 1,
+    "miss_day": "2026-12-19",
     "image": "https://cdn.shopify.com/s/files/1/0904/4132/files/era-handlebar-55mm-red-hero-pdpa-3x_a8c652a1-5ff7-4387-a2f8-f52fc4a70c8b.png?v=1796942394",
     "prices": {
       "2026-12-12": 135.0,
@@ -259724,6 +259745,21 @@
       "2026-11-09": 124.99
     }
   },
+  "https://www.thelostco.com/products/anodized-bling-kit": {
+    "name": "Wolf Tooth Anodized Bling Kit",
+    "store": "The Lost Co.",
+    "part": "Cockpit",
+    "first_seen": "2026-12-19",
+    "last_seen": "2026-12-19",
+    "observation_count": 1,
+    "all_time_low": 24.47,
+    "all_time_low_date": "2026-12-19",
+    "image": "https://cdn.shopify.com/s/files/1/0018/1374/1668/products/wolf-tooth-anodized-bling-kit-wolf-tooth-components-the-lost-co-blingkit-blue-812719025089-301669.jpg?v=1607638079",
+    "prices": {
+      "2026-12-19": 24.47
+    },
+    "stage": "new"
+  },
   "https://www.thelostco.com/products/avid-bb7-brake-pads": {
     "name": "Avid BB7 Brake Pads",
     "store": "The Lost Co.",
@@ -270452,6 +270488,8 @@
     "all_time_low": 95.99,
     "all_time_low_date": "2026-11-03",
     "stage": "all_time_low",
+    "miss_streak": 1,
+    "miss_day": "2026-12-19",
     "image": "https://cdn.shopify.com/s/files/1/0018/1374/1668/files/michelin-dh-mud-tire-275x240-wire-bead-magi-x-dh-downhill-shield-michelin-the-lost-co-50807-3528705705398-678469.jpg?v=1730606710",
     "width": 27.5,
     "length": 2.4,
@@ -278776,13 +278814,11 @@
     "store": "The Lost Co.",
     "part": "Cockpit",
     "first_seen": "2026-11-03",
-    "last_seen": "2026-12-11",
-    "observation_count": 37,
+    "last_seen": "2026-12-19",
+    "observation_count": 38,
     "all_time_low": 76.19,
     "all_time_low_date": "2026-11-03",
-    "stage": "gone",
-    "miss_streak": 2,
-    "miss_day": "2026-12-13",
+    "stage": "all_time_low",
     "image": "https://cdn.shopify.com/s/files/1/0018/1374/1668/files/race-face-2027-turbine-stem-35mm-clamp-32mm-length-black-raceface-the-lost-co-947-00-020-01-821973517001-5017714.png?v=1775269941",
     "prices": {
       "2026-11-03": 76.19,
@@ -278821,7 +278857,8 @@
       "2026-12-08": 76.19,
       "2026-12-09": 76.19,
       "2026-12-10": 76.19,
-      "2026-12-11": 76.19
+      "2026-12-11": 76.19,
+      "2026-12-19": 76.19
     }
   },
   "https://www.thelostco.com/products/race-face-2027-turbine-stem-35mm-clamp-40mm-length-black": {

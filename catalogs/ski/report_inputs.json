@@ -1,284 +1,174 @@
 {
  "changes": {
-  "evo_Bindings": [
+  "The House_Skis": [
    {
-    "at_all_time_low": true,
-    "delta": 18.0,
+    "item": {
+     "at_all_time_low": true,
+     "availability": "In stock",
+     "brand": "Atomic",
+     "image": "https://edge.disstg.commercecloud.salesforce.com/dw/image/v2/BCJK_STG/on/demandware.static/-/Sites-global-master-catalog/default/dwf3374183/images/large/1162884_1.jpg?sw=400&sh=400",
+     "name": "Atomic E Cloud Q8 LT Skis w/ EM 10 GW Bindings",
+     "part": "Skis",
+     "price_new": "499.95",
+     "price_old": "892.77",
+     "store": "The House",
+     "technical_offers": [
+      {
+       "available": true,
+       "compare": 892.77,
+       "price": 499.95,
+       "specs": {
+        "bindings": [
+         "Included"
+        ]
+       },
+       "variant_id": "1162884"
+      }
+     ],
+     "technical_specs": {
+      "bindings": [
+       "Included"
+      ]
+     },
+     "url": "https://www.the-house.com/1162884.html"
+    },
+    "type": "new"
+   }
+  ],
+  "evo_Helmets": [
+   {
     "item": {
      "at_all_time_low": true,
      "availability": "Check store",
-     "brand": "Marker",
-     "colors": [
-      {
-       "compare": "299.99",
-       "image": "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1119069.jpg?v=1767733782",
-       "name": "Black/Purple",
-       "price": "179.96"
-      },
-      {
-       "compare": "299.99",
-       "image": "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1248710.jpg?v=1767739099",
-       "name": "Gray/Black",
-       "price": "209.99"
-      },
-      {
-       "compare": "299.99",
-       "image": "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1188521.jpg?v=1767736762",
-       "name": "Black/Green",
-       "price": "179.96"
-      },
-      {
-       "compare": "299.99",
-       "image": "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-977988.jpg?v=1767756484",
-       "name": "Black",
-       "price": "197.96"
-      }
-     ],
+     "brand": "Atomic",
      "discount_source": "compare_at",
-     "image": "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1119069.jpg?v=1767733782",
+     "image": "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1304080.jpg?v=1780948050",
      "images": [
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1119069.jpg?v=1767733782",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1248710.jpg?v=1767739099",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1248709.jpg?v=1767739102",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1241128.jpg?v=1767738797",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1241129.jpg?v=1767738798",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1119063.jpg?v=1767733781",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1119064.jpg?v=1767733782",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1119067.jpg?v=1767733782",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1119061.jpg?v=1767733781",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1119062.jpg?v=1767733780",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1119066.jpg?v=1767733781",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1119065.jpg?v=1767733782",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1119068.jpg?v=1767733781",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-707433.jpg?v=1767746088",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-977995.jpg?v=1767756485",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-977993.jpg?v=1767756484",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-977994.jpg?v=1767756483",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-979349.jpg?v=1767756532",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-979348.jpg?v=1767756532",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-977991.jpg?v=1767756485",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-977984.jpg?v=1767756484",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-977980.jpg?v=1767756486",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-981941.jpg?v=1767756638",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-981944.jpg?v=1767756635",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-977990.jpg?v=1767756484",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-977989.jpg?v=1767756484",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-977986.jpg?v=1767756484",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-981942.jpg?v=1767756636",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-981945.jpg?v=1767756636",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-977988.jpg?v=1767756484",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-977985.jpg?v=1767756484",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-977987.jpg?v=1767756486",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-981947.jpg?v=1767756638",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-981943.jpg?v=1767756636",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-977997.jpg?v=1767756486",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-977992.jpg?v=1767756484",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-977996.jpg?v=1767756484",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-981946.jpg?v=1767756635",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-981948.jpg?v=1767756637",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1011359.jpg?v=1767729632",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1011364.jpg?v=1767729631",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1011365.jpg?v=1767729633",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1188514.jpg?v=1767736761",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1188512.jpg?v=1767736761",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1188516.jpg?v=1767736761",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1188509.jpg?v=1767736761",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1188511.jpg?v=1767736761",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1188515.jpg?v=1767736762",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1188510.jpg?v=1767736761",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1188513.jpg?v=1767736762",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1188521.jpg?v=1767736762",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1188517.jpg?v=1767736761",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1188518.jpg?v=1767736761",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1188520.jpg?v=1767736761",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1188519.jpg?v=1767736761",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1188523.jpg?v=1767736760",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1206133.jpg?v=1767737373",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1206132.jpg?v=1767737374"
+      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1304080.jpg?v=1780948050",
+      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1304081.jpg?v=1780948050"
      ],
-     "name": "Marker Griffon 13 ID Ski Bindings",
-     "part": "Bindings",
-     "price_new": "179.96",
-     "price_old": "299.99",
-     "product_type": "Alpine Ski Bindings",
+     "name": "Atomic Savor Visor R Helmet",
+     "part": "Helmets",
+     "price_new": "104.95",
+     "price_old": "169.95",
+     "product_type": "Ski and Snowboard Helmets",
      "store": "evo",
      "technical_offers": [
       {
        "available": true,
-       "compare": 299.99,
-       "price": 179.96,
+       "compare": 169.95,
+       "price": 104.95,
        "specs": {
-        "brake": [
-         "100 mm"
+        "age": [
+         "Adult"
         ],
-        "din": [
-         "11–13"
+        "helmet_style": [
+         "Snow"
+        ],
+        "prot_size": [
+         "L"
+        ],
+        "protects": [
+         "Helmets"
         ]
        },
-       "variant_id": 46107396046998
-      },
-      {
-       "available": true,
-       "compare": 299.99,
-       "price": 209.99,
-       "specs": {
-        "brake": [
-         "100 mm"
-        ],
-        "din": [
-         "11–13"
-        ]
-       },
-       "variant_id": 46107396178070
-      },
-      {
-       "available": true,
-       "compare": 299.99,
-       "price": 179.96,
-       "specs": {
-        "brake": [
-         "110 mm"
-        ],
-        "din": [
-         "11–13"
-        ]
-       },
-       "variant_id": 46107396735126
-      },
-      {
-       "available": true,
-       "compare": 299.99,
-       "price": 197.96,
-       "specs": {
-        "brake": [
-         "90 mm"
-        ],
-        "din": [
-         "11–13"
-        ]
-       },
-       "variant_id": 46107394834582
-      },
-      {
-       "available": true,
-       "compare": 299.99,
-       "price": 197.96,
-       "specs": {
-        "brake": [
-         "100 mm"
-        ],
-        "din": [
-         "11–13"
-        ]
-       },
-       "variant_id": 46107394867350
-      },
-      {
-       "available": true,
-       "compare": 299.99,
-       "price": 197.96,
-       "specs": {
-        "brake": [
-         "110 mm"
-        ],
-        "din": [
-         "11–13"
-        ]
-       },
-       "variant_id": 46107394900118
-      },
-      {
-       "available": true,
-       "compare": 299.99,
-       "price": 197.96,
-       "specs": {
-        "brake": [
-         "120 mm"
-        ],
-        "din": [
-         "11–13"
-        ]
-       },
-       "variant_id": 46107394932886
+       "variant_id": 46412374966422
       }
      ],
      "technical_specs": {
-      "brake": [
-       "100 mm",
-       "110 mm",
-       "120 mm",
-       "90 mm"
+      "age": [
+       "Adult"
       ],
-      "din": [
-       "11–13"
+      "helmet_style": [
+       "Snow"
+      ],
+      "prot_size": [
+       "L"
+      ],
+      "protects": [
+       "Helmets"
       ]
      },
-     "url": "https://www.evo.com/products/177484-marker-griffon-13-id-ski-bindings"
-    },
-    "name": "Marker Griffon 13 ID Ski Bindings",
-    "new": "179.96",
-    "old": "197.96",
-    "percent_vs_prior": 9.1,
-    "type": "price_drop",
-    "url": "https://www.evo.com/products/177484-marker-griffon-13-id-ski-bindings"
-   }
-  ],
-  "evo_Boots": [
-   {
-    "item": {
-     "at_all_time_low": false,
-     "availability": "Check store",
-     "brand": "Rossignol",
-     "discount_source": "compare_at",
-     "image": "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1105199.jpg?v=1767733196",
-     "name": "Rossignol Vizion 4B Pro 120 MV GW Ski Boots 2026",
-     "part": "Boots",
-     "price_new": "491.95",
-     "price_old": "799.95",
-     "product_type": "Alpine Ski Boots",
-     "sizes": [
-      "28.5"
-     ],
-     "store": "evo",
-     "technical_offers": [
-      {
-       "available": true,
-       "compare": 799.95,
-       "price": 491.95,
-       "specs": {
-        "flex": [
-         "Stiff (105–120)"
-        ],
-        "last": [
-         "Medium (99–101 mm)"
-        ],
-        "mondo": [
-         "28.5"
-        ],
-        "sole": [
-         "GripWalk"
-        ]
-       },
-       "variant_id": 46149085069462
-      }
-     ],
-     "technical_specs": {
-      "flex": [
-       "Stiff (105–120)"
-      ],
-      "last": [
-       "Medium (99–101 mm)"
-      ],
-      "mondo": [
-       "28.5"
-      ],
-      "sole": [
-       "GripWalk"
-      ]
-     },
-     "url": "https://www.evo.com/products/255581-rossignol-vizion-4b-pro-120-mv-gw-ski-boots-2026"
+     "url": "https://www.evo.com/products/289334-atomic-savor-visor-r-helmet"
     },
     "type": "new"
+   }
+  ],
+  "evo_Packs": [
+   {
+    "at_all_time_low": true,
+    "delta": 13.0,
+    "item": {
+     "at_all_time_low": true,
+     "availability": "Check store",
+     "brand": "Dakine",
+     "colors": [
+      {
+       "compare": "120.00",
+       "image": "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1227926.jpg?v=1767738240",
+       "name": "Kingdom Black",
+       "price": "52.95"
+      },
+      {
+       "compare": "120.00",
+       "image": "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1227928.jpg?v=1767738242",
+       "name": "Pinebark",
+       "price": "65.95"
+      }
+     ],
+     "discount_source": "compare_at",
+     "gender": "Women",
+     "image": "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1227926.jpg?v=1767738240",
+     "images": [
+      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1227926.jpg?v=1767738240",
+      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1227924.jpg?v=1767738240",
+      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1227928.jpg?v=1767738242",
+      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1227929.jpg?v=1767738242"
+     ],
+     "name": "Dakine Heli 12L Backpack - Women's",
+     "pack_features": [],
+     "part": "Packs",
+     "price_new": "52.95",
+     "price_old": "120.00",
+     "product_type": "Ski Snowboard Backpacks",
+     "store": "evo",
+     "technical_offers": [
+      {
+       "available": true,
+       "compare": 120.0,
+       "price": 52.95,
+       "specs": {
+        "gender": [
+         "Women"
+        ]
+       },
+       "variant_id": 46078762025110
+      },
+      {
+       "available": true,
+       "compare": 120.0,
+       "price": 65.95,
+       "specs": {
+        "gender": [
+         "Women"
+        ]
+       },
+       "variant_id": 46151133331606
+      }
+     ],
+     "technical_specs": {
+      "gender": [
+       "Women"
+      ]
+     },
+     "url": "https://www.evo.com/products/263823-dakine-heli-12l-backpack-women-s"
+    },
+    "name": "Dakine Heli 12L Backpack - Women's",
+    "new": "52.95",
+    "old": "65.95",
+    "percent_vs_prior": 19.7,
+    "type": "price_drop",
+    "url": "https://www.evo.com/products/263823-dakine-heli-12l-backpack-women-s"
    }
   ]
  },
@@ -5354,289 +5244,174 @@
   "drops": [
    {
     "at_all_time_low": true,
-    "delta": 18.0,
+    "delta": 13.0,
     "item": {
      "at_all_time_low": true,
      "availability": "Check store",
-     "brand": "Marker",
+     "brand": "Dakine",
      "colors": [
       {
-       "compare": "299.99",
-       "image": "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1119069.jpg?v=1767733782",
-       "name": "Black/Purple",
-       "price": "179.96"
+       "compare": "120.00",
+       "image": "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1227926.jpg?v=1767738240",
+       "name": "Kingdom Black",
+       "price": "52.95"
       },
       {
-       "compare": "299.99",
-       "image": "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1248710.jpg?v=1767739099",
-       "name": "Gray/Black",
-       "price": "209.99"
-      },
-      {
-       "compare": "299.99",
-       "image": "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1188521.jpg?v=1767736762",
-       "name": "Black/Green",
-       "price": "179.96"
-      },
-      {
-       "compare": "299.99",
-       "image": "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-977988.jpg?v=1767756484",
-       "name": "Black",
-       "price": "197.96"
+       "compare": "120.00",
+       "image": "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1227928.jpg?v=1767738242",
+       "name": "Pinebark",
+       "price": "65.95"
       }
      ],
      "discount_source": "compare_at",
-     "image": "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1119069.jpg?v=1767733782",
+     "gender": "Women",
+     "image": "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1227926.jpg?v=1767738240",
      "images": [
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1119069.jpg?v=1767733782",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1248710.jpg?v=1767739099",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1248709.jpg?v=1767739102",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1241128.jpg?v=1767738797",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1241129.jpg?v=1767738798",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1119063.jpg?v=1767733781",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1119064.jpg?v=1767733782",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1119067.jpg?v=1767733782",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1119061.jpg?v=1767733781",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1119062.jpg?v=1767733780",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1119066.jpg?v=1767733781",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1119065.jpg?v=1767733782",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1119068.jpg?v=1767733781",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-707433.jpg?v=1767746088",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-977995.jpg?v=1767756485",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-977993.jpg?v=1767756484",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-977994.jpg?v=1767756483",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-979349.jpg?v=1767756532",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-979348.jpg?v=1767756532",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-977991.jpg?v=1767756485",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-977984.jpg?v=1767756484",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-977980.jpg?v=1767756486",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-981941.jpg?v=1767756638",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-981944.jpg?v=1767756635",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-977990.jpg?v=1767756484",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-977989.jpg?v=1767756484",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-977986.jpg?v=1767756484",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-981942.jpg?v=1767756636",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-981945.jpg?v=1767756636",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-977988.jpg?v=1767756484",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-977985.jpg?v=1767756484",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-977987.jpg?v=1767756486",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-981947.jpg?v=1767756638",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-981943.jpg?v=1767756636",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-977997.jpg?v=1767756486",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-977992.jpg?v=1767756484",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-977996.jpg?v=1767756484",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-981946.jpg?v=1767756635",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-981948.jpg?v=1767756637",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1011359.jpg?v=1767729632",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1011364.jpg?v=1767729631",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1011365.jpg?v=1767729633",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1188514.jpg?v=1767736761",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1188512.jpg?v=1767736761",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1188516.jpg?v=1767736761",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1188509.jpg?v=1767736761",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1188511.jpg?v=1767736761",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1188515.jpg?v=1767736762",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1188510.jpg?v=1767736761",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1188513.jpg?v=1767736762",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1188521.jpg?v=1767736762",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1188517.jpg?v=1767736761",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1188518.jpg?v=1767736761",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1188520.jpg?v=1767736761",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1188519.jpg?v=1767736761",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1188523.jpg?v=1767736760",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1206133.jpg?v=1767737373",
-      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1206132.jpg?v=1767737374"
+      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1227926.jpg?v=1767738240",
+      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1227924.jpg?v=1767738240",
+      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1227928.jpg?v=1767738242",
+      "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1227929.jpg?v=1767738242"
      ],
-     "name": "Marker Griffon 13 ID Ski Bindings",
-     "part": "Bindings",
-     "price_new": "179.96",
-     "price_old": "299.99",
-     "product_type": "Alpine Ski Bindings",
+     "name": "Dakine Heli 12L Backpack - Women's",
+     "pack_features": [],
+     "part": "Packs",
+     "price_new": "52.95",
+     "price_old": "120.00",
+     "product_type": "Ski Snowboard Backpacks",
      "store": "evo",
      "technical_offers": [
       {
        "available": true,
-       "compare": 299.99,
-       "price": 179.96,
+       "compare": 120.0,
+       "price": 52.95,
        "specs": {
-        "brake": [
-         "100 mm"
-        ],
-        "din": [
-         "11–13"
+        "gender": [
+         "Women"
         ]
        },
-       "variant_id": 46107396046998
+       "variant_id": 46078762025110
       },
       {
        "available": true,
-       "compare": 299.99,
-       "price": 209.99,
+       "compare": 120.0,
+       "price": 65.95,
        "specs": {
-        "brake": [
-         "100 mm"
-        ],
-        "din": [
-         "11–13"
+        "gender": [
+         "Women"
         ]
        },
-       "variant_id": 46107396178070
-      },
-      {
-       "available": true,
-       "compare": 299.99,
-       "price": 179.96,
-       "specs": {
-        "brake": [
-         "110 mm"
-        ],
-        "din": [
-         "11–13"
-        ]
-       },
-       "variant_id": 46107396735126
-      },
-      {
-       "available": true,
-       "compare": 299.99,
-       "price": 197.96,
-       "specs": {
-        "brake": [
-         "90 mm"
-        ],
-        "din": [
-         "11–13"
-        ]
-       },
-       "variant_id": 46107394834582
-      },
-      {
-       "available": true,
-       "compare": 299.99,
-       "price": 197.96,
-       "specs": {
-        "brake": [
-         "100 mm"
-        ],
-        "din": [
-         "11–13"
-        ]
-       },
-       "variant_id": 46107394867350
-      },
-      {
-       "available": true,
-       "compare": 299.99,
-       "price": 197.96,
-       "specs": {
-        "brake": [
-         "110 mm"
-        ],
-        "din": [
-         "11–13"
-        ]
-       },
-       "variant_id": 46107394900118
-      },
-      {
-       "available": true,
-       "compare": 299.99,
-       "price": 197.96,
-       "specs": {
-        "brake": [
-         "120 mm"
-        ],
-        "din": [
-         "11–13"
-        ]
-       },
-       "variant_id": 46107394932886
+       "variant_id": 46151133331606
       }
      ],
      "technical_specs": {
-      "brake": [
-       "100 mm",
-       "110 mm",
-       "120 mm",
-       "90 mm"
-      ],
-      "din": [
-       "11–13"
+      "gender": [
+       "Women"
       ]
      },
-     "url": "https://www.evo.com/products/177484-marker-griffon-13-id-ski-bindings"
+     "url": "https://www.evo.com/products/263823-dakine-heli-12l-backpack-women-s"
     },
-    "name": "Marker Griffon 13 ID Ski Bindings",
-    "new": "179.96",
-    "old": "197.96",
-    "percent_vs_prior": 9.1,
+    "name": "Dakine Heli 12L Backpack - Women's",
+    "new": "52.95",
+    "old": "65.95",
+    "percent_vs_prior": 19.7,
     "type": "price_drop",
-    "url": "https://www.evo.com/products/177484-marker-griffon-13-id-ski-bindings"
+    "url": "https://www.evo.com/products/263823-dakine-heli-12l-backpack-women-s"
    }
   ],
   "new_items": [
    {
-    "at_all_time_low": false,
+    "at_all_time_low": true,
     "availability": "Check store",
-    "brand": "Rossignol",
+    "brand": "Atomic",
     "discount_source": "compare_at",
-    "image": "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1105199.jpg?v=1767733196",
-    "name": "Rossignol Vizion 4B Pro 120 MV GW Ski Boots 2026",
-    "part": "Boots",
-    "price_new": "491.95",
-    "price_old": "799.95",
-    "product_type": "Alpine Ski Boots",
-    "sizes": [
-     "28.5"
+    "image": "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1304080.jpg?v=1780948050",
+    "images": [
+     "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1304080.jpg?v=1780948050",
+     "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1304081.jpg?v=1780948050"
     ],
+    "name": "Atomic Savor Visor R Helmet",
+    "part": "Helmets",
+    "price_new": "104.95",
+    "price_old": "169.95",
+    "product_type": "Ski and Snowboard Helmets",
     "store": "evo",
     "technical_offers": [
      {
       "available": true,
-      "compare": 799.95,
-      "price": 491.95,
+      "compare": 169.95,
+      "price": 104.95,
       "specs": {
-       "flex": [
-        "Stiff (105–120)"
+       "age": [
+        "Adult"
        ],
-       "last": [
-        "Medium (99–101 mm)"
+       "helmet_style": [
+        "Snow"
        ],
-       "mondo": [
-        "28.5"
+       "prot_size": [
+        "L"
        ],
-       "sole": [
-        "GripWalk"
+       "protects": [
+        "Helmets"
        ]
       },
-      "variant_id": 46149085069462
+      "variant_id": 46412374966422
      }
     ],
     "technical_specs": {
-     "flex": [
-      "Stiff (105–120)"
+     "age": [
+      "Adult"
      ],
-     "last": [
-      "Medium (99–101 mm)"
+     "helmet_style": [
+      "Snow"
      ],
-     "mondo": [
-      "28.5"
+     "prot_size": [
+      "L"
      ],
-     "sole": [
-      "GripWalk"
+     "protects": [
+      "Helmets"
      ]
     },
-    "url": "https://www.evo.com/products/255581-rossignol-vizion-4b-pro-120-mv-gw-ski-boots-2026"
+    "url": "https://www.evo.com/products/289334-atomic-savor-visor-r-helmet"
+   },
+   {
+    "at_all_time_low": true,
+    "availability": "In stock",
+    "brand": "Atomic",
+    "image": "https://edge.disstg.commercecloud.salesforce.com/dw/image/v2/BCJK_STG/on/demandware.static/-/Sites-global-master-catalog/default/dwf3374183/images/large/1162884_1.jpg?sw=400&sh=400",
+    "name": "Atomic E Cloud Q8 LT Skis w/ EM 10 GW Bindings",
+    "part": "Skis",
+    "price_new": "499.95",
+    "price_old": "892.77",
+    "store": "The House",
+    "technical_offers": [
+     {
+      "available": true,
+      "compare": 892.77,
+      "price": 499.95,
+      "specs": {
+       "bindings": [
+        "Included"
+       ]
+      },
+      "variant_id": "1162884"
+     }
+    ],
+    "technical_specs": {
+     "bindings": [
+      "Included"
+     ]
+    },
+    "url": "https://www.the-house.com/1162884.html"
    }
   ],
   "removed": []
  },
  "failed_keys": [],
  "fingerprints": {
-  "data": "db6b2c737634ee60dee54447aa04a3e10c985d8ad657fa5751bb16d9f0a61957",
-  "history": "63d6327bb8c165b6aba9da32a1d1577010b30bb5597b16c7b847609d2594681e"
+  "data": "449d68e8327a8373c78cfb3bf7d1e05a3e73092ad5ef3b20a34ee8d6612f99f5",
+  "history": "d80ed1bcdc9cc37d26476a66a0af09209f2fc11fe7538bcf0bab3d76a2d08a06"
  },
- "generated_at": "2026-12-19T01:53:09+00:00",
+ "generated_at": "2026-12-19T05:25:57+00:00",
  "history": "file",
  "version": 1
 }
