@@ -1,61 +1,10 @@
 {
-  "checked_at": "2026-12-18T11:36:35+00:00",
+  "checked_at": "2026-12-19T11:00:08+00:00",
   "counts": {
     "action": 0,
-    "watch": 6
+    "watch": 0
   },
-  "date": "2026-12-18",
-  "findings": [
-    {
-      "key": "Peter Glenn_Bindings",
-      "kind": "held",
-      "level": "watch",
-      "reason": "scrape_failed",
-      "runs": 1,
-      "store": "Peter Glenn"
-    },
-    {
-      "key": "Peter Glenn_Boots",
-      "kind": "held",
-      "level": "watch",
-      "reason": "scrape_failed",
-      "runs": 1,
-      "store": "Peter Glenn"
-    },
-    {
-      "key": "Peter Glenn_Helmets",
-      "kind": "held",
-      "level": "watch",
-      "reason": "partial_catalog_drop",
-      "runs": 1,
-      "store": "Peter Glenn"
-    },
-    {
-      "key": "Peter Glenn_Protection",
-      "kind": "held",
-      "level": "watch",
-      "reason": "partial_catalog_drop",
-      "runs": 1,
-      "store": "Peter Glenn"
-    },
-    {
-      "key": "Peter Glenn_Snowboards",
-      "kind": "held",
-      "level": "watch",
-      "reason": "scrape_failed",
-      "runs": 1,
-      "store": "Peter Glenn"
-    },
-    {
-      "field": "gender",
-      "items": 14,
-      "key": "Tactics_Snowboards",
-      "kind": "fill",
-      "level": "watch",
-      "median": 0.357,
-      "share": 0.143,
-      "store": "Tactics"
-    }
-  ],
-  "last_scrape": "2026-12-18T11:33:01+00:00"
+  "date": "2026-12-19",
+  "findings": [],
+  "last_scrape": "2026-12-19T10:57:23+00:00"
 }
