@@ -4,16 +4,17 @@ Written by every promo check (`promo-check.yml`, `promo_health.py`). Last check:
 
 ## Summary
 
-- Offers listed: 12 (8 from store mail).
-- Store pages read: 60 of 61.
+- Offers listed: 13 (9 from store mail).
+- Store pages read: 61 of 61.
 - Store page read issues: 1 blocked (distinguished from stores with no active promo).
-- Browser read: 8 read, 4 blocked, 0 failed.
-- Store mail: 120 mails from the last 45 days.
+- Browser read: 6 read, 6 blocked, 0 failed.
+- Store mail: 123 mails from the last 45 days.
 
 ## Offers now
 
 | Store | Offer | Sports | Source | First seen |
 |---|---|---|---|---|
+| Aspen Ski and Board | 20% off full-price clothing & accessories with code SAVE20 | ski, snowboard | store page | 2026-12-19 |
 | Cambria | 10% off with code LEATT10 | bmx, mtb | mail | 2026-12-18 |
 | Cambria | 10% off bikes with code MERRY10 | bmx, mtb | mail | 2026-12-15 |
 | Colorado Cyclist | 10% off eligible items with code XMAS10 | bmx, mtb | mail | 2026-12-17 |
@@ -22,7 +23,7 @@ Written by every promo check (`promo-check.yml`, `promo_health.py`). Last check:
 | Dan's Comp | $30 off, orders $350+ with code DEC3026 | bmx | mail | 2026-11-30 |
 | Dan's Comp | $5 off, orders $50+ with code DEC526 | bmx | mail | 2026-11-30 |
 | Deathgear | 10% off full-price decks with code XMAS10, until Jan 5 | bmx, skate | store page | 2026-12-16 |
-| SkateWarehouse | 20% off sitewide, no code needed | skate | store page | 2026-12-12 |
+| SkateWarehouse | 20% off sitewide, no code needed | skate | mail | 2026-12-12 |
 | Source BMX US | 10% off bikes with code ONEOFF | bmx | store page | 2026-12-19 |
 | Source BMX US | 10% off wheels with code TIGHTSPOKES | bmx | store page | 2026-12-19 |
 | Universal Cycles | 10% off orders, no code needed, until Jan 1 | mtb | mail | 2026-12-19 |
@@ -37,7 +38,7 @@ Sale wording that gave no offer. Check whether it's a sale the rules miss; sign-
 | Mail 2026-12-17 | Albe's BMX | Still time to order for X-mas at Albe’s! | at checkout |
 | Mail 2026-12-13 | Christy Sports | High quality rentals for every season! | coupon code |
 | Browser | Christy Sports | https://www.christysports.com/learn/online-shopping-help/coupons-offers.html | coupon code |
-| Browser | Source BMX US | https://us.sourcebmx.com/ | in cart |
+| Browser | Peter Glenn | https://www.peterglenn.com/ | in cart |
 | Store page | 45NRTH | https://www.45nrth.com/ | in cart |
 | Store page | Bern | https://www.bernunlimited.com/ | at checkout |
 | Store page | Bicycle Warehouse | https://bicyclewarehouse.com/ | at checkout |
@@ -45,6 +46,7 @@ Sale wording that gave no offer. Check whether it's a sale the rules miss; sign-
 | Store page | EVOC | https://evocsports.us/ | at checkout |
 | Store page | G-Form | https://www.g-form.com/ | at checkout |
 | Store page | Haro | https://www.harobikes.com/ | in cart |
+| Store page | SkateWarehouse | https://www.skatewarehouse.com/ | sidewide |
 | Store page | SoCal | https://socalskateshop.com/ | in cart |
 | Store page | The Lost Co. | https://www.thelostco.com/ | in cart |
 | Store page | Troy Lee Designs | https://www.troyleedesigns.com/ | at checkout |
@@ -62,9 +64,9 @@ Stores that could not be read cleanly over plain HTTP (not counted as zero-promo
 ## Inbox
 
 - Worker intake (Worker `ec17a5aae465`): confirmation forwarding enabled; drop logging (`0005`) verified; 67 domains, 52 pinned Shopify shop IDs.
-- Received: **1** today, **65** in the last 7 days, **120** in the last 45 days.
-- Processed: **120** mails (12 welcome skipped, 3 confirmation notices, 30 yielded offers, 3 near misses in last 7d).
-- Published & excluded: **8** active email offers listed; 27 expired/stale and 0 welcome codes filtered out.
+- Received: **4** today, **68** in the last 7 days, **123** in the last 45 days.
+- Processed: **123** mails (12 welcome skipped, 3 confirmation notices, 31 yielded offers, 3 near misses in last 7d).
+- Published & excluded: **9** active email offers listed; 27 expired/stale and 0 welcome codes filtered out.
 - Rejected / intake alerts (30d): **3** (unknown_sender: 3).
 - Subscription coverage (64 stores): **26** active (<14d), **0** gone silent (>=14d), **38** never received (0 mails).
 
@@ -124,16 +126,16 @@ Stores that could not be read cleanly over plain HTTP (not counted as zero-promo
 | Jenson USA | 2026-12-19 | 21 | 2026-12-04 | 0 | active |
 | Kali | 2026-12-18 | 2 | — | 0 | active |
 | NHS | 2026-12-18 | 3 | — | 0 | active |
-| SkateWarehouse | 2026-12-18 | 1 | — | 0 | active |
+| SkateWarehouse | 2026-12-19 | 2 | 2026-12-19 | 1 | active |
 | Ski Essentials | 2026-12-18 | 1 | — | 0 | active |
 | Skipro | 2026-12-18 | 1 | — | 0 | active |
-| SoCal | 2026-12-14 | 1 | 2026-12-14 | 0 | active |
+| SoCal | 2026-12-19 | 2 | 2026-12-14 | 0 | active |
 | SPoT | 2026-12-15 | 2 | — | 0 | active |
 | Tactics | 2026-12-13 | 1 | — | 0 | active |
 | TGM | 2026-12-18 | 1 | — | 0 | active |
 | Universal Cycles | 2026-12-18 | 2 | 2026-12-18 | 1 | active |
 | Utah Ski | 2026-12-13 | 1 | — | 0 | active |
-| Zumiez | 2026-12-18 | 4 | — | 0 | active |
+| Zumiez | 2026-12-19 | 5 | — | 0 | active |
 
 ## Dropped mail
 
@@ -147,15 +149,15 @@ Stores that could not be read cleanly over plain HTTP (not counted as zero-promo
 
 | Store | Status | Pages |
 |---|---|---|
-| CCS | ok | 1 |
+| CCS | blocked | 0 |
 | Christy Sports | ok | 2 |
 | Competitive Cyclist | blocked | 0 |
-| Dan's Comp | blocked | 0 |
+| Dan's Comp | ok | 1 |
 | Jenson USA | blocked | 0 |
-| Peter Glenn | blocked | 0 |
+| Peter Glenn | ok | 1 |
 | SkateWarehouse | ok | 1 |
-| Source BMX US | ok | 2 |
+| Source BMX US | blocked | 0 |
 | Tactics | ok | 1 |
-| Worldwide Cyclery | ok | 1 |
+| Worldwide Cyclery | blocked | 0 |
 | Zumiez | ok | 1 |
-| evo | ok | 2 |
+| evo | blocked | 0 |
