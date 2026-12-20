@@ -1,28 +1,112 @@
 {
  "changes": {
-  "Kinetic_Apparel": [
+  "Exodus_Apparel": [
    {
     "item": {
-     "at_all_time_low": false,
      "availability": "Check store",
-     "brand": "HUF",
+     "brand": "Volcom",
      "discount_source": "compare_at",
-     "image": "https://cdn.shopify.com/s/files/1/0267/3063/files/Huf_Warped_Camo_Long_Sleeve_T-Shirt_Knit_Top_1.webp?v=1761702055",
+     "image": "https://cdn.shopify.com/s/files/1/0018/1832/9147/files/1_c53f377b-bf20-4f0b-af66-370d3099aec8.png?v=1760557340",
      "images": [
-      "https://cdn.shopify.com/s/files/1/0267/3063/files/Huf_Warped_Camo_Long_Sleeve_T-Shirt_Knit_Top_1.webp?v=1761702055",
-      "https://cdn.shopify.com/s/files/1/0267/3063/files/Huf_Warped_Camo_Long_Sleeve_T-Shirt_Knit_Top_2.webp?v=1761702068"
+      "https://cdn.shopify.com/s/files/1/0018/1832/9147/files/1_c53f377b-bf20-4f0b-af66-370d3099aec8.png?v=1760557340",
+      "https://cdn.shopify.com/s/files/1/0018/1832/9147/files/1_197fdc7c-7fb9-410f-bd9d-aea2ed6c94a3.png?v=1760557367"
      ],
-     "name": "Huf Warped Camo Long Sleeve T-Shirt Knit Top",
+     "name": "Volcom Kids Hydro Fleece Hoodie - Dark Grey",
      "part": "Apparel",
-     "price_new": "54.00",
-     "price_old": "90.00",
-     "product_type": "Sweatshirt",
-     "store": "Kinetic",
+     "price_new": "45.00",
+     "price_old": "85.00",
+     "product_type": "Youth Tops",
+     "store": "Exodus",
      "technical_offers": [
       {
        "available": true,
-       "compare": 90.0,
-       "price": 54.0,
+       "compare": 85.0,
+       "price": 45.0,
+       "specs": {
+        "apparel_gender": [
+         "Youth"
+        ],
+        "apparel_type": [
+         "Hoodies"
+        ],
+        "gender": [
+         "Kids"
+        ]
+       },
+       "variant_id": 42646335520886
+      }
+     ],
+     "technical_specs": {
+      "apparel_gender": [
+       "Youth"
+      ],
+      "apparel_type": [
+       "Hoodies"
+      ],
+      "gender": [
+       "Kids"
+      ]
+     },
+     "url": "https://exodusrideshop.com/products/volcom-kids-hydro-fleece-hoodie-dark-grey"
+    },
+    "type": "removed"
+   },
+   {
+    "item": {
+     "availability": "Check store",
+     "brand": "DGK",
+     "discount_source": "compare_at",
+     "image": "https://cdn.shopify.com/s/files/1/0018/1832/9147/files/DGK_Haters_9_950x_d93a0e66-0140-4fdf-bea2-bbf493d43320.jpg?v=1756326384",
+     "images": [
+      "https://cdn.shopify.com/s/files/1/0018/1832/9147/files/DGK_Haters_9_950x_d93a0e66-0140-4fdf-bea2-bbf493d43320.jpg?v=1756326384",
+      "https://cdn.shopify.com/s/files/1/0018/1832/9147/files/DGK_Haters_14_950x_c0b46181-03a2-4fc0-99d5-92285ac4eebd.jpg?v=1756326402",
+      "https://cdn.shopify.com/s/files/1/0018/1832/9147/files/DGK_Haters_8_950x_08ba3291-a9e8-4678-958b-f5029bb2b24f.jpg?v=1756326416"
+     ],
+     "name": "DGK Haters Snapback - Navy/Yellow",
+     "part": "Apparel",
+     "price_new": "27.95",
+     "price_old": "34.95",
+     "product_type": "Hats",
+     "store": "Exodus",
+     "technical_offers": [
+      {
+       "available": true,
+       "compare": 34.95,
+       "price": 27.95,
+       "specs": {
+        "apparel_type": [
+         "Hats"
+        ]
+       },
+       "variant_id": 42508393578614
+      }
+     ],
+     "technical_specs": {
+      "apparel_type": [
+       "Hats"
+      ]
+     },
+     "url": "https://exodusrideshop.com/products/dgk-haters-snapback-navy-yellow"
+    },
+    "type": "removed"
+   },
+   {
+    "item": {
+     "availability": "Check store",
+     "brand": "Independent",
+     "discount_source": "compare_at",
+     "image": "https://cdn.shopify.com/s/files/1/0018/1832/9147/files/IndependentBarlogoAshTee.jpg?v=1756400706",
+     "name": "Independent Bar Logo Tee - Ash",
+     "part": "Apparel",
+     "price_new": "15.95",
+     "price_old": "19.95",
+     "product_type": "T-Shirts",
+     "store": "Exodus",
+     "technical_offers": [
+      {
+       "available": true,
+       "compare": 19.95,
+       "price": 15.95,
        "specs": {
         "apparel_size": [
          "M"
@@ -31,61 +115,116 @@
          "Tees"
         ]
        },
-       "variant_id": 43444597915750
-      },
-      {
-       "available": true,
-       "compare": 90.0,
-       "price": 54.0,
-       "specs": {
-        "apparel_size": [
-         "L"
-        ],
-        "apparel_type": [
-         "Tees"
-        ]
-       },
-       "variant_id": 43444597948518
+       "variant_id": 42239406604406
       }
      ],
      "technical_specs": {
       "apparel_size": [
-       "L",
        "M"
       ],
       "apparel_type": [
        "Tees"
       ]
      },
-     "url": "https://kineticskateboarding.com/products/huf-warped-camo-long-sleeve-t-shirt-knit-top"
+     "url": "https://exodusrideshop.com/products/independent-bar-logo-tee-ash"
     },
-    "type": "new"
+    "type": "removed"
+   }
+  ],
+  "Kinetic_Apparel": [
+   {
+    "item": {
+     "availability": "Check store",
+     "brand": "Theories Of Atlantis",
+     "discount_source": "compare_at",
+     "image": "https://cdn.shopify.com/s/files/1/0267/3063/files/Theories_Lantern_Quilted_Flannel_Jacket_Green.png?v=1758141807",
+     "name": "Theories Lantern Quilted Flannel Jacket (Green)",
+     "part": "Apparel",
+     "price_new": "80.50",
+     "price_old": "114.95",
+     "product_type": "Jacket",
+     "store": "Kinetic",
+     "technical_offers": [
+      {
+       "available": true,
+       "compare": 114.95,
+       "price": 80.5,
+       "specs": {
+        "apparel_size": [
+         "M"
+        ],
+        "apparel_type": [
+         "Jackets"
+        ]
+       },
+       "variant_id": 43321921568870
+      }
+     ],
+     "technical_specs": {
+      "apparel_size": [
+       "M"
+      ],
+      "apparel_type": [
+       "Jackets"
+      ]
+     },
+     "url": "https://kineticskateboarding.com/products/theories-lantern-quilted-flannel-jacket-green"
+    },
+    "type": "removed"
    }
   ],
   "NHS_Apparel": [
    {
     "item": {
-     "at_all_time_low": false,
      "availability": "Check store",
-     "brand": "OJ",
+     "brand": "Santa Cruz",
      "discount_source": "compare_at",
-     "image": "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/44442372_162860_84540_Black_Sabbath_Snapback_Structured_Mens_OJ_Hat_color_black.jpg?v=1771957173",
+     "image": "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/44442267_162563_84435_Cruz_Embroidered_Mesh_Trucker_Structured_Unisex_Santa_Cruz_Hat_color_olive_black.jpg?v=1775808232",
      "images": [
-      "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/44442372_162860_84540_Black_Sabbath_Snapback_Structured_Mens_OJ_Hat_color_black.jpg?v=1771957173",
-      "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/44442372_162860_84537_Black_Sabbath_Snapback_Structured_Mens_OJ_Hat_color_black.jpg?v=1771957173",
-      "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/44442372_162860_84538_Black_Sabbath_Snapback_Structured_Mens_OJ_Hat_color_black.jpg?v=1771957173"
+      "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/44442267_162563_84435_Cruz_Embroidered_Mesh_Trucker_Structured_Unisex_Santa_Cruz_Hat_color_olive_black.jpg?v=1775808232",
+      "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/78251.jpg?v=1758783892",
+      "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/44442267_162563_84432_Cruz_Embroidered_Mesh_Trucker_Structured_Unisex_Santa_Cruz_Hat_color_olive_black.jpg?v=1775808232",
+      "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/44442267_162563_84433_Cruz_Embroidered_Mesh_Trucker_Structured_Unisex_Santa_Cruz_Hat_color_olive_black.jpg?v=1775808232",
+      "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/44442267_162563_84434_Cruz_Embroidered_Mesh_Trucker_Structured_Unisex_Santa_Cruz_Hat_color_olive_black.jpg?v=1775808232",
+      "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/44442267_160470_83282_Cruz_Embroidered_Mesh_Trucker_Structured_Unisex_Santa_Cruz_Hat_color_black_speckle.jpg?v=1775808232",
+      "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/44442267_160470_83279_Cruz_Embroidered_Mesh_Trucker_Structured_Unisex_Santa_Cruz_Hat_color_black_speckle.jpg?v=1775808232",
+      "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/44442267_160470_83280_Cruz_Embroidered_Mesh_Trucker_Structured_Unisex_Santa_Cruz_Hat_color_black_speckle.jpg?v=1775808232",
+      "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/44442267_160470_83281_Cruz_Embroidered_Mesh_Trucker_Structured_Unisex_Santa_Cruz_Hat_color_black_speckle.jpg?v=1775808232",
+      "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/44442267_160469_83286_Cruz_Embroidered_Mesh_Trucker_Structured_Unisex_Santa_Cruz_Hat_color_maroon_w_slate.jpg?v=1775808232",
+      "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/44442267_160469_83283_Cruz_Embroidered_Mesh_Trucker_Structured_Unisex_Santa_Cruz_Hat_color_maroon_w_slate.jpg?v=1775808232",
+      "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/44442267_160469_83284_Cruz_Embroidered_Mesh_Trucker_Structured_Unisex_Santa_Cruz_Hat_color_maroon_w_slate.jpg?v=1775808232",
+      "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/44442267_160469_83285_Cruz_Embroidered_Mesh_Trucker_Structured_Unisex_Santa_Cruz_Hat_color_maroon_w_slate.jpg?v=1775808232",
+      "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/78247.jpg?v=1775808232",
+      "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/78013.jpg?v=1775808232",
+      "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/78246.jpg?v=1775808232",
+      "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/78015.jpg?v=1775808232",
+      "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/44442267_158511_81603_Cruz_Embroidered_Mesh_Trucker_Structured_Unisex_Santa_Cruz_Hat_color_harbor_blue_wht.jpg?v=1775808232",
+      "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/44442267_158511_81600_Cruz_Embroidered_Mesh_Trucker_Structured_Unisex_Santa_Cruz_Hat_color_harbor_blue_wht.jpg?v=1775808232",
+      "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/44442267_158511_81601_Cruz_Embroidered_Mesh_Trucker_Structured_Unisex_Santa_Cruz_Hat_color_harbor_blue_wht.jpg?v=1775808232",
+      "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/44442267_158511_81602_Cruz_Embroidered_Mesh_Trucker_Structured_Unisex_Santa_Cruz_Hat_color_harbor_blue_wht.jpg?v=1775808232",
+      "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/44442267_156675_80335_Cruz_Embroidered_Mesh_Trucker_Structured_Unisex_Santa_Cruz_Hat_color_tonal_grey.jpg?v=1775808232",
+      "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/44442267_156675_80332_Cruz_Embroidered_Mesh_Trucker_Structured_Unisex_Santa_Cruz_Hat_color_tonal_grey.jpg?v=1775808232",
+      "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/44442267_156675_80333_Cruz_Embroidered_Mesh_Trucker_Structured_Unisex_Santa_Cruz_Hat_color_tonal_grey.jpg?v=1775808232",
+      "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/44442267_156675_80334_Cruz_Embroidered_Mesh_Trucker_Structured_Unisex_Santa_Cruz_Hat_color_tonal_grey.jpg?v=1775808232",
+      "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/78021.jpg?v=1775808232",
+      "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/78250.jpg?v=1775808232",
+      "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/78023.jpg?v=1775808232",
+      "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/78249.jpg?v=1775808232",
+      "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/78017.jpg?v=1775808232",
+      "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/78248.jpg?v=1775808232",
+      "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/78019.jpg?v=1775808232"
      ],
-     "name": "Black Sabbath OJ Snapback Hat",
+     "name": "Cruz Embroidered Santa Cruz Trucker Hat",
      "part": "Apparel",
-     "price_new": "27.95",
-     "price_old": "36.95",
+     "price_new": "20.95",
+     "price_old": "27.95",
      "product_type": "Hat",
      "store": "NHS",
      "technical_offers": [
       {
        "available": true,
-       "compare": 36.95,
-       "price": 27.95,
+       "compare": 27.95,
+       "price": 20.95,
        "specs": {
         "apparel_size": [
          "One size"
@@ -94,7 +233,7 @@
          "Hats"
         ]
        },
-       "variant_id": 47778173583517
+       "variant_id": 47821206159517
       }
      ],
      "technical_specs": {
@@ -105,777 +244,43 @@
        "Hats"
       ]
      },
-     "url": "https://nhsskatedirect.com/products/black-sabbath-snapback-structured-mens-oj-hat"
+     "url": "https://nhsskatedirect.com/products/cruz-embroidered-mesh-trucker-structured-unisex-santa-cruz-hat"
     },
-    "type": "new"
-   },
-   {
-    "item": {
-     "at_all_time_low": false,
-     "availability": "Check store",
-     "brand": "OJ",
-     "colors": [
-      {
-       "compare": "31.95",
-       "image": "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/44156735_162845_86952_Black_Sabbath_Paranoid_OJ_OJ_Mens_TShirt_color_black.jpg?v=1772644176",
-       "name": "Black",
-       "price": "23.95"
-      },
-      {
-       "compare": "31.95",
-       "image": "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/44156735_162850_87986_Black_Sabbath_Paranoid_OJ_OJ_Mens_TShirt_color_purple.jpg?v=1772644176",
-       "name": "Purple",
-       "price": "23.95"
-      }
-     ],
-     "discount_source": "compare_at",
-     "image": "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/44156735_162845_86952_Black_Sabbath_Paranoid_OJ_OJ_Mens_TShirt_color_black.jpg?v=1772644176",
-     "images": [
-      "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/44156735_162845_86952_Black_Sabbath_Paranoid_OJ_OJ_Mens_TShirt_color_black.jpg?v=1772644176",
-      "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/44156735_162845_84356_Black_Sabbath_Paranoid_OJ_OJ_Mens_TShirt_color_black.jpg?v=1772644176",
-      "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/44156735_162850_87986_Black_Sabbath_Paranoid_OJ_OJ_Mens_TShirt_color_purple.jpg?v=1772644176",
-      "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/44156735_162850_84358_Black_Sabbath_Paranoid_OJ_OJ_Mens_TShirt_color_purple.jpg?v=1772644176"
-     ],
-     "name": "Black Sabbath Paranoid Mens OJ T-Shirt",
-     "part": "Apparel",
-     "price_new": "23.95",
-     "price_old": "31.95",
-     "product_type": "T-Shirt",
-     "store": "NHS",
-     "technical_offers": [
-      {
-       "available": true,
-       "compare": 31.95,
-       "price": 23.95,
-       "specs": {
-        "apparel_gender": [
-         "Men's"
-        ],
-        "apparel_size": [
-         "S"
-        ],
-        "apparel_type": [
-         "Tees"
-        ],
-        "gender": [
-         "Men"
-        ]
-       },
-       "variant_id": 47675580973213
-      },
-      {
-       "available": true,
-       "compare": 31.95,
-       "price": 23.95,
-       "specs": {
-        "apparel_gender": [
-         "Men's"
-        ],
-        "apparel_size": [
-         "M"
-        ],
-        "apparel_type": [
-         "Tees"
-        ],
-        "gender": [
-         "Men"
-        ]
-       },
-       "variant_id": 47675581005981
-      },
-      {
-       "available": true,
-       "compare": 31.95,
-       "price": 23.95,
-       "specs": {
-        "apparel_gender": [
-         "Men's"
-        ],
-        "apparel_size": [
-         "XL"
-        ],
-        "apparel_type": [
-         "Tees"
-        ],
-        "gender": [
-         "Men"
-        ]
-       },
-       "variant_id": 47675581071517
-      },
-      {
-       "available": true,
-       "compare": 31.95,
-       "price": 23.95,
-       "specs": {
-        "apparel_gender": [
-         "Men's"
-        ],
-        "apparel_size": [
-         "XXL"
-        ],
-        "apparel_type": [
-         "Tees"
-        ],
-        "gender": [
-         "Men"
-        ]
-       },
-       "variant_id": 47675581104285
-      },
-      {
-       "available": true,
-       "compare": 31.95,
-       "price": 23.95,
-       "specs": {
-        "apparel_gender": [
-         "Men's"
-        ],
-        "apparel_size": [
-         "S"
-        ],
-        "apparel_type": [
-         "Tees"
-        ],
-        "gender": [
-         "Men"
-        ]
-       },
-       "variant_id": 47675581137053
-      },
-      {
-       "available": true,
-       "compare": 31.95,
-       "price": 23.95,
-       "specs": {
-        "apparel_gender": [
-         "Men's"
-        ],
-        "apparel_size": [
-         "M"
-        ],
-        "apparel_type": [
-         "Tees"
-        ],
-        "gender": [
-         "Men"
-        ]
-       },
-       "variant_id": 47675581169821
-      },
-      {
-       "available": true,
-       "compare": 31.95,
-       "price": 23.95,
-       "specs": {
-        "apparel_gender": [
-         "Men's"
-        ],
-        "apparel_size": [
-         "L"
-        ],
-        "apparel_type": [
-         "Tees"
-        ],
-        "gender": [
-         "Men"
-        ]
-       },
-       "variant_id": 47675581202589
-      },
-      {
-       "available": true,
-       "compare": 31.95,
-       "price": 23.95,
-       "specs": {
-        "apparel_gender": [
-         "Men's"
-        ],
-        "apparel_size": [
-         "XL"
-        ],
-        "apparel_type": [
-         "Tees"
-        ],
-        "gender": [
-         "Men"
-        ]
-       },
-       "variant_id": 47675581235357
-      },
-      {
-       "available": true,
-       "compare": 31.95,
-       "price": 23.95,
-       "specs": {
-        "apparel_gender": [
-         "Men's"
-        ],
-        "apparel_size": [
-         "XXL"
-        ],
-        "apparel_type": [
-         "Tees"
-        ],
-        "gender": [
-         "Men"
-        ]
-       },
-       "variant_id": 47675581268125
-      }
-     ],
-     "technical_specs": {
-      "apparel_gender": [
-       "Men's"
-      ],
-      "apparel_size": [
-       "L",
-       "M",
-       "S",
-       "XL",
-       "XXL"
-      ],
-      "apparel_type": [
-       "Tees"
-      ],
-      "gender": [
-       "Men"
-      ]
-     },
-     "url": "https://nhsskatedirect.com/products/black-sabbath-paranoid-oj-oj-mens-t-shirt"
-    },
-    "type": "new"
-   },
-   {
-    "item": {
-     "at_all_time_low": false,
-     "availability": "Check store",
-     "brand": "OJ",
-     "colors": [
-      {
-       "compare": "31.95",
-       "image": "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/44156734_162835_85021_Black_Sabbath_Paranoid_Witch_OJ_Mens_TShirt_color_black.jpg?v=1771956298",
-       "name": "Black",
-       "price": "23.95"
-      },
-      {
-       "compare": "31.95",
-       "image": "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/44156734_162840_85022_Black_Sabbath_Paranoid_Witch_OJ_Mens_TShirt_color_purple.jpg?v=1771956298",
-       "name": "Purple",
-       "price": "23.95"
-      }
-     ],
-     "discount_source": "compare_at",
-     "image": "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/44156734_162835_85021_Black_Sabbath_Paranoid_Witch_OJ_Mens_TShirt_color_black.jpg?v=1771956298",
-     "images": [
-      "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/44156734_162835_85021_Black_Sabbath_Paranoid_Witch_OJ_Mens_TShirt_color_black.jpg?v=1771956298",
-      "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/44156734_162835_84352_Black_Sabbath_Paranoid_Witch_OJ_Mens_TShirt_color_black.jpg?v=1771956298",
-      "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/44156734_162840_85022_Black_Sabbath_Paranoid_Witch_OJ_Mens_TShirt_color_purple.jpg?v=1771956298",
-      "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/44156734_162840_84354_Black_Sabbath_Paranoid_Witch_OJ_Mens_TShirt_color_purple.jpg?v=1771956298"
-     ],
-     "name": "Black Sabbath Paranoid Witch Mens OJ T-Shirt",
-     "part": "Apparel",
-     "price_new": "23.95",
-     "price_old": "31.95",
-     "product_type": "T-Shirt",
-     "store": "NHS",
-     "technical_offers": [
-      {
-       "available": true,
-       "compare": 31.95,
-       "price": 23.95,
-       "specs": {
-        "apparel_gender": [
-         "Men's"
-        ],
-        "apparel_size": [
-         "S"
-        ],
-        "apparel_type": [
-         "Tees"
-        ],
-        "gender": [
-         "Men"
-        ]
-       },
-       "variant_id": 47675580514461
-      },
-      {
-       "available": true,
-       "compare": 31.95,
-       "price": 23.95,
-       "specs": {
-        "apparel_gender": [
-         "Men's"
-        ],
-        "apparel_size": [
-         "M"
-        ],
-        "apparel_type": [
-         "Tees"
-        ],
-        "gender": [
-         "Men"
-        ]
-       },
-       "variant_id": 47675580612765
-      },
-      {
-       "available": true,
-       "compare": 31.95,
-       "price": 23.95,
-       "specs": {
-        "apparel_gender": [
-         "Men's"
-        ],
-        "apparel_size": [
-         "L"
-        ],
-        "apparel_type": [
-         "Tees"
-        ],
-        "gender": [
-         "Men"
-        ]
-       },
-       "variant_id": 47675580645533
-      },
-      {
-       "available": true,
-       "compare": 31.95,
-       "price": 23.95,
-       "specs": {
-        "apparel_gender": [
-         "Men's"
-        ],
-        "apparel_size": [
-         "XL"
-        ],
-        "apparel_type": [
-         "Tees"
-        ],
-        "gender": [
-         "Men"
-        ]
-       },
-       "variant_id": 47675580678301
-      },
-      {
-       "available": true,
-       "compare": 31.95,
-       "price": 23.95,
-       "specs": {
-        "apparel_gender": [
-         "Men's"
-        ],
-        "apparel_size": [
-         "XXL"
-        ],
-        "apparel_type": [
-         "Tees"
-        ],
-        "gender": [
-         "Men"
-        ]
-       },
-       "variant_id": 47675580711069
-      },
-      {
-       "available": true,
-       "compare": 31.95,
-       "price": 23.95,
-       "specs": {
-        "apparel_gender": [
-         "Men's"
-        ],
-        "apparel_size": [
-         "M"
-        ],
-        "apparel_type": [
-         "Tees"
-        ],
-        "gender": [
-         "Men"
-        ]
-       },
-       "variant_id": 47675580776605
-      },
-      {
-       "available": true,
-       "compare": 31.95,
-       "price": 23.95,
-       "specs": {
-        "apparel_gender": [
-         "Men's"
-        ],
-        "apparel_size": [
-         "L"
-        ],
-        "apparel_type": [
-         "Tees"
-        ],
-        "gender": [
-         "Men"
-        ]
-       },
-       "variant_id": 47675580809373
-      },
-      {
-       "available": true,
-       "compare": 31.95,
-       "price": 23.95,
-       "specs": {
-        "apparel_gender": [
-         "Men's"
-        ],
-        "apparel_size": [
-         "XL"
-        ],
-        "apparel_type": [
-         "Tees"
-        ],
-        "gender": [
-         "Men"
-        ]
-       },
-       "variant_id": 47675580842141
-      },
-      {
-       "available": true,
-       "compare": 31.95,
-       "price": 23.95,
-       "specs": {
-        "apparel_gender": [
-         "Men's"
-        ],
-        "apparel_size": [
-         "XXL"
-        ],
-        "apparel_type": [
-         "Tees"
-        ],
-        "gender": [
-         "Men"
-        ]
-       },
-       "variant_id": 47675580874909
-      }
-     ],
-     "technical_specs": {
-      "apparel_gender": [
-       "Men's"
-      ],
-      "apparel_size": [
-       "L",
-       "M",
-       "S",
-       "XL",
-       "XXL"
-      ],
-      "apparel_type": [
-       "Tees"
-      ],
-      "gender": [
-       "Men"
-      ]
-     },
-     "url": "https://nhsskatedirect.com/products/black-sabbath-paranoid-witch-oj-mens-t-shirt"
-    },
-    "type": "new"
-   },
-   {
-    "item": {
-     "at_all_time_low": false,
-     "availability": "Check store",
-     "brand": "OJ",
-     "discount_source": "compare_at",
-     "image": "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/44252862_162855_87859_Black_Sabbath_Vol_4_Pullover_Hoodie_OJ_Mens_Sweatshirt_color_black.jpg?v=1772574638",
-     "images": [
-      "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/44252862_162855_87859_Black_Sabbath_Vol_4_Pullover_Hoodie_OJ_Mens_Sweatshirt_color_black.jpg?v=1772574638",
-      "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/44252862_162855_87858_Black_Sabbath_Vol_4_Pullover_Hoodie_OJ_Mens_Sweatshirt_color_black.jpg?v=1772574638"
-     ],
-     "name": "Black Sabbath Vol 4 Mens OJ Hoodie",
-     "part": "Apparel",
-     "price_new": "51.95",
-     "price_old": "69.95",
-     "product_type": "Sweatshirt",
-     "store": "NHS",
-     "technical_offers": [
-      {
-       "available": true,
-       "compare": 69.95,
-       "price": 51.95,
-       "specs": {
-        "apparel_gender": [
-         "Men's"
-        ],
-        "apparel_size": [
-         "S"
-        ],
-        "apparel_type": [
-         "Hoodies"
-        ],
-        "gender": [
-         "Men"
-        ]
-       },
-       "variant_id": 47692781650077
-      },
-      {
-       "available": true,
-       "compare": 69.95,
-       "price": 51.95,
-       "specs": {
-        "apparel_gender": [
-         "Men's"
-        ],
-        "apparel_size": [
-         "M"
-        ],
-        "apparel_type": [
-         "Hoodies"
-        ],
-        "gender": [
-         "Men"
-        ]
-       },
-       "variant_id": 47692781715613
-      },
-      {
-       "available": true,
-       "compare": 69.95,
-       "price": 51.95,
-       "specs": {
-        "apparel_gender": [
-         "Men's"
-        ],
-        "apparel_size": [
-         "L"
-        ],
-        "apparel_type": [
-         "Hoodies"
-        ],
-        "gender": [
-         "Men"
-        ]
-       },
-       "variant_id": 47692781748381
-      },
-      {
-       "available": true,
-       "compare": 69.95,
-       "price": 51.95,
-       "specs": {
-        "apparel_gender": [
-         "Men's"
-        ],
-        "apparel_size": [
-         "XL"
-        ],
-        "apparel_type": [
-         "Hoodies"
-        ],
-        "gender": [
-         "Men"
-        ]
-       },
-       "variant_id": 47692781781149
-      },
-      {
-       "available": true,
-       "compare": 69.95,
-       "price": 51.95,
-       "specs": {
-        "apparel_gender": [
-         "Men's"
-        ],
-        "apparel_size": [
-         "XXL"
-        ],
-        "apparel_type": [
-         "Hoodies"
-        ],
-        "gender": [
-         "Men"
-        ]
-       },
-       "variant_id": 47692781813917
-      }
-     ],
-     "technical_specs": {
-      "apparel_gender": [
-       "Men's"
-      ],
-      "apparel_size": [
-       "L",
-       "M",
-       "S",
-       "XL",
-       "XXL"
-      ],
-      "apparel_type": [
-       "Hoodies"
-      ],
-      "gender": [
-       "Men"
-      ]
-     },
-     "url": "https://nhsskatedirect.com/products/black-sabbath-vol-4-pullover-hoodie-oj-mens-sweatshirt"
-    },
-    "type": "new"
-   },
-   {
-    "item": {
-     "at_all_time_low": false,
-     "availability": "Check store",
-     "brand": "OJ",
-     "discount_source": "compare_at",
-     "image": "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/44156733_162830_84351_Listen_To_Black_Sabbath_OJ_Mens_TShirt_color_black.jpg?v=1771956233",
-     "images": [
-      "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/44156733_162830_84351_Listen_To_Black_Sabbath_OJ_Mens_TShirt_color_black.jpg?v=1771956233",
-      "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/44156733_162830_85023_Listen_To_Black_Sabbath_OJ_Mens_TShirt_color_black.jpg?v=1771956233"
-     ],
-     "name": "Listen To Black Sabbath Mens OJ T-Shirt",
-     "part": "Apparel",
-     "price_new": "23.95",
-     "price_old": "31.95",
-     "product_type": "T-Shirt",
-     "store": "NHS",
-     "technical_offers": [
-      {
-       "available": true,
-       "compare": 31.95,
-       "price": 23.95,
-       "specs": {
-        "apparel_gender": [
-         "Men's"
-        ],
-        "apparel_size": [
-         "S"
-        ],
-        "apparel_type": [
-         "Tees"
-        ],
-        "gender": [
-         "Men"
-        ]
-       },
-       "variant_id": 47675580317853
-      },
-      {
-       "available": true,
-       "compare": 31.95,
-       "price": 23.95,
-       "specs": {
-        "apparel_gender": [
-         "Men's"
-        ],
-        "apparel_size": [
-         "M"
-        ],
-        "apparel_type": [
-         "Tees"
-        ],
-        "gender": [
-         "Men"
-        ]
-       },
-       "variant_id": 47675580350621
-      },
-      {
-       "available": true,
-       "compare": 31.95,
-       "price": 23.95,
-       "specs": {
-        "apparel_gender": [
-         "Men's"
-        ],
-        "apparel_size": [
-         "XL"
-        ],
-        "apparel_type": [
-         "Tees"
-        ],
-        "gender": [
-         "Men"
-        ]
-       },
-       "variant_id": 47675580416157
-      },
-      {
-       "available": true,
-       "compare": 31.95,
-       "price": 23.95,
-       "specs": {
-        "apparel_gender": [
-         "Men's"
-        ],
-        "apparel_size": [
-         "XXL"
-        ],
-        "apparel_type": [
-         "Tees"
-        ],
-        "gender": [
-         "Men"
-        ]
-       },
-       "variant_id": 47675580448925
-      }
-     ],
-     "technical_specs": {
-      "apparel_gender": [
-       "Men's"
-      ],
-      "apparel_size": [
-       "M",
-       "S",
-       "XL",
-       "XXL"
-      ],
-      "apparel_type": [
-       "Tees"
-      ],
-      "gender": [
-       "Men"
-      ]
-     },
-     "url": "https://nhsskatedirect.com/products/listen-to-black-sabbath-oj-mens-t-shirt"
-    },
-    "type": "new"
+    "type": "removed"
    }
   ],
   "SPoT_Apparel": [
    {
     "item": {
      "availability": "Check store",
-     "brand": "Vans",
+     "brand": "Polar Skateboards",
      "discount_source": "compare_at",
-     "image": "https://cdn.shopify.com/s/files/1/0783/8856/0145/files/CustomCatT-Shirt1.jpg?v=1783611417",
+     "image": "https://cdn.shopify.com/s/files/1/0783/8856/0145/files/Polar-Skate-Co-SP26-Kata-Pants-Kakhi-Green-1.jpg?v=1777562659",
      "images": [
-      "https://cdn.shopify.com/s/files/1/0783/8856/0145/files/CustomCatT-Shirt1.jpg?v=1783611417",
-      "https://cdn.shopify.com/s/files/1/0783/8856/0145/files/Untitled-1_9c136c02-e61d-4ccd-9e71-70af9c7513f3.jpg?v=1783943215"
+      "https://cdn.shopify.com/s/files/1/0783/8856/0145/files/Polar-Skate-Co-SP26-Kata-Pants-Kakhi-Green-1.jpg?v=1777562659",
+      "https://cdn.shopify.com/s/files/1/0783/8856/0145/files/Polar-Skate-Co-SP26-Kata-Pants-Kakhi-Green-2.jpg?v=1777562659",
+      "https://cdn.shopify.com/s/files/1/0783/8856/0145/files/Polar-Skate-Co-SP26-Kata-Pants-Kakhi-Green-4.jpg?v=1777562659"
      ],
-     "name": "Vans Custom Cat T Shirt",
+     "name": "Polar Skateboards Kata Pants",
      "part": "Apparel",
-     "price_new": "21.00",
-     "price_old": "35.00",
-     "product_type": "T Shirt",
+     "price_new": "90.00",
+     "price_old": "160.00",
+     "product_type": "Pants",
      "store": "SPoT",
      "technical_offers": [
       {
        "available": true,
-       "compare": 35.0,
-       "price": 21.0,
+       "compare": 160.0,
+       "price": 90.0,
        "specs": {
         "apparel_size": [
          "L"
         ],
         "apparel_type": [
-         "Tees"
+         "Pants"
         ]
        },
-       "variant_id": 53752706990353
+       "variant_id": 53481469935889
       }
      ],
      "technical_specs": {
@@ -883,54 +288,10 @@
        "L"
       ],
       "apparel_type": [
-       "Tees"
+       "Pants"
       ]
      },
-     "url": "https://skateparkoftampa.com/products/vans-custom-cat-t-shirt"
-    },
-    "type": "removed"
-   },
-   {
-    "item": {
-     "availability": "Check store",
-     "brand": "Vans",
-     "discount_source": "compare_at",
-     "image": "https://cdn.shopify.com/s/files/1/0783/8856/0145/files/LarkspurPlaidFlannelShirt.jpg?v=1759844197",
-     "images": [
-      "https://cdn.shopify.com/s/files/1/0783/8856/0145/files/LarkspurPlaidFlannelShirt.jpg?v=1759844197",
-      "https://cdn.shopify.com/s/files/1/0783/8856/0145/files/LarkspurPlaidFlannelShirt2.jpg?v=1759844197"
-     ],
-     "name": "Vans Larkspur Plaid Flannel Shirt",
-     "part": "Apparel",
-     "price_new": "42.00",
-     "price_old": "70.00",
-     "product_type": "Button Up",
-     "store": "SPoT",
-     "technical_offers": [
-      {
-       "available": true,
-       "compare": 70.0,
-       "price": 42.0,
-       "specs": {
-        "apparel_size": [
-         "L"
-        ],
-        "apparel_type": [
-         "Shirts"
-        ]
-       },
-       "variant_id": 52476563751185
-      }
-     ],
-     "technical_specs": {
-      "apparel_size": [
-       "L"
-      ],
-      "apparel_type": [
-       "Shirts"
-      ]
-     },
-     "url": "https://skateparkoftampa.com/products/vans-larkspur-plaid-flannel-shirt"
+     "url": "https://skateparkoftampa.com/products/polar-skateboards-kata-pants"
     },
     "type": "removed"
    }
@@ -960,928 +321,304 @@
    }
   ],
   "drops": [],
-  "new_items": [
-   {
-    "at_all_time_low": false,
-    "availability": "Check store",
-    "brand": "HUF",
-    "discount_source": "compare_at",
-    "image": "https://cdn.shopify.com/s/files/1/0267/3063/files/Huf_Warped_Camo_Long_Sleeve_T-Shirt_Knit_Top_1.webp?v=1761702055",
-    "images": [
-     "https://cdn.shopify.com/s/files/1/0267/3063/files/Huf_Warped_Camo_Long_Sleeve_T-Shirt_Knit_Top_1.webp?v=1761702055",
-     "https://cdn.shopify.com/s/files/1/0267/3063/files/Huf_Warped_Camo_Long_Sleeve_T-Shirt_Knit_Top_2.webp?v=1761702068"
-    ],
-    "name": "Huf Warped Camo Long Sleeve T-Shirt Knit Top",
-    "part": "Apparel",
-    "price_new": "54.00",
-    "price_old": "90.00",
-    "product_type": "Sweatshirt",
-    "store": "Kinetic",
-    "technical_offers": [
-     {
-      "available": true,
-      "compare": 90.0,
-      "price": 54.0,
-      "specs": {
-       "apparel_size": [
-        "M"
-       ],
-       "apparel_type": [
-        "Tees"
-       ]
-      },
-      "variant_id": 43444597915750
-     },
-     {
-      "available": true,
-      "compare": 90.0,
-      "price": 54.0,
-      "specs": {
-       "apparel_size": [
-        "L"
-       ],
-       "apparel_type": [
-        "Tees"
-       ]
-      },
-      "variant_id": 43444597948518
-     }
-    ],
-    "technical_specs": {
-     "apparel_size": [
-      "L",
-      "M"
-     ],
-     "apparel_type": [
-      "Tees"
-     ]
-    },
-    "url": "https://kineticskateboarding.com/products/huf-warped-camo-long-sleeve-t-shirt-knit-top"
-   },
-   {
-    "at_all_time_low": false,
-    "availability": "Check store",
-    "brand": "OJ",
-    "discount_source": "compare_at",
-    "image": "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/44442372_162860_84540_Black_Sabbath_Snapback_Structured_Mens_OJ_Hat_color_black.jpg?v=1771957173",
-    "images": [
-     "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/44442372_162860_84540_Black_Sabbath_Snapback_Structured_Mens_OJ_Hat_color_black.jpg?v=1771957173",
-     "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/44442372_162860_84537_Black_Sabbath_Snapback_Structured_Mens_OJ_Hat_color_black.jpg?v=1771957173",
-     "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/44442372_162860_84538_Black_Sabbath_Snapback_Structured_Mens_OJ_Hat_color_black.jpg?v=1771957173"
-    ],
-    "name": "Black Sabbath OJ Snapback Hat",
-    "part": "Apparel",
-    "price_new": "27.95",
-    "price_old": "36.95",
-    "product_type": "Hat",
-    "store": "NHS",
-    "technical_offers": [
-     {
-      "available": true,
-      "compare": 36.95,
-      "price": 27.95,
-      "specs": {
-       "apparel_size": [
-        "One size"
-       ],
-       "apparel_type": [
-        "Hats"
-       ]
-      },
-      "variant_id": 47778173583517
-     }
-    ],
-    "technical_specs": {
-     "apparel_size": [
-      "One size"
-     ],
-     "apparel_type": [
-      "Hats"
-     ]
-    },
-    "url": "https://nhsskatedirect.com/products/black-sabbath-snapback-structured-mens-oj-hat"
-   },
-   {
-    "at_all_time_low": false,
-    "availability": "Check store",
-    "brand": "OJ",
-    "colors": [
-     {
-      "compare": "31.95",
-      "image": "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/44156735_162845_86952_Black_Sabbath_Paranoid_OJ_OJ_Mens_TShirt_color_black.jpg?v=1772644176",
-      "name": "Black",
-      "price": "23.95"
-     },
-     {
-      "compare": "31.95",
-      "image": "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/44156735_162850_87986_Black_Sabbath_Paranoid_OJ_OJ_Mens_TShirt_color_purple.jpg?v=1772644176",
-      "name": "Purple",
-      "price": "23.95"
-     }
-    ],
-    "discount_source": "compare_at",
-    "image": "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/44156735_162845_86952_Black_Sabbath_Paranoid_OJ_OJ_Mens_TShirt_color_black.jpg?v=1772644176",
-    "images": [
-     "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/44156735_162845_86952_Black_Sabbath_Paranoid_OJ_OJ_Mens_TShirt_color_black.jpg?v=1772644176",
-     "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/44156735_162845_84356_Black_Sabbath_Paranoid_OJ_OJ_Mens_TShirt_color_black.jpg?v=1772644176",
-     "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/44156735_162850_87986_Black_Sabbath_Paranoid_OJ_OJ_Mens_TShirt_color_purple.jpg?v=1772644176",
-     "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/44156735_162850_84358_Black_Sabbath_Paranoid_OJ_OJ_Mens_TShirt_color_purple.jpg?v=1772644176"
-    ],
-    "name": "Black Sabbath Paranoid Mens OJ T-Shirt",
-    "part": "Apparel",
-    "price_new": "23.95",
-    "price_old": "31.95",
-    "product_type": "T-Shirt",
-    "store": "NHS",
-    "technical_offers": [
-     {
-      "available": true,
-      "compare": 31.95,
-      "price": 23.95,
-      "specs": {
-       "apparel_gender": [
-        "Men's"
-       ],
-       "apparel_size": [
-        "S"
-       ],
-       "apparel_type": [
-        "Tees"
-       ],
-       "gender": [
-        "Men"
-       ]
-      },
-      "variant_id": 47675580973213
-     },
-     {
-      "available": true,
-      "compare": 31.95,
-      "price": 23.95,
-      "specs": {
-       "apparel_gender": [
-        "Men's"
-       ],
-       "apparel_size": [
-        "M"
-       ],
-       "apparel_type": [
-        "Tees"
-       ],
-       "gender": [
-        "Men"
-       ]
-      },
-      "variant_id": 47675581005981
-     },
-     {
-      "available": true,
-      "compare": 31.95,
-      "price": 23.95,
-      "specs": {
-       "apparel_gender": [
-        "Men's"
-       ],
-       "apparel_size": [
-        "XL"
-       ],
-       "apparel_type": [
-        "Tees"
-       ],
-       "gender": [
-        "Men"
-       ]
-      },
-      "variant_id": 47675581071517
-     },
-     {
-      "available": true,
-      "compare": 31.95,
-      "price": 23.95,
-      "specs": {
-       "apparel_gender": [
-        "Men's"
-       ],
-       "apparel_size": [
-        "XXL"
-       ],
-       "apparel_type": [
-        "Tees"
-       ],
-       "gender": [
-        "Men"
-       ]
-      },
-      "variant_id": 47675581104285
-     },
-     {
-      "available": true,
-      "compare": 31.95,
-      "price": 23.95,
-      "specs": {
-       "apparel_gender": [
-        "Men's"
-       ],
-       "apparel_size": [
-        "S"
-       ],
-       "apparel_type": [
-        "Tees"
-       ],
-       "gender": [
-        "Men"
-       ]
-      },
-      "variant_id": 47675581137053
-     },
-     {
-      "available": true,
-      "compare": 31.95,
-      "price": 23.95,
-      "specs": {
-       "apparel_gender": [
-        "Men's"
-       ],
-       "apparel_size": [
-        "M"
-       ],
-       "apparel_type": [
-        "Tees"
-       ],
-       "gender": [
-        "Men"
-       ]
-      },
-      "variant_id": 47675581169821
-     },
-     {
-      "available": true,
-      "compare": 31.95,
-      "price": 23.95,
-      "specs": {
-       "apparel_gender": [
-        "Men's"
-       ],
-       "apparel_size": [
-        "L"
-       ],
-       "apparel_type": [
-        "Tees"
-       ],
-       "gender": [
-        "Men"
-       ]
-      },
-      "variant_id": 47675581202589
-     },
-     {
-      "available": true,
-      "compare": 31.95,
-      "price": 23.95,
-      "specs": {
-       "apparel_gender": [
-        "Men's"
-       ],
-       "apparel_size": [
-        "XL"
-       ],
-       "apparel_type": [
-        "Tees"
-       ],
-       "gender": [
-        "Men"
-       ]
-      },
-      "variant_id": 47675581235357
-     },
-     {
-      "available": true,
-      "compare": 31.95,
-      "price": 23.95,
-      "specs": {
-       "apparel_gender": [
-        "Men's"
-       ],
-       "apparel_size": [
-        "XXL"
-       ],
-       "apparel_type": [
-        "Tees"
-       ],
-       "gender": [
-        "Men"
-       ]
-      },
-      "variant_id": 47675581268125
-     }
-    ],
-    "technical_specs": {
-     "apparel_gender": [
-      "Men's"
-     ],
-     "apparel_size": [
-      "L",
-      "M",
-      "S",
-      "XL",
-      "XXL"
-     ],
-     "apparel_type": [
-      "Tees"
-     ],
-     "gender": [
-      "Men"
-     ]
-    },
-    "url": "https://nhsskatedirect.com/products/black-sabbath-paranoid-oj-oj-mens-t-shirt"
-   },
-   {
-    "at_all_time_low": false,
-    "availability": "Check store",
-    "brand": "OJ",
-    "colors": [
-     {
-      "compare": "31.95",
-      "image": "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/44156734_162835_85021_Black_Sabbath_Paranoid_Witch_OJ_Mens_TShirt_color_black.jpg?v=1771956298",
-      "name": "Black",
-      "price": "23.95"
-     },
-     {
-      "compare": "31.95",
-      "image": "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/44156734_162840_85022_Black_Sabbath_Paranoid_Witch_OJ_Mens_TShirt_color_purple.jpg?v=1771956298",
-      "name": "Purple",
-      "price": "23.95"
-     }
-    ],
-    "discount_source": "compare_at",
-    "image": "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/44156734_162835_85021_Black_Sabbath_Paranoid_Witch_OJ_Mens_TShirt_color_black.jpg?v=1771956298",
-    "images": [
-     "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/44156734_162835_85021_Black_Sabbath_Paranoid_Witch_OJ_Mens_TShirt_color_black.jpg?v=1771956298",
-     "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/44156734_162835_84352_Black_Sabbath_Paranoid_Witch_OJ_Mens_TShirt_color_black.jpg?v=1771956298",
-     "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/44156734_162840_85022_Black_Sabbath_Paranoid_Witch_OJ_Mens_TShirt_color_purple.jpg?v=1771956298",
-     "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/44156734_162840_84354_Black_Sabbath_Paranoid_Witch_OJ_Mens_TShirt_color_purple.jpg?v=1771956298"
-    ],
-    "name": "Black Sabbath Paranoid Witch Mens OJ T-Shirt",
-    "part": "Apparel",
-    "price_new": "23.95",
-    "price_old": "31.95",
-    "product_type": "T-Shirt",
-    "store": "NHS",
-    "technical_offers": [
-     {
-      "available": true,
-      "compare": 31.95,
-      "price": 23.95,
-      "specs": {
-       "apparel_gender": [
-        "Men's"
-       ],
-       "apparel_size": [
-        "S"
-       ],
-       "apparel_type": [
-        "Tees"
-       ],
-       "gender": [
-        "Men"
-       ]
-      },
-      "variant_id": 47675580514461
-     },
-     {
-      "available": true,
-      "compare": 31.95,
-      "price": 23.95,
-      "specs": {
-       "apparel_gender": [
-        "Men's"
-       ],
-       "apparel_size": [
-        "M"
-       ],
-       "apparel_type": [
-        "Tees"
-       ],
-       "gender": [
-        "Men"
-       ]
-      },
-      "variant_id": 47675580612765
-     },
-     {
-      "available": true,
-      "compare": 31.95,
-      "price": 23.95,
-      "specs": {
-       "apparel_gender": [
-        "Men's"
-       ],
-       "apparel_size": [
-        "L"
-       ],
-       "apparel_type": [
-        "Tees"
-       ],
-       "gender": [
-        "Men"
-       ]
-      },
-      "variant_id": 47675580645533
-     },
-     {
-      "available": true,
-      "compare": 31.95,
-      "price": 23.95,
-      "specs": {
-       "apparel_gender": [
-        "Men's"
-       ],
-       "apparel_size": [
-        "XL"
-       ],
-       "apparel_type": [
-        "Tees"
-       ],
-       "gender": [
-        "Men"
-       ]
-      },
-      "variant_id": 47675580678301
-     },
-     {
-      "available": true,
-      "compare": 31.95,
-      "price": 23.95,
-      "specs": {
-       "apparel_gender": [
-        "Men's"
-       ],
-       "apparel_size": [
-        "XXL"
-       ],
-       "apparel_type": [
-        "Tees"
-       ],
-       "gender": [
-        "Men"
-       ]
-      },
-      "variant_id": 47675580711069
-     },
-     {
-      "available": true,
-      "compare": 31.95,
-      "price": 23.95,
-      "specs": {
-       "apparel_gender": [
-        "Men's"
-       ],
-       "apparel_size": [
-        "M"
-       ],
-       "apparel_type": [
-        "Tees"
-       ],
-       "gender": [
-        "Men"
-       ]
-      },
-      "variant_id": 47675580776605
-     },
-     {
-      "available": true,
-      "compare": 31.95,
-      "price": 23.95,
-      "specs": {
-       "apparel_gender": [
-        "Men's"
-       ],
-       "apparel_size": [
-        "L"
-       ],
-       "apparel_type": [
-        "Tees"
-       ],
-       "gender": [
-        "Men"
-       ]
-      },
-      "variant_id": 47675580809373
-     },
-     {
-      "available": true,
-      "compare": 31.95,
-      "price": 23.95,
-      "specs": {
-       "apparel_gender": [
-        "Men's"
-       ],
-       "apparel_size": [
-        "XL"
-       ],
-       "apparel_type": [
-        "Tees"
-       ],
-       "gender": [
-        "Men"
-       ]
-      },
-      "variant_id": 47675580842141
-     },
-     {
-      "available": true,
-      "compare": 31.95,
-      "price": 23.95,
-      "specs": {
-       "apparel_gender": [
-        "Men's"
-       ],
-       "apparel_size": [
-        "XXL"
-       ],
-       "apparel_type": [
-        "Tees"
-       ],
-       "gender": [
-        "Men"
-       ]
-      },
-      "variant_id": 47675580874909
-     }
-    ],
-    "technical_specs": {
-     "apparel_gender": [
-      "Men's"
-     ],
-     "apparel_size": [
-      "L",
-      "M",
-      "S",
-      "XL",
-      "XXL"
-     ],
-     "apparel_type": [
-      "Tees"
-     ],
-     "gender": [
-      "Men"
-     ]
-    },
-    "url": "https://nhsskatedirect.com/products/black-sabbath-paranoid-witch-oj-mens-t-shirt"
-   },
-   {
-    "at_all_time_low": false,
-    "availability": "Check store",
-    "brand": "OJ",
-    "discount_source": "compare_at",
-    "image": "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/44252862_162855_87859_Black_Sabbath_Vol_4_Pullover_Hoodie_OJ_Mens_Sweatshirt_color_black.jpg?v=1772574638",
-    "images": [
-     "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/44252862_162855_87859_Black_Sabbath_Vol_4_Pullover_Hoodie_OJ_Mens_Sweatshirt_color_black.jpg?v=1772574638",
-     "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/44252862_162855_87858_Black_Sabbath_Vol_4_Pullover_Hoodie_OJ_Mens_Sweatshirt_color_black.jpg?v=1772574638"
-    ],
-    "name": "Black Sabbath Vol 4 Mens OJ Hoodie",
-    "part": "Apparel",
-    "price_new": "51.95",
-    "price_old": "69.95",
-    "product_type": "Sweatshirt",
-    "store": "NHS",
-    "technical_offers": [
-     {
-      "available": true,
-      "compare": 69.95,
-      "price": 51.95,
-      "specs": {
-       "apparel_gender": [
-        "Men's"
-       ],
-       "apparel_size": [
-        "S"
-       ],
-       "apparel_type": [
-        "Hoodies"
-       ],
-       "gender": [
-        "Men"
-       ]
-      },
-      "variant_id": 47692781650077
-     },
-     {
-      "available": true,
-      "compare": 69.95,
-      "price": 51.95,
-      "specs": {
-       "apparel_gender": [
-        "Men's"
-       ],
-       "apparel_size": [
-        "M"
-       ],
-       "apparel_type": [
-        "Hoodies"
-       ],
-       "gender": [
-        "Men"
-       ]
-      },
-      "variant_id": 47692781715613
-     },
-     {
-      "available": true,
-      "compare": 69.95,
-      "price": 51.95,
-      "specs": {
-       "apparel_gender": [
-        "Men's"
-       ],
-       "apparel_size": [
-        "L"
-       ],
-       "apparel_type": [
-        "Hoodies"
-       ],
-       "gender": [
-        "Men"
-       ]
-      },
-      "variant_id": 47692781748381
-     },
-     {
-      "available": true,
-      "compare": 69.95,
-      "price": 51.95,
-      "specs": {
-       "apparel_gender": [
-        "Men's"
-       ],
-       "apparel_size": [
-        "XL"
-       ],
-       "apparel_type": [
-        "Hoodies"
-       ],
-       "gender": [
-        "Men"
-       ]
-      },
-      "variant_id": 47692781781149
-     },
-     {
-      "available": true,
-      "compare": 69.95,
-      "price": 51.95,
-      "specs": {
-       "apparel_gender": [
-        "Men's"
-       ],
-       "apparel_size": [
-        "XXL"
-       ],
-       "apparel_type": [
-        "Hoodies"
-       ],
-       "gender": [
-        "Men"
-       ]
-      },
-      "variant_id": 47692781813917
-     }
-    ],
-    "technical_specs": {
-     "apparel_gender": [
-      "Men's"
-     ],
-     "apparel_size": [
-      "L",
-      "M",
-      "S",
-      "XL",
-      "XXL"
-     ],
-     "apparel_type": [
-      "Hoodies"
-     ],
-     "gender": [
-      "Men"
-     ]
-    },
-    "url": "https://nhsskatedirect.com/products/black-sabbath-vol-4-pullover-hoodie-oj-mens-sweatshirt"
-   },
-   {
-    "at_all_time_low": false,
-    "availability": "Check store",
-    "brand": "OJ",
-    "discount_source": "compare_at",
-    "image": "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/44156733_162830_84351_Listen_To_Black_Sabbath_OJ_Mens_TShirt_color_black.jpg?v=1771956233",
-    "images": [
-     "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/44156733_162830_84351_Listen_To_Black_Sabbath_OJ_Mens_TShirt_color_black.jpg?v=1771956233",
-     "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/44156733_162830_85023_Listen_To_Black_Sabbath_OJ_Mens_TShirt_color_black.jpg?v=1771956233"
-    ],
-    "name": "Listen To Black Sabbath Mens OJ T-Shirt",
-    "part": "Apparel",
-    "price_new": "23.95",
-    "price_old": "31.95",
-    "product_type": "T-Shirt",
-    "store": "NHS",
-    "technical_offers": [
-     {
-      "available": true,
-      "compare": 31.95,
-      "price": 23.95,
-      "specs": {
-       "apparel_gender": [
-        "Men's"
-       ],
-       "apparel_size": [
-        "S"
-       ],
-       "apparel_type": [
-        "Tees"
-       ],
-       "gender": [
-        "Men"
-       ]
-      },
-      "variant_id": 47675580317853
-     },
-     {
-      "available": true,
-      "compare": 31.95,
-      "price": 23.95,
-      "specs": {
-       "apparel_gender": [
-        "Men's"
-       ],
-       "apparel_size": [
-        "M"
-       ],
-       "apparel_type": [
-        "Tees"
-       ],
-       "gender": [
-        "Men"
-       ]
-      },
-      "variant_id": 47675580350621
-     },
-     {
-      "available": true,
-      "compare": 31.95,
-      "price": 23.95,
-      "specs": {
-       "apparel_gender": [
-        "Men's"
-       ],
-       "apparel_size": [
-        "XL"
-       ],
-       "apparel_type": [
-        "Tees"
-       ],
-       "gender": [
-        "Men"
-       ]
-      },
-      "variant_id": 47675580416157
-     },
-     {
-      "available": true,
-      "compare": 31.95,
-      "price": 23.95,
-      "specs": {
-       "apparel_gender": [
-        "Men's"
-       ],
-       "apparel_size": [
-        "XXL"
-       ],
-       "apparel_type": [
-        "Tees"
-       ],
-       "gender": [
-        "Men"
-       ]
-      },
-      "variant_id": 47675580448925
-     }
-    ],
-    "technical_specs": {
-     "apparel_gender": [
-      "Men's"
-     ],
-     "apparel_size": [
-      "M",
-      "S",
-      "XL",
-      "XXL"
-     ],
-     "apparel_type": [
-      "Tees"
-     ],
-     "gender": [
-      "Men"
-     ]
-    },
-    "url": "https://nhsskatedirect.com/products/listen-to-black-sabbath-oj-mens-t-shirt"
-   }
-  ],
+  "new_items": [],
   "removed": [
    [
     "SPoT_Apparel",
     {
      "availability": "Check store",
-     "brand": "Vans",
+     "brand": "Polar Skateboards",
      "discount_source": "compare_at",
-     "image": "https://cdn.shopify.com/s/files/1/0783/8856/0145/files/CustomCatT-Shirt1.jpg?v=1783611417",
+     "image": "https://cdn.shopify.com/s/files/1/0783/8856/0145/files/Polar-Skate-Co-SP26-Kata-Pants-Kakhi-Green-1.jpg?v=1777562659",
      "images": [
-      "https://cdn.shopify.com/s/files/1/0783/8856/0145/files/CustomCatT-Shirt1.jpg?v=1783611417",
-      "https://cdn.shopify.com/s/files/1/0783/8856/0145/files/Untitled-1_9c136c02-e61d-4ccd-9e71-70af9c7513f3.jpg?v=1783943215"
+      "https://cdn.shopify.com/s/files/1/0783/8856/0145/files/Polar-Skate-Co-SP26-Kata-Pants-Kakhi-Green-1.jpg?v=1777562659",
+      "https://cdn.shopify.com/s/files/1/0783/8856/0145/files/Polar-Skate-Co-SP26-Kata-Pants-Kakhi-Green-2.jpg?v=1777562659",
+      "https://cdn.shopify.com/s/files/1/0783/8856/0145/files/Polar-Skate-Co-SP26-Kata-Pants-Kakhi-Green-4.jpg?v=1777562659"
      ],
-     "name": "Vans Custom Cat T Shirt",
+     "name": "Polar Skateboards Kata Pants",
      "part": "Apparel",
-     "price_new": "21.00",
-     "price_old": "35.00",
-     "product_type": "T Shirt",
+     "price_new": "90.00",
+     "price_old": "160.00",
+     "product_type": "Pants",
      "store": "SPoT",
      "technical_offers": [
       {
        "available": true,
-       "compare": 35.0,
-       "price": 21.0,
+       "compare": 160.0,
+       "price": 90.0,
        "specs": {
         "apparel_size": [
          "L"
+        ],
+        "apparel_type": [
+         "Pants"
+        ]
+       },
+       "variant_id": 53481469935889
+      }
+     ],
+     "technical_specs": {
+      "apparel_size": [
+       "L"
+      ],
+      "apparel_type": [
+       "Pants"
+      ]
+     },
+     "url": "https://skateparkoftampa.com/products/polar-skateboards-kata-pants"
+    }
+   ],
+   [
+    "Exodus_Apparel",
+    {
+     "availability": "Check store",
+     "brand": "Volcom",
+     "discount_source": "compare_at",
+     "image": "https://cdn.shopify.com/s/files/1/0018/1832/9147/files/1_c53f377b-bf20-4f0b-af66-370d3099aec8.png?v=1760557340",
+     "images": [
+      "https://cdn.shopify.com/s/files/1/0018/1832/9147/files/1_c53f377b-bf20-4f0b-af66-370d3099aec8.png?v=1760557340",
+      "https://cdn.shopify.com/s/files/1/0018/1832/9147/files/1_197fdc7c-7fb9-410f-bd9d-aea2ed6c94a3.png?v=1760557367"
+     ],
+     "name": "Volcom Kids Hydro Fleece Hoodie - Dark Grey",
+     "part": "Apparel",
+     "price_new": "45.00",
+     "price_old": "85.00",
+     "product_type": "Youth Tops",
+     "store": "Exodus",
+     "technical_offers": [
+      {
+       "available": true,
+       "compare": 85.0,
+       "price": 45.0,
+       "specs": {
+        "apparel_gender": [
+         "Youth"
+        ],
+        "apparel_type": [
+         "Hoodies"
+        ],
+        "gender": [
+         "Kids"
+        ]
+       },
+       "variant_id": 42646335520886
+      }
+     ],
+     "technical_specs": {
+      "apparel_gender": [
+       "Youth"
+      ],
+      "apparel_type": [
+       "Hoodies"
+      ],
+      "gender": [
+       "Kids"
+      ]
+     },
+     "url": "https://exodusrideshop.com/products/volcom-kids-hydro-fleece-hoodie-dark-grey"
+    }
+   ],
+   [
+    "Exodus_Apparel",
+    {
+     "availability": "Check store",
+     "brand": "DGK",
+     "discount_source": "compare_at",
+     "image": "https://cdn.shopify.com/s/files/1/0018/1832/9147/files/DGK_Haters_9_950x_d93a0e66-0140-4fdf-bea2-bbf493d43320.jpg?v=1756326384",
+     "images": [
+      "https://cdn.shopify.com/s/files/1/0018/1832/9147/files/DGK_Haters_9_950x_d93a0e66-0140-4fdf-bea2-bbf493d43320.jpg?v=1756326384",
+      "https://cdn.shopify.com/s/files/1/0018/1832/9147/files/DGK_Haters_14_950x_c0b46181-03a2-4fc0-99d5-92285ac4eebd.jpg?v=1756326402",
+      "https://cdn.shopify.com/s/files/1/0018/1832/9147/files/DGK_Haters_8_950x_08ba3291-a9e8-4678-958b-f5029bb2b24f.jpg?v=1756326416"
+     ],
+     "name": "DGK Haters Snapback - Navy/Yellow",
+     "part": "Apparel",
+     "price_new": "27.95",
+     "price_old": "34.95",
+     "product_type": "Hats",
+     "store": "Exodus",
+     "technical_offers": [
+      {
+       "available": true,
+       "compare": 34.95,
+       "price": 27.95,
+       "specs": {
+        "apparel_type": [
+         "Hats"
+        ]
+       },
+       "variant_id": 42508393578614
+      }
+     ],
+     "technical_specs": {
+      "apparel_type": [
+       "Hats"
+      ]
+     },
+     "url": "https://exodusrideshop.com/products/dgk-haters-snapback-navy-yellow"
+    }
+   ],
+   [
+    "Exodus_Apparel",
+    {
+     "availability": "Check store",
+     "brand": "Independent",
+     "discount_source": "compare_at",
+     "image": "https://cdn.shopify.com/s/files/1/0018/1832/9147/files/IndependentBarlogoAshTee.jpg?v=1756400706",
+     "name": "Independent Bar Logo Tee - Ash",
+     "part": "Apparel",
+     "price_new": "15.95",
+     "price_old": "19.95",
+     "product_type": "T-Shirts",
+     "store": "Exodus",
+     "technical_offers": [
+      {
+       "available": true,
+       "compare": 19.95,
+       "price": 15.95,
+       "specs": {
+        "apparel_size": [
+         "M"
         ],
         "apparel_type": [
          "Tees"
         ]
        },
-       "variant_id": 53752706990353
+       "variant_id": 42239406604406
       }
      ],
      "technical_specs": {
       "apparel_size": [
-       "L"
+       "M"
       ],
       "apparel_type": [
        "Tees"
       ]
      },
-     "url": "https://skateparkoftampa.com/products/vans-custom-cat-t-shirt"
+     "url": "https://exodusrideshop.com/products/independent-bar-logo-tee-ash"
     }
    ],
    [
-    "SPoT_Apparel",
+    "Kinetic_Apparel",
     {
      "availability": "Check store",
-     "brand": "Vans",
+     "brand": "Theories Of Atlantis",
      "discount_source": "compare_at",
-     "image": "https://cdn.shopify.com/s/files/1/0783/8856/0145/files/LarkspurPlaidFlannelShirt.jpg?v=1759844197",
-     "images": [
-      "https://cdn.shopify.com/s/files/1/0783/8856/0145/files/LarkspurPlaidFlannelShirt.jpg?v=1759844197",
-      "https://cdn.shopify.com/s/files/1/0783/8856/0145/files/LarkspurPlaidFlannelShirt2.jpg?v=1759844197"
-     ],
-     "name": "Vans Larkspur Plaid Flannel Shirt",
+     "image": "https://cdn.shopify.com/s/files/1/0267/3063/files/Theories_Lantern_Quilted_Flannel_Jacket_Green.png?v=1758141807",
+     "name": "Theories Lantern Quilted Flannel Jacket (Green)",
      "part": "Apparel",
-     "price_new": "42.00",
-     "price_old": "70.00",
-     "product_type": "Button Up",
-     "store": "SPoT",
+     "price_new": "80.50",
+     "price_old": "114.95",
+     "product_type": "Jacket",
+     "store": "Kinetic",
      "technical_offers": [
       {
        "available": true,
-       "compare": 70.0,
-       "price": 42.0,
+       "compare": 114.95,
+       "price": 80.5,
        "specs": {
         "apparel_size": [
-         "L"
+         "M"
         ],
         "apparel_type": [
-         "Shirts"
+         "Jackets"
         ]
        },
-       "variant_id": 52476563751185
+       "variant_id": 43321921568870
       }
      ],
      "technical_specs": {
       "apparel_size": [
-       "L"
+       "M"
       ],
       "apparel_type": [
-       "Shirts"
+       "Jackets"
       ]
      },
-     "url": "https://skateparkoftampa.com/products/vans-larkspur-plaid-flannel-shirt"
+     "url": "https://kineticskateboarding.com/products/theories-lantern-quilted-flannel-jacket-green"
+    }
+   ],
+   [
+    "NHS_Apparel",
+    {
+     "availability": "Check store",
+     "brand": "Santa Cruz",
+     "discount_source": "compare_at",
+     "image": "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/44442267_162563_84435_Cruz_Embroidered_Mesh_Trucker_Structured_Unisex_Santa_Cruz_Hat_color_olive_black.jpg?v=1775808232",
+     "images": [
+      "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/44442267_162563_84435_Cruz_Embroidered_Mesh_Trucker_Structured_Unisex_Santa_Cruz_Hat_color_olive_black.jpg?v=1775808232",
+      "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/78251.jpg?v=1758783892",
+      "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/44442267_162563_84432_Cruz_Embroidered_Mesh_Trucker_Structured_Unisex_Santa_Cruz_Hat_color_olive_black.jpg?v=1775808232",
+      "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/44442267_162563_84433_Cruz_Embroidered_Mesh_Trucker_Structured_Unisex_Santa_Cruz_Hat_color_olive_black.jpg?v=1775808232",
+      "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/44442267_162563_84434_Cruz_Embroidered_Mesh_Trucker_Structured_Unisex_Santa_Cruz_Hat_color_olive_black.jpg?v=1775808232",
+      "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/44442267_160470_83282_Cruz_Embroidered_Mesh_Trucker_Structured_Unisex_Santa_Cruz_Hat_color_black_speckle.jpg?v=1775808232",
+      "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/44442267_160470_83279_Cruz_Embroidered_Mesh_Trucker_Structured_Unisex_Santa_Cruz_Hat_color_black_speckle.jpg?v=1775808232",
+      "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/44442267_160470_83280_Cruz_Embroidered_Mesh_Trucker_Structured_Unisex_Santa_Cruz_Hat_color_black_speckle.jpg?v=1775808232",
+      "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/44442267_160470_83281_Cruz_Embroidered_Mesh_Trucker_Structured_Unisex_Santa_Cruz_Hat_color_black_speckle.jpg?v=1775808232",
+      "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/44442267_160469_83286_Cruz_Embroidered_Mesh_Trucker_Structured_Unisex_Santa_Cruz_Hat_color_maroon_w_slate.jpg?v=1775808232",
+      "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/44442267_160469_83283_Cruz_Embroidered_Mesh_Trucker_Structured_Unisex_Santa_Cruz_Hat_color_maroon_w_slate.jpg?v=1775808232",
+      "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/44442267_160469_83284_Cruz_Embroidered_Mesh_Trucker_Structured_Unisex_Santa_Cruz_Hat_color_maroon_w_slate.jpg?v=1775808232",
+      "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/44442267_160469_83285_Cruz_Embroidered_Mesh_Trucker_Structured_Unisex_Santa_Cruz_Hat_color_maroon_w_slate.jpg?v=1775808232",
+      "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/78247.jpg?v=1775808232",
+      "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/78013.jpg?v=1775808232",
+      "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/78246.jpg?v=1775808232",
+      "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/78015.jpg?v=1775808232",
+      "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/44442267_158511_81603_Cruz_Embroidered_Mesh_Trucker_Structured_Unisex_Santa_Cruz_Hat_color_harbor_blue_wht.jpg?v=1775808232",
+      "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/44442267_158511_81600_Cruz_Embroidered_Mesh_Trucker_Structured_Unisex_Santa_Cruz_Hat_color_harbor_blue_wht.jpg?v=1775808232",
+      "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/44442267_158511_81601_Cruz_Embroidered_Mesh_Trucker_Structured_Unisex_Santa_Cruz_Hat_color_harbor_blue_wht.jpg?v=1775808232",
+      "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/44442267_158511_81602_Cruz_Embroidered_Mesh_Trucker_Structured_Unisex_Santa_Cruz_Hat_color_harbor_blue_wht.jpg?v=1775808232",
+      "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/44442267_156675_80335_Cruz_Embroidered_Mesh_Trucker_Structured_Unisex_Santa_Cruz_Hat_color_tonal_grey.jpg?v=1775808232",
+      "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/44442267_156675_80332_Cruz_Embroidered_Mesh_Trucker_Structured_Unisex_Santa_Cruz_Hat_color_tonal_grey.jpg?v=1775808232",
+      "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/44442267_156675_80333_Cruz_Embroidered_Mesh_Trucker_Structured_Unisex_Santa_Cruz_Hat_color_tonal_grey.jpg?v=1775808232",
+      "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/44442267_156675_80334_Cruz_Embroidered_Mesh_Trucker_Structured_Unisex_Santa_Cruz_Hat_color_tonal_grey.jpg?v=1775808232",
+      "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/78021.jpg?v=1775808232",
+      "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/78250.jpg?v=1775808232",
+      "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/78023.jpg?v=1775808232",
+      "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/78249.jpg?v=1775808232",
+      "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/78017.jpg?v=1775808232",
+      "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/78248.jpg?v=1775808232",
+      "https://cdn.shopify.com/s/files/1/0527/5051/6381/files/78019.jpg?v=1775808232"
+     ],
+     "name": "Cruz Embroidered Santa Cruz Trucker Hat",
+     "part": "Apparel",
+     "price_new": "20.95",
+     "price_old": "27.95",
+     "product_type": "Hat",
+     "store": "NHS",
+     "technical_offers": [
+      {
+       "available": true,
+       "compare": 27.95,
+       "price": 20.95,
+       "specs": {
+        "apparel_size": [
+         "One size"
+        ],
+        "apparel_type": [
+         "Hats"
+        ]
+       },
+       "variant_id": 47821206159517
+      }
+     ],
+     "technical_specs": {
+      "apparel_size": [
+       "One size"
+      ],
+      "apparel_type": [
+       "Hats"
+      ]
+     },
+     "url": "https://nhsskatedirect.com/products/cruz-embroidered-mesh-trucker-structured-unisex-santa-cruz-hat"
     }
    ]
   ]
  },
  "failed_keys": [],
  "fingerprints": {
-  "data": "3e4069165a96f06b7a8eba7a7fb3d0387a9d1c891e02c25b95b3744d50ac1463",
-  "history": "ca4efd027dddbf2ed15cd0ef98c34ed891b9f9476c9ed95886d8efd14d1115d0"
+  "data": "daf17ef671d9a5e468bf620a85a8239fd9fb585b56fdd9d8ce9c7a573209bf83",
+  "history": "1de999cfa0f9990505e2ca50459f27ed2e2d1cc076e9b023f8996318c9b38def"
  },
- "generated_at": "2026-12-19T17:41:17+00:00",
+ "generated_at": "2026-12-20T17:47:47+00:00",
  "history": "file",
  "version": 1
 }

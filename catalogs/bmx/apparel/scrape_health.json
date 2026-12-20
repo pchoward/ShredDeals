@@ -1367,15 +1367,89 @@
         "Powers BMX": 263,
         "Sparky's Brands": 0
       }
+    },
+    {
+      "date": "2026-12-20",
+      "results": {
+        "Circuit BMX_Apparel": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 0.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "normal_variation"
+          }
+        },
+        "Empire BMX_Apparel": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 0.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "normal_variation"
+          }
+        },
+        "Kink_Apparel": {
+          "count": 1,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 2.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 1.0,
+            "actual_count": 1,
+            "percentage_change": -50.0,
+            "reason": "normal_variation"
+          }
+        },
+        "Powers BMX_Apparel": {
+          "count": 21,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 21.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 21,
+            "percentage_change": 0.0,
+            "reason": "normal_variation"
+          }
+        },
+        "Sparky's Brands_Apparel": {
+          "count": 0,
+          "failed": true,
+          "suspect": true,
+          "diagnostics": {
+            "expected_count": 5.0,
+            "baseline_samples": 2,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 0,
+            "percentage_change": -100.0,
+            "reason": "whole_store_empty"
+          }
+        }
+      },
+      "scanned_at": "2026-12-20T17:47:33+00:00",
+      "feeds": {
+        "Circuit BMX": 72,
+        "Empire BMX": 0,
+        "Kink": 18,
+        "Powers BMX": 263,
+        "Sparky's Brands": 0
+      }
     }
   ],
   "baseline": {
     "Kink_Apparel": {
-      "date": "2026-12-19",
+      "date": "2026-12-20",
       "count": 1
     },
     "Powers BMX_Apparel": {
-      "date": "2026-12-19",
+      "date": "2026-12-20",
       "count": 21
     },
     "Sparky's Brands_Apparel": {
@@ -1386,10 +1460,6 @@
   "completeness_baseline": {
     "Circuit BMX_Apparel": [
       {
-        "date": "2026-12-04",
-        "count": 0
-      },
-      {
         "date": "2026-12-05",
         "count": 0
       },
@@ -1439,15 +1509,15 @@
       },
       {
         "date": "2026-12-19",
+        "count": 0
+      },
+      {
+        "date": "2026-12-20",
         "count": 0
       }
     ],
     "Empire BMX_Apparel": [
       {
-        "date": "2026-12-04",
-        "count": 0
-      },
-      {
         "date": "2026-12-05",
         "count": 0
       },
@@ -1497,15 +1567,15 @@
       },
       {
         "date": "2026-12-19",
+        "count": 0
+      },
+      {
+        "date": "2026-12-20",
         "count": 0
       }
     ],
     "Kink_Apparel": [
       {
-        "date": "2026-12-04",
-        "count": 3
-      },
-      {
         "date": "2026-12-05",
         "count": 3
       },
@@ -1555,15 +1625,15 @@
       },
       {
         "date": "2026-12-19",
+        "count": 1
+      },
+      {
+        "date": "2026-12-20",
         "count": 1
       }
     ],
     "Powers BMX_Apparel": [
       {
-        "date": "2026-12-04",
-        "count": 14
-      },
-      {
         "date": "2026-12-05",
         "count": 14
       },
@@ -1613,6 +1683,10 @@
       },
       {
         "date": "2026-12-19",
+        "count": 21
+      },
+      {
+        "date": "2026-12-20",
         "count": 21
       }
     ],
