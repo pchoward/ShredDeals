@@ -1,22 +1,86 @@
 {
-  "checked_at": "2026-12-19T13:48:12+00:00",
+  "checked_at": "2026-12-20T13:48:22+00:00",
   "counts": {
     "action": 1,
-    "watch": 4
+    "watch": 11
   },
-  "date": "2026-12-19",
+  "date": "2026-12-20",
   "findings": [
     {
       "key": "SkateWarehouse_Trucks",
       "kind": "held",
       "level": "action",
       "reason": "partial_catalog_drop",
-      "runs": 2,
+      "runs": 3,
       "store": "SkateWarehouse"
     },
     {
+      "key": "Zumiez_Accessories",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "Zumiez"
+    },
+    {
+      "key": "Zumiez_Bearings",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "Zumiez"
+    },
+    {
+      "key": "Zumiez_Decks",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "Zumiez"
+    },
+    {
+      "key": "Zumiez_Packs",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "Zumiez"
+    },
+    {
+      "key": "Zumiez_Protection",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "Zumiez"
+    },
+    {
+      "key": "Zumiez_Sneakers",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "Zumiez"
+    },
+    {
+      "key": "Zumiez_Trucks",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "Zumiez"
+    },
+    {
+      "key": "Zumiez_Wheels",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "Zumiez"
+    },
+    {
       "change": "rise",
-      "count": 171,
+      "count": 170,
       "kind": "volume",
       "level": "watch",
       "median": 71,
@@ -24,7 +88,7 @@
     },
     {
       "change": "rise",
-      "count": 88,
+      "count": 86,
       "kind": "volume",
       "level": "watch",
       "median": 22,
@@ -37,15 +101,7 @@
       "level": "watch",
       "median": 24,
       "store": "SPoT"
-    },
-    {
-      "change": "rise",
-      "count": 553,
-      "kind": "volume",
-      "level": "watch",
-      "median": 271,
-      "store": "TGM"
     }
   ],
-  "last_scrape": "2026-12-19T13:12:44+00:00"
+  "last_scrape": "2026-12-20T13:15:47+00:00"
 }
