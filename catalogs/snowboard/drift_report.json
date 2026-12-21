@@ -1,10 +1,29 @@
 {
-  "checked_at": "2026-12-20T11:06:41+00:00",
+  "checked_at": "2026-12-21T13:29:14+00:00",
   "counts": {
     "action": 0,
-    "watch": 0
+    "watch": 2
   },
-  "date": "2026-12-20",
-  "findings": [],
-  "last_scrape": "2026-12-20T11:03:01+00:00"
+  "date": "2026-12-21",
+  "findings": [
+    {
+      "key": "Tactics_Snowboards",
+      "kind": "held",
+      "level": "watch",
+      "reason": "partial_catalog_drop",
+      "runs": 1,
+      "store": "Tactics"
+    },
+    {
+      "field": "brand",
+      "items": 88,
+      "key": "Tactics_Protection",
+      "kind": "fill",
+      "level": "watch",
+      "median": 0.349,
+      "share": 0.17,
+      "store": "Tactics"
+    }
+  ],
+  "last_scrape": "2026-12-21T13:26:19+00:00"
 }
