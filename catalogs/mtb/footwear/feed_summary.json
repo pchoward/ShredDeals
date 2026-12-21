@@ -1,5 +1,5 @@
 {
-  "scanned_at": "2026-12-20T17:49:49+00:00",
+  "scanned_at": "2026-12-21T21:45:56+00:00",
   "stores": {
     "Bicycle Warehouse": {
       "excluded": {
@@ -68,8 +68,8 @@
           ]
         }
       },
-      "marked_down": 468,
-      "products": 562,
+      "marked_down": 465,
+      "products": 559,
       "sold_out": 20,
       "unmapped_samples": {
         "Baselayers": [
@@ -111,11 +111,11 @@
             "was": "8000.00"
           },
           {
-            "name": "Specialized S-Works Turbo Levo R (2026)",
-            "pct": 27,
-            "price": "8399.99",
-            "url": "https://bicyclewarehouse.com/products/2026-levo-r-s-works",
-            "was": "11500.00"
+            "name": "Specialized Levo 4 EVO Comp",
+            "pct": 23,
+            "price": "6559.99",
+            "url": "https://bicyclewarehouse.com/products/levo-4-evo-comp",
+            "was": "8500.00"
           }
         ],
         "Bikes - E-Hybrid": [
@@ -534,18 +534,18 @@
         ],
         "Sweaters": [
           {
-            "name": "Fox Kritical Pullover Hoodie",
-            "pct": 14,
-            "price": "76.95",
-            "url": "https://bicyclewarehouse.com/products/kritical-pullover-hoodie",
-            "was": "89.95"
-          },
-          {
             "name": "Fox Dispute Pullover Hoodie",
             "pct": 14,
             "price": "59.95",
             "url": "https://bicyclewarehouse.com/products/dispute-pullover-hoodie",
             "was": "69.95"
+          },
+          {
+            "name": "Fox Kritical Pullover Hoodie",
+            "pct": 14,
+            "price": "76.95",
+            "url": "https://bicyclewarehouse.com/products/kritical-pullover-hoodie",
+            "was": "89.95"
           },
           {
             "name": "Specialized Men's Legacy Pull-Over Hoodie",
@@ -655,7 +655,7 @@
         ],
         [
           "Shorts",
-          41
+          40
         ],
         [
           "Tires",
@@ -666,11 +666,11 @@
           29
         ],
         [
-          "Headwear",
-          28
+          "Gloves",
+          27
         ],
         [
-          "Gloves",
+          "Headwear",
           27
         ],
         [
@@ -727,14 +727,14 @@
         ],
         [
           "Lights",
-          5
-        ],
-        [
-          "Vest",
           4
         ],
         [
           "Sweaters",
+          4
+        ],
+        [
+          "Vest",
           4
         ],
         [
@@ -850,7 +850,7 @@
     "Bike Mart": {
       "excluded": {
         "no MTB riding evidence": {
-          "count": 15,
+          "count": 14,
           "samples": [
             {
               "name": "Bontrager Solstice 48 Black Shoe",
@@ -860,24 +860,31 @@
               "was": "84.99"
             },
             {
-              "name": "Bontrager S1 Softshell Medium (40.5-42) Black Bootie",
-              "pct": 89,
-              "price": "7.93",
-              "url": "https://www.bikemart.com/products/bontrager-s1-softshell-medium-40-5-42-black-bootie",
-              "was": "74.99"
-            },
-            {
               "name": "Bontrager Solstice 36 Black Shoe",
               "pct": 89,
               "price": "8.93",
               "url": "https://www.bikemart.com/products/bontrager-solstice-36-black-shoe",
               "was": "84.99"
+            },
+            {
+              "name": "Park Tool INF-1 1581K Gauge Ring with Rubber Boot",
+              "pct": 21,
+              "price": "6.33",
+              "url": "https://www.bikemart.com/products/park-tool-inf-1-1581k-gauge-ring-with-rubber-boot",
+              "was": "8.06"
             }
           ]
         },
         "road, gravel, casual or other non-MTB footwear": {
-          "count": 8,
+          "count": 10,
           "samples": [
+            {
+              "name": "Shimano SH-RC300W Shoes",
+              "pct": 52,
+              "price": "59.62",
+              "url": "https://www.bikemart.com/products/sh-rc300w-shoes",
+              "was": "125.00"
+            },
             {
               "name": "Specialized S-Works Torch Cycling Shoes",
               "pct": 25,
@@ -886,18 +893,11 @@
               "was": "500.00"
             },
             {
-              "name": "Bontrager Cadence Spin Cycling Shoe",
-              "pct": 90,
-              "price": "13.93",
-              "url": "https://www.bikemart.com/products/cadence-spin-cycling-shoe",
-              "was": "139.99"
-            },
-            {
-              "name": "Bontrager Circuit Road 37 Black Shoe",
-              "pct": 90,
-              "price": "14.93",
-              "url": "https://www.bikemart.com/products/bontrager-circuit-road-37-black-shoe",
-              "was": "144.99"
+              "name": "Shimano SH-RC100W Shoes",
+              "pct": 40,
+              "price": "59.62",
+              "url": "https://www.bikemart.com/products/sh-rc100w-shoes",
+              "was": "100.00"
             }
           ]
         },
@@ -919,18 +919,18 @@
               "was": "285.99"
             },
             {
-              "name": "Specialized 2026 Neoprene Tall Shoe Cover",
-              "pct": 50,
-              "price": "49.99",
-              "url": "https://www.bikemart.com/products/2026-neoprene-tall-shoe-cover",
-              "was": "100.00"
+              "name": "Sidi Silvis XC Clipless Shoes - Men's, Black, Millenium Fit",
+              "pct": 5,
+              "price": "279.99",
+              "url": "https://www.bikemart.com/products/sidi-silvis-xc-clipless-shoes-mens-black-millenium-fit",
+              "was": "295.99"
             }
           ]
         }
       },
-      "marked_down": 2866,
-      "products": 3576,
-      "sold_out": 65,
+      "marked_down": 2917,
+      "products": 3715,
+      "sold_out": 81,
       "unmapped_samples": {
         "(none)": [
           {
@@ -941,18 +941,18 @@
             "was": "10.99"
           },
           {
-            "name": "Specialized Camber",
-            "pct": 33,
-            "price": "49.99",
-            "url": "https://www.bikemart.com/products/camber",
-            "was": "75.00"
+            "name": "Castelli Espresso Bibshort",
+            "pct": 40,
+            "price": "120.00",
+            "url": "https://www.bikemart.com/products/espresso-bibshort",
+            "was": "200.00"
           },
           {
-            "name": "Garmin Edge 1050 GPS Cycling Computer",
-            "pct": 14,
-            "price": "599.99",
-            "url": "https://www.bikemart.com/products/edge-1050-gps-cycling-computer",
-            "was": "699.99"
+            "name": "Specialized Camber",
+            "pct": 53,
+            "price": "34.99",
+            "url": "https://www.bikemart.com/products/camber",
+            "was": "75.00"
           }
         ],
         "Bells & horns": [
@@ -987,18 +987,18 @@
             "was": "20.99"
           },
           {
-            "name": "Origin8 TorqLite Outboard ENG Bottom Bracket 68/73mm Shimano HTII 24mm",
-            "pct": 10,
-            "price": "139.89",
-            "url": "https://www.bikemart.com/products/origin8-torqlite-outboard-eng-bottom-bracket-68-73mm-shimano-htii-24mm",
-            "was": "155.39"
+            "name": "Cane Creek Hellbender 70 BB30 BB DUB 68/73mm Black",
+            "pct": 11,
+            "price": "124.99",
+            "url": "https://www.bikemart.com/products/cane-creek-hellbender-70-bb30-bb-dub-68-73mm-black",
+            "was": "139.99"
           },
           {
-            "name": "Origin8 XLT Square Taper BB ENG Bottom Bracket 100mm SQR JIS",
-            "pct": 10,
-            "price": "30.09",
-            "url": "https://www.bikemart.com/products/origin8-xlt-square-taper-bb-eng-bottom-bracket-100mm-sqr-jis",
-            "was": "33.39"
+            "name": "Odyssey Euro Bottom Brackets",
+            "pct": 13,
+            "price": "39.99",
+            "url": "https://www.bikemart.com/products/odyssey-euro-bottom-brackets",
+            "was": "45.99"
           }
         ],
         "Brake Pads": [
@@ -1056,18 +1056,18 @@
             "was": "34.99"
           },
           {
+            "name": "Campagnolo Centaur Cassette - 11 Speed",
+            "pct": 34,
+            "price": "107.95",
+            "url": "https://www.bikemart.com/products/campagnolo-centaur-cassette-11-speed",
+            "was": "164.20"
+          },
+          {
             "name": "Origin8 Track Cog 16T x 1/8`",
             "pct": 10,
             "price": "27.59",
             "url": "https://www.bikemart.com/products/origin8-track-cog-16t-x-1-9",
             "was": "30.59"
-          },
-          {
-            "name": "Origin8 Track Cog 17T x 3/32`",
-            "pct": 10,
-            "price": "31.59",
-            "url": "https://www.bikemart.com/products/origin8-track-cog-17t-x-3-32",
-            "was": "34.99"
           }
         ],
         "Chainrings": [
@@ -1125,18 +1125,18 @@
             "was": "17.00"
           },
           {
+            "name": "SockGuy Crew Leg Up Socks - 6\" Large/X-Large",
+            "pct": 10,
+            "price": "13.45",
+            "url": "https://www.bikemart.com/products/sockguy-crew-leg-up-socks-6-large-x-large",
+            "was": "14.95"
+          },
+          {
             "name": "Sockguy Delivery Crew Socks",
             "pct": 10,
             "price": "12.55",
             "url": "https://www.bikemart.com/products/sockguy-delivery-crew-socks",
             "was": "13.95"
-          },
-          {
-            "name": "Sockguy Regall Crew 6\" Socks 5-9 Black",
-            "pct": 10,
-            "price": "13.45",
-            "url": "https://www.bikemart.com/products/sockguy-regall-crew-6-socks-5-9-black",
-            "was": "14.95"
           }
         ],
         "Electric Hybrid Bike": [
@@ -1164,6 +1164,13 @@
         ],
         "Exclude": [
           {
+            "name": "FOX Shock Pump",
+            "pct": 10,
+            "price": "35.00",
+            "url": "https://www.bikemart.com/products/fox-hp-shock-pump-350-psi",
+            "was": "39.00"
+          },
+          {
             "name": "Specialized Sticky Dots White N/A",
             "pct": 50,
             "price": "18.99",
@@ -1176,13 +1183,6 @@
             "price": "14.99",
             "url": "https://www.bikemart.com/products/specialized-elastic-loop-set-black-n-a",
             "was": "30.00"
-          },
-          {
-            "name": "Specialized 2023 Grizips Grip",
-            "pct": 20,
-            "price": "19.99",
-            "url": "https://www.bikemart.com/products/2023-grizips-grip",
-            "was": "25.00"
           }
         ],
         "Gloves and Liners": [
@@ -1194,18 +1194,18 @@
             "was": "51.99"
           },
           {
-            "name": "Specialized 2024 Bg Sport Gel Glove Lf Wmn",
-            "pct": 60,
-            "price": "11.99",
-            "url": "https://www.bikemart.com/products/2024-bg-sport-gel-glove-lf-wmn",
-            "was": "30.00"
-          },
-          {
             "name": "Trek Solstice XX-Large Black Glove",
             "pct": 91,
             "price": "2.93",
             "url": "https://www.bikemart.com/products/trek-solstice-xx-large-black-glove",
             "was": "32.99"
+          },
+          {
+            "name": "Trek Circuit X-Small Viper Red Glove",
+            "pct": 91,
+            "price": "3.93",
+            "url": "https://www.bikemart.com/products/trek-circuit-x-small-viper-red-glove",
+            "was": "43.99"
           }
         ],
         "Grips": [
@@ -1218,17 +1218,17 @@
           },
           {
             "name": "ESI XL Grips - Black",
-            "pct": 4,
-            "price": "26.99",
+            "pct": 7,
+            "price": "25.99",
             "url": "https://www.bikemart.com/products/esi-xl-chunky-grips-black",
             "was": "27.99"
           },
           {
-            "name": "ODI Hucker Grips",
+            "name": "ODI Rogue v2.1 Lock-On Grips",
             "pct": 10,
-            "price": "13.46",
-            "url": "https://www.bikemart.com/products/odi-hucker-grips",
-            "was": "14.95"
+            "price": "28.80",
+            "url": "https://www.bikemart.com/products/odi-rogue-v2-1-lock-on-grips",
+            "was": "32.00"
           }
         ],
         "Handlebars": [
@@ -1256,6 +1256,13 @@
         ],
         "Headsets": [
           {
+            "name": "Cane Creek Hellbender 70 Series Headset",
+            "pct": 54,
+            "price": "49.99",
+            "url": "https://www.bikemart.com/products/cane-creek-hellbender-70-series-headset",
+            "was": "107.99"
+          },
+          {
             "name": "Origin8 Fusion Extra-Long Compression Plug SHIS",
             "pct": 10,
             "price": "30.09",
@@ -1263,18 +1270,11 @@
             "was": "33.39"
           },
           {
-            "name": "Origin8 SSR Threadless EC34/28.6|EC34/30 Headset",
-            "pct": 10,
-            "price": "70.09",
-            "url": "https://www.bikemart.com/products/origin8-ssr-threadless-ec34-28-6-ec34-30-headset-4",
-            "was": "77.79"
-          },
-          {
-            "name": "Origin8 Pro Fit Threaded EC30/25.4-24tpi | EC30/26 Headset",
-            "pct": 10,
-            "price": "45.09",
-            "url": "https://www.bikemart.com/products/origin8-pro-fit-threaded-ec30-25-4-24tpi-ec30-26-headset-1",
-            "was": "49.99"
+            "name": "Cane Creek 40 ZS44/28.6 EC44/40 Headset Black",
+            "pct": 12,
+            "price": "79.00",
+            "url": "https://www.bikemart.com/products/cane-creek-40-zs44-28-6-ec44-40-headset-black",
+            "was": "89.99"
           }
         ],
         "Hubs": [
@@ -1309,21 +1309,28 @@
             "was": "49.99"
           },
           {
-            "name": "Garmin Rally XC110 Power Meter Pedals - Dual Sided Clipless Alloy 9/16\" BLK Pair Single-Sensing Shimano SPD",
-            "pct": 17,
-            "price": "499.99",
-            "url": "https://www.bikemart.com/products/garmin-rally-xc110-power-meter-pedals-dual-sided-clipless-alloy-9-16-blk-pair-single-sensing-shimano-spd",
-            "was": "599.99"
+            "name": "Wellgo LU-C32 Pedals - Platform Aluminum 9/16\" Silver",
+            "pct": 22,
+            "price": "16.89",
+            "url": "https://www.bikemart.com/products/wellgo-lu-c32-pedals-platform-aluminum-9-16-silver",
+            "was": "21.52"
           },
           {
-            "name": "Sunlite Nylon Sport 9/16` Loose Ball Black Composite 104x97x26mm",
-            "pct": 13,
-            "price": "19.49",
-            "url": "https://www.bikemart.com/products/sunlite-nylon-sport-9-16-loose-ball-black-composite-104x97x26mm",
-            "was": "22.49"
+            "name": "Garmin Rally RK110 Power Meter Pedals - Single Sided Clipless Composite 9/16\" BLK Pair Single-Sensing LOOK KEO",
+            "pct": 17,
+            "price": "499.99",
+            "url": "https://www.bikemart.com/products/garmin-rally-rk210-power-meter-pedals-single-sided-clipless-composite-9-16-blk-pair-dual-sensing-look-keo",
+            "was": "599.99"
           }
         ],
         "Repair Stands": [
+          {
+            "name": "Park Tool PRS-30 Mechanical Lift Repair Stands",
+            "pct": 21,
+            "price": "725.95",
+            "url": "https://www.bikemart.com/products/park-tool-prs-30-mechanical-lift-repair-stands",
+            "was": "923.74"
+          },
           {
             "name": "Park Tool 1960 Replacement Jaw Cover: Pair",
             "pct": 22,
@@ -1332,21 +1339,21 @@
             "was": "11.94"
           },
           {
-            "name": "Park Tool PRS-3.3 Deluxe Single Arm Repair Stand",
-            "pct": 26,
-            "price": "698.95",
-            "url": "https://www.bikemart.com/products/park-tool-prs-3-3-deluxe-single-arm-repair-stand",
-            "was": "943.32"
-          },
-          {
-            "name": "Park Tool 100-3D Professional Micro-Adjust Repair Stand Clamp",
-            "pct": 19,
-            "price": "183.95",
-            "url": "https://www.bikemart.com/products/park-tool-100-3d-professional-micro-adjust-repair-stand-clamp",
-            "was": "226.08"
+            "name": "Park Tool PRS-4 Bench Mounted Repair Stands",
+            "pct": 23,
+            "price": "435.95",
+            "url": "https://www.bikemart.com/products/park-tool-prs-4-bench-mounted-repair-stands",
+            "was": "569.00"
           }
         ],
         "Rims": [
+          {
+            "name": "Origin8 DAT-PRO-80 26in 36H Rim",
+            "pct": 10,
+            "price": "63.49",
+            "url": "https://www.bikemart.com/products/origin8-dat-pro-80-26in-36h-rim",
+            "was": "70.49"
+          },
           {
             "name": "Dt swiss G540 700C 24H Rim",
             "pct": 8,
@@ -1360,13 +1367,6 @@
             "price": "43.29",
             "url": "https://www.bikemart.com/products/origin8-sl18-700c-32h-rim",
             "was": "47.99"
-          },
-          {
-            "name": "Origin8 DAT-PRO-80 26in 36H Rim",
-            "pct": 10,
-            "price": "63.49",
-            "url": "https://www.bikemart.com/products/origin8-dat-pro-80-26in-36h-rim",
-            "was": "70.49"
           }
         ],
         "Saddles": [
@@ -1385,11 +1385,11 @@
             "was": "64.95"
           },
           {
-            "name": "Origin8 Classic Lite Saddle Black 280mmx165mm",
-            "pct": 10,
-            "price": "30.69",
-            "url": "https://www.bikemart.com/products/origin8-classic-lite-saddle-black-280mmx165mm",
-            "was": "33.99"
+            "name": "WTB Deva Saddle - Black Women's Medium",
+            "pct": 3,
+            "price": "62.95",
+            "url": "https://www.bikemart.com/products/wtb-deva-saddle",
+            "was": "64.95"
           }
         ],
         "Seatpost": [
@@ -1440,6 +1440,13 @@
         ],
         "Stems": [
           {
+            "name": "Cane Creek GXC Stem - Polished",
+            "pct": 13,
+            "price": "69.99",
+            "url": "https://www.bikemart.com/products/cane-creek-gxc-stem",
+            "was": "79.99"
+          },
+          {
             "name": "Origin8 Pro Fit 4-Bolt MTB Quill Stem 90 31.8 Black",
             "pct": 10,
             "price": "44.99",
@@ -1452,16 +1459,16 @@
             "price": "44.99",
             "url": "https://www.bikemart.com/products/origin8-pro-fit-4-bolt-mtb-quill-stem-110-31-8-black",
             "was": "49.99"
-          },
-          {
-            "name": "Origin8 Everland MX/GX 40\u00b0 Stem Gravel/Road Headset",
-            "pct": 10,
-            "price": "40.45",
-            "url": "https://www.bikemart.com/products/origin8-everland-mx-gx-40-stem-gravel-road-headset",
-            "was": "44.99"
           }
         ],
         "Tires": [
+          {
+            "name": "Schwalbe One Tires",
+            "pct": 7,
+            "price": "41.85",
+            "url": "https://www.bikemart.com/products/schwalbe-one-tires",
+            "was": "45.00"
+          },
           {
             "name": "Schwalbe Thunder Burt Tire",
             "pct": 7,
@@ -1475,16 +1482,16 @@
             "price": "83.00",
             "url": "https://www.bikemart.com/products/maxxis-aspen-tire-29-tubeless",
             "was": "91.00"
-          },
-          {
-            "name": "Schwalbe Hurricane Tires",
-            "pct": 7,
-            "price": "37.20",
-            "url": "https://www.bikemart.com/products/schwalbe-hurricane-tires",
-            "was": "40.00"
           }
         ],
         "Tube": [
+          {
+            "name": "WTB NanoAir TPU Tube - Presta Valve",
+            "pct": 12,
+            "price": "21.95",
+            "url": "https://www.bikemart.com/products/wtb-nanoair-tpu-tube",
+            "was": "24.95"
+          },
           {
             "name": "Pirelli Cinturato SmarTube Tube - 60mm Presta Valve",
             "pct": 10,
@@ -1498,28 +1505,21 @@
             "price": "34.11",
             "url": "https://www.bikemart.com/products/pirelli-p-zero-smartube-rs-tube-700-x-26-35mm-42mm-presta-valve",
             "was": "37.90"
-          },
-          {
-            "name": "Sunlite Moped/Scooter/Surry/Wheelchair 14x2.50 SV 32mm 45d Smooth Removable 0.9mm",
-            "pct": 30,
-            "price": "14.29",
-            "url": "https://www.bikemart.com/products/sunlite-moped-scooter-surry-wheelchair-14x2-50-sv-32mm-45d-smooth-removable-0-9mm",
-            "was": "20.29"
           }
         ]
       },
       "unmapped_types": [
         [
           "Tires",
-          336
+          294
         ],
         [
           "Cycling Socks",
-          248
+          243
         ],
         [
           "Hubs",
-          217
+          211
         ],
         [
           "Exclude",
@@ -1527,27 +1527,27 @@
         ],
         [
           "Stems",
-          98
+          96
         ],
         [
           "Grips",
           92
         ],
         [
+          "(none)",
+          91
+        ],
+        [
           "Chainrings",
-          76
+          77
         ],
         [
           "Seatpost",
-          72
+          70
         ],
         [
           "Gloves and Liners",
-          68
-        ],
-        [
-          "(none)",
-          67
+          69
         ],
         [
           "Tube",
@@ -1555,19 +1555,19 @@
         ],
         [
           "Repair Stands",
-          54
-        ],
-        [
-          "Handlebars",
-          50
+          56
         ],
         [
           "Pedals",
-          48
+          51
         ],
         [
           "Bottom Brackets",
-          48
+          50
+        ],
+        [
+          "Handlebars",
+          49
         ],
         [
           "Brakes",
@@ -1578,12 +1578,12 @@
           38
         ],
         [
-          "Rims",
-          37
+          "Headsets",
+          36
         ],
         [
-          "Headsets",
-          34
+          "Rims",
+          36
         ],
         [
           "Cassettes and Cogs",
@@ -1603,18 +1603,18 @@
         ],
         [
           "Saddles",
-          25
+          27
         ],
         [
           "Electric Hybrid Bike",
           23
         ],
         [
-          "Brake Levers",
+          "Chains",
           20
         ],
         [
-          "Cables and Housing",
+          "Brake Levers",
           19
         ],
         [
@@ -1622,7 +1622,7 @@
           19
         ],
         [
-          "Chains",
+          "Cables and Housing",
           18
         ],
         [
@@ -1634,6 +1634,14 @@
           17
         ],
         [
+          "Jerseys",
+          16
+        ],
+        [
+          "Floor Pumps",
+          16
+        ],
+        [
           "Bearing",
           16
         ],
@@ -1642,23 +1650,11 @@
           15
         ],
         [
-          "Floor Pumps",
-          15
-        ],
-        [
           "Head & Steerer Tube Cutting Tool",
           15
         ],
         [
           "Hats and Caps",
-          14
-        ],
-        [
-          "Jerseys",
-          14
-        ],
-        [
-          "Lights",
           13
         ],
         [
@@ -1666,8 +1662,16 @@
           13
         ],
         [
+          "Disc Rotor",
+          12
+        ],
+        [
           "Disc Brake Pads",
           12
+        ],
+        [
+          "Lights",
+          11
         ],
         [
           "Electric Full Suspension Mountain Bike",
@@ -1678,7 +1682,7 @@
           11
         ],
         [
-          "Disc Rotor",
+          "Freehubs",
           10
         ],
         [
@@ -1690,7 +1694,7 @@
           9
         ],
         [
-          "Freehubs",
+          "Brake Tools",
           9
         ],
         [
@@ -1700,6 +1704,18 @@
         [
           "Bottom Bracket Tapping and Facing Tools",
           9
+        ],
+        [
+          "Rear Wheel",
+          8
+        ],
+        [
+          "Tubeless Accessories",
+          8
+        ],
+        [
+          "Hex Wrench",
+          8
         ],
         [
           "Storage",
@@ -1714,7 +1730,19 @@
           7
         ],
         [
-          "Brake Tools",
+          "Disc Brake Calipers",
+          7
+        ],
+        [
+          "Shock Mounting Hardware",
+          7
+        ],
+        [
+          "Cycling Short Sleeve Jersey",
+          7
+        ],
+        [
+          "Front Wheel",
           7
         ],
         [
@@ -1722,15 +1750,11 @@
           7
         ],
         [
-          "Rear Wheel",
+          "Pliers",
           7
         ],
         [
-          "Tubeless Accessories",
-          7
-        ],
-        [
-          "Hex Wrench",
+          "Mirrors",
           7
         ],
         [
@@ -1739,10 +1763,6 @@
         ],
         [
           "Cycling Baselayer",
-          7
-        ],
-        [
-          "Mirrors",
           7
         ],
         [
@@ -1762,11 +1782,7 @@
           6
         ],
         [
-          "Front Wheel",
-          6
-        ],
-        [
-          "Pliers",
+          "Degreaser / Cleaner",
           6
         ],
         [
@@ -1774,11 +1790,15 @@
           6
         ],
         [
-          "Cycling Short Sleeve Jersey",
-          6
+          "Electric Road Bike",
+          5
         ],
         [
-          "Electric Road Bike",
+          "Seatpost Parts and Accessories",
+          5
+        ],
+        [
+          "Vest",
           5
         ],
         [
@@ -1786,11 +1806,11 @@
           5
         ],
         [
-          "Degreaser / Cleaner",
+          "Rear Shock Parts & Service Kits",
           5
         ],
         [
-          "Rear Shock Parts & Service Kits",
+          "Wheels",
           5
         ],
         [
@@ -1822,7 +1842,23 @@
           5
         ],
         [
-          "Seatpost Parts and Accessories",
+          "Suspension Fork",
+          5
+        ],
+        [
+          "Hardtail Mountain Bike",
+          4
+        ],
+        [
+          "Valve Caps & Parts",
+          4
+        ],
+        [
+          "Socks",
+          4
+        ],
+        [
+          "Suspension Tools",
           4
         ],
         [
@@ -1830,11 +1866,11 @@
           4
         ],
         [
-          "bib short",
+          "Shirts",
           4
         ],
         [
-          "Shock Mounting Hardware",
+          "bib short",
           4
         ],
         [
@@ -1846,15 +1882,7 @@
           4
         ],
         [
-          "Shirts",
-          4
-        ],
-        [
           "Tubeless Valves",
-          4
-        ],
-        [
-          "Wheels",
           4
         ],
         [
@@ -1878,10 +1906,6 @@
           4
         ],
         [
-          "Suspension Fork",
-          4
-        ],
-        [
           "Single speed conversion",
           4
         ],
@@ -1898,23 +1922,39 @@
           3
         ],
         [
-          "Hardtail Mountain Bike",
-          3
-        ],
-        [
           "Warmer",
           3
         ],
         [
-          "Vest",
-          3
-        ],
-        [
-          "Socks",
-          3
-        ],
-        [
           "Number Plates",
+          3
+        ],
+        [
+          "Crank Bolts and Parts",
+          3
+        ],
+        [
+          "Seal Kit",
+          3
+        ],
+        [
+          "tee",
+          3
+        ],
+        [
+          "Multi Tools",
+          3
+        ],
+        [
+          "Tool Kit",
+          3
+        ],
+        [
+          "Dropper Posts",
+          3
+        ],
+        [
+          "Disc Brake & Lever",
           3
         ],
         [
@@ -1954,10 +1994,6 @@
           3
         ],
         [
-          "Valve Caps & Parts",
-          3
-        ],
-        [
           "Ratchets and Bits",
           3
         ],
@@ -1990,7 +2026,23 @@
           3
         ],
         [
+          "Bells and Horns",
+          2
+        ],
+        [
           "Road Bike Helmet",
+          2
+        ],
+        [
+          "Cycling Gloves",
+          2
+        ],
+        [
+          "Headset Lower",
+          2
+        ],
+        [
+          "Electric Bike",
           2
         ],
         [
@@ -2006,15 +2058,15 @@
           2
         ],
         [
-          "Suspension Tools",
-          2
-        ],
-        [
           "Brake Lever Hood",
           2
         ],
         [
           "Ebike Motor Parts",
+          2
+        ],
+        [
+          "Ebike Battery Cables",
           2
         ],
         [
@@ -2038,6 +2090,22 @@
           2
         ],
         [
+          "Grease",
+          2
+        ],
+        [
+          "Hoodies and Sweatshirts",
+          2
+        ],
+        [
+          "Frame Pump",
+          2
+        ],
+        [
+          "Headset Spacers",
+          2
+        ],
+        [
           "Cycling Glove",
           2
         ],
@@ -2051,10 +2119,6 @@
         ],
         [
           "Cycling Warmer",
-          2
-        ],
-        [
-          "Disc Brake Calipers",
           2
         ],
         [
@@ -2074,10 +2138,6 @@
           2
         ],
         [
-          "tee",
-          2
-        ],
-        [
           "Hybrid Bike Helmet",
           2
         ],
@@ -2090,10 +2150,6 @@
           2
         ],
         [
-          "Disc Brake & Lever",
-          2
-        ],
-        [
           "Men's Long Sleeve Cycling Jersey",
           2
         ],
@@ -2103,10 +2159,6 @@
         ],
         [
           "Computers and Accessories",
-          2
-        ],
-        [
-          "Seal Kit",
           2
         ],
         [
@@ -2139,10 +2191,6 @@
         ],
         [
           "Rear Derailleur Parts",
-          2
-        ],
-        [
-          "Tool Kit",
           2
         ],
         [
@@ -2210,7 +2258,19 @@
           1
         ],
         [
-          "Tire & Tube Tools",
+          "Hats",
+          1
+        ],
+        [
+          "BMX Cranksets",
+          1
+        ],
+        [
+          "Helmets",
+          1
+        ],
+        [
+          "Cell phone",
           1
         ],
         [
@@ -2242,15 +2302,55 @@
           1
         ],
         [
-          "Ebike Battery Cables",
-          1
-        ],
-        [
           "Torque Wrench",
           1
         ],
         [
           "Eyelet Bushings",
+          1
+        ],
+        [
+          "Spoke Wrench",
+          1
+        ],
+        [
+          "Headset Accessories",
+          1
+        ],
+        [
+          "Disc Brake Parts",
+          1
+        ],
+        [
+          "Bars Ends & Plugs",
+          1
+        ],
+        [
+          "Headset Top Caps",
+          1
+        ],
+        [
+          "Framesets",
+          1
+        ],
+        [
+          "Combination Wrenches",
+          1
+        ],
+        [
+          "Fat Bike",
+          1
+        ],
+        [
+          "Drop Bar Inline Levers",
+          1
+        ],
+        [
+          "Suspension Part",
+          1
+        ],
+        [
+          "Headset Upper",
           1
         ],
         [
@@ -2279,10 +2379,6 @@
         ],
         [
           "Gravel Tire",
-          1
-        ],
-        [
-          "Hoodies and Sweatshirts",
           1
         ],
         [
@@ -2322,15 +2418,11 @@
           1
         ],
         [
-          "Bells and Horns",
-          1
-        ],
-        [
           "Light part",
           1
         ],
         [
-          "Helmets",
+          "Dropper Seatpost Remote",
           1
         ],
         [
@@ -2362,10 +2454,6 @@
           1
         ],
         [
-          "Crank Bolts and Parts",
-          1
-        ],
-        [
           "Hammers",
           1
         ],
@@ -2379,6 +2467,10 @@
         ],
         [
           "Brake Lever Parts and Accessories",
+          1
+        ],
+        [
+          "Touring Bike",
           1
         ],
         [
@@ -2410,19 +2502,11 @@
           1
         ],
         [
-          "Dropper Posts",
-          1
-        ],
-        [
           "Internally Geared Hubs / Shifters / Parts",
           1
         ],
         [
           "Cage Assembly",
-          1
-        ],
-        [
-          "Headset Spacers",
           1
         ],
         [
@@ -2438,10 +2522,6 @@
           1
         ],
         [
-          "Multi Tools",
-          1
-        ],
-        [
           "Ebike Motor Mounting Kits",
           1
         ],
@@ -2451,10 +2531,6 @@
         ],
         [
           "Bag & Tool Kit",
-          1
-        ],
-        [
-          "Grease",
           1
         ],
         [
@@ -2581,9 +2657,9 @@
           ]
         }
       },
-      "marked_down": 185,
+      "marked_down": 184,
       "products": 366,
-      "sold_out": 53,
+      "sold_out": 54,
       "unmapped_types": []
     },
     "Colorado Cyclist": {
@@ -2653,9 +2729,9 @@
           ]
         }
       },
-      "marked_down": 149,
+      "marked_down": 148,
       "products": 298,
-      "sold_out": 7,
+      "sold_out": 8,
       "unmapped_types": []
     },
     "Endura": {
@@ -2693,9 +2769,9 @@
       "unmapped_types": []
     },
     "Fanatik": {
-      "marked_down": 19,
+      "marked_down": 17,
       "products": 22,
-      "sold_out": 1,
+      "sold_out": 3,
       "unmapped_samples": {
         "AM/Enduro Bikes": [
           {
@@ -2715,15 +2791,6 @@
             "was": "3799.00"
           }
         ],
-        "Cassette": [
-          {
-            "name": "SRAM GX Eagle Transmission T-Type XS-1275 12-Speed Cassette - 10-52T - Fanatik Outlet",
-            "pct": 18,
-            "price": "225.00",
-            "url": "https://www.fanatikbike.com/products/sram-gx-eagle-transmission-t-type-xs-1275-12-speed-cassette-10-52t-fanatik-outlet",
-            "was": "275.00"
-          }
-        ],
         "Chainrings": [
           {
             "name": "Hope R22 E-MTB DM Chainring 55mm CL For Bosch Gen 4 Black 36T - Fanatik Outlet",
@@ -2731,15 +2798,6 @@
             "price": "78.50",
             "url": "https://www.fanatikbike.com/products/hope-r22-e-mtb-dm-chainring-55mm-cl-for-bosch-gen-4-black-36t-fanatik-outlet",
             "was": "98.11"
-          }
-        ],
-        "Chains": [
-          {
-            "name": "SRAM GX Eagle AXS Transmission T-Type 12-Speed Flattop Chain (Cut to 124 links) - Fanatik Outlet",
-            "pct": 36,
-            "price": "35.00",
-            "url": "https://www.fanatikbike.com/products/sram-gx-eagle-axs-transmission-t-type-12-speed-flattop-chain-cut-to-124-links-fanatik-outlet",
-            "was": "55.00"
           }
         ],
         "Cranksets": [
@@ -2877,14 +2935,6 @@
           2
         ],
         [
-          "Chains",
-          1
-        ],
-        [
-          "Cassette",
-          1
-        ],
-        [
           "AM/Enduro Bikes",
           1
         ],
@@ -2973,8 +3023,8 @@
           ]
         }
       },
-      "marked_down": 590,
-      "products": 604,
+      "marked_down": 589,
+      "products": 603,
       "sold_out": 14,
       "unmapped_samples": {
         "ACCESSORIES/BELLS AND HORNS": [
@@ -3607,15 +3657,15 @@
           8
         ],
         [
-          "BIKES AND FRAMES/BIKES - ROAD/PERFORMANCE ROAD/SOLOIST",
-          7
-        ],
-        [
           "BIKES AND FRAMES/BIKES - ELECTRIC/ELECTRIC ACTIVE/ULTIMATE",
           7
         ],
         [
           "COMPONENTS/PEDALS/MTB FLAT",
+          6
+        ],
+        [
+          "BIKES AND FRAMES/BIKES - ROAD/PERFORMANCE ROAD/SOLOIST",
           6
         ],
         [
@@ -3839,6 +3889,10 @@
           2
         ],
         [
+          "BIKES AND FRAMES/BIKES - ROAD/ENDURANCE ROAD/SYNAPSE AL",
+          2
+        ],
+        [
           "APPAREL/HELMETS/MOUNTAIN HELMETS/SESSION",
           2
         ],
@@ -3939,19 +3993,11 @@
           1
         ],
         [
-          "APPAREL/HELMETS/ROAD HELMETS/ECLIPSE",
-          1
-        ],
-        [
           "BIKES AND FRAMES/BIKES - ELECTRIC/ELECTRIC MOUNTAIN FULL POWER/VALA AL",
           1
         ],
         [
           "APPAREL/HELMETS/KIDS HELMETS/WILDER",
-          1
-        ],
-        [
-          "BIKES AND FRAMES/BIKES - ELECTRIC/ELECTRIC COMFORT/LEVEL",
           1
         ],
         [
@@ -3964,10 +4010,6 @@
         ],
         [
           "BIKES AND FRAMES/BIKES - KIDS/KIDS/TRAIL 20",
-          1
-        ],
-        [
-          "BIKES AND FRAMES/BIKES - ROAD/ENDURANCE ROAD/SYNAPSE AL",
           1
         ],
         [
@@ -3999,6 +4041,10 @@
           1
         ],
         [
+          "BIKES AND FRAMES/BIKES - MOUNTAIN/DIRT JUMP/POINT",
+          1
+        ],
+        [
           "APPAREL/GLOVES/SHORT FINGER",
           1
         ],
@@ -4012,10 +4058,6 @@
         ],
         [
           "ACCESSORIES/PUMPS/SHOCK PUMPS",
-          1
-        ],
-        [
-          "BIKES AND FRAMES/BIKES - MOUNTAIN/DIRT JUMP/POINT",
           1
         ],
         [
@@ -4084,6 +4126,10 @@
         ],
         [
           "APPAREL/HELMETS/MOUNTAIN HELMETS/SOURCE",
+          1
+        ],
+        [
+          "APPAREL/HELMETS/ROAD HELMETS/ECLIPSE",
           1
         ],
         [
