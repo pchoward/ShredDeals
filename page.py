@@ -77,7 +77,7 @@ from protection import classify as classify_protection
 from protection import sizes_in as protection_sizes_in
 from query_state import STARTER_VIEWS, WIDTH_RANGES, bucket_for_width
 from score import FORMULA, GEAR_FORMULA, GEAR_LEGEND, SCORE_LEGEND, deal_score, score_band
-from site_sales import activity_line, describe_sales, display_name, load_state
+from site_sales import activity_line, describe_sales, display_name, is_sitewide as is_sitewide_offer, load_offers, sale_banners
 import sale_events
 from sports import headings as sport_headings, packs, protection as sport_protection
 from watchlist import load_watchlist, rule_matches
@@ -1752,9 +1752,6 @@ def _plural(count, singular, plural):
     return f"{count} {singular if count == 1 else plural}"
 
 
-_SITEWIDE_SCOPE_WORDS = frozenset({"sitewide", "storewide", "site-wide", "store-wide"})
-
-
 def _store_categories_from_records(records):
     """Map each store name to the set of headings it stocks in this sport."""
     store_cats = {}
@@ -1767,19 +1764,6 @@ def _store_categories_from_records(records):
         all_cats.add(part)
         store_cats.setdefault(store, set()).add(part)
     return store_cats, all_cats
-
-
-def _promo_is_sitewide(promo):
-    kind = (promo.get("kind") or "").strip().lower()
-    if kind in {"sitewide_auto", "sitewide_code"}:
-        return True
-    for field in ("reach", "applies_to"):
-        if (promo.get(field) or "").strip().lower() in _SITEWIDE_SCOPE_WORDS:
-            return True
-    tiers = promo.get("tiers") or ()
-    if len(tiers) == 1 and (tiers[0].get("on") or "").strip().lower() in _SITEWIDE_SCOPE_WORDS:
-        return True
-    return False
 
 
 def _promo_is_extra(promo):
@@ -1872,7 +1856,7 @@ def _promo_strip(sport_id, store_categories=None, all_categories=None):
 
     def _sort_key(promo):
         automatic = bool(promo.get("auto") and not promo.get("code"))
-        is_sitewide = _promo_is_sitewide(promo)
+        is_sitewide = is_sitewide_offer(promo)
         broad_sitewide = 0
         scope_rank = 0
         if any_in_catalog:
@@ -1897,7 +1881,7 @@ def _promo_strip(sport_id, store_categories=None, all_categories=None):
         automatic = not code and promo.get("auto")
         if not store or not (code or automatic) or urlsplit(url).scheme not in {"http", "https"}:
             continue
-        is_sitewide = _promo_is_sitewide(promo)
+        is_sitewide = is_sitewide_offer(promo)
         is_extra = _promo_is_extra(promo)
         requirement = (promo.get("requirement") or "").strip().lower()
         is_member = requirement == "free_account" or (promo.get("kind") or "").strip().lower() == "member_full_price"
@@ -2096,7 +2080,7 @@ def render_page(data, changes, price_history=None, failed_keys=None, generated_a
         logger.error("Watchlist load failed: %s", exc)
         rules = []
     try:
-        sales = describe_sales(load_state(), today)
+        sales = describe_sales(load_offers(), today, sport=sport.id)
     except Exception as exc:
         logger.error("Site-sale line failed: %s", exc)
         sales = []
@@ -3862,7 +3846,7 @@ def render_page(data, changes, price_history=None, failed_keys=None, generated_a
         except Exception as exc:
             logger.error("Sale history failed: %s", exc)
             history_html = ""
-        chunks.append(_activity_html(sales, generated_at, history_html))
+        chunks.append(_activity_html(sales, history_html))
     except Exception as exc:
         logger.error("Retailer activity panel failed: %s", exc)
 
@@ -3873,8 +3857,7 @@ def render_page(data, changes, price_history=None, failed_keys=None, generated_a
             "7.5 inches and wider. Named cruiser and longboard listings are still excluded. "
             f"{escape(FORMULA)} "
             "Stars are saved in this browser. "
-            "A site-wide sale is a day when a store's sale count is at least 2.5× its recent median and 30 items higher, "
-            "after 7 quieter days. Skate Warehouse is seeded at 2026-07-04 until a later day clears that bar.</p>"
+            "A site-wide sale is an offer the store itself says covers the whole site, on its pages or in its newsletter.</p>"
             "</footer></div></div>"
         )
     else:
@@ -3882,8 +3865,7 @@ def render_page(data, changes, price_history=None, failed_keys=None, generated_a
         chunks.append(
             f"<footer><p>{escape(stores_line)}{escape(GEAR_FORMULA)} "
             "Stars are saved in this browser. "
-            "A site-wide sale is a day when a store's sale count is at least 2.5× its recent median and 30 items higher, "
-            "after 7 quieter days.</p>"
+            "A site-wide sale is an offer the store itself says covers the whole site, on its pages or in its newsletter.</p>"
             "</footer></div></div>"
         )
     chunks.append(
@@ -5006,25 +4988,10 @@ def _sale_history_html(state, today):
     )
 
 
-def _activity_html(sales, generated_at, history_html=""):
+def _activity_html(sales, history_html=""):
     if not sales and not history_html:
         return ""
-    banners = []
-    for row in sales:
-        if not row.get("detected_today") or row.get("extra_percent") is None:
-            continue
-        try:
-            percent = int(row["extra_percent"])
-        except (TypeError, ValueError):
-            continue
-        prefix = (
-            f"🔥 {display_name(row.get('store'))} - site-wide sale detected "
-            f"({percent}% more items on sale)"
-        )
-        banners.append(
-            f'<p class="sale-banner" data-at="{escape(str(generated_at), quote=True)}">'
-            f"{escape(prefix)} <span class=\"ago\">under an hour ago</span></p>"
-        )
+    banners = [f'<p class="sale-banner">{escape(text)}</p>' for text in sale_banners(sales)]
     items = "".join(f"<li>{escape(activity_line(row))}</li>" for row in sales)
     return (
         '<section class="activity" id="retailerActivity">'

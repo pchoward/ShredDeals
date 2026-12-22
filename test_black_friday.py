@@ -80,20 +80,6 @@ class TacticsDealTests(unittest.TestCase):
         self.assertEqual([i["url"].rsplit("/", 1)[1] for i in found], ["krooked-complete"])
 
 
-class SiteSaleCutOverTests(unittest.TestCase):
-    def test_wider_coverage_is_not_a_site_wide_sale(self):
-        import datetime
-        from site_sales import empty_state, record_catalog
-        state = empty_state()
-        for offset in range(20):
-            day = (datetime.date(2026, 10, 14) + datetime.timedelta(days=offset)).isoformat()
-            state["daily"][day] = {"SPoT": 40, "Tactics": 150}
-        state["daily"]["2026-11-04"] = {"SPoT": 300, "Tactics": 420}
-        state = record_catalog(state, {}, today="2026-11-05")
-        self.assertIsNone(state["stores"]["SPoT"]["last_sale"])
-        self.assertIsNone(state["stores"]["Tactics"]["last_sale"])
-
-
 class SaleWatchTests(unittest.TestCase):
     def fetch(self, pages):
         return lambda url: pages.get(url)

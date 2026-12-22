@@ -1,26 +1,25 @@
-"""Days since each store's last site-wide sale.
+"""Each store's last site-wide sale, from the offers the store itself states.
 
-The scraper only sees sale listings, not the whole catalog. A site-wide sale
-is inferred when one day's filtered sale count is much larger than that
-store's recent baseline:
+(PH, 2026-12-22: the page said Skate Warehouse's last site-wide sale was 171
+days ago during its "20% Off Sitewide, applied in cart" sale.) The promo
+check (``promos.py``) reads store homepages, promo pages and newsletters
+twice a day. An offer whose scope is the whole site is logged here, in
+``sitewide_sales.json``, because ``promos.json`` drops an offer once it ends.
 
-* at least 2.5× the median count of the previous 14 recorded days, and
-* at least 30 items above that median, and
-* at least 7 earlier days on record (so the first week cannot trip it).
+Sale-listing counts are not evidence of a sale: a cart discount changes no
+listing, and a count jumps when we start reading more of a store (Kinetic and
+SPoT, 2026-12-17: shoes were added). ``site_sales.json`` still records the
+daily counts; nothing here infers a sale from them.
 
-Skate Warehouse is seeded at 2026-07-04. A detected day replaces the seed
-only when it is later. The date never moves backward. Other stores, including
-Skate Deluxe and Muir Skate, stay "not recorded" until a day clears the
-threshold.
-
-Daily counts are kept about 120 days. The last-sale date is stored on its
-own, so it survives after those counts age out.
+``last_seen`` is the last day the offer was seen on the store's site, or the
+day of the store's mail (later only when the mail gives an end date).
+Skate Warehouse is seeded at 2026-07-04, a sale from before the log began.
 """
 
 import datetime
 import json
 import logging
-import statistics
+import os
 
 from filters import item_passes_filters
 
@@ -29,28 +28,11 @@ logger = logging.getLogger("site_sales")
 SITE_SALES_PATH = "site_sales.json"
 STORES = ("Zumiez", "SkateWarehouse", "CCS", "Tactics", "TGM", "Deathgear", "Kinetic", "SPoT", "Exodus", "SoCal", "Skate Deluxe", "Muir Skate")
 SEEDS = {"SkateWarehouse": "2026-07-04"}
-# Earlier daily counts for these stores are first-page scrapes. They are not
-# a baseline for days on or after the full sale-page scrape, or a one-day
-# jump in the count would look like a site-wide sale.
-# Black Friday coverage (2026-11-04) reads whole Shopify catalogs and
-# Tactics' deal pages: counts from then on are compared only with each other.
-# A store can have several cut-overs; a day uses the latest one on or before it.
-FULL_CATALOG_FROM = {"Zumiez": "2026-10-02", "Tactics": ("2026-10-02", "2026-11-04"), "TGM": "2026-11-04", "CCS": "2026-11-04",
-                     "Kinetic": "2026-11-04", "SPoT": "2026-11-04", "Exodus": "2026-11-04"}
-
-
-def _cut_over(store, day):
-    """The latest coverage change for ``store`` on or before ``day`` (ISO), or None."""
-    dates = FULL_CATALOG_FROM.get(store) or ()
-    if isinstance(dates, str):
-        dates = (dates,)
-    earlier = [date for date in dates if date <= day]
-    return max(earlier) if earlier else None
-
-SPIKE_MULTIPLIER = 2.5
-SPIKE_MIN_EXTRA = 30
-SPIKE_BASELINE_DAYS = 14
-SPIKE_MIN_BASELINE = 7
+# Next to this file: other sports' runs work in their own folder.
+OFFERS_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "sitewide_sales.json")
+SITEWIDE_WORDS = frozenset({"sitewide", "storewide", "site-wide", "store-wide"})
+SAME_SALE_DAYS = 3   # the same offer unseen this long (blocked reads) is still one sale
+KEEP_OFFERS = 20     # per store
 KEEP_DAYS = 120
 
 
@@ -75,32 +57,13 @@ def _day(value):
 
 
 def empty_state():
-    stores = {}
-    for store in STORES:
-        if store in SEEDS:
-            stores[store] = {"last_sale": SEEDS[store], "source": "seed"}
-        else:
-            stores[store] = {"last_sale": None, "source": None}
-    return {"stores": stores, "daily": {}}
+    return {"daily": {}}
 
 
 def _coerce(state):
     if not isinstance(state, dict):
-        logger.error("Site-sale state was not an object; using the seed")
+        logger.error("Site-sale state was not an object; starting empty")
         return empty_state()
-    stores_in = state.get("stores") if isinstance(state.get("stores"), dict) else {}
-    stores = {}
-    for store in STORES:
-        entry = stores_in.get(store)
-        last = None
-        source = None
-        if isinstance(entry, dict):
-            last = entry.get("last_sale") or None
-            source = entry.get("source")
-        if not last and store in SEEDS:
-            last = SEEDS[store]
-            source = "seed"
-        stores[store] = {"last_sale": last, "source": source}
     daily_in = state.get("daily") if isinstance(state.get("daily"), dict) else {}
     daily = {}
     for day, counts in daily_in.items():
@@ -117,7 +80,7 @@ def _coerce(state):
                 continue
         if clean:
             daily[parsed.isoformat()] = clean
-    return {"stores": stores, "daily": daily}
+    return {"daily": daily}
 
 
 def load_state(path=SITE_SALES_PATH):
@@ -127,7 +90,7 @@ def load_state(path=SITE_SALES_PATH):
     except FileNotFoundError:
         return empty_state()
     except (OSError, json.JSONDecodeError) as exc:
-        logger.error("Could not load site sales (using the seed): %s", exc)
+        logger.error("Could not load site sales (starting empty): %s", exc)
         return empty_state()
     return _coerce(data)
 
@@ -175,42 +138,6 @@ def counts_from_history(history):
     return daily
 
 
-def _note_spike(state, store, day):
-    seed = SEEDS.get(store)
-    if seed and day <= seed:
-        return
-    current = (state["stores"].get(store) or {}).get("last_sale")
-    if current is None or day > current:
-        state["stores"][store] = {"last_sale": day, "source": "detected"}
-
-
-def is_spike(count, prior_counts):
-    """True when ``count`` clears the documented threshold against ``prior_counts``."""
-    prior = list(prior_counts or [])[-SPIKE_BASELINE_DAYS:]
-    if len(prior) < SPIKE_MIN_BASELINE:
-        return False
-    median = statistics.median(prior)
-    if median <= 0:
-        return False
-    return count >= SPIKE_MULTIPLIER * median and count >= median + SPIKE_MIN_EXTRA
-
-
-def _apply_spikes(state):
-    days = sorted(state["daily"])
-    for index, day in enumerate(days):
-        window = days[max(0, index - SPIKE_BASELINE_DAYS) : index]
-        for store, count in state["daily"][day].items():
-            prior = []
-            start = _cut_over(store, day)
-            for prev in window:
-                if start and day >= start and prev < start:
-                    continue
-                if store in state["daily"][prev]:
-                    prior.append(state["daily"][prev][store])
-            if is_spike(count, prior):
-                _note_spike(state, store, day)
-
-
 def _trim(state, today):
     today_day = _as_date(today) or datetime.date.today()
     cutoff = (today_day - datetime.timedelta(days=KEEP_DAYS)).isoformat()
@@ -220,10 +147,8 @@ def _trim(state, today):
 
 
 def record_catalog(state, current_data, today=None, failed_keys=None, history=None):
-    """Record today's counts, backfill missing days, and move last-sale forward.
-
-    Never moves a last-sale date backward. A problem in the caller should be
-    caught there; this function still tolerates a bad ``state``.
+    """Record today's listing counts and backfill missing days. A problem in
+    the caller should be caught there; this still tolerates a bad ``state``.
     """
     state = _coerce(state)
     today_text = _day(today)
@@ -233,20 +158,8 @@ def record_catalog(state, current_data, today=None, failed_keys=None, history=No
                 continue
             state["daily"].setdefault(day, counts)
     state["daily"][today_text] = catalog_counts(current_data, failed_keys)
-    _apply_spikes(state)
     _trim(state, today_text)
     return state
-
-
-def format_sale_line(row):
-    store = row.get("store") or "Unknown"
-    if row.get("days") is None or not row.get("last_sale"):
-        return f"{store}: no site-wide sale recorded yet."
-    day_word = "day" if row["days"] == 1 else "days"
-    return (
-        f"{store}: {row['days']} {day_word} since the last site-wide sale "
-        f"({row['last_sale']})."
-    )
 
 
 DISPLAY_NAMES = {
@@ -269,146 +182,130 @@ def display_name(store):
     return DISPLAY_NAMES.get(store or "", store or "Unknown")
 
 
+# ---- the log of site-wide offers -------------------------------------------
+
+def is_sitewide(promo):
+    """True when the store says the offer covers the whole site."""
+    if str(promo.get("kind") or "").strip().lower() in {"sitewide_auto", "sitewide_code"}:
+        return True
+    if any(str(promo.get(key) or "").strip().lower() in SITEWIDE_WORDS for key in ("reach", "applies_to")):
+        return True
+    tiers = promo.get("tiers") or ()
+    return len(tiers) == 1 and str(tiers[0].get("on") or "").strip().lower() in SITEWIDE_WORDS
+
+
+def load_offers(path=OFFERS_PATH):
+    try:
+        with open(path, encoding="utf-8") as handle:
+            data = json.load(handle)
+        return data if isinstance(data, dict) else {}
+    except FileNotFoundError:
+        return {}
+    except (OSError, ValueError) as exc:
+        logger.error("Could not load the site-wide sale log: %s", exc)
+        return {}
+
+
+def record_offers(log, seen, today):
+    """The log with this check's site-wide offers added. ``seen``: [(promo,
+    day it was seen)], each promo with its ``store`` and ``sports``."""
+    today = _day(today)
+    stores = {store: [dict(offer) for offer in offers]
+              for store, offers in ((log or {}).get("stores") or {}).items()}
+    for promo, day in seen:
+        if not promo.get("store") or not is_sitewide(promo):
+            continue
+        day = min(_day(day), today)
+        offers = stores.setdefault(promo["store"], [])
+        slack = datetime.timedelta(days=SAME_SALE_DAYS)
+        same = next((offer for offer in reversed(offers)
+                     if all((offer.get(key) or "") == (promo.get(key) or "") for key in ("code", "percent", "amount"))
+                     and _as_date(offer["start"]) - slack <= _as_date(day) <= _as_date(offer["last_seen"]) + slack), None)
+        if same is None:
+            same = {"start": day, "last_seen": day, "code": promo.get("code") or "",
+                    "percent": promo.get("percent"), "amount": promo.get("amount")}
+            offers.append(same)
+        same["start"] = min(same["start"], day)
+        same["last_seen"] = max(same["last_seen"], day)
+        same["sports"] = sorted(promo.get("sports") or same.get("sports") or [])
+    return {"checked": today,
+            "stores": {store: sorted(offers, key=lambda offer: (offer["last_seen"], offer["start"]))[-KEEP_OFFERS:]
+                       for store, offers in sorted(stores.items()) if offers}}
+
+
+def update_offers(seen, today, path=OFFERS_PATH):
+    """Add this promo check's offers to the log file. Never raises."""
+    try:
+        log = record_offers(load_offers(path), seen, today)
+        with open(path, "w", encoding="utf-8") as handle:
+            json.dump(log, handle, indent=1, ensure_ascii=False)
+            handle.write("\n")
+        return log
+    except Exception as exc:
+        logger.error("Site-wide sale log not updated (continuing): %s", exc)
+        return None
+
+
+# ---- what the page and the email say ----------------------------------------
+
+def _offer_text(offer):
+    if offer.get("percent"):
+        text = f"{offer['percent']}% off"
+    elif offer.get("amount"):
+        text = f"${offer['amount']} off"
+    else:
+        return ""
+    return f"{text} with code {offer['code']}" if offer.get("code") else text
+
+
+def describe_sales(log, today=None, sport="skate"):
+    """One row per store: its last site-wide sale, days since, and whether it
+    is still on. Skate lists every Skate store; other sports list the stores
+    they read that have a sale on record."""
+    log = log if isinstance(log, dict) else {}
+    today_day = _as_date(today) or datetime.date.today()
+    checked = _as_date(log.get("checked"))
+    logged = log.get("stores") or {}
+    names = list(STORES) if sport == "skate" else []
+    names += [store for store, offers in sorted(logged.items())
+              if store not in names and any(sport in (offer.get("sports") or ()) for offer in offers)]
+    rows = []
+    for store in names:
+        offers = logged.get(store) or []
+        offer = offers[-1] if offers else None
+        last = offer["last_seen"] if offer else SEEDS.get(store)
+        last_day = _as_date(last)
+        # Still on: the latest promo check saw it, and that check is recent.
+        running = bool(offer and checked and last_day >= checked and (today_day - checked).days <= SAME_SALE_DAYS)
+        rows.append({
+            "store": store,
+            "last_sale": last,
+            "days": max(0, (today_day - last_day).days) if last_day else None,
+            "source": "offer" if offer else ("seed" if last else None),
+            "running": running,
+            "new_today": bool(running and offer["start"] == today_day.isoformat()),
+            "offer": _offer_text(offer) if offer else "",
+        })
+    return rows
+
+
 def activity_line(row):
     """One retailer-activity line. Seeded stores still report their age."""
     name = display_name((row or {}).get("store"))
     if not row or row.get("days") is None or not row.get("last_sale"):
         return f"{name}: no recorded site-wide sale"
+    offer = f" ({row['offer']})" if row.get("offer") else ""
+    if row.get("running"):
+        return f"{name}: site-wide sale on now{offer}"
     days = row["days"]
     if days <= 0:
-        return f"{name}: last site-wide sale today"
+        return f"{name}: last site-wide sale today{offer}"
     if days == 1:
-        return f"{name}: last site-wide sale 1 day ago"
-    return f"{name}: last site-wide sale {days} days ago"
+        return f"{name}: last site-wide sale 1 day ago{offer}"
+    return f"{name}: last site-wide sale {days} days ago{offer}"
 
 
-def _extra_percent(state, store, day):
-    """Percent above the prior median. None when the baseline is too short."""
-    days = sorted(state.get("daily") or {})
-    if day not in days:
-        return None
-    index = days.index(day)
-    window = days[max(0, index - SPIKE_BASELINE_DAYS) : index]
-    prior = []
-    for prev in window:
-        counts = state["daily"].get(prev) or {}
-        if store in counts:
-            prior.append(counts[store])
-    prior = prior[-SPIKE_BASELINE_DAYS:]
-    if len(prior) < SPIKE_MIN_BASELINE:
-        return None
-    median = statistics.median(prior)
-    if median <= 0:
-        return None
-    count = (state["daily"].get(day) or {}).get(store)
-    if count is None:
-        return None
-    return int(round((count - median) / median * 100))
-
-
-def describe_sales(state, today=None):
-    """One row per store: last sale date, days since, source, and today's spike."""
-    state = _coerce(state)
-    today_day = _as_date(today) or datetime.date.today()
-    today_text = today_day.isoformat()
-    rows = []
-    for store in STORES:
-        entry = state["stores"][store]
-        last = entry.get("last_sale")
-        days = None
-        if last:
-            last_day = _as_date(last)
-            if last_day is not None:
-                days = (today_day - last_day).days
-        source = entry.get("source")
-        detected_today = bool(source == "detected" and last == today_text)
-        extra = _extra_percent(state, store, last) if detected_today and last else None
-        rows.append(
-            {
-                "store": store,
-                "last_sale": last,
-                "days": days,
-                "source": source,
-                "detected_today": detected_today,
-                "extra_percent": extra,
-            }
-        )
-    return rows
-
-
-def _parse_dt(value):
-    if isinstance(value, datetime.datetime):
-        return value
-    if isinstance(value, datetime.date):
-        return datetime.datetime(value.year, value.month, value.day)
-    if not value:
-        return None
-    text = str(value).strip().replace("Z", "+00:00")
-    try:
-        return datetime.datetime.fromisoformat(text)
-    except ValueError:
-        pass
-    try:
-        return datetime.datetime.strptime(text[:19], "%Y-%m-%d %H:%M:%S")
-    except ValueError:
-        return None
-
-
-def hours_since(scanned_at, now=None):
-    """Hours from the scan timestamp to ``now``. Missing times count as zero."""
-    start = _parse_dt(scanned_at)
-    if start is None:
-        return 0.0
-    end = _parse_dt(now) if now is not None else datetime.datetime.now(datetime.timezone.utc)
-    if end is None:
-        return 0.0
-    if start.tzinfo is None:
-        start = start.replace(tzinfo=datetime.timezone.utc)
-    if end.tzinfo is None:
-        end = end.replace(tzinfo=datetime.timezone.utc)
-    seconds = (end - start).total_seconds()
-    if seconds < 0:
-        seconds = 0
-    return seconds / 3600.0
-
-
-def hours_phrase(hours):
-    try:
-        hours = float(hours)
-    except (TypeError, ValueError):
-        hours = 0.0
-    if hours < 1:
-        return "under an hour ago"
-    whole = int(hours)
-    if whole < 1:
-        whole = 1
-    unit = "hour" if whole == 1 else "hours"
-    return f"{whole} {unit} ago"
-
-
-def format_sale_banner(store, percent, hours):
-    name = display_name(store)
-    try:
-        shown = int(round(float(percent)))
-    except (TypeError, ValueError):
-        shown = 0
-    return (
-        f"🔥 {name} - site-wide sale detected ({shown}% more items on sale) "
-        f"{hours_phrase(hours)}"
-    )
-
-
-def sale_banners(state, today=None, scanned_at=None, now=None):
-    """Banners for sales detected on this scan. A seed date does not qualify."""
-    try:
-        rows = describe_sales(state, today)
-    except Exception as exc:
-        logger.error("Sale banner failed (continuing): %s", exc)
-        return []
-    hours = hours_since(scanned_at, now) if scanned_at else 0
-    banners = []
-    for row in rows:
-        if not row.get("detected_today") or row.get("extra_percent") is None:
-            continue
-        banners.append(format_sale_banner(row["store"], row["extra_percent"], hours))
-    return banners
+def sale_banners(rows):
+    """One line per site-wide sale first seen today."""
+    return [f"🔥 {display_name(row['store'])} - new site-wide sale" + (f": {row['offer']}" if row.get("offer") else "")
+            for row in rows or () if row.get("new_today")]

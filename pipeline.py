@@ -10,7 +10,7 @@ from health import (
 )
 from history import all_time_low_status, apply_lifecycle, prune_price_history, update_price_history
 from matching import cross_store_groups
-from site_sales import describe_sales, record_catalog, sale_banners
+from site_sales import describe_sales, load_offers, record_catalog, sale_banners
 from watchlist import match_watchlist
 
 logger = logging.getLogger("pipeline")
@@ -279,12 +279,8 @@ def decorate_digest(
         digest.watch_hits = []
         digest.watch_alerts = []
     try:
-        digest.site_sales = describe_sales(site_sales, today or _day(None))
-        digest.sale_banners = sale_banners(
-            site_sales,
-            today or _day(None),
-            scanned_at=scanned_at,
-        )
+        digest.site_sales = describe_sales(load_offers(), today or _day(None), sport=getattr(sport, "id", None) or "skate")
+        digest.sale_banners = sale_banners(digest.site_sales)
     except Exception as exc:
         logger.error("Site-sale summary failed (continuing): %s", exc)
         digest.site_sales = []

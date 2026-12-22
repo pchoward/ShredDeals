@@ -11,7 +11,7 @@ from zoneinfo import ZoneInfo
 
 from report import Digest, build_report_html
 from schedule import BACKUP_CRON, already_succeeded_today, gate_should_scrape
-from site_sales import activity_line, describe_sales, empty_state
+from site_sales import activity_line, describe_sales
 from stores.muirskate import DISABLED_REASON, ENABLED, MuirSkateScraper
 from stores.skatedeluxe import DISABLED_REASON as DELUXE_REASON
 from stores.skatedeluxe import ENABLED as DELUXE_ENABLED
@@ -294,7 +294,7 @@ class ZumiezEmptyPageTests(unittest.TestCase):
 
 class RetailerActivityTests(unittest.TestCase):
     def test_new_stores_have_no_recorded_site_wide_sale(self):
-        rows = {row["store"]: row for row in describe_sales(empty_state(), "2026-10-02")}
+        rows = {row["store"]: row for row in describe_sales({}, "2026-10-02")}
         self.assertIsNone(rows["Skate Deluxe"]["last_sale"])
         self.assertIsNone(rows["Muir Skate"]["last_sale"])
         self.assertIn("no recorded site-wide sale", activity_line(rows["Skate Deluxe"]))

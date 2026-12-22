@@ -25,7 +25,7 @@ from query_state import (
 )
 from report import Digest, build_report_html
 from score import deal_score
-from site_sales import activity_line, describe_sales, empty_state, sale_banners
+from site_sales import describe_sales, record_offers, sale_banners
 
 
 def _deck(price="50.00", url="https://example.com/baker", store="Zumiez", name=None):
@@ -449,37 +449,16 @@ class ReportPolishTests(unittest.TestCase):
         self.assertIn("const WIDTH_RANGES = ", html)
 
     def test_sale_banner_and_email(self):
-        state = empty_state()
-        self.assertEqual(sale_banners(state, "2026-09-30"), [])
-        rows = {row["store"]: row for row in describe_sales(state, "2026-09-30")}
-        self.assertIn("last site-wide sale", activity_line(rows["SkateWarehouse"]))
-        self.assertIn("2026-07-04", rows["SkateWarehouse"]["last_sale"])
-        self.assertIn("no recorded site-wide sale", activity_line(rows["Zumiez"]))
-        self.assertFalse(rows["SkateWarehouse"]["detected_today"])
-
-        state["stores"]["SkateWarehouse"] = {"last_sale": "2026-08-11", "source": "detected"}
-        day = datetime.date(2026, 8, 1)
-        for offset in range(10):
-            state["daily"][(day + datetime.timedelta(days=offset)).isoformat()] = {"SkateWarehouse": 40}
-        state["daily"]["2026-08-11"] = {"SkateWarehouse": 140}
-        banners = sale_banners(
-            state,
-            "2026-08-11",
-            scanned_at="2026-08-11T12:00:00+00:00",
-            now="2026-08-11T15:00:00+00:00",
-        )
-        self.assertEqual(
-            banners,
-            ["🔥 Skate Warehouse - site-wide sale detected (250% more items on sale) 3 hours ago"],
-        )
+        offer = {"store": "SkateWarehouse", "code": "", "percent": 20, "applies_to": "sitewide", "sports": ["skate"]}
+        rows = describe_sales(record_offers({}, [(offer, "2026-08-11")], "2026-08-11"), "2026-08-11")
         digest = Digest()
-        digest.site_sales = describe_sales(state, "2026-08-11")
-        digest.sale_banners = banners
+        digest.site_sales = rows
+        digest.sale_banners = sale_banners(rows)
         plain = render_plain(digest, "https://example.com/report")
         html = render_html(digest, "https://example.com/report")
-        self.assertIn("site-wide sale detected (250% more items on sale)", plain)
-        self.assertIn("Skate Warehouse: last site-wide sale today", plain)
-        self.assertIn("site-wide sale detected (250% more items on sale)", html)
+        for text in (plain, html):
+            self.assertIn("Skate Warehouse - new site-wide sale: 20% off", text)
+            self.assertIn("Skate Warehouse: site-wide sale on now (20% off)", text)
         self.assertIn("Retailer activity", html)
 
 
