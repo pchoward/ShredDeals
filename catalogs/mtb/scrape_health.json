@@ -95613,14 +95613,14 @@
           }
         },
         "Bicycle Warehouse_Bikes": {
-          "count": 29,
+          "count": 28,
           "failed": false,
           "diagnostics": {
             "expected_count": 28.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 1.0,
-            "actual_count": 29,
-            "percentage_change": 3.6,
+            "actual_count": 28,
+            "percentage_change": 0.0,
             "reason": "normal_variation"
           }
         },
@@ -95709,14 +95709,14 @@
           }
         },
         "Bicycle Warehouse_Protection": {
-          "count": 16,
+          "count": 15,
           "failed": false,
           "diagnostics": {
             "expected_count": 16.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 0.0,
-            "actual_count": 16,
-            "percentage_change": 0.0,
+            "actual_count": 15,
+            "percentage_change": -6.2,
             "reason": "normal_variation"
           }
         },
@@ -95760,11 +95760,11 @@
           "count": 18,
           "failed": false,
           "diagnostics": {
-            "expected_count": 14.5,
+            "expected_count": 15.5,
             "baseline_samples": 14,
-            "median_absolute_deviation": 1.5,
+            "median_absolute_deviation": 1.0,
             "actual_count": 18,
-            "percentage_change": 24.1,
+            "percentage_change": 16.1,
             "reason": "normal_variation"
           }
         },
@@ -95772,51 +95772,51 @@
           "count": 110,
           "failed": false,
           "diagnostics": {
-            "expected_count": 104.5,
+            "expected_count": 104.0,
             "baseline_samples": 14,
-            "median_absolute_deviation": 1.5,
+            "median_absolute_deviation": 1.0,
             "rule_excluded": 6,
             "actual_count": 110,
-            "percentage_change": 5.3,
+            "percentage_change": 5.8,
             "reason": "normal_variation"
           }
         },
         "Bike Mart_Cockpit": {
-          "count": 269,
+          "count": 272,
           "failed": false,
           "diagnostics": {
-            "expected_count": 278.5,
+            "expected_count": 277.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 2.5,
             "rule_excluded": 1,
-            "actual_count": 269,
-            "percentage_change": -3.4,
+            "actual_count": 272,
+            "percentage_change": -1.8,
             "reason": "normal_variation"
           }
         },
         "Bike Mart_Drivetrain": {
-          "count": 161,
+          "count": 162,
           "failed": false,
           "diagnostics": {
-            "expected_count": 158.0,
+            "expected_count": 158.5,
             "baseline_samples": 14,
-            "median_absolute_deviation": 1.0,
+            "median_absolute_deviation": 0.5,
             "rule_excluded": 4,
-            "actual_count": 161,
-            "percentage_change": 1.9,
+            "actual_count": 162,
+            "percentage_change": 2.2,
             "reason": "normal_variation"
           }
         },
         "Bike Mart_Forks & Shocks": {
-          "count": 13,
+          "count": 12,
           "failed": false,
           "diagnostics": {
-            "expected_count": 13.0,
+            "expected_count": 13.5,
             "baseline_samples": 14,
-            "median_absolute_deviation": 1.0,
+            "median_absolute_deviation": 1.5,
             "rule_excluded": 1,
-            "actual_count": 13,
-            "percentage_change": 0.0,
+            "actual_count": 12,
+            "percentage_change": -11.1,
             "reason": "normal_variation"
           }
         },
@@ -95846,15 +95846,15 @@
           }
         },
         "Bike Mart_Pedals": {
-          "count": 40,
+          "count": 43,
           "failed": false,
           "diagnostics": {
             "expected_count": 32.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 0.0,
             "rule_excluded": 8,
-            "actual_count": 40,
-            "percentage_change": 25.0,
+            "actual_count": 43,
+            "percentage_change": 34.4,
             "reason": "normal_variation"
           }
         },
@@ -95871,14 +95871,14 @@
           }
         },
         "Bike Mart_Tires": {
-          "count": 239,
+          "count": 243,
           "failed": false,
           "diagnostics": {
-            "expected_count": 264.5,
+            "expected_count": 263.5,
             "baseline_samples": 14,
-            "median_absolute_deviation": 4.5,
-            "actual_count": 239,
-            "percentage_change": -9.6,
+            "median_absolute_deviation": 4.0,
+            "actual_count": 243,
+            "percentage_change": -7.8,
             "reason": "normal_variation"
           }
         },
@@ -95898,12 +95898,12 @@
           "count": 227,
           "failed": false,
           "diagnostics": {
-            "expected_count": 227.0,
+            "expected_count": 226.5,
             "baseline_samples": 14,
             "median_absolute_deviation": 1.0,
             "rule_excluded": 1,
             "actual_count": 227,
-            "percentage_change": 0.0,
+            "percentage_change": 0.2,
             "reason": "normal_variation"
           }
         },
@@ -95911,11 +95911,11 @@
           "count": 62,
           "failed": false,
           "diagnostics": {
-            "expected_count": 58.5,
+            "expected_count": 60.5,
             "baseline_samples": 14,
-            "median_absolute_deviation": 2.0,
+            "median_absolute_deviation": 3.5,
             "actual_count": 62,
-            "percentage_change": 6.0,
+            "percentage_change": 2.5,
             "reason": "normal_variation"
           }
         },
@@ -95947,12 +95947,12 @@
           "count": 14,
           "failed": false,
           "diagnostics": {
-            "expected_count": 12.0,
+            "expected_count": 12.5,
             "baseline_samples": 14,
-            "median_absolute_deviation": 0.0,
+            "median_absolute_deviation": 0.5,
             "rule_excluded": 1,
             "actual_count": 14,
-            "percentage_change": 16.7,
+            "percentage_change": 12.0,
             "reason": "normal_variation"
           }
         },
@@ -96069,12 +96069,12 @@
           "count": 40,
           "failed": false,
           "diagnostics": {
-            "expected_count": 38.5,
+            "expected_count": 38.0,
             "baseline_samples": 14,
-            "median_absolute_deviation": 0.5,
+            "median_absolute_deviation": 0.0,
             "rule_excluded": 2,
             "actual_count": 40,
-            "percentage_change": 3.9,
+            "percentage_change": 5.3,
             "reason": "normal_variation"
           }
         },
@@ -96084,7 +96084,7 @@
           "diagnostics": {
             "expected_count": 166.0,
             "baseline_samples": 14,
-            "median_absolute_deviation": 2.0,
+            "median_absolute_deviation": 1.5,
             "rule_excluded": 8,
             "actual_count": 175,
             "percentage_change": 5.4,
@@ -96144,11 +96144,11 @@
           "count": 20,
           "failed": false,
           "diagnostics": {
-            "expected_count": 20.5,
+            "expected_count": 20.0,
             "baseline_samples": 14,
-            "median_absolute_deviation": 1.5,
+            "median_absolute_deviation": 1.0,
             "actual_count": 20,
-            "percentage_change": -2.4,
+            "percentage_change": 0.0,
             "reason": "normal_variation"
           }
         },
@@ -96158,7 +96158,7 @@
           "diagnostics": {
             "expected_count": 87.0,
             "baseline_samples": 14,
-            "median_absolute_deviation": 0.5,
+            "median_absolute_deviation": 0.0,
             "rule_excluded": 2,
             "actual_count": 90,
             "percentage_change": 3.4,
@@ -96301,12 +96301,12 @@
           "count": 202,
           "failed": false,
           "diagnostics": {
-            "expected_count": 203.0,
+            "expected_count": 202.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 2.0,
             "rule_excluded": 2,
             "actual_count": 202,
-            "percentage_change": -0.5,
+            "percentage_change": 0.0,
             "reason": "normal_variation"
           }
         },
@@ -96448,7 +96448,7 @@
           "diagnostics": {
             "expected_count": 20.0,
             "baseline_samples": 14,
-            "median_absolute_deviation": 0.0,
+            "median_absolute_deviation": 0.5,
             "actual_count": 22,
             "percentage_change": 10.0,
             "reason": "normal_variation"
@@ -96689,7 +96689,7 @@
           "diagnostics": {
             "expected_count": 74.0,
             "baseline_samples": 14,
-            "median_absolute_deviation": 1.0,
+            "median_absolute_deviation": 0.5,
             "rule_excluded": 1,
             "actual_count": 75,
             "percentage_change": 1.4,
@@ -96702,7 +96702,7 @@
           "diagnostics": {
             "expected_count": 0,
             "baseline_samples": 14,
-            "median_absolute_deviation": 0.0,
+            "median_absolute_deviation": 0.5,
             "rule_excluded": 25,
             "actual_count": 10,
             "percentage_change": null,
@@ -96725,11 +96725,11 @@
           "count": 4,
           "failed": false,
           "diagnostics": {
-            "expected_count": 5.0,
+            "expected_count": 4.5,
             "baseline_samples": 14,
             "median_absolute_deviation": 0.5,
             "actual_count": 4,
-            "percentage_change": -20.0,
+            "percentage_change": -11.1,
             "reason": "normal_variation"
           }
         },
@@ -97075,11 +97075,11 @@
           "count": 52,
           "failed": false,
           "diagnostics": {
-            "expected_count": 52.5,
+            "expected_count": 52.0,
             "baseline_samples": 14,
-            "median_absolute_deviation": 0.5,
+            "median_absolute_deviation": 0.0,
             "actual_count": 52,
-            "percentage_change": -1.0,
+            "percentage_change": 0.0,
             "reason": "normal_variation"
           }
         },
@@ -97366,9 +97366,9 @@
           "count": 4,
           "failed": false,
           "diagnostics": {
-            "expected_count": 4,
-            "baseline_samples": 3,
-            "median_absolute_deviation": 0,
+            "expected_count": 4.0,
+            "baseline_samples": 4,
+            "median_absolute_deviation": 0.0,
             "actual_count": 4,
             "percentage_change": 0.0,
             "reason": "normal_variation"
@@ -97474,11 +97474,11 @@
           "count": 13,
           "failed": false,
           "diagnostics": {
-            "expected_count": 14.0,
+            "expected_count": 13.5,
             "baseline_samples": 14,
-            "median_absolute_deviation": 1.0,
+            "median_absolute_deviation": 0.5,
             "actual_count": 13,
-            "percentage_change": -7.1,
+            "percentage_change": -3.7,
             "reason": "normal_variation"
           }
         },
@@ -97543,38 +97543,38 @@
           }
         },
         "The Lost Co._Cockpit": {
-          "count": 112,
+          "count": 113,
           "failed": false,
           "diagnostics": {
             "expected_count": 112.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 5.0,
-            "actual_count": 112,
-            "percentage_change": 0.0,
+            "actual_count": 113,
+            "percentage_change": 0.9,
             "reason": "normal_variation"
           }
         },
         "The Lost Co._Drivetrain": {
-          "count": 80,
+          "count": 79,
           "failed": false,
           "diagnostics": {
             "expected_count": 86.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 1.0,
-            "actual_count": 80,
-            "percentage_change": -7.0,
+            "actual_count": 79,
+            "percentage_change": -8.1,
             "reason": "normal_variation"
           }
         },
         "The Lost Co._Forks & Shocks": {
-          "count": 52,
+          "count": 51,
           "failed": false,
           "diagnostics": {
-            "expected_count": 68.5,
+            "expected_count": 68.0,
             "baseline_samples": 14,
-            "median_absolute_deviation": 0.5,
-            "actual_count": 52,
-            "percentage_change": -24.1,
+            "median_absolute_deviation": 1.0,
+            "actual_count": 51,
+            "percentage_change": -25.0,
             "reason": "normal_variation"
           }
         },
@@ -97628,14 +97628,14 @@
           }
         },
         "The Lost Co._Tires": {
-          "count": 148,
+          "count": 146,
           "failed": false,
           "diagnostics": {
             "expected_count": 145.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 0.0,
-            "actual_count": 148,
-            "percentage_change": 2.1,
+            "actual_count": 146,
+            "percentage_change": 0.7,
             "reason": "normal_variation"
           }
         },
@@ -97655,11 +97655,11 @@
           "count": 12,
           "failed": false,
           "diagnostics": {
-            "expected_count": 12.5,
+            "expected_count": 12.0,
             "baseline_samples": 14,
-            "median_absolute_deviation": 0.5,
+            "median_absolute_deviation": 0.0,
             "actual_count": 12,
-            "percentage_change": -4.0,
+            "percentage_change": 0.0,
             "reason": "normal_variation"
           }
         },
@@ -97922,12 +97922,12 @@
           "count": 156,
           "failed": false,
           "diagnostics": {
-            "expected_count": 148.5,
+            "expected_count": 148.0,
             "baseline_samples": 14,
-            "median_absolute_deviation": 1.5,
+            "median_absolute_deviation": 1.0,
             "rule_excluded": 9,
             "actual_count": 156,
-            "percentage_change": 5.1,
+            "percentage_change": 5.4,
             "reason": "normal_variation"
           }
         },
@@ -97947,11 +97947,11 @@
           "count": 65,
           "failed": false,
           "diagnostics": {
-            "expected_count": 67.5,
+            "expected_count": 67.0,
             "baseline_samples": 14,
-            "median_absolute_deviation": 0.5,
+            "median_absolute_deviation": 1.0,
             "actual_count": 65,
-            "percentage_change": -3.7,
+            "percentage_change": -3.0,
             "reason": "normal_variation"
           }
         },
@@ -98251,7 +98251,7 @@
           "diagnostics": {
             "expected_count": 77.0,
             "baseline_samples": 14,
-            "median_absolute_deviation": 0.0,
+            "median_absolute_deviation": 0.5,
             "actual_count": 77,
             "percentage_change": 0.0,
             "reason": "normal_variation"
@@ -98261,11 +98261,11 @@
           "count": 58,
           "failed": false,
           "diagnostics": {
-            "expected_count": 59.5,
+            "expected_count": 59.0,
             "baseline_samples": 14,
-            "median_absolute_deviation": 1.5,
+            "median_absolute_deviation": 1.0,
             "actual_count": 58,
-            "percentage_change": -2.5,
+            "percentage_change": -1.7,
             "reason": "normal_variation"
           }
         },
@@ -98273,24 +98273,24 @@
           "count": 7,
           "failed": false,
           "diagnostics": {
-            "expected_count": 16.0,
+            "expected_count": 11.5,
             "baseline_samples": 14,
-            "median_absolute_deviation": 2.0,
+            "median_absolute_deviation": 4.5,
             "actual_count": 7,
-            "percentage_change": -56.2,
-            "reason": "sale_ended"
+            "percentage_change": -39.1,
+            "reason": "normal_variation"
           }
         },
         "evo_Drivetrain": {
           "count": 81,
           "failed": false,
           "diagnostics": {
-            "expected_count": 89.0,
+            "expected_count": 84.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 5.0,
             "rule_excluded": 1,
             "actual_count": 81,
-            "percentage_change": -9.0,
+            "percentage_change": -3.6,
             "reason": "normal_variation"
           }
         },
@@ -98334,24 +98334,24 @@
           "count": 9,
           "failed": false,
           "diagnostics": {
-            "expected_count": 19.0,
+            "expected_count": 13.0,
             "baseline_samples": 14,
-            "median_absolute_deviation": 2.0,
+            "median_absolute_deviation": 6.0,
             "rule_excluded": 2,
             "actual_count": 9,
-            "percentage_change": -52.6,
-            "reason": "sale_ended"
+            "percentage_change": -30.8,
+            "reason": "normal_variation"
           }
         },
         "evo_Protection": {
           "count": 132,
           "failed": false,
           "diagnostics": {
-            "expected_count": 162.5,
+            "expected_count": 148.5,
             "baseline_samples": 14,
-            "median_absolute_deviation": 28.0,
+            "median_absolute_deviation": 15.0,
             "actual_count": 132,
-            "percentage_change": -18.8,
+            "percentage_change": -11.1,
             "reason": "normal_variation"
           }
         },
@@ -98383,23 +98383,23 @@
           "count": 24,
           "failed": false,
           "diagnostics": {
-            "expected_count": 20.5,
+            "expected_count": 21.0,
             "baseline_samples": 14,
-            "median_absolute_deviation": 1.0,
+            "median_absolute_deviation": 2.5,
             "actual_count": 24,
-            "percentage_change": 17.1,
+            "percentage_change": 14.3,
             "reason": "normal_variation"
           }
         }
       },
-      "scanned_at": "2026-12-21T23:49:29+00:00",
+      "scanned_at": "2026-12-22T03:15:26+00:00",
       "feeds": {
         "Worldwide Cyclery": 77,
         "Fanatik": 4156,
         "Mike's Bikes": 4554,
         "Cambria": 7930,
-        "Bikes Online": 906,
-        "Colorado Cyclist": 3446,
+        "Bikes Online": 896,
+        "Colorado Cyclist": 3442,
         "Troy Lee Designs": 194,
         "Alpinestars": 450,
         "Demon": 216,
@@ -98412,9 +98412,9 @@
         "Zeitbike": 186,
         "EVOC": 218,
         "45NRTH": 56,
-        "The Lost Co.": 857,
-        "Bicycle Warehouse": 560,
-        "Bike Mart": 2298,
+        "The Lost Co.": 853,
+        "Bicycle Warehouse": 556,
+        "Bike Mart": 2312,
         "evo": 5517
       }
     }
@@ -98670,7 +98670,7 @@
     },
     "Bicycle Warehouse_Bikes": {
       "date": "2026-12-22",
-      "count": 29
+      "count": 28
     },
     "Bicycle Warehouse_Brakes": {
       "date": "2026-12-22",
@@ -98690,7 +98690,7 @@
     },
     "Bicycle Warehouse_Protection": {
       "date": "2026-12-22",
-      "count": 16
+      "count": 15
     },
     "Bicycle Warehouse_Tires": {
       "date": "2026-12-22",
@@ -98710,15 +98710,15 @@
     },
     "Bike Mart_Cockpit": {
       "date": "2026-12-22",
-      "count": 269
+      "count": 272
     },
     "Bike Mart_Drivetrain": {
       "date": "2026-12-22",
-      "count": 161
+      "count": 162
     },
     "Bike Mart_Forks & Shocks": {
       "date": "2026-12-22",
-      "count": 13
+      "count": 12
     },
     "Bike Mart_Frames": {
       "date": "2026-12-22",
@@ -98726,11 +98726,11 @@
     },
     "Bike Mart_Pedals": {
       "date": "2026-12-22",
-      "count": 40
+      "count": 43
     },
     "Bike Mart_Tires": {
       "date": "2026-12-22",
-      "count": 239
+      "count": 243
     },
     "Bike Mart_Tools & Care": {
       "date": "2026-12-22",
@@ -98754,15 +98754,15 @@
     },
     "The Lost Co._Cockpit": {
       "date": "2026-12-22",
-      "count": 112
+      "count": 113
     },
     "The Lost Co._Drivetrain": {
       "date": "2026-12-22",
-      "count": 80
+      "count": 79
     },
     "The Lost Co._Forks & Shocks": {
       "date": "2026-12-22",
-      "count": 52
+      "count": 51
     },
     "The Lost Co._Pedals": {
       "date": "2026-12-22",
@@ -98774,7 +98774,7 @@
     },
     "The Lost Co._Tires": {
       "date": "2026-12-22",
-      "count": 148
+      "count": 146
     },
     "The Lost Co._Tools & Care": {
       "date": "2026-12-22",
@@ -101737,7 +101737,7 @@
       },
       {
         "date": "2026-12-22",
-        "count": 29
+        "count": 28
       }
     ],
     "Bicycle Warehouse_Brakes": [
@@ -102201,7 +102201,7 @@
       },
       {
         "date": "2026-12-22",
-        "count": 16
+        "count": 15
       }
     ],
     "Bicycle Warehouse_Tires": [
@@ -102549,7 +102549,7 @@
       },
       {
         "date": "2026-12-22",
-        "count": 269
+        "count": 272
       }
     ],
     "Bike Mart_Drivetrain": [
@@ -102607,7 +102607,7 @@
       },
       {
         "date": "2026-12-22",
-        "count": 161
+        "count": 162
       }
     ],
     "Bike Mart_Forks & Shocks": [
@@ -102665,7 +102665,7 @@
       },
       {
         "date": "2026-12-22",
-        "count": 13
+        "count": 12
       }
     ],
     "Bike Mart_Frames": [
@@ -102839,7 +102839,7 @@
       },
       {
         "date": "2026-12-22",
-        "count": 40
+        "count": 43
       }
     ],
     "Bike Mart_Protection": [
@@ -102955,7 +102955,7 @@
       },
       {
         "date": "2026-12-22",
-        "count": 239
+        "count": 243
       }
     ],
     "Bike Mart_Tools & Care": [
@@ -110923,7 +110923,7 @@
       },
       {
         "date": "2026-12-22",
-        "count": 112
+        "count": 113
       }
     ],
     "The Lost Co._Drivetrain": [
@@ -110981,7 +110981,7 @@
       },
       {
         "date": "2026-12-22",
-        "count": 80
+        "count": 79
       }
     ],
     "The Lost Co._Forks & Shocks": [
@@ -111039,7 +111039,7 @@
       },
       {
         "date": "2026-12-22",
-        "count": 52
+        "count": 51
       }
     ],
     "The Lost Co._Frames": [
@@ -111329,7 +111329,7 @@
       },
       {
         "date": "2026-12-22",
-        "count": 148
+        "count": 146
       }
     ],
     "The Lost Co._Tools & Care": [

@@ -1,5 +1,5 @@
 {
-  "scanned_at": "2026-12-21T23:24:37+00:00",
+  "scanned_at": "2026-12-22T02:50:16+00:00",
   "stores": {
     "187 Killer Pads": {
       "excluded": {
@@ -349,7 +349,21 @@
       ]
     },
     "Bikes Online": {
-      "marked_down": 36,
+      "excluded": {
+        "4% off (< 5%)": {
+          "count": 1,
+          "samples": [
+            {
+              "name": "Fox Launch Pro Elbow Pads",
+              "pct": 4,
+              "price": "129.99",
+              "url": "https://www.bikesonline.com/products/fox-launch-pro-elbow-pads",
+              "was": "134.95"
+            }
+          ]
+        }
+      },
+      "marked_down": 37,
       "products": 58,
       "sold_out": 8,
       "unmapped_samples": {
@@ -3688,9 +3702,9 @@
       "unmapped_types": []
     },
     "TGM": {
-      "marked_down": 1074,
+      "marked_down": 1072,
       "products": 25048,
-      "sold_out": 1450,
+      "sold_out": 1452,
       "unmapped_samples": {
         "Bags and Carts": [
           {
