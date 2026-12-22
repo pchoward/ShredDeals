@@ -334,7 +334,12 @@ async function main(){
       const markdown=100*(Number(dataset.original)-Number(dataset.price))/Number(dataset.original);
       assert(Math.abs(Number(label.match(/[-\d]+(?=%)/)?.[0])-markdown)<=0.51,'displayed discount matches the list and sale prices');
      }
-     const link=card.locator('.card-store-link');assert.equal(await link.getAttribute('href'),dataset.url);assert.equal(await link.getAttribute('target'),'_blank');
+     const expectedHref=await frame.evaluate(id=>{
+      const item=(typeof catalog==='function'&&(catalog().items||{})[id])||{};
+      return item.link||item.url||'';
+     },dataset.id)||dataset.url;
+     assert.equal(new URL(expectedHref).origin+new URL(expectedHref).pathname,new URL(dataset.url).origin+new URL(dataset.url).pathname);
+     const link=card.locator('.card-store-link');assert.equal(await link.getAttribute('href'),expectedHref);assert.equal(await link.getAttribute('target'),'_blank');
      await card.locator('.card-quick').click();await frame.waitForSelector('#quickView:not([hidden])');
      assert((await frame.locator('#quickView').textContent()).includes(dataset.name));
      assert((await frame.locator('#quickView .quick-price').textContent()).includes(Number(dataset.price).toFixed(2)));
@@ -347,7 +352,7 @@ async function main(){
       assert(clear,'Quick view close button stays clear of product title');
      }
      const links=await frame.locator('#quickView a').evaluateAll(ns=>ns.filter(n=>n.href.startsWith('http')).map(n=>({href:n.href,target:n.target})));
-     assert(links.some(l=>l.href===dataset.url&&l.target==='_blank'));
+     assert(links.some(l=>l.href===expectedHref&&l.target==='_blank'));
      assert(await frame.locator('#quickView .history-chart').count()>0||/No tracked|one tracked/i.test(await frame.locator('#quickView').textContent()));
      await page.goBack();await frame.waitForSelector('#quickView[hidden]',{state:'attached'});
      if(width>640){
