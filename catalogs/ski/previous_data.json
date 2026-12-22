@@ -44440,42 +44440,11 @@
       "discount_source": "compare_at",
       "brand": "Atomic",
       "sizes": [
-        "27.5",
         "28.5",
         "29.5"
       ],
       "gender": "Men",
       "technical_offers": [
-        {
-          "variant_id": 42584044765243,
-          "price": 369.97,
-          "compare": 755.0,
-          "available": true,
-          "specs": {
-            "last": [
-              "Medium (99\u2013101 mm)"
-            ],
-            "flex": [
-              "Stiff (105\u2013120)"
-            ],
-            "sole": [
-              "GripWalk"
-            ],
-            "closure": [
-              "BOA"
-            ],
-            "ability": [
-              "Advanced",
-              "Expert"
-            ],
-            "gender": [
-              "Men"
-            ],
-            "mondo": [
-              "27.5"
-            ]
-          }
-        },
         {
           "variant_id": 42584044798011,
           "price": 369.97,
@@ -44558,7 +44527,6 @@
           "Men"
         ],
         "mondo": [
-          "27.5",
           "28.5",
           "29.5"
         ]
@@ -61602,8 +61570,7 @@
       "brand": "Faction",
       "lengths": [
         "179",
-        "185",
-        "191"
+        "185"
       ],
       "technical_offers": [
         {
@@ -61633,20 +61600,6 @@
               "180\u2013189 cm"
             ]
           }
-        },
-        {
-          "variant_id": 46146348810390,
-          "price": 417.95,
-          "compare": 949.0,
-          "available": true,
-          "specs": {
-            "waist": [
-              "115 mm and wider"
-            ],
-            "length": [
-              "190\u2013199 cm"
-            ]
-          }
         }
       ],
       "technical_specs": {
@@ -61655,8 +61608,7 @@
         ],
         "length": [
           "170\u2013179 cm",
-          "180\u2013189 cm",
-          "190\u2013199 cm"
+          "180\u2013189 cm"
         ]
       },
       "image": "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1100582.jpg?v=1767733055",
@@ -64925,59 +64877,6 @@
         "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1304098.jpg?v=1780950637",
         "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1304096.jpg?v=1780950637",
         "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1304095.jpg?v=1780950637"
-      ]
-    },
-    {
-      "name": "Salomon S/Pro HV 120 Ski Boots 2025",
-      "url": "https://www.evo.com/products/238166-salomon-s-pro-hv-120-ski-boots-2025",
-      "price_new": "239.99",
-      "price_old": "649.95",
-      "availability": "Check store",
-      "part": "Boots",
-      "store": "evo",
-      "product_type": "Alpine Ski Boots",
-      "discount_source": "compare_at",
-      "brand": "Salomon",
-      "sizes": [
-        "29.5"
-      ],
-      "technical_offers": [
-        {
-          "variant_id": 46139969437846,
-          "price": 239.99,
-          "compare": 649.95,
-          "available": true,
-          "specs": {
-            "last": [
-              "Wide (102 mm and over)"
-            ],
-            "flex": [
-              "Stiff (105\u2013120)"
-            ],
-            "mondo": [
-              "29.5"
-            ]
-          }
-        }
-      ],
-      "technical_specs": {
-        "last": [
-          "Wide (102 mm and over)"
-        ],
-        "flex": [
-          "Stiff (105\u2013120)"
-        ],
-        "mondo": [
-          "29.5"
-        ]
-      },
-      "image": "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1018167.jpg?v=1767729957",
-      "images": [
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1018167.jpg?v=1767729957",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1018164.jpg?v=1767729961",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1018166.jpg?v=1767729957",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1018165.jpg?v=1767729958",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1018168.jpg?v=1767729960"
       ]
     },
     {
@@ -84582,6 +84481,59 @@
         "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1304083.jpg?v=1780950637",
         "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-881260.jpg?v=1767752424"
       ]
+    },
+    {
+      "name": "Salomon S/Pro HV 120 Ski Boots 2025",
+      "url": "https://www.evo.com/products/238166-salomon-s-pro-hv-120-ski-boots-2025",
+      "price_new": "239.99",
+      "price_old": "649.95",
+      "availability": "Check store",
+      "part": "Boots",
+      "store": "evo",
+      "product_type": "Alpine Ski Boots",
+      "discount_source": "compare_at",
+      "brand": "Salomon",
+      "sizes": [
+        "29.5"
+      ],
+      "technical_offers": [
+        {
+          "variant_id": 46139969437846,
+          "price": 239.99,
+          "compare": 649.95,
+          "available": true,
+          "specs": {
+            "last": [
+              "Wide (102 mm and over)"
+            ],
+            "flex": [
+              "Stiff (105\u2013120)"
+            ],
+            "mondo": [
+              "29.5"
+            ]
+          }
+        }
+      ],
+      "technical_specs": {
+        "last": [
+          "Wide (102 mm and over)"
+        ],
+        "flex": [
+          "Stiff (105\u2013120)"
+        ],
+        "mondo": [
+          "29.5"
+        ]
+      },
+      "image": "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1018167.jpg?v=1767729957",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1018167.jpg?v=1767729957",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1018164.jpg?v=1767729961",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1018166.jpg?v=1767729957",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1018165.jpg?v=1767729958",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1018168.jpg?v=1767729960"
+      ]
     }
   ],
   "evo_Bindings": [
@@ -86996,17 +86948,6 @@
           }
         },
         {
-          "variant_id": 46143012634774,
-          "price": 69.95,
-          "compare": 104.95,
-          "available": true,
-          "specs": {
-            "pole_length": [
-              "115 cm"
-            ]
-          }
-        },
-        {
           "variant_id": 46143012765846,
           "price": 69.95,
           "compare": 104.95,
@@ -87043,7 +86984,6 @@
       "technical_specs": {
         "pole_length": [
           "110 cm",
-          "115 cm",
           "135 cm"
         ]
       },
@@ -88773,133 +88713,6 @@
         "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1096648.jpg?v=1767732908",
         "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1096647.jpg?v=1767732907",
         "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1096646.jpg?v=1767732908"
-      ]
-    },
-    {
-      "name": "Smith Level MIPS Helmet",
-      "url": "https://www.evo.com/products/156059-smith-level-mips-helmet",
-      "price_new": "150.00",
-      "price_old": "250.00",
-      "availability": "Check store",
-      "part": "Helmets",
-      "store": "evo",
-      "product_type": "Ski and Snowboard Helmets",
-      "discount_source": "compare_at",
-      "link": "https://www.evo.com/products/156059-smith-level-mips-helmet?variant=46096649879702",
-      "brand": "Smith",
-      "technical_offers": [
-        {
-          "variant_id": 46096649879702,
-          "price": 150.0,
-          "compare": 250.0,
-          "available": true,
-          "specs": {
-            "protects": [
-              "Helmets"
-            ],
-            "age": [
-              "Adult"
-            ],
-            "helmet_style": [
-              "Snow"
-            ],
-            "rotational": [
-              "MIPS"
-            ],
-            "helmet_shell": [
-              "Hybrid"
-            ],
-            "prot_size": [
-              "M"
-            ]
-          }
-        }
-      ],
-      "technical_specs": {
-        "protects": [
-          "Helmets"
-        ],
-        "age": [
-          "Adult"
-        ],
-        "helmet_style": [
-          "Snow"
-        ],
-        "rotational": [
-          "MIPS"
-        ],
-        "helmet_shell": [
-          "Hybrid"
-        ],
-        "prot_size": [
-          "M"
-        ]
-      },
-      "image": "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1197724.jpg?v=1767737114",
-      "images": [
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1197724.jpg?v=1767737114",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1197729.jpg?v=1767737114",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1247544.jpg?v=1767739053",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1247542.jpg?v=1767739052",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1302523.jpg?v=1780517368",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1302520.jpg?v=1780517368",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1302519.jpg?v=1780517367",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1302522.jpg?v=1780517367",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1302524.jpg?v=1780517368",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1302521.jpg?v=1780517367",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-923431.jpg?v=1767754299",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-820262.jpg?v=1767750031",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-800427.jpg?v=1767749224",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-820260.jpg?v=1767750032",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-633769.jpg?v=1767743234",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-633768.jpg?v=1767743234",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-633767.jpg?v=1767743233",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-711198.jpg?v=1767746238",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-711200.jpg?v=1767746238",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-711201.jpg?v=1767746239",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-713010.jpg?v=1767746310",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1070013.jpg?v=1767731919",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1070014.jpg?v=1767731922",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1070015.jpg?v=1767731920",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1070016.jpg?v=1767731919",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1070017.jpg?v=1767731921",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-713011.jpg?v=1767746308",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1052778.jpg?v=1767731281",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1052779.jpg?v=1767731281",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1052777.jpg?v=1767731280",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-800426.jpg?v=1767749224",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-820261.jpg?v=1767750031",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-923430.jpg?v=1767754299",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-930836.jpg?v=1767754559",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1026243.jpg?v=1767730236",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1070020.jpg?v=1767731919",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1070019.jpg?v=1767731920",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1026244.jpg?v=1767730237",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1070022.jpg?v=1767731920",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1070021.jpg?v=1767731922",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1026252.jpg?v=1767730237",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1070023.jpg?v=1767731922",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1070018.jpg?v=1767731921",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1096572.jpg?v=1767732906",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1096571.jpg?v=1767732903",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1096573.jpg?v=1767732906",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1096575.jpg?v=1767732906",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1096576.jpg?v=1767732905",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1096574.jpg?v=1767732904",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1096580.jpg?v=1767732906",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1096577.jpg?v=1767732905",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1096578.jpg?v=1767732906",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1096582.jpg?v=1767732905",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1096581.jpg?v=1767732905",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1096579.jpg?v=1767732906",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1247539.jpg?v=1767739051",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1247537.jpg?v=1767739051",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1197725.jpg?v=1767737114",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1247541.jpg?v=1767739053",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1247538.jpg?v=1767739052",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1197727.jpg?v=1767737115",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1247536.jpg?v=1767739053",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1247540.jpg?v=1767739053"
       ]
     },
     {
@@ -101030,126 +100843,6 @@
       ]
     },
     {
-      "name": "Bern Hendrix MIPS Helmet",
-      "url": "https://www.evo.com/products/223254-bern-hendrix-mips-helmet",
-      "price_new": "104.96",
-      "price_old": "149.95",
-      "availability": "Check store",
-      "part": "Helmets",
-      "store": "evo",
-      "product_type": "Ski and Snowboard Helmets",
-      "discount_source": "compare_at",
-      "brand": "Bern",
-      "technical_offers": [
-        {
-          "variant_id": 46132992180374,
-          "price": 104.96,
-          "compare": 149.95,
-          "available": true,
-          "specs": {
-            "protects": [
-              "Helmets"
-            ],
-            "age": [
-              "Adult"
-            ],
-            "helmet_style": [
-              "Snow"
-            ],
-            "rotational": [
-              "MIPS"
-            ],
-            "prot_size": [
-              "L"
-            ]
-          }
-        }
-      ],
-      "technical_specs": {
-        "protects": [
-          "Helmets"
-        ],
-        "age": [
-          "Adult"
-        ],
-        "helmet_style": [
-          "Snow"
-        ],
-        "rotational": [
-          "MIPS"
-        ],
-        "prot_size": [
-          "L"
-        ]
-      },
-      "image": "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-954574.jpg?v=1767755596",
-      "images": [
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-954574.jpg?v=1767755596",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-954579.jpg?v=1767755597",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-954575.jpg?v=1767755598",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-954577.jpg?v=1767755599",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-954578.jpg?v=1767755597",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-954576.jpg?v=1767755598",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-954607.jpg?v=1767755599",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-954609.jpg?v=1767755600",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-954611.jpg?v=1767755600",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-954610.jpg?v=1767755599",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-954608.jpg?v=1767755601",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-954606.jpg?v=1767755599",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-954596.jpg?v=1767755599",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-954595.jpg?v=1767755597",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-954593.jpg?v=1767755599",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-954597.jpg?v=1767755599",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-954602.jpg?v=1767755598",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-954592.jpg?v=1767755598",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-954580.jpg?v=1767755598",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-954582.jpg?v=1767755598",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-954587.jpg?v=1767755598",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-954583.jpg?v=1767755599",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-954585.jpg?v=1767755599",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-954581.jpg?v=1767755598",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-954571.jpg?v=1767755598",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-954572.jpg?v=1767755597",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-954568.jpg?v=1767755596",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-954573.jpg?v=1767755597",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-954570.jpg?v=1767755598",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-954569.jpg?v=1767755597",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-954614.jpg?v=1767755600",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-954617.jpg?v=1767755599",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-954616.jpg?v=1767755598",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-954612.jpg?v=1767755600",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-954618.jpg?v=1767755601",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-954613.jpg?v=1767755599",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-954591.jpg?v=1767755600",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-954588.jpg?v=1767755598",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-954589.jpg?v=1767755597",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-954584.jpg?v=1767755597",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-954590.jpg?v=1767755600",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-954586.jpg?v=1767755598",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-954599.jpg?v=1767755599",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-954603.jpg?v=1767755600",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-954598.jpg?v=1767755599",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-954605.jpg?v=1767755602",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-954601.jpg?v=1767755599",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-954604.jpg?v=1767755598",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1151185.jpg?v=1767735271",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1151186.jpg?v=1767735271",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1151189.jpg?v=1767735272",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1151190.jpg?v=1767735271",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1151188.jpg?v=1767735272",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1151187.jpg?v=1767735274",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1151197.jpg?v=1767735271",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1151194.jpg?v=1767735273",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1151191.jpg?v=1767735271",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1151192.jpg?v=1767735272",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1151193.jpg?v=1767735270",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1151195.jpg?v=1767735274",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1166039.jpg?v=1767735886",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1166040.jpg?v=1767735886",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1166041.jpg?v=1767735885"
-      ]
-    },
-    {
       "name": "Anon Oslo WaveCel Round Fit Helmet",
       "url": "https://www.evo.com/products/267700-anon-oslo-wavecel-round-fit-helmet",
       "price_new": "138.88",
@@ -102184,29 +101877,6 @@
           }
         },
         {
-          "variant_id": 46153024798870,
-          "price": 128.97,
-          "compare": 214.95,
-          "available": true,
-          "specs": {
-            "protects": [
-              "Helmets"
-            ],
-            "age": [
-              "Adult"
-            ],
-            "helmet_style": [
-              "Snow"
-            ],
-            "rotational": [
-              "MIPS"
-            ],
-            "prot_size": [
-              "M"
-            ]
-          }
-        },
-        {
           "variant_id": 46153024831638,
           "price": 128.97,
           "compare": 214.95,
@@ -102245,7 +101915,6 @@
         ],
         "prot_size": [
           "L",
-          "M",
           "S"
         ]
       },
@@ -106535,6 +106204,253 @@
         "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-931302.jpg?v=1767754577",
         "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-931304.jpg?v=1767754578"
       ]
+    },
+    {
+      "name": "Smith Level MIPS Helmet",
+      "url": "https://www.evo.com/products/156059-smith-level-mips-helmet",
+      "price_new": "150.00",
+      "price_old": "250.00",
+      "availability": "Check store",
+      "part": "Helmets",
+      "store": "evo",
+      "product_type": "Ski and Snowboard Helmets",
+      "discount_source": "compare_at",
+      "link": "https://www.evo.com/products/156059-smith-level-mips-helmet?variant=46096649879702",
+      "brand": "Smith",
+      "technical_offers": [
+        {
+          "variant_id": 46096649879702,
+          "price": 150.0,
+          "compare": 250.0,
+          "available": true,
+          "specs": {
+            "protects": [
+              "Helmets"
+            ],
+            "age": [
+              "Adult"
+            ],
+            "helmet_style": [
+              "Snow"
+            ],
+            "rotational": [
+              "MIPS"
+            ],
+            "helmet_shell": [
+              "Hybrid"
+            ],
+            "prot_size": [
+              "M"
+            ]
+          }
+        }
+      ],
+      "technical_specs": {
+        "protects": [
+          "Helmets"
+        ],
+        "age": [
+          "Adult"
+        ],
+        "helmet_style": [
+          "Snow"
+        ],
+        "rotational": [
+          "MIPS"
+        ],
+        "helmet_shell": [
+          "Hybrid"
+        ],
+        "prot_size": [
+          "M"
+        ]
+      },
+      "image": "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1197724.jpg?v=1767737114",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1197724.jpg?v=1767737114",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1197729.jpg?v=1767737114",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1247544.jpg?v=1767739053",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1247542.jpg?v=1767739052",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1302523.jpg?v=1780517368",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1302520.jpg?v=1780517368",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1302519.jpg?v=1780517367",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1302522.jpg?v=1780517367",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1302524.jpg?v=1780517368",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1302521.jpg?v=1780517367",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-923431.jpg?v=1767754299",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-820262.jpg?v=1767750031",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-800427.jpg?v=1767749224",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-820260.jpg?v=1767750032",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-633769.jpg?v=1767743234",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-633768.jpg?v=1767743234",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-633767.jpg?v=1767743233",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-711198.jpg?v=1767746238",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-711200.jpg?v=1767746238",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-711201.jpg?v=1767746239",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-713010.jpg?v=1767746310",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1070013.jpg?v=1767731919",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1070014.jpg?v=1767731922",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1070015.jpg?v=1767731920",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1070016.jpg?v=1767731919",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1070017.jpg?v=1767731921",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-713011.jpg?v=1767746308",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1052778.jpg?v=1767731281",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1052779.jpg?v=1767731281",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1052777.jpg?v=1767731280",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-800426.jpg?v=1767749224",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-820261.jpg?v=1767750031",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-923430.jpg?v=1767754299",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-930836.jpg?v=1767754559",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1026243.jpg?v=1767730236",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1070020.jpg?v=1767731919",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1070019.jpg?v=1767731920",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1026244.jpg?v=1767730237",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1070022.jpg?v=1767731920",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1070021.jpg?v=1767731922",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1026252.jpg?v=1767730237",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1070023.jpg?v=1767731922",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1070018.jpg?v=1767731921",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1096572.jpg?v=1767732906",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1096571.jpg?v=1767732903",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1096573.jpg?v=1767732906",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1096575.jpg?v=1767732906",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1096576.jpg?v=1767732905",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1096574.jpg?v=1767732904",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1096580.jpg?v=1767732906",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1096577.jpg?v=1767732905",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1096578.jpg?v=1767732906",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1096582.jpg?v=1767732905",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1096581.jpg?v=1767732905",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1096579.jpg?v=1767732906",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1247539.jpg?v=1767739051",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1247537.jpg?v=1767739051",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1197725.jpg?v=1767737114",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1247541.jpg?v=1767739053",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1247538.jpg?v=1767739052",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1197727.jpg?v=1767737115",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1247536.jpg?v=1767739053",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1247540.jpg?v=1767739053"
+      ]
+    },
+    {
+      "name": "Bern Hendrix MIPS Helmet",
+      "url": "https://www.evo.com/products/223254-bern-hendrix-mips-helmet",
+      "price_new": "104.96",
+      "price_old": "149.95",
+      "availability": "Check store",
+      "part": "Helmets",
+      "store": "evo",
+      "product_type": "Ski and Snowboard Helmets",
+      "discount_source": "compare_at",
+      "brand": "Bern",
+      "technical_offers": [
+        {
+          "variant_id": 46132992180374,
+          "price": 104.96,
+          "compare": 149.95,
+          "available": true,
+          "specs": {
+            "protects": [
+              "Helmets"
+            ],
+            "age": [
+              "Adult"
+            ],
+            "helmet_style": [
+              "Snow"
+            ],
+            "rotational": [
+              "MIPS"
+            ],
+            "prot_size": [
+              "L"
+            ]
+          }
+        }
+      ],
+      "technical_specs": {
+        "protects": [
+          "Helmets"
+        ],
+        "age": [
+          "Adult"
+        ],
+        "helmet_style": [
+          "Snow"
+        ],
+        "rotational": [
+          "MIPS"
+        ],
+        "prot_size": [
+          "L"
+        ]
+      },
+      "image": "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-954574.jpg?v=1767755596",
+      "images": [
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-954574.jpg?v=1767755596",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-954579.jpg?v=1767755597",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-954575.jpg?v=1767755598",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-954577.jpg?v=1767755599",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-954578.jpg?v=1767755597",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-954576.jpg?v=1767755598",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-954607.jpg?v=1767755599",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-954609.jpg?v=1767755600",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-954611.jpg?v=1767755600",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-954610.jpg?v=1767755599",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-954608.jpg?v=1767755601",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-954606.jpg?v=1767755599",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-954596.jpg?v=1767755599",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-954595.jpg?v=1767755597",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-954593.jpg?v=1767755599",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-954597.jpg?v=1767755599",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-954602.jpg?v=1767755598",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-954592.jpg?v=1767755598",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-954580.jpg?v=1767755598",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-954582.jpg?v=1767755598",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-954587.jpg?v=1767755598",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-954583.jpg?v=1767755599",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-954585.jpg?v=1767755599",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-954581.jpg?v=1767755598",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-954571.jpg?v=1767755598",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-954572.jpg?v=1767755597",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-954568.jpg?v=1767755596",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-954573.jpg?v=1767755597",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-954570.jpg?v=1767755598",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-954569.jpg?v=1767755597",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-954614.jpg?v=1767755600",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-954617.jpg?v=1767755599",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-954616.jpg?v=1767755598",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-954612.jpg?v=1767755600",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-954618.jpg?v=1767755601",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-954613.jpg?v=1767755599",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-954591.jpg?v=1767755600",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-954588.jpg?v=1767755598",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-954589.jpg?v=1767755597",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-954584.jpg?v=1767755597",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-954590.jpg?v=1767755600",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-954586.jpg?v=1767755598",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-954599.jpg?v=1767755599",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-954603.jpg?v=1767755600",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-954598.jpg?v=1767755599",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-954605.jpg?v=1767755602",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-954601.jpg?v=1767755599",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-954604.jpg?v=1767755598",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1151185.jpg?v=1767735271",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1151186.jpg?v=1767735271",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1151189.jpg?v=1767735272",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1151190.jpg?v=1767735271",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1151188.jpg?v=1767735272",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1151187.jpg?v=1767735274",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1151197.jpg?v=1767735271",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1151194.jpg?v=1767735273",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1151191.jpg?v=1767735271",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1151192.jpg?v=1767735272",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1151193.jpg?v=1767735270",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1151195.jpg?v=1767735274",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1166039.jpg?v=1767735886",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1166040.jpg?v=1767735886",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1166041.jpg?v=1767735885"
+      ]
     }
   ],
   "evo_Protection": [
@@ -106876,25 +106792,9 @@
       "store": "evo",
       "product_type": "Goggles",
       "discount_source": "compare_at",
+      "link": "https://www.evo.com/products/178951-smith-squad-goggles?variant=46107994587286",
       "brand": "Smith",
       "technical_offers": [
-        {
-          "variant_id": 46107993505942,
-          "price": 77.4,
-          "compare": 129.0,
-          "available": true,
-          "specs": {
-            "protects": [
-              "Goggles"
-            ],
-            "age": [
-              "Adult"
-            ],
-            "lens_shape": [
-              "Cylindrical"
-            ]
-          }
-        },
         {
           "variant_id": 46107994161302,
           "price": 95.4,
@@ -107043,9 +106943,9 @@
           "Cylindrical"
         ]
       },
-      "image": "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-931469.jpg?v=1767754582",
+      "image": "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1197792.jpg?v=1777587688",
       "images": [
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-931469.jpg?v=1767754582",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1197792.jpg?v=1777587688",
         "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1229899.jpg?v=1767738323",
         "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1229901.jpg?v=1767738323",
         "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1229972.jpg?v=1767738326",
@@ -107077,6 +106977,7 @@
         "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1071250.jpg?v=1767731966",
         "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-975130.jpg?v=1767756386",
         "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-975131.jpg?v=1767756389",
+        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-931469.jpg?v=1767754582",
         "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1071243.jpg?v=1767731965",
         "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1071241.jpg?v=1767731966",
         "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1071242.jpg?v=1767731964",
@@ -107116,7 +107017,6 @@
         "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1197787.jpg?v=1767737118",
         "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1197785.jpg?v=1767737119",
         "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1197788.jpg?v=1767737118",
-        "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1197792.jpg?v=1777587688",
         "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1197794.jpg?v=1767737118",
         "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1197793.jpg?v=1767737119",
         "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1197790.jpg?v=1767737120",
@@ -107290,12 +107190,6 @@
         "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1258427.jpg?v=1767739480"
       ],
       "colors": [
-        {
-          "name": "White Vapor/ChromaPop Everday Violet+Clear",
-          "image": "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-931469.jpg?v=1767754582",
-          "price": "77.40",
-          "compare": "129.00"
-        },
         {
           "name": "Black/ChromaPop Pro Photochromic Red Mirror",
           "image": "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1097820.jpg?v=1767732953",
@@ -114025,6 +113919,29 @@
               "Magnetic lens change"
             ]
           }
+        },
+        {
+          "variant_id": 46146311815318,
+          "price": 208.8,
+          "compare": 348.0,
+          "available": true,
+          "specs": {
+            "protects": [
+              "Goggles"
+            ],
+            "age": [
+              "Adult"
+            ],
+            "goggle_size": [
+              "XL"
+            ],
+            "goggle_fit": [
+              "Low bridge fit"
+            ],
+            "goggle_lens": [
+              "Magnetic lens change"
+            ]
+          }
         }
       ],
       "technical_specs": {
@@ -114144,6 +114061,12 @@
         {
           "name": "Granite Blue/ChromaPop Everyday Blue Mirror+Chromapop Storm Blue Sensor Mirror",
           "image": "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1185524.jpg?v=1767736662",
+          "price": "208.80",
+          "compare": "348.00"
+        },
+        {
+          "name": "Ironwood/ChromaPop Everyday Red Mirror+Chromapop Storm Yellow Flash",
+          "image": "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1185516.jpg?v=1767736661",
           "price": "208.80",
           "compare": "348.00"
         }
@@ -118892,26 +118815,6 @@
               "Toric"
             ]
           }
-        },
-        {
-          "variant_id": 46151353335958,
-          "price": 225.6,
-          "compare": 376.0,
-          "available": true,
-          "specs": {
-            "protects": [
-              "Goggles"
-            ],
-            "age": [
-              "Adult"
-            ],
-            "goggle_size": [
-              "Large"
-            ],
-            "lens_shape": [
-              "Toric"
-            ]
-          }
         }
       ],
       "technical_specs": {
@@ -119116,12 +119019,6 @@
         {
           "name": "Black Dimension/Prizm Black+Prizm Sage Gold Iridium",
           "image": "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1195466.jpg?v=1767737018",
-          "price": "225.60",
-          "compare": "376.00"
-        },
-        {
-          "name": "Argon Forms/Prizm Argon+Prizm Sapphire",
-          "image": "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1195495.jpg?v=1767737019",
           "price": "225.60",
           "compare": "376.00"
         }
@@ -161948,7 +161845,7 @@
     {
       "name": "Dalbello Cabrio MV Free 100 Mens Ski Boots 2026",
       "url": "https://aspenskiandboard.com/products/dalbello-cabrio-mv-free-100-mens-ski-boots-2026",
-      "price_new": "329.94",
+      "price_new": "329.89",
       "price_old": "805.00",
       "availability": "Check store",
       "part": "Boots",
@@ -161969,7 +161866,7 @@
       "technical_offers": [
         {
           "variant_id": 50488564875552,
-          "price": 329.94,
+          "price": 329.89,
           "compare": 805.0,
           "available": true,
           "specs": {
@@ -162397,59 +162294,6 @@
         "https://cdn.shopify.com/s/files/1/0965/4642/files/8AB1FA2E-CCC3-4298-AA37-8AE105582D44.jpg?v=1738274249",
         "https://cdn.shopify.com/s/files/1/0965/4642/files/F6B83576-0C09-425B-9FEA-CCD71057AC9D.jpg?v=1738274250"
       ]
-    },
-    {
-      "name": "Dalbello Cabrio MV 100 IF Ski Boots Mens 2026 | Sale",
-      "url": "https://aspenskiandboard.com/products/dalbello-cabrio-mv-100-if-ski-boots-mens-2026",
-      "price_new": "209.97",
-      "price_old": "680.00",
-      "availability": "Check store",
-      "part": "Boots",
-      "store": "Aspen Ski and Board",
-      "product_type": "Mid Width Ski Boots",
-      "discount_source": "compare_at",
-      "brand": "Dalbello",
-      "sizes": [
-        "25.5"
-      ],
-      "gender": "Men",
-      "technical_offers": [
-        {
-          "variant_id": 50199570874656,
-          "price": 209.97,
-          "compare": 680.0,
-          "available": true,
-          "specs": {
-            "last": [
-              "Medium (99\u2013101 mm)"
-            ],
-            "flex": [
-              "Medium (80\u2013100)"
-            ],
-            "gender": [
-              "Men"
-            ],
-            "mondo": [
-              "25.5"
-            ]
-          }
-        }
-      ],
-      "technical_specs": {
-        "last": [
-          "Medium (99\u2013101 mm)"
-        ],
-        "flex": [
-          "Medium (80\u2013100)"
-        ],
-        "gender": [
-          "Men"
-        ],
-        "mondo": [
-          "25.5"
-        ]
-      },
-      "image": "https://cdn.shopify.com/s/files/1/0965/4642/files/Untitled-6.jpg?v=1747935171"
     },
     {
       "name": "Dalbello Veloce MAX 65 W Ski Boots Womens 2025 | Sale",
@@ -162985,7 +162829,7 @@
     {
       "name": "Dalbello IL Moro 110 3DWrap Ski Boots Mens 2026",
       "url": "https://aspenskiandboard.com/products/dalbello-il-moro-110-3dwrap-ski-boots-mens-2026",
-      "price_new": "279.94",
+      "price_new": "259.94",
       "price_old": "605.00",
       "availability": "Check store",
       "part": "Boots",
@@ -163002,7 +162846,7 @@
       "technical_offers": [
         {
           "variant_id": 50304458653984,
-          "price": 279.94,
+          "price": 259.94,
           "compare": 605.0,
           "available": true,
           "specs": {
@@ -163019,7 +162863,7 @@
         },
         {
           "variant_id": 50304458686752,
-          "price": 279.94,
+          "price": 259.94,
           "compare": 605.0,
           "available": true,
           "specs": {
@@ -163036,7 +162880,7 @@
         },
         {
           "variant_id": 50393399263520,
-          "price": 279.94,
+          "price": 259.94,
           "compare": 605.0,
           "available": true,
           "specs": {
@@ -163929,7 +163773,7 @@
     {
       "name": "Dalbello Cabrio Max IF Ski Boots Mens 2026",
       "url": "https://aspenskiandboard.com/products/dalbello-cabrio-max-if-ski-boots-mens-2026",
-      "price_new": "269.96",
+      "price_new": "267.94",
       "price_old": "580.00",
       "availability": "Check store",
       "part": "Boots",
@@ -163947,7 +163791,7 @@
       "technical_offers": [
         {
           "variant_id": 50199569269024,
-          "price": 269.96,
+          "price": 267.94,
           "compare": 580.0,
           "available": true,
           "specs": {
@@ -169436,6 +169280,59 @@
         ]
       },
       "image": "https://cdn.shopify.com/s/files/1/0965/4642/files/product-image-906114.jpg?v=1795545132"
+    },
+    {
+      "name": "Dalbello Cabrio MV 100 IF Ski Boots Mens 2026 | Sale",
+      "url": "https://aspenskiandboard.com/products/dalbello-cabrio-mv-100-if-ski-boots-mens-2026",
+      "price_new": "209.97",
+      "price_old": "680.00",
+      "availability": "Check store",
+      "part": "Boots",
+      "store": "Aspen Ski and Board",
+      "product_type": "Mid Width Ski Boots",
+      "discount_source": "compare_at",
+      "brand": "Dalbello",
+      "sizes": [
+        "25.5"
+      ],
+      "gender": "Men",
+      "technical_offers": [
+        {
+          "variant_id": 50199570874656,
+          "price": 209.97,
+          "compare": 680.0,
+          "available": true,
+          "specs": {
+            "last": [
+              "Medium (99\u2013101 mm)"
+            ],
+            "flex": [
+              "Medium (80\u2013100)"
+            ],
+            "gender": [
+              "Men"
+            ],
+            "mondo": [
+              "25.5"
+            ]
+          }
+        }
+      ],
+      "technical_specs": {
+        "last": [
+          "Medium (99\u2013101 mm)"
+        ],
+        "flex": [
+          "Medium (80\u2013100)"
+        ],
+        "gender": [
+          "Men"
+        ],
+        "mondo": [
+          "25.5"
+        ]
+      },
+      "image": "https://cdn.shopify.com/s/files/1/0965/4642/files/Untitled-6.jpg?v=1747935171"
     }
   ],
   "Aspen Ski and Board_Bindings": [
@@ -196136,7 +196033,6 @@
       "brand": "Salomon",
       "sizes": [
         "22.5",
-        "23.5",
         "26.5",
         "27.5"
       ],
@@ -196165,32 +196061,6 @@
             ],
             "mondo": [
               "22.5"
-            ]
-          }
-        },
-        {
-          "variant_id": 44541306011825,
-          "price": 399.95,
-          "compare": 499.95,
-          "available": true,
-          "specs": {
-            "flex": [
-              "Medium (80\u2013100)"
-            ],
-            "sole": [
-              "GripWalk"
-            ],
-            "closure": [
-              "BOA"
-            ],
-            "ability": [
-              "Intermediate"
-            ],
-            "gender": [
-              "Women"
-            ],
-            "mondo": [
-              "23.5"
             ]
           }
         },
@@ -196265,7 +196135,6 @@
         ],
         "mondo": [
           "22.5",
-          "23.5",
           "26.5",
           "27.5"
         ]
@@ -245784,599 +245653,6 @@
       "brand": "Rossignol"
     },
     {
-      "name": "Atomic Bent 90 Skis",
-      "url": "https://www.christysports.com/product/atomic-bent-90-skis/8201495.html",
-      "price_new": "329.97",
-      "price_old": "549.95",
-      "availability": "Check store",
-      "part": "Skis",
-      "store": "Christy Sports",
-      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dw7b9aaef6/8201495_000_1.jpg?sw=600&sh=600",
-      "technical_offers": [
-        {
-          "variant_id": "8201495",
-          "price": 329.97,
-          "compare": 549.95,
-          "available": null,
-          "specs": {
-            "waist": [
-              "85\u201394 mm"
-            ]
-          }
-        }
-      ],
-      "technical_specs": {
-        "waist": [
-          "85\u201394 mm"
-        ]
-      },
-      "brand": "Atomic"
-    },
-    {
-      "name": "Nordica Enforcer 94 Skis",
-      "url": "https://www.christysports.com/product/nordica-enforcer-94-skis/8201170.html",
-      "price_new": "480.97",
-      "price_old": "799.99",
-      "availability": "Check store",
-      "part": "Skis",
-      "store": "Christy Sports",
-      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dw8cc088b6/8201170_000_1.jpg?sw=600&sh=600",
-      "technical_offers": [
-        {
-          "variant_id": "8201170",
-          "price": 480.97,
-          "compare": 799.99,
-          "available": null,
-          "specs": {
-            "waist": [
-              "85\u201394 mm"
-            ]
-          }
-        }
-      ],
-      "technical_specs": {
-        "waist": [
-          "85\u201394 mm"
-        ]
-      },
-      "brand": "Nordica"
-    },
-    {
-      "name": "Armada Declivity 92 TI Skis",
-      "url": "https://www.christysports.com/product/armada-declivity-92-ti-skis/8201445.html",
-      "price_new": "524.97",
-      "price_old": "749.95",
-      "availability": "Check store",
-      "part": "Skis",
-      "store": "Christy Sports",
-      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dw8950673f/8201445_000_1.jpg?sw=600&sh=600",
-      "technical_offers": [
-        {
-          "variant_id": "8201445",
-          "price": 524.97,
-          "compare": 749.95,
-          "available": null,
-          "specs": {
-            "waist": [
-              "85\u201394 mm"
-            ]
-          }
-        }
-      ],
-      "technical_specs": {
-        "waist": [
-          "85\u201394 mm"
-        ]
-      },
-      "brand": "Armada"
-    },
-    {
-      "name": "Atomic Bent 110 Skis",
-      "url": "https://www.christysports.com/product/atomic-bent-110-skis/8201493.html",
-      "price_new": "449.97",
-      "price_old": "749.95",
-      "availability": "Check store",
-      "part": "Skis",
-      "store": "Christy Sports",
-      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dw1d96a099/8201493_000_1.jpg?sw=600&sh=600",
-      "technical_offers": [
-        {
-          "variant_id": "8201493",
-          "price": 449.97,
-          "compare": 749.95,
-          "available": null,
-          "specs": {
-            "waist": [
-              "105\u2013114 mm"
-            ]
-          }
-        }
-      ],
-      "technical_specs": {
-        "waist": [
-          "105\u2013114 mm"
-        ]
-      },
-      "brand": "Atomic"
-    },
-    {
-      "name": "Armada Declivity X 102 Skis",
-      "url": "https://www.christysports.com/product/armada-declivity-x-102-skis/8201444.html",
-      "price_new": "559.97",
-      "price_old": "799.95",
-      "availability": "Check store",
-      "part": "Skis",
-      "store": "Christy Sports",
-      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dwc4441e09/8201444_000_1.jpg?sw=600&sh=600",
-      "technical_offers": [
-        {
-          "variant_id": "8201444",
-          "price": 559.97,
-          "compare": 799.95,
-          "available": null,
-          "specs": {
-            "waist": [
-              "95\u2013104 mm"
-            ]
-          }
-        }
-      ],
-      "technical_specs": {
-        "waist": [
-          "95\u2013104 mm"
-        ]
-      },
-      "brand": "Armada"
-    },
-    {
-      "name": "K2 Mindbender 96C Skis Womens",
-      "url": "https://www.christysports.com/product/k2-mindbender-96c-skis-womens/8202269.html",
-      "price_new": "419.97",
-      "price_old": "699.95",
-      "availability": "Check store",
-      "part": "Skis",
-      "store": "Christy Sports",
-      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dwdfc99b29/8202269_000_1.jpg?sw=600&sh=600",
-      "gender": "Women",
-      "technical_offers": [
-        {
-          "variant_id": "8202269",
-          "price": 419.97,
-          "compare": 699.95,
-          "available": null,
-          "specs": {
-            "waist": [
-              "95\u2013104 mm"
-            ],
-            "gender": [
-              "Women"
-            ]
-          }
-        }
-      ],
-      "technical_specs": {
-        "waist": [
-          "95\u2013104 mm"
-        ],
-        "gender": [
-          "Women"
-        ]
-      },
-      "brand": "K2"
-    },
-    {
-      "name": "Dynastar M-Pro 100TI Skis",
-      "url": "https://www.christysports.com/product/dynastar-m-pro-100ti-skis/8111679.html",
-      "price_new": "509.97",
-      "price_old": "849.95",
-      "availability": "Check store",
-      "part": "Skis",
-      "store": "Christy Sports",
-      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dwec573147/8111679_000_1.jpg?sw=600&sh=600",
-      "technical_offers": [
-        {
-          "variant_id": "8111679",
-          "price": 509.97,
-          "compare": 849.95,
-          "available": null,
-          "specs": {
-            "waist": [
-              "95\u2013104 mm"
-            ]
-          }
-        }
-      ],
-      "technical_specs": {
-        "waist": [
-          "95\u2013104 mm"
-        ]
-      },
-      "brand": "Dynastar"
-    },
-    {
-      "name": "Volkl Mantra 88 Skis Womens",
-      "url": "https://www.christysports.com/product/volkl-mantra-88-skis-womens/8202188.html",
-      "price_new": "510.97",
-      "price_old": "849.99",
-      "availability": "Check store",
-      "part": "Skis",
-      "store": "Christy Sports",
-      "brand": "V\u00f6lkl",
-      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dwae1d0d04/8202188_000_1.jpg?sw=600&sh=600",
-      "gender": "Women",
-      "technical_offers": [
-        {
-          "variant_id": "8202188",
-          "price": 510.97,
-          "compare": 849.99,
-          "available": null,
-          "specs": {
-            "waist": [
-              "85\u201394 mm"
-            ],
-            "gender": [
-              "Women"
-            ]
-          }
-        }
-      ],
-      "technical_specs": {
-        "waist": [
-          "85\u201394 mm"
-        ],
-        "gender": [
-          "Women"
-        ]
-      }
-    },
-    {
-      "name": "Dynastar M-Free 108 Skis",
-      "url": "https://www.christysports.com/product/dynastar-m-free-108-skis/8111681.html",
-      "price_new": "509.97",
-      "price_old": "849.95",
-      "availability": "Check store",
-      "part": "Skis",
-      "store": "Christy Sports",
-      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dw2b541b49/8111681_000_1.jpg?sw=600&sh=600",
-      "technical_offers": [
-        {
-          "variant_id": "8111681",
-          "price": 509.97,
-          "compare": 849.95,
-          "available": null,
-          "specs": {
-            "waist": [
-              "105\u2013114 mm"
-            ]
-          }
-        }
-      ],
-      "technical_specs": {
-        "waist": [
-          "105\u2013114 mm"
-        ]
-      },
-      "brand": "Dynastar"
-    },
-    {
-      "name": "Blizzard Rustler Twin + FDT 4.5 Skis Junior",
-      "url": "https://www.christysports.com/product/blizzard-rustler-twin-x-fdt-4.5-skis-junior/8111781.html",
-      "price_new": "198.97",
-      "price_old": "329.99",
-      "availability": "Check store",
-      "part": "Skis",
-      "store": "Christy Sports",
-      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dw136eed36/8111781_000_1.jpg?sw=600&sh=600",
-      "gender": "Kids",
-      "technical_offers": [
-        {
-          "variant_id": "8111781",
-          "price": 198.97,
-          "compare": 329.99,
-          "available": null,
-          "specs": {
-            "gender": [
-              "Kids"
-            ]
-          }
-        }
-      ],
-      "technical_specs": {
-        "gender": [
-          "Kids"
-        ]
-      },
-      "brand": "Blizzard"
-    },
-    {
-      "name": "Head Kore 105 Ti Freeride Skis",
-      "url": "https://www.christysports.com/product/head-kore-105-ti-freeride-skis/8201182.html",
-      "price_new": "509.97",
-      "price_old": "849.00",
-      "availability": "Check store",
-      "part": "Skis",
-      "store": "Christy Sports",
-      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dw8c67076b/8201182_000_1.jpg?sw=600&sh=600",
-      "technical_offers": [
-        {
-          "variant_id": "8201182",
-          "price": 509.97,
-          "compare": 849.0,
-          "available": null,
-          "specs": {
-            "waist": [
-              "105\u2013114 mm"
-            ]
-          }
-        }
-      ],
-      "technical_specs": {
-        "waist": [
-          "105\u2013114 mm"
-        ]
-      },
-      "brand": "Head"
-    },
-    {
-      "name": "Head Kore 94 Ti Freeride Skis",
-      "url": "https://www.christysports.com/product/head-kore-94-ti-freeride-skis/8201184.html",
-      "price_new": "449.97",
-      "price_old": "749.00",
-      "availability": "Check store",
-      "part": "Skis",
-      "store": "Christy Sports",
-      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dwa94907ea/8201184_000_1.jpg?sw=600&sh=600",
-      "technical_offers": [
-        {
-          "variant_id": "8201184",
-          "price": 449.97,
-          "compare": 749.0,
-          "available": null,
-          "specs": {
-            "waist": [
-              "85\u201394 mm"
-            ]
-          }
-        }
-      ],
-      "technical_specs": {
-        "waist": [
-          "85\u201394 mm"
-        ]
-      },
-      "brand": "Head"
-    },
-    {
-      "name": "Rossignol Rallybird Soul 92 Skis Womens",
-      "url": "https://www.christysports.com/product/rossignol-rallybird-soul-92-skis-womens/8111807.html",
-      "price_new": "359.97",
-      "price_old": "599.95",
-      "availability": "Check store",
-      "part": "Skis",
-      "store": "Christy Sports",
-      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dwacc90abe/8111807_000_1.jpg?sw=600&sh=600",
-      "gender": "Women",
-      "technical_offers": [
-        {
-          "variant_id": "8111807",
-          "price": 359.97,
-          "compare": 599.95,
-          "available": null,
-          "specs": {
-            "waist": [
-              "85\u201394 mm"
-            ],
-            "gender": [
-              "Women"
-            ]
-          }
-        }
-      ],
-      "technical_specs": {
-        "waist": [
-          "85\u201394 mm"
-        ],
-        "gender": [
-          "Women"
-        ]
-      },
-      "brand": "Rossignol"
-    },
-    {
-      "name": "Rossignol Sender Soul 102 Skis",
-      "url": "https://www.christysports.com/product/rossignol-sender-soul-102-skis/8111808.html",
-      "price_new": "449.97",
-      "price_old": "749.95",
-      "availability": "Check store",
-      "part": "Skis",
-      "store": "Christy Sports",
-      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dwdee64b87/8111808_000_1.jpg?sw=600&sh=600",
-      "technical_offers": [
-        {
-          "variant_id": "8111808",
-          "price": 449.97,
-          "compare": 749.95,
-          "available": null,
-          "specs": {
-            "waist": [
-              "95\u2013104 mm"
-            ]
-          }
-        }
-      ],
-      "technical_specs": {
-        "waist": [
-          "95\u2013104 mm"
-        ]
-      },
-      "brand": "Rossignol"
-    },
-    {
-      "name": "Rossignol Jr Sender Soul Pro Skis Kids",
-      "url": "https://www.christysports.com/product/rossignol-jr-sender-soul-pro-skis-kids/8111810.html",
-      "price_new": "209.97",
-      "price_old": "349.95",
-      "availability": "Check store",
-      "part": "Skis",
-      "store": "Christy Sports",
-      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dwf472a77f/8111810_000_1.jpg?sw=600&sh=600",
-      "gender": "Kids",
-      "technical_offers": [
-        {
-          "variant_id": "8111810",
-          "price": 209.97,
-          "compare": 349.95,
-          "available": null,
-          "specs": {
-            "gender": [
-              "Kids"
-            ]
-          }
-        }
-      ],
-      "technical_specs": {
-        "gender": [
-          "Kids"
-        ]
-      },
-      "brand": "Rossignol"
-    },
-    {
-      "name": "Elan Ripstick 108 Skis",
-      "url": "https://www.christysports.com/product/elan-ripstick-108-skis/8113389.html",
-      "price_new": "540.97",
-      "price_old": "899.99",
-      "availability": "Check store",
-      "part": "Skis",
-      "store": "Christy Sports",
-      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dw2351c711/8113389_000_1.jpg?sw=600&sh=600",
-      "technical_offers": [
-        {
-          "variant_id": "8113389",
-          "price": 540.97,
-          "compare": 899.99,
-          "available": null,
-          "specs": {
-            "waist": [
-              "105\u2013114 mm"
-            ]
-          }
-        }
-      ],
-      "technical_specs": {
-        "waist": [
-          "105\u2013114 mm"
-        ]
-      },
-      "brand": "Elan"
-    },
-    {
-      "name": "Head Total Joy Skis + SLR 10 GW Bindings Womens",
-      "url": "https://www.christysports.com/product/head-total-joy-skis-x-slr-10-gw-bindings-womens/8201194.html",
-      "price_new": "569.97",
-      "price_old": "949.00",
-      "availability": "Check store",
-      "part": "Skis",
-      "store": "Christy Sports",
-      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dw1190befc/8201194_000_1.jpg?sw=600&sh=600",
-      "gender": "Women",
-      "technical_offers": [
-        {
-          "variant_id": "8201194",
-          "price": 569.97,
-          "compare": 949.0,
-          "available": null,
-          "specs": {
-            "gender": [
-              "Women"
-            ]
-          }
-        }
-      ],
-      "technical_specs": {
-        "gender": [
-          "Women"
-        ]
-      },
-      "brand": "Head"
-    },
-    {
-      "name": "Head Supershape e-Titan Performance Skis + PR 11 GW Bindings",
-      "url": "https://www.christysports.com/product/head-supershape-e-titan-performance-skis-x-pr-11-gw-bindings/8201193.html",
-      "price_new": "629.97",
-      "price_old": "1049.00",
-      "availability": "Check store",
-      "part": "Skis",
-      "store": "Christy Sports",
-      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dwd6c10cfd/8201193_000_1.jpg?sw=600&sh=600",
-      "brand": "Head"
-    },
-    {
-      "name": "K2 Mindbender 99Ti Skis",
-      "url": "https://www.christysports.com/product/k2-mindbender-99ti-skis/8202267.html",
-      "price_new": "479.97",
-      "price_old": "799.95",
-      "availability": "Check store",
-      "part": "Skis",
-      "store": "Christy Sports",
-      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dw796f5dd6/8202267_000_1.jpg?sw=600&sh=600",
-      "technical_offers": [
-        {
-          "variant_id": "8202267",
-          "price": 479.97,
-          "compare": 799.95,
-          "available": null,
-          "specs": {
-            "waist": [
-              "95\u2013104 mm"
-            ]
-          }
-        }
-      ],
-      "technical_specs": {
-        "waist": [
-          "95\u2013104 mm"
-        ]
-      },
-      "brand": "K2"
-    },
-    {
-      "name": "Head Kore 99 Freeride Skis Mens",
-      "url": "https://www.christysports.com/product/head-kore-99-freeride-skis-mens/8111517.html",
-      "price_new": "374.97",
-      "price_old": "749.00",
-      "availability": "Check store",
-      "part": "Skis",
-      "store": "Christy Sports",
-      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dwe6767a3c/8111517_000_1.jpg?sw=600&sh=600",
-      "gender": "Men",
-      "technical_offers": [
-        {
-          "variant_id": "8111517",
-          "price": 374.97,
-          "compare": 749.0,
-          "available": null,
-          "specs": {
-            "waist": [
-              "95\u2013104 mm"
-            ],
-            "gender": [
-              "Men"
-            ]
-          }
-        }
-      ],
-      "technical_specs": {
-        "waist": [
-          "95\u2013104 mm"
-        ],
-        "gender": [
-          "Men"
-        ]
-      },
-      "brand": "Head"
-    },
-    {
       "name": "Dynastar M-Pro 94TI Skis",
       "url": "https://www.christysports.com/product/dynastar-m-pro-94ti-skis/8111680.html",
       "price_new": "449.97",
@@ -247178,42 +246454,6 @@
       "brand": "Nordica"
     },
     {
-      "name": "Volkl Secret 88 Skis Womens",
-      "url": "https://www.christysports.com/product/volkl-secret-88-skis-womens/8111749.html",
-      "price_new": "375.97",
-      "price_old": "749.99",
-      "availability": "Check store",
-      "part": "Skis",
-      "store": "Christy Sports",
-      "brand": "V\u00f6lkl",
-      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dw3c2702d4/8111749_000_1.jpg?sw=600&sh=600",
-      "gender": "Women",
-      "technical_offers": [
-        {
-          "variant_id": "8111749",
-          "price": 375.97,
-          "compare": 749.99,
-          "available": null,
-          "specs": {
-            "waist": [
-              "85\u201394 mm"
-            ],
-            "gender": [
-              "Women"
-            ]
-          }
-        }
-      ],
-      "technical_specs": {
-        "waist": [
-          "85\u201394 mm"
-        ],
-        "gender": [
-          "Women"
-        ]
-      }
-    },
-    {
       "name": "Stockli Nela 96 Skis Womens",
       "url": "https://www.christysports.com/product/stockli-nela-96-skis-womens/8112333.html",
       "price_new": "1063.97",
@@ -247565,19 +246805,19 @@
       "brand": "Head"
     },
     {
-      "name": "Nordica Enforcer 104 Skis",
-      "url": "https://www.christysports.com/product/nordica-enforcer-104-skis/8112319.html",
-      "price_new": "425.97",
-      "price_old": "849.99",
+      "name": "Dynastar M-Pro 100TI Skis",
+      "url": "https://www.christysports.com/product/dynastar-m-pro-100ti-skis/8111679.html",
+      "price_new": "509.97",
+      "price_old": "849.95",
       "availability": "Check store",
       "part": "Skis",
       "store": "Christy Sports",
-      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dw02486f42/8112319_000_1.jpg?sw=600&sh=600",
+      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dwec573147/8111679_000_1.jpg?sw=600&sh=600",
       "technical_offers": [
         {
-          "variant_id": "8112319",
-          "price": 425.97,
-          "compare": 849.99,
+          "variant_id": "8111679",
+          "price": 509.97,
+          "compare": 849.95,
           "available": null,
           "specs": {
             "waist": [
@@ -247591,7 +246831,426 @@
           "95\u2013104 mm"
         ]
       },
-      "brand": "Nordica"
+      "brand": "Dynastar"
+    },
+    {
+      "name": "Volkl Mantra 88 Skis Womens",
+      "url": "https://www.christysports.com/product/volkl-mantra-88-skis-womens/8202188.html",
+      "price_new": "510.97",
+      "price_old": "849.99",
+      "availability": "Check store",
+      "part": "Skis",
+      "store": "Christy Sports",
+      "brand": "V\u00f6lkl",
+      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dwae1d0d04/8202188_000_1.jpg?sw=600&sh=600",
+      "gender": "Women",
+      "technical_offers": [
+        {
+          "variant_id": "8202188",
+          "price": 510.97,
+          "compare": 849.99,
+          "available": null,
+          "specs": {
+            "waist": [
+              "85\u201394 mm"
+            ],
+            "gender": [
+              "Women"
+            ]
+          }
+        }
+      ],
+      "technical_specs": {
+        "waist": [
+          "85\u201394 mm"
+        ],
+        "gender": [
+          "Women"
+        ]
+      }
+    },
+    {
+      "name": "Dynastar M-Free 108 Skis",
+      "url": "https://www.christysports.com/product/dynastar-m-free-108-skis/8111681.html",
+      "price_new": "509.97",
+      "price_old": "849.95",
+      "availability": "Check store",
+      "part": "Skis",
+      "store": "Christy Sports",
+      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dw2b541b49/8111681_000_1.jpg?sw=600&sh=600",
+      "technical_offers": [
+        {
+          "variant_id": "8111681",
+          "price": 509.97,
+          "compare": 849.95,
+          "available": null,
+          "specs": {
+            "waist": [
+              "105\u2013114 mm"
+            ]
+          }
+        }
+      ],
+      "technical_specs": {
+        "waist": [
+          "105\u2013114 mm"
+        ]
+      },
+      "brand": "Dynastar"
+    },
+    {
+      "name": "Blizzard Rustler Twin + FDT 4.5 Skis Junior",
+      "url": "https://www.christysports.com/product/blizzard-rustler-twin-x-fdt-4.5-skis-junior/8111781.html",
+      "price_new": "198.97",
+      "price_old": "329.99",
+      "availability": "Check store",
+      "part": "Skis",
+      "store": "Christy Sports",
+      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dw136eed36/8111781_000_1.jpg?sw=600&sh=600",
+      "gender": "Kids",
+      "technical_offers": [
+        {
+          "variant_id": "8111781",
+          "price": 198.97,
+          "compare": 329.99,
+          "available": null,
+          "specs": {
+            "gender": [
+              "Kids"
+            ]
+          }
+        }
+      ],
+      "technical_specs": {
+        "gender": [
+          "Kids"
+        ]
+      },
+      "brand": "Blizzard"
+    },
+    {
+      "name": "Head Kore 105 Ti Freeride Skis",
+      "url": "https://www.christysports.com/product/head-kore-105-ti-freeride-skis/8201182.html",
+      "price_new": "509.97",
+      "price_old": "849.00",
+      "availability": "Check store",
+      "part": "Skis",
+      "store": "Christy Sports",
+      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dw8c67076b/8201182_000_1.jpg?sw=600&sh=600",
+      "technical_offers": [
+        {
+          "variant_id": "8201182",
+          "price": 509.97,
+          "compare": 849.0,
+          "available": null,
+          "specs": {
+            "waist": [
+              "105\u2013114 mm"
+            ]
+          }
+        }
+      ],
+      "technical_specs": {
+        "waist": [
+          "105\u2013114 mm"
+        ]
+      },
+      "brand": "Head"
+    },
+    {
+      "name": "Head Kore 94 Ti Freeride Skis",
+      "url": "https://www.christysports.com/product/head-kore-94-ti-freeride-skis/8201184.html",
+      "price_new": "449.97",
+      "price_old": "749.00",
+      "availability": "Check store",
+      "part": "Skis",
+      "store": "Christy Sports",
+      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dwa94907ea/8201184_000_1.jpg?sw=600&sh=600",
+      "technical_offers": [
+        {
+          "variant_id": "8201184",
+          "price": 449.97,
+          "compare": 749.0,
+          "available": null,
+          "specs": {
+            "waist": [
+              "85\u201394 mm"
+            ]
+          }
+        }
+      ],
+      "technical_specs": {
+        "waist": [
+          "85\u201394 mm"
+        ]
+      },
+      "brand": "Head"
+    },
+    {
+      "name": "Rossignol Rallybird Soul 92 Skis Womens",
+      "url": "https://www.christysports.com/product/rossignol-rallybird-soul-92-skis-womens/8111807.html",
+      "price_new": "359.97",
+      "price_old": "599.95",
+      "availability": "Check store",
+      "part": "Skis",
+      "store": "Christy Sports",
+      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dwacc90abe/8111807_000_1.jpg?sw=600&sh=600",
+      "gender": "Women",
+      "technical_offers": [
+        {
+          "variant_id": "8111807",
+          "price": 359.97,
+          "compare": 599.95,
+          "available": null,
+          "specs": {
+            "waist": [
+              "85\u201394 mm"
+            ],
+            "gender": [
+              "Women"
+            ]
+          }
+        }
+      ],
+      "technical_specs": {
+        "waist": [
+          "85\u201394 mm"
+        ],
+        "gender": [
+          "Women"
+        ]
+      },
+      "brand": "Rossignol"
+    },
+    {
+      "name": "Rossignol Sender Soul 102 Skis",
+      "url": "https://www.christysports.com/product/rossignol-sender-soul-102-skis/8111808.html",
+      "price_new": "449.97",
+      "price_old": "749.95",
+      "availability": "Check store",
+      "part": "Skis",
+      "store": "Christy Sports",
+      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dwdee64b87/8111808_000_1.jpg?sw=600&sh=600",
+      "technical_offers": [
+        {
+          "variant_id": "8111808",
+          "price": 449.97,
+          "compare": 749.95,
+          "available": null,
+          "specs": {
+            "waist": [
+              "95\u2013104 mm"
+            ]
+          }
+        }
+      ],
+      "technical_specs": {
+        "waist": [
+          "95\u2013104 mm"
+        ]
+      },
+      "brand": "Rossignol"
+    },
+    {
+      "name": "Rossignol Jr Sender Soul Pro Skis Kids",
+      "url": "https://www.christysports.com/product/rossignol-jr-sender-soul-pro-skis-kids/8111810.html",
+      "price_new": "209.97",
+      "price_old": "349.95",
+      "availability": "Check store",
+      "part": "Skis",
+      "store": "Christy Sports",
+      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dwf472a77f/8111810_000_1.jpg?sw=600&sh=600",
+      "gender": "Kids",
+      "technical_offers": [
+        {
+          "variant_id": "8111810",
+          "price": 209.97,
+          "compare": 349.95,
+          "available": null,
+          "specs": {
+            "gender": [
+              "Kids"
+            ]
+          }
+        }
+      ],
+      "technical_specs": {
+        "gender": [
+          "Kids"
+        ]
+      },
+      "brand": "Rossignol"
+    },
+    {
+      "name": "Elan Ripstick 108 Skis",
+      "url": "https://www.christysports.com/product/elan-ripstick-108-skis/8113389.html",
+      "price_new": "540.97",
+      "price_old": "899.99",
+      "availability": "Check store",
+      "part": "Skis",
+      "store": "Christy Sports",
+      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dw2351c711/8113389_000_1.jpg?sw=600&sh=600",
+      "technical_offers": [
+        {
+          "variant_id": "8113389",
+          "price": 540.97,
+          "compare": 899.99,
+          "available": null,
+          "specs": {
+            "waist": [
+              "105\u2013114 mm"
+            ]
+          }
+        }
+      ],
+      "technical_specs": {
+        "waist": [
+          "105\u2013114 mm"
+        ]
+      },
+      "brand": "Elan"
+    },
+    {
+      "name": "Head Total Joy Skis + SLR 10 GW Bindings Womens",
+      "url": "https://www.christysports.com/product/head-total-joy-skis-x-slr-10-gw-bindings-womens/8201194.html",
+      "price_new": "569.97",
+      "price_old": "949.00",
+      "availability": "Check store",
+      "part": "Skis",
+      "store": "Christy Sports",
+      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dw1190befc/8201194_000_1.jpg?sw=600&sh=600",
+      "gender": "Women",
+      "technical_offers": [
+        {
+          "variant_id": "8201194",
+          "price": 569.97,
+          "compare": 949.0,
+          "available": null,
+          "specs": {
+            "gender": [
+              "Women"
+            ]
+          }
+        }
+      ],
+      "technical_specs": {
+        "gender": [
+          "Women"
+        ]
+      },
+      "brand": "Head"
+    },
+    {
+      "name": "Head Supershape e-Titan Performance Skis + PR 11 GW Bindings",
+      "url": "https://www.christysports.com/product/head-supershape-e-titan-performance-skis-x-pr-11-gw-bindings/8201193.html",
+      "price_new": "629.97",
+      "price_old": "1049.00",
+      "availability": "Check store",
+      "part": "Skis",
+      "store": "Christy Sports",
+      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dwd6c10cfd/8201193_000_1.jpg?sw=600&sh=600",
+      "brand": "Head"
+    },
+    {
+      "name": "K2 Mindbender 99Ti Skis",
+      "url": "https://www.christysports.com/product/k2-mindbender-99ti-skis/8202267.html",
+      "price_new": "479.97",
+      "price_old": "799.95",
+      "availability": "Check store",
+      "part": "Skis",
+      "store": "Christy Sports",
+      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dw796f5dd6/8202267_000_1.jpg?sw=600&sh=600",
+      "technical_offers": [
+        {
+          "variant_id": "8202267",
+          "price": 479.97,
+          "compare": 799.95,
+          "available": null,
+          "specs": {
+            "waist": [
+              "95\u2013104 mm"
+            ]
+          }
+        }
+      ],
+      "technical_specs": {
+        "waist": [
+          "95\u2013104 mm"
+        ]
+      },
+      "brand": "K2"
+    },
+    {
+      "name": "Head Kore 99 Freeride Skis Mens",
+      "url": "https://www.christysports.com/product/head-kore-99-freeride-skis-mens/8111517.html",
+      "price_new": "374.97",
+      "price_old": "749.00",
+      "availability": "Check store",
+      "part": "Skis",
+      "store": "Christy Sports",
+      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dwe6767a3c/8111517_000_1.jpg?sw=600&sh=600",
+      "gender": "Men",
+      "technical_offers": [
+        {
+          "variant_id": "8111517",
+          "price": 374.97,
+          "compare": 749.0,
+          "available": null,
+          "specs": {
+            "waist": [
+              "95\u2013104 mm"
+            ],
+            "gender": [
+              "Men"
+            ]
+          }
+        }
+      ],
+      "technical_specs": {
+        "waist": [
+          "95\u2013104 mm"
+        ],
+        "gender": [
+          "Men"
+        ]
+      },
+      "brand": "Head"
+    },
+    {
+      "name": "Volkl Secret 88 Skis Womens",
+      "url": "https://www.christysports.com/product/volkl-secret-88-skis-womens/8111749.html",
+      "price_new": "375.97",
+      "price_old": "749.99",
+      "availability": "Check store",
+      "part": "Skis",
+      "store": "Christy Sports",
+      "brand": "V\u00f6lkl",
+      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dw3c2702d4/8111749_000_1.jpg?sw=600&sh=600",
+      "gender": "Women",
+      "technical_offers": [
+        {
+          "variant_id": "8111749",
+          "price": 375.97,
+          "compare": 749.99,
+          "available": null,
+          "specs": {
+            "waist": [
+              "85\u201394 mm"
+            ],
+            "gender": [
+              "Women"
+            ]
+          }
+        }
+      ],
+      "technical_specs": {
+        "waist": [
+          "85\u201394 mm"
+        ],
+        "gender": [
+          "Women"
+        ]
+      }
     },
     {
       "name": "Blizzard Anomaly 94 Skis",
@@ -247621,6 +247280,216 @@
         ]
       },
       "brand": "Blizzard"
+    },
+    {
+      "name": "Atomic Bent 90 Skis",
+      "url": "https://www.christysports.com/product/atomic-bent-90-skis/8201495.html",
+      "price_new": "329.97",
+      "price_old": "549.95",
+      "availability": "Check store",
+      "part": "Skis",
+      "store": "Christy Sports",
+      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dw7b9aaef6/8201495_000_1.jpg?sw=600&sh=600",
+      "technical_offers": [
+        {
+          "variant_id": "8201495",
+          "price": 329.97,
+          "compare": 549.95,
+          "available": null,
+          "specs": {
+            "waist": [
+              "85\u201394 mm"
+            ]
+          }
+        }
+      ],
+      "technical_specs": {
+        "waist": [
+          "85\u201394 mm"
+        ]
+      },
+      "brand": "Atomic"
+    },
+    {
+      "name": "Nordica Enforcer 94 Skis",
+      "url": "https://www.christysports.com/product/nordica-enforcer-94-skis/8201170.html",
+      "price_new": "480.97",
+      "price_old": "799.99",
+      "availability": "Check store",
+      "part": "Skis",
+      "store": "Christy Sports",
+      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dw8cc088b6/8201170_000_1.jpg?sw=600&sh=600",
+      "technical_offers": [
+        {
+          "variant_id": "8201170",
+          "price": 480.97,
+          "compare": 799.99,
+          "available": null,
+          "specs": {
+            "waist": [
+              "85\u201394 mm"
+            ]
+          }
+        }
+      ],
+      "technical_specs": {
+        "waist": [
+          "85\u201394 mm"
+        ]
+      },
+      "brand": "Nordica"
+    },
+    {
+      "name": "Armada Declivity 92 TI Skis",
+      "url": "https://www.christysports.com/product/armada-declivity-92-ti-skis/8201445.html",
+      "price_new": "524.97",
+      "price_old": "749.95",
+      "availability": "Check store",
+      "part": "Skis",
+      "store": "Christy Sports",
+      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dw8950673f/8201445_000_1.jpg?sw=600&sh=600",
+      "technical_offers": [
+        {
+          "variant_id": "8201445",
+          "price": 524.97,
+          "compare": 749.95,
+          "available": null,
+          "specs": {
+            "waist": [
+              "85\u201394 mm"
+            ]
+          }
+        }
+      ],
+      "technical_specs": {
+        "waist": [
+          "85\u201394 mm"
+        ]
+      },
+      "brand": "Armada"
+    },
+    {
+      "name": "Atomic Bent 110 Skis",
+      "url": "https://www.christysports.com/product/atomic-bent-110-skis/8201493.html",
+      "price_new": "449.97",
+      "price_old": "749.95",
+      "availability": "Check store",
+      "part": "Skis",
+      "store": "Christy Sports",
+      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dw1d96a099/8201493_000_1.jpg?sw=600&sh=600",
+      "technical_offers": [
+        {
+          "variant_id": "8201493",
+          "price": 449.97,
+          "compare": 749.95,
+          "available": null,
+          "specs": {
+            "waist": [
+              "105\u2013114 mm"
+            ]
+          }
+        }
+      ],
+      "technical_specs": {
+        "waist": [
+          "105\u2013114 mm"
+        ]
+      },
+      "brand": "Atomic"
+    },
+    {
+      "name": "Armada Declivity X 102 Skis",
+      "url": "https://www.christysports.com/product/armada-declivity-x-102-skis/8201444.html",
+      "price_new": "559.97",
+      "price_old": "799.95",
+      "availability": "Check store",
+      "part": "Skis",
+      "store": "Christy Sports",
+      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dwc4441e09/8201444_000_1.jpg?sw=600&sh=600",
+      "technical_offers": [
+        {
+          "variant_id": "8201444",
+          "price": 559.97,
+          "compare": 799.95,
+          "available": null,
+          "specs": {
+            "waist": [
+              "95\u2013104 mm"
+            ]
+          }
+        }
+      ],
+      "technical_specs": {
+        "waist": [
+          "95\u2013104 mm"
+        ]
+      },
+      "brand": "Armada"
+    },
+    {
+      "name": "K2 Mindbender 96C Skis Womens",
+      "url": "https://www.christysports.com/product/k2-mindbender-96c-skis-womens/8202269.html",
+      "price_new": "419.97",
+      "price_old": "699.95",
+      "availability": "Check store",
+      "part": "Skis",
+      "store": "Christy Sports",
+      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dwdfc99b29/8202269_000_1.jpg?sw=600&sh=600",
+      "gender": "Women",
+      "technical_offers": [
+        {
+          "variant_id": "8202269",
+          "price": 419.97,
+          "compare": 699.95,
+          "available": null,
+          "specs": {
+            "waist": [
+              "95\u2013104 mm"
+            ],
+            "gender": [
+              "Women"
+            ]
+          }
+        }
+      ],
+      "technical_specs": {
+        "waist": [
+          "95\u2013104 mm"
+        ],
+        "gender": [
+          "Women"
+        ]
+      },
+      "brand": "K2"
+    },
+    {
+      "name": "Nordica Enforcer 104 Skis",
+      "url": "https://www.christysports.com/product/nordica-enforcer-104-skis/8112319.html",
+      "price_new": "425.97",
+      "price_old": "849.99",
+      "availability": "Check store",
+      "part": "Skis",
+      "store": "Christy Sports",
+      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dw02486f42/8112319_000_1.jpg?sw=600&sh=600",
+      "technical_offers": [
+        {
+          "variant_id": "8112319",
+          "price": 425.97,
+          "compare": 849.99,
+          "available": null,
+          "specs": {
+            "waist": [
+              "95\u2013104 mm"
+            ]
+          }
+        }
+      ],
+      "technical_specs": {
+        "waist": [
+          "95\u2013104 mm"
+        ]
+      },
+      "brand": "Nordica"
     }
   ],
   "Christy Sports_Boots": [
@@ -247732,1412 +247601,6 @@
         ]
       },
       "brand": "Rossignol"
-    },
-    {
-      "name": "Lange Shadow 85 LV GW Ski Boots Womens",
-      "url": "https://www.christysports.com/product/lange-shadow-85-lv-gw-ski-boots-womens/8106511.html",
-      "price_new": "274.97",
-      "price_old": "549.95",
-      "availability": "Check store",
-      "part": "Boots",
-      "store": "Christy Sports",
-      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dw25bafb14/8106511_020_1.jpg?sw=600&sh=600",
-      "gender": "Women",
-      "technical_offers": [
-        {
-          "variant_id": "8106511",
-          "price": 274.97,
-          "compare": 549.95,
-          "available": null,
-          "specs": {
-            "flex": [
-              "Medium (80\u2013100)"
-            ],
-            "sole": [
-              "GripWalk"
-            ],
-            "last": [
-              "Narrow (98 mm and under)"
-            ],
-            "gender": [
-              "Women"
-            ]
-          }
-        }
-      ],
-      "technical_specs": {
-        "flex": [
-          "Medium (80\u2013100)"
-        ],
-        "sole": [
-          "GripWalk"
-        ],
-        "last": [
-          "Narrow (98 mm and under)"
-        ],
-        "gender": [
-          "Women"
-        ]
-      },
-      "brand": "Lange"
-    },
-    {
-      "name": "Lange Shadow 115 LV Ski Boots Womens",
-      "url": "https://www.christysports.com/product/lange-shadow-115-lv-ski-boots-womens/8106509.html",
-      "price_new": "374.97",
-      "price_old": "749.95",
-      "availability": "Check store",
-      "part": "Boots",
-      "store": "Christy Sports",
-      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dw8892c520/8106509_044_1.jpg?sw=600&sh=600",
-      "gender": "Women",
-      "technical_offers": [
-        {
-          "variant_id": "8106509",
-          "price": 374.97,
-          "compare": 749.95,
-          "available": null,
-          "specs": {
-            "flex": [
-              "Stiff (105\u2013120)"
-            ],
-            "last": [
-              "Narrow (98 mm and under)"
-            ],
-            "gender": [
-              "Women"
-            ]
-          }
-        }
-      ],
-      "technical_specs": {
-        "flex": [
-          "Stiff (105\u2013120)"
-        ],
-        "last": [
-          "Narrow (98 mm and under)"
-        ],
-        "gender": [
-          "Women"
-        ]
-      },
-      "brand": "Lange"
-    },
-    {
-      "name": "Rossignol Speed 120 HV GW Ski Boots Mens",
-      "url": "https://www.christysports.com/product/rossignol-speed-120-hv-gw-ski-boots-mens/8107998.html",
-      "price_new": "264.97",
-      "price_old": "529.95",
-      "availability": "Check store",
-      "part": "Boots",
-      "store": "Christy Sports",
-      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dw2aee9428/8107998_020_1.jpg?sw=600&sh=600",
-      "gender": "Men",
-      "technical_offers": [
-        {
-          "variant_id": "8107998",
-          "price": 264.97,
-          "compare": 529.95,
-          "available": null,
-          "specs": {
-            "flex": [
-              "Stiff (105\u2013120)"
-            ],
-            "sole": [
-              "GripWalk"
-            ],
-            "last": [
-              "Wide (102 mm and over)"
-            ],
-            "gender": [
-              "Men"
-            ]
-          }
-        }
-      ],
-      "technical_specs": {
-        "flex": [
-          "Stiff (105\u2013120)"
-        ],
-        "sole": [
-          "GripWalk"
-        ],
-        "last": [
-          "Wide (102 mm and over)"
-        ],
-        "gender": [
-          "Men"
-        ]
-      },
-      "brand": "Rossignol"
-    },
-    {
-      "name": "Tecnica Cochise 95 Ski Boots Womens",
-      "url": "https://www.christysports.com/product/tecnica-cochise-95-ski-boots-womens/8106118.html",
-      "price_new": "300.97",
-      "price_old": "599.99",
-      "availability": "Check store",
-      "part": "Boots",
-      "store": "Christy Sports",
-      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dw1ecb5f2b/8106118_034_1.jpg?sw=600&sh=600",
-      "gender": "Women",
-      "technical_offers": [
-        {
-          "variant_id": "8106118",
-          "price": 300.97,
-          "compare": 599.99,
-          "available": null,
-          "specs": {
-            "flex": [
-              "Medium (80\u2013100)"
-            ],
-            "gender": [
-              "Women"
-            ]
-          }
-        }
-      ],
-      "technical_specs": {
-        "flex": [
-          "Medium (80\u2013100)"
-        ],
-        "gender": [
-          "Women"
-        ]
-      },
-      "brand": "Tecnica"
-    },
-    {
-      "name": "Tecnica Mach1 MV 95 Ski Boots Womens",
-      "url": "https://www.christysports.com/product/tecnica-mach1-mv-95-ski-boots-womens/8111794.html",
-      "price_new": "300.97",
-      "price_old": "599.99",
-      "availability": "Check store",
-      "part": "Boots",
-      "store": "Christy Sports",
-      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dw8475f8b2/8111794_020_1.jpg?sw=600&sh=600",
-      "gender": "Women",
-      "technical_offers": [
-        {
-          "variant_id": "8111794",
-          "price": 300.97,
-          "compare": 599.99,
-          "available": null,
-          "specs": {
-            "flex": [
-              "Medium (80\u2013100)"
-            ],
-            "last": [
-              "Medium (99\u2013101 mm)"
-            ],
-            "gender": [
-              "Women"
-            ]
-          }
-        },
-        {
-          "variant_id": "1042210",
-          "price": 389.97,
-          "compare": 599.95,
-          "available": null,
-          "specs": {
-            "flex": [
-              "Medium (80\u2013100)"
-            ],
-            "last": [
-              "Medium (99\u2013101 mm)"
-            ],
-            "gender": [
-              "Women"
-            ]
-          }
-        }
-      ],
-      "technical_specs": {
-        "flex": [
-          "Medium (80\u2013100)"
-        ],
-        "last": [
-          "Medium (99\u2013101 mm)"
-        ],
-        "gender": [
-          "Women"
-        ]
-      },
-      "brand": "Tecnica",
-      "versions": [
-        {
-          "url": "https://www.christysports.com/product/tecnica-mach1-mv-95-ski-boots-womens/1042210.html",
-          "price_new": "389.97",
-          "price_old": "599.95",
-          "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dw45a74fd4/1042210_040_1.jpg?sw=600&sh=600"
-        }
-      ]
-    },
-    {
-      "name": "Tecnica Mach BOA MV 95 Ski Boots Womens",
-      "url": "https://www.christysports.com/product/tecnica-mach-boa-mv-95-ski-boots-womens/8201521.html",
-      "price_new": "420.97",
-      "price_old": "699.99",
-      "availability": "Check store",
-      "part": "Boots",
-      "store": "Christy Sports",
-      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dw032a1378/8201521_010_1.jpg?sw=600&sh=600",
-      "gender": "Women",
-      "technical_offers": [
-        {
-          "variant_id": "8201521",
-          "price": 420.97,
-          "compare": 699.99,
-          "available": null,
-          "specs": {
-            "flex": [
-              "Medium (80\u2013100)"
-            ],
-            "closure": [
-              "BOA"
-            ],
-            "last": [
-              "Medium (99\u2013101 mm)"
-            ],
-            "gender": [
-              "Women"
-            ]
-          }
-        }
-      ],
-      "technical_specs": {
-        "flex": [
-          "Medium (80\u2013100)"
-        ],
-        "closure": [
-          "BOA"
-        ],
-        "last": [
-          "Medium (99\u2013101 mm)"
-        ],
-        "gender": [
-          "Women"
-        ]
-      },
-      "brand": "Tecnica"
-    },
-    {
-      "name": "Rossignol Vizion 4B Pro 90 GW Ski Boots Womens",
-      "url": "https://www.christysports.com/product/rossignol-vizion-4b-pro-90-gw-ski-boots-womens/8111819.html",
-      "price_new": "419.97",
-      "price_old": "699.95",
-      "availability": "Check store",
-      "part": "Boots",
-      "store": "Christy Sports",
-      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dwdbb2d0b4/8111819_020_1.jpg?sw=600&sh=600",
-      "gender": "Women",
-      "technical_offers": [
-        {
-          "variant_id": "8111819",
-          "price": 419.97,
-          "compare": 699.95,
-          "available": null,
-          "specs": {
-            "flex": [
-              "Medium (80\u2013100)"
-            ],
-            "sole": [
-              "GripWalk"
-            ],
-            "gender": [
-              "Women"
-            ]
-          }
-        }
-      ],
-      "technical_specs": {
-        "flex": [
-          "Medium (80\u2013100)"
-        ],
-        "sole": [
-          "GripWalk"
-        ],
-        "gender": [
-          "Women"
-        ]
-      },
-      "brand": "Rossignol"
-    },
-    {
-      "name": "Tecnica Mach BOA MV 105 Ski Boots Womens",
-      "url": "https://www.christysports.com/product/tecnica-mach-boa-mv-105-ski-boots-womens/8201520.html",
-      "price_new": "480.97",
-      "price_old": "799.99",
-      "availability": "Check store",
-      "part": "Boots",
-      "store": "Christy Sports",
-      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dwcec2fcaf/8201520_052_1.jpg?sw=600&sh=600",
-      "gender": "Women",
-      "technical_offers": [
-        {
-          "variant_id": "8201520",
-          "price": 480.97,
-          "compare": 799.99,
-          "available": null,
-          "specs": {
-            "flex": [
-              "Stiff (105\u2013120)"
-            ],
-            "closure": [
-              "BOA"
-            ],
-            "last": [
-              "Medium (99\u2013101 mm)"
-            ],
-            "gender": [
-              "Women"
-            ]
-          }
-        }
-      ],
-      "technical_specs": {
-        "flex": [
-          "Stiff (105\u2013120)"
-        ],
-        "closure": [
-          "BOA"
-        ],
-        "last": [
-          "Medium (99\u2013101 mm)"
-        ],
-        "gender": [
-          "Women"
-        ]
-      },
-      "brand": "Tecnica"
-    },
-    {
-      "name": "Lange LX 95 HV GW Ski Boots Womens",
-      "url": "https://www.christysports.com/product/lange-lx-95-hv-gw-ski-boots-womens/8101265.html",
-      "price_new": "192.97",
-      "price_old": "479.95",
-      "availability": "Check store",
-      "part": "Boots",
-      "store": "Christy Sports",
-      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dw6768ebd5/8101265_045_1.jpg?sw=600&sh=600",
-      "gender": "Women",
-      "technical_offers": [
-        {
-          "variant_id": "8101265",
-          "price": 192.97,
-          "compare": 479.95,
-          "available": null,
-          "specs": {
-            "flex": [
-              "Medium (80\u2013100)"
-            ],
-            "sole": [
-              "GripWalk"
-            ],
-            "last": [
-              "Wide (102 mm and over)"
-            ],
-            "gender": [
-              "Women"
-            ]
-          }
-        }
-      ],
-      "technical_specs": {
-        "flex": [
-          "Medium (80\u2013100)"
-        ],
-        "sole": [
-          "GripWalk"
-        ],
-        "last": [
-          "Wide (102 mm and over)"
-        ],
-        "gender": [
-          "Women"
-        ]
-      },
-      "brand": "Lange"
-    },
-    {
-      "name": "Rossignol Vizion Pro 100 MV Ski Boots Mens",
-      "url": "https://www.christysports.com/product/rossignol-vizion-pro-100-mv-ski-boots-mens/8111816.html",
-      "price_new": "359.97",
-      "price_old": "599.95",
-      "availability": "Check store",
-      "part": "Boots",
-      "store": "Christy Sports",
-      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dwa4e2262a/8111816_023_1.jpg?sw=600&sh=600",
-      "gender": "Men",
-      "technical_offers": [
-        {
-          "variant_id": "8111816",
-          "price": 359.97,
-          "compare": 599.95,
-          "available": null,
-          "specs": {
-            "flex": [
-              "Medium (80\u2013100)"
-            ],
-            "last": [
-              "Medium (99\u2013101 mm)"
-            ],
-            "gender": [
-              "Men"
-            ]
-          }
-        }
-      ],
-      "technical_specs": {
-        "flex": [
-          "Medium (80\u2013100)"
-        ],
-        "last": [
-          "Medium (99\u2013101 mm)"
-        ],
-        "gender": [
-          "Men"
-        ]
-      },
-      "brand": "Rossignol"
-    },
-    {
-      "name": "Lange Shadow 110 LV Ski Boots Mens",
-      "url": "https://www.christysports.com/product/lange-shadow-110-lv-ski-boots-mens/8106505.html",
-      "price_new": "324.97",
-      "price_old": "649.95",
-      "availability": "Check store",
-      "part": "Boots",
-      "store": "Christy Sports",
-      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dwf12e47fd/8106505_320_1.jpg?sw=600&sh=600",
-      "gender": "Men",
-      "technical_offers": [
-        {
-          "variant_id": "8106505",
-          "price": 324.97,
-          "compare": 649.95,
-          "available": null,
-          "specs": {
-            "flex": [
-              "Stiff (105\u2013120)"
-            ],
-            "last": [
-              "Narrow (98 mm and under)"
-            ],
-            "gender": [
-              "Men"
-            ]
-          }
-        }
-      ],
-      "technical_specs": {
-        "flex": [
-          "Stiff (105\u2013120)"
-        ],
-        "last": [
-          "Narrow (98 mm and under)"
-        ],
-        "gender": [
-          "Men"
-        ]
-      },
-      "brand": "Lange"
-    },
-    {
-      "name": "Rossignol Hi-Speed Elite 130 LV Ski Boots Mens",
-      "url": "https://www.christysports.com/product/rossignol-hi-speed-elite-130-lv-ski-boots-mens/8111811.html",
-      "price_new": "399.97",
-      "price_old": "799.95",
-      "availability": "Check store",
-      "part": "Boots",
-      "store": "Christy Sports",
-      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dw128554ac/8111811_020_1.jpg?sw=600&sh=600",
-      "gender": "Men",
-      "technical_offers": [
-        {
-          "variant_id": "8111811",
-          "price": 399.97,
-          "compare": 799.95,
-          "available": null,
-          "specs": {
-            "flex": [
-              "Very stiff (over 120)"
-            ],
-            "last": [
-              "Narrow (98 mm and under)"
-            ],
-            "gender": [
-              "Men"
-            ]
-          }
-        }
-      ],
-      "technical_specs": {
-        "flex": [
-          "Very stiff (over 120)"
-        ],
-        "last": [
-          "Narrow (98 mm and under)"
-        ],
-        "gender": [
-          "Men"
-        ]
-      },
-      "brand": "Rossignol"
-    },
-    {
-      "name": "Rossignol Alltrack Pro 80 Ski Boots Womens",
-      "url": "https://www.christysports.com/product/rossignol-alltrack-pro-80-ski-boots-womens/8107995.html",
-      "price_new": "214.97",
-      "price_old": "429.95",
-      "availability": "Check store",
-      "part": "Boots",
-      "store": "Christy Sports",
-      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dw8cc600b1/8107995_020_1.jpg?sw=600&sh=600",
-      "gender": "Women",
-      "technical_offers": [
-        {
-          "variant_id": "8107995",
-          "price": 214.97,
-          "compare": 429.95,
-          "available": null,
-          "specs": {
-            "flex": [
-              "Medium (80\u2013100)"
-            ],
-            "gender": [
-              "Women"
-            ]
-          }
-        }
-      ],
-      "technical_specs": {
-        "flex": [
-          "Medium (80\u2013100)"
-        ],
-        "gender": [
-          "Women"
-        ]
-      },
-      "brand": "Rossignol"
-    },
-    {
-      "name": "Salomon Shift Pro 120 AT Ski Boots",
-      "url": "https://www.christysports.com/product/salomon-shift-pro-120-at-ski-boots/8100786.html",
-      "price_new": "280.97",
-      "price_old": "699.95",
-      "availability": "Check store",
-      "part": "Boots",
-      "store": "Christy Sports",
-      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dwec4f2dcf/8100786_020_1.jpg?sw=600&sh=600",
-      "technical_offers": [
-        {
-          "variant_id": "8100786",
-          "price": 280.97,
-          "compare": 699.95,
-          "available": null,
-          "specs": {
-            "flex": [
-              "Stiff (105\u2013120)"
-            ]
-          }
-        }
-      ],
-      "technical_specs": {
-        "flex": [
-          "Stiff (105\u2013120)"
-        ]
-      },
-      "brand": "Salomon"
-    },
-    {
-      "name": "Nordica SpeedMachine J 4 Ski Boots Kids",
-      "url": "https://www.christysports.com/product/nordica-speedmachine-j-4-ski-boots-kids/8101121.html",
-      "price_new": "144.97",
-      "price_old": "240.00",
-      "availability": "Check store",
-      "part": "Boots",
-      "store": "Christy Sports",
-      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dw55f6369f/8101121_320_1.jpg?sw=600&sh=600",
-      "gender": "Kids",
-      "technical_offers": [
-        {
-          "variant_id": "8101121",
-          "price": 144.97,
-          "compare": 240.0,
-          "available": null,
-          "specs": {
-            "gender": [
-              "Kids"
-            ]
-          }
-        }
-      ],
-      "technical_specs": {
-        "gender": [
-          "Kids"
-        ]
-      },
-      "brand": "Nordica"
-    },
-    {
-      "name": "Tecnica Mach Sport HV 85 Ski Boots Womens",
-      "url": "https://www.christysports.com/product/tecnica-mach-sport-hv-85-ski-boots-womens/8111798.html",
-      "price_new": "318.97",
-      "price_old": "529.99",
-      "availability": "Check store",
-      "part": "Boots",
-      "store": "Christy Sports",
-      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dw8b573b94/8111798_040_1.jpg?sw=600&sh=600",
-      "gender": "Women",
-      "technical_offers": [
-        {
-          "variant_id": "8111798",
-          "price": 318.97,
-          "compare": 529.99,
-          "available": null,
-          "specs": {
-            "flex": [
-              "Medium (80\u2013100)"
-            ],
-            "last": [
-              "Wide (102 mm and over)"
-            ],
-            "gender": [
-              "Women"
-            ]
-          }
-        }
-      ],
-      "technical_specs": {
-        "flex": [
-          "Medium (80\u2013100)"
-        ],
-        "last": [
-          "Wide (102 mm and over)"
-        ],
-        "gender": [
-          "Women"
-        ]
-      },
-      "brand": "Tecnica"
-    },
-    {
-      "name": "Salomon Shift Alpha BOA 110 Ski Boots Mens",
-      "url": "https://www.christysports.com/product/salomon-shift-alpha-boa-110-ski-boots-mens/8111704.html",
-      "price_new": "449.97",
-      "price_old": "749.95",
-      "availability": "Check store",
-      "part": "Boots",
-      "store": "Christy Sports",
-      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dw4e9edb8f/8111704_050_1.jpg?sw=600&sh=600",
-      "gender": "Men",
-      "technical_offers": [
-        {
-          "variant_id": "8111704",
-          "price": 449.97,
-          "compare": 749.95,
-          "available": null,
-          "specs": {
-            "flex": [
-              "Stiff (105\u2013120)"
-            ],
-            "closure": [
-              "BOA"
-            ],
-            "gender": [
-              "Men"
-            ]
-          }
-        }
-      ],
-      "technical_specs": {
-        "flex": [
-          "Stiff (105\u2013120)"
-        ],
-        "closure": [
-          "BOA"
-        ],
-        "gender": [
-          "Men"
-        ]
-      },
-      "brand": "Salomon"
-    },
-    {
-      "name": "Dalbello Cabrio MV 100 IF Ski Boots",
-      "url": "https://www.christysports.com/product/dalbello-cabrio-mv-100-if-ski-boots/8111759.html",
-      "price_new": "330.97",
-      "price_old": "549.99",
-      "availability": "Check store",
-      "part": "Boots",
-      "store": "Christy Sports",
-      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dwa761ca99/8111759_020_1.jpg?sw=600&sh=600",
-      "technical_offers": [
-        {
-          "variant_id": "8111759",
-          "price": 330.97,
-          "compare": 549.99,
-          "available": null,
-          "specs": {
-            "flex": [
-              "Medium (80\u2013100)"
-            ],
-            "last": [
-              "Medium (99\u2013101 mm)"
-            ]
-          }
-        }
-      ],
-      "technical_specs": {
-        "flex": [
-          "Medium (80\u2013100)"
-        ],
-        "last": [
-          "Medium (99\u2013101 mm)"
-        ]
-      },
-      "brand": "Dalbello"
-    },
-    {
-      "name": "Head Formula 105 MV Ski Boots",
-      "url": "https://www.christysports.com/product/head-formula-105-mv-ski-boots/8107963.html",
-      "price_new": "279.97",
-      "price_old": "699.00",
-      "availability": "Check store",
-      "part": "Boots",
-      "store": "Christy Sports",
-      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dw2606ebb1/8107963_020_1.jpg?sw=600&sh=600",
-      "technical_offers": [
-        {
-          "variant_id": "8107963",
-          "price": 279.97,
-          "compare": 699.0,
-          "available": null,
-          "specs": {
-            "flex": [
-              "Stiff (105\u2013120)"
-            ],
-            "last": [
-              "Medium (99\u2013101 mm)"
-            ]
-          }
-        }
-      ],
-      "technical_specs": {
-        "flex": [
-          "Stiff (105\u2013120)"
-        ],
-        "last": [
-          "Medium (99\u2013101 mm)"
-        ]
-      },
-      "brand": "Head"
-    },
-    {
-      "name": "Atomic Hawx Prime 95 Boa GW Ski Boots Womens",
-      "url": "https://www.christysports.com/product/atomic-hawx-prime-95-boa-gw-ski-boots-womens/8111508.html",
-      "price_new": "299.97",
-      "price_old": "599.95",
-      "availability": "Check store",
-      "part": "Boots",
-      "store": "Christy Sports",
-      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dwae851bb0/8111508_320_1.jpg?sw=600&sh=600",
-      "gender": "Women",
-      "technical_offers": [
-        {
-          "variant_id": "8111508",
-          "price": 299.97,
-          "compare": 599.95,
-          "available": null,
-          "specs": {
-            "flex": [
-              "Medium (80\u2013100)"
-            ],
-            "sole": [
-              "GripWalk"
-            ],
-            "closure": [
-              "BOA"
-            ],
-            "gender": [
-              "Women"
-            ]
-          }
-        }
-      ],
-      "technical_specs": {
-        "flex": [
-          "Medium (80\u2013100)"
-        ],
-        "sole": [
-          "GripWalk"
-        ],
-        "closure": [
-          "BOA"
-        ],
-        "gender": [
-          "Women"
-        ]
-      },
-      "brand": "Atomic"
-    },
-    {
-      "name": "Atomic Hawx Ultra 95 S Ski Boots Womens",
-      "url": "https://www.christysports.com/product/atomic-hawx-ultra-95-s-ski-boots-womens/8111504.html",
-      "price_new": "249.97",
-      "price_old": "499.95",
-      "availability": "Check store",
-      "part": "Boots",
-      "store": "Christy Sports",
-      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dw23baab48/8111504_320_1.jpg?sw=600&sh=600",
-      "gender": "Women",
-      "technical_offers": [
-        {
-          "variant_id": "8111504",
-          "price": 249.97,
-          "compare": 499.95,
-          "available": null,
-          "specs": {
-            "flex": [
-              "Medium (80\u2013100)"
-            ],
-            "gender": [
-              "Women"
-            ]
-          }
-        }
-      ],
-      "technical_specs": {
-        "flex": [
-          "Medium (80\u2013100)"
-        ],
-        "gender": [
-          "Women"
-        ]
-      },
-      "brand": "Atomic"
-    },
-    {
-      "name": "Salomon S/Pro Supra BOA GW 120 Ski Boots Mens",
-      "url": "https://www.christysports.com/product/salomon-spro-supra-boa-gw-120-ski-boots-mens/8105820.html",
-      "price_new": "374.97",
-      "price_old": "749.95",
-      "availability": "Check store",
-      "part": "Boots",
-      "store": "Christy Sports",
-      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dw0bad8564/8105820_321_1.jpg?sw=600&sh=600",
-      "gender": "Men",
-      "technical_offers": [
-        {
-          "variant_id": "8105820",
-          "price": 374.97,
-          "compare": 749.95,
-          "available": null,
-          "specs": {
-            "flex": [
-              "Stiff (105\u2013120)"
-            ],
-            "sole": [
-              "GripWalk"
-            ],
-            "closure": [
-              "BOA"
-            ],
-            "gender": [
-              "Men"
-            ]
-          }
-        }
-      ],
-      "technical_specs": {
-        "flex": [
-          "Stiff (105\u2013120)"
-        ],
-        "sole": [
-          "GripWalk"
-        ],
-        "closure": [
-          "BOA"
-        ],
-        "gender": [
-          "Men"
-        ]
-      },
-      "brand": "Salomon"
-    },
-    {
-      "name": "Salomon S/Pro HV 120 Ski Boots",
-      "url": "https://www.christysports.com/product/salomon-spro-hv-120-ski-boots/8105823.html",
-      "price_new": "324.97",
-      "price_old": "649.95",
-      "availability": "Check store",
-      "part": "Boots",
-      "store": "Christy Sports",
-      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dw08ef9dfb/8105823_320_1.jpg?sw=600&sh=600",
-      "technical_offers": [
-        {
-          "variant_id": "8105823",
-          "price": 324.97,
-          "compare": 649.95,
-          "available": null,
-          "specs": {
-            "flex": [
-              "Stiff (105\u2013120)"
-            ],
-            "last": [
-              "Wide (102 mm and over)"
-            ]
-          }
-        }
-      ],
-      "technical_specs": {
-        "flex": [
-          "Stiff (105\u2013120)"
-        ],
-        "last": [
-          "Wide (102 mm and over)"
-        ]
-      },
-      "brand": "Salomon"
-    },
-    {
-      "name": "Tecnica Mach1 MV 105 Ski Boots Womens",
-      "url": "https://www.christysports.com/product/tecnica-mach1-mv-105-ski-boots-womens/8111793.html",
-      "price_new": "350.97",
-      "price_old": "699.99",
-      "availability": "Check store",
-      "part": "Boots",
-      "store": "Christy Sports",
-      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dw2fed39a3/8111793_030_1.jpg?sw=600&sh=600",
-      "gender": "Women",
-      "technical_offers": [
-        {
-          "variant_id": "8111793",
-          "price": 350.97,
-          "compare": 699.99,
-          "available": null,
-          "specs": {
-            "flex": [
-              "Stiff (105\u2013120)"
-            ],
-            "last": [
-              "Medium (99\u2013101 mm)"
-            ],
-            "gender": [
-              "Women"
-            ]
-          }
-        },
-        {
-          "variant_id": "1042209",
-          "price": 454.97,
-          "compare": 699.95,
-          "available": null,
-          "specs": {
-            "flex": [
-              "Stiff (105\u2013120)"
-            ],
-            "last": [
-              "Medium (99\u2013101 mm)"
-            ],
-            "gender": [
-              "Women"
-            ]
-          }
-        }
-      ],
-      "technical_specs": {
-        "flex": [
-          "Stiff (105\u2013120)"
-        ],
-        "last": [
-          "Medium (99\u2013101 mm)"
-        ],
-        "gender": [
-          "Women"
-        ]
-      },
-      "brand": "Tecnica",
-      "versions": [
-        {
-          "url": "https://www.christysports.com/product/tecnica-mach1-mv-105-ski-boots-womens/1042209.html",
-          "price_new": "454.97",
-          "price_old": "699.95",
-          "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dw91d31084/1042209_020_1.jpg?sw=600&sh=600"
-        }
-      ]
-    },
-    {
-      "name": "Salomon Shift Pro 90 AT Boots Womens",
-      "url": "https://www.christysports.com/product/salomon-shift-pro-90-at-boots-womens/8100788.html",
-      "price_new": "240.97",
-      "price_old": "599.95",
-      "availability": "Check store",
-      "part": "Boots",
-      "store": "Christy Sports",
-      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dw33776c8c/8100788_020_1.jpg?sw=600&sh=600",
-      "gender": "Women",
-      "technical_offers": [
-        {
-          "variant_id": "8100788",
-          "price": 240.97,
-          "compare": 599.95,
-          "available": null,
-          "specs": {
-            "flex": [
-              "Medium (80\u2013100)"
-            ],
-            "gender": [
-              "Women"
-            ]
-          }
-        }
-      ],
-      "technical_specs": {
-        "flex": [
-          "Medium (80\u2013100)"
-        ],
-        "gender": [
-          "Women"
-        ]
-      },
-      "brand": "Salomon"
-    },
-    {
-      "name": "Atomic Hawx Prime 120 S GW BOA Ski Boots",
-      "url": "https://www.christysports.com/product/atomic-hawx-prime-120-s-gw-boa-ski-boots/8111505.html",
-      "price_new": "473.97",
-      "price_old": "789.95",
-      "availability": "Check store",
-      "part": "Boots",
-      "store": "Christy Sports",
-      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dw431b67f9/8111505_020_1.jpg?sw=600&sh=600",
-      "technical_offers": [
-        {
-          "variant_id": "8111505",
-          "price": 473.97,
-          "compare": 789.95,
-          "available": null,
-          "specs": {
-            "flex": [
-              "Stiff (105\u2013120)"
-            ],
-            "sole": [
-              "GripWalk"
-            ],
-            "closure": [
-              "BOA"
-            ]
-          }
-        }
-      ],
-      "technical_specs": {
-        "flex": [
-          "Stiff (105\u2013120)"
-        ],
-        "sole": [
-          "GripWalk"
-        ],
-        "closure": [
-          "BOA"
-        ]
-      },
-      "brand": "Atomic"
-    },
-    {
-      "name": "Nordica Speedmachine 3 BOA 130 Ski Boots",
-      "url": "https://www.christysports.com/product/nordica-speedmachine-3-boa-130-ski-boots/8112314.html",
-      "price_new": "480.97",
-      "price_old": "799.99",
-      "availability": "Check store",
-      "part": "Boots",
-      "store": "Christy Sports",
-      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dw3eb1e77c/8112314_020_1.jpg?sw=600&sh=600",
-      "technical_offers": [
-        {
-          "variant_id": "8112314",
-          "price": 480.97,
-          "compare": 799.99,
-          "available": null,
-          "specs": {
-            "flex": [
-              "Very stiff (over 120)"
-            ],
-            "closure": [
-              "BOA"
-            ]
-          }
-        }
-      ],
-      "technical_specs": {
-        "flex": [
-          "Very stiff (over 120)"
-        ],
-        "closure": [
-          "BOA"
-        ]
-      },
-      "brand": "Nordica"
-    },
-    {
-      "name": "Nordica Promachine 95 Ski Boots Womens",
-      "url": "https://www.christysports.com/product/nordica-promachine-95-ski-boots-womens/8112309.html",
-      "price_new": "390.97",
-      "price_old": "649.99",
-      "availability": "Check store",
-      "part": "Boots",
-      "store": "Christy Sports",
-      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dw9badd876/8112309_320_1.jpg?sw=600&sh=600",
-      "gender": "Women",
-      "technical_offers": [
-        {
-          "variant_id": "8112309",
-          "price": 390.97,
-          "compare": 649.99,
-          "available": null,
-          "specs": {
-            "flex": [
-              "Medium (80\u2013100)"
-            ],
-            "gender": [
-              "Women"
-            ]
-          }
-        }
-      ],
-      "technical_specs": {
-        "flex": [
-          "Medium (80\u2013100)"
-        ],
-        "gender": [
-          "Women"
-        ]
-      },
-      "brand": "Nordica"
-    },
-    {
-      "name": "Atomic Hawx Prime 95 BOA Ski Boots Womens",
-      "url": "https://www.christysports.com/product/atomic-hawx-prime-95-boa-ski-boots-womens/8201504.html",
-      "price_new": "377.97",
-      "price_old": "629.95",
-      "availability": "Check store",
-      "part": "Boots",
-      "store": "Christy Sports",
-      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dw771c41f0/8201504_020_1.jpg?sw=600&sh=600",
-      "gender": "Women",
-      "technical_offers": [
-        {
-          "variant_id": "8201504",
-          "price": 377.97,
-          "compare": 629.95,
-          "available": null,
-          "specs": {
-            "flex": [
-              "Medium (80\u2013100)"
-            ],
-            "closure": [
-              "BOA"
-            ],
-            "gender": [
-              "Women"
-            ]
-          }
-        }
-      ],
-      "technical_specs": {
-        "flex": [
-          "Medium (80\u2013100)"
-        ],
-        "closure": [
-          "BOA"
-        ],
-        "gender": [
-          "Women"
-        ]
-      },
-      "brand": "Atomic"
-    },
-    {
-      "name": "Salomon S/Pro Delta BOA 120 Ski Boots Mens",
-      "url": "https://www.christysports.com/product/salomon-spro-delta-boa-120-ski-boots-mens/8201209.html",
-      "price_new": "473.97",
-      "price_old": "789.95",
-      "availability": "Check store",
-      "part": "Boots",
-      "store": "Christy Sports",
-      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dwb34eec0d/8201209_320_1.jpg?sw=600&sh=600",
-      "gender": "Men",
-      "technical_offers": [
-        {
-          "variant_id": "8201209",
-          "price": 473.97,
-          "compare": 789.95,
-          "available": null,
-          "specs": {
-            "flex": [
-              "Stiff (105\u2013120)"
-            ],
-            "closure": [
-              "BOA"
-            ],
-            "gender": [
-              "Men"
-            ]
-          }
-        }
-      ],
-      "technical_specs": {
-        "flex": [
-          "Stiff (105\u2013120)"
-        ],
-        "closure": [
-          "BOA"
-        ],
-        "gender": [
-          "Men"
-        ]
-      },
-      "brand": "Salomon"
-    },
-    {
-      "name": "Salomon S/Pro Alpha 110 Ski Boots",
-      "url": "https://www.christysports.com/product/salomon-spro-alpha-110-ski-boots/8111697.html",
-      "price_new": "377.97",
-      "price_old": "629.95",
-      "availability": "Check store",
-      "part": "Boots",
-      "store": "Christy Sports",
-      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dwcf14ca56/8111697_020_1.jpg?sw=600&sh=600",
-      "technical_offers": [
-        {
-          "variant_id": "8111697",
-          "price": 377.97,
-          "compare": 629.95,
-          "available": null,
-          "specs": {
-            "flex": [
-              "Stiff (105\u2013120)"
-            ]
-          }
-        }
-      ],
-      "technical_specs": {
-        "flex": [
-          "Stiff (105\u2013120)"
-        ]
-      },
-      "brand": "Salomon"
-    },
-    {
-      "name": "Dalbello Cabrio MV 95 3DWrap Ski Boots Womens",
-      "url": "https://www.christysports.com/product/dalbello-cabrio-mv-95-3dwrap-ski-boots-womens/8111760.html",
-      "price_new": "408.97",
-      "price_old": "679.99",
-      "availability": "Check store",
-      "part": "Boots",
-      "store": "Christy Sports",
-      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dw689b248d/8111760_330_1.jpg?sw=600&sh=600",
-      "gender": "Women",
-      "technical_offers": [
-        {
-          "variant_id": "8111760",
-          "price": 408.97,
-          "compare": 679.99,
-          "available": null,
-          "specs": {
-            "flex": [
-              "Medium (80\u2013100)"
-            ],
-            "last": [
-              "Medium (99\u2013101 mm)"
-            ],
-            "gender": [
-              "Women"
-            ]
-          }
-        }
-      ],
-      "technical_specs": {
-        "flex": [
-          "Medium (80\u2013100)"
-        ],
-        "last": [
-          "Medium (99\u2013101 mm)"
-        ],
-        "gender": [
-          "Women"
-        ]
-      },
-      "brand": "Dalbello"
-    },
-    {
-      "name": "Salomon S/Pro Supra BOA 95 Ski Boots Womens",
-      "url": "https://www.christysports.com/product/salomon-spro-supra-boa-95-ski-boots-womens/8105827.html",
-      "price_new": "299.97",
-      "price_old": "599.95",
-      "availability": "Check store",
-      "part": "Boots",
-      "store": "Christy Sports",
-      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dw9934a852/8105827_320_1.jpg?sw=600&sh=600",
-      "gender": "Women",
-      "technical_offers": [
-        {
-          "variant_id": "8105827",
-          "price": 299.97,
-          "compare": 599.95,
-          "available": null,
-          "specs": {
-            "flex": [
-              "Medium (80\u2013100)"
-            ],
-            "closure": [
-              "BOA"
-            ],
-            "gender": [
-              "Women"
-            ]
-          }
-        },
-        {
-          "variant_id": "8201212",
-          "price": 377.97,
-          "compare": 629.95,
-          "available": null,
-          "specs": {
-            "flex": [
-              "Medium (80\u2013100)"
-            ],
-            "closure": [
-              "BOA"
-            ],
-            "gender": [
-              "Women"
-            ]
-          }
-        }
-      ],
-      "technical_specs": {
-        "flex": [
-          "Medium (80\u2013100)"
-        ],
-        "closure": [
-          "BOA"
-        ],
-        "gender": [
-          "Women"
-        ]
-      },
-      "brand": "Salomon",
-      "versions": [
-        {
-          "url": "https://www.christysports.com/product/salomon-spro-supra-boa-95-ski-boots-womens/8201212.html",
-          "price_new": "377.97",
-          "price_old": "629.95",
-          "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dwda5a2823/8201212_320_1.jpg?sw=600&sh=600"
-        }
-      ]
     },
     {
       "name": "Atomic Hawx Magna 130 S Ski Boots",
@@ -249402,6 +247865,73 @@
         ]
       },
       "brand": "Rossignol"
+    },
+    {
+      "name": "Tecnica Mach1 MV 95 Ski Boots Womens",
+      "url": "https://www.christysports.com/product/tecnica-mach1-mv-95-ski-boots-womens/8111794.html",
+      "price_new": "300.97",
+      "price_old": "599.99",
+      "availability": "Check store",
+      "part": "Boots",
+      "store": "Christy Sports",
+      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dw8475f8b2/8111794_020_1.jpg?sw=600&sh=600",
+      "gender": "Women",
+      "technical_offers": [
+        {
+          "variant_id": "8111794",
+          "price": 300.97,
+          "compare": 599.99,
+          "available": null,
+          "specs": {
+            "flex": [
+              "Medium (80\u2013100)"
+            ],
+            "last": [
+              "Medium (99\u2013101 mm)"
+            ],
+            "gender": [
+              "Women"
+            ]
+          }
+        },
+        {
+          "variant_id": "1042210",
+          "price": 389.97,
+          "compare": 599.95,
+          "available": null,
+          "specs": {
+            "flex": [
+              "Medium (80\u2013100)"
+            ],
+            "last": [
+              "Medium (99\u2013101 mm)"
+            ],
+            "gender": [
+              "Women"
+            ]
+          }
+        }
+      ],
+      "technical_specs": {
+        "flex": [
+          "Medium (80\u2013100)"
+        ],
+        "last": [
+          "Medium (99\u2013101 mm)"
+        ],
+        "gender": [
+          "Women"
+        ]
+      },
+      "brand": "Tecnica",
+      "versions": [
+        {
+          "url": "https://www.christysports.com/product/tecnica-mach1-mv-95-ski-boots-womens/1042210.html",
+          "price_new": "389.97",
+          "price_old": "599.95",
+          "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dw45a74fd4/1042210_040_1.jpg?sw=600&sh=600"
+        }
+      ]
     },
     {
       "name": "Rossignol Pure Elite 70 LV Ski Boots Womens",
@@ -250262,130 +248792,6 @@
       "brand": "Atomic"
     },
     {
-      "name": "Atomic Hawx Ultra 110 S GW Ski Boots",
-      "url": "https://www.christysports.com/product/atomic-hawx-ultra-110-s-gw-ski-boots/8107582.html",
-      "price_new": "299.97",
-      "price_old": "599.95",
-      "availability": "Check store",
-      "part": "Boots",
-      "store": "Christy Sports",
-      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dwf00da221/8107582_020_01.jpg?sw=600&sh=600",
-      "technical_offers": [
-        {
-          "variant_id": "8107582",
-          "price": 299.97,
-          "compare": 599.95,
-          "available": null,
-          "specs": {
-            "flex": [
-              "Stiff (105\u2013120)"
-            ],
-            "sole": [
-              "GripWalk"
-            ]
-          }
-        }
-      ],
-      "technical_specs": {
-        "flex": [
-          "Stiff (105\u2013120)"
-        ],
-        "sole": [
-          "GripWalk"
-        ]
-      },
-      "brand": "Atomic"
-    },
-    {
-      "name": "Head Formula 120 MV GW Ski Boots",
-      "url": "https://www.christysports.com/product/head-formula-120-mv-gw-ski-boots/8111530.html",
-      "price_new": "349.97",
-      "price_old": "699.00",
-      "availability": "Check store",
-      "part": "Boots",
-      "store": "Christy Sports",
-      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dwe30bb7b0/8111530_320_1.jpg?sw=600&sh=600",
-      "technical_offers": [
-        {
-          "variant_id": "8111530",
-          "price": 349.97,
-          "compare": 699.0,
-          "available": null,
-          "specs": {
-            "flex": [
-              "Stiff (105\u2013120)"
-            ],
-            "sole": [
-              "GripWalk"
-            ],
-            "last": [
-              "Medium (99\u2013101 mm)"
-            ]
-          }
-        }
-      ],
-      "technical_specs": {
-        "flex": [
-          "Stiff (105\u2013120)"
-        ],
-        "sole": [
-          "GripWalk"
-        ],
-        "last": [
-          "Medium (99\u2013101 mm)"
-        ]
-      },
-      "brand": "Head"
-    },
-    {
-      "name": "Rossignol Hi-Speed Pro 120 MV GW Ski Boots Mens",
-      "url": "https://www.christysports.com/product/rossignol-hi-speed-pro-120-mv-gw-ski-boots-mens/1041008.html",
-      "price_new": "300.97",
-      "price_old": "749.95",
-      "availability": "Check store",
-      "part": "Boots",
-      "store": "Christy Sports",
-      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dwcea62b18/1041008_020_1.jpg?sw=600&sh=600",
-      "gender": "Men",
-      "technical_offers": [
-        {
-          "variant_id": "1041008",
-          "price": 300.97,
-          "compare": 749.95,
-          "available": null,
-          "specs": {
-            "flex": [
-              "Stiff (105\u2013120)"
-            ],
-            "sole": [
-              "GripWalk"
-            ],
-            "last": [
-              "Medium (99\u2013101 mm)"
-            ],
-            "gender": [
-              "Men"
-            ]
-          }
-        }
-      ],
-      "technical_specs": {
-        "flex": [
-          "Stiff (105\u2013120)"
-        ],
-        "sole": [
-          "GripWalk"
-        ],
-        "last": [
-          "Medium (99\u2013101 mm)"
-        ],
-        "gender": [
-          "Men"
-        ]
-      },
-      "brand": "Rossignol"
-    },
-    {
       "name": "Lange Freeride XT3 Free 130 LV Ski Boots Mens",
       "url": "https://www.christysports.com/product/lange-freeride-xt3-free-130-lv-ski-boots-mens/8111688.html",
       "price_new": "539.97",
@@ -250426,6 +248832,73 @@
         ]
       },
       "brand": "Lange"
+    },
+    {
+      "name": "Tecnica Mach1 MV 105 Ski Boots Womens",
+      "url": "https://www.christysports.com/product/tecnica-mach1-mv-105-ski-boots-womens/8111793.html",
+      "price_new": "350.97",
+      "price_old": "699.99",
+      "availability": "Check store",
+      "part": "Boots",
+      "store": "Christy Sports",
+      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dw2fed39a3/8111793_030_1.jpg?sw=600&sh=600",
+      "gender": "Women",
+      "technical_offers": [
+        {
+          "variant_id": "8111793",
+          "price": 350.97,
+          "compare": 699.99,
+          "available": null,
+          "specs": {
+            "flex": [
+              "Stiff (105\u2013120)"
+            ],
+            "last": [
+              "Medium (99\u2013101 mm)"
+            ],
+            "gender": [
+              "Women"
+            ]
+          }
+        },
+        {
+          "variant_id": "1042209",
+          "price": 454.97,
+          "compare": 699.95,
+          "available": null,
+          "specs": {
+            "flex": [
+              "Stiff (105\u2013120)"
+            ],
+            "last": [
+              "Medium (99\u2013101 mm)"
+            ],
+            "gender": [
+              "Women"
+            ]
+          }
+        }
+      ],
+      "technical_specs": {
+        "flex": [
+          "Stiff (105\u2013120)"
+        ],
+        "last": [
+          "Medium (99\u2013101 mm)"
+        ],
+        "gender": [
+          "Women"
+        ]
+      },
+      "brand": "Tecnica",
+      "versions": [
+        {
+          "url": "https://www.christysports.com/product/tecnica-mach1-mv-105-ski-boots-womens/1042209.html",
+          "price_new": "454.97",
+          "price_old": "699.95",
+          "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dw91d31084/1042209_020_1.jpg?sw=600&sh=600"
+        }
+      ]
     },
     {
       "name": "Lange Freeride XT3 Free 115 LV Ski Boots Womens",
@@ -251469,6 +249942,73 @@
       "brand": "Atomic"
     },
     {
+      "name": "Salomon S/Pro Supra BOA 95 Ski Boots Womens",
+      "url": "https://www.christysports.com/product/salomon-spro-supra-boa-95-ski-boots-womens/8105827.html",
+      "price_new": "299.97",
+      "price_old": "599.95",
+      "availability": "Check store",
+      "part": "Boots",
+      "store": "Christy Sports",
+      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dw9934a852/8105827_320_1.jpg?sw=600&sh=600",
+      "gender": "Women",
+      "technical_offers": [
+        {
+          "variant_id": "8105827",
+          "price": 299.97,
+          "compare": 599.95,
+          "available": null,
+          "specs": {
+            "flex": [
+              "Medium (80\u2013100)"
+            ],
+            "closure": [
+              "BOA"
+            ],
+            "gender": [
+              "Women"
+            ]
+          }
+        },
+        {
+          "variant_id": "8201212",
+          "price": 377.97,
+          "compare": 629.95,
+          "available": null,
+          "specs": {
+            "flex": [
+              "Medium (80\u2013100)"
+            ],
+            "closure": [
+              "BOA"
+            ],
+            "gender": [
+              "Women"
+            ]
+          }
+        }
+      ],
+      "technical_specs": {
+        "flex": [
+          "Medium (80\u2013100)"
+        ],
+        "closure": [
+          "BOA"
+        ],
+        "gender": [
+          "Women"
+        ]
+      },
+      "brand": "Salomon",
+      "versions": [
+        {
+          "url": "https://www.christysports.com/product/salomon-spro-supra-boa-95-ski-boots-womens/8201212.html",
+          "price_new": "377.97",
+          "price_old": "629.95",
+          "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dwda5a2823/8201212_320_1.jpg?sw=600&sh=600"
+        }
+      ]
+    },
+    {
       "name": "Nordica SpeedMachine J2 Ski Boots Kids",
       "url": "https://www.christysports.com/product/nordica-speedmachine-j2-ski-boots-kids/8101124.html",
       "price_new": "102.97",
@@ -251735,6 +250275,1418 @@
         ]
       },
       "brand": "Head"
+    },
+    {
+      "name": "Lange Shadow 85 LV GW Ski Boots Womens",
+      "url": "https://www.christysports.com/product/lange-shadow-85-lv-gw-ski-boots-womens/8106511.html",
+      "price_new": "274.97",
+      "price_old": "549.95",
+      "availability": "Check store",
+      "part": "Boots",
+      "store": "Christy Sports",
+      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dw25bafb14/8106511_020_1.jpg?sw=600&sh=600",
+      "gender": "Women",
+      "technical_offers": [
+        {
+          "variant_id": "8106511",
+          "price": 274.97,
+          "compare": 549.95,
+          "available": null,
+          "specs": {
+            "flex": [
+              "Medium (80\u2013100)"
+            ],
+            "sole": [
+              "GripWalk"
+            ],
+            "last": [
+              "Narrow (98 mm and under)"
+            ],
+            "gender": [
+              "Women"
+            ]
+          }
+        }
+      ],
+      "technical_specs": {
+        "flex": [
+          "Medium (80\u2013100)"
+        ],
+        "sole": [
+          "GripWalk"
+        ],
+        "last": [
+          "Narrow (98 mm and under)"
+        ],
+        "gender": [
+          "Women"
+        ]
+      },
+      "brand": "Lange"
+    },
+    {
+      "name": "Lange Shadow 115 LV Ski Boots Womens",
+      "url": "https://www.christysports.com/product/lange-shadow-115-lv-ski-boots-womens/8106509.html",
+      "price_new": "374.97",
+      "price_old": "749.95",
+      "availability": "Check store",
+      "part": "Boots",
+      "store": "Christy Sports",
+      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dw8892c520/8106509_044_1.jpg?sw=600&sh=600",
+      "gender": "Women",
+      "technical_offers": [
+        {
+          "variant_id": "8106509",
+          "price": 374.97,
+          "compare": 749.95,
+          "available": null,
+          "specs": {
+            "flex": [
+              "Stiff (105\u2013120)"
+            ],
+            "last": [
+              "Narrow (98 mm and under)"
+            ],
+            "gender": [
+              "Women"
+            ]
+          }
+        }
+      ],
+      "technical_specs": {
+        "flex": [
+          "Stiff (105\u2013120)"
+        ],
+        "last": [
+          "Narrow (98 mm and under)"
+        ],
+        "gender": [
+          "Women"
+        ]
+      },
+      "brand": "Lange"
+    },
+    {
+      "name": "Rossignol Speed 120 HV GW Ski Boots Mens",
+      "url": "https://www.christysports.com/product/rossignol-speed-120-hv-gw-ski-boots-mens/8107998.html",
+      "price_new": "264.97",
+      "price_old": "529.95",
+      "availability": "Check store",
+      "part": "Boots",
+      "store": "Christy Sports",
+      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dw2aee9428/8107998_020_1.jpg?sw=600&sh=600",
+      "gender": "Men",
+      "technical_offers": [
+        {
+          "variant_id": "8107998",
+          "price": 264.97,
+          "compare": 529.95,
+          "available": null,
+          "specs": {
+            "flex": [
+              "Stiff (105\u2013120)"
+            ],
+            "sole": [
+              "GripWalk"
+            ],
+            "last": [
+              "Wide (102 mm and over)"
+            ],
+            "gender": [
+              "Men"
+            ]
+          }
+        }
+      ],
+      "technical_specs": {
+        "flex": [
+          "Stiff (105\u2013120)"
+        ],
+        "sole": [
+          "GripWalk"
+        ],
+        "last": [
+          "Wide (102 mm and over)"
+        ],
+        "gender": [
+          "Men"
+        ]
+      },
+      "brand": "Rossignol"
+    },
+    {
+      "name": "Tecnica Cochise 95 Ski Boots Womens",
+      "url": "https://www.christysports.com/product/tecnica-cochise-95-ski-boots-womens/8106118.html",
+      "price_new": "300.97",
+      "price_old": "599.99",
+      "availability": "Check store",
+      "part": "Boots",
+      "store": "Christy Sports",
+      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dw1ecb5f2b/8106118_034_1.jpg?sw=600&sh=600",
+      "gender": "Women",
+      "technical_offers": [
+        {
+          "variant_id": "8106118",
+          "price": 300.97,
+          "compare": 599.99,
+          "available": null,
+          "specs": {
+            "flex": [
+              "Medium (80\u2013100)"
+            ],
+            "gender": [
+              "Women"
+            ]
+          }
+        }
+      ],
+      "technical_specs": {
+        "flex": [
+          "Medium (80\u2013100)"
+        ],
+        "gender": [
+          "Women"
+        ]
+      },
+      "brand": "Tecnica"
+    },
+    {
+      "name": "Tecnica Mach BOA MV 95 Ski Boots Womens",
+      "url": "https://www.christysports.com/product/tecnica-mach-boa-mv-95-ski-boots-womens/8201521.html",
+      "price_new": "420.97",
+      "price_old": "699.99",
+      "availability": "Check store",
+      "part": "Boots",
+      "store": "Christy Sports",
+      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dw032a1378/8201521_010_1.jpg?sw=600&sh=600",
+      "gender": "Women",
+      "technical_offers": [
+        {
+          "variant_id": "8201521",
+          "price": 420.97,
+          "compare": 699.99,
+          "available": null,
+          "specs": {
+            "flex": [
+              "Medium (80\u2013100)"
+            ],
+            "closure": [
+              "BOA"
+            ],
+            "last": [
+              "Medium (99\u2013101 mm)"
+            ],
+            "gender": [
+              "Women"
+            ]
+          }
+        }
+      ],
+      "technical_specs": {
+        "flex": [
+          "Medium (80\u2013100)"
+        ],
+        "closure": [
+          "BOA"
+        ],
+        "last": [
+          "Medium (99\u2013101 mm)"
+        ],
+        "gender": [
+          "Women"
+        ]
+      },
+      "brand": "Tecnica"
+    },
+    {
+      "name": "Rossignol Vizion 4B Pro 90 GW Ski Boots Womens",
+      "url": "https://www.christysports.com/product/rossignol-vizion-4b-pro-90-gw-ski-boots-womens/8111819.html",
+      "price_new": "419.97",
+      "price_old": "699.95",
+      "availability": "Check store",
+      "part": "Boots",
+      "store": "Christy Sports",
+      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dwdbb2d0b4/8111819_020_1.jpg?sw=600&sh=600",
+      "gender": "Women",
+      "technical_offers": [
+        {
+          "variant_id": "8111819",
+          "price": 419.97,
+          "compare": 699.95,
+          "available": null,
+          "specs": {
+            "flex": [
+              "Medium (80\u2013100)"
+            ],
+            "sole": [
+              "GripWalk"
+            ],
+            "gender": [
+              "Women"
+            ]
+          }
+        }
+      ],
+      "technical_specs": {
+        "flex": [
+          "Medium (80\u2013100)"
+        ],
+        "sole": [
+          "GripWalk"
+        ],
+        "gender": [
+          "Women"
+        ]
+      },
+      "brand": "Rossignol"
+    },
+    {
+      "name": "Tecnica Mach BOA MV 105 Ski Boots Womens",
+      "url": "https://www.christysports.com/product/tecnica-mach-boa-mv-105-ski-boots-womens/8201520.html",
+      "price_new": "480.97",
+      "price_old": "799.99",
+      "availability": "Check store",
+      "part": "Boots",
+      "store": "Christy Sports",
+      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dwcec2fcaf/8201520_052_1.jpg?sw=600&sh=600",
+      "gender": "Women",
+      "technical_offers": [
+        {
+          "variant_id": "8201520",
+          "price": 480.97,
+          "compare": 799.99,
+          "available": null,
+          "specs": {
+            "flex": [
+              "Stiff (105\u2013120)"
+            ],
+            "closure": [
+              "BOA"
+            ],
+            "last": [
+              "Medium (99\u2013101 mm)"
+            ],
+            "gender": [
+              "Women"
+            ]
+          }
+        }
+      ],
+      "technical_specs": {
+        "flex": [
+          "Stiff (105\u2013120)"
+        ],
+        "closure": [
+          "BOA"
+        ],
+        "last": [
+          "Medium (99\u2013101 mm)"
+        ],
+        "gender": [
+          "Women"
+        ]
+      },
+      "brand": "Tecnica"
+    },
+    {
+      "name": "Lange LX 95 HV GW Ski Boots Womens",
+      "url": "https://www.christysports.com/product/lange-lx-95-hv-gw-ski-boots-womens/8101265.html",
+      "price_new": "192.97",
+      "price_old": "479.95",
+      "availability": "Check store",
+      "part": "Boots",
+      "store": "Christy Sports",
+      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dw6768ebd5/8101265_045_1.jpg?sw=600&sh=600",
+      "gender": "Women",
+      "technical_offers": [
+        {
+          "variant_id": "8101265",
+          "price": 192.97,
+          "compare": 479.95,
+          "available": null,
+          "specs": {
+            "flex": [
+              "Medium (80\u2013100)"
+            ],
+            "sole": [
+              "GripWalk"
+            ],
+            "last": [
+              "Wide (102 mm and over)"
+            ],
+            "gender": [
+              "Women"
+            ]
+          }
+        }
+      ],
+      "technical_specs": {
+        "flex": [
+          "Medium (80\u2013100)"
+        ],
+        "sole": [
+          "GripWalk"
+        ],
+        "last": [
+          "Wide (102 mm and over)"
+        ],
+        "gender": [
+          "Women"
+        ]
+      },
+      "brand": "Lange"
+    },
+    {
+      "name": "Rossignol Vizion Pro 100 MV Ski Boots Mens",
+      "url": "https://www.christysports.com/product/rossignol-vizion-pro-100-mv-ski-boots-mens/8111816.html",
+      "price_new": "359.97",
+      "price_old": "599.95",
+      "availability": "Check store",
+      "part": "Boots",
+      "store": "Christy Sports",
+      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dwa4e2262a/8111816_023_1.jpg?sw=600&sh=600",
+      "gender": "Men",
+      "technical_offers": [
+        {
+          "variant_id": "8111816",
+          "price": 359.97,
+          "compare": 599.95,
+          "available": null,
+          "specs": {
+            "flex": [
+              "Medium (80\u2013100)"
+            ],
+            "last": [
+              "Medium (99\u2013101 mm)"
+            ],
+            "gender": [
+              "Men"
+            ]
+          }
+        }
+      ],
+      "technical_specs": {
+        "flex": [
+          "Medium (80\u2013100)"
+        ],
+        "last": [
+          "Medium (99\u2013101 mm)"
+        ],
+        "gender": [
+          "Men"
+        ]
+      },
+      "brand": "Rossignol"
+    },
+    {
+      "name": "Lange Shadow 110 LV Ski Boots Mens",
+      "url": "https://www.christysports.com/product/lange-shadow-110-lv-ski-boots-mens/8106505.html",
+      "price_new": "324.97",
+      "price_old": "649.95",
+      "availability": "Check store",
+      "part": "Boots",
+      "store": "Christy Sports",
+      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dwf12e47fd/8106505_320_1.jpg?sw=600&sh=600",
+      "gender": "Men",
+      "technical_offers": [
+        {
+          "variant_id": "8106505",
+          "price": 324.97,
+          "compare": 649.95,
+          "available": null,
+          "specs": {
+            "flex": [
+              "Stiff (105\u2013120)"
+            ],
+            "last": [
+              "Narrow (98 mm and under)"
+            ],
+            "gender": [
+              "Men"
+            ]
+          }
+        }
+      ],
+      "technical_specs": {
+        "flex": [
+          "Stiff (105\u2013120)"
+        ],
+        "last": [
+          "Narrow (98 mm and under)"
+        ],
+        "gender": [
+          "Men"
+        ]
+      },
+      "brand": "Lange"
+    },
+    {
+      "name": "Rossignol Hi-Speed Elite 130 LV Ski Boots Mens",
+      "url": "https://www.christysports.com/product/rossignol-hi-speed-elite-130-lv-ski-boots-mens/8111811.html",
+      "price_new": "399.97",
+      "price_old": "799.95",
+      "availability": "Check store",
+      "part": "Boots",
+      "store": "Christy Sports",
+      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dw128554ac/8111811_020_1.jpg?sw=600&sh=600",
+      "gender": "Men",
+      "technical_offers": [
+        {
+          "variant_id": "8111811",
+          "price": 399.97,
+          "compare": 799.95,
+          "available": null,
+          "specs": {
+            "flex": [
+              "Very stiff (over 120)"
+            ],
+            "last": [
+              "Narrow (98 mm and under)"
+            ],
+            "gender": [
+              "Men"
+            ]
+          }
+        }
+      ],
+      "technical_specs": {
+        "flex": [
+          "Very stiff (over 120)"
+        ],
+        "last": [
+          "Narrow (98 mm and under)"
+        ],
+        "gender": [
+          "Men"
+        ]
+      },
+      "brand": "Rossignol"
+    },
+    {
+      "name": "Rossignol Alltrack Pro 80 Ski Boots Womens",
+      "url": "https://www.christysports.com/product/rossignol-alltrack-pro-80-ski-boots-womens/8107995.html",
+      "price_new": "214.97",
+      "price_old": "429.95",
+      "availability": "Check store",
+      "part": "Boots",
+      "store": "Christy Sports",
+      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dw8cc600b1/8107995_020_1.jpg?sw=600&sh=600",
+      "gender": "Women",
+      "technical_offers": [
+        {
+          "variant_id": "8107995",
+          "price": 214.97,
+          "compare": 429.95,
+          "available": null,
+          "specs": {
+            "flex": [
+              "Medium (80\u2013100)"
+            ],
+            "gender": [
+              "Women"
+            ]
+          }
+        }
+      ],
+      "technical_specs": {
+        "flex": [
+          "Medium (80\u2013100)"
+        ],
+        "gender": [
+          "Women"
+        ]
+      },
+      "brand": "Rossignol"
+    },
+    {
+      "name": "Salomon Shift Pro 120 AT Ski Boots",
+      "url": "https://www.christysports.com/product/salomon-shift-pro-120-at-ski-boots/8100786.html",
+      "price_new": "280.97",
+      "price_old": "699.95",
+      "availability": "Check store",
+      "part": "Boots",
+      "store": "Christy Sports",
+      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dwec4f2dcf/8100786_020_1.jpg?sw=600&sh=600",
+      "technical_offers": [
+        {
+          "variant_id": "8100786",
+          "price": 280.97,
+          "compare": 699.95,
+          "available": null,
+          "specs": {
+            "flex": [
+              "Stiff (105\u2013120)"
+            ]
+          }
+        }
+      ],
+      "technical_specs": {
+        "flex": [
+          "Stiff (105\u2013120)"
+        ]
+      },
+      "brand": "Salomon"
+    },
+    {
+      "name": "Head Formula 105 MV Ski Boots",
+      "url": "https://www.christysports.com/product/head-formula-105-mv-ski-boots/8107963.html",
+      "price_new": "279.97",
+      "price_old": "699.00",
+      "availability": "Check store",
+      "part": "Boots",
+      "store": "Christy Sports",
+      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dw2606ebb1/8107963_020_1.jpg?sw=600&sh=600",
+      "technical_offers": [
+        {
+          "variant_id": "8107963",
+          "price": 279.97,
+          "compare": 699.0,
+          "available": null,
+          "specs": {
+            "flex": [
+              "Stiff (105\u2013120)"
+            ],
+            "last": [
+              "Medium (99\u2013101 mm)"
+            ]
+          }
+        }
+      ],
+      "technical_specs": {
+        "flex": [
+          "Stiff (105\u2013120)"
+        ],
+        "last": [
+          "Medium (99\u2013101 mm)"
+        ]
+      },
+      "brand": "Head"
+    },
+    {
+      "name": "Nordica SpeedMachine J 4 Ski Boots Kids",
+      "url": "https://www.christysports.com/product/nordica-speedmachine-j-4-ski-boots-kids/8101121.html",
+      "price_new": "144.97",
+      "price_old": "240.00",
+      "availability": "Check store",
+      "part": "Boots",
+      "store": "Christy Sports",
+      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dw55f6369f/8101121_320_1.jpg?sw=600&sh=600",
+      "gender": "Kids",
+      "technical_offers": [
+        {
+          "variant_id": "8101121",
+          "price": 144.97,
+          "compare": 240.0,
+          "available": null,
+          "specs": {
+            "gender": [
+              "Kids"
+            ]
+          }
+        }
+      ],
+      "technical_specs": {
+        "gender": [
+          "Kids"
+        ]
+      },
+      "brand": "Nordica"
+    },
+    {
+      "name": "Tecnica Mach Sport HV 85 Ski Boots Womens",
+      "url": "https://www.christysports.com/product/tecnica-mach-sport-hv-85-ski-boots-womens/8111798.html",
+      "price_new": "318.97",
+      "price_old": "529.99",
+      "availability": "Check store",
+      "part": "Boots",
+      "store": "Christy Sports",
+      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dw8b573b94/8111798_040_1.jpg?sw=600&sh=600",
+      "gender": "Women",
+      "technical_offers": [
+        {
+          "variant_id": "8111798",
+          "price": 318.97,
+          "compare": 529.99,
+          "available": null,
+          "specs": {
+            "flex": [
+              "Medium (80\u2013100)"
+            ],
+            "last": [
+              "Wide (102 mm and over)"
+            ],
+            "gender": [
+              "Women"
+            ]
+          }
+        }
+      ],
+      "technical_specs": {
+        "flex": [
+          "Medium (80\u2013100)"
+        ],
+        "last": [
+          "Wide (102 mm and over)"
+        ],
+        "gender": [
+          "Women"
+        ]
+      },
+      "brand": "Tecnica"
+    },
+    {
+      "name": "Salomon Shift Alpha BOA 110 Ski Boots Mens",
+      "url": "https://www.christysports.com/product/salomon-shift-alpha-boa-110-ski-boots-mens/8111704.html",
+      "price_new": "449.97",
+      "price_old": "749.95",
+      "availability": "Check store",
+      "part": "Boots",
+      "store": "Christy Sports",
+      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dw4e9edb8f/8111704_050_1.jpg?sw=600&sh=600",
+      "gender": "Men",
+      "technical_offers": [
+        {
+          "variant_id": "8111704",
+          "price": 449.97,
+          "compare": 749.95,
+          "available": null,
+          "specs": {
+            "flex": [
+              "Stiff (105\u2013120)"
+            ],
+            "closure": [
+              "BOA"
+            ],
+            "gender": [
+              "Men"
+            ]
+          }
+        }
+      ],
+      "technical_specs": {
+        "flex": [
+          "Stiff (105\u2013120)"
+        ],
+        "closure": [
+          "BOA"
+        ],
+        "gender": [
+          "Men"
+        ]
+      },
+      "brand": "Salomon"
+    },
+    {
+      "name": "Dalbello Cabrio MV 100 IF Ski Boots",
+      "url": "https://www.christysports.com/product/dalbello-cabrio-mv-100-if-ski-boots/8111759.html",
+      "price_new": "330.97",
+      "price_old": "549.99",
+      "availability": "Check store",
+      "part": "Boots",
+      "store": "Christy Sports",
+      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dwa761ca99/8111759_020_1.jpg?sw=600&sh=600",
+      "technical_offers": [
+        {
+          "variant_id": "8111759",
+          "price": 330.97,
+          "compare": 549.99,
+          "available": null,
+          "specs": {
+            "flex": [
+              "Medium (80\u2013100)"
+            ],
+            "last": [
+              "Medium (99\u2013101 mm)"
+            ]
+          }
+        }
+      ],
+      "technical_specs": {
+        "flex": [
+          "Medium (80\u2013100)"
+        ],
+        "last": [
+          "Medium (99\u2013101 mm)"
+        ]
+      },
+      "brand": "Dalbello"
+    },
+    {
+      "name": "Atomic Hawx Prime 95 Boa GW Ski Boots Womens",
+      "url": "https://www.christysports.com/product/atomic-hawx-prime-95-boa-gw-ski-boots-womens/8111508.html",
+      "price_new": "299.97",
+      "price_old": "599.95",
+      "availability": "Check store",
+      "part": "Boots",
+      "store": "Christy Sports",
+      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dwae851bb0/8111508_320_1.jpg?sw=600&sh=600",
+      "gender": "Women",
+      "technical_offers": [
+        {
+          "variant_id": "8111508",
+          "price": 299.97,
+          "compare": 599.95,
+          "available": null,
+          "specs": {
+            "flex": [
+              "Medium (80\u2013100)"
+            ],
+            "sole": [
+              "GripWalk"
+            ],
+            "closure": [
+              "BOA"
+            ],
+            "gender": [
+              "Women"
+            ]
+          }
+        }
+      ],
+      "technical_specs": {
+        "flex": [
+          "Medium (80\u2013100)"
+        ],
+        "sole": [
+          "GripWalk"
+        ],
+        "closure": [
+          "BOA"
+        ],
+        "gender": [
+          "Women"
+        ]
+      },
+      "brand": "Atomic"
+    },
+    {
+      "name": "Atomic Hawx Ultra 95 S Ski Boots Womens",
+      "url": "https://www.christysports.com/product/atomic-hawx-ultra-95-s-ski-boots-womens/8111504.html",
+      "price_new": "249.97",
+      "price_old": "499.95",
+      "availability": "Check store",
+      "part": "Boots",
+      "store": "Christy Sports",
+      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dw23baab48/8111504_320_1.jpg?sw=600&sh=600",
+      "gender": "Women",
+      "technical_offers": [
+        {
+          "variant_id": "8111504",
+          "price": 249.97,
+          "compare": 499.95,
+          "available": null,
+          "specs": {
+            "flex": [
+              "Medium (80\u2013100)"
+            ],
+            "gender": [
+              "Women"
+            ]
+          }
+        }
+      ],
+      "technical_specs": {
+        "flex": [
+          "Medium (80\u2013100)"
+        ],
+        "gender": [
+          "Women"
+        ]
+      },
+      "brand": "Atomic"
+    },
+    {
+      "name": "Salomon S/Pro Supra BOA GW 120 Ski Boots Mens",
+      "url": "https://www.christysports.com/product/salomon-spro-supra-boa-gw-120-ski-boots-mens/8105820.html",
+      "price_new": "374.97",
+      "price_old": "749.95",
+      "availability": "Check store",
+      "part": "Boots",
+      "store": "Christy Sports",
+      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dw0bad8564/8105820_321_1.jpg?sw=600&sh=600",
+      "gender": "Men",
+      "technical_offers": [
+        {
+          "variant_id": "8105820",
+          "price": 374.97,
+          "compare": 749.95,
+          "available": null,
+          "specs": {
+            "flex": [
+              "Stiff (105\u2013120)"
+            ],
+            "sole": [
+              "GripWalk"
+            ],
+            "closure": [
+              "BOA"
+            ],
+            "gender": [
+              "Men"
+            ]
+          }
+        }
+      ],
+      "technical_specs": {
+        "flex": [
+          "Stiff (105\u2013120)"
+        ],
+        "sole": [
+          "GripWalk"
+        ],
+        "closure": [
+          "BOA"
+        ],
+        "gender": [
+          "Men"
+        ]
+      },
+      "brand": "Salomon"
+    },
+    {
+      "name": "Salomon S/Pro HV 120 Ski Boots",
+      "url": "https://www.christysports.com/product/salomon-spro-hv-120-ski-boots/8105823.html",
+      "price_new": "324.97",
+      "price_old": "649.95",
+      "availability": "Check store",
+      "part": "Boots",
+      "store": "Christy Sports",
+      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dw08ef9dfb/8105823_320_1.jpg?sw=600&sh=600",
+      "technical_offers": [
+        {
+          "variant_id": "8105823",
+          "price": 324.97,
+          "compare": 649.95,
+          "available": null,
+          "specs": {
+            "flex": [
+              "Stiff (105\u2013120)"
+            ],
+            "last": [
+              "Wide (102 mm and over)"
+            ]
+          }
+        }
+      ],
+      "technical_specs": {
+        "flex": [
+          "Stiff (105\u2013120)"
+        ],
+        "last": [
+          "Wide (102 mm and over)"
+        ]
+      },
+      "brand": "Salomon"
+    },
+    {
+      "name": "Salomon Shift Pro 90 AT Boots Womens",
+      "url": "https://www.christysports.com/product/salomon-shift-pro-90-at-boots-womens/8100788.html",
+      "price_new": "240.97",
+      "price_old": "599.95",
+      "availability": "Check store",
+      "part": "Boots",
+      "store": "Christy Sports",
+      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dw33776c8c/8100788_020_1.jpg?sw=600&sh=600",
+      "gender": "Women",
+      "technical_offers": [
+        {
+          "variant_id": "8100788",
+          "price": 240.97,
+          "compare": 599.95,
+          "available": null,
+          "specs": {
+            "flex": [
+              "Medium (80\u2013100)"
+            ],
+            "gender": [
+              "Women"
+            ]
+          }
+        }
+      ],
+      "technical_specs": {
+        "flex": [
+          "Medium (80\u2013100)"
+        ],
+        "gender": [
+          "Women"
+        ]
+      },
+      "brand": "Salomon"
+    },
+    {
+      "name": "Atomic Hawx Prime 120 S GW BOA Ski Boots",
+      "url": "https://www.christysports.com/product/atomic-hawx-prime-120-s-gw-boa-ski-boots/8111505.html",
+      "price_new": "473.97",
+      "price_old": "789.95",
+      "availability": "Check store",
+      "part": "Boots",
+      "store": "Christy Sports",
+      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dw431b67f9/8111505_020_1.jpg?sw=600&sh=600",
+      "technical_offers": [
+        {
+          "variant_id": "8111505",
+          "price": 473.97,
+          "compare": 789.95,
+          "available": null,
+          "specs": {
+            "flex": [
+              "Stiff (105\u2013120)"
+            ],
+            "sole": [
+              "GripWalk"
+            ],
+            "closure": [
+              "BOA"
+            ]
+          }
+        }
+      ],
+      "technical_specs": {
+        "flex": [
+          "Stiff (105\u2013120)"
+        ],
+        "sole": [
+          "GripWalk"
+        ],
+        "closure": [
+          "BOA"
+        ]
+      },
+      "brand": "Atomic"
+    },
+    {
+      "name": "Nordica Speedmachine 3 BOA 130 Ski Boots",
+      "url": "https://www.christysports.com/product/nordica-speedmachine-3-boa-130-ski-boots/8112314.html",
+      "price_new": "480.97",
+      "price_old": "799.99",
+      "availability": "Check store",
+      "part": "Boots",
+      "store": "Christy Sports",
+      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dw3eb1e77c/8112314_020_1.jpg?sw=600&sh=600",
+      "technical_offers": [
+        {
+          "variant_id": "8112314",
+          "price": 480.97,
+          "compare": 799.99,
+          "available": null,
+          "specs": {
+            "flex": [
+              "Very stiff (over 120)"
+            ],
+            "closure": [
+              "BOA"
+            ]
+          }
+        }
+      ],
+      "technical_specs": {
+        "flex": [
+          "Very stiff (over 120)"
+        ],
+        "closure": [
+          "BOA"
+        ]
+      },
+      "brand": "Nordica"
+    },
+    {
+      "name": "Nordica Promachine 95 Ski Boots Womens",
+      "url": "https://www.christysports.com/product/nordica-promachine-95-ski-boots-womens/8112309.html",
+      "price_new": "390.97",
+      "price_old": "649.99",
+      "availability": "Check store",
+      "part": "Boots",
+      "store": "Christy Sports",
+      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dw9badd876/8112309_320_1.jpg?sw=600&sh=600",
+      "gender": "Women",
+      "technical_offers": [
+        {
+          "variant_id": "8112309",
+          "price": 390.97,
+          "compare": 649.99,
+          "available": null,
+          "specs": {
+            "flex": [
+              "Medium (80\u2013100)"
+            ],
+            "gender": [
+              "Women"
+            ]
+          }
+        }
+      ],
+      "technical_specs": {
+        "flex": [
+          "Medium (80\u2013100)"
+        ],
+        "gender": [
+          "Women"
+        ]
+      },
+      "brand": "Nordica"
+    },
+    {
+      "name": "Atomic Hawx Prime 95 BOA Ski Boots Womens",
+      "url": "https://www.christysports.com/product/atomic-hawx-prime-95-boa-ski-boots-womens/8201504.html",
+      "price_new": "377.97",
+      "price_old": "629.95",
+      "availability": "Check store",
+      "part": "Boots",
+      "store": "Christy Sports",
+      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dw771c41f0/8201504_020_1.jpg?sw=600&sh=600",
+      "gender": "Women",
+      "technical_offers": [
+        {
+          "variant_id": "8201504",
+          "price": 377.97,
+          "compare": 629.95,
+          "available": null,
+          "specs": {
+            "flex": [
+              "Medium (80\u2013100)"
+            ],
+            "closure": [
+              "BOA"
+            ],
+            "gender": [
+              "Women"
+            ]
+          }
+        }
+      ],
+      "technical_specs": {
+        "flex": [
+          "Medium (80\u2013100)"
+        ],
+        "closure": [
+          "BOA"
+        ],
+        "gender": [
+          "Women"
+        ]
+      },
+      "brand": "Atomic"
+    },
+    {
+      "name": "Salomon S/Pro Delta BOA 120 Ski Boots Mens",
+      "url": "https://www.christysports.com/product/salomon-spro-delta-boa-120-ski-boots-mens/8201209.html",
+      "price_new": "473.97",
+      "price_old": "789.95",
+      "availability": "Check store",
+      "part": "Boots",
+      "store": "Christy Sports",
+      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dwb34eec0d/8201209_320_1.jpg?sw=600&sh=600",
+      "gender": "Men",
+      "technical_offers": [
+        {
+          "variant_id": "8201209",
+          "price": 473.97,
+          "compare": 789.95,
+          "available": null,
+          "specs": {
+            "flex": [
+              "Stiff (105\u2013120)"
+            ],
+            "closure": [
+              "BOA"
+            ],
+            "gender": [
+              "Men"
+            ]
+          }
+        }
+      ],
+      "technical_specs": {
+        "flex": [
+          "Stiff (105\u2013120)"
+        ],
+        "closure": [
+          "BOA"
+        ],
+        "gender": [
+          "Men"
+        ]
+      },
+      "brand": "Salomon"
+    },
+    {
+      "name": "Salomon S/Pro Alpha 110 Ski Boots",
+      "url": "https://www.christysports.com/product/salomon-spro-alpha-110-ski-boots/8111697.html",
+      "price_new": "377.97",
+      "price_old": "629.95",
+      "availability": "Check store",
+      "part": "Boots",
+      "store": "Christy Sports",
+      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dwcf14ca56/8111697_020_1.jpg?sw=600&sh=600",
+      "technical_offers": [
+        {
+          "variant_id": "8111697",
+          "price": 377.97,
+          "compare": 629.95,
+          "available": null,
+          "specs": {
+            "flex": [
+              "Stiff (105\u2013120)"
+            ]
+          }
+        }
+      ],
+      "technical_specs": {
+        "flex": [
+          "Stiff (105\u2013120)"
+        ]
+      },
+      "brand": "Salomon"
+    },
+    {
+      "name": "Dalbello Cabrio MV 95 3DWrap Ski Boots Womens",
+      "url": "https://www.christysports.com/product/dalbello-cabrio-mv-95-3dwrap-ski-boots-womens/8111760.html",
+      "price_new": "408.97",
+      "price_old": "679.99",
+      "availability": "Check store",
+      "part": "Boots",
+      "store": "Christy Sports",
+      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dw689b248d/8111760_330_1.jpg?sw=600&sh=600",
+      "gender": "Women",
+      "technical_offers": [
+        {
+          "variant_id": "8111760",
+          "price": 408.97,
+          "compare": 679.99,
+          "available": null,
+          "specs": {
+            "flex": [
+              "Medium (80\u2013100)"
+            ],
+            "last": [
+              "Medium (99\u2013101 mm)"
+            ],
+            "gender": [
+              "Women"
+            ]
+          }
+        }
+      ],
+      "technical_specs": {
+        "flex": [
+          "Medium (80\u2013100)"
+        ],
+        "last": [
+          "Medium (99\u2013101 mm)"
+        ],
+        "gender": [
+          "Women"
+        ]
+      },
+      "brand": "Dalbello"
+    },
+    {
+      "name": "Atomic Hawx Ultra 110 S GW Ski Boots",
+      "url": "https://www.christysports.com/product/atomic-hawx-ultra-110-s-gw-ski-boots/8107582.html",
+      "price_new": "299.97",
+      "price_old": "599.95",
+      "availability": "Check store",
+      "part": "Boots",
+      "store": "Christy Sports",
+      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dwf00da221/8107582_020_01.jpg?sw=600&sh=600",
+      "technical_offers": [
+        {
+          "variant_id": "8107582",
+          "price": 299.97,
+          "compare": 599.95,
+          "available": null,
+          "specs": {
+            "flex": [
+              "Stiff (105\u2013120)"
+            ],
+            "sole": [
+              "GripWalk"
+            ]
+          }
+        }
+      ],
+      "technical_specs": {
+        "flex": [
+          "Stiff (105\u2013120)"
+        ],
+        "sole": [
+          "GripWalk"
+        ]
+      },
+      "brand": "Atomic"
+    },
+    {
+      "name": "Head Formula 120 MV GW Ski Boots",
+      "url": "https://www.christysports.com/product/head-formula-120-mv-gw-ski-boots/8111530.html",
+      "price_new": "349.97",
+      "price_old": "699.00",
+      "availability": "Check store",
+      "part": "Boots",
+      "store": "Christy Sports",
+      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dwe30bb7b0/8111530_320_1.jpg?sw=600&sh=600",
+      "technical_offers": [
+        {
+          "variant_id": "8111530",
+          "price": 349.97,
+          "compare": 699.0,
+          "available": null,
+          "specs": {
+            "flex": [
+              "Stiff (105\u2013120)"
+            ],
+            "sole": [
+              "GripWalk"
+            ],
+            "last": [
+              "Medium (99\u2013101 mm)"
+            ]
+          }
+        }
+      ],
+      "technical_specs": {
+        "flex": [
+          "Stiff (105\u2013120)"
+        ],
+        "sole": [
+          "GripWalk"
+        ],
+        "last": [
+          "Medium (99\u2013101 mm)"
+        ]
+      },
+      "brand": "Head"
+    },
+    {
+      "name": "Rossignol Hi-Speed Pro 120 MV GW Ski Boots Mens",
+      "url": "https://www.christysports.com/product/rossignol-hi-speed-pro-120-mv-gw-ski-boots-mens/1041008.html",
+      "price_new": "300.97",
+      "price_old": "749.95",
+      "availability": "Check store",
+      "part": "Boots",
+      "store": "Christy Sports",
+      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dwcea62b18/1041008_020_1.jpg?sw=600&sh=600",
+      "gender": "Men",
+      "technical_offers": [
+        {
+          "variant_id": "1041008",
+          "price": 300.97,
+          "compare": 749.95,
+          "available": null,
+          "specs": {
+            "flex": [
+              "Stiff (105\u2013120)"
+            ],
+            "sole": [
+              "GripWalk"
+            ],
+            "last": [
+              "Medium (99\u2013101 mm)"
+            ],
+            "gender": [
+              "Men"
+            ]
+          }
+        }
+      ],
+      "technical_specs": {
+        "flex": [
+          "Stiff (105\u2013120)"
+        ],
+        "sole": [
+          "GripWalk"
+        ],
+        "last": [
+          "Medium (99\u2013101 mm)"
+        ],
+        "gender": [
+          "Men"
+        ]
+      },
+      "brand": "Rossignol"
+    },
+    {
+      "name": "Tecnica Mach1 HV 95 Ski Boots Womens",
+      "url": "https://www.christysports.com/product/tecnica-mach1-hv-95-ski-boots-womens/8100299.html",
+      "price_new": "389.97",
+      "price_old": "599.95",
+      "availability": "Check store",
+      "part": "Boots",
+      "store": "Christy Sports",
+      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dw58916e78/8100299_047_1.jpg?sw=600&sh=600",
+      "gender": "Women",
+      "technical_offers": [
+        {
+          "variant_id": "8100299",
+          "price": 389.97,
+          "compare": 599.95,
+          "available": null,
+          "specs": {
+            "flex": [
+              "Medium (80\u2013100)"
+            ],
+            "last": [
+              "Wide (102 mm and over)"
+            ],
+            "gender": [
+              "Women"
+            ]
+          }
+        }
+      ],
+      "technical_specs": {
+        "flex": [
+          "Medium (80\u2013100)"
+        ],
+        "last": [
+          "Wide (102 mm and over)"
+        ],
+        "gender": [
+          "Women"
+        ]
+      },
+      "brand": "Tecnica"
+    },
+    {
+      "name": "Tecnica Mach BOA MV 120 Ski Boots",
+      "url": "https://www.christysports.com/product/tecnica-mach-boa-mv-120-ski-boots/8201518.html",
+      "price_new": "480.97",
+      "price_old": "799.99",
+      "availability": "Check store",
+      "part": "Boots",
+      "store": "Christy Sports",
+      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dwcd42df2d/8201518_040_1.jpg?sw=600&sh=600",
+      "technical_offers": [
+        {
+          "variant_id": "8201518",
+          "price": 480.97,
+          "compare": 799.99,
+          "available": null,
+          "specs": {
+            "flex": [
+              "Stiff (105\u2013120)"
+            ],
+            "closure": [
+              "BOA"
+            ],
+            "last": [
+              "Medium (99\u2013101 mm)"
+            ]
+          }
+        }
+      ],
+      "technical_specs": {
+        "flex": [
+          "Stiff (105\u2013120)"
+        ],
+        "closure": [
+          "BOA"
+        ],
+        "last": [
+          "Medium (99\u2013101 mm)"
+        ]
+      },
+      "brand": "Tecnica"
     },
     {
       "name": "Salomon Shift Pro 100 AT Ski Boots Womens",
@@ -252322,89 +252274,6 @@
       "brand": "Salomon"
     },
     {
-      "name": "Tecnica Mach1 HV 95 Ski Boots Womens",
-      "url": "https://www.christysports.com/product/tecnica-mach1-hv-95-ski-boots-womens/8100299.html",
-      "price_new": "389.97",
-      "price_old": "599.95",
-      "availability": "Check store",
-      "part": "Boots",
-      "store": "Christy Sports",
-      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dw58916e78/8100299_047_1.jpg?sw=600&sh=600",
-      "gender": "Women",
-      "technical_offers": [
-        {
-          "variant_id": "8100299",
-          "price": 389.97,
-          "compare": 599.95,
-          "available": null,
-          "specs": {
-            "flex": [
-              "Medium (80\u2013100)"
-            ],
-            "last": [
-              "Wide (102 mm and over)"
-            ],
-            "gender": [
-              "Women"
-            ]
-          }
-        }
-      ],
-      "technical_specs": {
-        "flex": [
-          "Medium (80\u2013100)"
-        ],
-        "last": [
-          "Wide (102 mm and over)"
-        ],
-        "gender": [
-          "Women"
-        ]
-      },
-      "brand": "Tecnica"
-    },
-    {
-      "name": "Tecnica Mach BOA MV 120 Ski Boots",
-      "url": "https://www.christysports.com/product/tecnica-mach-boa-mv-120-ski-boots/8201518.html",
-      "price_new": "480.97",
-      "price_old": "799.99",
-      "availability": "Check store",
-      "part": "Boots",
-      "store": "Christy Sports",
-      "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dwcd42df2d/8201518_040_1.jpg?sw=600&sh=600",
-      "technical_offers": [
-        {
-          "variant_id": "8201518",
-          "price": 480.97,
-          "compare": 799.99,
-          "available": null,
-          "specs": {
-            "flex": [
-              "Stiff (105\u2013120)"
-            ],
-            "closure": [
-              "BOA"
-            ],
-            "last": [
-              "Medium (99\u2013101 mm)"
-            ]
-          }
-        }
-      ],
-      "technical_specs": {
-        "flex": [
-          "Stiff (105\u2013120)"
-        ],
-        "closure": [
-          "BOA"
-        ],
-        "last": [
-          "Medium (99\u2013101 mm)"
-        ]
-      },
-      "brand": "Tecnica"
-    },
-    {
       "name": "Atomic Hawx Prime 105 S Ski Boots Womens",
       "url": "https://www.christysports.com/product/atomic-hawx-prime-105-s-ski-boots-womens/8101069.html",
       "price_new": "240.97",
@@ -252475,17 +252344,6 @@
           }
         },
         {
-          "variant_id": "8101847",
-          "price": 180.97,
-          "compare": 299.99,
-          "available": null,
-          "specs": {
-            "din": [
-              "11\u201313"
-            ]
-          }
-        },
-        {
           "variant_id": "8111772",
           "price": 180.97,
           "compare": 299.99,
@@ -252509,12 +252367,6 @@
           "price_new": "180.97",
           "price_old": "299.99",
           "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dwe478c41b/0455830_000_1.jpg?sw=600&sh=600"
-        },
-        {
-          "url": "https://www.christysports.com/product/marker-griffon-13-id-ski-bindings/8101847.html",
-          "price_new": "180.97",
-          "price_old": "299.99",
-          "image": "https://www.christysports.com/dw/image/v2/BGBB_PRD/on/demandware.static/-/Sites-master-winter/default/dw37dd7306/8101847_020_1.jpg?sw=600&sh=600"
         },
         {
           "url": "https://www.christysports.com/product/marker-griffon-13-id-ski-bindings/8111772.html",
@@ -253139,6 +252991,48 @@
         ]
       },
       "gender": "Men"
+    },
+    {
+      "name": "Dynastar M Cross 82 Ski System with XP 11 GW Bindings (Women's) - 2026 WINTER",
+      "url": "https://www.peterglenn.com/dynastar-m-cross-82-ski-system-with-xp-11-gw-bindings-women-s-2026-winter/",
+      "price_new": "454.97",
+      "price_old": "800.00",
+      "availability": "Check store",
+      "part": "Skis",
+      "store": "Peter Glenn",
+      "brand": "Dynastar",
+      "image": "https://cdn11.bigcommerce.com/s-gvjzgt2kex/images/stencil/500x659/products/10566/198297/146494_LG__17493.1758035449.jpg?c=1",
+      "technical_offers": [
+        {
+          "variant_id": "10566",
+          "price": 454.97,
+          "compare": 800.0,
+          "available": null,
+          "specs": {
+            "waist": [
+              "Under 85 mm"
+            ],
+            "bindings": [
+              "Included"
+            ],
+            "gender": [
+              "Women"
+            ]
+          }
+        }
+      ],
+      "technical_specs": {
+        "waist": [
+          "Under 85 mm"
+        ],
+        "bindings": [
+          "Included"
+        ],
+        "gender": [
+          "Women"
+        ]
+      },
+      "gender": "Women"
     },
     {
       "name": "Elan Wingman 83 Ti Ski System with ELX 11 GW Bindings (Men's) - 2026 WINTER",
@@ -253819,6 +253713,42 @@
       "gender": "Men"
     },
     {
+      "name": "Atomic Bent JR Ski System with L6 GW Bindings (Kids') - 2027 WINTER",
+      "url": "https://www.peterglenn.com/atomic-bent-jr-ski-system-with-l6-gw-bindings-kids-2027-winter/",
+      "price_new": "399.95",
+      "price_old": "480.00",
+      "availability": "Check store",
+      "part": "Skis",
+      "store": "Peter Glenn",
+      "brand": "Atomic",
+      "image": "https://cdn11.bigcommerce.com/s-gvjzgt2kex/images/stencil/500x659/products/11750/215804/148033_LG__99773.1772557805.jpg?c=1",
+      "technical_offers": [
+        {
+          "variant_id": "11750",
+          "price": 399.95,
+          "compare": 480.0,
+          "available": null,
+          "specs": {
+            "bindings": [
+              "Included"
+            ],
+            "gender": [
+              "Kids"
+            ]
+          }
+        }
+      ],
+      "technical_specs": {
+        "bindings": [
+          "Included"
+        ],
+        "gender": [
+          "Kids"
+        ]
+      },
+      "gender": "Kids"
+    },
+    {
       "name": "Atomic Maverick 84 Ski System with M10 GW Bindings (Men's) - 2027 WINTER",
       "url": "https://www.peterglenn.com/atomic-maverick-84-ski-system-with-m10-gw-bindings-men-s-2027-winter/",
       "price_new": "549.95",
@@ -254159,42 +254089,6 @@
         ]
       },
       "gender": "Men"
-    },
-    {
-      "name": "Atomic Bent JR Ski System with L6 GW Bindings (Kids') - 2027 WINTER",
-      "url": "https://www.peterglenn.com/atomic-bent-jr-ski-system-with-l6-gw-bindings-kids-2027-winter/",
-      "price_new": "399.95",
-      "price_old": "480.00",
-      "availability": "Check store",
-      "part": "Skis",
-      "store": "Peter Glenn",
-      "brand": "Atomic",
-      "image": "https://cdn11.bigcommerce.com/s-gvjzgt2kex/images/stencil/500x659/products/11750/215804/148033_LG__99773.1772557805.jpg?c=1",
-      "technical_offers": [
-        {
-          "variant_id": "11750",
-          "price": 399.95,
-          "compare": 480.0,
-          "available": null,
-          "specs": {
-            "bindings": [
-              "Included"
-            ],
-            "gender": [
-              "Kids"
-            ]
-          }
-        }
-      ],
-      "technical_specs": {
-        "bindings": [
-          "Included"
-        ],
-        "gender": [
-          "Kids"
-        ]
-      },
-      "gender": "Kids"
     },
     {
       "name": "Atomic Redster Q7.8 Revoshock Ski System with M12 GW Bindings (Men's) - 2027 WINTER",
@@ -265180,6 +265074,48 @@
       "gender": "Men"
     },
     {
+      "name": "Salomon Strive 14 GW 115 Ski Bindings - 2026 WINTER",
+      "url": "https://www.peterglenn.com/salomon-strive-14-gw-115-ski-bindings-2026-winter/",
+      "price_new": "279.95",
+      "price_old": "325.00",
+      "availability": "Check store",
+      "part": "Bindings",
+      "store": "Peter Glenn",
+      "brand": "Salomon",
+      "image": "https://cdn11.bigcommerce.com/s-gvjzgt2kex/images/stencil/500x659/products/9028/122664/128163_BLACK_LG__85228.1740146644.jpg?c=1",
+      "technical_offers": [
+        {
+          "variant_id": "9028",
+          "price": 279.95,
+          "compare": 325.0,
+          "available": null,
+          "specs": {
+            "din": [
+              "14 and up"
+            ],
+            "sole": [
+              "GripWalk"
+            ],
+            "gender": [
+              "Men"
+            ]
+          }
+        }
+      ],
+      "technical_specs": {
+        "din": [
+          "14 and up"
+        ],
+        "sole": [
+          "GripWalk"
+        ],
+        "gender": [
+          "Men"
+        ]
+      },
+      "gender": "Men"
+    },
+    {
       "name": "Tyrolia Attack 14 95 GW Ski Bindings (Red) - 2026 WINTER",
       "url": "https://www.peterglenn.com/tyrolia-attack-14-95-gw-ski-binding-red-2026-winter/",
       "price_new": "279.00",
@@ -265570,48 +265506,6 @@
           "GripWalk"
         ]
       }
-    },
-    {
-      "name": "Salomon Strive 14 GW 115 Ski Bindings - 2026 WINTER",
-      "url": "https://www.peterglenn.com/salomon-strive-14-gw-115-ski-bindings-2026-winter/",
-      "price_new": "279.95",
-      "price_old": "325.00",
-      "availability": "Check store",
-      "part": "Bindings",
-      "store": "Peter Glenn",
-      "brand": "Salomon",
-      "image": "https://cdn11.bigcommerce.com/s-gvjzgt2kex/images/stencil/500x659/products/9028/122664/128163_BLACK_LG__85228.1740146644.jpg?c=1",
-      "technical_offers": [
-        {
-          "variant_id": "9028",
-          "price": 279.95,
-          "compare": 325.0,
-          "available": null,
-          "specs": {
-            "din": [
-              "14 and up"
-            ],
-            "sole": [
-              "GripWalk"
-            ],
-            "gender": [
-              "Men"
-            ]
-          }
-        }
-      ],
-      "technical_specs": {
-        "din": [
-          "14 and up"
-        ],
-        "sole": [
-          "GripWalk"
-        ],
-        "gender": [
-          "Men"
-        ]
-      },
-      "gender": "Men"
     },
     {
       "name": "Tyrolia Attack 14 GW 95 Ski Bindings - 2025 WINTER",
