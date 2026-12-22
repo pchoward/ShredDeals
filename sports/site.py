@@ -18,14 +18,19 @@ def metadata(sport=None):
     title = f"ShredDeals · {sport.label} deals" if sport else "ShredDeals · Gear on sale"
     description = DESCRIPTIONS[sport.id] if sport else TAGLINE
     url = f"{SITE_URL}/{sport.page_path if sport else ''}"
-    return "\n".join((
+    tags = [
         f"<title>{escape(title)}</title>",
         f'<meta name="description" content="{escape(description)}">',
+    ]
+    if sport is not None:
+        tags.append('<meta name="robots" content="noindex, follow">')
+    tags.extend((
         f'<meta property="og:title" content="{escape(title)}">',
         f'<meta property="og:description" content="{escape(description)}">',
         '<meta property="og:type" content="website">',
         f'<meta property="og:url" content="{escape(url)}">',
     ))
+    return "\n".join(tags)
 
 
 def sport_link(sport_id, label, href, current, *, tab=False):

@@ -74,6 +74,11 @@ def render_shell(config, asset_prefix='', *, publisher_pages=True):
         )
         template = template.replace('<span class="preview-badge">Development prototype</span>', '')
         if publisher_pages:
+            hub_links = ''.join(
+                f'<a href="/{escape(sport["id"])}/">{escape(sport["label"])}</a>'
+                for sport in config['sports']
+                if sport['id'] != 'top'
+            )
             template = template.replace(
                 '<!-- publisher-navigation -->',
                 '<footer><nav class="publisher-links" aria-label="About ShredDeals">'
@@ -81,8 +86,18 @@ def render_shell(config, asset_prefix='', *, publisher_pages=True):
                 '<a href="/guides/">Guides</a><a href="/contact/">Contact</a>'
                 '<a href="/privacy/">Privacy</a><a href="/terms/">Terms</a>'
                 '<a href="/affiliate-disclosure/">Affiliate disclosure</a></nav></footer>',
+            ).replace(
+                '<!-- site-hub-footer -->',
+                '<footer class="site-hub-footer">'
+                '<nav class="site-hub-links" aria-label="Browse deals by sport">'
+                '<span class="site-hub-label">Deals by sport:</span>'
+                f'{hub_links}'
+                '<span class="site-hub-sep" aria-hidden="true">·</span>'
+                '<a href="/guides/">Guides</a>'
+                '<a href="/about/">About</a>'
+                '</nav></footer>',
             )
-    template = template.replace('<!-- publisher-navigation -->', '')
+    template = template.replace('<!-- publisher-navigation -->', '').replace('<!-- site-hub-footer -->', '')
     template = template.replace('__TAGLINE__', f'<h1 class="site-tagline">{escape(TAGLINE)}</h1>' if production
                                 else '<h1 class="sr-only">ShredDeals</h1>')
     home_description = (

@@ -57,6 +57,8 @@ class LandingPageTests(unittest.TestCase):
         self.assertNotIn("cloudflareinsights", page)
 
     def test_sitemap_lists_fixed_pages_hubs_and_landing_pages(self):
+        from xml.etree import ElementTree
+
         sitemap = (self.out / "sitemap.xml").read_text(encoding="utf-8")
         locs = re.findall(r"<loc>(.*?)</loc>", sitemap)
         self.assertIn("https://shreddeals.com/", locs)
@@ -64,6 +66,13 @@ class LandingPageTests(unittest.TestCase):
         self.assertIn("https://shreddeals.com/mtb/helmets/", locs)
         self.assertEqual(len(locs), len(set(locs)))
         self.assertEqual(len(locs), len(landing_pages.STATIC_PAGES) + len(self.paths))
+        root = ElementTree.fromstring(sitemap)
+        url_nodes = root.findall("{http://www.sitemaps.org/schemas/sitemap/0.9}url")
+        self.assertEqual(len(url_nodes), len(locs))
+        for node in url_nodes:
+            lastmod = node.find("{http://www.sitemaps.org/schemas/sitemap/0.9}lastmod")
+            self.assertIsNotNone(lastmod)
+            self.assertRegex(lastmod.text or "", r"^\d{4}-\d{2}-\d{2}$")
 
     def test_cli_reads_built_site_in_place_and_populates_hubs_and_sitemap(self):
         with tempfile.TemporaryDirectory() as tmp:
