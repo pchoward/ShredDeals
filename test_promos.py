@@ -334,6 +334,7 @@ class WorkflowTests(unittest.TestCase):
         # this run finishes (track 8 step 2; owner, 2026-11-30: new codes show
         # at once). Never scraped data: catalogs/ and the root data files stay.
         self.assertEqual(adds, ["git add promos.json",
+                                "if [ -e sitewide_sales.json ]; then git add sitewide_sales.json; fi",
                                 "if [ -e docs/promo-health.md ]; then git add docs/promo-health.md; fi"])
         deploy = (Path(__file__).parent / ".github/workflows/deploy-pages.yml").read_text(encoding="utf-8")
         self.assertIn('- "Promo codes"', deploy)

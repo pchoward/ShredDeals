@@ -56,10 +56,11 @@ Each data folder holds the same state files:
   the page can be rebuilt without scraping.
 - `scrape_health.json`, `feed_summary.json`, `drift_*.json`: per-store health
   and the guards that keep a short read from wiping a store.
-- `site_sales.json`, `sale_events.json`: inferred store-wide sales
-  (`site_sales.py`, `sale_events.py`).
+- `site_sales.json`: daily listing counts per Skate store (`site_sales.py`).
+- `sale_events.json`: sales inferred from price cuts (`sale_events.py`).
 
-Repository-root extras: `promos.json` (store-wide codes) and
+Repository-root extras: `promos.json` (store-wide codes),
+`sitewide_sales.json` (site-wide offers with their dates) and
 `sale_sections.json`. Tactics' product-page specs are cached in
 `catalogs/snowboard/tactics_specs.json`.
 
@@ -194,8 +195,9 @@ read is kept up to three days and never past its end date. Each run writes
 `promos.json` and `docs/promo-health.md` (`promo_health.py`: near misses,
 silent newsletter stores, dropped mail, browser read). A changed
 `promos.json` is committed, and the deploy that follows rebuilds every page.
-Inferred site-wide sales (`site_sales.py`, `sale_events.py`) come from the
-scrape data itself, not from this job.
+The same run logs offers that cover a store's whole site in
+`sitewide_sales.json` (`site_sales.py`), which the "last site-wide sale" lines
+read. Price-cut sales (`sale_events.py`) come from the scrape data instead.
 
 ## 5. Worker, alerts and D1
 

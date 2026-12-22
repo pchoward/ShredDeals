@@ -144,7 +144,7 @@ class PageTest(unittest.TestCase):
         self.assertIn("Sale history", html)
         self.assertIn("Extra 20% off 72 of 83 deals we track · Sep 3 - Sep 11 (Labor Day)", html)
         self.assertEqual(page._sale_history_html({}, "2026-11-06"), "")
-        self.assertIn("Sale history", page._activity_html([], "2026-11-06T10:00:00", html))
+        self.assertIn("Sale history", page._activity_html([], html))
 
 
 if __name__ == "__main__":

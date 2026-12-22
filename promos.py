@@ -40,6 +40,8 @@ import urllib.parse
 import urllib.request
 import urllib.robotparser
 
+import site_sales
+
 logger = logging.getLogger("promos")
 
 import os as _os
@@ -1157,10 +1159,11 @@ _CONFIRM_MAIL = re.compile(
     re.I)
 
 
-def newsletter_promos(mail, today=None, outcomes=None):
+def newsletter_promos(mail, today=None, outcomes=None, received_out=None):
     """Current promos from stored store mail, newest mail first per code.
     ``outcomes``: a list each mail's non-PII processing record is added to,
-    for the promo health report."""
+    for the promo health report. ``received_out``: a dict given each returned
+    promo's mail date, {(store, code): date}."""
     today = today or datetime.date.today()
     current = {}
     for entry in sorted(mail or [], key=lambda e: e.get("received_at") or 0):
@@ -1214,6 +1217,8 @@ def newsletter_promos(mail, today=None, outcomes=None):
                 continue
             published += 1
             current[(store, promo["code"])] = dict(promo, store=store, url=home, sports=list(sport_ids), source="email")
+            if received_out is not None:
+                received_out[(store, promo["code"])] = received
         if outcomes is not None:
             outcomes.append({"store": store, "received": received, "subject": subject,
                              "text": body_raw, "found": len(found), "valid_found": valid_found,
@@ -1400,12 +1405,19 @@ def run(stores=None, today=None, path=PATH, fetch=None, sleep=time.sleep, captur
                         page_promos.append(deal)
                 for promo in page_promos:
                     found.append(dict(promo, store=name, url=str(page["url"]), via="browser", sports=sorted(sport_ids)))
+        # Site-wide offers are logged with the day they were seen, so the page
+        # can say when a store's last site-wide sale was (site_sales.py).
+        seen = [(promo, today) for promo in found]
         mail = saved_newsletters()
         outcomes = []
         if mail is not None:
-            mailed = newsletter_promos(mail, today, outcomes=outcomes)
+            received = {}
+            mailed = newsletter_promos(mail, today, outcomes=outcomes, received_out=received)
             logger.info("Newsletters: %s mails, %s current offers", len(mail), len(mailed))
             found.extend(mailed)
+            # Mail counts for its own day; with an end date, up to today.
+            seen.extend((promo, today if promo.get("ends") else received[(promo["store"], promo["code"])])
+                        for promo in mailed)
         current = merge(previous, found, read, today, unseen_by_browser)
         reports = saved_reports() or []
         for promo in [p for p in current if p.get("code") and _reported(p, reports)]:
@@ -1414,6 +1426,8 @@ def run(stores=None, today=None, path=PATH, fetch=None, sleep=time.sleep, captur
         with open(path, "w", encoding="utf-8") as handle:
             json.dump({"updated": today.isoformat(), "promos": current}, handle, indent=1, ensure_ascii=False)
             handle.write("\n")
+        site_sales.update_offers([(promo, day) for promo, day in seen if not _rejected(promo)], today,
+                                 _os.path.join(_os.path.dirname(_os.path.abspath(path)), "sitewide_sales.json"))
         logger.info("Promo codes: %s current (%s of %s stores read)", len(current), len(read), len(stores))
         if health_path:
             try:

@@ -140,6 +140,8 @@ jobs:
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
           git add promos.json
+          # When each store last had a site-wide sale (site_sales.py).
+          if [ -e sitewide_sales.json ]; then git add sitewide_sales.json; fi
           # The promo health report (Wave D, D-C4) is committed on its own
           # when nothing else changed.
           if [ -e docs/promo-health.md ]; then git add docs/promo-health.md; fi
