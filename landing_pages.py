@@ -220,6 +220,8 @@ def build(out_dir, root=None):
     out = Path(out_dir)
     source = out if root is None else Path(root)
     paths = []
+    lastmod_by_path = {}
+    sport_dates = []
     for sport in sports.SPORTS.values():
         if not sport.listed:
             continue
@@ -227,6 +229,7 @@ def build(out_dir, root=None):
         if not catalog:
             continue
         updated = str(catalog.get("generated") or datetime.date.today().isoformat())[:10]
+        sport_dates.append(updated)
         entries = []
         for category in sorted(categories, key=lambda c: c.get("order", 0)):
             heading = category["category"]
@@ -240,15 +243,21 @@ def build(out_dir, root=None):
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(page, encoding="utf-8")
             paths.append(path)
+            lastmod_by_path[path] = updated
             entries.append((heading, path, len(deals)))
         if entries:
             path, page = hub_page(sport, entries, updated)
             (out / sport.id).mkdir(parents=True, exist_ok=True)
             (out / sport.id / "index.html").write_text(page, encoding="utf-8")
             paths.append(path)
-    urls = [ORIGIN + "/" + page for page in STATIC_PAGES] + [ORIGIN + path for path in sorted(paths)]
+            lastmod_by_path[path] = updated
+    site_updated = max(sport_dates) if sport_dates else datetime.date.today().isoformat()
+    entries = [(ORIGIN + "/" + page, site_updated) for page in STATIC_PAGES] + [
+        (ORIGIN + path, lastmod_by_path[path]) for path in sorted(paths)
+    ]
     sitemap = ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-               + "".join(f"  <url><loc>{esc(url)}</loc></url>\n" for url in urls) + "</urlset>\n")
+               + "".join(f"  <url><loc>{esc(url)}</loc><lastmod>{esc(lastmod)}</lastmod></url>\n"
+                         for url, lastmod in entries) + "</urlset>\n")
     (out / "sitemap.xml").write_text(sitemap, encoding="utf-8")
     return paths
 

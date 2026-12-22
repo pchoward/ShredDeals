@@ -169,11 +169,23 @@ class ProductionNavigationTests(unittest.TestCase):
             self.assertEqual(len(soup.select('noscript a')), len(sports.SPORTS) + 1)
             self.assertEqual(soup.select_one('#myStuffStatus').text, '')
             self.assertEqual(soup.select_one('#catalogLoadingStatus').text, '')
+            self.assertIsNone(soup.select_one('meta[name="robots"]'))
+            hub_footer = soup.select_one('footer.site-hub-footer')
+            self.assertIsNotNone(hub_footer)
+            self.assertIsNone(hub_footer.find_parent(id='closedPanels'))
+            self.assertFalse(hub_footer.has_attr('hidden'))
+            self.assertFalse(hub_footer.has_attr('data-nosnippet'))
+            hub_hrefs = {a['href'] for a in hub_footer.select('.site-hub-links a')}
+            expected_hubs = {f'/{sport.id}/' for sport in sports.SPORTS.values()} | {'/guides/', '/about/'}
+            self.assertTrue(expected_hubs <= hub_hrefs, hub_hrefs)
         for sport in sports.SPORTS.values():
             with self.subTest(sport=sport.id):
                 html = build_report_html({}, {}, sport=sport, generated_at='2026-10-31T10:00:00+00:00')
-                check_page(html, f'ShredDeals · {sport.label} deals', sport.page_path,
-                           '.catalog-sport-links a', sport.label)
+                soup = check_page(html, f'ShredDeals · {sport.label} deals', sport.page_path,
+                                  '.catalog-sport-links a', sport.label)
+                robots = soup.select_one('meta[name="robots"]')
+                self.assertIsNotNone(robots)
+                self.assertEqual(robots['content'], 'noindex, follow')
 
     def test_closed_homepage_drawers_follow_the_catalog_in_source_order(self):
         with tempfile.TemporaryDirectory() as directory:
