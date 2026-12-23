@@ -1,5 +1,5 @@
 {
-  "scanned_at": "2026-12-22T19:59:40+00:00",
+  "scanned_at": "2026-12-23T19:39:22+00:00",
   "stores": {
     "Exodus": {
       "excluded": {
@@ -68,8 +68,15 @@
           ]
         },
         "another sport's clothing": {
-          "count": 27,
+          "count": 31,
           "samples": [
+            {
+              "name": "Howl Workwear Jacket - Tan",
+              "pct": 20,
+              "price": "224.00",
+              "url": "https://exodusrideshop.com/products/howl-workwear-jacket-tan",
+              "was": "280.00"
+            },
             {
               "name": "Volcom Enson Insulated Riding Flannel - Blue",
               "pct": 21,
@@ -83,13 +90,6 @@
               "price": "109.95",
               "url": "https://exodusrideshop.com/products/volcom-enson-insulated-riding-flannel-black",
               "was": "140.00"
-            },
-            {
-              "name": "Smooth Tortoise Shellz Snowboard Pants",
-              "pct": 30,
-              "price": "126.95",
-              "url": "https://exodusrideshop.com/products/smooth-tortoise-shellz-snowboard-pants",
-              "was": "181.95"
             }
           ]
         },
@@ -120,8 +120,8 @@
           ]
         }
       },
-      "marked_down": 544,
-      "products": 1446,
+      "marked_down": 558,
+      "products": 1459,
       "sold_out": 5,
       "unmapped_samples": {
         "Belts": [
@@ -248,6 +248,29 @@
             "price": "3.95",
             "url": "https://exodusrideshop.com/products/exodus-phillips-allen-combo-skateboard-hardware-black-gold",
             "was": "6.00"
+          }
+        ],
+        "Helmets": [
+          {
+            "name": "Pro-Tec Classic Lite W/MIPS Helmet - Matte Cement",
+            "pct": 20,
+            "price": "79.95",
+            "url": "https://exodusrideshop.com/products/pro-tec-classic-lite-w-mips-helmet-matte-cement",
+            "was": "99.95"
+          },
+          {
+            "name": "Pro-Tec Old School Skate Helmet - Matte Seaweed",
+            "pct": 36,
+            "price": "35.00",
+            "url": "https://exodusrideshop.com/products/pro-tec-old-school-skate-helmet-matte-seaweed",
+            "was": "55.00"
+          },
+          {
+            "name": "Pro-Tec Old School Skate Helmet- Gloss White",
+            "pct": 55,
+            "price": "25.00",
+            "url": "https://exodusrideshop.com/products/pro-tec-old-school-skate-helmet-gloss-white",
+            "was": "55.00"
           }
         ],
         "Jeans": [
@@ -436,15 +459,6 @@
             "was": "279.95"
           }
         ],
-        "Snowboard Gloves": [
-          {
-            "name": "Crab Grab Slush Glove Snowboard Gloves - BlackRed",
-            "pct": 42,
-            "price": "32.00",
-            "url": "https://exodusrideshop.com/products/crab-grab-slush-glove-snowboard-gloves-blackred",
-            "was": "55.00"
-          }
-        ],
         "Snowboard Helmets": [
           {
             "name": "Pro-Tec JR. Classic Certified Snowboard Helmet - Cool Blue",
@@ -601,13 +615,6 @@
         ],
         "Women's Snowboard Boots": [
           {
-            "name": "Vans Women's Encore Pro Snowboard Boots - Black/Marshmallow",
-            "pct": 40,
-            "price": "185.95",
-            "url": "https://exodusrideshop.com/products/vans-womens-encore-pro-snowboard-boots-black-marshmallow-copy",
-            "was": "310.00"
-          },
-          {
             "name": "DC Women's Phase BOA 2026 Snowboard Boots - Grey",
             "pct": 40,
             "price": "165.00",
@@ -673,15 +680,15 @@
           4
         ],
         [
+          "Helmets",
+          4
+        ],
+        [
           "Toddler Shoes",
           3
         ],
         [
           "Snowboard Boots",
-          3
-        ],
-        [
-          "Women's Snowboard Boots",
           3
         ],
         [
@@ -698,6 +705,10 @@
         ],
         [
           "Wallets",
+          2
+        ],
+        [
+          "Women's Snowboard Boots",
           2
         ],
         [
@@ -738,10 +749,6 @@
         ],
         [
           "Random Stuff",
-          1
-        ],
-        [
-          "Helmets",
           1
         ],
         [
@@ -839,9 +846,9 @@
           ]
         }
       },
-      "marked_down": 216,
+      "marked_down": 217,
       "products": 271,
-      "sold_out": 49,
+      "sold_out": 48,
       "unmapped_samples": {
         "(none)": [
           {
@@ -1067,20 +1074,13 @@
             "price": "67.00",
             "url": "https://kineticskateboarding.com/products/volcom-v-science-full-zip-camouflage",
             "was": "109.95"
-          },
-          {
-            "name": "Public General 2026 (154CM Wide)",
-            "pct": 21,
-            "price": "339.00",
-            "url": "https://kineticskateboarding.com/products/public-general-2026-154-wide",
-            "was": "429.00"
           }
         ]
       },
       "unmapped_types": [
         [
           "Footwear",
-          112
+          113
         ],
         [
           "Apparel",
@@ -1089,10 +1089,6 @@
         [
           "Skateboards",
           4
-        ],
-        [
-          "Snowboards",
-          3
         ],
         [
           "(none)",
@@ -1104,6 +1100,10 @@
         ],
         [
           "Default",
+          2
+        ],
+        [
+          "Snowboards",
           2
         ],
         [
@@ -1163,8 +1163,8 @@
         }
       },
       "marked_down": 340,
-      "products": 1346,
-      "sold_out": 143,
+      "products": 1347,
+      "sold_out": 142,
       "unmapped_samples": {
         "Apparel Accessory": [
           {
@@ -1235,6 +1235,13 @@
             "price": "57.95",
             "url": "https://nhsskatedirect.com/products/8-5in-x-31-1in-possessed-head-feelbase-santa-cruz-skateboard-deck",
             "was": "77.95"
+          },
+          {
+            "name": "9.00in Sam Hitz Cobra Shaped Creature Skateboard Deck",
+            "pct": 26,
+            "price": "60.95",
+            "url": "https://nhsskatedirect.com/products/9-00in-x-31-94in-hitz-cobra-pro-creature-skateboard-deck",
+            "was": "81.95"
           }
         ],
         "General Accessories": [
@@ -1419,12 +1426,12 @@
           3
         ],
         [
-          "Bearing",
+          "Decks",
           2
         ],
         [
-          "Decks",
-          1
+          "Bearing",
+          2
         ],
         [
           "Top",
@@ -1480,8 +1487,8 @@
           ]
         }
       },
-      "marked_down": 260,
-      "products": 276,
+      "marked_down": 263,
+      "products": 279,
       "sold_out": 6,
       "unmapped_samples": {
         "Accessory": [
@@ -1534,6 +1541,13 @@
         ],
         "Shoes": [
           {
+            "name": "Adidas Adistar Control 5 x Hardies Shoes",
+            "pct": 38,
+            "price": "80.00",
+            "url": "https://skateparkoftampa.com/products/adidas-adistar-control-5-x-hardies-shoes",
+            "was": "130.00"
+          },
+          {
             "name": "Adidas Aloha Super Legend Ink Crystal White Shoes",
             "pct": 40,
             "price": "60.00",
@@ -1545,13 +1559,6 @@
             "pct": 29,
             "price": "60.00",
             "url": "https://skateparkoftampa.com/products/adidas-busenitz-pro-grey-one-shoes",
-            "was": "85.00"
-          },
-          {
-            "name": "Adidas Busenitz Preloved Brown Shoes",
-            "pct": 29,
-            "price": "60.00",
-            "url": "https://skateparkoftampa.com/products/adidas-busenitz-preloved-brown-shoes",
             "was": "85.00"
           }
         ],
@@ -1607,7 +1614,7 @@
       "unmapped_types": [
         [
           "Shoes",
-          118
+          121
         ],
         [
           "Sticker",
