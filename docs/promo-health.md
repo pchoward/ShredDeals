@@ -8,7 +8,7 @@ Written by every promo check (`promo-check.yml`, `promo_health.py`). Last check:
 - Store pages read: 61 of 61.
 - Store page read issues: 1 blocked (distinguished from stores with no active promo).
 - Browser read: 6 read, 6 blocked, 0 failed.
-- Store mail: 149 mails from the last 45 days.
+- Store mail: 152 mails from the last 45 days.
 
 ## Offers now
 
@@ -16,7 +16,7 @@ Written by every promo check (`promo-check.yml`, `promo_health.py`). Last check:
 |---|---|---|---|---|
 | Aspen Ski and Board | 20% off full-price clothing & accessories with code SAVE20 | ski, snowboard | store page | 2026-12-19 |
 | Cambria | 10% off with code LEATT10 | bmx, mtb | mail | 2026-12-18 |
-| Competitive Cyclist | Up to 20% off full-price items with code WINTERWATTS | mtb | mail | 2026-12-13 |
+| Competitive Cyclist | Up to 20% off full-price items with code WINTERWATTS, until Dec 23 | mtb | mail | 2026-12-13 |
 | Dan's Comp | $30 off, orders $125+ with code DEC1226 | bmx | mail | 2026-11-30 |
 | Dan's Comp | $30 off, orders $350+ with code DEC3026 | bmx | mail | 2026-11-30 |
 | Dan's Comp | $12 off, orders $50+ with code DEC526 | bmx | mail | 2026-11-30 |
@@ -32,6 +32,7 @@ Sale wording that gave no offer. Check whether it's a sale the rules miss; sign-
 
 | Where | Store | What | Sale word |
 |---|---|---|---|
+| Mail 2026-12-23 | Bicycle Warehouse | Still Need a Gift? 🎄 | sitewide |
 | Mail 2026-12-22 | Christy Sports | Last-Minute Gifts. 10% Bundle Savings! | extra 10% |
 | Mail 2026-12-21 | Competitive Cyclist | Want to earn 20% cash back on select bikes? 🚲 | members get 20% |
 | Mail 2026-12-21 | Christy Sports | Plan your ski trip today and save 30% off | extra 10% |
@@ -66,11 +67,11 @@ Stores that could not be read cleanly over plain HTTP (not counted as zero-promo
 ## Inbox
 
 - Worker intake (Worker `ec17a5aae465`): confirmation forwarding enabled; drop logging (`0005`) verified; 67 domains, 52 pinned Shopify shop IDs.
-- Received: **0** today, **65** in the last 7 days, **149** in the last 45 days.
-- Processed: **149** mails (12 welcome skipped, 3 confirmation notices, 37 yielded offers, 7 near misses in last 7d).
+- Received: **3** today, **68** in the last 7 days, **152** in the last 45 days.
+- Processed: **152** mails (12 welcome skipped, 3 confirmation notices, 38 yielded offers, 8 near misses in last 7d).
 - Published & excluded: **7** active email offers listed; 37 expired/stale and 0 welcome codes filtered out.
 - Rejected / intake alerts (30d): **3** (unknown_sender: 3).
-- Subscription coverage (64 stores): **27** active (<14d), **0** gone silent (>=14d), **37** never received (0 mails).
+- Subscription coverage (64 stores): **28** active (<14d), **0** gone silent (>=14d), **36** never received (0 mails).
 
 | Store | Last mail | Mails | Last offer | Offers now | Status |
 |---|---|---|---|---|---|
@@ -79,7 +80,6 @@ Stores that could not be read cleanly over plain HTTP (not counted as zero-promo
 | 7mesh | never | 0 | — | 0 | never received |
 | Alpinestars | never | 0 | — | 0 | never received |
 | Aspen Ski and Board | never | 0 | — | 0 | never received |
-| Bicycle Warehouse | never | 0 | — | 0 | never received |
 | Bike Mart | never | 0 | — | 0 | never received |
 | Circuit BMX | never | 0 | — | 0 | never received |
 | Dakine | never | 0 | — | 0 | never received |
@@ -114,12 +114,13 @@ Stores that could not be read cleanly over plain HTTP (not counted as zero-promo
 | 45NRTH | 2026-12-17 | 5 | — | 0 | active |
 | Albe's BMX | 2026-12-17 | 3 | — | 0 | active |
 | Bern | 2026-12-18 | 1 | — | 0 | active |
+| Bicycle Warehouse | 2026-12-23 | 1 | — | 0 | active |
 | Bikes Online | 2026-12-16 | 2 | — | 0 | active |
 | Cambria | 2026-12-20 | 8 | 2026-12-17 | 1 | active |
 | CCS | 2026-12-22 | 8 | — | 0 | active |
 | Christy Sports | 2026-12-22 | 6 | — | 0 | active |
 | Colorado Cyclist | 2026-12-20 | 4 | 2026-12-14 | 0 | active |
-| Competitive Cyclist | 2026-12-22 | 39 | 2026-12-22 | 1 | active |
+| Competitive Cyclist | 2026-12-23 | 41 | 2026-12-23 | 1 | active |
 | Dan's Comp | 2026-12-19 | 12 | 2026-12-19 | 3 | active |
 | Endura | 2026-12-21 | 1 | — | 0 | active |
 | evo | 2026-12-16 | 1 | — | 0 | active |
