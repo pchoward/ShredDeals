@@ -96205,14 +96205,14 @@
           }
         },
         "Bicycle Warehouse_Bikes": {
-          "count": 28,
+          "count": 27,
           "failed": false,
           "diagnostics": {
             "expected_count": 28.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 1.0,
-            "actual_count": 28,
-            "percentage_change": 0.0,
+            "actual_count": 27,
+            "percentage_change": -3.6,
             "reason": "normal_variation"
           }
         },
@@ -96463,14 +96463,14 @@
           }
         },
         "Bike Mart_Tires": {
-          "count": 244,
+          "count": 246,
           "failed": false,
           "diagnostics": {
             "expected_count": 261.5,
             "baseline_samples": 14,
             "median_absolute_deviation": 3.5,
-            "actual_count": 244,
-            "percentage_change": -6.7,
+            "actual_count": 246,
+            "percentage_change": -5.9,
             "reason": "normal_variation"
           }
         },
@@ -98984,7 +98984,7 @@
           }
         }
       },
-      "scanned_at": "2026-12-23T02:06:58+00:00",
+      "scanned_at": "2026-12-23T03:16:22+00:00",
       "feeds": {
         "Worldwide Cyclery": 77,
         "Fanatik": 4165,
@@ -99005,8 +99005,8 @@
         "EVOC": 218,
         "45NRTH": 56,
         "The Lost Co.": 945,
-        "Bicycle Warehouse": 557,
-        "Bike Mart": 2293,
+        "Bicycle Warehouse": 556,
+        "Bike Mart": 2302,
         "evo": 5517
       }
     }
@@ -99262,7 +99262,7 @@
     },
     "Bicycle Warehouse_Bikes": {
       "date": "2026-12-23",
-      "count": 28
+      "count": 27
     },
     "Bicycle Warehouse_Brakes": {
       "date": "2026-12-23",
@@ -99322,7 +99322,7 @@
     },
     "Bike Mart_Tires": {
       "date": "2026-12-23",
-      "count": 244
+      "count": 246
     },
     "Bike Mart_Tools & Care": {
       "date": "2026-12-23",
@@ -102329,7 +102329,7 @@
       },
       {
         "date": "2026-12-23",
-        "count": 28
+        "count": 27
       }
     ],
     "Bicycle Warehouse_Brakes": [
@@ -103547,7 +103547,7 @@
       },
       {
         "date": "2026-12-23",
-        "count": 244
+        "count": 246
       }
     ],
     "Bike Mart_Tools & Care": [
