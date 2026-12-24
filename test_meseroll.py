@@ -16,6 +16,11 @@ class MeserollTests(unittest.TestCase):
             # Its shoe shelf (1.1, sports/footwear.py): markdowns outside the sale collection.
             "https://meserollshop.com/collections/shoes/products.json"])
 
+    def test_a_distributor_is_not_a_brand(self):
+        title = shopify.title_with_brand({"title": "Sunday Wavelength Frame (Matte Black)", "vendor": "Full Factory Marketplace"},
+                                         stores.MESEROLL.own_vendor, stores.MESEROLL.brand_of)
+        self.assertEqual(title, "Sunday Wavelength Frame (Matte Black)")
+
     def test_files_bmx_parts_and_skips_clothing(self):
         with sports.BMX.active():
             self.assertEqual(shopify.part_for(stores.MESEROLL, "Complete Bicycles", 'Cult Gateway 20" Bike'), "Bikes")

@@ -449,6 +449,7 @@ MESEROLL = shopify.ShopifyStore(
     collection="sale-items",
     more_collections=("black-friday-2026", "shoes"),
     types=TYPES, extra_types=SHOE_TYPES,
+    own_vendor="full factory",  # its Sunday and Fairdale bikes carry the distributor's name (2026-12-24)
     brand_of=brands.for_sport(sports.BMX),
     title_part=title_part,
     unknown_by_title=True,

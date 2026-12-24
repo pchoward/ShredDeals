@@ -12,6 +12,9 @@ import re
 from filters import normalize_product_name
 
 _APPAREL = ("t-shirt", " tee ", "hoodie", "sweatshirt", "socks", " hat ", "beanie", "sticker", "gift card")
+# A colour that names its decals: "Fairdale Weekender Frame and Fork Kit
+# (Matte Black with Silver Stickers)" is a frame (Full Factory, 2026-12-24).
+_WITH_STICKERS = re.compile(r"\bwith\s+(?:[\w-]+\s+){0,3}stickers?\b")
 
 
 def _apparel(sport, name, part, product_type, price_new, price_old):
@@ -39,7 +42,7 @@ def _basic(sport, name, part, product_type=""):
         # brands stay on that sport; the apparel words don't apply.
         from sports import packs
         return packs.rule_reason(sport.id, name)
-    text = f" {name.casefold()} "
+    text = _WITH_STICKERS.sub(" ", f" {name.casefold()} ")
     if any(word in text for word in _APPAREL):
         return "apparel"
     return None
