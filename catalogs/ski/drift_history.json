@@ -17178,7 +17178,7 @@
             "brand": 1.0,
             "discount_source": 1.0,
             "image": 1.0,
-            "link": 0.273,
+            "link": 0.364,
             "protection_sizes": 0.364,
             "protects": 1.0
           },
@@ -17488,34 +17488,36 @@
             "brand": 1.0,
             "din": 1.0,
             "discount_source": 1.0,
-            "gender": 0.091,
+            "gender": 0.087,
             "image": 1.0,
-            "link": 0.455,
-            "sole": 0.818
+            "kind": 0.043,
+            "link": 0.435,
+            "ski_type": 0.043,
+            "sole": 0.826
           },
-          "items": 22
+          "items": 23
         },
         "evo_Boots": {
           "fields": {
-            "ability": 0.084,
+            "ability": 0.083,
             "brand": 1.0,
-            "closure": 0.271,
+            "closure": 0.267,
             "discount_source": 1.0,
-            "flex": 0.857,
-            "gender": 0.635,
+            "flex": 0.85,
+            "gender": 0.636,
             "image": 1.0,
-            "kind": 0.232,
-            "last": 0.404,
-            "link": 0.089,
+            "kind": 0.228,
+            "last": 0.403,
+            "link": 0.092,
             "mondo": 1.0,
             "sizes": 1.0,
-            "ski_type": 0.232,
-            "sole": 0.389,
+            "ski_type": 0.228,
+            "sole": 0.388,
             "versions": 0.015,
-            "walk": 0.256,
+            "walk": 0.252,
             "width": 0.005
           },
-          "items": 203
+          "items": 206
         },
         "evo_Helmets": {
           "fields": {
@@ -17538,15 +17540,15 @@
         },
         "evo_Packs": {
           "fields": {
-            "brand": 0.952,
+            "brand": 0.953,
             "discount_source": 1.0,
-            "gender": 0.167,
+            "gender": 0.163,
             "image": 1.0,
-            "link": 0.381,
-            "pack_features": 0.31,
-            "width": 0.119
+            "link": 0.372,
+            "pack_features": 0.302,
+            "width": 0.116
           },
-          "items": 42
+          "items": 43
         },
         "evo_Poles": {
           "fields": {
@@ -17565,36 +17567,36 @@
             "age": 1.0,
             "brand": 0.977,
             "discount_source": 1.0,
-            "gender": 0.116,
-            "goggle_fit": 0.267,
-            "goggle_lens": 0.14,
-            "goggle_size": 0.384,
+            "gender": 0.115,
+            "goggle_fit": 0.264,
+            "goggle_lens": 0.138,
+            "goggle_size": 0.391,
             "image": 1.0,
-            "lens_shape": 0.349,
-            "link": 0.314,
-            "prot_size": 0.035,
-            "protection_sizes": 0.163,
+            "lens_shape": 0.356,
+            "link": 0.299,
+            "prot_size": 0.034,
+            "protection_sizes": 0.161,
             "protects": 1.0,
             "versions": 0.023,
-            "width": 0.012
+            "width": 0.011
           },
-          "items": 86
+          "items": 87
         },
         "evo_Skis": {
           "fields": {
-            "bindings": 0.031,
+            "bindings": 0.03,
             "brand": 1.0,
             "discount_source": 1.0,
-            "gender": 0.285,
+            "gender": 0.286,
             "image": 1.0,
             "length": 1.0,
             "lengths": 1.0,
-            "link": 0.054,
-            "rocker": 0.1,
-            "ski_type": 0.046,
-            "waist": 0.762
+            "link": 0.053,
+            "rocker": 0.098,
+            "ski_type": 0.045,
+            "waist": 0.759
           },
-          "items": 130
+          "items": 133
         }
       }
     }

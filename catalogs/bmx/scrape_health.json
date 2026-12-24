@@ -87549,14 +87549,14 @@
           }
         },
         "Albe's BMX_Frames & Forks": {
-          "count": 17,
+          "count": 16,
           "failed": false,
           "diagnostics": {
             "expected_count": 17.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 0.0,
-            "actual_count": 17,
-            "percentage_change": 0.0,
+            "actual_count": 16,
+            "percentage_change": -5.9,
             "reason": "normal_variation"
           }
         },
@@ -88618,13 +88618,13 @@
           }
         },
         "Full Factory_Frames & Forks": {
-          "count": 6,
+          "count": 7,
           "failed": false,
           "diagnostics": {
             "expected_count": null,
             "baseline_samples": 0,
             "median_absolute_deviation": null,
-            "actual_count": 6,
+            "actual_count": 7,
             "percentage_change": null,
             "reason": "insufficient_history"
           }
@@ -89362,14 +89362,14 @@
           }
         },
         "Meseroll_Frames & Forks": {
-          "count": 3,
+          "count": 4,
           "failed": false,
           "diagnostics": {
             "expected_count": 3.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 0.0,
-            "actual_count": 3,
-            "percentage_change": 0.0,
+            "actual_count": 4,
+            "percentage_change": 33.3,
             "reason": "normal_variation"
           }
         },
@@ -89554,14 +89554,14 @@
           }
         },
         "Powers BMX_Seating": {
-          "count": 20,
+          "count": 19,
           "failed": false,
           "diagnostics": {
             "expected_count": 21.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 0.5,
-            "actual_count": 20,
-            "percentage_change": -4.8,
+            "actual_count": 19,
+            "percentage_change": -9.5,
             "reason": "normal_variation"
           }
         },
@@ -90421,7 +90421,7 @@
           }
         }
       },
-      "scanned_at": "2026-12-24T11:31:16+00:00",
+      "scanned_at": "2026-12-24T17:38:57+00:00",
       "feeds": {
         "Albe's BMX": 3480,
         "Circuit BMX": 99,
@@ -90446,7 +90446,7 @@
         "Full Factory": 1200,
         "TGM": 25047,
         "Kinetic": 2267,
-        "SPoT": 10829,
+        "SPoT": 10836,
         "Exodus": 13899
       }
     }
@@ -90506,7 +90506,7 @@
     },
     "Powers BMX_Seating": {
       "date": "2026-12-24",
-      "count": 20
+      "count": 19
     },
     "Powers BMX_Steering": {
       "date": "2026-12-24",
@@ -90702,7 +90702,7 @@
     },
     "Albe's BMX_Frames & Forks": {
       "date": "2026-12-24",
-      "count": 17
+      "count": 16
     },
     "Fiend_Drivetrain": {
       "date": "2026-11-28",
@@ -90734,7 +90734,7 @@
     },
     "Meseroll_Frames & Forks": {
       "date": "2026-12-24",
-      "count": 3
+      "count": 4
     },
     "Meseroll_Protection": {
       "date": "2026-12-24",
@@ -90790,7 +90790,7 @@
     },
     "Full Factory_Frames & Forks": {
       "date": "2026-12-24",
-      "count": 6
+      "count": 7
     },
     "Full Factory_Sneakers": {
       "date": "2026-12-24",
@@ -92431,7 +92431,7 @@
       },
       {
         "date": "2026-12-24",
-        "count": 17
+        "count": 16
       }
     ],
     "Albe's BMX_Packs": [
@@ -98041,7 +98041,7 @@
     "Full Factory_Frames & Forks": [
       {
         "date": "2026-12-24",
-        "count": 6
+        "count": 7
       }
     ],
     "Full Factory_Packs": [
@@ -101169,7 +101169,7 @@
       },
       {
         "date": "2026-12-24",
-        "count": 3
+        "count": 4
       }
     ],
     "Meseroll_Packs": [
@@ -102073,7 +102073,7 @@
       },
       {
         "date": "2026-12-24",
-        "count": 20
+        "count": 19
       }
     ],
     "Powers BMX_Sneakers": [
