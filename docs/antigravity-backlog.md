@@ -235,3 +235,11 @@ Full architecture, additive `promos.json` contract (`kind`, `requirement`, `cate
 - A distinct, quiet `.pill-crossover` style in light and dark mode (not the deal colors: it's information, not a deal signal), on cards, table rows and Quick view.
 - A short tooltip or `title`: "Made for hockey; protects the same zones as our sport's armor."
 - No new URL parameter, saved-view or `localStorage` change. Keep 1280 px and 390 px layouts and `ci/audit_sports.cjs` passing.
+
+---
+
+### Done by Claude: Dirt Jump UI (2026-12-24, 1.1; `docs/dirt-jump.md`)
+Small shell edits, listed so the two of us don't collide:
+- **Category menu** (`previews/navigation.js` `refreshCategories`): entries from `sport.menuFilters` open a filter over all products. Buttons have `data-filter`, not `data-part`.
+- **Global search:** `uniqueOffers` shows an offer listed under several sports once; `.gs-sport-tags` holds one tag per sport. Any new result count should use `countOffers`, not `matches.length`.
+- **Fixed:** the "N stores" badge on grouped results never showed, because the shell read `groupedOffers` and the module writes `groupOffers`.

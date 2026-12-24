@@ -82,3 +82,8 @@ filters. **Change the wireframe first, then the code.**
    systems (US, US W, US Youth, EU, UK; never converted), **Gender** and
    **Color**; MTB adds **Pedal type** (Flat / Clipless (MTB)), only where the
    shoe states it. Skate keeps its Sneakers heading and filters.
+12. **Dirt Jump** (1.1, owner 2026-12-24) sits right after All products on MTB
+   and BMX. It isn't a heading: it opens the page's own filter over all
+   products (Riding type on MTB, Discipline on BMX), and its deals stay under
+   Bikes, Frames, Tires and so on too. Hidden when there are none. Entries:
+   `landing_pages.FILTER_PAGES`; rules: `docs/dirt-jump.md`.

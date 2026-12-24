@@ -527,6 +527,7 @@ main { flex:1; min-height:0; overflow:auto; }
 .gs-table-star-cell { width:40px; text-align:center; }
 .gs-table-link { color:#183456; font-weight:600; text-decoration:none; }
 .gs-table-link:hover { text-decoration:underline; }
+.gs-sport-tags { display:flex; flex-wrap:wrap; gap:4px; }
 .gs-table-meta { display:flex; flex-wrap:wrap; align-items:center; gap:4px; margin-top:4px; }
 .gs-table-num { white-space:nowrap; font-variant-numeric:tabular-nums; }
 .gs-table-was { color:var(--muted); font-size:11.5px; text-decoration:line-through; }

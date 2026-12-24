@@ -74,6 +74,13 @@
         next.searchParams.set('type', slug);
         return next;
     }
+    // A menu entry that opens a filter over all products ("Dirt Jump").
+    function menuFilterURL(url, config, sportId, filter) {
+        const next = navigate(url, config, sportId);
+        clearCatalogQuery(next.searchParams, config);
+        next.searchParams.set(filter.param, filter.value);
+        return next;
+    }
     function baseCategoryCounts(rows) {
         const counts = {all: 0};
         for (const row of rows) {
@@ -1195,7 +1202,7 @@
                 sportsBar.hidden = true;
                 return;
             }
-            const total = facets.sports.reduce((sum, g) => sum + g.count, 0);
+            const total = facets.total ?? facets.sports.reduce((sum, g) => sum + g.count, 0);
             sportsBar.hidden = false;
             const makePill = (id, label, count) => {
                 const btn = el("button", "global-search-pill", label + " (" + count + ")");
@@ -1910,8 +1917,8 @@
                         availability: availText || "On sale",
                     });
                 };
-                if (Array.isArray(item.groupedOffers) && item.groupedOffers.length > 1) {
-                    for (const member of item.groupedOffers) {
+                if (Array.isArray(item.groupOffers) && item.groupOffers.length > 1) {
+                    for (const member of item.groupOffers) {
                         const mRow = member.row || member;
                         const mUrl = member.detailUrl || (mRow.id === row.id ? href : "");
                         if (mUrl) addOffer(mRow.store, mUrl, mRow.price, "On sale");
@@ -1963,6 +1970,22 @@
             renderQuickViewContent({ catItem, histEntry, techItem, promos, loading: false });
         }
 
+        // A grouped card's stores (ShredGlobalFilters.groupItems).
+        function storeCount(item) {
+            return new Set((item.groupOffers || [item]).map(offer => (offer.row || offer).store || "")).size;
+        }
+
+        // One tag per sport the offer is listed under, its own sport's first
+        // with the category ("MTB · Bikes" "BMX").
+        function sportTags(item, catText) {
+            const others = (gf()?.sportsOf(item) || []).filter(id => id !== item.sport);
+            return [item.sport, ...others].map((id, i) => {
+                const tag = el("span", "top-deal-tag", (searchLabels[id] || id) + (!i && catText ? " · " + catText : ""));
+                tag.dataset.sport = id;
+                return tag;
+            });
+        }
+
         function buildCard(item, detail, stars) {
             const href = webURL(detail?.[0]);
             if (!href) return null;
@@ -2000,8 +2023,8 @@
                 photo.append(img);
             }
             const details = el("div", "top-deal-details");
-            const tag = el("span", "top-deal-tag", (searchLabels[sport] || sport) + (catText ? " · " + catText : ""));
-            tag.dataset.sport = sport;
+            const tags = el("div", "gs-sport-tags");
+            tags.append(...sportTags(item, catText));
             const store = el("div", "top-deal-store", row.store || "");
             const name = el("h3", "top-deal-name", row.name || "");
             const pricing = el("div", "top-deal-pricing");
@@ -2015,9 +2038,9 @@
                 const priceText = money.format(priceNum) + (Number.isFinite(origNum) && origNum > priceNum ? " was " + money.format(origNum) : "");
                 pricing.append(el("span", "top-deal-price", priceText));
             }
-            details.append(tag, store, name, pricing);
-            if (item.groupedCount > 1) {
-                details.append(el("span", "gs-stores-badge", item.groupedCount + " stores"));
+            details.append(tags, store, name, pricing);
+            if (storeCount(item) > 1) {
+                details.append(el("span", "gs-stores-badge", storeCount(item) + " stores"));
             }
             if (row.lowest === "1") details.append(el("span", "top-deal-badge top-deal-badge-low", "All-time low"));
             if (row.drop === "1") details.append(el("span", "top-deal-badge top-deal-badge-drop", "Just dropped"));
@@ -2098,17 +2121,16 @@
                     prodLink.rel = "noopener";
                 }
                 const metaLine = el("div", "gs-table-meta");
-                const tag = el("span", "top-deal-tag", (searchLabels[sport] || sport) + (catText ? " · " + catText : ""));
-                tag.dataset.sport = sport;
-                metaLine.append(tag);
+                metaLine.append(...sportTags(item, catText));
                 if (row.lowest === "1") metaLine.append(el("span", "top-deal-badge top-deal-badge-low", "All-time low"));
                 if (row.drop === "1") metaLine.append(el("span", "top-deal-badge top-deal-badge-drop", "Just dropped"));
                 if (row.added === "1") metaLine.append(el("span", "top-deal-badge top-deal-badge-new", "New"));
                 prodTd.append(prodLink, metaLine);
 
                 const storeTd = el("td", "gs-table-store-cell", row.store || "");
-                if (item.groupedCount > 1) {
-                    storeTd.append(" ", el("span", "gs-stores-badge", "+" + (item.groupedCount - 1) + " stores"));
+                const others = storeCount(item) - 1;
+                if (others > 0) {
+                    storeTd.append(" ", el("span", "gs-stores-badge", "+" + others + (others === 1 ? " store" : " stores")));
                 }
 
                 const priceTd = el("td", "gs-table-num");
@@ -2146,20 +2168,20 @@
         async function paintGrid(filtered) {
             const seq = ++runSeq;
             const api = gf();
-            const sorted = api ? api.sortItems(filtered, filterState.sort) : filtered;
+            const sorted = api ? api.uniqueOffers(api.sortItems(filtered, filterState.sort)) : filtered;
             const listingTotal = sorted.length;
             const displayItems = (filterState.group && api) ? api.groupItems(sorted) : sorted;
             const total = displayItems.length;
             const slice = displayItems.slice(0, shownCount);
             const neededSports = [...new Set(slice.flatMap(item =>
-                Array.isArray(item.groupedOffers) ? item.groupedOffers.map(m => m.sport) : [item.sport]
+                Array.isArray(item.groupOffers) ? item.groupOffers.map(m => m.sport) : [item.sport]
             ))];
             const loaded = await Promise.all(neededSports.map(async sport => [sport, await loadCards(sport)]));
             if (seq !== runSeq || !active) return;
             const bySport = new Map(loaded);
             for (const item of slice) {
-                if (Array.isArray(item.groupedOffers)) {
-                    for (const m of item.groupedOffers) {
+                if (Array.isArray(item.groupOffers)) {
+                    for (const m of item.groupOffers) {
                         const d = (bySport.get(m.sport) || {})[m.row.id];
                         if (d && d[0]) m.detailUrl = d[0];
                     }
@@ -2176,7 +2198,7 @@
                 const box = el("div", "global-search-empty-box");
                 if (allItems.length > 0 && activeCount > 0) {
                     status.textContent = '0 results match your current filters for "' + currentQuery + '"';
-                    box.append(el("p", "global-search-empty", "No matching deals for this filter combination. Remove a filter or reset filters to see all " + allItems.length + " results."));
+                    box.append(el("p", "global-search-empty", "No matching deals for this filter combination. Remove a filter or reset filters to see all " + (api ? api.countOffers(allItems) : allItems.length) + " results."));
                     const resetBtn = el("button", "top-deal-reset", "Reset filters");
                     resetBtn.type = "button";
                     resetBtn.addEventListener("click", resetFiltersOnly);
@@ -3593,11 +3615,16 @@
             searchTop(0);
             shellSearch.focus({ preventScroll: true });
         }
+        // Offers matched in any sport, each counted once.
+        function offerTotal(groups) {
+            const items = groups.flatMap(group => group.matches);
+            return win.ShredGlobalFilters ? win.ShredGlobalFilters.countOffers(items) : items.length;
+        }
         function paintTopMatches(groups, query) {
             const found = groups
                 .filter(group => group.matches.length)
                 .sort((a, b) => b.matches.length - a.matches.length);
-            const total = found.reduce((sum, group) => sum + group.matches.length, 0);
+            const total = offerTotal(found);
             topMatches.replaceChildren();
             topMatches.classList.toggle("search-other-empty", total === 0);
             const head = doc.createElement("div");
@@ -3648,9 +3675,8 @@
                 const groups = await crossSport.matches(query);
                 if (seq !== topSearchSeq || !onTop() || shellSearch.value.trim() !== query) return;
                 const matchedKeys = new Map();
-                let total = 0;
+                const total = offerTotal(groups);
                 for (const group of groups) {
-                    total += group.matches.length;
                     if (group.matches.length) {
                         matchedKeys.set(
                             group.sport,
@@ -3791,6 +3817,12 @@
         }
         win.addEventListener('resize',fitCategories);
         win.visualViewport?.addEventListener('resize',fitCategories);
+        // The filter entry the page shows now: over all products, with only its value picked.
+        function activeMenuFilter(sport, part) {
+            if (part !== 'all') return null;
+            const params = new URL(win.location.href).searchParams;
+            return (sport?.menuFilters || []).find(filter => params.get(filter.param) === filter.value) || null;
+        }
         function refreshCategories() {
             const entry = sources.get(menuSport);
             choices.replaceChildren();
@@ -3807,27 +3839,38 @@
                 return;
             }
             const selected = entry.source?.querySelector('[aria-pressed=true]')?.dataset.part;
-            for (const original of entry.categories) {
-                const part = original.category;
+            const here = !!entry.source && menuSport === state(win.location.href,config).sport.id;
+            const picked = here ? activeMenuFilter(sport, selected) : null;
+            function addChoice(name, count, active, target) {
                 const button = doc.createElement('button');
-                button.type = 'button'; button.className = 'category-choice'; button.dataset.part = part;
-                const name = part === 'all' ? 'All products' : original.label || part;
-                const count = String(original.count);
-                const active = !!entry.source && menuSport === state(win.location.href,config).sport.id && selected === part;
+                button.type = 'button'; button.className = 'category-choice';
                 for (const [className,text] of [['category-name',name],['category-count',count]]) {
                     const span = doc.createElement('span'); span.className = className; span.textContent = text; button.appendChild(span);
                 }
                 button.dataset.count = count;
                 button.setAttribute('aria-pressed',String(active));
-                button.disabled = Number(count) === 0 && !active && part !== 'all';
                 button.setAttribute('aria-label',name + ', ' + count + ' catalog products');
                 button.addEventListener('click',() => {
-                    const next = categoryURL(win.location.href,config,menuSport,original.slug);
-                    win.history.pushState({},'',next); render();
+                    win.history.pushState({},'',target()); render();
                     opener = doc.getElementById('sport-'+state(win.location.href,config).sport.id);
                     closeCategories(true);
                 });
                 choices.appendChild(button);
+                return button;
+            }
+            for (const original of entry.categories) {
+                const part = original.category;
+                const count = String(original.count);
+                const active = here && selected === part && !picked;
+                const button = addChoice(part === 'all' ? 'All products' : original.label || part, count, active,
+                    () => categoryURL(win.location.href,config,menuSport,original.slug));
+                button.dataset.part = part;
+                button.disabled = Number(count) === 0 && !active && part !== 'all';
+                if (part !== 'all') continue;
+                for (const filter of sport?.menuFilters || []) {
+                    addChoice(filter.label, String(filter.count), picked === filter,
+                        () => menuFilterURL(win.location.href,config,menuSport,filter)).dataset.filter = filter.param;
+                }
             }
             if (pendingMenuFocus === menuSport && doc.activeElement === opener) {
                 pendingMenuFocus = null; choices.querySelector('button:not(:disabled)')?.focus();
@@ -3890,7 +3933,7 @@
                 const selected = source.querySelector('[aria-pressed=true]');
                 const parts = typeof api.typedFilters === 'function' ? api.typedFilters(catalogDocument.getElementById('searchInput')?.value || '').parts : null;
                 const searching = parts?.length && (parts.length !== 1 || parts[0] !== selected?.dataset.part);
-                const label = searching ? 'Search results' : selected?.dataset.part === 'all' ? 'All products' : selected?.querySelector('.quick-name')?.textContent || 'Categories';
+                const label = searching ? 'Search results' : selected?.dataset.part === 'all' ? activeMenuFilter(sport,'all')?.label || 'All products' : selected?.querySelector('.quick-name')?.textContent || 'Categories';
                 doc.getElementById('categoryLabel').textContent = label;
                 doc.getElementById('categoryCount').textContent = /^\s*([\d,]+)/.exec(catalogDocument.getElementById('statusCounts')?.textContent || '')?.[1] || '0';
                 const toggle = doc.getElementById('categoryToggle');
@@ -4335,6 +4378,6 @@
         return { render, choose, chooseView, openDeal, state: () => state(win.location.href, config), closeCategories, registerCategories, catalogReady, catalogFailed, openPhoneFilters, closePhoneFilters, crossSport, paintSearchCounts,
             handlesSearchPreview: () => instantPreview?.ownsPopup(), bridgeVersion: config.bridgeVersion };
     }
-    return { state, navigate, dealURL, categoryURL, baseCategoryCounts, skateURL, catalogURL, mergeSkateURL, nextIndex, mount,
+    return { state, navigate, dealURL, categoryURL, menuFilterURL, baseCategoryCounts, skateURL, catalogURL, mergeSkateURL, nextIndex, mount,
         promoHeadline, promoDescription, promoScopeMatchesText, matchingPromosForItem };
 });

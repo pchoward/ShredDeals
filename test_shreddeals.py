@@ -63,6 +63,7 @@ config.sports.forEach(s=>s.catalog=s.id+'/sale_items_chart.html');
 const old='https://example.test/?sport=bmx&type=protection&bmx_protects=Wrists,Elbows&bmx_future=old&brand=supacaz&store=albes&max=1&discount=20&diameter=52&q=clamp&watching=1&utm_source=kept#anchor';
 const next=N.categoryURL(old,config,'bmx','seats-posts');
 assert.deepEqual([...next.searchParams.entries()],[['sport','bmx'],['utm_source','kept'],['type','seats-posts']]);
+const jump=N.menuFilterURL(old,config,'mtb',{param:'mtb_ride',value:'dirt jump'});assert.equal(jump.searchParams.get('sport'),'mtb');assert.equal(jump.searchParams.get('mtb_ride'),'dirt jump');assert(!jump.searchParams.has('type')&&!jump.searchParams.has('bmx_protects'));
 const foreign=N.categoryURL(old,config,'ski','skis');assert.equal(foreign.searchParams.get('sport'),'ski');assert(!foreign.searchParams.has('bmx_protects'));
 const direct=N.catalogURL(old,config,'bmx');assert.equal(direct.searchParams.get('bmx_protects'),'Wrists,Elbows');
 assert.equal(direct.searchParams.get('brand'),'supacaz','direct links are not navigation reset actions');
