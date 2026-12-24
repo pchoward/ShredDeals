@@ -158,6 +158,13 @@ def _bike_only_helmet(name, part, description):
 _SKI_GEAR = re.compile(r"\bskis?\b(?!\s*(?:&|and|/)\s*snowboard)|\bski\s+(?:boots?|bindings?|poles?)\b|\bpoles?\b"
                        r"|\balpine\b|\btelemark\b|\bnordic\b|\bcross[- ]country\b|\bgripwalk\b|\bdin\b", re.I)
 _SNOW_PARTS = ("Snowboards", "Bindings", "Boots")
+# What Tactics' titles say in each category (every one of its listings since
+# 2026-11-29 does; "Splitboard" for the split ones).
+_TACTICS_TITLES = {
+    "Snowboards": re.compile(r"\b(?:snow|split)board(?:\s+20\d\d)?\s*(?:$|[-–+(])", re.I),
+    "Bindings": re.compile(r"\b(?:snow|split)board bindings?\b", re.I),
+    "Boots": re.compile(r"\bsnowboard boots?\b", re.I),
+}
 
 
 def snowboard(name, part, url="", price_new=None, price_old=None, description="", product_type=""):
@@ -178,6 +185,11 @@ def snowboard(name, part, url="", price_new=None, price_old=None, description=""
         from sports.protection import is_protective_gear
         if not is_protective_gear(name):
             return "catalog scope: not protective gear"
+    # A Tactics deals section with nothing left in it shows the whole sale
+    # instead: on 2026-12-22 and 23 that filed ~840 shoes, jackets and bags
+    # under Bindings.
+    if part in _TACTICS_TITLES and "tactics.com" in (url or "").lower() and not _TACTICS_TITLES[part].search(name or ""):
+        return "catalog scope: not in this category"
     # Snowskates, sleds and kids' toy boards aren't snowboards.
     if part == "Snowboards" and re.search(r"\bsnow\s*skates?\b|\bsleds?\b|\bsnow\s*decks?\b|\btoy\b", name or "", re.I):
         return "not a snowboard"
