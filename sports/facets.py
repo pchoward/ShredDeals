@@ -196,11 +196,14 @@ def sidebar(data, section, sport, *, wrap=True):
         chips = ['<button type="button" class="chip spec-chip tech-chip active" data-tech-key="' + key + '" data-value="' + all_value + '" '
                  f'data-count="{total}" aria-pressed="true"><span class="spec-label">All</span>'
                  f'<span class="spec-count">{total}</span></button>']
+        # ``labels``: a nicer spelling of a stored value, on its chip only;
+        # links and data keep the value ("dirt jump").
+        labels = field.get('labels') or {}
         for value in field['values']:
             count = tally[field['key']].get(value, 0)
             chips.append(f'<button type="button" class="chip spec-chip tech-chip" data-tech-key="{key}" '
                          f'data-value="{escape(value, quote=True)}" data-count="{count}" aria-pressed="false">'
-                         f'<span class="spec-label">{escape(value)}</span><span class="spec-count">{count}</span></button>')
+                         f'<span class="spec-label">{escape(labels.get(value, value))}</span><span class="spec-count">{count}</span></button>')
         body = (f'<div class="filter-group spec-ranges" id="tech-{key}" role="group" aria-label="{label}">'
                 + ''.join(chips) + '</div>')
         rank_attr = f' data-rank="{escape(rank(field["key"]), quote=True)}"' if rank and rank(field['key']) else ''

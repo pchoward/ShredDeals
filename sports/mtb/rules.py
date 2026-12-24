@@ -100,6 +100,11 @@ def filter_reason(name,part,url='',price_new=None,price_old=None,description='',
     text=' '+str(name)+' '+kind+' '
     # Dirt jump riders wear BMX lids and pads ("Bell Local BMX Helmet").
     if part=='Protection':text=re.sub(r'\bbmx\b',' ',text,flags=re.I)
+    # Dirt Jump gear is BMX's neighbour: "Hareraiser 26" BMX Dirt Jump Bike",
+    # type "Bikes - BMX" (1.1, owner 2026-12-24; sports/dirt_jump.py).
+    from sports import dirt_jump
+    if dirt_jump.evidence({'name':name,'product_type':product_type},part):
+        text=re.sub(r'\bbmx\b|\bcommuter\b',' ',text,flags=re.I)
     if re.search(_NOT_MTB,text,re.I):
         return 'explicit non-MTB equipment'
     # Front shifting (owner, 2026-11-26): mountain bikes are 1x now, and

@@ -56,6 +56,16 @@ class LandingPageTests(unittest.TestCase):
         # Only the final Pages deployment installs analytics.
         self.assertNotIn("cloudflareinsights", page)
 
+    def test_dirt_jump_pages_link_the_filter_on_both_sports(self):
+        # A filter page needs enough deals, like a heading page.
+        for sport, noun, link in (("mtb", "MTB", "mtb_ride=dirt+jump"), ("bmx", "BMX", "bmx_discipline=Dirt+Jump")):
+            path = self.out / sport / "dirt-jump" / "index.html"
+            self.assertEqual(path.exists(), f"/{sport}/dirt-jump/" in self.paths)
+            if path.exists():
+                page = path.read_text(encoding="utf-8")
+                self.assertIn(f'href="/?sport={sport}&amp;{link}"', page)
+                self.assertIn(f'<link rel="canonical" href="https://shreddeals.com/{sport}/dirt-jump/">', page)
+
     def test_sitemap_lists_fixed_pages_hubs_and_landing_pages(self):
         from xml.etree import ElementTree
 

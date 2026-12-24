@@ -109,7 +109,10 @@ def cambria_specs(product,variant,part):
 
 CAMBRIA=shopify.ShopifyStore('Cambria','Cambria Bike','https://cambriabike.com',
     collection='sale-components',more_collections=('sale-frames-forks','sale-wheels','sale-tires','sale-bikes',
-                                                   'body-armor','goggles','neck-braces'),
+                                                   'body-armor','goggles','neck-braces',
+                                                   # Dirt Jump tires its tire sale leaves out (1.1, 2026-12-24):
+                                                   # Maxxis DTH is typed "BMX Tires", Billy Bonkers is only here.
+                                                   'bmx-tires','schwalbe'),
     types={},brand_of=brands.for_sport(sports.MTB),own_vendor='cambria',
     title_part=title_part,type_part=cambria_part,raw_type_part=True,track_exclusions=True,
     max_pages=60)  # sale-components passed 20 pages on 2 runs (audit 2026-11-10)
@@ -245,7 +248,7 @@ def bicycle_warehouse_part(product_type):
     return title_part(kind) or shopify.BY_TITLE
 BICYCLE_WAREHOUSE=shopify.ShopifyStore('Bicycle Warehouse','Bicycle Warehouse','https://bicyclewarehouse.com',
     collection='sale',more_collections=('mountain-bikes-for-sale','closeouts','closeout-bike-parts','bike-tires-for-sale',
-                                        'bike-helmets-for-sale'),
+                                        'bike-helmets-for-sale','dirt-jumper-bikes'),
     types={},brand_of=brands.for_sport(sports.MTB),own_vendor='bicycle warehouse',
     title_part=title_part,type_part=bicycle_warehouse_part,raw_type_part=True,track_exclusions=True)
 
@@ -303,6 +306,7 @@ STORES=(WORLDWIDE,FANATIK,MIKES,CAMBRIA,BIKES_ONLINE,COLORADO,)+BRAND_STORES+(LO
 # lubes and cleaners there (stores/shopify.py part_for).
 for _store in STORES:
     _store.tools_and_care=True
+    _store.dirt_jump=True  # 1.1 (owner, 2026-12-24): sports/dirt_jump.py
 
 
 def robots_policy(store):

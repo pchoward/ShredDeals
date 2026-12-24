@@ -34,7 +34,9 @@ FIELDS = (
      "order": ["Aluminum", "Composite", "Magnesium", "Titanium"]},
     {"key": "pedal_thread", "label": "Thread", "param": "mtb_pedalthread", "categories": ("Pedals",),
      "order": ['9/16"', '1/2"']},
-    {"key": "riding_type", "label": "Riding type", "param": "mtb_ride", "categories": ()},
+    {"key": "riding_type", "label": "Riding type", "param": "mtb_ride", "categories": (),
+     "order": ["dirt jump", "trail", "enduro", "downhill"],
+     "labels": {"dirt jump": "Dirt jump", "trail": "Trail", "enduro": "Enduro", "downhill": "Downhill"}},
     # Wave C C-C4 (docs/wave-c-filter-audit-report.md H6, M5): stated in the
     # title, read for every store at page build (sports/mtb/specs.py title_specs).
     {"key": "clamp_mm", "label": "Bar clamp (mm)", "param": "mtb_clamp", "categories": ("Cockpit",),
@@ -58,11 +60,12 @@ FIELDS = (
 # the thing's Type and its core sizes first. Fields a heading doesn't list,
 # Condition among them, follow in their built order.
 ORDER = {
-    "Bikes": ("power", "suspension", "wheel_size", "travel_mm", "frame_size", "frame_material", "speed", "riding_type"),
-    "Frames": ("suspension", "wheel_size", "travel_mm", "frame_size", "frame_material", "axle", "power"),
-    "Suspension": ("kind", "wheel_size", "travel_mm", "shock_size", "axle"),
+    # Riding type leads on bikes and frames: Dirt Jump (1.1, owner 2026-12-24).
+    "Bikes": ("riding_type", "power", "suspension", "wheel_size", "travel_mm", "frame_size", "frame_material", "speed"),
+    "Frames": ("riding_type", "suspension", "wheel_size", "travel_mm", "frame_size", "frame_material", "axle", "power"),
+    "Suspension": ("kind", "wheel_size", "travel_mm", "shock_size", "axle", "riding_type"),
     "Wheels": ("kind", "wheel_size", "axle"),
-    "Tires": ("kind", "wheel_size", "tire_width", "casing", "compound", "tubeless"),
+    "Tires": ("kind", "wheel_size", "tire_width", "casing", "compound", "tubeless", "riding_type"),
     "Drivetrain": ("kind", "speed"),
     "Brakes": ("kind", "rotor_mm", "rotor_mount", "pistons"),
     "Cockpit": ("kind", "clamp_mm", "stem_length_mm", "post_diameter_mm", "dropper_travel_mm"),

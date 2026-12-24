@@ -401,6 +401,23 @@ const cs = CrossSport.create(async url => ({ ok: true, json: async () => fixture
 """)
         self.assertEqual(code, 0, out)
 
+    def test_brand_names_holding_a_category_or_size_are_searched_as_brands(self):
+        # 2026-12-24: "SE Bikes" found 1 of 27 BMX deals, "686" none of 107.
+        code, out = run("""
+const fields = [{ key: "bar_rise", param: "bmx_rise", label: "Bar Rise", words: ["bar rise"], categories: [], values: [{ value: '8"', min: 8, max: 8, unit: "in" }] }];
+S.configure({ brands: {}, categories: { Bikes: ["bikes"], Helmets: ["helmet"], Protection: ["protection"] } }, fields);
+for (const brand of ["SE Bikes", "NS Bikes", "Triple 8", "Sweet Protection", "686"]) {
+  const q = S.parseQuery(brand);
+  assert.deepEqual(q.filters, {}, brand);
+  assert.equal(q.remainingText, brand);
+}
+const helmet = S.parseQuery("sweet protection helmet");
+assert.deepEqual(helmet.filters, { parts: ["Helmets"] });
+assert.equal(helmet.remainingText, "sweet protection");
+assert.deepEqual(S.parseQuery("bikes").filters, { parts: ["Bikes"] });
+""")
+        self.assertEqual(code, 0, out)
+
     def test_global_search_filters_module(self):
         code, out = run("""
 const GF = require("./search/global-filters.js");

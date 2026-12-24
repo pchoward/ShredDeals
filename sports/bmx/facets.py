@@ -30,11 +30,12 @@ FIELDS = (
     {"key": "fork_offset", "label": "Fork Offset", "param": "bmx_offset", "categories": ("Frames & Forks",)},
     {"key": "axle", "label": "Axle", "param": "bmx_axle", "categories": ("Bikes", "Frames & Forks", "Wheels", "Wheel Parts", "Wheels & Hubs")},
     # Race or Freestyle, only where the title says so (Wave C M5, C-C4;
-    # sports/bmx/specs.py discipline).
+    # sports/bmx/specs.py discipline). Dirt Jump (1.1): sports/dirt_jump.py.
     {"key": "discipline", "label": "Discipline", "param": "bmx_discipline",
-     "categories": ("Bikes", "Frames & Forks", "Steering", "Bars & Steering", "Drivetrain", "Wheels", "Wheel Parts",
-                    "Wheels & Hubs", "Tires", "Tires & Tubes", "Seating", "Seats & Posts", "Braking", "Brakes"),
-     "order": ["Race", "Freestyle"]},
+     # Every heading: a heading left out would let its listings through, so
+     # "Dirt Jump" over all products also showed gloves, shoes and helmets.
+     "categories": (),
+     "order": ["Race", "Freestyle", "Dirt Jump"]},
     {"key": "material", "label": "Material", "param": "bmx_material", "categories": ()},
     {"key": "color", "label": "Color", "param": "bmx_color", "categories": ()},
 ) + protection.facet_fields("bmx", ("Protection", "Helmets", "Goggles", "Gloves")) \
