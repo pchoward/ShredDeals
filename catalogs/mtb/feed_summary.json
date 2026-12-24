@@ -1,10 +1,10 @@
 {
-  "scanned_at": "2026-12-23T06:26:38+00:00",
+  "scanned_at": "2026-12-24T02:12:38+00:00",
   "stores": {
     "45NRTH": {
-      "marked_down": 9,
+      "marked_down": 10,
       "products": 56,
-      "sold_out": 23,
+      "sold_out": 22,
       "unmapped_samples": {
         "(none)": [
           {
@@ -15,25 +15,25 @@
             "was": "65.00"
           },
           {
+            "name": "45nrth \u00d6land Cycling Boot",
+            "pct": 60,
+            "price": "104.00",
+            "url": "https://www.45nrth.com/products/oland-cycling-boot",
+            "was": "260.00"
+          },
+          {
             "name": "45nrth Ragnar\u00f6k BOA Tall Cycling Boot",
             "pct": 60,
             "price": "98.00",
             "url": "https://www.45nrth.com/products/ragnarok-tall-cycling-boot",
             "was": "245.00"
-          },
-          {
-            "name": "45nrth Sturmfist 4 Gloves",
-            "pct": 60,
-            "price": "52.00",
-            "url": "https://www.45nrth.com/products/sturmfist-4-gloves",
-            "was": "130.00"
           }
         ]
       },
       "unmapped_types": [
         [
           "(none)",
-          7
+          8
         ]
       ]
     },
@@ -378,8 +378,8 @@
       "unmapped_types": []
     },
     "Bicycle Warehouse": {
-      "marked_down": 461,
-      "products": 555,
+      "marked_down": 467,
+      "products": 561,
       "sold_out": 21,
       "unmapped_samples": {
         "Bags": [
@@ -396,6 +396,22 @@
             "price": "84.95",
             "url": "https://bicyclewarehouse.com/products/h2pro-accessories-bike-bag",
             "was": "95.00"
+          }
+        ],
+        "Bar Tape": [
+          {
+            "name": "Supacaz Super Sticky Kush Star Fade Bar Tape",
+            "pct": 50,
+            "price": "22.49",
+            "url": "https://bicyclewarehouse.com/products/supacaz-super-sticky-kush-star-fade-tape",
+            "was": "45.00"
+          },
+          {
+            "name": "Supacaz Super Sticky Kush Galaxy Tape",
+            "pct": 50,
+            "price": "22.49",
+            "url": "https://bicyclewarehouse.com/products/supacaz-super-sticky-kush-galaxy-tape",
+            "was": "45.00"
           }
         ],
         "Baselayers": [
@@ -919,22 +935,6 @@
             "url": "https://bicyclewarehouse.com/products/thermal-arm-warmers",
             "was": "40.00"
           }
-        ],
-        "Water Bottle Cages": [
-          {
-            "name": "Supacaz Fly Ano Water Bottle Cage",
-            "pct": 50,
-            "price": "13.49",
-            "url": "https://bicyclewarehouse.com/products/supacaz-fly-cage-ano",
-            "was": "27.00"
-          },
-          {
-            "name": "Supacaz Fly Poly Water Bottle Cage",
-            "pct": 50,
-            "price": "12.99",
-            "url": "https://bicyclewarehouse.com/products/supacaz-fly-cage-poly",
-            "was": "26.00"
-          }
         ]
       },
       "unmapped_types": [
@@ -944,7 +944,7 @@
         ],
         [
           "Shorts",
-          40
+          45
         ],
         [
           "Bikes - E-Hybrid",
@@ -960,7 +960,7 @@
         ],
         [
           "Jackets",
-          18
+          17
         ],
         [
           "Tubes",
@@ -1027,6 +1027,10 @@
           3
         ],
         [
+          "Bar Tape",
+          2
+        ],
+        [
           "Bags",
           2
         ],
@@ -1051,19 +1055,15 @@
           1
         ],
         [
-          "Bar Tape",
-          1
-        ],
-        [
           "Balaclavas",
           1
         ]
       ]
     },
     "Bike Mart": {
-      "marked_down": 1799,
-      "products": 2305,
-      "sold_out": 40,
+      "marked_down": 1780,
+      "products": 2244,
+      "sold_out": 38,
       "unmapped_samples": {
         "(none)": [
           {
@@ -1074,18 +1074,18 @@
             "was": "10.99"
           },
           {
+            "name": "Wellgo SPD-Style Cleats",
+            "pct": 36,
+            "price": "10.62",
+            "url": "https://www.bikemart.com/products/spd-style-cleats",
+            "was": "16.50"
+          },
+          {
             "name": "Specialized All Condition Armadillo 700c - 60a / Wire / 60 TPI",
             "pct": 20,
             "price": "39.99",
             "url": "https://www.bikemart.com/products/all-condition-armadillo-700c-60a-wire-60-tpi",
             "was": "50.00"
-          },
-          {
-            "name": "Specialized Standard Schrader Valve Youth Tube",
-            "pct": 64,
-            "price": "3.99",
-            "url": "https://www.bikemart.com/products/standard-schrader-valve-youth-tube",
-            "was": "10.99"
           }
         ],
         "Air Springs & Parts": [
@@ -1136,13 +1136,6 @@
         ],
         "Bottom Brackets": [
           {
-            "name": "Odyssey Sealed Mid Bottom Bracket",
-            "pct": 4,
-            "price": "25.99",
-            "url": "https://www.bikemart.com/products/odyssey-sealed-mid-bottom-bracket",
-            "was": "26.99"
-          },
-          {
             "name": "Sunlite One Piece BB Set Blk 24 tpi Bottom Bracket 68mm OPC",
             "pct": 21,
             "price": "16.49",
@@ -1155,6 +1148,13 @@
             "price": "139.89",
             "url": "https://www.bikemart.com/products/origin8-torqlite-outboard-eng-bottom-bracket-68-73mm-shimano-htii-24mm",
             "was": "155.39"
+          },
+          {
+            "name": "Origin8 XLT Square Taper BB ENG Bottom Bracket 100mm SQR JIS",
+            "pct": 10,
+            "price": "30.09",
+            "url": "https://www.bikemart.com/products/origin8-xlt-square-taper-bb-eng-bottom-bracket-100mm-sqr-jis",
+            "was": "33.39"
           }
         ],
         "Cables and Housing": [
@@ -1203,20 +1203,20 @@
             "was": "1299.99"
           }
         ],
-        "Drop Bars": [
+        "Electric Bike": [
           {
-            "name": "Bar Trek Madone SLR VR-CF 40cm Matte Dnister Black",
-            "pct": 28,
-            "price": "289.99",
-            "url": "https://www.bikemart.com/products/bar-trek-madone-slr-vr-cf-40cm-matte-dnister-black",
-            "was": "399.99"
+            "name": "SE Bikes Electric Boogaloo 24\" Electric Bike",
+            "pct": 4,
+            "price": "2299.62",
+            "url": "https://www.bikemart.com/products/electric-boogaloo-24-electric-bike",
+            "was": "2399.99"
           },
           {
-            "name": "Bar Trek Madone SLR VR-CF 44cm Matte Dnister Black",
-            "pct": 28,
-            "price": "289.99",
-            "url": "https://www.bikemart.com/products/bar-trek-madone-slr-vr-cf-44cm-matte-dnister-black",
-            "was": "399.99"
+            "name": "Monday Motorbikes 2025 ANZA V4 Electric Bike",
+            "pct": 33,
+            "price": "2199.62",
+            "url": "https://www.bikemart.com/products/2025-anza-v4-electric-bike",
+            "was": "3299.00"
           }
         ],
         "Electric Hybrid Bike": [
@@ -1520,30 +1520,7 @@
             "was": "34.49"
           }
         ],
-        "Skewer (rear)": [
-          {
-            "name": "Skewer Bontrager Thru 12 x 198mm Axle Length Black Rear",
-            "pct": 40,
-            "price": "24.99",
-            "url": "https://www.bikemart.com/products/skewer-bontrager-thru-12-x-198mm-axle-length-black-rear",
-            "was": "41.99"
-          },
-          {
-            "name": "Bontrager Skewer Trek Speed Concept 2014 Steel Black Rear",
-            "pct": 33,
-            "price": "19.99",
-            "url": "https://www.bikemart.com/products/skewer-trek-speed-concept-2014-steel-black-rear",
-            "was": "29.99"
-          }
-        ],
         "Tube": [
-          {
-            "name": "WTB NanoAir TPU Tube - Presta Valve",
-            "pct": 12,
-            "price": "21.95",
-            "url": "https://www.bikemart.com/products/wtb-nanoair-tpu-tube",
-            "was": "24.95"
-          },
           {
             "name": "Pirelli Cinturato SmarTube Tube - 60mm Presta Valve",
             "pct": 10,
@@ -1557,6 +1534,13 @@
             "price": "34.11",
             "url": "https://www.bikemart.com/products/pirelli-p-zero-smartube-rs-tube-700-x-26-35mm-42mm-presta-valve",
             "was": "37.90"
+          },
+          {
+            "name": "Sunlite Moped/Scooter/Surry/Wheelchair 14x2.50 SV 32mm 45d Smooth Removable 0.9mm",
+            "pct": 30,
+            "price": "14.29",
+            "url": "https://www.bikemart.com/products/sunlite-moped-scooter-surry-wheelchair-14x2-50-sv-32mm-45d-smooth-removable-0-9mm",
+            "was": "20.29"
           }
         ],
         "Tubeless Accessories": [
@@ -1604,16 +1588,32 @@
             "url": "https://www.bikemart.com/products/wtb-tcs-standard-pv-34mm-2pcs",
             "was": "17.95"
           }
+        ],
+        "Valve Caps & Parts": [
+          {
+            "name": "Origin8 Integrated Valve Extender Integrated 70mm AL6061 Black",
+            "pct": 8,
+            "price": "21.09",
+            "url": "https://www.bikemart.com/products/origin8-integrated-valve-extender-integrated-70mm-al6061-black",
+            "was": "22.99"
+          },
+          {
+            "name": "Teravail Presta Valve Core - Bag of Ten",
+            "pct": 21,
+            "price": "10.19",
+            "url": "https://www.bikemart.com/products/teravail-presta-valve-core-bag-of-ten",
+            "was": "12.98"
+          }
         ]
       },
       "unmapped_types": [
         [
           "Tube",
-          56
+          55
         ],
         [
           "Bottom Brackets",
-          48
+          47
         ],
         [
           "Electric Hybrid Bike",
@@ -1621,7 +1621,7 @@
         ],
         [
           "(none)",
-          12
+          15
         ],
         [
           "Cables and Housing",
@@ -1636,6 +1636,10 @@
           8
         ],
         [
+          "Hybrid Bike",
+          7
+        ],
+        [
           "Freehubs",
           7
         ],
@@ -1644,8 +1648,8 @@
           6
         ],
         [
-          "Hybrid Bike",
-          6
+          "Electric Road Bike",
+          5
         ],
         [
           "Road Frameset",
@@ -1658,10 +1662,6 @@
         [
           "Tubeless Accessories",
           5
-        ],
-        [
-          "Electric Road Bike",
-          4
         ],
         [
           "Performance Road Frameset",
@@ -1692,19 +1692,15 @@
           2
         ],
         [
+          "Electric Bike",
+          2
+        ],
+        [
           "Endurance Road Frameset",
           2
         ],
         [
-          "Skewer (rear)",
-          2
-        ],
-        [
           "Finishing Tape",
-          2
-        ],
-        [
-          "Drop Bars",
           2
         ],
         [
@@ -1724,11 +1720,11 @@
           1
         ],
         [
-          "Triathlon Road Bike",
+          "Gravel Road Frameset",
           1
         ],
         [
-          "Gravel Road Frameset",
+          "Triathlon Road Bike",
           1
         ],
         [
@@ -1736,7 +1732,7 @@
           1
         ],
         [
-          "Skewer (front)",
+          "Skewer (rear)",
           1
         ],
         [
@@ -1749,10 +1745,6 @@
         ],
         [
           "Cables and Housing Parts and Accessories",
-          1
-        ],
-        [
-          "Drop Bar Inline Levers",
           1
         ],
         [
@@ -1790,9 +1782,9 @@
       ]
     },
     "Bikes Online": {
-      "marked_down": 478,
-      "products": 897,
-      "sold_out": 90,
+      "marked_down": 496,
+      "products": 919,
+      "sold_out": 91,
       "unmapped_samples": {
         "Accessories": [
           {
@@ -1819,6 +1811,13 @@
         ],
         "Bikes": [
           {
+            "name": "Polygon Siskiu D24 - Kids Mountain Bike",
+            "pct": 8,
+            "price": "1199.99",
+            "url": "https://www.bikesonline.com/products/polygon-siskiu-d24-kids-mountain-bike",
+            "was": "1299.99"
+          },
+          {
             "name": "Polygon Siskiu D24 - Kids Mountain Bike [New]",
             "pct": 14,
             "price": "1199.99",
@@ -1831,13 +1830,6 @@
             "price": "4999.99",
             "url": "https://www.bikesonline.com/products/polygon-collosus-tle-8-bosch-carbon-emtb",
             "was": "6299.99"
-          },
-          {
-            "name": "Superior XF 9.2 DC - Lightweight Carbon Trail Bike",
-            "pct": 45,
-            "price": "2199.99",
-            "url": "https://www.bikesonline.com/products/superior-xf-9-2-dc-lightweight-carbon-trail-bike",
-            "was": "3999.99"
           }
         ],
         "Clothing & Protective Gear": [
@@ -1898,20 +1890,20 @@
       },
       "unmapped_types": [
         [
-          "Bikes",
-          77
-        ],
-        [
           "Parts",
-          77
+          80
         ],
         [
-          "Clothing & Protective Gear",
-          38
+          "Bikes",
+          79
         ],
         [
           "Accessories",
-          36
+          41
+        ],
+        [
+          "Clothing & Protective Gear",
+          39
         ],
         [
           "Scooters",
@@ -1920,7 +1912,7 @@
       ]
     },
     "Cambria": {
-      "marked_down": 1255,
+      "marked_down": 1254,
       "products": 7930,
       "sold_out": 1855,
       "unmapped_samples": {
@@ -2107,18 +2099,18 @@
             "was": "85.00"
           },
           {
+            "name": "CamelBak M.U.L.E. Stem Pack - Wolf Gray",
+            "pct": 0,
+            "price": "33.95",
+            "url": "https://cambriabike.com/products/camelbak-m-u-l-e-stem-pack-wolf-gray",
+            "was": "34.00"
+          },
+          {
             "name": "Wolf Tooth Components Bar Bag - Left - Black",
             "pct": 15,
             "price": "29.70",
             "url": "https://cambriabike.com/products/wolf-tooth-components-bar-bag-left-black",
             "was": "34.95"
-          },
-          {
-            "name": "CamelBak M.U.L.E. 12 Handlebar Pack - Wolf Gray",
-            "pct": 0,
-            "price": "109.95",
-            "url": "https://cambriabike.com/products/camelbak-m-u-l-e-12-handlebar-pack-wolf-gray",
-            "was": "110.00"
           }
         ],
         "Handlebar Tape": [
@@ -2183,11 +2175,11 @@
             "was": "34.99"
           },
           {
-            "name": "BiKase SALamander Bag - Black",
-            "pct": 33,
-            "price": "19.99",
-            "url": "https://cambriabike.com/products/bikase-salamander-bag-black",
-            "was": "29.99"
+            "name": "CamelBak M.U.L.E. 1 Saddle Pack - Wolf Gray",
+            "pct": 0,
+            "price": "43.95",
+            "url": "https://cambriabike.com/products/camelbak-m-u-l-e-1-saddle-pack-wolf-gray",
+            "was": "44.00"
           }
         ],
         "Wheelchair Tires": [
@@ -2207,7 +2199,7 @@
         ],
         [
           "Handlebar Tape",
-          18
+          19
         ],
         [
           "Cyclocross & Gravel Bikes",
@@ -2230,16 +2222,16 @@
           6
         ],
         [
+          "Saddle Bags",
+          5
+        ],
+        [
           "Comfort Saddles",
           5
         ],
         [
-          "Saddle Bags",
-          4
-        ],
-        [
           "Handlebar Bags",
-          3
+          4
         ],
         [
           "Cruiser Handlebars",
@@ -2264,9 +2256,9 @@
       ]
     },
     "Colorado Cyclist": {
-      "marked_down": 1297,
-      "products": 3432,
-      "sold_out": 214,
+      "marked_down": 1299,
+      "products": 3429,
+      "sold_out": 210,
       "unmapped_samples": {
         "Goggle Parts": [
           {
@@ -2387,7 +2379,7 @@
       "unmapped_types": [
         [
           "Tires",
-          504
+          508
         ],
         [
           "Helmet Parts",
@@ -2551,9 +2543,9 @@
       ]
     },
     "EVOC": {
-      "marked_down": 43,
+      "marked_down": 42,
       "products": 218,
-      "sold_out": 8,
+      "sold_out": 9,
       "unmapped_samples": {
         "Bags Parts and Accessories": [
           {
@@ -2674,13 +2666,6 @@
         ],
         "Snow Gear Bags": [
           {
-            "name": "EVOC Snow Gear Roller",
-            "pct": 31,
-            "price": "179.99",
-            "url": "https://evocsports.us/products/snow-gear-roller",
-            "was": "260.00"
-          },
-          {
             "name": "EVOC Ski Roller",
             "pct": 35,
             "price": "129.99",
@@ -2719,15 +2704,15 @@
           4
         ],
         [
-          "Snow Gear Bags",
-          3
-        ],
-        [
           "Snow Backpacks",
           3
         ],
         [
           "Full Finger Gloves",
+          2
+        ],
+        [
+          "Snow Gear Bags",
           2
         ],
         [
@@ -2983,13 +2968,6 @@
         ],
         "Groupsets": [
           {
-            "name": "SRAM 1987 Eagle AXS Transmission Power Meter Groupset",
-            "pct": 17,
-            "price": "2899.95",
-            "url": "https://www.fanatikbike.com/products/sram-1987-eagle-axs-transmission-power-meter-groupset",
-            "was": "3499.00"
-          },
-          {
             "name": "SRAM GX Transmission T-Type Eagle AXS Groupset",
             "pct": 25,
             "price": "899.00",
@@ -3002,6 +2980,13 @@
             "price": "999.00",
             "url": "https://www.fanatikbike.com/products/sram-gx-transmission-t-type-eagle-axs-e-mtb-groupset",
             "was": "1155.00"
+          },
+          {
+            "name": "SRAM XX SL Eagle AXS Transmission Groupset",
+            "pct": 17,
+            "price": "1999.00",
+            "url": "https://www.fanatikbike.com/products/sram-xx-sl-eagle-axs-transmission-groupset",
+            "was": "2399.00"
           }
         ],
         "Hats": [
@@ -3218,7 +3203,7 @@
         ],
         [
           "Groupsets",
-          6
+          5
         ],
         [
           "Undergarments",
@@ -3486,9 +3471,9 @@
       ]
     },
     "Mike's Bikes": {
-      "marked_down": 654,
+      "marked_down": 660,
       "products": 4554,
-      "sold_out": 624,
+      "sold_out": 623,
       "unmapped_samples": {
         "ACCESSORIES/BAGS/HYDRATION PACKS": [
           {
@@ -3645,8 +3630,8 @@
           },
           {
             "name": "Mikes Bikes T-Shirt",
-            "pct": 66,
-            "price": "6.77",
+            "pct": 51,
+            "price": "9.77",
             "url": "https://mikesbikes.com/products/mikes-bikes-tee",
             "was": "19.99"
           }
@@ -3707,8 +3692,8 @@
           },
           {
             "name": "Rapha Core Winter Jacket (Women's)",
-            "pct": 30,
-            "price": "135.77",
+            "pct": 41,
+            "price": "115.77",
             "url": "https://mikesbikes.com/products/rapha-core-winter-jacket-womens",
             "was": "195.00"
           },
@@ -3760,8 +3745,8 @@
           },
           {
             "name": "Rapha Pro Team Gilet II (Women's)",
-            "pct": 30,
-            "price": "107.77",
+            "pct": 43,
+            "price": "87.77",
             "url": "https://mikesbikes.com/products/rapha-pro-team-gilet-ii-womens",
             "was": "155.00"
           }
@@ -4069,7 +4054,7 @@
       "unmapped_types": [
         [
           "APPAREL/TOPS/JERSEYS",
-          60
+          61
         ],
         [
           "APPAREL/TOPS/JACKETS",
@@ -4077,19 +4062,19 @@
         ],
         [
           "APPAREL/BOTTOMS/SHORTS",
-          16
+          17
         ],
         [
           "COMPONENTS/SADDLES/ROAD SADDLES",
-          12
+          13
+        ],
+        [
+          "APPAREL/CASUALWEAR/TEES",
+          13
         ],
         [
           "APPAREL/BOTTOMS/BIB SHORTS",
           12
-        ],
-        [
-          "APPAREL/CASUALWEAR/TEES",
-          11
         ],
         [
           "BIKES AND FRAMES/BIKES - ELECTRIC/ELECTRIC ROAD/SKITCH",
@@ -4831,8 +4816,8 @@
     },
     "The Lost Co.": {
       "marked_down": 715,
-      "products": 945,
-      "sold_out": 228,
+      "products": 947,
+      "sold_out": 230,
       "unmapped_samples": {
         "Bearings": [
           {
@@ -5268,9 +5253,9 @@
       ]
     },
     "evo": {
-      "marked_down": 501,
+      "marked_down": 487,
       "products": 5517,
-      "sold_out": 2823,
+      "sold_out": 2819,
       "unmapped_samples": {
         "Bar Tape": [
           {
