@@ -8033,14 +8033,14 @@
           }
         },
         "Aspen Ski and Board_Snowboards": {
-          "count": 7,
+          "count": 6,
           "failed": false,
           "diagnostics": {
             "expected_count": 7.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 0.0,
-            "actual_count": 7,
-            "percentage_change": 0.0,
+            "actual_count": 6,
+            "percentage_change": -14.3,
             "reason": "normal_variation"
           }
         },
@@ -8141,14 +8141,14 @@
           }
         },
         "Peter Glenn_Snowboards": {
-          "count": 18,
+          "count": 17,
           "failed": false,
           "diagnostics": {
             "expected_count": 20.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 0.0,
-            "actual_count": 18,
-            "percentage_change": -10.0,
+            "actual_count": 17,
+            "percentage_change": -15.0,
             "reason": "normal_variation"
           }
         },
@@ -8192,12 +8192,11 @@
           "count": 0,
           "failed": false,
           "diagnostics": {
-            "expected_count": 0,
+            "expected_count": 2.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 0.5,
-            "rule_excluded": 841,
             "actual_count": 0,
-            "percentage_change": null,
+            "percentage_change": -100.0,
             "reason": "normal_variation"
           }
         },
@@ -8347,14 +8346,14 @@
           }
         }
       },
-      "scanned_at": "2026-12-24T04:51:47+00:00",
+      "scanned_at": "2026-12-24T12:44:06+00:00",
       "feeds": {
-        "Aspen Ski and Board": 802,
-        "Skipro": 2156,
+        "Aspen Ski and Board": 800,
+        "Skipro": 2153,
         "The Pro Ski and Ride": 141,
         "Utah Ski": 523,
         "Willis Ski and Board": 637,
-        "Exodus": 591
+        "Exodus": 589
       }
     }
   ],
@@ -8369,7 +8368,7 @@
     },
     "Aspen Ski and Board_Snowboards": {
       "date": "2026-12-24",
-      "count": 7
+      "count": 6
     },
     "Exodus_Bindings": {
       "date": "2026-12-24",
@@ -8469,7 +8468,7 @@
     },
     "Peter Glenn_Snowboards": {
       "date": "2026-12-24",
-      "count": 18
+      "count": 17
     }
   },
   "completeness_baseline": {
@@ -8644,7 +8643,7 @@
       },
       {
         "date": "2026-12-24",
-        "count": 7
+        "count": 6
       }
     ],
     "Exodus_Bindings": [
@@ -9166,7 +9165,7 @@
       },
       {
         "date": "2026-12-24",
-        "count": 18
+        "count": 17
       }
     ],
     "Skipro_Bindings": [
