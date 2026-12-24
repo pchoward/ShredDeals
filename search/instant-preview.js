@@ -178,7 +178,9 @@
             const text = element("span", "search-preview-text");
             text.append(element("span", "search-preview-name", row.name));
             const meta = element("span", "search-preview-meta", row.store);
-            if (item.sport !== sport) meta.append(element("span", "search-preview-sport", labels[item.sport]));
+            const sports = root.ShredGlobalFilters?.sportsOf(item) || [item.sport];
+            if (sports.length > 1 || item.sport !== sport)
+                sports.forEach(id => meta.append(element("span", "search-preview-sport", labels[id] || id)));
             text.append(meta);
             const pricing = element("span", "search-preview-pricing");
             pricing.append(element("strong", "", money.format(Number(row.price))));
@@ -222,7 +224,8 @@
                 if (!relevant()) return;
                 const groups = await search.matches(query);
                 if (!relevant()) return;
-                const ranked = rank(groups);
+                const all = rank(groups);
+                const ranked = root.ShredGlobalFilters?.uniqueOffers(all) || all;
                 const nodes = [];
                 // Request only the sports represented by the next visible cards.
                 // If a saved row has no card, use the next ranked result.
@@ -237,10 +240,10 @@
                     });
                 }
                 if (!nodes.length || !relevant()) return;
-                const all = element("button", "search-preview-all", "See all " + ranked.length + " results");
-                all.type = "button";
-                all.addEventListener("click", () => { close(); submit(); });
-                nodes.push(all);
+                const more = element("button", "search-preview-all", "See all " + ranked.length + " results");
+                more.type = "button";
+                more.addEventListener("click", () => { close(); submit(); });
+                nodes.push(more);
                 nodes.forEach((node, i) => {
                     node.id = "searchPreview" + i;
                     node.tabIndex = -1;

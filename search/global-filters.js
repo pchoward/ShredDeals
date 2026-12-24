@@ -189,6 +189,43 @@
         return indexed.map(entry => entry.item);
     }
 
+    // One store's offer listed under several sports carries the same ``dup``
+    // ("mtb,bmx:<hash>", search_index._mark_shared) on each sport's row.
+    function offerKey(item) {
+        const row = item.row || item;
+        return row.dup || item.sport + "#" + row.id;
+    }
+
+    // The sports an offer is listed under, in tab order.
+    function sportsOf(item) {
+        const dup = (item.row || item).dup;
+        return dup ? dup.slice(0, dup.indexOf(":")).split(",") : [item.sport];
+    }
+
+    // Show each offer once, at its first copy's place. Of the copies present
+    // the first sport in tab order stands for it, so MTB leads BMX. Filter
+    // before this: each copy has its own sport's category and specs.
+    function uniqueOffers(items) {
+        const out = [];
+        const place = new Map();
+        for (const item of items) {
+            const dup = (item.row || item).dup;
+            if (dup && place.has(dup)) {
+                const at = place.get(dup);
+                const sports = sportsOf(item);
+                if (sports.indexOf(item.sport) < sports.indexOf(out[at].sport)) out[at] = item;
+                continue;
+            }
+            if (dup) place.set(dup, out.length);
+            out.push(item);
+        }
+        return out;
+    }
+
+    function countOffers(items) {
+        return new Set(items.map(offerKey)).size;
+    }
+
     function groupItems(items, sortKey) {
         const grouped = [];
         const seen = new Map();
@@ -337,8 +374,7 @@
 
         // 3. Brand counts (disjunctive)
         const brandCounts = new Map();
-        for (const item of allItems) {
-            if (!matches(item, state, "brands")) continue;
+        for (const item of uniqueOffers(allItems.filter(item => matches(item, state, "brands")))) {
             const b = (item.row || item).brand || "";
             if (!b) continue;
             brandCounts.set(b, (brandCounts.get(b) || 0) + 1);
@@ -352,8 +388,7 @@
 
         // 4. Retailer counts (disjunctive)
         const storeCounts = new Map();
-        for (const item of allItems) {
-            if (!matches(item, state, "stores")) continue;
+        for (const item of uniqueOffers(allItems.filter(item => matches(item, state, "stores")))) {
             const st = (item.row || item).store || "";
             if (!st) continue;
             storeCounts.set(st, (storeCounts.get(st) || 0) + 1);
@@ -367,8 +402,7 @@
 
         // 5. Deal signal counts (disjunctive)
         const signalCounts = { lowest: 0, drop: 0, added: 0 };
-        for (const item of allItems) {
-            if (!matches(item, state, "signals")) continue;
+        for (const item of uniqueOffers(allItems.filter(item => matches(item, state, "signals")))) {
             const row = item.row || item;
             if (row.lowest === "1") signalCounts.lowest += 1;
             if (row.drop === "1") signalCounts.drop += 1;
@@ -425,7 +459,10 @@
             }
         }
 
-        return { sports, categories, brands, stores, signals, technical, contextualScope: scope };
+        const total = countOffers(allItems.filter(item =>
+            matches(item, { ...state, sport: "all", categories: [], specs: {} }, "sport")));
+
+        return { total, sports, categories, brands, stores, signals, technical, contextualScope: scope };
     }
 
     function activeFilterCount(state) {
@@ -559,6 +596,10 @@
         matches,
         filterItems,
         sortItems,
+        offerKey,
+        sportsOf,
+        uniqueOffers,
+        countOffers,
         groupItems,
         resolveContextualScope,
         pruneStaleSpecs,

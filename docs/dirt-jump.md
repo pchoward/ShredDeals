@@ -11,6 +11,11 @@ Rules: `sports/dirt_jump.py`. Tests: `test_dirt_jump.py`.
 | MTB | Riding type: Dirt jump (existing filter) | `/?sport=mtb&mtb_ride=dirt+jump` |
 | BMX | Discipline: Dirt Jump (existing filter, new value) | `/?sport=bmx&bmx_discipline=Dirt+Jump` |
 
+- Menu: a Dirt Jump entry after All products on both sports.
+- Global search shows an offer listed under several sports once, with a tag
+  per sport, MTB first (`dup` in `navigation/search-*.json`, written by
+  `search_index._mark_shared`; `ShredGlobalFilters.uniqueOffers`). This covers
+  every sport, not only dirt jump. Same link, store and price only.
 - Crawlable pages: `/mtb/dirt-jump/` and `/bmx/dirt-jump/` (`landing_pages.py`).
 - A listing is stored once, by the sport that scraped it. The build adds it to
   the other page with the same URL and price history
@@ -52,3 +57,22 @@ Filters reuse the existing wheel size, tire width, travel, axle and frame
 size. Top tube, chainstay, dropout and bottom bracket appear only in prose on
 about ten bikes and frames, so they have no filter: it would hide most of the
 matching deals.
+
+## New stores: candidates, not verified (2026-12-24)
+
+Found by web search only. Nobody has read their feeds, robots.txt or prices
+yet, so none is added. "Stores - Probe Candidates" (`store-probe.yml`) is the
+way to check them, once the owner approves the run.
+
+| Site | Why it is worth a look |
+|---|---|
+| Treefort Bikes | Has its own Dirt Jump category |
+| Fairdale, S&M, Radio, Verde | Makers of dirt jump frames and bikes, selling direct |
+| Commencal US, Marin, Transition, Chromag, NS, DMR, GT, Canyon | Makers of the model lines above |
+| Deity, Spank | Dirt jump bars, stems and frames |
+| Performance Bike, Nashbar, ModernBike, Pro Bike Supply, Planet Cyclery | Broad discount shops, likely to overlap stores we read |
+| The Path, Woods Room | MTB shops with jump and park stock |
+
+Prefer the makers and Treefort: the broad shops mostly repeat what we have.
+Affiliate programs haven't been checked, and joining one needs the owner's
+approval.

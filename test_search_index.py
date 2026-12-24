@@ -171,6 +171,18 @@ class SearchIndexTests(unittest.TestCase):
         self.assertTrue(feed["fields"])
         self.assertEqual(len(feed["rows"]), 4)
 
+    def test_one_offer_on_two_sports_is_marked_shared(self):
+        rows = {"mtb": [{"id": "1", "store": "Mike's", "price": "1499"}, {"id": "2", "store": "Mike's", "price": "20"}],
+                "bmx": [{"id": "8", "store": "Mike's", "price": "1499"}, {"id": "9", "store": "Mike's", "price": "25"}]}
+        links = {"mtb": {"1": "https://a.shop/point", "2": "https://a.shop/tire"},
+                 "bmx": {"8": "https://a.shop/point", "9": "https://a.shop/tire"}}
+        search_index._mark_shared(rows, links)
+        self.assertRegex(rows["mtb"][0]["dup"], r"^mtb,bmx:[0-9a-f]{10}$")
+        self.assertEqual(rows["mtb"][0]["dup"], rows["bmx"][0]["dup"])
+        # Another price on the other sport's page is another variant: not the same offer.
+        self.assertNotIn("dup", rows["mtb"][1])
+        self.assertNotIn("dup", rows["bmx"][1])
+
     def test_the_search_engine_finds_another_sport_s_deals_from_the_index(self):
         os.makedirs(os.path.join(self.folder, "navigation"), exist_ok=True)
         search_index.publish(self.folder, {"bmx": self.page})

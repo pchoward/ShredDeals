@@ -72,6 +72,23 @@ def publish_categories(output, config, pages=SOURCE):
         sport['categoriesURL'] = relative + '?v=' + hashlib.sha256(payload.encode()).hexdigest()[:12]
 
 
+def menu_filters(output, sport_ids):
+    """{sport id: [{label, param, value, count}]}: the menu entries that open a
+    filter instead of a heading (Dirt Jump on MTB and BMX, 1.1), counted from
+    the search indexes just published. One without deals isn't shown."""
+    from landing_pages import FILTER_PAGES
+    entries = {}
+    for sport_id, label, param, value in FILTER_PAGES:
+        if sport_id not in sport_ids:
+            continue
+        index = Path(output) / 'navigation' / f'search-{sport_id}.json'
+        rows = json.loads(index.read_text(encoding='utf-8'))['rows']
+        count = sum(f'{param}={value}' in (row.get('values') or '').split('|') for row in rows)
+        if count:
+            entries.setdefault(sport_id, []).append({'label': label, 'param': param, 'value': value, 'count': count})
+    return entries
+
+
 def publish(output=SOURCE, catalogs=None, *, search_misses=True, publisher_pages=True, pages=SOURCE):
     """``catalogs`` maps other sports to their pages ({'bmx': 'bmx/sale_items_chart.html'}). Without it, the
     sports whose catalog has listings in the repository and a page in ``pages`` (sports.published_catalogs)
@@ -112,6 +129,10 @@ def publish(output=SOURCE, catalogs=None, *, search_misses=True, publisher_pages
             page = output / sport['catalog']
             built[sport['id']] = str(page if page.is_file() else pages / sport['catalog'])
     config['searchIndexes'] = search_index.publish(output, built)
+    filters = menu_filters(output, config['searchIndexes'])
+    for sport in config['sports']:
+        if filters.get(sport['id']):
+            sport['menuFilters'] = filters[sport['id']]
     from page import SEARCH_MISS_API_BASE, shared_page_assets, shared_search_js
     for name, content in shared_page_assets().items():
         target = assets / name

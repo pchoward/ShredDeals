@@ -6,6 +6,7 @@ import json
 import os
 import tempfile
 import unittest
+from pathlib import Path
 
 import sports
 from sports import apparel_merge, dirt_jump, facets, headings
@@ -209,6 +210,19 @@ class StoreTests(unittest.TestCase):
     def test_the_stores_category_is_kept(self):
         found = self.kept(mtb_stores.BICYCLE_WAREHOUSE, "Chromoly 26 Bike", "Bikes - Hardtail 26", ["Dirt Jump"])
         self.assertTrue(found["Bikes"]["dirt_jump"])
+
+
+class MenuTests(unittest.TestCase):
+    def test_the_menu_entry_counts_the_filter_and_hides_when_empty(self):
+        from previews.publish import menu_filters
+        out = Path(tempfile.mkdtemp())
+        (out / "navigation").mkdir()
+        rows = {"mtb": [{"values": "mtb_ride=trail|mtb_ride=dirt jump"}, {"values": "mtb_ride=trail"}, {}],
+                "bmx": [{"values": "bmx_discipline=Race"}]}
+        for sport, found in rows.items():
+            (out / "navigation" / f"search-{sport}.json").write_text(json.dumps({"rows": found}), encoding="utf-8")
+        self.assertEqual(menu_filters(out, ["skate", "mtb", "bmx"]), {
+            "mtb": [{"label": "Dirt Jump", "param": "mtb_ride", "value": "dirt jump", "count": 1}]})
 
 
 if __name__ == "__main__":

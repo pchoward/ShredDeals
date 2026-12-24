@@ -487,6 +487,27 @@ assert.equal(grouped.length, 4);
 const hc = grouped.find(g => g.row.id === "1");
 assert.equal(hc.groupOffers.length, 2);
 
+// 5b. One store's offer listed under two sports shows once, with both sports
+// (dirt jump on MTB and BMX), while each copy still answers its own filters.
+const dup = "mtb,bmx:0123456789";
+const frame = { name: "Specialized P.4 Frame", brand: "Specialized", store: "Bicycle Warehouse", price: "349.99", discount: "50", lowest: "1", dup };
+const shared = [
+    { sport: "bmx", row: { ...frame, id: "7", part: "Frames & Forks", values: "bmx_discipline=Dirt Jump" } },
+    { sport: "mtb", row: { ...frame, id: "9", part: "Frames", values: "mtb_ride=dirt jump" } },
+    { sport: "mtb", row: { ...frame, id: "10", part: "Frames", store: "Fanatik", dup: undefined } },
+];
+assert.deepEqual(GF.uniqueOffers(shared).map(i => i.sport + i.row.id), ["mtb9", "mtb10"]);
+assert.deepEqual(GF.sportsOf(shared[0]), ["mtb", "bmx"]);
+assert.deepEqual(GF.sportsOf(shared[2]), ["mtb"]);
+const fs = GF.computeFacets(shared, GF.emptyState(), {}, { mtb: "MTB", bmx: "BMX" });
+assert.equal(fs.total, 2);
+assert.deepEqual(fs.sports.map(s => [s.id, s.count]), [["mtb", 2], ["bmx", 1]]);
+assert.deepEqual(fs.brands, [{ value: "Specialized", count: 2 }]);
+assert.deepEqual(fs.stores.map(s => s.count), [1, 1]);
+assert.equal(fs.signals[0].count, 2);
+const onlyBmx = { ...GF.emptyState(), sport: "bmx", specs: { bmx_discipline: ["Dirt Jump"] } };
+assert.deepEqual(GF.uniqueOffers(GF.filterItems(shared, onlyBmx)).map(i => i.sport), ["bmx"]);
+
 // 6. URL encode/decode round-trip preserves all filters, specs, sort, and group.
 const params = new URLSearchParams("sport=skate&view=search&q=Vans");
 s1.brands = ["Vans"];

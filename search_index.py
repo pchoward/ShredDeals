@@ -555,14 +555,38 @@ def publish_cards(output, pages):
     return urls
 
 
+def _mark_shared(rows, links):
+    """Mark one store's offer listed under several sports (a dirt jump frame on
+    MTB and BMX, a helmet on Ski and Snowboard), so global search can show it
+    once with each sport's badge: ``dup`` = "<sports>:<hash of the link>".
+    Same link, store and price only: a listing whose price differs by sport
+    (another variant) stays separate.
+
+    ``rows``: {sport id: rows}, in tab order; ``links``: {sport id: {row id: link}}."""
+    found = {}
+    for sport_id, sport_rows in rows.items():
+        for row in sport_rows:
+            link = links[sport_id].get(row["id"])
+            if link:
+                found.setdefault((link, row.get("store"), row.get("price")), {}).setdefault(sport_id, []).append(row)
+    for (link, store, price), copies in found.items():
+        if len(copies) < 2:
+            continue
+        digest = hashlib.sha256(f"{link}|{store}|{price}".encode()).hexdigest()[:10]
+        for sport_rows in copies.values():
+            sport_rows[0]["dup"] = f"{','.join(copies)}:{digest}"
+
+
 def publish(output, pages):
     """Write navigation/search-<sport>.json ({"aliases", "fields", "facets", "rows"})
     for each {sport id: page path}; returns {sport id: versioned URL}."""
     urls = {}
+    pages = {sport_id: page for sport_id, page in pages.items() if page and os.path.isfile(page)}
+    rows = {sport_id: rows_of(page) for sport_id, page in pages.items()}
+    _mark_shared(rows, {sport_id: {row_id: card[0] for row_id, card in cards_of(page).items()}
+                        for sport_id, page in pages.items()})
     for sport_id, page in pages.items():
-        if not page or not os.path.isfile(page):
-            continue
-        data = {"aliases": vocabulary(sport_id), "fields": fields_of(page), "rows": rows_of(page)}
+        data = {"aliases": vocabulary(sport_id), "fields": fields_of(page), "rows": rows[sport_id]}
         facets = catalog_facets_of(page)
         if facets:
             data["facets"] = facets
