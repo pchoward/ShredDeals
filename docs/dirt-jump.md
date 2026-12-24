@@ -49,7 +49,8 @@ SE Landing Gear 26 fork. Nothing from the maker or store calls them dirt jump.
   Streetsweeper, S&M Big Jumper, NS Metropolis, Kenda 3-Sixty.
 - Not read: Jenson USA, Dan's Comp and Competitive Cyclist block automated
   readers. We don't work around that.
-- evo wasn't checked by hand for dirt jump stock; the rules above apply to it.
+- evo is read on every MTB run. On 2026-12-24 that was 5,517 products, 487 of
+  them marked down and in stock, none dirt jump.
 
 ## Specs
 
@@ -58,21 +59,28 @@ size. Top tube, chainstay, dropout and bottom bracket appear only in prose on
 about ten bikes and frames, so they have no filter: it would hide most of the
 matching deals.
 
-## New stores: candidates, not verified (2026-12-24)
+## New stores: probed, none added (2026-12-24)
 
-Found by web search only. Nobody has read their feeds, robots.txt or prices
-yet, so none is added. "Stores - Probe Candidates" (`store-probe.yml`) is the
-way to check them, once the owner approves the run.
+The owner approved one run of "Stores - Probe Candidates" (Actions run
+51566794066, 21 sites). The promising sale pages were then read by hand.
+None sells enough marked-down dirt jump gear online to earn its own reader.
 
-| Site | Why it is worth a look |
-|---|---|
-| Treefort Bikes | Has its own Dirt Jump category |
-| Fairdale, S&M, Radio, Verde | Makers of dirt jump frames and bikes, selling direct |
-| Commencal US, Marin, Transition, Chromag, NS, DMR, GT, Canyon | Makers of the model lines above |
-| Deity, Spank | Dirt jump bars, stems and frames |
-| Performance Bike, Nashbar, ModernBike, Pro Bike Supply, Planet Cyclery | Broad discount shops, likely to overlap stores we read |
-| The Path, Woods Room | MTB shops with jump and park stock |
+| Site | Platform | Dirt jump on sale that day |
+|---|---|---|
+| GT | Shopify | LaBomba 24 and 26 frames at 50% off, but dealer-only: the page has "Find a dealer" and no cart. The other LaBombas are sold out |
+| Treefort Bikes | Own site | One adult bike: Specialized P.4 ($1,550, was $2,100). The P.1 is 20" |
+| Transition | Own site | PBJ 24, a youth bike ($449, was $649); kids' bikes don't count |
+| The Path | Shopify | Pivot Point, sold out (first of 3 clearance pages read) |
+| Chromag US | Shopify | Monk Blem, sold out, no regular price |
+| Fairdale, Odyssey, Sunday (one shop) | Shopify | None on the first of 3 pages, but 51 marked-down BMX products in all |
+| Marin | Shopify | No bikes on sale |
+| DMR, Spank | Shopify | Nothing marked down in the sale collection sampled |
+| Commencal US, Canyon | Salesforce Commerce | Not a feed we can read simply; no Absolut in Commencal's component sale |
+| Radio, S&M, NS, Deity | Mixed | No sale section found |
+| Performance Bike, Nashbar, ModernBike, Pro Bike Supply, Planet Cyclery | Mixed | Not checked for dirt jump; broad shops that mostly repeat stores we read |
+| Verde | - | Site didn't answer |
+| Woods Room | - | No website found, not probed |
 
-Prefer the makers and Treefort: the broad shops mostly repeat what we have.
+Look again if GT sells direct, or Treefort or Transition mark down more.
 Affiliate programs haven't been checked, and joining one needs the owner's
 approval.
