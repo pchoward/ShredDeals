@@ -45,6 +45,7 @@ export const STORE_HOSTS = new Set([
   "powersbmx.com",
   "raceface.com",
   "shop.ccs.com",
+  "shop.fairdalebikes.com",
   "shredly.com",
   "skatedeluxe.com",
   "skateparkoftampa.com",

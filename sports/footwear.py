@@ -107,7 +107,7 @@ _MTB_MODELS = re.compile(
 # Shops that sell BMX only: their shoe shelves are riding shoes, not
 # fashion. A general bike or skate shop doesn't count.
 BMX_SHOPS = ("meserollshop.com", "us.sourcebmx.com", "sourcebmx.com", "powersbmx.com", "circuitbmx.com",
-             "albes.com", "empirebmx.com", "danscomp.com")
+             "albes.com", "empirebmx.com", "danscomp.com", "shop.fairdalebikes.com")
 # Brands that make riding shoes BMX riders wear (and sponsor BMX teams).
 # Vans needs "BMX" in the title, as above.
 BMX_SHOE_BRANDS = re.compile(r"^\s*(?:etnies|dc(?:\s+shoes)?|[ée]s|lakai|emerica|ride\s*concepts|five\s*ten|"

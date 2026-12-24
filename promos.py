@@ -939,6 +939,7 @@ NEWSLETTER_STORES = {
     "Exodus": ("https://exodusrideshop.com/", ["bmx", "skate", "snowboard"]),
     "Fanatik": ("https://www.fanatikbike.com/", ["mtb"]),
     "Fasthouse": ("https://www.fasthouse.com/", ["mtb"]),
+    "Full Factory": ("https://shop.fairdalebikes.com/", ["bmx"]),
     "G-Form": ("https://www.g-form.com/", ["bmx", "mtb", "skate"]),
     "Gear West": ("https://www.gearwest.com/", ["ski"]),
     "Haro": ("https://www.harobikes.com/", ["bmx"]),

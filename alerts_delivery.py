@@ -91,7 +91,7 @@ STORE_HOSTS = frozenset({
     "deathgearproducts.com", "demon-united.com", "demonunited.com", "endurasport.com", "evo.com", "evocsports.us",
     "exodusrideshop.com", "fanatikbike.com", "fasthouse.com", "g-form.com", "gearwest.com", "harobikes.com", "hockeymonkey.com", "icewarehouse.com",
     "kaliprotectives.com", "kineticskateboarding.com", "kinkbmx.com", "meserollshop.com", "mikesbikes.com",
-    "muirskate.com", "nhsskatedirect.com", "peterglenn.com", "powersbmx.com", "raceface.com", "shop.ccs.com",
+    "muirskate.com", "nhsskatedirect.com", "peterglenn.com", "powersbmx.com", "raceface.com", "shop.ccs.com", "shop.fairdalebikes.com",
     "shredly.com", "skatedeluxe.com", "skateparkoftampa.com", "skatewarehouse.com", "skiessentials.com",
     "skipro.com", "smithoptics.com", "socalskateshop.com", "sourceboards.com", "sparkysbrands.com", "tactics.com",
     "tgmskateboards.com", "the-house.com", "thelostco.com", "theproskiandride.com", "triple8.com",
