@@ -72,7 +72,7 @@ None sells enough marked-down dirt jump gear online to earn its own reader.
 | Transition | Own site | PBJ 24, a youth bike ($449, was $649); kids' bikes don't count |
 | The Path | Shopify | Pivot Point, sold out (first of 3 clearance pages read) |
 | Chromag US | Shopify | Monk Blem, sold out, no regular price |
-| Fairdale, Odyssey, Sunday (one shop) | Shopify | None on the first of 3 pages, but 51 marked-down BMX products in all |
+| Fairdale, Odyssey, Sunday (one shop) | Shopify | No Hareraiser on sale, but 51 marked-down BMX products. Added to BMX as Full Factory; a marked-down Hareraiser would show under Dirt Jump |
 | Marin | Shopify | No bikes on sale |
 | DMR, Spank | Shopify | Nothing marked down in the sale collection sampled |
 | Commencal US, Canyon | Salesforce Commerce | Not a feed we can read simply; no Absolut in Commencal's component sale |

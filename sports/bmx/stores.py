@@ -368,8 +368,9 @@ def brand_title_part(title):
     return title_part(title)
 
 
-def bmx_brand(name, base, collection, whole_site=False):
+def bmx_brand(name, base, collection, whole_site=False, extra_types=None):
     return shopify.ShopifyStore(name, name, base, collection=collection, types=TYPES, whole_site=whole_site,
+                                extra_types=extra_types,
                                 brand_of=brands.for_sport(sports.BMX), title_part=brand_title_part, details=details,
                                 track_exclusions=True, unknown_by_title=True)
 
@@ -473,6 +474,11 @@ BMX_BRANDS = (
     # Riding Gear. Shopify, USD, public retail prices (dealer pricing is behind
     # a login). Its "sales" collection (~160) plus the whole catalog.
     bmx_brand("Sparky's Brands", "https://www.sparkysbrands.com", "sales", whole_site=True),
+    # Full Factory (store probe and owner's yes, 2026-12-24): the makers' own
+    # store for Odyssey, Sunday, Fairdale and GSport, and a BSD retailer.
+    # Shopify, USD, robots allow collections. Its "sale" collection plus the
+    # whole catalog. Its Vans x Odyssey shoes are BMX shoes (sports/footwear.py).
+    bmx_brand("Full Factory", "https://shop.fairdalebikes.com", "sale", whole_site=True, extra_types=SHOE_TYPES),
 )
 
 STORES = (ALBES, CIRCUIT, POWERS, SOURCE_US, EMPIRE, MESEROLL) + BRAND_STORES + BIKE_SHOPS + BMX_BRANDS
