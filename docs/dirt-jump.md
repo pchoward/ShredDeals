@@ -62,7 +62,8 @@ matching deals.
 ## New stores: probed, none added (2026-12-24)
 
 The owner approved one run of "Stores - Probe Candidates" (Actions run
-51566794066, 21 sites). The promising sale pages were then read by hand.
+51566794066, 21 sites). The promising sale pages were then read by hand; the owner asked for the five discount shops to be read
+product by product the same day.
 None sells enough marked-down dirt jump gear online to earn its own reader.
 
 | Site | Platform | Dirt jump on sale that day |
@@ -77,7 +78,11 @@ None sells enough marked-down dirt jump gear online to earn its own reader.
 | DMR, Spank | Shopify | Nothing marked down in the sale collection sampled |
 | Commencal US, Canyon | Salesforce Commerce | Not a feed we can read simply; no Absolut in Commencal's component sale |
 | Radio, S&M, NS, Deity | Mixed | No sale section found |
-| Performance Bike, Nashbar, ModernBike, Pro Bike Supply, Planet Cyclery | Mixed | Not checked for dirt jump; broad shops that mostly repeat stores we read |
+| Performance Bike | Own site | Nothing marked down that is in stock: 3 dirt jump bikes at full price, the P.4 frame ($324.99, was $549.99) sold out, Circus forks on back order. Its robots.txt closes search pages |
+| Nashbar | Own site | Category pages did not load for us. It shares category numbers with Performance Bike, so expect the same stock |
+| ModernBike | Own site | One Manitou Circus Expert tapered fork ($449.99, was $574.99, one left) and a DTH tire at 9% off. Radio 26" bikes sold out |
+| Pro Bike Supply | Shopify | A DTH tire at 8% off, which other stores we read list at about the same price. No bike, frame or fork marked down |
+| Planet Cyclery | Shopify | DTH tires at 6 to 8% off. Titles and prices match Cambria's, which we read, and both are in Paso Robles, so it would mostly repeat Cambria. Norco Rampage and SE DJ Ripper at full price |
 | Verde | - | Site didn't answer |
 | Woods Room | - | No website found, not probed |
 
