@@ -3,6 +3,7 @@
 import unittest
 
 import sports
+from sports import rules
 from sports.bmx import stores
 from stores import shopify
 
@@ -37,6 +38,13 @@ class BmxBrandShopTests(unittest.TestCase):
             for kind, title in (("T-Shirts", "Odyssey Homer Tee"), ("Hats", "Vans x Odyssey Camper Hat"),
                                 ("Face Masks", "Odyssey Monogram Face Mask"), ("Skate Decks", "Fairdale Skate Deck")):
                 self.assertIsNone(shopify.part_for(store, kind, title), title)
+
+    def test_a_frame_with_stickers_is_a_frame(self):
+        """First scrape (2026-12-24): its decal colour read as merchandise."""
+        def reason(name):
+            return rules.bmx(name, "Frames & Forks", "https://shop.fairdalebikes.com/products/x", "420", "499")
+        self.assertIsNone(reason("Fairdale Weekender Frame and Fork Kit (Matte Black with Silver Stickers)"))
+        self.assertEqual(reason("Odyssey Frame Sticker Pack"), "apparel")
 
     def test_full_factory_dirt_jump_bikes(self):
         """A marked-down Hareraiser is Dirt Jump gear on both pages."""
