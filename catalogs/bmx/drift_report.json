@@ -1,8 +1,8 @@
 {
-  "checked_at": "2026-12-24T06:42:57+00:00",
+  "checked_at": "2026-12-24T11:43:34+00:00",
   "counts": {
-    "action": 1,
-    "watch": 0
+    "action": 3,
+    "watch": 1
   },
   "date": "2026-12-24",
   "findings": [
@@ -13,7 +13,35 @@
       "reason": "empty_catalog_drop",
       "runs": 9,
       "store": "Tactics"
+    },
+    {
+      "count": 14,
+      "kind": "new_unmapped",
+      "level": "action",
+      "product_type": "T-Shirts",
+      "store": "Full Factory"
+    },
+    {
+      "count": 4,
+      "kind": "new_unmapped",
+      "level": "watch",
+      "product_type": "Long Sleeves",
+      "store": "Full Factory"
+    },
+    {
+      "count": 1,
+      "examples": [
+        {
+          "name": "Vans x Odyssey BMX Slip-On WaffleCup\u2122 (Black / 40-Year Anniversary)",
+          "part": "Sneakers",
+          "store": "Full Factory"
+        }
+      ],
+      "field": "kind",
+      "kind": "new_unclassified",
+      "label": "Type",
+      "level": "action"
     }
   ],
-  "last_scrape": "2026-12-24T06:06:48+00:00"
+  "last_scrape": "2026-12-24T11:31:16+00:00"
 }

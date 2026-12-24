@@ -88581,6 +88581,162 @@
             "reason": "normal_variation"
           }
         },
+        "Full Factory_Bikes": {
+          "count": 2,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": null,
+            "baseline_samples": 0,
+            "median_absolute_deviation": null,
+            "actual_count": 2,
+            "percentage_change": null,
+            "reason": "insufficient_history"
+          }
+        },
+        "Full Factory_Braking": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": null,
+            "baseline_samples": 0,
+            "median_absolute_deviation": null,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "insufficient_history"
+          }
+        },
+        "Full Factory_Drivetrain": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": null,
+            "baseline_samples": 0,
+            "median_absolute_deviation": null,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "insufficient_history"
+          }
+        },
+        "Full Factory_Frames & Forks": {
+          "count": 6,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": null,
+            "baseline_samples": 0,
+            "median_absolute_deviation": null,
+            "actual_count": 6,
+            "percentage_change": null,
+            "reason": "insufficient_history"
+          }
+        },
+        "Full Factory_Packs": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": null,
+            "baseline_samples": 0,
+            "median_absolute_deviation": null,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "insufficient_history"
+          }
+        },
+        "Full Factory_Protection": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": null,
+            "baseline_samples": 0,
+            "median_absolute_deviation": null,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "insufficient_history"
+          }
+        },
+        "Full Factory_Seating": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": null,
+            "baseline_samples": 0,
+            "median_absolute_deviation": null,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "insufficient_history"
+          }
+        },
+        "Full Factory_Sneakers": {
+          "count": 1,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": null,
+            "baseline_samples": 0,
+            "median_absolute_deviation": null,
+            "actual_count": 1,
+            "percentage_change": null,
+            "reason": "insufficient_history"
+          }
+        },
+        "Full Factory_Steering": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": null,
+            "baseline_samples": 0,
+            "median_absolute_deviation": null,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "insufficient_history"
+          }
+        },
+        "Full Factory_Tires": {
+          "count": 1,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": null,
+            "baseline_samples": 0,
+            "median_absolute_deviation": null,
+            "actual_count": 1,
+            "percentage_change": null,
+            "reason": "insufficient_history"
+          }
+        },
+        "Full Factory_Tools & Care": {
+          "count": 1,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": null,
+            "baseline_samples": 0,
+            "median_absolute_deviation": null,
+            "actual_count": 1,
+            "percentage_change": null,
+            "reason": "insufficient_history"
+          }
+        },
+        "Full Factory_Wheel Parts": {
+          "count": 3,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": null,
+            "baseline_samples": 0,
+            "median_absolute_deviation": null,
+            "actual_count": 3,
+            "percentage_change": null,
+            "reason": "insufficient_history"
+          }
+        },
+        "Full Factory_Wheels": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": null,
+            "baseline_samples": 0,
+            "median_absolute_deviation": null,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "insufficient_history"
+          }
+        },
         "G-Form_Bikes": {
           "count": 0,
           "failed": false,
@@ -90265,7 +90421,7 @@
           }
         }
       },
-      "scanned_at": "2026-12-24T06:06:48+00:00",
+      "scanned_at": "2026-12-24T11:31:16+00:00",
       "feeds": {
         "Albe's BMX": 3480,
         "Circuit BMX": 99,
@@ -90287,6 +90443,7 @@
         "Kink": 18,
         "Haro": 34,
         "Sparky's Brands": 346,
+        "Full Factory": 1200,
         "TGM": 25047,
         "Kinetic": 2267,
         "SPoT": 10829,
@@ -90626,6 +90783,30 @@
     "Source BMX US_Sneakers": {
       "date": "2026-12-24",
       "count": 12
+    },
+    "Full Factory_Bikes": {
+      "date": "2026-12-24",
+      "count": 2
+    },
+    "Full Factory_Frames & Forks": {
+      "date": "2026-12-24",
+      "count": 6
+    },
+    "Full Factory_Sneakers": {
+      "date": "2026-12-24",
+      "count": 1
+    },
+    "Full Factory_Tires": {
+      "date": "2026-12-24",
+      "count": 1
+    },
+    "Full Factory_Tools & Care": {
+      "date": "2026-12-24",
+      "count": 1
+    },
+    "Full Factory_Wheel Parts": {
+      "date": "2026-12-24",
+      "count": 3
     }
   },
   "completeness_baseline": {
@@ -97836,6 +98017,84 @@
       },
       {
         "date": "2026-11-28",
+        "count": 0
+      }
+    ],
+    "Full Factory_Bikes": [
+      {
+        "date": "2026-12-24",
+        "count": 2
+      }
+    ],
+    "Full Factory_Braking": [
+      {
+        "date": "2026-12-24",
+        "count": 0
+      }
+    ],
+    "Full Factory_Drivetrain": [
+      {
+        "date": "2026-12-24",
+        "count": 0
+      }
+    ],
+    "Full Factory_Frames & Forks": [
+      {
+        "date": "2026-12-24",
+        "count": 6
+      }
+    ],
+    "Full Factory_Packs": [
+      {
+        "date": "2026-12-24",
+        "count": 0
+      }
+    ],
+    "Full Factory_Protection": [
+      {
+        "date": "2026-12-24",
+        "count": 0
+      }
+    ],
+    "Full Factory_Seating": [
+      {
+        "date": "2026-12-24",
+        "count": 0
+      }
+    ],
+    "Full Factory_Sneakers": [
+      {
+        "date": "2026-12-24",
+        "count": 1
+      }
+    ],
+    "Full Factory_Steering": [
+      {
+        "date": "2026-12-24",
+        "count": 0
+      }
+    ],
+    "Full Factory_Tires": [
+      {
+        "date": "2026-12-24",
+        "count": 1
+      }
+    ],
+    "Full Factory_Tools & Care": [
+      {
+        "date": "2026-12-24",
+        "count": 1
+      }
+    ],
+    "Full Factory_Wheel Parts": [
+      {
+        "date": "2026-12-24",
+        "count": 3
+      }
+    ],
+    "Full Factory_Wheels": [
+      {
+        "date": "2026-12-24",
         "count": 0
       }
     ],
