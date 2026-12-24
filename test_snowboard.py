@@ -148,6 +148,43 @@ class TacticsTests(unittest.TestCase):
         self.assertEqual([item["url"] for item in items], ["https://t/squad"])
         self.assertEqual(scraper.catalog_scope_exclusions, {"https://t/slx": "catalog scope: not protective gear"})
 
+    def test_a_deals_section_showing_the_whole_sale_adds_nothing(self):
+        """2026-12-22: with no bindings left on sale, Tactics' bindings deals
+        page showed its whole sale: 841 shoes, jackets and bags became Bindings."""
+        from unittest import mock
+        from filters import filter_reason
+        right = {"Bindings": ["Union Force Snowboard Bindings 2026 - black", "Spark R&D Surge ST Splitboard Bindings 2026 - black"],
+                 "Snowboards": ["Gnu Airblaster SNARF Camber Snowboard 2026", "Jones Mind Expander Splitboard 2026"],
+                 "Boots": ["Vans Women's Encore Pro Snowboard Boots 2026 - black/marshmallow"]}
+        wrong = ["Lakai Telford Low Skate Shoes - grey suede/desaturated blue", "Volcom Longo GORE-TEX Jacket - chino",
+                 "One MFG X-Wax 5 Pack Assorted Temp Snowboard Wax - black", "HUF Kodak Collage Side Bag - multi"]
+        reads = []
+
+        class Store:
+            read = 0
+            def get(self, url):
+                reads.append(url)
+                return {}
+            def save(self):
+                pass
+
+        for part, names in right.items():
+            scraper = [s for s in tactics.scrapers() if s.part == part][0]
+            tiles = [{"name": name, "url": f"https://www.tactics.com/{part}/{n}", "part": part}
+                     for n, name in enumerate(names + wrong)]
+            with mock.patch.object(tactics.tactics, "collect_sale_pages", return_value=["<html>"]), \
+                    mock.patch.object(scraper, "parse", return_value=tiles), \
+                    mock.patch.object(tactics, "details", return_value=Store()):
+                items = scraper.scrape()
+            self.assertEqual([item["name"] for item in items], names)
+            self.assertEqual(set(scraper.catalog_scope_exclusions.values()), {"catalog scope: not in this category"})
+            self.assertEqual(len(scraper.catalog_scope_exclusions), len(wrong))
+        self.assertEqual(len(reads), 5, "product pages are read only for the category's own listings")
+        with sports.SNOWBOARD.active():
+            self.assertEqual(filter_reason(wrong[0], "Bindings", "https://www.tactics.com/x"),
+                             "catalog scope: not in this category")
+            self.assertIsNone(filter_reason("Union Force 2026", "Bindings", "https://skipro.com/x"), "other stores are unchanged")
+
     def test_saved_non_protective_listings_leave_without_a_disappearance(self):
         """Codex, 2026-12-15: listings saved before the Protection rule
         (miss_streak 1, no catalog_scope_reason) were carried for a day and

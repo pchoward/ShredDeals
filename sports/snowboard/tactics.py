@@ -51,6 +51,13 @@ def is_protective(name):
     return is_protective_gear(name)
 
 
+def out_of_category(name, part):
+    """Why a Tactics tile doesn't belong under ``part`` (sports.rules.snowboard), or None."""
+    from sports.rules import snowboard
+    reason = snowboard(name or "", part, BASE)
+    return reason if str(reason).startswith("catalog scope: ") else None
+
+
 def _robots():
     parser = urllib.robotparser.RobotFileParser()
     final, text = tactics.fetch_html(BASE + "/robots.txt")
@@ -213,9 +220,12 @@ class TacticsSnowScraper(tactics.TacticsScraper):
             read += 1
             for html in pages:
                 for item in self.parse(html):
-                    if self.part == "Protection" and not is_protective(item.get("name")):
+                    # Before the product pages are read: a section that shows
+                    # the whole sale would use up the run's page reads.
+                    reason = out_of_category(item.get("name"), self.part)
+                    if reason:
                         if item.get("url"):
-                            self.catalog_scope_exclusions[item["url"]] = "catalog scope: not protective gear"
+                            self.catalog_scope_exclusions[item["url"]] = reason
                         continue
                     if item.get("url") and item["url"] not in seen:
                         seen.add(item["url"])
