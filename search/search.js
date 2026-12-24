@@ -325,6 +325,13 @@
         return tokens;
     }
 
+    // Brands whose names hold a category or a size: "SE Bikes" is not the Bikes
+    // category, "Triple 8" not an 8" bar rise, "686" not a pack of 35L and up.
+    // Read before categories and typed specs, and left in the text to search.
+    const BRAND_NAMES = new Map(["686", "charge bikes", "goode ski technologies", "ls2 helmets", "ns bikes", "origin 8",
+        "park tool", "project 321", "public bikes", "quality wheels", "se bikes", "ski the east", "sweet protection",
+        "triple 8", "wheels manufacturing"].map(name => [name, name]));
+
     function parseQuery(text, fields = specFields) {
         const raw = String(text == null ? "" : text);
         const spans = [];
@@ -343,6 +350,9 @@
             }
         });
         phraseTokens(raw, spans, "store", vocabulary.stores).forEach(token => tokens.push(token));
+        // Skate reads typed sizes its own way (no spec fields) and is unchanged.
+        const brands = fields.length ? phraseTokens(raw, spans.slice(), "brand", BRAND_NAMES) : [];
+        spans.push(...brands);
         phraseTokens(raw, spans, "part", vocabulary.categories).forEach(token => tokens.push(token));
         const partTokens = tokens.filter(t => t.kind === "part");
         if (fields.length) tokens.push(...readTypedSpecs(raw, fields, partTokens.map(token => token.value), spans));
@@ -386,7 +396,7 @@
             .map(token => basic(token.raw)).join(" ");
         let rest = "";
         let at = 0;
-        spans.slice().sort((a, b) => a.start - b.start).forEach(span => {
+        spans.filter(span => !brands.includes(span)).sort((a, b) => a.start - b.start).forEach(span => {
             rest += raw.slice(at, span.start) + " ";
             at = span.end;
         });
