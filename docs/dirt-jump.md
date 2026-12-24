@@ -1,0 +1,54 @@
+# Dirt Jump (ShredDeals 1.1)
+
+Owner brief 2026-12-24: Dirt Jump gear is **MTB first and cross-listed in
+BMX**. It is a filter, not a sixth sport and not a category of its own.
+Rules: `sports/dirt_jump.py`. Tests: `test_dirt_jump.py`.
+
+## How it works
+
+| Page | Filter | Link |
+|---|---|---|
+| MTB | Riding type: Dirt jump (existing filter) | `/?sport=mtb&mtb_ride=dirt+jump` |
+| BMX | Discipline: Dirt Jump (existing filter, new value) | `/?sport=bmx&bmx_discipline=Dirt+Jump` |
+
+- Crawlable pages: `/mtb/dirt-jump/` and `/bmx/dirt-jump/` (`landing_pages.py`).
+- A listing is stored once, by the sport that scraped it. The build adds it to
+  the other page with the same URL and price history
+  (`sports/dirt_jump_merge.py`). Nothing extra is stored.
+- Forks, wheels, tires and so on stay under their usual headings.
+
+## What counts
+
+One of these, never wheel size or compatibility alone:
+
+1. The title says dirt jump, slopestyle or DJ.
+2. The store files it there (product type or tags).
+3. It is a model line the maker sells for dirt jumping (`MODELS`).
+
+Kids' bikes, cruisers, spare parts and 20" BMX tires don't count, whatever
+the title says. Three model names need more evidence because they cover other
+products: Maxxis DTH (only a stated 26"), P.Series (P.1 is a 20" bike), and
+Radio and Haro lines (exact model names).
+
+Checked and left out: Octane One Hooner (29" trail), Maxxis Holy Roller,
+Kenda Small Block 8, Haro BMF 26, Elite Outlaw 26, Fit and S&M 26" wheelsets,
+SE Landing Gear 26 fork. Nothing from the maker or store calls them dirt jump.
+
+## Stores (audit, 2026-12-24)
+
+- Almost every marked-down dirt jump item was already read, just not labelled.
+- Added: Bicycle Warehouse `dirt-jumper-bikes`; Cambria `bmx-tires` and
+  `schwalbe` (26" DTH and Billy Bonkers aren't in its sale collections).
+- At full price on that date, listed as soon as they are marked down: Trek
+  Ticket DJ, Specialized P.3, Halo Chaos DJ wheels, DMR Moto DJ, Deity
+  Streetsweeper, S&M Big Jumper, NS Metropolis, Kenda 3-Sixty.
+- Not read: Jenson USA, Dan's Comp and Competitive Cyclist block automated
+  readers. We don't work around that.
+- evo wasn't checked by hand for dirt jump stock; the rules above apply to it.
+
+## Specs
+
+Filters reuse the existing wheel size, tire width, travel, axle and frame
+size. Top tube, chainstay, dropout and bottom bracket appear only in prose on
+about ten bikes and frames, so they have no filter: it would hide most of the
+matching deals.

@@ -45,6 +45,7 @@ technical filters (`facets`) and where its files live.
 | Skate | repository root | `/sale_items_chart.html` |
 | BMX, Ski, MTB, Snowboard | `catalogs/<sport>/` | `/<sport>/sale_items_chart.html` |
 | Apparel (per sport) | `catalogs/<sport>/apparel/` | merged into that sport's page at build (`sports/apparel_merge.py`) |
+| Dirt Jump (1.1) | the MTB and BMX files | a filter on both pages; each page also gets the other sport's dirt jump listings at build (`sports/dirt_jump_merge.py`, `docs/dirt-jump.md`) |
 | MTB Shoes (1.1) | `catalogs/mtb/footwear/` | merged into the MTB page at build, under Shoes (`sports/footwear_stores.py`) |
 
 Each data folder holds the same state files:

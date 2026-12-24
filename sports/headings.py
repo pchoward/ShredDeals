@@ -292,6 +292,10 @@ def _regrouped(item, sport_id):
         if refined:
             shown = dict(_with_kind(shown, refined), kind=refined)
         shown = _with_title_specs(shown, "bmx")
+    if sport_id in ("mtb", "bmx"):
+        from sports import dirt_jump
+        if dirt_jump.evidence(item):
+            shown = dirt_jump.tagged(shown, sport_id)
     return shown
 
 

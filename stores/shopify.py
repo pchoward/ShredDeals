@@ -178,6 +178,16 @@ def part_for_title(title):
 
 def part_for(store, product_type, title="", tags=None):
     """The report part for a product, or None to skip it."""
+    part = _part_for(store, product_type, title, tags)
+    if part is None and getattr(store, "dirt_jump", False):
+        # A Dirt Jump bike, frame or tire under a type MTB leaves out
+        # ("Bikes - BMX"; sports/dirt_jump.py).
+        from sports import dirt_jump
+        part = dirt_jump.whole_part(title, product_type, tags)
+    return part
+
+
+def _part_for(store, product_type, title, tags):
     # Backpacks and hydration packs, on every sport (sports/packs.py). A store
     # without a Packs scraper simply never lists them.
     from sports import packs
@@ -788,6 +798,10 @@ class ShopifyScraper(Scraper):
             brand = self.shop.brand_of(vendor) if vendor else ""
             if brand and not (self.shop.own_vendor and vendor.casefold().startswith(self.shop.own_vendor)):
                 item["brand"] = brand
+        if getattr(self.shop, "tools_and_care", False):  # MTB and BMX stores
+            from sports import dirt_jump
+            if dirt_jump.store_says(product_type, product.get("tags")):
+                item["dirt_jump"] = True  # the store files it there itself
         if self.shop.details:
             try:
                 self.shop.details(item, product, type_key(product_type))

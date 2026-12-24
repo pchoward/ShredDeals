@@ -85,7 +85,7 @@ class OrderTests(unittest.TestCase):
     def test_discipline_keeps_its_param(self):
         field = next(field for field in bmx_facets.FIELDS if field["key"] == "discipline")
         self.assertEqual(field["param"], "bmx_discipline")
-        self.assertIn("Wheels & Hubs", field["categories"])
+        self.assertEqual(field["categories"], ())  # every heading, so it filters All products too
 
 
 if __name__ == "__main__":

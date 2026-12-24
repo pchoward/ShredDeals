@@ -27,6 +27,7 @@ import json
 import re
 import sys
 from pathlib import Path
+from urllib.parse import urlencode
 
 
 ROOT = Path(__file__).resolve().parent
@@ -90,6 +91,33 @@ def catalog_of(sport, root=ROOT):
     return catalog, [c for c in categories if isinstance(c, dict) and c.get("category") not in (None, "all")]
 
 
+# Pages for a filter that crosses headings: (sport, name, URL parameter, value).
+# Dirt Jump (1.1, owner 2026-12-24; sports/dirt_jump.py) is /mtb/dirt-jump/
+# and /bmx/dirt-jump/.
+FILTER_PAGES = (("mtb", "Dirt Jump", "mtb_ride", "dirt jump"), ("bmx", "Dirt Jump", "bmx_discipline", "Dirt Jump"))
+# What the filter page lists, main things first.
+_WHOLE_FIRST = ("Bikes", "Frames", "Frames & Forks", "Suspension")
+
+
+def filter_listings(sport, catalog, root, param, value):
+    """The live listings with ``value`` on ``param``: bikes, frames and forks
+    first, each in the page's default order."""
+    import search_index
+    page = _page_path(sport, root)
+    try:
+        text = page.read_text(encoding="utf-8")
+    except OSError:
+        return []
+    values = search_index._spec_values(search_index._tech_text(str(page), text))
+    wanted = {url for url, pairs in values.items() if f"{param}={value}" in pairs.split("|")}
+    items = catalog.get("items") or {}
+    subset = {key: item for key, item in items.items() if isinstance(item, dict) and item.get("url") in wanted}
+    parts = {item.get("part") for item in subset.values()}
+    order = [part for part in _WHOLE_FIRST if part in parts] + sorted(str(p) for p in parts if p not in _WHOLE_FIRST)
+    chosen = dict(catalog, items=subset)
+    return [deal for part in order for deal in listings(chosen, part)]
+
+
 def listings(catalog, heading):
     """The heading's live listings in the page's default order."""
     items, out = catalog.get("items") or {}, []
@@ -149,16 +177,19 @@ def _shell(title, description, canonical, body, json_ld="", current_sport=""):
             '</body>\n</html>\n')
 
 
-def heading_page(sport, heading, type_slug, deals, total, stores, updated):
+def heading_page(sport, heading, type_slug, deals, total, stores, updated, query=None, noun=None):
+    """``query`` replaces ``type=<slug>`` in the link to the filtered catalog and
+    ``noun`` the running-text name, for a page that isn't a heading."""
     sport_name = SPORT_NAMES.get(sport.id, sport.label)
+    name = noun or words(heading)
     path = f"/{sport.id}/{slug(heading)}/"
     canonical = ORIGIN + path
     best = max((d["percent"] or 0 for d in deals), default=0)
-    title = f"{sport_name} {words(heading)} on sale" + (f": up to {best}% off" if best else "") + " | ShredDeals"
-    description = (f"{total} marked-down {sport_name if sport_name.isupper() else sport_name.lower()} {words(heading)} from {stores} "
+    title = f"{sport_name} {name} on sale" + (f": up to {best}% off" if best else "") + " | ShredDeals"
+    description = (f"{total} marked-down {sport_name if sport_name.isupper() else sport_name.lower()} {name} from {stores} "
                    f"{'store' if stores == 1 else 'stores'}" + (f", up to {best}% off" if best else "")
                    + f". Prices tracked daily; updated {updated}.")
-    see_all = f"/?sport={sport.id}&amp;type={esc(type_slug)}"
+    see_all = f"/?sport={sport.id}&amp;" + esc(query or f"type={type_slug}")
     cards = []
     for deal in deals:
         image = (f'<div class="deal-media"><img src="{esc(deal["image"])}" alt="{esc(deal["name"])}" loading="lazy" width="300" height="300"></div>'
@@ -176,17 +207,18 @@ def heading_page(sport, heading, type_slug, deals, total, stores, updated):
     pills.append(f'<span class="stat-pill">Updated {esc(updated)}</span>')
     body = (f'<nav aria-label="Breadcrumb" class="meta-note breadcrumb"><a href="/">Home</a><span aria-hidden="true">›</span>'
             f'<a href="/{sport.id}/">{esc(sport_name)}</a><span aria-hidden="true">›</span><span>{esc(heading)}</span></nav>\n'
-            f'<h1>{esc(sport_name)} {esc(words(heading))} on sale</h1>\n'
+            f'<h1>{esc(sport_name)} {esc(name)} on sale</h1>\n'
             f'<div class="landing-stats">{"".join(pills)}</div>\n'
             f'<p class="intro">{esc(description)} These are the best of them right now, from the stores\' own sale pages; '
             f'every link goes straight to the store.</p>\n'
             f'<p class="cta-row"><a class="see-all" href="{see_all}">See all {total:,} with filters →</a></p>\n'
             f'<ul class="deals">{"".join(cards)}</ul>\n'
-            f'<p class="cta-row"><a class="see-all" href="{see_all}">See all {total:,} {esc(words(heading))} deals with filters →</a></p>')
+            f'<p class="cta-row"><a class="see-all" href="{see_all}">See all {total:,} {esc(name)} deals with filters →</a></p>')
     return path, _shell(title, description, canonical, body, _json_ld(title, canonical, deals), current_sport=sport.id)
 
 
-def hub_page(sport, entries, updated):
+def hub_page(sport, entries, updated, filters=()):
+    """``filters``: (name, href, count) pages whose listings the headings already count."""
     sport_name = SPORT_NAMES.get(sport.id, sport.label)
     path = f"/{sport.id}/"
     total = sum(count for _, _, count in entries)
@@ -195,7 +227,7 @@ def hub_page(sport, entries, updated):
                    f"across {len(entries)} categories. Updated {updated}.")
     links = "".join(
         f'<li><a href="{href}"><span>{esc(heading)}</span><span class="hub-count">{count:,}</span></a></li>'
-        for heading, href, count in entries
+        for heading, href, count in [*filters, *entries]
     )
     pills = (f'<span class="stat-pill">{total:,} deals</span>'
              f'<span class="stat-pill">{len(entries)} categories</span>'
@@ -245,8 +277,21 @@ def build(out_dir, root=None):
             paths.append(path)
             lastmod_by_path[path] = updated
             entries.append((heading, path, len(deals)))
+        filters = []
+        for sport_id, name, param, value in FILTER_PAGES:
+            deals = filter_listings(sport, catalog, source, param, value) if sport_id == sport.id else []
+            if len(deals) < MIN_LISTINGS:
+                continue
+            path, page = heading_page(sport, name, "", deals[:PER_PAGE], len(deals), len({d["store"] for d in deals}),
+                                      updated, query=urlencode({param: value}), noun=f"{name} gear")
+            target = out / path.strip("/") / "index.html"
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(page, encoding="utf-8")
+            paths.append(path)
+            lastmod_by_path[path] = updated
+            filters.append((name, path, len(deals)))
         if entries:
-            path, page = hub_page(sport, entries, updated)
+            path, page = hub_page(sport, entries, updated, filters)
             (out / sport.id).mkdir(parents=True, exist_ok=True)
             (out / sport.id / "index.html").write_text(page, encoding="utf-8")
             paths.append(path)

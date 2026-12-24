@@ -44,7 +44,7 @@ class SkiOrderTests(unittest.TestCase):
         # MTB orders its headings too since Wave C C-C4 (sports/mtb/facets.py ORDER).
         with sports.MTB.active():
             html = shared.sidebar({"x_Bikes": [mtb]}, section, sports.MTB)
-        self.assertIn('data-technical-field="wheel_size" data-rank="Bikes:3 Frames:2 Suspension:2 Wheels:2 Tires:2"', html)
+        self.assertIn('data-technical-field="wheel_size" data-rank="Bikes:4 Frames:3 Suspension:2 Wheels:2 Tires:2"', html)
         # BMX too (C-C4 part 2), with headings of several words; a field no
         # heading orders (Condition) stamps none.
         bmx = dict(item, name="Odyssey Hawk Tire", part="Tires",
