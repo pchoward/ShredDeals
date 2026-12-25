@@ -40,10 +40,11 @@ def part_of_brand(name):
     return part
 
 
-# TSG through its US distributor, filed by Zeitbike's own sport tags.
-from sports import zeitbike
+# TSG through its US distributor, filed by Zeitbike's own sport tags; Pro-Tec's own shop.
+from sports import protec, zeitbike
 
-STORES = tuple(multisport.brand_store(name, sports.SKATE, part_of_brand(name)) for name in NAMES) + (zeitbike.store(sports.SKATE),)
+STORES = tuple(multisport.brand_store(name, sports.SKATE, part_of_brand(name)) for name in NAMES) + (
+    protec.store(sports.SKATE, part_of), zeitbike.store(sports.SKATE))
 
 
 def scrapers():

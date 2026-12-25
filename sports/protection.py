@@ -341,8 +341,8 @@ def suits(sport_id, title, product_type=""):
 
 # Multisport brand stores (Shopify sale collections, store probe 2026-11-03).
 # Each sport reads the ones that suit it; ``suits`` picks the pieces. Pro-Tec
-# and S1 aren't Shopify, TSG and Fuse didn't answer: their gear comes through
-# the skate shops and BMX stores.
+# has its own reader (sports/protec.py). S1 isn't Shopify, TSG and Fuse didn't
+# answer: their gear comes through the skate shops and BMX stores.
 BRAND_STORES = {
     "Triple 8": ("https://www.triple8.com", ("yard-sale", "4th-of-july-sale", "sale")),
     "187 Killer Pads": ("https://www.187killerpads.com", ("all-products-sales-tax-must-manually-add-new-product-lines", "yard-sale")),
