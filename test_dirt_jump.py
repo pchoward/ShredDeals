@@ -212,6 +212,73 @@ class StoreTests(unittest.TestCase):
         self.assertTrue(found["Bikes"]["dirt_jump"])
 
 
+class ThePathTests(unittest.TestCase):
+    """The Path Bike Shop's clearance bikes (owner, 2026-12-25). Products as
+    its feed had them that day."""
+
+    def product(self, title="Pivot Point Dirt Jumper", kind="Bicycles - Other", available=True,
+                tags=("Bikes", "Clearance Bikes", "Dirt Jumper", "Eligible to ship", '26"'), body="", vendor="Pivot Cycles"):
+        return {"title": title, "vendor": vendor, "product_type": kind, "tags": list(tags), "body_html": body,
+                "handle": title.lower().replace(" ", "-"), "options": [{"name": "Color"}],
+                "variants": [{"id": 7, "title": "Dusk Blue", "option1": "Dusk Blue", "price": "1099.00",
+                              "compare_at_price": "1799.00", "available": available}]}
+
+    def kept(self, product):
+        with sports.MTB.active():
+            return {part: found for part in sports.MTB.parts
+                    for found in mtb_stores.MtbShopifyScraper(mtb_stores.THE_PATH, part).products_from([product])}
+
+    def test_registered_and_watchable(self):
+        import alerts_delivery
+        self.assertIn(mtb_stores.THE_PATH, mtb_stores.STORES)
+        self.assertEqual(mtb_stores.THE_PATH.sale_jsons,
+                         ["https://www.thepathbikeshop.com/collections/clearance-bikes-frames/products.json"])
+        self.assertLessEqual({"thepathbikeshop.com", "www.thepathbikeshop.com"}, alerts_delivery.STORE_HOSTS)
+
+    def test_the_pivot_point_shows_under_dirt_jump_on_both_pages(self):
+        found = self.kept(self.product())
+        self.assertEqual(list(found), ["Bikes"])
+        bike = found["Bikes"]
+        self.assertEqual((bike["price_new"], bike["price_old"], bike["store"]), ("1099.00", "1799.00", "The Path"))
+        with tempfile.TemporaryDirectory() as root:
+            for sport, data in ((sports.MTB, {"The Path_Bikes": [bike]}), (sports.BMX, {})):
+                folder = Path(root, sport.data_dir)
+                folder.mkdir(parents=True)
+                (folder / "previous_data.json").write_text(json.dumps(data), encoding="utf-8")
+                (folder / "price_history.json").write_text("{}", encoding="utf-8")
+            for sport, own, key, value in ((sports.MTB, {"The Path_Bikes": [bike]}, "riding_type", "dirt jump"),
+                                           (sports.BMX, {}, "discipline", "Dirt Jump")):
+                data, *_ = apparel_merge.merged(sport, own, {}, {}, [], root=root)
+                with sport.active():
+                    config = facets.payload(headings.regroup(data, sport.id), sport)
+                self.assertIn(value, config["items"][bike["url"]]["offers"][0]["specs"][key], sport.id)
+
+    def test_sold_out_stays_out(self):
+        self.assertEqual(self.kept(self.product(available=False)), {})
+
+    def test_pickup_only_stays_out(self):
+        tags = ("Bikes", "Dirt Jumper")
+        self.assertEqual(self.kept(self.product("Transition PBJ", tags=tags, vendor="Transition",
+                                                body="<p>Available for purchase in-store only.</p>")), {})
+        self.assertEqual(self.kept(self.product(body="<p>Transition bikes are only available for purchase in-store.</p>")), {})
+        self.assertEqual(self.kept(self.product(tags=tags)), {})  # nothing says it ships
+        for body in ("<p>This bike ships for $150 within the continental U.S.</p>", "<p>This bike ships FREE.</p>"):
+            self.assertEqual(list(self.kept(self.product(tags=tags, body=body))), ["Bikes"], body)
+
+    def test_other_clearance_bikes(self):
+        ship = ("Eligible to ship",)
+        for title, kind, part in (("Pivot Firebird V5 Ride GX Eagle 29", "Bicycles - Mountain", "Bikes"),
+                                  ("2026 Orbea Wild H20, Mixed Wheel", "Bicycles - Electric FS", "Bikes"),
+                                  ("Scott Spark RC Comp", "Mountain Bikes", "Bikes"),
+                                  ("Orbea Rallon Enduro Frameset", "Bicycles - Frame", "Frames"),
+                                  ("Kona Honzo DL Frame", "Bicycles - Frames", "Frames"),
+                                  ("Kona Libre CR w/ SRAM", "Bicycles - Other", None),
+                                  ("Santa Cruz V10 8 CC 29 DH S-Kit USED", "Bicycles - Mountain", None)):
+            found = self.kept(self.product(title, kind, tags=ship, vendor=title.split()[0]))
+            self.assertEqual(list(found), [part] if part else [], title)
+            self.assertFalse(any(dirt_jump.evidence(item) for item in found.values()), title)
+
+
 class MenuTests(unittest.TestCase):
     def test_the_menu_entry_counts_the_filter_and_hides_when_empty(self):
         from previews.publish import menu_filters

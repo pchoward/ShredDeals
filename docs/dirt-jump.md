@@ -59,19 +59,27 @@ size. Top tube, chainstay, dropout and bottom bracket appear only in prose on
 about ten bikes and frames, so they have no filter: it would hide most of the
 matching deals.
 
-## New stores: probed, none added (2026-12-24)
+## Shops the owner named (2026-12-25)
+
+| Site | Verdict |
+|---|---|
+| The Path (Tustin, CA) | **Added to MTB** from its clearance bikes and frames (~77). The Pivot Point Dirt Jumper is back in stock at $1,099, was $1,799. Its product page says shipping is $150; the store policy says $100 for bikes under $1,500. US only. A bike counts only when The Path tags it "Eligible to ship" or its page says it ships; new Transition bikes are in-store only, so they stay out |
+| Stash Cycles (Bellingham, WA) | **Not added, waiting on the owner.** Its robots.txt lets general crawlers in but blocks AI crawlers by name (ClaudeBot, GPTBot and about 40 more), the same block that keeps Pro-Tec out. It had the Banshee Amp frameset at $499, was $699 |
+| Gravity Coalition (Midway, UT) | **Skipped: bikes are pickup.** Both Santa Cruz Jackal 4.1 builds say "Built to order in our shop, pickup available at Gravity Coalition Midway". Its help page leaves bikes out of free shipping and says to "plan on swinging by the shop to pick up your oversized item". No page offers bike shipping. Look again if it starts to |
+
+## New stores: probed (2026-12-24)
 
 The owner approved one run of "Stores - Probe Candidates" (Actions run
-51566794066, 21 sites). The promising sale pages were then read by hand; the owner asked for the five discount shops to be read
-product by product the same day.
-None sells enough marked-down dirt jump gear online to earn its own reader.
+51566794066, 21 sites). The promising sale pages were then read by hand; the
+owner asked for the five discount shops to be read product by product the same
+day. None sold enough marked-down dirt jump gear online to earn its own reader.
 
 | Site | Platform | Dirt jump on sale that day |
 |---|---|---|
 | GT | Shopify | LaBomba 24 and 26 frames at 50% off, but dealer-only: the page has "Find a dealer" and no cart. The other LaBombas are sold out |
 | Treefort Bikes | Own site | One adult bike: Specialized P.4 ($1,550, was $2,100). The P.1 is 20" |
 | Transition | Own site | PBJ 24, a youth bike ($449, was $649); kids' bikes don't count |
-| The Path | Shopify | Pivot Point, sold out (first of 3 clearance pages read) |
+| The Path | Shopify | Pivot Point, sold out that day; back in stock on 2026-12-25 and added, see above |
 | Chromag US | Shopify | Monk Blem, sold out, no regular price |
 | Fairdale, Odyssey, Sunday (one shop) | Shopify | No Hareraiser on sale, but 51 marked-down BMX products. Added to BMX as Full Factory; a marked-down Hareraiser would show under Dirt Jump |
 | Marin | Shopify | No bikes on sale |
