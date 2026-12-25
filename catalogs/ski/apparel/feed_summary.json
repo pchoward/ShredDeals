@@ -1,5 +1,5 @@
 {
-  "scanned_at": "2026-12-24T19:31:40+00:00",
+  "scanned_at": "2026-12-25T19:19:34+00:00",
   "stores": {
     "Aspen Ski and Board": {
       "excluded": {
@@ -42,26 +42,10 @@
           ]
         }
       },
-      "marked_down": 564,
-      "products": 799,
+      "marked_down": 610,
+      "products": 862,
       "sold_out": 2,
       "unmapped_samples": {
-        "(none)": [
-          {
-            "name": "Volkl Deacon Jr. with Marker 4.5 Junior Ski Package",
-            "pct": 38,
-            "price": "209.95",
-            "url": "https://aspenskiandboard.com/products/volkl-deacon-jr-with-marker-4-5-junior-ski-package",
-            "was": "340.00"
-          },
-          {
-            "name": "Treviso Puffy Mitt Womens 2026",
-            "pct": 50,
-            "price": "49.98",
-            "url": "https://aspenskiandboard.com/products/treviso-puffy-mitt-womens-2026",
-            "was": "99.95"
-          }
-        ],
         "Boot Accessories": [
           {
             "name": "Hotronic HT Bootcaps",
@@ -294,11 +278,11 @@
             "was": "755.00"
           },
           {
-            "name": "Atomic Hawx Prime 110 S Boa Mens Ski Boots 2026",
-            "pct": 58,
-            "price": "348.92",
-            "url": "https://aspenskiandboard.com/products/atomic-hawx-prime-110-s-boa-mens-ski-boots-2026",
-            "was": "830.00"
+            "name": "Dalbello Cabrio MV 90 IF Ski Boots Mens 2026 | Sale Ski Boots",
+            "pct": 64,
+            "price": "197.95",
+            "url": "https://aspenskiandboard.com/products/dalbello-cabrio-mv-90-if-ski-boots-mens-2026",
+            "was": "550.00"
           }
         ],
         "Mittens": [
@@ -345,6 +329,22 @@
             "price": "309.94",
             "url": "https://aspenskiandboard.com/products/dalbello-cabrio-lv-95-3dwrap-womens-ski-boots-2026",
             "was": "750.00"
+          }
+        ],
+        "Scrapers": [
+          {
+            "name": "Dakine Triangle Scraper 2025",
+            "pct": 1,
+            "price": "9.94",
+            "url": "https://aspenskiandboard.com/products/dakine-triangle-scraper-2025",
+            "was": "10.00"
+          },
+          {
+            "name": "Axis/SMC Flat Scraper",
+            "pct": 1,
+            "price": "7.95",
+            "url": "https://aspenskiandboard.com/products/axis-smc-flat-scraper",
+            "was": "7.99"
           }
         ],
         "Ski Bindings": [
@@ -508,6 +508,22 @@
             "was": "279.95"
           }
         ],
+        "Sweaters": [
+          {
+            "name": "Swix Tista Boys Over Sweater (222303)",
+            "pct": 60,
+            "price": "19.95",
+            "url": "https://aspenskiandboard.com/products/swix-tista-boys-over-sweater-222303",
+            "was": "50.00"
+          },
+          {
+            "name": "Ulvang Maristua Womens Turtleneck w/Zip (57026)",
+            "pct": 60,
+            "price": "35.95",
+            "url": "https://aspenskiandboard.com/products/ulvang-maristua-womens-turtleneck-w-zip-57026",
+            "was": "89.00"
+          }
+        ],
         "System Skis": [
           {
             "name": "SMC/Axis Axis Luna (JRS 7.5 CA System Binding) Skis Kids 2025",
@@ -554,22 +570,6 @@
             "was": "29.99"
           }
         ],
-        "Tuning Supplies": [
-          {
-            "name": "SMC/Axis Axis Apogee Waxing Iron",
-            "pct": 0,
-            "price": "49.95",
-            "url": "https://aspenskiandboard.com/products/axis-apogee-waxing-iron",
-            "was": "50.00"
-          },
-          {
-            "name": "SMC/Axis Axis Cork Block",
-            "pct": 1,
-            "price": "5.94",
-            "url": "https://aspenskiandboard.com/products/axis-cork-block",
-            "was": "6.00"
-          }
-        ],
         "Wide Ski Boots": [
           {
             "name": "Dalbello IL Moro Jakk Ski Boot 2024 | Sale",
@@ -597,43 +597,43 @@
       "unmapped_types": [
         [
           "Mid Width Ski Boots",
-          73
+          86
         ],
         [
           "Flat Skis",
-          32
+          34
         ],
         [
           "Snowboard Boots",
-          29
+          28
         ],
         [
           "Goggles",
-          25
+          28
+        ],
+        [
+          "Wide Ski Boots",
+          23
+        ],
+        [
+          "Gloves",
+          22
         ],
         [
           "Ski Poles",
           22
         ],
         [
-          "Gloves",
+          "Snowboard Bindings",
           21
         ],
         [
-          "Snowboard Bindings",
-          20
-        ],
-        [
-          "Wide Ski Boots",
-          20
-        ],
-        [
           "System Skis",
-          20
+          21
         ],
         [
           "Helmets",
-          15
+          16
         ],
         [
           "Ski Packages",
@@ -653,7 +653,7 @@
         ],
         [
           "Mittens",
-          8
+          9
         ],
         [
           "Ski Bindings",
@@ -680,11 +680,19 @@
           3
         ],
         [
+          "Sweaters",
+          2
+        ],
+        [
           "Hand/Toe Warmers",
           2
         ],
         [
           "Cross Country Poles",
+          2
+        ],
+        [
+          "Scrapers",
           2
         ],
         [
@@ -700,6 +708,10 @@
           2
         ],
         [
+          "Tech Wash",
+          2
+        ],
+        [
           "Duffel Bags",
           2
         ],
@@ -709,10 +721,6 @@
         ],
         [
           "Accessories",
-          1
-        ],
-        [
-          "Sweaters",
           1
         ],
         [
@@ -728,7 +736,7 @@
           1
         ],
         [
-          "Scrapers",
+          "Ski Bags",
           1
         ],
         [
@@ -738,13 +746,17 @@
         [
           "Small Packs",
           1
+        ],
+        [
+          "Visor Helmets",
+          1
         ]
       ]
     },
     "Dakine": {
-      "marked_down": 17,
+      "marked_down": 16,
       "products": 34,
-      "sold_out": 15,
+      "sold_out": 16,
       "unmapped_samples": {
         "Ski & Snowboarding Goggle Lens": [
           {
@@ -973,7 +985,7 @@
           ]
         },
         "18% off (< 20% for apparel)": {
-          "count": 21,
+          "count": 20,
           "samples": [
             {
               "name": "Turbine Women's Wander Insulated Jacket 2025",
@@ -1115,8 +1127,8 @@
           ]
         }
       },
-      "marked_down": 1627,
-      "products": 2153,
+      "marked_down": 1624,
+      "products": 2150,
       "sold_out": 517,
       "unmapped_samples": {
         "(none)": [
@@ -1722,7 +1734,7 @@
         ],
         [
           "System Skis",
-          42
+          41
         ],
         [
           "Gloves & Mittens",
@@ -2324,8 +2336,8 @@
       ]
     },
     "Utah Ski": {
-      "marked_down": 522,
-      "products": 522,
+      "marked_down": 523,
+      "products": 523,
       "sold_out": 0,
       "unmapped_samples": {
         "A G L": [
@@ -2911,7 +2923,7 @@
         ],
         [
           "H H M",
-          16
+          17
         ],
         [
           "A G M",
@@ -3187,8 +3199,8 @@
           ]
         }
       },
-      "marked_down": 621,
-      "products": 637,
+      "marked_down": 620,
+      "products": 636,
       "sold_out": 11,
       "unmapped_samples": {
         "Accessories": [
@@ -3685,18 +3697,18 @@
             "was": "675.00"
           },
           {
-            "name": "Atomic Cloud C12 Revoshock C Skis With M10 Bindings",
-            "pct": 54,
-            "price": "449.99",
-            "url": "https://www.willisskiandboard.com/products/atomic-cloud-c12-revoshock-c-skis-with-m10-bindings",
-            "was": "975.00"
-          },
-          {
             "name": "Atomic Maven 86 Skis",
             "pct": 55,
             "price": "249.99",
             "url": "https://www.willisskiandboard.com/products/atomic-maven-86-skis",
             "was": "550.00"
+          },
+          {
+            "name": "Atomic Cloud C12 Revoshock C Skis With M10 Bindings",
+            "pct": 54,
+            "price": "449.99",
+            "url": "https://www.willisskiandboard.com/products/atomic-cloud-c12-revoshock-c-skis-with-m10-bindings",
+            "was": "975.00"
           }
         ],
         "Womens Snowboard Boots": [
