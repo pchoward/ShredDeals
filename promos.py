@@ -965,6 +965,7 @@ NEWSLETTER_STORES = {
     "TGM": ("https://tgmskateboards.com/", ["bmx", "skate"]),
     "The House": ("https://www.the-house.com/", ["ski", "snowboard"]),
     "The Lost Co.": ("https://www.thelostco.com/", ["mtb"]),
+    "The Path": ("https://www.thepathbikeshop.com/", ["mtb"]),
     "The Pro Ski and Ride": ("https://theproskiandride.com/", ["ski", "snowboard"]),
     "Triple 8": ("https://www.triple8.com/", ["bmx", "skate", "ski"]),
     "Troy Lee Designs": ("https://www.troyleedesigns.com/", ["bmx", "mtb"]),

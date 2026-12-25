@@ -270,6 +270,41 @@ BIKE_MART=shopify.ShopifyStore('Bike Mart','Bike Mart','https://www.bikemart.com
     types={},brand_of=brands.for_sport(sports.MTB),own_vendor='bike mart',
     title_part=title_part,type_part=bike_mart_part,raw_type_part=True,track_exclusions=True)
 
+# The Path Bike Shop, Tustin CA (owner, 2026-12-25, for its Pivot Point dirt
+# jumper): Shopify, USD, robots allow collections, ships in the US only. Its
+# clearance bikes and frames, ~77. "Bicycles - Mountain", "- Electric FS",
+# "- Frame(s)" and "Mountain Bikes" are ours; "- Other" holds gravel bikes
+# and its dirt jumpers, so only what it files or names as dirt jump counts.
+# Used bikes stay out.
+def the_path_part(product_type,title,tags=()):
+    from sports import dirt_jump
+    kind=str(product_type or '')
+    if re.search(r'\bused\b',str(title or ''),re.I):return None
+    if re.search(r'\bframes?(?:\s*sets?)?\b',kind,re.I):return 'Frames'
+    if re.search(r'mountain|electric fs',kind,re.I):return 'Bikes'
+    if re.search(r'\bbicycles\b',kind,re.I):
+        item={'name':title,'product_type':kind,'dirt_jump':dirt_jump.store_says(kind,tags)}
+        return 'Bikes' if dirt_jump.evidence(item,'Bikes') else None
+    return None
+
+def the_path_ships(product):
+    """False for a pickup-only bike. The Path tags what it ships "Eligible to
+    ship", or says "ships free" or "ships for $150" in the description; its
+    policy keeps new Transition bikes in-store."""
+    text=shopify._plain(product.get('body_html') or '')
+    if re.search(r'\b(?:in[\s-]store|pick[\s-]?up)\s+only\b|\bonly\s+available\s+(?:for\s+purchase\s+)?in[\s-]store\b',text,re.I):
+        return False
+    tags=product.get('tags') or []
+    if isinstance(tags,str):tags=tags.split(',')
+    if any(str(tag).strip().lower()=='eligible to ship' for tag in tags):return True
+    return bool(re.search(r'\b(?:ships?\s+(?:for\s+)?(?:free|\$\s?\d+)|free\s+shipping)\b',text,re.I))
+
+THE_PATH=shopify.ShopifyStore('The Path','The Path Bike Shop','https://www.thepathbikeshop.com',
+    collection='clearance-bikes-frames',
+    types={},brand_of=brands.for_sport(sports.MTB),own_vendor='the path',
+    title_part=title_part,product_part=the_path_part,track_exclusions=True)
+THE_PATH.ships=the_path_ships
+
 # evo (owner, 2026-11-21; also a Ski store). Its sale collections read empty,
 # so its bike category collections are read, as on Ski; only marked-down
 # variants are listed. Store probe 2026-11-21: ~340 marked-down complete
@@ -301,7 +336,7 @@ EVO=shopify.ShopifyStore('evo','evo','https://www.evo.com',
     types=EVO_TYPES,brand_of=brands.for_sport(sports.MTB),own_vendor='evo',track_exclusions=True,
     max_pages=60)
 
-STORES=(WORLDWIDE,FANATIK,MIKES,CAMBRIA,BIKES_ONLINE,COLORADO,)+BRAND_STORES+(LOST_CO,BICYCLE_WAREHOUSE,BIKE_MART,EVO)
+STORES=(WORLDWIDE,FANATIK,MIKES,CAMBRIA,BIKES_ONLINE,COLORADO,)+BRAND_STORES+(LOST_CO,BICYCLE_WAREHOUSE,BIKE_MART,THE_PATH,EVO)
 # Tools & Care (owner, 2026-11-26): every MTB store files tools, pumps,
 # lubes and cleaners there (stores/shopify.py part_for).
 for _store in STORES:
@@ -353,6 +388,12 @@ class MtbShopifyScraper(shopify.ShopifyScraper):
             self.shop.cache['mtb_products']=products
         products=self.shop.cache['mtb_products']
         return None if products is None else self.products_from(products)
+
+    def products_from(self,products):
+        # Bikes a shop only hands over in person aren't deals for most visitors.
+        ships=getattr(self.shop,'ships',None)
+        if ships:products=[p for p in products or [] if isinstance(p,dict) and ships(p)]
+        return super().products_from(products)
 
     def _item(self,product,name,url,variants):
         item=super()._item(product,name,url,variants)
