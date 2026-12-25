@@ -1,5 +1,5 @@
 {
-  "scanned_at": "2026-12-24T14:49:05+00:00",
+  "scanned_at": "2026-12-25T14:44:44+00:00",
   "stores": {
     "187 Killer Pads": {
       "excluded": {
@@ -48,9 +48,9 @@
       "unmapped_types": []
     },
     "Demon": {
-      "marked_down": 40,
+      "marked_down": 37,
       "products": 215,
-      "sold_out": 9,
+      "sold_out": 12,
       "unmapped_samples": {
         "Accessories": [
           {
@@ -205,9 +205,9 @@
       ]
     },
     "Exodus": {
-      "marked_down": 551,
+      "marked_down": 548,
       "products": 13899,
-      "sold_out": 4329,
+      "sold_out": 4332,
       "unmapped_samples": {
         "Beanies": [
           {
@@ -625,13 +625,6 @@
         ],
         "Snowboard Mittens": [
           {
-            "name": "Howl Down Snowboard Mitt - Blue",
-            "pct": 53,
-            "price": "49.00",
-            "url": "https://exodusrideshop.com/products/howl-down-snowboard-mitt-blue",
-            "was": "104.95"
-          },
-          {
             "name": "Howl Down Snowboard Mitt - White",
             "pct": 53,
             "price": "49.00",
@@ -644,6 +637,13 @@
             "price": "34.95",
             "url": "https://exodusrideshop.com/products/exodus-heavyweight-rope-tow-mitt-snowboard-mittens",
             "was": "40.00"
+          },
+          {
+            "name": "Crab Grab Champ Mitt Snowboard Mittens - Desert",
+            "pct": 40,
+            "price": "60.00",
+            "url": "https://exodusrideshop.com/products/crab-grab-champ-mitt-snowboard-mittens-desert",
+            "was": "100.00"
           }
         ],
         "Snowboard Pants": [
@@ -803,12 +803,12 @@
           18
         ],
         [
-          "Jackets",
+          "Beanies",
           17
         ],
         [
-          "Beanies",
-          17
+          "Jackets",
+          16
         ],
         [
           "Shirts",
@@ -836,7 +836,7 @@
         ],
         [
           "Snowboard Mittens",
-          8
+          7
         ],
         [
           "Snowboard Pants",
@@ -892,10 +892,6 @@
         ],
         [
           "Wallets",
-          2
-        ],
-        [
-          "Women's Snowboard Boots",
           2
         ],
         [
@@ -964,6 +960,10 @@
         ],
         [
           "Random Stuff",
+          1
+        ],
+        [
+          "Women's Snowboard Boots",
           1
         ],
         [
@@ -1990,9 +1990,9 @@
           ]
         }
       },
-      "marked_down": 340,
+      "marked_down": 339,
       "products": 1347,
-      "sold_out": 142,
+      "sold_out": 143,
       "unmapped_samples": {
         "Apparel Accessory": [
           {
@@ -2241,10 +2241,93 @@
         ]
       ]
     },
+    "Pro-Tec": {
+      "excluded": {
+        "5% off (< 5%)": {
+          "count": 7,
+          "samples": [
+            {
+              "name": "Pro-Tec Full Cut (Certified) Helmet - Bicycle Union Signature Edition - Matte Black",
+              "pct": 5,
+              "price": "99.99",
+              "url": "https://protecbrand.com/products/full-cut-certified-bicycle-union-signature-edition-matte-black",
+              "was": "104.99"
+            },
+            {
+              "name": "Pro-Tec Full Cut (Certified) Helmet - FIT Checkered Signature Edition - Matte Light Gray",
+              "pct": 5,
+              "price": "99.99",
+              "url": "https://protecbrand.com/products/full-cut-certified-fit-checkered-signature-edition-matte-light-gray",
+              "was": "104.99"
+            },
+            {
+              "name": "Pro-Tec Full Cut (Certified) Helmet - S&M Shield Signature Edition - Matte Light Gray",
+              "pct": 5,
+              "price": "99.99",
+              "url": "https://protecbrand.com/products/full-cut-certified-s-m-shield-signature-edition-matte-light-gray",
+              "was": "104.99"
+            }
+          ]
+        }
+      },
+      "marked_down": 18,
+      "products": 132,
+      "sold_out": 6,
+      "unmapped_samples": {
+        "Ace Wake": [
+          {
+            "name": "Pro-Tec Ace Wake - Gloss Red w/ Accessory Clip",
+            "pct": 70,
+            "price": "25.49",
+            "url": "https://protecbrand.com/products/ace-wake-gloss-red-2018-w-clips",
+            "was": "84.99"
+          }
+        ],
+        "Fullcut Water": [
+          {
+            "name": "Pro-Tec Full Cut Water Helmet - Gloss Red Rescue w/clip",
+            "pct": 70,
+            "price": "23.99",
+            "url": "https://protecbrand.com/products/full-cut-water-matte-black-rescue-2018-w-clip",
+            "was": "79.99"
+          },
+          {
+            "name": "Pro-Tec Full Cut Water Helmet - Gloss Red w/ Accessory clip",
+            "pct": 70,
+            "price": "17.98",
+            "url": "https://protecbrand.com/products/full-cut-water-gloss-red-2018",
+            "was": "59.95"
+          }
+        ],
+        "Liner Kits": [
+          {
+            "name": "Pro-Tec Classic Bucky Plus Liner Kit - Black",
+            "pct": 70,
+            "price": "5.98",
+            "url": "https://protecbrand.com/products/classic-bucky-plus-liner-kit-black",
+            "was": "19.95"
+          }
+        ]
+      },
+      "unmapped_types": [
+        [
+          "Fullcut Water",
+          2
+        ],
+        [
+          "Ace Wake",
+          1
+        ],
+        [
+          "Liner Kits",
+          1
+        ]
+      ]
+    },
     "SPoT": {
-      "marked_down": 280,
-      "products": 10829,
-      "sold_out": 3585,
+      "marked_down": 276,
+      "products": 10839,
+      "sold_out": 3589,
       "unmapped_samples": {
         "Accessory": [
           {
@@ -2540,16 +2623,16 @@
       },
       "unmapped_types": [
         [
-          "Pants",
-          35
-        ],
-        [
           "T Shirt",
           35
         ],
         [
+          "Pants",
+          34
+        ],
+        [
           "Socks",
-          25
+          24
         ],
         [
           "Shorts",
@@ -2606,15 +2689,15 @@
       ]
     },
     "Sourceboards": {
-      "marked_down": 46,
-      "products": 95,
+      "marked_down": 174,
+      "products": 222,
       "sold_out": 34,
       "unmapped_types": []
     },
     "TGM": {
-      "marked_down": 1068,
-      "products": 25047,
-      "sold_out": 1455,
+      "marked_down": 1060,
+      "products": 25046,
+      "sold_out": 1462,
       "unmapped_samples": {
         "Bags and Carts": [
           {
@@ -2733,11 +2816,11 @@
             "was": "34.95"
           },
           {
-            "name": "Snot Wheel Co. Skateboard Crewneck Sweatshirt Meltdown Grey",
-            "pct": 37,
-            "price": "26.95",
-            "url": "https://tgmskateboards.com/products/snot-wheel-co-skateboard-crewneck-sweatshirt-meltdown-grey",
-            "was": "42.95"
+            "name": "Chocolate Skateboards Hoody Kiss Pullover Brown",
+            "pct": 45,
+            "price": "39.95",
+            "url": "https://tgmskateboards.com/products/chocolate-skateboards-hoody-kiss-pullover-brown",
+            "was": "72.00"
           }
         ],
         "Kids Shoes": [
@@ -2906,11 +2989,11 @@
         ],
         [
           "Shirts",
-          67
+          66
         ],
         [
           "Hoodies and Sweatshirts",
-          57
+          56
         ],
         [
           "Womens Shoes",
