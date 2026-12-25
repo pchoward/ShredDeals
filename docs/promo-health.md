@@ -5,10 +5,10 @@ Written by every promo check (`promo-check.yml`, `promo_health.py`). Last check:
 ## Summary
 
 - Offers listed: 11 (8 from store mail).
-- Store pages read: 61 of 62.
+- Store pages read: 63 of 64.
 - Store page read issues: 1 blocked (distinguished from stores with no active promo).
-- Browser read: 8 read, 4 blocked, 0 failed.
-- Store mail: 167 mails from the last 45 days.
+- Browser read: 9 read, 3 blocked, 0 failed.
+- Store mail: 169 mails from the last 45 days.
 
 ## Offers now
 
@@ -39,6 +39,7 @@ Sale wording that gave no offer. Check whether it's a sale the rules miss; sign-
 | Mail 2026-12-20 | Zumiez | Get your Gifts on Time! ⏳ | extra 25% |
 | Mail 2026-12-20 | Cambria | 10% off Gift Cards | at checkout |
 | Browser | Christy Sports | https://www.christysports.com/learn/online-shopping-help/coupons-offers.html | coupon code |
+| Browser | Peter Glenn | https://www.peterglenn.com/ | in cart |
 | Browser | Source BMX US | https://us.sourcebmx.com/ | in cart |
 | Store page | 45NRTH | https://www.45nrth.com/ | in cart |
 | Store page | Bern | https://www.bernunlimited.com/ | at checkout |
@@ -65,11 +66,11 @@ Stores that could not be read cleanly over plain HTTP (not counted as zero-promo
 ## Inbox
 
 - Worker intake (Worker `ec17a5aae465`): confirmation forwarding enabled; drop logging (`0005`) verified; 67 domains, 52 pinned Shopify shop IDs.
-- Received: **0** today, **63** in the last 7 days, **167** in the last 45 days.
-- Processed: **167** mails (13 welcome skipped, 3 confirmation notices, 40 yielded offers, 6 near misses in last 7d).
+- Received: **2** today, **65** in the last 7 days, **169** in the last 45 days.
+- Processed: **169** mails (13 welcome skipped, 3 confirmation notices, 40 yielded offers, 6 near misses in last 7d).
 - Published & excluded: **8** active email offers listed; 43 expired/stale and 0 welcome codes filtered out.
 - Rejected / intake alerts (30d): **3** (unknown_sender: 3).
-- Subscription coverage (65 stores): **28** active (<14d), **0** gone silent (>=14d), **37** never received (0 mails).
+- Subscription coverage (66 stores): **28** active (<14d), **0** gone silent (>=14d), **38** never received (0 mails).
 
 | Store | Last mail | Mails | Last offer | Offers now | Status |
 |---|---|---|---|---|---|
@@ -104,6 +105,7 @@ Stores that could not be read cleanly over plain HTTP (not counted as zero-promo
 | Sparky's Brands | never | 0 | — | 0 | never received |
 | The House | never | 0 | — | 0 | never received |
 | The Lost Co. | never | 0 | — | 0 | never received |
+| The Path | never | 0 | — | 0 | never received |
 | The Pro Ski and Ride | never | 0 | — | 0 | never received |
 | Triple 8 | never | 0 | — | 0 | never received |
 | Troy Lee Designs | never | 0 | — | 0 | never received |
@@ -116,12 +118,12 @@ Stores that could not be read cleanly over plain HTTP (not counted as zero-promo
 | Bicycle Warehouse | 2026-12-23 | 1 | — | 0 | active |
 | Bikes Online | 2026-12-24 | 3 | — | 0 | active |
 | Cambria | 2026-12-23 | 9 | 2026-12-23 | 1 | active |
-| CCS | 2026-12-23 | 9 | — | 0 | active |
+| CCS | 2026-12-25 | 10 | — | 0 | active |
 | Christy Sports | 2026-12-23 | 7 | — | 0 | active |
 | Colorado Cyclist | 2026-12-23 | 5 | 2026-12-23 | 1 | active |
 | Competitive Cyclist | 2026-12-24 | 42 | 2026-12-23 | 1 | active |
 | Dan's Comp | 2026-12-19 | 12 | 2026-12-19 | 3 | active |
-| Endura | 2026-12-21 | 1 | — | 0 | active |
+| Endura | 2026-12-25 | 2 | — | 0 | active |
 | evo | 2026-12-16 | 1 | — | 0 | active |
 | Fanatik | 2026-12-24 | 5 | — | 0 | active |
 | Haro | 2026-12-18 | 2 | — | 0 | active |
@@ -156,7 +158,7 @@ Stores that could not be read cleanly over plain HTTP (not counted as zero-promo
 | Competitive Cyclist | blocked | 0 |
 | Dan's Comp | blocked | 0 |
 | Jenson USA | blocked | 0 |
-| Peter Glenn | blocked | 0 |
+| Peter Glenn | ok | 1 |
 | SkateWarehouse | ok | 1 |
 | Source BMX US | ok | 2 |
 | Tactics | ok | 1 |
