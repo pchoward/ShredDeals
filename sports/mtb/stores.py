@@ -287,13 +287,14 @@ def the_path_part(product_type,title,tags=()):
         return 'Bikes' if dirt_jump.evidence(item,'Bikes') else None
     return None
 
+_PICKUP_ONLY=re.compile(r'\b(?:in[\s-]store|pick[\s-]?up)\s+only\b|\bonly\s+available\s+(?:for\s+purchase\s+)?in[\s-]store\b',re.I)
+
 def the_path_ships(product):
     """False for a pickup-only bike. The Path tags what it ships "Eligible to
     ship", or says "ships free" or "ships for $150" in the description; its
     policy keeps new Transition bikes in-store."""
     text=shopify._plain(product.get('body_html') or '')
-    if re.search(r'\b(?:in[\s-]store|pick[\s-]?up)\s+only\b|\bonly\s+available\s+(?:for\s+purchase\s+)?in[\s-]store\b',text,re.I):
-        return False
+    if _PICKUP_ONLY.search(text):return False
     tags=product.get('tags') or []
     if isinstance(tags,str):tags=tags.split(',')
     if any(str(tag).strip().lower()=='eligible to ship' for tag in tags):return True
@@ -304,6 +305,32 @@ THE_PATH=shopify.ShopifyStore('The Path','The Path Bike Shop','https://www.thepa
     types={},brand_of=brands.for_sport(sports.MTB),own_vendor='the path',
     title_part=title_part,product_part=the_path_part,track_exclusions=True)
 THE_PATH.ships=the_path_ships
+
+# Stash Cycles, Bellingham WA (owner, 2026-12-25): Shopify, USD. Only its
+# dirt jumper frames collection is read, so everything in it is filed under
+# Dirt Jump by the store itself (Banshee Amp, Mondraker Kaoz). Its robots.txt
+# allows collections to general crawlers and shuts out AI crawlers by name:
+# only this scraper reads the shop, an AI agent never opens its pages.
+_STASH_SPARE=re.compile(r'\b(?:hangers?|bolts?|hardware|bearings?|decals?|stickers?|axles?|dropouts?|chain\s?guides?|tensioners?|protection|headsets?)\b',re.I)
+def stash_part(product_type,title,tags=()):
+    name=str(title or '')
+    if re.search(r'\b(?:used|pre-?owned)\b',name,re.I):return None
+    if re.search(r'\bframe\s*sets?\b|\bframes?\b(?!\s+(?:bearings?|protect))',name,re.I):return 'Frames'
+    if _STASH_SPARE.search(name):return None
+    if re.search(r'\b(?:complete|custom\s+build|bikes?)\b',name,re.I):return 'Bikes'
+    return 'Frames'
+
+def stash_ships(product):
+    return not _PICKUP_ONLY.search(shopify._plain(product.get('body_html') or ''))
+
+def _stash_details(item,product,kind):
+    item['dirt_jump']=True  # the collection is the store's own category
+
+STASH=shopify.ShopifyStore('Stash Cycles','Stash Cycles','https://www.stashcycles.com',
+    collection='dirt-jumper-frames',
+    types={},brand_of=brands.for_sport(sports.MTB),own_vendor='stash',
+    title_part=title_part,product_part=stash_part,details=_stash_details,track_exclusions=True)
+STASH.ships=stash_ships
 
 # evo (owner, 2026-11-21; also a Ski store). Its sale collections read empty,
 # so its bike category collections are read, as on Ski; only marked-down
@@ -336,7 +363,7 @@ EVO=shopify.ShopifyStore('evo','evo','https://www.evo.com',
     types=EVO_TYPES,brand_of=brands.for_sport(sports.MTB),own_vendor='evo',track_exclusions=True,
     max_pages=60)
 
-STORES=(WORLDWIDE,FANATIK,MIKES,CAMBRIA,BIKES_ONLINE,COLORADO,)+BRAND_STORES+(LOST_CO,BICYCLE_WAREHOUSE,BIKE_MART,THE_PATH,EVO)
+STORES=(WORLDWIDE,FANATIK,MIKES,CAMBRIA,BIKES_ONLINE,COLORADO,)+BRAND_STORES+(LOST_CO,BICYCLE_WAREHOUSE,BIKE_MART,THE_PATH,STASH,EVO)
 # Tools & Care (owner, 2026-11-26): every MTB store files tools, pumps,
 # lubes and cleaners there (stores/shopify.py part_for).
 for _store in STORES:

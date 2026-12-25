@@ -26,7 +26,7 @@ Sources: `previous_data.json` (root for Skate, `catalogs/<sport>/` for the other
 - **Skate:** 187 Killer Pads, CCS, Deathgear, Demon, Exodus, Hockey Monkey, Ice Warehouse, Kinetic, SPoT, SkatePro, Skate Warehouse, SoCal, Sourceboards, TGM, Tactics, Triple 8, Zumiez.
 - **BMX:** 187 Killer Pads, 7iDP, Albe's BMX, Bikes Online, CCS, Cambria, Circuit BMX, Colorado Cyclist, Demon, Exodus, Fiend, Full Factory, G-Form, Haro, Kali, Kink, Powers BMX, SkatePro, SoCal, Source BMX US, Sparky's Brands, TGM, Tactics, Triple 8, Troy Lee Designs.
 - **Ski:** Aspen Ski and Board, Bern, Christy Sports, Demon, EVOC, evo, Gear West, GS Equestrian, Schneiders, SkatePro, Ski Essentials, Skipro, Smith, The House, The Pro Ski and Ride, Triple 8, Utah Ski, Willis Ski and Board.
-- **MTB:** 7iDP, Alpinestars, Bern, Bicycle Warehouse, Bike Mart, Bikes Online, Cambria, Colorado Cyclist, Demon, EVOC, evo, Fanatik, G-Form, Kali, Mike's Bikes, Race Face, RevZilla, Smith, The Lost Co., The Path, Troy Lee Designs, Worldwide Cyclery, Zeitbike.
+- **MTB:** 7iDP, Alpinestars, Bern, Bicycle Warehouse, Bike Mart, Bikes Online, Cambria, Colorado Cyclist, Demon, EVOC, evo, Fanatik, G-Form, Kali, Mike's Bikes, Race Face, RevZilla, Smith, Stash Cycles, The Lost Co., The Path, Troy Lee Designs, Worldwide Cyclery, Zeitbike.
 
 Store lists change, so don't hard-code counts in pages. If a page shows counts, compute them at build time.
 
