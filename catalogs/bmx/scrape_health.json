@@ -90108,6 +90108,150 @@
             "reason": "normal_variation"
           }
         },
+        "Pro-Tec_Bikes": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": null,
+            "baseline_samples": 0,
+            "median_absolute_deviation": null,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "insufficient_history"
+          }
+        },
+        "Pro-Tec_Braking": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": null,
+            "baseline_samples": 0,
+            "median_absolute_deviation": null,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "insufficient_history"
+          }
+        },
+        "Pro-Tec_Drivetrain": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": null,
+            "baseline_samples": 0,
+            "median_absolute_deviation": null,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "insufficient_history"
+          }
+        },
+        "Pro-Tec_Frames & Forks": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": null,
+            "baseline_samples": 0,
+            "median_absolute_deviation": null,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "insufficient_history"
+          }
+        },
+        "Pro-Tec_Packs": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": null,
+            "baseline_samples": 0,
+            "median_absolute_deviation": null,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "insufficient_history"
+          }
+        },
+        "Pro-Tec_Protection": {
+          "count": 5,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": null,
+            "baseline_samples": 0,
+            "median_absolute_deviation": null,
+            "actual_count": 5,
+            "percentage_change": null,
+            "reason": "insufficient_history"
+          }
+        },
+        "Pro-Tec_Seating": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": null,
+            "baseline_samples": 0,
+            "median_absolute_deviation": null,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "insufficient_history"
+          }
+        },
+        "Pro-Tec_Steering": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": null,
+            "baseline_samples": 0,
+            "median_absolute_deviation": null,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "insufficient_history"
+          }
+        },
+        "Pro-Tec_Tires": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": null,
+            "baseline_samples": 0,
+            "median_absolute_deviation": null,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "insufficient_history"
+          }
+        },
+        "Pro-Tec_Tools & Care": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": null,
+            "baseline_samples": 0,
+            "median_absolute_deviation": null,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "insufficient_history"
+          }
+        },
+        "Pro-Tec_Wheel Parts": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": null,
+            "baseline_samples": 0,
+            "median_absolute_deviation": null,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "insufficient_history"
+          }
+        },
+        "Pro-Tec_Wheels": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": null,
+            "baseline_samples": 0,
+            "median_absolute_deviation": null,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "insufficient_history"
+          }
+        },
         "SPoT_Protection": {
           "count": 0,
           "failed": false,
@@ -90892,7 +91036,7 @@
           }
         }
       },
-      "scanned_at": "2026-12-25T06:01:36+00:00",
+      "scanned_at": "2026-12-25T16:08:35+00:00",
       "feeds": {
         "Albe's BMX": 3480,
         "Circuit BMX": 99,
@@ -90905,6 +91049,7 @@
         "Kali": 165,
         "Demon": 215,
         "G-Form": 79,
+        "Pro-Tec": 132,
         "Zeitbike": 101,
         "Colorado Cyclist": 483,
         "Cambria": 1617,
@@ -91278,6 +91423,10 @@
     "Full Factory_Wheel Parts": {
       "date": "2026-12-25",
       "count": 3
+    },
+    "Pro-Tec_Protection": {
+      "date": "2026-12-25",
+      "count": 5
     }
   },
   "completeness_baseline": {
@@ -102937,6 +103086,78 @@
       {
         "date": "2026-12-25",
         "count": 3
+      }
+    ],
+    "Pro-Tec_Bikes": [
+      {
+        "date": "2026-12-25",
+        "count": 0
+      }
+    ],
+    "Pro-Tec_Braking": [
+      {
+        "date": "2026-12-25",
+        "count": 0
+      }
+    ],
+    "Pro-Tec_Drivetrain": [
+      {
+        "date": "2026-12-25",
+        "count": 0
+      }
+    ],
+    "Pro-Tec_Frames & Forks": [
+      {
+        "date": "2026-12-25",
+        "count": 0
+      }
+    ],
+    "Pro-Tec_Packs": [
+      {
+        "date": "2026-12-25",
+        "count": 0
+      }
+    ],
+    "Pro-Tec_Protection": [
+      {
+        "date": "2026-12-25",
+        "count": 5
+      }
+    ],
+    "Pro-Tec_Seating": [
+      {
+        "date": "2026-12-25",
+        "count": 0
+      }
+    ],
+    "Pro-Tec_Steering": [
+      {
+        "date": "2026-12-25",
+        "count": 0
+      }
+    ],
+    "Pro-Tec_Tires": [
+      {
+        "date": "2026-12-25",
+        "count": 0
+      }
+    ],
+    "Pro-Tec_Tools & Care": [
+      {
+        "date": "2026-12-25",
+        "count": 0
+      }
+    ],
+    "Pro-Tec_Wheel Parts": [
+      {
+        "date": "2026-12-25",
+        "count": 0
+      }
+    ],
+    "Pro-Tec_Wheels": [
+      {
+        "date": "2026-12-25",
+        "count": 0
       }
     ],
     "SPoT_Protection": [

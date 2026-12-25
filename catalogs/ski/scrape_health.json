@@ -41954,6 +41954,90 @@
             "reason": "normal_variation"
           }
         },
+        "Pro-Tec_Bindings": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": null,
+            "baseline_samples": 0,
+            "median_absolute_deviation": null,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "insufficient_history"
+          }
+        },
+        "Pro-Tec_Boots": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": null,
+            "baseline_samples": 0,
+            "median_absolute_deviation": null,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "insufficient_history"
+          }
+        },
+        "Pro-Tec_Helmets": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": null,
+            "baseline_samples": 0,
+            "median_absolute_deviation": null,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "insufficient_history"
+          }
+        },
+        "Pro-Tec_Packs": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": null,
+            "baseline_samples": 0,
+            "median_absolute_deviation": null,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "insufficient_history"
+          }
+        },
+        "Pro-Tec_Poles": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": null,
+            "baseline_samples": 0,
+            "median_absolute_deviation": null,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "insufficient_history"
+          }
+        },
+        "Pro-Tec_Protection": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": null,
+            "baseline_samples": 0,
+            "median_absolute_deviation": null,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "insufficient_history"
+          }
+        },
+        "Pro-Tec_Skis": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": null,
+            "baseline_samples": 0,
+            "median_absolute_deviation": null,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "insufficient_history"
+          }
+        },
         "Schneiders_Protection": {
           "count": 0,
           "failed": false,
@@ -42495,14 +42579,14 @@
           }
         },
         "Utah Ski_Helmets": {
-          "count": 22,
+          "count": 23,
           "failed": false,
           "diagnostics": {
             "expected_count": 23.5,
             "baseline_samples": 14,
             "median_absolute_deviation": 1.0,
-            "actual_count": 22,
-            "percentage_change": -6.4,
+            "actual_count": 23,
+            "percentage_change": -2.1,
             "reason": "normal_variation"
           }
         },
@@ -42735,26 +42819,26 @@
           }
         },
         "evo_Boots": {
-          "count": 201,
+          "count": 199,
           "failed": false,
           "diagnostics": {
             "expected_count": 199.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 3.0,
-            "actual_count": 201,
-            "percentage_change": 1.0,
+            "actual_count": 199,
+            "percentage_change": 0.0,
             "reason": "normal_variation"
           }
         },
         "evo_Helmets": {
-          "count": 110,
+          "count": 109,
           "failed": false,
           "diagnostics": {
             "expected_count": 112.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 2.0,
-            "actual_count": 110,
-            "percentage_change": -1.8,
+            "actual_count": 109,
+            "percentage_change": -2.7,
             "reason": "normal_variation"
           }
         },
@@ -42807,7 +42891,7 @@
           }
         }
       },
-      "scanned_at": "2026-12-25T06:12:45+00:00",
+      "scanned_at": "2026-12-25T16:21:26+00:00",
       "feeds": {
         "Gear West": 5412,
         "Utah Ski": 527,
@@ -42815,16 +42899,17 @@
         "Triple 8": 47,
         "Bern": 10,
         "Demon": 215,
+        "Pro-Tec": 132,
         "Zeitbike": 101,
         "Smith": 696,
         "Willis Ski and Board": 636,
         "The Pro Ski and Ride": 141,
         "Aspen Ski and Board": 798,
-        "Skipro": 2153,
+        "Skipro": 2150,
         "Ski Essentials": 283,
         "EVOC": 218,
         "Schneiders": 143,
-        "GS Equestrian": 8508
+        "GS Equestrian": 8503
       }
     }
   ],
@@ -42847,7 +42932,7 @@
     },
     "Utah Ski_Helmets": {
       "date": "2026-12-25",
-      "count": 22
+      "count": 23
     },
     "Utah Ski_Poles": {
       "date": "2026-12-25",
@@ -42923,7 +43008,7 @@
     },
     "evo_Helmets": {
       "date": "2026-12-25",
-      "count": 110
+      "count": 109
     },
     "evo_Protection": {
       "date": "2026-12-25",
@@ -42959,7 +43044,7 @@
     },
     "evo_Boots": {
       "date": "2026-12-25",
-      "count": 201
+      "count": 199
     },
     "Aspen Ski and Board_Bindings": {
       "date": "2026-12-25",
@@ -46007,6 +46092,48 @@
         "count": 132
       }
     ],
+    "Pro-Tec_Bindings": [
+      {
+        "date": "2026-12-25",
+        "count": 0
+      }
+    ],
+    "Pro-Tec_Boots": [
+      {
+        "date": "2026-12-25",
+        "count": 0
+      }
+    ],
+    "Pro-Tec_Helmets": [
+      {
+        "date": "2026-12-25",
+        "count": 0
+      }
+    ],
+    "Pro-Tec_Packs": [
+      {
+        "date": "2026-12-25",
+        "count": 0
+      }
+    ],
+    "Pro-Tec_Poles": [
+      {
+        "date": "2026-12-25",
+        "count": 0
+      }
+    ],
+    "Pro-Tec_Protection": [
+      {
+        "date": "2026-12-25",
+        "count": 0
+      }
+    ],
+    "Pro-Tec_Skis": [
+      {
+        "date": "2026-12-25",
+        "count": 0
+      }
+    ],
     "Schneiders_Protection": [
       {
         "date": "2026-12-18",
@@ -48764,7 +48891,7 @@
       },
       {
         "date": "2026-12-25",
-        "count": 22
+        "count": 23
       }
     ],
     "Utah Ski_Packs": [
@@ -49924,7 +50051,7 @@
       },
       {
         "date": "2026-12-25",
-        "count": 201
+        "count": 199
       }
     ],
     "evo_Helmets": [
@@ -49982,7 +50109,7 @@
       },
       {
         "date": "2026-12-25",
-        "count": 110
+        "count": 109
       }
     ],
     "evo_Packs": [
