@@ -97855,15 +97855,15 @@
           }
         },
         "Cambria_Cockpit": {
-          "count": 171,
+          "count": 170,
           "failed": false,
           "diagnostics": {
             "expected_count": 165.5,
             "baseline_samples": 14,
             "median_absolute_deviation": 1.5,
             "rule_excluded": 8,
-            "actual_count": 171,
-            "percentage_change": 3.3,
+            "actual_count": 170,
+            "percentage_change": 2.7,
             "reason": "normal_variation"
           }
         },
@@ -99294,6 +99294,150 @@
             "reason": "normal_variation"
           }
         },
+        "Stash Cycles_Bikes": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": null,
+            "baseline_samples": 0,
+            "median_absolute_deviation": null,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "insufficient_history"
+          }
+        },
+        "Stash Cycles_Brakes": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": null,
+            "baseline_samples": 0,
+            "median_absolute_deviation": null,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "insufficient_history"
+          }
+        },
+        "Stash Cycles_Cockpit": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": null,
+            "baseline_samples": 0,
+            "median_absolute_deviation": null,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "insufficient_history"
+          }
+        },
+        "Stash Cycles_Drivetrain": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": null,
+            "baseline_samples": 0,
+            "median_absolute_deviation": null,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "insufficient_history"
+          }
+        },
+        "Stash Cycles_Forks & Shocks": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": null,
+            "baseline_samples": 0,
+            "median_absolute_deviation": null,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "insufficient_history"
+          }
+        },
+        "Stash Cycles_Frames": {
+          "count": 1,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": null,
+            "baseline_samples": 0,
+            "median_absolute_deviation": null,
+            "actual_count": 1,
+            "percentage_change": null,
+            "reason": "insufficient_history"
+          }
+        },
+        "Stash Cycles_Packs": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": null,
+            "baseline_samples": 0,
+            "median_absolute_deviation": null,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "insufficient_history"
+          }
+        },
+        "Stash Cycles_Pedals": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": null,
+            "baseline_samples": 0,
+            "median_absolute_deviation": null,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "insufficient_history"
+          }
+        },
+        "Stash Cycles_Protection": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": null,
+            "baseline_samples": 0,
+            "median_absolute_deviation": null,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "insufficient_history"
+          }
+        },
+        "Stash Cycles_Tires": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": null,
+            "baseline_samples": 0,
+            "median_absolute_deviation": null,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "insufficient_history"
+          }
+        },
+        "Stash Cycles_Tools & Care": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": null,
+            "baseline_samples": 0,
+            "median_absolute_deviation": null,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "insufficient_history"
+          }
+        },
+        "Stash Cycles_Wheels": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": null,
+            "baseline_samples": 0,
+            "median_absolute_deviation": null,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "insufficient_history"
+          }
+        },
         "The Lost Co._Bikes": {
           "count": 0,
           "failed": false,
@@ -100312,7 +100456,7 @@
           }
         }
       },
-      "scanned_at": "2026-12-25T12:57:48+00:00",
+      "scanned_at": "2026-12-25T14:17:16+00:00",
       "feeds": {
         "Worldwide Cyclery": 77,
         "Fanatik": 4166,
@@ -100336,6 +100480,7 @@
         "Bicycle Warehouse": 567,
         "Bike Mart": 2246,
         "The Path": 77,
+        "Stash Cycles": 4,
         "evo": 5517
       }
     }
@@ -100519,7 +100664,7 @@
     },
     "Cambria_Cockpit": {
       "date": "2026-12-25",
-      "count": 171
+      "count": 170
     },
     "Cambria_Drivetrain": {
       "date": "2026-12-25",
@@ -100822,6 +100967,10 @@
       "count": 29
     },
     "The Path_Frames": {
+      "date": "2026-12-25",
+      "count": 1
+    },
+    "Stash Cycles_Frames": {
       "date": "2026-12-25",
       "count": 1
     }
@@ -105870,7 +106019,7 @@
       },
       {
         "date": "2026-12-25",
-        "count": 171
+        "count": 170
       }
     ],
     "Cambria_Drivetrain": [
@@ -112688,6 +112837,78 @@
         "date": "2026-12-24",
         "count": 0
       },
+      {
+        "date": "2026-12-25",
+        "count": 0
+      }
+    ],
+    "Stash Cycles_Bikes": [
+      {
+        "date": "2026-12-25",
+        "count": 0
+      }
+    ],
+    "Stash Cycles_Brakes": [
+      {
+        "date": "2026-12-25",
+        "count": 0
+      }
+    ],
+    "Stash Cycles_Cockpit": [
+      {
+        "date": "2026-12-25",
+        "count": 0
+      }
+    ],
+    "Stash Cycles_Drivetrain": [
+      {
+        "date": "2026-12-25",
+        "count": 0
+      }
+    ],
+    "Stash Cycles_Forks & Shocks": [
+      {
+        "date": "2026-12-25",
+        "count": 0
+      }
+    ],
+    "Stash Cycles_Frames": [
+      {
+        "date": "2026-12-25",
+        "count": 1
+      }
+    ],
+    "Stash Cycles_Packs": [
+      {
+        "date": "2026-12-25",
+        "count": 0
+      }
+    ],
+    "Stash Cycles_Pedals": [
+      {
+        "date": "2026-12-25",
+        "count": 0
+      }
+    ],
+    "Stash Cycles_Protection": [
+      {
+        "date": "2026-12-25",
+        "count": 0
+      }
+    ],
+    "Stash Cycles_Tires": [
+      {
+        "date": "2026-12-25",
+        "count": 0
+      }
+    ],
+    "Stash Cycles_Tools & Care": [
+      {
+        "date": "2026-12-25",
+        "count": 0
+      }
+    ],
+    "Stash Cycles_Wheels": [
       {
         "date": "2026-12-25",
         "count": 0
