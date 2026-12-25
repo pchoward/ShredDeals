@@ -1,20 +1,19 @@
 # Promo health
 
-Written by every promo check (`promo-check.yml`, `promo_health.py`). Last check: 2026-12-24.
+Written by every promo check (`promo-check.yml`, `promo_health.py`). Last check: 2026-12-25.
 
 ## Summary
 
-- Offers listed: 12 (9 from store mail).
+- Offers listed: 11 (8 from store mail).
 - Store pages read: 61 of 62.
 - Store page read issues: 1 blocked (distinguished from stores with no active promo).
 - Browser read: 8 read, 4 blocked, 0 failed.
-- Store mail: 162 mails from the last 45 days.
+- Store mail: 167 mails from the last 45 days.
 
 ## Offers now
 
 | Store | Offer | Sports | Source | First seen |
 |---|---|---|---|---|
-| Cambria | 10% off with code LEATT10 | bmx, mtb | mail | 2026-12-18 |
 | Cambria | Up to 80% off with code NEW10 | bmx, mtb | mail | 2026-12-24 |
 | Colorado Cyclist | 10% off eligible items with code NEW10 | bmx, mtb | mail | 2026-12-24 |
 | Competitive Cyclist | Up to 20% off full-price items with code WINTERWATTS | mtb | mail | 2026-12-13 |
@@ -39,8 +38,6 @@ Sale wording that gave no offer. Check whether it's a sale the rules miss; sign-
 | Mail 2026-12-21 | Christy Sports | Plan your ski trip today and save 30% off | extra 10% |
 | Mail 2026-12-20 | Zumiez | Get your Gifts on Time! ⏳ | extra 25% |
 | Mail 2026-12-20 | Cambria | 10% off Gift Cards | at checkout |
-| Mail 2026-12-17 | Fanatik | 🎅 Holiday MTB Gift Guide: On Sale Products 🎅 | at checkout |
-| Mail 2026-12-17 | Albe's BMX | Still time to order for X-mas at Albe’s! | at checkout |
 | Browser | Christy Sports | https://www.christysports.com/learn/online-shopping-help/coupons-offers.html | coupon code |
 | Browser | Source BMX US | https://us.sourcebmx.com/ | in cart |
 | Store page | 45NRTH | https://www.45nrth.com/ | in cart |
@@ -68,9 +65,9 @@ Stores that could not be read cleanly over plain HTTP (not counted as zero-promo
 ## Inbox
 
 - Worker intake (Worker `ec17a5aae465`): confirmation forwarding enabled; drop logging (`0005`) verified; 67 domains, 52 pinned Shopify shop IDs.
-- Received: **4** today, **69** in the last 7 days, **162** in the last 45 days.
-- Processed: **162** mails (13 welcome skipped, 3 confirmation notices, 40 yielded offers, 8 near misses in last 7d).
-- Published & excluded: **9** active email offers listed; 38 expired/stale and 0 welcome codes filtered out.
+- Received: **0** today, **63** in the last 7 days, **167** in the last 45 days.
+- Processed: **167** mails (13 welcome skipped, 3 confirmation notices, 40 yielded offers, 6 near misses in last 7d).
+- Published & excluded: **8** active email offers listed; 43 expired/stale and 0 welcome codes filtered out.
 - Rejected / intake alerts (30d): **3** (unknown_sender: 3).
 - Subscription coverage (65 stores): **28** active (<14d), **0** gone silent (>=14d), **37** never received (0 mails).
 
@@ -114,11 +111,11 @@ Stores that could not be read cleanly over plain HTTP (not counted as zero-promo
 | Worldwide Cyclery | never | 0 | — | 0 | never received |
 | Zeitbike | never | 0 | — | 0 | never received |
 | 45NRTH | 2026-12-17 | 5 | — | 0 | active |
-| Albe's BMX | 2026-12-17 | 3 | — | 0 | active |
+| Albe's BMX | 2026-12-24 | 4 | — | 0 | active |
 | Bern | 2026-12-18 | 1 | — | 0 | active |
 | Bicycle Warehouse | 2026-12-23 | 1 | — | 0 | active |
-| Bikes Online | 2026-12-16 | 2 | — | 0 | active |
-| Cambria | 2026-12-23 | 9 | 2026-12-23 | 2 | active |
+| Bikes Online | 2026-12-24 | 3 | — | 0 | active |
+| Cambria | 2026-12-23 | 9 | 2026-12-23 | 1 | active |
 | CCS | 2026-12-23 | 9 | — | 0 | active |
 | Christy Sports | 2026-12-23 | 7 | — | 0 | active |
 | Colorado Cyclist | 2026-12-23 | 5 | 2026-12-23 | 1 | active |
@@ -128,19 +125,19 @@ Stores that could not be read cleanly over plain HTTP (not counted as zero-promo
 | evo | 2026-12-16 | 1 | — | 0 | active |
 | Fanatik | 2026-12-24 | 5 | — | 0 | active |
 | Haro | 2026-12-18 | 2 | — | 0 | active |
-| Jenson USA | 2026-12-24 | 24 | 2026-12-04 | 0 | active |
+| Jenson USA | 2026-12-24 | 25 | 2026-12-04 | 0 | active |
 | Kali | 2026-12-24 | 3 | — | 0 | active |
 | NHS | 2026-12-23 | 5 | — | 0 | active |
 | SkateWarehouse | 2026-12-20 | 3 | 2026-12-20 | 1 | active |
 | Ski Essentials | 2026-12-18 | 1 | — | 0 | active |
 | Skipro | 2026-12-18 | 1 | — | 0 | active |
 | SoCal | 2026-12-19 | 2 | 2026-12-14 | 0 | active |
-| SPoT | 2026-12-22 | 3 | — | 0 | active |
+| SPoT | 2026-12-24 | 4 | — | 0 | active |
 | Tactics | 2026-12-13 | 1 | — | 0 | active |
 | TGM | 2026-12-18 | 1 | — | 0 | active |
 | Universal Cycles | 2026-12-18 | 2 | 2026-12-18 | 1 | active |
 | Utah Ski | 2026-12-13 | 1 | — | 0 | active |
-| Zumiez | 2026-12-23 | 10 | — | 0 | active |
+| Zumiez | 2026-12-24 | 11 | — | 0 | active |
 
 ## Dropped mail
 
