@@ -19728,7 +19728,7 @@
             "brand": 1.0,
             "discount_source": 0.996,
             "image": 1.0,
-            "link": 0.02,
+            "link": 0.024,
             "versions": 0.037,
             "width": 0.02
           },
@@ -19739,7 +19739,6 @@
             "brand": 1.0,
             "discount_source": 0.972,
             "image": 1.0,
-            "link": 0.007,
             "speed": 0.049,
             "versions": 0.154,
             "width": 0.014
@@ -20386,6 +20385,24 @@
           },
           "items": 12
         },
+        "The Path_Bikes": {
+          "fields": {
+            "brand": 1.0,
+            "condition": 0.034,
+            "dirt_jump": 0.034,
+            "discount_source": 1.0,
+            "frame_material": 0.828,
+            "frame_size": 0.897,
+            "image": 1.0,
+            "power": 1.0,
+            "riding_type": 0.241,
+            "speed": 0.172,
+            "suspension": 0.931,
+            "travel_mm": 0.276,
+            "wheel_size": 0.172
+          },
+          "items": 29
+        },
         "Troy Lee Designs_Protection": {
           "fields": {
             "age": 1.0,
@@ -20536,22 +20553,22 @@
         "evo_Protection": {
           "fields": {
             "age": 1.0,
-            "apparel_gender": 0.22,
+            "apparel_gender": 0.219,
             "brand": 0.961,
-            "certification": 0.063,
+            "certification": 0.07,
             "discount_source": 1.0,
-            "helmet_style": 0.291,
+            "helmet_style": 0.297,
             "image": 1.0,
-            "link": 0.362,
-            "prot_size": 0.843,
-            "protection_sizes": 0.843,
-            "protection_type": 0.496,
+            "link": 0.359,
+            "prot_size": 0.844,
+            "protection_sizes": 0.844,
+            "protection_type": 0.5,
             "protects": 1.0,
-            "rotational": 0.37,
-            "versions": 0.063,
-            "width": 0.087
+            "rotational": 0.375,
+            "versions": 0.062,
+            "width": 0.086
           },
-          "items": 127
+          "items": 128
         },
         "evo_Tires": {
           "fields": {
@@ -21115,6 +21132,11 @@
       "Tubeless Tools",
       "Tubes",
       "Valve Caps & Parts"
+    ],
+    "The Path": [
+      "Bicycles - Electric C3",
+      "Bicycles - Mountain",
+      "Bicycles - Other"
     ],
     "Troy Lee Designs": [
       "JERSEYS",

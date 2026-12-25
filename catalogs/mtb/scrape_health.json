@@ -97389,14 +97389,14 @@
           }
         },
         "Bicycle Warehouse_Bikes": {
-          "count": 27,
+          "count": 28,
           "failed": false,
           "diagnostics": {
             "expected_count": 28.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 1.0,
-            "actual_count": 27,
-            "percentage_change": -3.6,
+            "actual_count": 28,
+            "percentage_change": 0.0,
             "reason": "normal_variation"
           }
         },
@@ -97485,14 +97485,14 @@
           }
         },
         "Bicycle Warehouse_Protection": {
-          "count": 15,
+          "count": 16,
           "failed": false,
           "diagnostics": {
             "expected_count": 16.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 0.0,
-            "actual_count": 15,
-            "percentage_change": -6.2,
+            "actual_count": 16,
+            "percentage_change": 0.0,
             "reason": "normal_variation"
           }
         },
@@ -97671,15 +97671,15 @@
           }
         },
         "Bike Mart_Wheels": {
-          "count": 226,
+          "count": 227,
           "failed": false,
           "diagnostics": {
             "expected_count": 226.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 1.0,
             "rule_excluded": 1,
-            "actual_count": 226,
-            "percentage_change": 0.0,
+            "actual_count": 227,
+            "percentage_change": 0.4,
             "reason": "normal_variation"
           }
         },
@@ -99439,6 +99439,150 @@
             "reason": "normal_variation"
           }
         },
+        "The Path_Bikes": {
+          "count": 29,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": null,
+            "baseline_samples": 0,
+            "median_absolute_deviation": null,
+            "actual_count": 29,
+            "percentage_change": null,
+            "reason": "insufficient_history"
+          }
+        },
+        "The Path_Brakes": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": null,
+            "baseline_samples": 0,
+            "median_absolute_deviation": null,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "insufficient_history"
+          }
+        },
+        "The Path_Cockpit": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": null,
+            "baseline_samples": 0,
+            "median_absolute_deviation": null,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "insufficient_history"
+          }
+        },
+        "The Path_Drivetrain": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": null,
+            "baseline_samples": 0,
+            "median_absolute_deviation": null,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "insufficient_history"
+          }
+        },
+        "The Path_Forks & Shocks": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": null,
+            "baseline_samples": 0,
+            "median_absolute_deviation": null,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "insufficient_history"
+          }
+        },
+        "The Path_Frames": {
+          "count": 1,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": null,
+            "baseline_samples": 0,
+            "median_absolute_deviation": null,
+            "actual_count": 1,
+            "percentage_change": null,
+            "reason": "insufficient_history"
+          }
+        },
+        "The Path_Packs": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": null,
+            "baseline_samples": 0,
+            "median_absolute_deviation": null,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "insufficient_history"
+          }
+        },
+        "The Path_Pedals": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": null,
+            "baseline_samples": 0,
+            "median_absolute_deviation": null,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "insufficient_history"
+          }
+        },
+        "The Path_Protection": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": null,
+            "baseline_samples": 0,
+            "median_absolute_deviation": null,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "insufficient_history"
+          }
+        },
+        "The Path_Tires": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": null,
+            "baseline_samples": 0,
+            "median_absolute_deviation": null,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "insufficient_history"
+          }
+        },
+        "The Path_Tools & Care": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": null,
+            "baseline_samples": 0,
+            "median_absolute_deviation": null,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "insufficient_history"
+          }
+        },
+        "The Path_Wheels": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": null,
+            "baseline_samples": 0,
+            "median_absolute_deviation": null,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "insufficient_history"
+          }
+        },
         "Troy Lee Designs_Bikes": {
           "count": 0,
           "failed": false,
@@ -100120,14 +100264,14 @@
           }
         },
         "evo_Protection": {
-          "count": 135,
+          "count": 136,
           "failed": false,
           "diagnostics": {
             "expected_count": 134.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 1.0,
-            "actual_count": 135,
-            "percentage_change": 0.7,
+            "actual_count": 136,
+            "percentage_change": 1.5,
             "reason": "normal_variation"
           }
         },
@@ -100168,7 +100312,7 @@
           }
         }
       },
-      "scanned_at": "2026-12-25T06:25:05+00:00",
+      "scanned_at": "2026-12-25T12:57:48+00:00",
       "feeds": {
         "Worldwide Cyclery": 77,
         "Fanatik": 4166,
@@ -100189,8 +100333,9 @@
         "EVOC": 218,
         "45NRTH": 56,
         "The Lost Co.": 944,
-        "Bicycle Warehouse": 563,
-        "Bike Mart": 2245,
+        "Bicycle Warehouse": 567,
+        "Bike Mart": 2246,
+        "The Path": 77,
         "evo": 5517
       }
     }
@@ -100446,7 +100591,7 @@
     },
     "Bicycle Warehouse_Bikes": {
       "date": "2026-12-25",
-      "count": 27
+      "count": 28
     },
     "Bicycle Warehouse_Brakes": {
       "date": "2026-12-25",
@@ -100466,7 +100611,7 @@
     },
     "Bicycle Warehouse_Protection": {
       "date": "2026-12-25",
-      "count": 15
+      "count": 16
     },
     "Bicycle Warehouse_Tires": {
       "date": "2026-12-25",
@@ -100514,7 +100659,7 @@
     },
     "Bike Mart_Wheels": {
       "date": "2026-12-25",
-      "count": 226
+      "count": 227
     },
     "EVOC_Packs": {
       "date": "2026-12-25",
@@ -100590,7 +100735,7 @@
     },
     "evo_Protection": {
       "date": "2026-12-25",
-      "count": 135
+      "count": 136
     },
     "evo_Tires": {
       "date": "2026-12-25",
@@ -100671,6 +100816,14 @@
     "Universal Cycles_Wheels": {
       "date": "2026-12-25",
       "count": 65
+    },
+    "The Path_Bikes": {
+      "date": "2026-12-25",
+      "count": 29
+    },
+    "The Path_Frames": {
+      "date": "2026-12-25",
+      "count": 1
     }
   },
   "completeness_baseline": {
@@ -103513,7 +103666,7 @@
       },
       {
         "date": "2026-12-25",
-        "count": 27
+        "count": 28
       }
     ],
     "Bicycle Warehouse_Brakes": [
@@ -103977,7 +104130,7 @@
       },
       {
         "date": "2026-12-25",
-        "count": 15
+        "count": 16
       }
     ],
     "Bicycle Warehouse_Tires": [
@@ -104847,7 +105000,7 @@
       },
       {
         "date": "2026-12-25",
-        "count": 226
+        "count": 227
       }
     ],
     "Bikes Online_Bikes": [
@@ -113236,6 +113389,78 @@
         "count": 12
       }
     ],
+    "The Path_Bikes": [
+      {
+        "date": "2026-12-25",
+        "count": 29
+      }
+    ],
+    "The Path_Brakes": [
+      {
+        "date": "2026-12-25",
+        "count": 0
+      }
+    ],
+    "The Path_Cockpit": [
+      {
+        "date": "2026-12-25",
+        "count": 0
+      }
+    ],
+    "The Path_Drivetrain": [
+      {
+        "date": "2026-12-25",
+        "count": 0
+      }
+    ],
+    "The Path_Forks & Shocks": [
+      {
+        "date": "2026-12-25",
+        "count": 0
+      }
+    ],
+    "The Path_Frames": [
+      {
+        "date": "2026-12-25",
+        "count": 1
+      }
+    ],
+    "The Path_Packs": [
+      {
+        "date": "2026-12-25",
+        "count": 0
+      }
+    ],
+    "The Path_Pedals": [
+      {
+        "date": "2026-12-25",
+        "count": 0
+      }
+    ],
+    "The Path_Protection": [
+      {
+        "date": "2026-12-25",
+        "count": 0
+      }
+    ],
+    "The Path_Tires": [
+      {
+        "date": "2026-12-25",
+        "count": 0
+      }
+    ],
+    "The Path_Tools & Care": [
+      {
+        "date": "2026-12-25",
+        "count": 0
+      }
+    ],
+    "The Path_Wheels": [
+      {
+        "date": "2026-12-25",
+        "count": 0
+      }
+    ],
     "Troy Lee Designs_Bikes": [
       {
         "date": "2026-12-12",
@@ -116539,7 +116764,7 @@
       },
       {
         "date": "2026-12-25",
-        "count": 135
+        "count": 136
       }
     ],
     "evo_Tires": [

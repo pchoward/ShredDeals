@@ -1,5 +1,5 @@
 {
-  "scanned_at": "2026-12-25T06:25:05+00:00",
+  "scanned_at": "2026-12-25T12:57:48+00:00",
   "stores": {
     "45NRTH": {
       "marked_down": 10,
@@ -378,8 +378,8 @@
       "unmapped_types": []
     },
     "Bicycle Warehouse": {
-      "marked_down": 465,
-      "products": 563,
+      "marked_down": 469,
+      "products": 567,
       "sold_out": 20,
       "unmapped_samples": {
         "Bags": [
@@ -940,7 +940,7 @@
       "unmapped_types": [
         [
           "Jerseys",
-          82
+          83
         ],
         [
           "Shorts",
@@ -948,7 +948,7 @@
         ],
         [
           "Bikes - E-Hybrid",
-          29
+          30
         ],
         [
           "Gloves",
@@ -1061,8 +1061,8 @@
       ]
     },
     "Bike Mart": {
-      "marked_down": 1782,
-      "products": 2245,
+      "marked_down": 1783,
+      "products": 2246,
       "sold_out": 38,
       "unmapped_samples": {
         "(none)": [
@@ -1912,9 +1912,9 @@
       ]
     },
     "Cambria": {
-      "marked_down": 1262,
+      "marked_down": 1261,
       "products": 8018,
-      "sold_out": 1923,
+      "sold_out": 1924,
       "unmapped_samples": {
         "BMX Bikes": [
           {
@@ -3553,18 +3553,18 @@
             "was": "449.99"
           },
           {
-            "name": "Garmin Edge 1050",
-            "pct": 14,
-            "price": "599.99",
-            "url": "https://mikesbikes.com/products/garmin-edge-1050",
-            "was": "699.99"
-          },
-          {
             "name": "Garmin Edge 850 GPS Cycling Computer",
             "pct": 17,
             "price": "499.99",
             "url": "https://mikesbikes.com/products/garmin-edge-850-gps-cycling-computer",
             "was": "599.99"
+          },
+          {
+            "name": "Garmin Edge 1050",
+            "pct": 14,
+            "price": "599.99",
+            "url": "https://mikesbikes.com/products/garmin-edge-1050",
+            "was": "699.99"
           }
         ],
         "APPAREL/BOTTOMS/BIB SHORTS": [
@@ -4029,6 +4029,13 @@
         ],
         "COMPONENTS/SADDLES/ROAD SADDLES": [
           {
+            "name": "Fizik Argo Vento R3 Adaptive Saddle",
+            "pct": 33,
+            "price": "199.77",
+            "url": "https://mikesbikes.com/products/argo-vento-r3-adaptive",
+            "was": "299.99"
+          },
+          {
             "name": "Fizik Vento Antares R3 Adaptive Saddle",
             "pct": 33,
             "price": "199.77",
@@ -4041,13 +4048,6 @@
             "price": "199.77",
             "url": "https://mikesbikes.com/products/fizik-tempo-aliante-r3-adaptive-saddle",
             "was": "299.99"
-          },
-          {
-            "name": "Fizik Vento Argo R3 Saddle",
-            "pct": 34,
-            "price": "114.77",
-            "url": "https://mikesbikes.com/products/fizik-vento-argo-r3-saddle",
-            "was": "174.99"
           }
         ]
       },
@@ -4181,11 +4181,11 @@
           3
         ],
         [
-          "COMPONENTS/BOTTOM BRACKETS/THREADED SPLINED",
+          "APPAREL/SHOE COVERS/SHOE COVERS",
           3
         ],
         [
-          "APPAREL/SHOE COVERS/SHOE COVERS",
+          "COMPONENTS/BOTTOM BRACKETS/THREADED SPLINED",
           3
         ],
         [
@@ -4253,10 +4253,6 @@
           2
         ],
         [
-          "ACCESSORIES/FRAME PROTECTORS",
-          2
-        ],
-        [
           "APPAREL/SOCKS/TALL",
           2
         ],
@@ -4274,6 +4270,10 @@
         ],
         [
           "ACCESSORIES/LIGHTS/FRONT LIGHTS",
+          2
+        ],
+        [
+          "ACCESSORIES/FRAME PROTECTORS",
           2
         ],
         [
@@ -4529,11 +4529,11 @@
           1
         ],
         [
-          "BIKES AND FRAMES/BIKES - KIDS/KIDS/OFF AIR 5",
+          "BIKES AND FRAMES/BIKES - ELECTRIC/ELECTRIC COMFORT/PACE",
           1
         ],
         [
-          "BIKES AND FRAMES/BIKES - ELECTRIC/ELECTRIC COMFORT/PACE",
+          "BIKES AND FRAMES/BIKES - KIDS/KIDS/OFF AIR 5",
           1
         ],
         [
@@ -4983,6 +4983,54 @@
         ]
       ]
     },
+    "The Path": {
+      "marked_down": 34,
+      "products": 77,
+      "sold_out": 39,
+      "unmapped_samples": {
+        "Bicycles - Electric C3": [
+          {
+            "name": "2026 Santa Cruz Skitch 1.1 CC Apex Flat Bar",
+            "pct": 26,
+            "price": "4795.00",
+            "url": "https://www.thepathbikeshop.com/products/2026-santa-cruz-skitch-1-1-cc-apex-flat-bar",
+            "was": "6499.00"
+          }
+        ],
+        "Bicycles - Mountain": [
+          {
+            "name": "Santa Cruz V10 8 CC 29 DH S-Kit USED",
+            "pct": 10,
+            "price": "6344.00",
+            "url": "https://www.thepathbikeshop.com/products/santa-cruz-v10-8-cc-29-dh-s-kit-used",
+            "was": "7049.00"
+          }
+        ],
+        "Bicycles - Other": [
+          {
+            "name": "Kona Libre CR w/ SRAM",
+            "pct": 33,
+            "price": "2495.00",
+            "url": "https://www.thepathbikeshop.com/products/kona-37e-libre-cr-w-sram",
+            "was": "3699.00"
+          }
+        ]
+      },
+      "unmapped_types": [
+        [
+          "Bicycles - Mountain",
+          1
+        ],
+        [
+          "Bicycles - Other",
+          1
+        ],
+        [
+          "Bicycles - Electric C3",
+          1
+        ]
+      ]
+    },
     "Troy Lee Designs": {
       "marked_down": 194,
       "products": 194,
@@ -5253,9 +5301,9 @@
       ]
     },
     "evo": {
-      "marked_down": 487,
+      "marked_down": 488,
       "products": 5517,
-      "sold_out": 2819,
+      "sold_out": 2818,
       "unmapped_samples": {
         "Bar Tape": [
           {
