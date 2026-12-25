@@ -64,7 +64,7 @@ matching deals.
 | Site | Verdict |
 |---|---|
 | The Path (Tustin, CA) | **Added to MTB** from its clearance bikes and frames (~77). The Pivot Point Dirt Jumper is back in stock at $1,099, was $1,799. Its product page says shipping is $150; the store policy says $100 for bikes under $1,500. US only. A bike counts only when The Path tags it "Eligible to ship" or its page says it ships; new Transition bikes are in-store only, so they stay out |
-| Stash Cycles (Bellingham, WA) | **Not added, waiting on the owner.** Its robots.txt lets general crawlers in but blocks AI crawlers by name (ClaudeBot, GPTBot and about 40 more), the same block that keeps Pro-Tec out. It had the Banshee Amp frameset at $499, was $699 |
+| Stash Cycles (Bellingham, WA) | **Added to MTB** (owner, 2026-12-25), its dirt jumper frames collection only. Its robots.txt allows collections to general crawlers and shuts out AI crawlers by name (ClaudeBot, GPTBot and about 40 more), so only the scraper reads it; Claude doesn't open its pages. The store files the whole collection as dirt jump, so its frames count without a model match. Listings that say pickup or in-store only stay out; its shipping terms were not checked. It had the Banshee Amp frameset at $499, was $699 |
 | Gravity Coalition (Midway, UT) | **Skipped: bikes are pickup.** Both Santa Cruz Jackal 4.1 builds say "Built to order in our shop, pickup available at Gravity Coalition Midway". Its help page leaves bikes out of free shipping and says to "plan on swinging by the shop to pick up your oversized item". No page offers bike shipping. Look again if it starts to |
 
 ## New stores: probed (2026-12-24)

@@ -279,6 +279,60 @@ class ThePathTests(unittest.TestCase):
             self.assertFalse(any(dirt_jump.evidence(item) for item in found.values()), title)
 
 
+class StashCyclesTests(unittest.TestCase):
+    """Stash Cycles' dirt jumper frames (owner, 2026-12-25). Everything in
+    the collection is dirt jump by the store's own filing."""
+
+    def product(self, title="Banshee Amp Frameset", available=True, body="", price="499.00"):
+        return {"title": title, "vendor": title.split()[0], "product_type": "Frames", "tags": [], "body_html": body,
+                "handle": title.lower().replace(" ", "-"), "options": [{"name": "Size"}],
+                "variants": [{"id": 9, "title": "Long", "option1": "Long", "price": price,
+                              "compare_at_price": "699.00", "available": available}]}
+
+    def kept(self, product):
+        with sports.MTB.active():
+            return {part: found for part in sports.MTB.parts
+                    for found in mtb_stores.MtbShopifyScraper(mtb_stores.STASH, part).products_from([product])}
+
+    def test_registered_and_watchable(self):
+        import alerts_delivery
+        self.assertIn(mtb_stores.STASH, mtb_stores.STORES)
+        self.assertEqual(mtb_stores.STASH.sale_jsons,
+                         ["https://www.stashcycles.com/collections/dirt-jumper-frames/products.json"])
+        self.assertLessEqual({"stashcycles.com", "www.stashcycles.com"}, alerts_delivery.STORE_HOSTS)
+
+    def test_a_frame_shows_under_dirt_jump_on_both_pages(self):
+        for title in ("Banshee Amp Frameset", "Mondraker Kaoz"):
+            found = self.kept(self.product(title))
+            self.assertEqual(list(found), ["Frames"], title)
+            frame = found["Frames"]
+            self.assertEqual((frame["price_new"], frame["price_old"], frame["store"]), ("499.00", "699.00", "Stash Cycles"))
+            with tempfile.TemporaryDirectory() as root:
+                for sport, data in ((sports.MTB, {"Stash Cycles_Frames": [frame]}), (sports.BMX, {})):
+                    folder = Path(root, sport.data_dir)
+                    folder.mkdir(parents=True)
+                    (folder / "previous_data.json").write_text(json.dumps(data), encoding="utf-8")
+                    (folder / "price_history.json").write_text("{}", encoding="utf-8")
+                for sport, own, key, value in ((sports.MTB, {"Stash Cycles_Frames": [frame]}, "riding_type", "dirt jump"),
+                                               (sports.BMX, {}, "discipline", "Dirt Jump")):
+                    data, *_ = apparel_merge.merged(sport, own, {}, {}, [], root=root)
+                    with sport.active():
+                        config = facets.payload(headings.regroup(data, sport.id), sport)
+                    self.assertIn(value, config["items"][frame["url"]]["offers"][0]["specs"][key], (title, sport.id))
+
+    def test_left_out(self):
+        for why, product in (("sold out", self.product(available=False)),
+                             ("full price", self.product(price="699.00")),
+                             ("pickup only", self.product(body="<p>Local pickup only.</p>")),
+                             ("in-store only", self.product(body="<p>Only available in-store.</p>")),
+                             ("used", self.product("Banshee Amp Frame - Used")),
+                             ("spare", self.product("Banshee Amp Derailleur Hanger"))):
+            self.assertEqual(self.kept(product), {}, why)
+
+    def test_a_complete_bike_is_a_bike(self):
+        self.assertEqual(list(self.kept(self.product("2023 Banshee Amp Custom Build"))), ["Bikes"])
+
+
 class MenuTests(unittest.TestCase):
     def test_the_menu_entry_counts_the_filter_and_hides_when_empty(self):
         from previews.publish import menu_filters
