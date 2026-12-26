@@ -1,5 +1,5 @@
 {
-  "scanned_at": "2026-12-25T16:21:26+00:00",
+  "scanned_at": "2026-12-26T01:48:42+00:00",
   "stores": {
     "Aspen Ski and Board": {
       "excluded": {
@@ -35,8 +35,8 @@
           ]
         }
       },
-      "marked_down": 565,
-      "products": 798,
+      "marked_down": 605,
+      "products": 856,
       "sold_out": 2,
       "unmapped_samples": {
         "(none)": [
@@ -232,18 +232,18 @@
             "was": "279.95"
           },
           {
+            "name": "Oakley TC Gunn RC Bib 3.0 Mens 2026",
+            "pct": 61,
+            "price": "139.95",
+            "url": "https://aspenskiandboard.com/products/oakley-tc-gunn-rc-bib-3-0-mens-2026",
+            "was": "355.00"
+          },
+          {
             "name": "Karbon Emerald (K5609) Womens Bibs 2026",
             "pct": 50,
             "price": "135.00",
             "url": "https://aspenskiandboard.com/products/karbon-emerald-k5609-womens-bibs-2026",
             "was": "270.00"
-          },
-          {
-            "name": "Nils Ethyl 2.0 Womens Stretch Ski Bib 2026",
-            "pct": 50,
-            "price": "162.50",
-            "url": "https://aspenskiandboard.com/products/nils-ethyl-2-0-womens-stretch-bib-2026",
-            "was": "325.00"
           }
         ],
         "Insulated Ski and Snowboard Jackets": [
@@ -522,6 +522,29 @@
             "was": "27.00"
           }
         ],
+        "Sweaters": [
+          {
+            "name": "Swix Tista Boys Over Sweater (222303)",
+            "pct": 60,
+            "price": "19.95",
+            "url": "https://aspenskiandboard.com/products/swix-tista-boys-over-sweater-222303",
+            "was": "50.00"
+          },
+          {
+            "name": "Ulvang Maristua Womens Turtleneck w/Zip (57026)",
+            "pct": 60,
+            "price": "35.95",
+            "url": "https://aspenskiandboard.com/products/ulvang-maristua-womens-turtleneck-w-zip-57026",
+            "was": "89.00"
+          },
+          {
+            "name": "Armada Ledger Fleece",
+            "pct": 60,
+            "price": "47.94",
+            "url": "https://aspenskiandboard.com/products/armada-ledger-fleece",
+            "was": "119.95"
+          }
+        ],
         "Technical Lifestyle Jackets": [
           {
             "name": "Armada Tuckernot Mens Grid Fleece",
@@ -590,28 +613,12 @@
             "url": "https://aspenskiandboard.com/products/phunkshun-tempest-thermal-tube",
             "was": "29.99"
           }
-        ],
-        "Vests": [
-          {
-            "name": "Oakley Autumn Rc Vest Womens 2026 | Sale",
-            "pct": 50,
-            "price": "74.93",
-            "url": "https://aspenskiandboard.com/products/oakley-autumn-rc-vest-womens-2026",
-            "was": "150.00"
-          },
-          {
-            "name": "Swix Mayen Womens Quilted Polyfill Vest (232438)",
-            "pct": 60,
-            "price": "47.95",
-            "url": "https://aspenskiandboard.com/products/swix-mayen-womens-quilted-polyfill-vest-232438",
-            "was": "120.00"
-          }
         ]
       },
       "unmapped_types": [
         [
           "Insulated Ski and Snowboard Pants",
-          43
+          47
         ],
         [
           "Snowboard Boots",
@@ -619,19 +626,19 @@
         ],
         [
           "Shell Ski and Snowboard Pants",
-          26
+          27
+        ],
+        [
+          "Baselayers",
+          22
         ],
         [
           "Gloves",
           22
         ],
         [
-          "Baselayers",
-          21
-        ],
-        [
           "Snowboard Bindings",
-          20
+          21
         ],
         [
           "Beanies",
@@ -639,11 +646,11 @@
         ],
         [
           "Insulated Bibs",
-          12
+          13
         ],
         [
           "Insulated Ski and Snowboard Jackets",
-          11
+          12
         ],
         [
           "Boot Accessories",
@@ -658,12 +665,12 @@
           9
         ],
         [
-          "(none)",
+          "Shell Bibs",
           8
         ],
         [
-          "Shell Bibs",
-          7
+          "(none)",
+          8
         ],
         [
           "Technical Pullovers",
@@ -702,6 +709,10 @@
           4
         ],
         [
+          "Sweaters",
+          3
+        ],
+        [
           "Tubes",
           3
         ],
@@ -714,7 +725,7 @@
           2
         ],
         [
-          "Sweaters",
+          "Lifestyle Pants",
           2
         ],
         [
@@ -726,6 +737,14 @@
           2
         ],
         [
+          "Scrapers",
+          2
+        ],
+        [
+          "Fleece Jackets",
+          2
+        ],
+        [
           "Tuning Supplies",
           2
         ],
@@ -734,7 +753,15 @@
           2
         ],
         [
+          "Tech Wash",
+          2
+        ],
+        [
           "Duffel Bags",
+          2
+        ],
+        [
+          "Anorak Ski and Snowboard Jackets",
           2
         ],
         [
@@ -743,10 +770,6 @@
         ],
         [
           "Accessories",
-          1
-        ],
-        [
-          "Lifestyle Pants",
           1
         ],
         [
@@ -762,11 +785,7 @@
           1
         ],
         [
-          "Scrapers",
-          1
-        ],
-        [
-          "Fleece Jackets",
+          "Ski Bags",
           1
         ],
         [
@@ -1277,9 +1296,9 @@
       ]
     },
     "GS Equestrian": {
-      "marked_down": 831,
-      "products": 8503,
-      "sold_out": 8,
+      "marked_down": 1232,
+      "products": 8498,
+      "sold_out": 9,
       "unmapped_samples": {
         "(none)": [
           {
@@ -1304,7 +1323,30 @@
             "was": "222.00"
           }
         ],
+        "Accessories": [
+          {
+            "name": "Acavallo Stirrup Covers with Logo",
+            "pct": 11,
+            "price": "33.00",
+            "url": "https://us.gsequestrian.com/products/acavallo-stirrup-covers-with-logo",
+            "was": "37.00"
+          },
+          {
+            "name": "Dubarry Bencorr Canvas Totebag",
+            "pct": 24,
+            "price": "181.00",
+            "url": "https://us.gsequestrian.com/products/dubarry-bencorr-canvas-totebag",
+            "was": "239.00"
+          }
+        ],
         "Clothing & Footwear": [
+          {
+            "name": "Acavallo Diamond Pattern Cotton Socks",
+            "pct": 29,
+            "price": "15.00",
+            "url": "https://us.gsequestrian.com/products/acavallo-diamond-pattern-cotton-socks",
+            "was": "21.00"
+          },
           {
             "name": "Alan Paine Aylsham Ladies Fleece Gilet",
             "pct": 39,
@@ -1318,13 +1360,6 @@
             "price": "116.00",
             "url": "https://us.gsequestrian.com/products/alan-paine-alysham-ladies-fleece-jacket",
             "was": "190.00"
-          },
-          {
-            "name": "Alan Paine Aylsham Men's Fleece Gilet",
-            "pct": 39,
-            "price": "100.00",
-            "url": "https://us.gsequestrian.com/products/alan-paine-aylsham-mens-fleece-gilet",
-            "was": "164.00"
           }
         ],
         "Gifts": [
@@ -1336,6 +1371,13 @@
             "was": "38.00"
           },
           {
+            "name": "Dubarry Women's Foley Matching Hat and Scarf Gift Set",
+            "pct": 30,
+            "price": "95.00",
+            "url": "https://us.gsequestrian.com/products/dubarry-womens-foley",
+            "was": "136.00"
+          },
+          {
             "name": "GS Equestrian Childrens Pink Gift Box",
             "pct": 31,
             "price": "18.00",
@@ -1343,7 +1385,23 @@
             "was": "26.00"
           }
         ],
+        "Gifts\\": [
+          {
+            "name": "Waldhausen Unicorn Head Key Ring",
+            "pct": 33,
+            "price": "6.00",
+            "url": "https://us.gsequestrian.com/products/waldhausen-unicorn-head-key-ring",
+            "was": "9.00"
+          }
+        ],
         "Grooming": [
+          {
+            "name": "Horseware Ireland Signature Polishing Brush",
+            "pct": 27,
+            "price": "38.00",
+            "url": "https://us.gsequestrian.com/products/horseware-ireland-signature-polishing-brush",
+            "was": "52.00"
+          },
           {
             "name": "Perry Equestrian Ergonomic Tail & Mane Brush",
             "pct": 22,
@@ -1361,6 +1419,13 @@
         ],
         "Horse": [
           {
+            "name": "Acavallo Arena Alupro Stirrups",
+            "pct": 21,
+            "price": "224.00",
+            "url": "https://us.gsequestrian.com/products/acavallo-arena-alupro-stirrups",
+            "was": "285.00"
+          },
+          {
             "name": "Acavallo Bell Boots Eco-Leather & Hook-and-Loop Fastening",
             "pct": 32,
             "price": "59.00",
@@ -1373,13 +1438,15 @@
             "price": "116.00",
             "url": "https://us.gsequestrian.com/products/acavallo-calfskin-stirrup-leathers-encased-buckle",
             "was": "183.00"
-          },
+          }
+        ],
+        "Pet": [
           {
-            "name": "Acavallo Flash Noseband Quick Coupling",
-            "pct": 31,
-            "price": "80.00",
-            "url": "https://us.gsequestrian.com/products/acavallo-flash-noseband-quick-coupling",
-            "was": "116.00"
+            "name": "Horseware Ireland Dry Rug Revive Towel",
+            "pct": 20,
+            "price": "24.00",
+            "url": "https://us.gsequestrian.com/products/horseware-ireland-dry-rug-revive-towel",
+            "was": "30.00"
           }
         ],
         "Pets": [
@@ -1409,27 +1476,39 @@
       "unmapped_types": [
         [
           "Clothing & Footwear",
-          537
+          682
         ],
         [
           "Horse",
-          217
+          455
         ],
         [
           "Pets",
-          38
+          42
         ],
         [
           "(none)",
-          35
-        ],
-        [
-          "Gifts",
-          2
+          37
         ],
         [
           "Grooming",
+          4
+        ],
+        [
+          "Gifts",
+          3
+        ],
+        [
+          "Accessories",
           2
+        ],
+        [
+          "Pet",
+          1
+        ],
+        [
+          "Gifts\\",
+          1
         ]
       ]
     },
@@ -1550,9 +1629,9 @@
           ]
         }
       },
-      "marked_down": 1094,
+      "marked_down": 1093,
       "products": 5412,
-      "sold_out": 596,
+      "sold_out": 597,
       "unmapped_samples": {
         "ALPINE - SNOWBOARD - Boards": [
           {
@@ -2236,10 +2315,6 @@
           4
         ],
         [
-          "Structure Tools",
-          4
-        ],
-        [
           "Gloves & Mittens",
           4
         ],
@@ -2274,6 +2349,10 @@
         [
           "Sweaters & Midlayers",
           4
+        ],
+        [
+          "Structure Tools",
+          3
         ],
         [
           "Hybrid Bikes",
@@ -3917,9 +3996,9 @@
           ]
         }
       },
-      "marked_down": 74,
+      "marked_down": 73,
       "products": 696,
-      "sold_out": 111,
+      "sold_out": 112,
       "unmapped_samples": {
         "Accessory": [
           {
@@ -4047,8 +4126,8 @@
       ]
     },
     "The Pro Ski and Ride": {
-      "marked_down": 130,
-      "products": 141,
+      "marked_down": 129,
+      "products": 140,
       "sold_out": 0,
       "unmapped_samples": {
         "(none)": [
@@ -4250,7 +4329,7 @@
       "unmapped_types": [
         [
           "Clothing",
-          18
+          17
         ],
         [
           "Accessory",
@@ -4368,8 +4447,8 @@
       ]
     },
     "Utah Ski": {
-      "marked_down": 524,
-      "products": 527,
+      "marked_down": 522,
+      "products": 525,
       "sold_out": 3,
       "unmapped_samples": {
         "A B W": [
@@ -5102,10 +5181,6 @@
           3
         ],
         [
-          "E G A",
-          3
-        ],
-        [
           "H M B",
           2
         ],
@@ -5142,15 +5217,15 @@
           2
         ],
         [
+          "E G A",
+          2
+        ],
+        [
           "H M P",
           2
         ],
         [
           "C J T",
-          2
-        ],
-        [
-          "C V W",
           2
         ],
         [
@@ -5215,6 +5290,10 @@
         ],
         [
           "C R W",
+          1
+        ],
+        [
+          "C V W",
           1
         ],
         [
@@ -6025,9 +6104,9 @@
           ]
         }
       },
-      "marked_down": 838,
+      "marked_down": 829,
       "products": 24243,
-      "sold_out": 19013,
+      "sold_out": 19022,
       "unmapped_samples": {
         "Bike Helmets": [
           {
@@ -6045,11 +6124,11 @@
             "was": "74.99"
           },
           {
-            "name": "Specialized Tactic 4 MIPS Bike Helmet",
-            "pct": 25,
-            "price": "89.99",
-            "url": "https://www.evo.com/products/253646-specialized-tactic-4-mips-bike-helmet",
-            "was": "119.99"
+            "name": "Troy Lee Designs Flowline MIPS Bike Helmet",
+            "pct": 40,
+            "price": "84.60",
+            "url": "https://www.evo.com/products/236233-troy-lee-designs-flowline-mips-bike-helmet",
+            "was": "141.00"
           }
         ],
         "Body Armor": [
@@ -6129,7 +6208,7 @@
       "unmapped_types": [
         [
           "Bike Helmets",
-          57
+          55
         ],
         [
           "Goggle Accessories",
