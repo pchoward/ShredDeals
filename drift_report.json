@@ -1,27 +1,19 @@
 {
-  "checked_at": "2026-12-26T14:43:17+00:00",
+  "checked_at": "2026-12-27T15:05:52+00:00",
   "counts": {
     "action": 1,
-    "watch": 1
+    "watch": 0
   },
-  "date": "2026-12-26",
+  "date": "2026-12-27",
   "findings": [
     {
       "key": "SkateWarehouse_Trucks",
       "kind": "held",
       "level": "action",
       "reason": "partial_catalog_drop",
-      "runs": 9,
+      "runs": 10,
       "store": "SkateWarehouse"
-    },
-    {
-      "change": "rise",
-      "count": 175,
-      "kind": "volume",
-      "level": "watch",
-      "median": 50,
-      "store": "Sourceboards"
     }
   ],
-  "last_scrape": "2026-12-26T14:07:58+00:00"
+  "last_scrape": "2026-12-27T14:29:50+00:00"
 }
