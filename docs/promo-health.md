@@ -1,14 +1,14 @@
 # Promo health
 
-Written by every promo check (`promo-check.yml`, `promo_health.py`). Last check: 2026-12-26.
+Written by every promo check (`promo-check.yml`, `promo_health.py`). Last check: 2026-12-27.
 
 ## Summary
 
-- Offers listed: 14 (9 from store mail).
+- Offers listed: 15 (10 from store mail).
 - Store pages read: 64 of 65.
 - Store page read issues: 1 blocked (distinguished from stores with no active promo).
 - Browser read: 9 read, 3 blocked, 0 failed.
-- Store mail: 177 mails from the last 45 days.
+- Store mail: 184 mails from the last 45 days.
 
 ## Offers now
 
@@ -17,6 +17,7 @@ Written by every promo check (`promo-check.yml`, `promo_health.py`). Last check:
 | Aspen Ski and Board | 20% off full-price clothing with code SAVE20 | ski, snowboard | store page | 2026-12-26 |
 | Cambria | 10% off with code NEW10 | bmx, mtb | mail | 2026-12-24 |
 | Colorado Cyclist | 10% off eligible items with code NEW10 | bmx, mtb | mail | 2026-12-24 |
+| Colorado Cyclist | 10% off with code WINTER10 | bmx, mtb | mail | 2026-12-27 |
 | Competitive Cyclist | Up to 20% off full-price items with code WINTERWATTS | mtb | mail | 2026-12-13 |
 | Dan's Comp | $30 off, orders $125+ with code DEC1226 | bmx | mail | 2026-11-30 |
 | Dan's Comp | $30 off, orders $350+ with code DEC3026 | bmx | mail | 2026-11-30 |
@@ -36,6 +37,7 @@ Sale wording that gave no offer. Check whether it's a sale the rules miss; sign-
 | Where | Store | What | Sale word |
 |---|---|---|---|
 | Mail 2026-12-26 | Zumiez | ❤️ Holiday Clearance is Here! | extra 25% |
+| Mail 2026-12-26 | Zumiez | Clothing up to 60% off 🖤 | extra 25% |
 | Mail 2026-12-25 | Bicycle Warehouse | Merry Christmas from Bicycle Warehouse! | sitewide |
 | Mail 2026-12-23 | Bicycle Warehouse | Still Need a Gift? 🎄 | sitewide |
 | Mail 2026-12-22 | Christy Sports | Last-Minute Gifts. 10% Bundle Savings! | extra 10% |
@@ -71,11 +73,11 @@ Stores that could not be read cleanly over plain HTTP (not counted as zero-promo
 ## Inbox
 
 - Worker intake (Worker `37697aac1768`): confirmation forwarding enabled; drop logging (`0005`) verified; 67 domains, 52 pinned Shopify shop IDs.
-- Received: **3** today, **58** in the last 7 days, **177** in the last 45 days.
-- Processed: **177** mails (13 welcome skipped, 3 confirmation notices, 42 yielded offers, 8 near misses in last 7d).
-- Published & excluded: **9** active email offers listed; 45 expired/stale and 0 welcome codes filtered out.
+- Received: **0** today, **57** in the last 7 days, **184** in the last 45 days.
+- Processed: **184** mails (13 welcome skipped, 3 confirmation notices, 43 yielded offers, 9 near misses in last 7d).
+- Published & excluded: **10** active email offers listed; 49 expired/stale and 0 welcome codes filtered out.
 - Rejected / intake alerts (30d): **3** (unknown_sender: 3).
-- Subscription coverage (66 stores): **29** active (<14d), **0** gone silent (>=14d), **37** never received (0 mails).
+- Subscription coverage (66 stores): **28** active (<14d), **1** gone silent (>=14d), **37** never received (0 mails).
 
 | Store | Last mail | Mails | Last offer | Offers now | Status |
 |---|---|---|---|---|---|
@@ -113,6 +115,7 @@ Stores that could not be read cleanly over plain HTTP (not counted as zero-promo
 | The Pro Ski and Ride | never | 0 | — | 0 | never received |
 | Triple 8 | never | 0 | — | 0 | never received |
 | Troy Lee Designs | never | 0 | — | 0 | never received |
+| Utah Ski | 2026-12-13 | 1 | — | 0 | gone silent |
 | Willis Ski and Board | never | 0 | — | 0 | never received |
 | Worldwide Cyclery | never | 0 | — | 0 | never received |
 | Zeitbike | never | 0 | — | 0 | never received |
@@ -122,16 +125,16 @@ Stores that could not be read cleanly over plain HTTP (not counted as zero-promo
 | Bicycle Warehouse | 2026-12-25 | 2 | — | 0 | active |
 | Bikes Online | 2026-12-26 | 4 | — | 0 | active |
 | Cambria | 2026-12-25 | 10 | 2026-12-25 | 1 | active |
-| CCS | 2026-12-25 | 10 | — | 0 | active |
-| Christy Sports | 2026-12-23 | 7 | — | 0 | active |
-| Colorado Cyclist | 2026-12-25 | 6 | 2026-12-23 | 1 | active |
-| Competitive Cyclist | 2026-12-24 | 42 | 2026-12-23 | 1 | active |
+| CCS | 2026-12-26 | 11 | — | 0 | active |
+| Christy Sports | 2026-12-26 | 8 | — | 0 | active |
+| Colorado Cyclist | 2026-12-26 | 7 | 2026-12-26 | 2 | active |
+| Competitive Cyclist | 2026-12-26 | 43 | 2026-12-23 | 1 | active |
 | Dan's Comp | 2026-12-19 | 12 | 2026-12-19 | 3 | active |
 | Endura | 2026-12-26 | 3 | 2026-12-26 | 1 | active |
 | evo | 2026-12-16 | 1 | — | 0 | active |
 | Fanatik | 2026-12-24 | 5 | — | 0 | active |
 | Haro | 2026-12-18 | 2 | — | 0 | active |
-| Jenson USA | 2026-12-24 | 25 | 2026-12-04 | 0 | active |
+| Jenson USA | 2026-12-26 | 26 | 2026-12-04 | 0 | active |
 | Kali | 2026-12-24 | 3 | — | 0 | active |
 | NHS | 2026-12-23 | 5 | — | 0 | active |
 | SkateWarehouse | 2026-12-20 | 3 | 2026-12-20 | 1 | active |
@@ -140,11 +143,10 @@ Stores that could not be read cleanly over plain HTTP (not counted as zero-promo
 | SoCal | 2026-12-19 | 2 | 2026-12-14 | 0 | active |
 | Source BMX US | 2026-12-25 | 1 | — | 0 | active |
 | SPoT | 2026-12-24 | 4 | — | 0 | active |
-| Tactics | 2026-12-13 | 1 | — | 0 | active |
+| Tactics | 2026-12-26 | 2 | — | 0 | active |
 | TGM | 2026-12-18 | 1 | — | 0 | active |
 | Universal Cycles | 2026-12-18 | 2 | 2026-12-18 | 1 | active |
-| Utah Ski | 2026-12-13 | 1 | — | 0 | active |
-| Zumiez | 2026-12-26 | 13 | — | 0 | active |
+| Zumiez | 2026-12-26 | 14 | — | 0 | active |
 
 ## Dropped mail
 
