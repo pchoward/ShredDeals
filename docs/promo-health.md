@@ -8,7 +8,7 @@ Written by every promo check (`promo-check.yml`, `promo_health.py`). Last check:
 - Store pages read: 64 of 65.
 - Store page read issues: 1 blocked (distinguished from stores with no active promo).
 - Browser read: 9 read, 3 blocked, 0 failed.
-- Store mail: 184 mails from the last 45 days.
+- Store mail: 185 mails from the last 45 days.
 
 ## Offers now
 
@@ -36,6 +36,7 @@ Sale wording that gave no offer. Check whether it's a sale the rules miss; sign-
 
 | Where | Store | What | Sale word |
 |---|---|---|---|
+| Mail 2026-12-27 | Zumiez | Snow Gear 50% off 🏂 | extra 25% |
 | Mail 2026-12-26 | Zumiez | ❤️ Holiday Clearance is Here! | extra 25% |
 | Mail 2026-12-26 | Zumiez | Clothing up to 60% off 🖤 | extra 25% |
 | Mail 2026-12-25 | Bicycle Warehouse | Merry Christmas from Bicycle Warehouse! | sitewide |
@@ -73,8 +74,8 @@ Stores that could not be read cleanly over plain HTTP (not counted as zero-promo
 ## Inbox
 
 - Worker intake (Worker `37697aac1768`): confirmation forwarding enabled; drop logging (`0005`) verified; 67 domains, 52 pinned Shopify shop IDs.
-- Received: **0** today, **57** in the last 7 days, **184** in the last 45 days.
-- Processed: **184** mails (13 welcome skipped, 3 confirmation notices, 43 yielded offers, 9 near misses in last 7d).
+- Received: **1** today, **58** in the last 7 days, **185** in the last 45 days.
+- Processed: **185** mails (13 welcome skipped, 3 confirmation notices, 43 yielded offers, 10 near misses in last 7d).
 - Published & excluded: **10** active email offers listed; 49 expired/stale and 0 welcome codes filtered out.
 - Rejected / intake alerts (30d): **3** (unknown_sender: 3).
 - Subscription coverage (66 stores): **28** active (<14d), **1** gone silent (>=14d), **37** never received (0 mails).
@@ -146,7 +147,7 @@ Stores that could not be read cleanly over plain HTTP (not counted as zero-promo
 | Tactics | 2026-12-26 | 2 | — | 0 | active |
 | TGM | 2026-12-18 | 1 | — | 0 | active |
 | Universal Cycles | 2026-12-18 | 2 | 2026-12-18 | 1 | active |
-| Zumiez | 2026-12-26 | 14 | — | 0 | active |
+| Zumiez | 2026-12-27 | 15 | — | 0 | active |
 
 ## Dropped mail
 
