@@ -1,5 +1,5 @@
 {
-  "scanned_at": "2026-12-26T18:04:44+00:00",
+  "scanned_at": "2026-12-27T18:29:35+00:00",
   "stores": {
     "Aspen Ski and Board": {
       "excluded": {
@@ -42,10 +42,26 @@
           ]
         }
       },
-      "marked_down": 604,
-      "products": 855,
+      "marked_down": 597,
+      "products": 846,
       "sold_out": 2,
       "unmapped_samples": {
+        "(none)": [
+          {
+            "name": "Volkl Deacon Jr. with Marker 4.5 Junior Ski Package",
+            "pct": 38,
+            "price": "209.95",
+            "url": "https://aspenskiandboard.com/products/volkl-deacon-jr-with-marker-4-5-junior-ski-package",
+            "was": "340.00"
+          },
+          {
+            "name": "Treviso Puffy Mitt Womens 2026",
+            "pct": 50,
+            "price": "49.98",
+            "url": "https://aspenskiandboard.com/products/treviso-puffy-mitt-womens-2026",
+            "was": "99.95"
+          }
+        ],
         "Boot Accessories": [
           {
             "name": "Hotronic HT Bootcaps",
@@ -331,22 +347,6 @@
             "was": "750.00"
           }
         ],
-        "Scrapers": [
-          {
-            "name": "Dakine Triangle Scraper 2025",
-            "pct": 1,
-            "price": "9.94",
-            "url": "https://aspenskiandboard.com/products/dakine-triangle-scraper-2025",
-            "was": "10.00"
-          },
-          {
-            "name": "Axis/SMC Flat Scraper",
-            "pct": 1,
-            "price": "7.95",
-            "url": "https://aspenskiandboard.com/products/axis-smc-flat-scraper",
-            "was": "7.99"
-          }
-        ],
         "Ski Bindings": [
           {
             "name": "Marker Griffon 13 Demo Ski Bindings 2026",
@@ -597,7 +597,7 @@
       "unmapped_types": [
         [
           "Mid Width Ski Boots",
-          84
+          83
         ],
         [
           "Flat Skis",
@@ -609,7 +609,7 @@
         ],
         [
           "Snowboard Boots",
-          28
+          27
         ],
         [
           "Gloves",
@@ -648,20 +648,16 @@
           11
         ],
         [
-          "Snowboard Packages",
-          10
+          "Mittens",
+          9
         ],
         [
-          "Mittens",
+          "Snowboard Packages",
           9
         ],
         [
           "Ski Bindings",
           8
-        ],
-        [
-          "Snowboards",
-          5
         ],
         [
           "Cross Country Skis",
@@ -673,6 +669,10 @@
         ],
         [
           "Lifestyle Gloves",
+          4
+        ],
+        [
+          "Snowboards",
           4
         ],
         [
@@ -692,11 +692,11 @@
           2
         ],
         [
-          "Scrapers",
+          "(none)",
           2
         ],
         [
-          "(none)",
+          "Scrapers",
           2
         ],
         [
@@ -704,11 +704,11 @@
           2
         ],
         [
-          "Stomp Pads",
+          "Tech Wash",
           2
         ],
         [
-          "Tech Wash",
+          "Stomp Pads",
           2
         ],
         [
@@ -741,10 +741,6 @@
         ],
         [
           "Luggage Bags",
-          1
-        ],
-        [
-          "Small Packs",
           1
         ],
         [
@@ -1011,7 +1007,7 @@
           ]
         },
         "19% off (< 20% for apparel)": {
-          "count": 32,
+          "count": 31,
           "samples": [
             {
               "name": "Airblaster Junior's Trencher Insulated Jacket 2025",
@@ -1127,9 +1123,9 @@
           ]
         }
       },
-      "marked_down": 1624,
-      "products": 2147,
-      "sold_out": 514,
+      "marked_down": 1617,
+      "products": 2145,
+      "sold_out": 519,
       "unmapped_samples": {
         "(none)": [
           {
@@ -1714,15 +1710,15 @@
         ],
         [
           "Skis",
-          117
+          115
         ],
         [
           "Snowboards",
-          75
+          74
         ],
         [
           "Snowboard Boots",
-          70
+          71
         ],
         [
           "Snowboard Bindings",
@@ -1738,7 +1734,7 @@
         ],
         [
           "Gloves & Mittens",
-          32
+          31
         ],
         [
           "Swim One Piece Suits",
@@ -1917,8 +1913,8 @@
           ]
         }
       },
-      "marked_down": 128,
-      "products": 139,
+      "marked_down": 126,
+      "products": 136,
       "sold_out": 0,
       "unmapped_samples": {
         "Accessory": [
@@ -1984,13 +1980,6 @@
           }
         ],
         "Clothing": [
-          {
-            "name": "POC Skin GS Jr Ski Race Suit",
-            "pct": 20,
-            "price": "384.00",
-            "url": "https://theproskiandride.com/products/poc-skin-gs-jr-ski-race-suit",
-            "was": "480.00"
-          },
           {
             "name": "POC Skin GS Ski Race Suit",
             "pct": 20,
@@ -2201,18 +2190,18 @@
             "was": "599.00"
           },
           {
-            "name": "Kastle M9 82 Skis 2026 (Bindings Included)",
-            "pct": 53,
-            "price": "465.99",
-            "url": "https://theproskiandride.com/products/kastle-m9-82-skis-2026-bindings-included",
-            "was": "985.00"
-          },
-          {
             "name": "Elan Element 74 Blue Shift Skis 2026 (Bindings Mounted)",
             "pct": 19,
             "price": "349.00",
             "url": "https://theproskiandride.com/products/elan-element-74-blue-shift-skis-2026-bindings-included",
             "was": "429.99"
+          },
+          {
+            "name": "Blizzard Stormbird 80 Ti Skis 2026 (Bindings Included)",
+            "pct": 51,
+            "price": "514.99",
+            "url": "https://theproskiandride.com/products/blizzard-stormbird-80-ti-skis-2026-bindings-included",
+            "was": "1050.00"
           }
         ],
         "Snowboard Bindings": [
@@ -2283,7 +2272,7 @@
         ],
         [
           "Skis",
-          10
+          9
         ],
         [
           "Snowboard Boots",
@@ -2318,15 +2307,15 @@
           2
         ],
         [
-          "Clothing",
-          2
-        ],
-        [
           "Snowboards",
           2
         ],
         [
           "Snowboard Bindings",
+          1
+        ],
+        [
+          "Clothing",
           1
         ],
         [
@@ -2336,8 +2325,8 @@
       ]
     },
     "Utah Ski": {
-      "marked_down": 521,
-      "products": 521,
+      "marked_down": 514,
+      "products": 514,
       "sold_out": 0,
       "unmapped_samples": {
         "A G L": [
@@ -2556,18 +2545,18 @@
             "was": "479.95"
           },
           {
+            "name": "Arbor Coda Mens Snowboard 2026",
+            "pct": 38,
+            "price": "369.97",
+            "url": "https://www.utahskis.com/products/arbor-coda-mens-snowboard-2026",
+            "was": "599.95"
+          },
+          {
             "name": "Sims ATV Camber Snowboard 2023",
             "pct": 52,
             "price": "289.99",
             "url": "https://www.utahskis.com/products/sims-atv-camber-snowboard-2023",
             "was": "599.99"
-          },
-          {
-            "name": "Salomon Jetstream Mens Snowboard 2026",
-            "pct": 40,
-            "price": "389.97",
-            "url": "https://www.utahskis.com/products/0198720047518-0198720047532-0198720047563-hardgoods-l47945800-men-season-2026-snowboard-snowboards-width-regular-skill-level-advanced-skill-level-expert-snowboards-best-use-all-mountain-snowboards-best-use-freestyle-snowboards-shape-directional-flex-stiff",
-            "was": "649.95"
           }
         ],
         "H B W": [
@@ -2871,13 +2860,6 @@
         ],
         "H T M": [
           {
-            "name": "K2 Raider Mens Snowboard Boots 2026",
-            "pct": 40,
-            "price": "167.97",
-            "url": "https://www.utahskis.com/products/k2-raider-mens-snowboard-boots-2026",
-            "was": "279.95"
-          },
-          {
             "name": "Burton Highshot Step On Snowboard Boots 2026",
             "pct": 35,
             "price": "259.97",
@@ -2890,6 +2872,13 @@
             "price": "167.97",
             "url": "https://www.utahskis.com/products/0195751435536-0195751435543-0195751435567-0195751435598-0195751435604-0195751435611-black-category-snowboard-boots-collection-snowboard-flex-soft-gender-mens-hardgoods-l47242700-men-sbboot-season-2026-skill-level-beginner-skill-level-intermediate-snowboar",
             "was": "279.95"
+          },
+          {
+            "name": "Salomon Launch Mens BOA Snowboard Boots 2026",
+            "pct": 40,
+            "price": "227.97",
+            "url": "https://www.utahskis.com/products/0195751657778-0195751657792-0195751657839-0195751657846-0195751657860-0195751657884-black-hardgoods-l47403000-men-sbboot-season-2026-snowboard-boots-lacing-type-boa-skill-level-beginner-skill-level-intermediateflex-medium-snowboard-boots-wide-no-gender-me",
+            "was": "379.95"
           }
         ],
         "H T W": [
@@ -2908,10 +2897,10 @@
             "was": "379.95"
           },
           {
-            "name": "K2 Contour Womens Snowboard Boots 2026",
-            "pct": 40,
-            "price": "227.97",
-            "url": "https://www.utahskis.com/products/k2-contour-womens-snowboard-boots-2026",
+            "name": "Burton Limelight BOA Womens Snowboard Boots 2026",
+            "pct": 35,
+            "price": "246.97",
+            "url": "https://www.utahskis.com/products/burton-limelight-boa-womens-snowboard-boots-2026",
             "was": "379.95"
           }
         ]
@@ -2919,7 +2908,7 @@
       "unmapped_types": [
         [
           "E G A",
-          36
+          35
         ],
         [
           "H H M",
@@ -2946,11 +2935,11 @@
           12
         ],
         [
-          "H S W",
-          11
+          "A M W",
+          10
         ],
         [
-          "A M W",
+          "H S W",
           10
         ],
         [
@@ -2967,14 +2956,10 @@
         ],
         [
           "H T M",
-          8
-        ],
-        [
-          "A H N",
           7
         ],
         [
-          "H T W",
+          "A H N",
           7
         ],
         [
@@ -2983,6 +2968,10 @@
         ],
         [
           "A M T",
+          6
+        ],
+        [
+          "H T W",
           6
         ],
         [
@@ -3130,10 +3119,6 @@
           1
         ],
         [
-          "Ski & Binding Packages",
-          1
-        ],
-        [
           "Ski Poles",
           1
         ]
@@ -3199,9 +3184,9 @@
           ]
         }
       },
-      "marked_down": 620,
-      "products": 637,
-      "sold_out": 12,
+      "marked_down": 616,
+      "products": 635,
+      "sold_out": 14,
       "unmapped_samples": {
         "Accessories": [
           {
@@ -3228,13 +3213,6 @@
         ],
         "After Ski": [
           {
-            "name": "Northside Glacier Peak Mens Boot",
-            "pct": 60,
-            "price": "24.00",
-            "url": "https://www.willisskiandboard.com/products/northside-triple-t-glacier-peak-boot-ms-23",
-            "was": "60.00"
-          },
-          {
             "name": "Sorel Mac Hill Lite Trace Wp",
             "pct": 60,
             "price": "72.00",
@@ -3247,6 +3225,13 @@
             "price": "60.00",
             "url": "https://www.willisskiandboard.com/products/sorel-out-about-womens-shoes",
             "was": "150.00"
+          },
+          {
+            "name": "Spyder Footwear Leah Womens Shoe",
+            "pct": 50,
+            "price": "60.00",
+            "url": "https://www.willisskiandboard.com/products/spyder-footwear-leah-womens-shoe",
+            "was": "120.00"
           }
         ],
         "Goggles": [
@@ -3765,7 +3750,7 @@
         ],
         [
           "Mens Ski Boots",
-          32
+          31
         ],
         [
           "Womens Sportswear",
@@ -3797,7 +3782,7 @@
         ],
         [
           "Snowboard Bindings",
-          10
+          9
         ],
         [
           "Womens Skis",
@@ -3824,10 +3809,6 @@
           5
         ],
         [
-          "After Ski",
-          5
-        ],
-        [
           "Junior Snowboard Bindings",
           5
         ],
@@ -3837,6 +3818,10 @@
         ],
         [
           "Junior Helmets",
+          4
+        ],
+        [
+          "After Ski",
           4
         ],
         [
