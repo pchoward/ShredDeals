@@ -1,6 +1,6 @@
 # Protection review
 
-Written 2026-12-21 22:13 UTC by `protection_review.py`. Policy: [protection-policy.md](protection-policy.md). Decide a piece by adding it to `sports/protection_exceptions.json` (include or exclude, with a reason and who decided).
+Written 2026-12-28 23:57 UTC by `protection_review.py`. Policy: [protection-policy.md](protection-policy.md). Decide a piece by adding it to `sports/protection_exceptions.json` (include or exclude, with a reason and who decided).
 
 ## Needs a decision
 
@@ -78,6 +78,9 @@ Nothing waiting. (Pieces appear here after a scrape leaves them out for review.)
 | skate | TEAM SPORT GEAR | G-Form | [G-Form.com Shockwave Softball Elbow Guard (Youth)](https://www.g-form.com/products/youth-shockwave-softball-elbow-guard) |
 | skate | TEAM SPORT GEAR | G-Form | [G-Form.com Surge Baseball Elbow Guard (Adult)](https://www.g-form.com/products/surge-elbow-guard-2025-on-field-colorways) |
 | skate | TEAM SPORT GEAR | G-Form | [G-Form.com Surge Baseball Elbow Guard (Youth)](https://www.g-form.com/products/youth-surge-baseball-elbow-guard) |
+| ski | EQUESTRIAN GEAR | GS Equestrian | [Champion Sculpt Back Protector With Champion Logo](https://us.gsequestrian.com/products/champion-sculpt-back-protector-with-champion-logo) |
+| ski | EQUESTRIAN GEAR | GS Equestrian | [Champion Titanium Ti22 Body Protector](https://us.gsequestrian.com/products/champion-titanium-ti22-body-protector) |
+| ski | EQUESTRIAN GEAR | GS Equestrian | [SWING Child P24 Lucky Flex Swing Back Protector](https://us.gsequestrian.com/products/swing-child-p24-lucky-flex-swing-back-protector) |
 
 ## Owner exceptions in effect
 
