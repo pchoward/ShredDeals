@@ -115,5 +115,84 @@ class Review(unittest.TestCase):
         self.assertIn("| skate | HOCKEY GEAR | Ice Warehouse |", text)
 
 
+class Presentation(unittest.TestCase):
+    def test_tooltips_and_badge_html_for_every_crossover_label(self):
+        import page
+        cases = {
+            "HOCKEY GEAR": "Made for hockey; protects the same zones as our sport's armor.",
+            "EQUESTRIAN GEAR": "Made for equestrian riding; protects the same zones as our sport's armor.",
+            "MOTO GEAR": "Made for moto; protects the same zones as our sport's armor.",
+            "TEAM SPORT GEAR": "Made for team sports; protects the same zones as our sport's armor.",
+        }
+        for label, expected in cases.items():
+            self.assertEqual(page._crossover_tooltip(label), expected)
+            html = page._badge_html([{"kind": "crossover", "label": label}], listed=False)
+            self.assertIn('class="pill pill-crossover"', html)
+            self.assertIn(f'title="{expected.replace(chr(39), "&#x27;")}"', html)
+            self.assertIn(f">{label}</span>", html)
+
+    def test_report_renders_crossover_pill_on_cards_only_for_crossover_items(self):
+        import json
+        from bs4 import BeautifulSoup
+        import page
+        from report import build_report_html
+
+        data = {
+            "Ice Warehouse_Protection": [{
+                "name": "Bauer Supreme Hockey Girdle",
+                "part": "Protection",
+                "store": "Ice Warehouse",
+                "url": "https://www.icewarehouse.com/bauer-girdle.html",
+                "price_new": "89.99",
+                "price_old": "129.99",
+                "image": "https://www.icewarehouse.com/img.jpg",
+            }],
+            "Zumiez_Protection": [{
+                "name": "Triple 8 KP 22 Knee Pads",
+                "part": "Protection",
+                "store": "Zumiez",
+                "url": "https://www.zumiez.com/triple-8-knee-pads.html",
+                "price_new": "49.99",
+                "price_old": "69.99",
+                "image": "https://www.zumiez.com/img.jpg",
+            }],
+        }
+        html = build_report_html(data, {}, generated_at="2026-12-27T12:00:00+00:00")
+        soup = BeautifulSoup(html, "html.parser")
+        payload = json.loads(soup.select_one("#catalogJson").string)
+        items = list((payload.get("items") or {}).values())
+        self.assertEqual(len(items), 2)
+        hockey_item = next(i for i in items if "Hockey Girdle" in i["name"])
+        regular_item = next(i for i in items if "Triple 8" in i["name"])
+        self.assertIn(["crossover", "HOCKEY GEAR"], hockey_item.get("badges") or [])
+        self.assertFalse(any(b[0] == "crossover" for b in (regular_item.get("badges") or [])))
+
+        card_soup = BeautifulSoup(
+            page._card_crossover_html({"badges": [{"kind": "crossover", "label": "HOCKEY GEAR"}]}),
+            "html.parser",
+        )
+        pill = card_soup.select_one(".card-crossover .pill.pill-crossover")
+        self.assertIsNotNone(pill)
+        self.assertEqual(pill.get_text(), "HOCKEY GEAR")
+        self.assertEqual(pill.get("title"), "Made for hockey; protects the same zones as our sport's armor.")
+        self.assertEqual(page._card_crossover_html({"badges": [{"kind": "new", "label": "New"}]}), "")
+
+    def test_css_and_js_cover_cards_table_quick_view_and_dark_mode(self):
+        from pathlib import Path
+        root = Path(__file__).resolve().parent
+        css = (root / "page.css").read_text(encoding="utf-8")
+        self.assertIn(".pill-crossover", css)
+        self.assertIn(".card-crossover", css)
+        self.assertIn(".quick-crossover", css)
+        self.assertIn("body.dark .pill-crossover", css)
+        self.assertIn("@media (prefers-color-scheme: dark)", css)
+        nav_css = (root / "previews" / "navigation.css").read_text(encoding="utf-8")
+        self.assertIn(".pd-badges .pill-crossover", nav_css)
+        js = (root / "page.js").read_text(encoding="utf-8")
+        self.assertIn("function crossoverTooltip(", js)
+        self.assertIn("quick-crossover", js)
+        self.assertIn("card-crossover", js)
+
+
 if __name__ == "__main__":
     unittest.main()

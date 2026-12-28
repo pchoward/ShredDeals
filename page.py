@@ -1389,11 +1389,31 @@ def _product_link(item):
     return f'<a class="product-link" href="{url}" target="_blank" rel="noopener">{name}</a>'
 
 
+_CROSSOVER_SPORT_PHRASES = {
+    "HOCKEY GEAR": "hockey",
+    "EQUESTRIAN GEAR": "equestrian riding",
+    "MOTO GEAR": "moto",
+    "TEAM SPORT GEAR": "team sports",
+}
+
+
+def _crossover_tooltip(label):
+    text = str(label or "").strip()
+    phrase = _CROSSOVER_SPORT_PHRASES.get(text.upper())
+    if not phrase:
+        stripped = re.sub(r"\s+gear$", "", text, flags=re.I).strip().lower()
+        phrase = stripped or "another sport"
+    return f"Made for {phrase}; protects the same zones as our sport's armor."
+
+
 def _badge_html(badges, listed, limit=None):
     pills = []
     for badge in badges:
-        kind = escape(badge.get("kind") or "new")
-        pills.append(f'<span class="pill pill-{kind}">{escape(badge.get("label") or "")}</span>')
+        raw_kind = badge.get("kind") or "new"
+        kind = escape(raw_kind)
+        label = badge.get("label") or ""
+        title_attr = f' title="{escape(_crossover_tooltip(label), quote=True)}"' if raw_kind == "crossover" else ""
+        pills.append(f'<span class="pill pill-{kind}"{title_attr}>{escape(label)}</span>')
     if listed:
         pills.append('<span class="pill pill-list">Watchlist</span>')
     if limit is not None:
@@ -4617,6 +4637,18 @@ def _card_change_tag(record, symbol):
     return ""
 
 
+def _card_crossover_html(record):
+    for badge in record.get("badges") or []:
+        if badge.get("kind") == "crossover" and badge.get("label"):
+            label = str(badge["label"])
+            return (
+                '<p class="card-crossover">'
+                f'<span class="pill pill-crossover" title="{escape(_crossover_tooltip(label), quote=True)}">'
+                f'{escape(label)}</span></p>'
+            )
+    return ""
+
+
 def _card_html(record):
     item = record["item"]
     percent = calculate_percent_off(item.get("price_new"), item.get("price_old"))
@@ -4652,6 +4684,7 @@ def _card_html(record):
     name = record["name"]
     meta = f"Found {found} · {store}" if found else store
     change_tag = _card_change_tag(record, symbol)
+    crossover_html = _card_crossover_html(record)
     truck_labels = list(dict.fromkeys(o["brand_label"] + " " + (o["native"] or "size not listed") + " · " + truck_fit.range_text(o) for o in record.get("truck_offers", []) if o["available"] is not False))
     truck_label_html = '<p class="truck-fit-label">' + escape('; '.join(truck_labels)) + '</p>' if truck_labels else ''
     cmp_info = record.get("cmp") if isinstance(record.get("cmp"), dict) else None
@@ -4677,6 +4710,7 @@ def _card_html(record):
         f'{_card_quick_button(name)}</div>'
         f'{swatches_html}'
         f'<h3 class="product-name">{escape(name)}</h3>'
+        f'{crossover_html}'
         f'{truck_label_html}'
         '<div class="card-pricing"><div class="card-trend">'
         f'<div class="card-sparkline">{_spark_html(record, width=156, defer=True)}</div>'

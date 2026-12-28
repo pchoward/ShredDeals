@@ -5036,6 +5036,25 @@ function cardDetailHref(canonicalUrl, activeHref) {
     return rootPrefix + "?" + params.toString();
 }
 
+function crossoverTooltip(label) {
+    const text = String(label || "").trim();
+    const phrases = {
+        "HOCKEY GEAR": "hockey",
+        "EQUESTRIAN GEAR": "equestrian riding",
+        "MOTO GEAR": "moto",
+        "TEAM SPORT GEAR": "team sports",
+    };
+    const phrase = phrases[text.toUpperCase()] || text.replace(/\s+gear$/i, "").trim().toLowerCase() || "another sport";
+    return "Made for " + phrase + "; protects the same zones as our sport's armor.";
+}
+
+function crossoverBadgeLabel(item) {
+    const badges = item && Array.isArray(item.badges) ? item.badges : null;
+    if (!badges) return "";
+    const found = badges.find(pair => Array.isArray(pair) && pair[0] === "crossover" && pair[1]);
+    return found ? String(found[1]) : "";
+}
+
 function buildDealCard(id, item, row) {
     const store = item.store || "";
     const name = item.name || "";
@@ -5090,6 +5109,10 @@ function buildDealCard(id, item, row) {
         } else if (item.added) {
             changeTag = '<span class="pill pill-back card-change">Back in stock</span>';
         }
+        const crossoverLabel = crossoverBadgeLabel(item);
+        const crossoverHtml = crossoverLabel
+            ? '<p class="card-crossover"><span class="pill pill-crossover" title="' + escHtml(crossoverTooltip(crossoverLabel)) + '">' + escHtml(crossoverLabel) + "</span></p>"
+            : "";
         const truckHtml = Array.isArray(item.truckLabels) && item.truckLabels.length
             ? '<p class="truck-fit-label">' + escHtml(item.truckLabels.join("; ")) + "</p>"
             : "";
@@ -5111,6 +5134,7 @@ function buildDealCard(id, item, row) {
             '<span class="store-mark">' + escHtml(store) + "</span>" + quickBtn + "</div>" +
             swatchesHtml +
             '<h3 class="product-name">' + escHtml(name) + "</h3>" +
+            crossoverHtml +
             truckHtml +
             '<div class="card-pricing"><div class="card-trend">' +
             '<div class="card-sparkline"><button type="button" class="spark-hit spark-card" data-id="' + escHtml(id) + '" aria-label="Price history"></button></div>' +
@@ -5275,7 +5299,11 @@ function buildRowCells(row, item) {
         const sizeHtml = item.size ? '<span class="size-badge">' + escHtml(item.size) + "</span>" : "—";
         let badgesHtml = "";
         (item.badges || []).forEach(pair => {
-            if (pair && pair[0]) badgesHtml += '<span class="pill pill-' + escHtml(pair[0]) + '">' + escHtml(pair[1] || "") + "</span>";
+            if (pair && pair[0]) {
+                const label = pair[1] || "";
+                const titleAttr = pair[0] === "crossover" ? ' title="' + escHtml(crossoverTooltip(label)) + '"' : "";
+                badgesHtml += '<span class="pill pill-' + escHtml(pair[0]) + '"' + titleAttr + ">" + escHtml(label) + "</span>";
+            }
         });
         if (item.listed) badgesHtml += '<span class="pill pill-list">Watchlist</span>';
         let lowHtml = "";
@@ -7027,7 +7055,31 @@ function fillQuickView(card) {
     const amount = document.createElement("strong");
     amount.textContent = quickMoney(facts.symbol, card.dataset.price);
     price.appendChild(amount);
-    identity.append(heading, store, price);
+    identity.append(heading, store);
+    const crossoverPair = item && Array.isArray(item.badges)
+        ? item.badges.find(pair => Array.isArray(pair) && pair[0] === "crossover" && pair[1])
+        : null;
+    if (crossoverPair) {
+        const crossoverLabel = String(crossoverPair[1]);
+        const crossoverTip = typeof crossoverTooltip === "function"
+            ? crossoverTooltip(crossoverLabel)
+            : "Made for " + ({
+                "HOCKEY GEAR": "hockey",
+                "EQUESTRIAN GEAR": "equestrian riding",
+                "MOTO GEAR": "moto",
+                "TEAM SPORT GEAR": "team sports",
+            }[crossoverLabel.toUpperCase()] || crossoverLabel.replace(/\s+gear$/i, "").trim().toLowerCase() || "another sport") +
+              "; protects the same zones as our sport's armor.";
+        const crossoverWrap = document.createElement("p");
+        crossoverWrap.className = "quick-crossover";
+        const crossoverPill = document.createElement("span");
+        crossoverPill.className = "pill pill-crossover";
+        crossoverPill.textContent = crossoverLabel;
+        crossoverPill.title = crossoverTip;
+        crossoverWrap.appendChild(crossoverPill);
+        identity.appendChild(crossoverWrap);
+    }
+    identity.append(price);
     appendQuickListLine(identity, card.dataset, facts);
     const badgeText = quickDealBadge(card.dataset, card);
     if (badgeText) {
