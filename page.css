@@ -3807,6 +3807,30 @@ body.alerts-open { overflow: hidden; }
 
 /* A listing the store's product page says is out of stock in every size. */
 .pill-soldout { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+/* Protection gear made for another sport (docs/protection-policy.md). Quiet informational tone, never deal colors. */
+.pill-crossover {
+    background: #f5f3ef;
+    color: #4a453f;
+    border: 1px solid #d6d0c4;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    cursor: help;
+}
+.card-crossover { margin: 2px 0 0; line-height: 1.2; }
+.deal-card .card-crossover .pill-crossover { position: relative; z-index: 2; }
+.quick-crossover { margin: 4px 0 2px; line-height: 1.2; }
+@media (prefers-color-scheme: dark) {
+    .pill-crossover {
+        background: #2b2926;
+        color: #e4dfd7;
+        border-color: #5c564c;
+    }
+}
+body.dark .pill-crossover {
+    background: #2b2926;
+    color: #e4dfd7;
+    border-color: #5c564c;
+}
 .deal-card.sold-out .media img { opacity: 0.55; filter: grayscale(0.4); }
 .deal-card.sold-out .now-price { color: var(--text-secondary); }
 

@@ -113,13 +113,32 @@ async function choose(frame, rows, picks, key, value) {
   await verify(frame, matching(rows, picks));
 }
 
+async function resolveValue(frame, rows, picks, key, preferred) {
+  if (key === 'discount' || key === 'width') return preferred;
+  if (matching(rows, {...picks, [key]: [preferred]}).length > 0) return preferred;
+  const chosen = new Set(picks[key] || []);
+  const fallback = await frame.evaluate(({key, taken}) => {
+    const used = new Set(taken);
+    for (const btn of document.querySelectorAll('#contextSpecs .tech-chip[data-tech-key="' + key + '"]')) {
+      const value = btn.dataset.value;
+      if (value && value !== 'all' && !btn.hidden && Number(btn.dataset.count) > 0 && !used.has(value)) return value;
+    }
+    return null;
+  }, {key, taken: [...chosen]});
+  assert(fallback, `no available ${key} chip after ${JSON.stringify(picks)} (preferred ${preferred} has 0 listings)`);
+  return fallback;
+}
+
 async function exercise(page, base, [sport, slug, part, fields]) {
   await page.goto(base + '/?sport=' + sport + '&type=' + slug);
   let frame = await ready(page, part);
   const rows = await sourceRows(frame);
   const picks = {};
   for (const [key, values] of Object.entries(fields)) {
-    for (const value of values) await choose(frame, rows, picks, key, value);
+    for (const preferred of values) {
+      const value = await resolveValue(frame, rows, picks, key, preferred);
+      await choose(frame, rows, picks, key, value);
+    }
   }
   const expected = matching(rows, picks);
   const link = await committed(page);
@@ -145,7 +164,7 @@ async function exercise(page, base, [sport, slug, part, fields]) {
   await saved.waitFor();
   await page.keyboard.press('Escape');
 
-  const [key, values] = Object.entries(fields).find(([, values]) => values.length > 1);
+  const [key, values] = Object.entries(picks).find(([, values]) => values.length > 1);
   const last = values.at(-1);
   await frame.locator('#activeChips button').filter({hasText: last}).click();
   const reduced = matching(rows, {...picks, [key]: values.slice(0, -1)});

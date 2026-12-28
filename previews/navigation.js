@@ -2992,6 +2992,22 @@
             priceRow.append(nowEl, wasEl, pctEl);
 
             const badges = el("div", "pd-badges");
+            const crossoverEntry = Array.isArray(catItem.badges)
+                ? catItem.badges.find(pair => Array.isArray(pair) && pair[0] === "crossover" && pair[1])
+                : null;
+            if (crossoverEntry) {
+                const label = String(crossoverEntry[1]);
+                const phrases = {
+                    "HOCKEY GEAR": "hockey",
+                    "EQUESTRIAN GEAR": "equestrian riding",
+                    "MOTO GEAR": "moto",
+                    "TEAM SPORT GEAR": "team sports",
+                };
+                const phrase = phrases[label.toUpperCase()] || label.replace(/\s+gear$/i, "").trim().toLowerCase() || "another sport";
+                const pill = el("span", "pill-crossover", label);
+                pill.title = "Made for " + phrase + "; protects the same zones as our sport's armor.";
+                badges.append(pill);
+            }
             if (catItem.lowest) badges.append(el("span", "top-deal-badge top-deal-badge-low", "All-time low"));
             if (catItem.drop) badges.append(el("span", "top-deal-badge top-deal-badge-drop", "Just dropped"));
             if (catItem.added) badges.append(el("span", "top-deal-badge top-deal-badge-new", "New"));
