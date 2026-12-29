@@ -59,6 +59,10 @@ filters. **Change the wireframe first, then the code.**
    page when it is built. Rules: `sports/apparel.py`; stores:
    `sports/apparel_stores.py`. Skate's Type/Gender/Size filters are built
    (task 31) in `page.py`/`page.js`, where Skate's sidebar lives.
+   Skate's **Shoes** also holds Tactics' casual shoes, trail shoes, casual boots
+   and slippers (owner, 2026-12-29), not its sandals. Its **Shoe type** filter
+   (Skate Shoes, Casual Shoes, Trail Shoes, Casual Boots, Slippers) tells them
+   apart; other stores' shoes there are all skate shoes.
 9. **Snowboard** (owner, 2026-11-29) is the fifth sport: **Snowboards · Bindings ·
    Boots**, then the shared gear (Helmets · Goggles · Gloves · Protection ·
    Backpacks). Its filters follow Tactics' own: Snowboards: Size (cm), Width

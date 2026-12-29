@@ -104,6 +104,9 @@ def payload(data, sport):
             raw = item.get('technical_offers', [])
             if packs.PART in (part, item.get('store_part')):
                 raw = packs.technical_offers(item)  # pack size from the title (owner, 2026-11-25)
+            if sport.is_default and part == 'Sneakers':
+                from sports.skate.facets import shoe_offers
+                raw = shoe_offers(item)
             live = [offer for offer in raw if offer.get('available') is not False]
             item_url = str(item.get('url') or '')
             keep_vid = (
