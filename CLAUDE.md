@@ -17,7 +17,7 @@ ShredDeals (shreddeals.com) lists marked-down gear from many shops, on sport tab
   - Only marked-down items are listed: at least 5% off the store's own regular price (owner, 2026-11-11; decks 10% known brands, 15% unknown) and at least $2.
 - **Approvals:** no secrets in the repo. No new notifications, subscriptions or affiliate signups without the owner's approval.
 - **Skate output:** don't change it unless asked.
-- **Tactics shoes:** a shoe in Tactics' own Skate Shoes or Slip-Ons category is a skate shoe (owner, 2026-12-29); other stores' shoes still need a line in `tracked.yaml`.
+- **Tactics shoes:** a shoe in Tactics' own Skate Shoes or Slip-Ons category is a skate shoe, and its casual shoes, trail shoes, casual boots and slippers (not sandals) are listed under Skate's Shoes with their own Shoe type (owner, 2026-12-29); other stores' shoes still need a line in `tracked.yaml`.
 - **Stored data keeps the stores' categories.** The page groups deals into menu headings when it's built.
 - **Links:** never rename URL parameters, `localStorage` keys or the saved-view format. Old links must keep working; add slug aliases instead.
 - **Git:** force-push is blocked. Use normal pushes or merge commits.

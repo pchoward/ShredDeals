@@ -11,6 +11,7 @@ import os
 import logging
 import re
 import urllib.request
+from urllib.parse import urlsplit
 
 from bs4 import BeautifulSoup
 
@@ -346,31 +347,64 @@ class TacticsScraper(Scraper):
 SKATE_SHOES_URL = "https://www.tactics.com/skate-shoes/sale"
 SLIP_ONS_URL = "https://www.tactics.com/slip-on-shoes/sale"
 SKATE_SHOE_URLS = (SKATE_SHOES_URL, SLIP_ONS_URL)
+# Its other shoe categories, except sandals (owner, 2026-12-29: list them under
+# Shoes too). Each sets its own type; Trail Shoes live at /sneakers.
+OTHER_SHOE_URLS = (
+    ("https://www.tactics.com/street-shoes/sale", "Casual Shoes"),
+    ("https://www.tactics.com/sneakers/sale", "Trail Shoes"),
+    ("https://www.tactics.com/casual-boots/sale", "Casual Boots"),
+    ("https://www.tactics.com/slippers/sale", "Slippers"),
+)
+
+
+def shoe_category_pages(url):
+    """An other-shoes category's sale pages, or None. A redirect elsewhere (an
+    ended category sent to all shoes) counts as unreadable: its shoes would
+    get this category's type."""
+    path = urlsplit(url).path
+
+    def fetch(page_url):
+        final, html = fetch_html(page_url)
+        if final and not urlsplit(final).path.startswith(path):
+            logging.warning("Tactics %s now redirects to %s; not read", page_url, final)
+            return None, None
+        return final, html
+    return collect_sale_pages(url, fetch=fetch)
 
 
 class TacticsSneakersScraper(TacticsScraper):
-    """Tactics' Skate Shoes and Slip-Ons on sale, then the rest of its shoe
-    sale under the tracked shoe rules. A page that fails fails the part."""
+    """Tactics' Skate Shoes and Slip-Ons on sale, its other shoe categories,
+    then the rest of its shoe sale under the tracked shoe rules. A page that
+    fails fails the part, except an other-shoes category: those are small and
+    seasonal, so an unreadable one is skipped and never holds back skate shoes."""
 
     def __init__(self):
         super().__init__("Tactics", "https://www.tactics.com/shoes/sale", "Sneakers")
 
     def scrape(self):
-        pages = []
+        read = []
         for url in SKATE_SHOE_URLS:
             category = collect_sale_pages(url)
             if not category:
                 return None
-            pages.extend(category)
+            read.append((SKATE_SHOE_TYPE, category))
+        for url, shoe_type in OTHER_SHOE_URLS:
+            category = shoe_category_pages(url)
+            if category:
+                read.append((shoe_type, category))
+            else:
+                logging.warning("Tactics %s could not be read: %s", shoe_type, url)
         products, self.read_hrefs = [], set()
-        self.product_type = SKATE_SHOE_TYPE
         try:
-            for html in pages:
-                products.extend(self.parse(html))
-                self.read_hrefs |= self.page_hrefs
+            for self.product_type, pages in read:
+                before = len(products)
+                for html in pages:
+                    products.extend(self.parse(html))
+                    self.read_hrefs |= self.page_hrefs
+                logging.info("Tactics Sneakers: %s %s across %s sale pages", len(products) - before,
+                             self.product_type, len(pages))
         finally:
             self.product_type = ""
-        logging.info("Tactics Sneakers: %s items across %s Skate Shoes and Slip-Ons pages", len(products), len(pages))
         rest = super().scrape()
         return None if rest is None else products + rest
 

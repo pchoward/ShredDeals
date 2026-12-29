@@ -140,13 +140,21 @@ def _has(text, phrase):
 
 # Tactics' own Skate Shoes and Slip-Ons categories decide for Tactics (owner, 2026-12-29).
 SKATE_SHOE_TYPE = "Skate Shoes"
+# Its other shoe categories are listed under Shoes too (owner, 2026-12-29),
+# told apart by the Shoe type filter (sports/skate/facets.py).
+OTHER_SHOE_TYPES = ("Casual Shoes", "Trail Shoes", "Casual Boots", "Slippers")
+SHOE_TYPES = (SKATE_SHOE_TYPE,) + OTHER_SHOE_TYPES
+# Not wanted, whichever category they turn up in (owner, 2026-12-29).
+_SANDALS = re.compile(r"\b(?:sandals?|slides?|flip\s*flops?)\b", re.I)
 
 
-def store_skate_shoe(url, product_type):
-    """True for a listing Tactics files under Skate Shoes or Slip-Ons. Other stores' types
-    are looser, so they still need a tracked line (``sneaker_rule``)."""
-    return (product_type == SKATE_SHOE_TYPE
-            and re.match(r"https?://(?:www\.)?tactics\.com/", str(url or ""), re.I) is not None)
+def store_shoe(name, url, product_type):
+    """True for a shoe Tactics files under one of ``SHOE_TYPES`` (Slip-Ons count as
+    Skate Shoes). Other stores' types are looser, so they still need a tracked line
+    (``sneaker_rule``)."""
+    return (product_type in SHOE_TYPES
+            and re.match(r"https?://(?:www\.)?tactics\.com/", str(url or ""), re.I) is not None
+            and not _SANDALS.search(str(name or "")))
 
 
 def sneaker_rule(name, description="", catalog=None, *, product_type=""):

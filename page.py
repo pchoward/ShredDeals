@@ -3411,7 +3411,8 @@ def render_page(data, changes, price_history=None, failed_keys=None, generated_a
         from sports.facets import sidebar
 
         def _apparel_section(section_id, label, body, open_default=False):
-            return _section(section_id, label, body, open_default=open_default, for_part=apparel_part)
+            part = "Sneakers" if section_id == "tech-shoe_type" else apparel_part  # sports/skate/facets.py
+            return _section(section_id, label, body, open_default=open_default, for_part=part)
 
         skate_apparel_specs = sidebar(data, _apparel_section, sport, wrap=False)
     context_specs = (

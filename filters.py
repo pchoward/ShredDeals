@@ -504,7 +504,7 @@ def _rule_reason(name, part, url="", price_new=None, price_old=None, description
     """Each sport's own listing rules (Skate's below)."""
     if _SPORT_RULES is not None:
         return _SPORT_RULES(name, part, url, price_new, price_old, description, product_type)
-    from tracked import accessory_rule, sneaker_rule, store_skate_shoe
+    from tracked import accessory_rule, sneaker_rule, store_shoe
 
     name = normalize_product_name(name)
     url = normalize_url(url)
@@ -518,7 +518,7 @@ def _rule_reason(name, part, url="", price_new=None, price_old=None, description
         # Skate apparel (owner, 2026-11-29): its own section and rules
         # (sports/apparel.py), 20% off or more.
         from sports import apparel
-        return apparel.rule_reason("skate", name, product_type, price_new, price_old, url)
+        return apparel.rule_reason("skate", name, product_type, price_new, price_old)
 
     if part_key == "packs":
         # Backpacks and hydration packs (sports/packs.py): a pack, and not one
@@ -586,7 +586,7 @@ def _rule_reason(name, part, url="", price_new=None, price_old=None, description
         return None
 
     if part_key == "sneakers":
-        if not store_skate_shoe(url, product_type) and not sneaker_rule(name, description, product_type=product_type):
+        if not store_shoe(name, url, product_type) and not sneaker_rule(name, description, product_type=product_type):
             return "not a tracked sneaker"
         return None
 

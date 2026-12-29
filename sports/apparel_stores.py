@@ -165,9 +165,6 @@ def stores_for(sport_id):
 
 def scrapers_for(sport_id):
     found = [ApparelScraper(shop, PART) for shop in stores_for(sport_id)]
-    if sport_id == "skate":  # Tactics' casual and trail shoes, boots, slippers (owner, 2026-12-29)
-        from sports import tactics_footwear
-        found.append(tactics_footwear.TacticsFootwearScraper())
     if sport_id == "snowboard":  # Tactics' snowboard clothing deals (not Shopify)
         from sports.snowboard import tactics
         found += tactics.apparel_scrapers()
