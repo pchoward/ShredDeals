@@ -1,42 +1,5 @@
 {
- "changes": {
-  "The House_Boots": [
-   {
-    "item": {
-     "at_all_time_low": false,
-     "availability": "In stock",
-     "brand": "K2",
-     "gender": "Women",
-     "image": "https://edge.disstg.commercecloud.salesforce.com/dw/image/v2/BCJK_STG/on/demandware.static/-/Sites-global-master-catalog/default/dw5acce0d0/images/large/1118305_blue_1.jpg?sw=400&sh=400",
-     "name": "K2 Method Women's Ski Boots",
-     "part": "Boots",
-     "price_new": "600.00",
-     "price_old": "1090.91",
-     "store": "The House",
-     "technical_offers": [
-      {
-       "available": true,
-       "compare": 1090.91,
-       "price": 600.0,
-       "specs": {
-        "gender": [
-         "Women"
-        ]
-       },
-       "variant_id": "1118305"
-      }
-     ],
-     "technical_specs": {
-      "gender": [
-       "Women"
-      ]
-     },
-     "url": "https://www.the-house.com/1118305.html"
-    },
-    "type": "new"
-   }
-  ]
- },
+ "changes": {},
  "digest": {
   "cross_store": [
    {
@@ -3758,6 +3721,27 @@
     "part": "Protection"
    },
    {
+    "cheapest_price": 147.0,
+    "key": "sport|Protection|smith|mag|squad",
+    "label": "Smith squad mag",
+    "offers": [
+     {
+      "name": "Smith Squad MAG - Past Season",
+      "price": 159.0,
+      "store": "Smith",
+      "url": "https://www.smithoptics.com/products/squad-mag-sale"
+     },
+     {
+      "link": "https://www.evo.com/products/218134-smith-squad-mag-goggles?variant=46129104519318",
+      "name": "Smith Squad MAG Goggles",
+      "price": 147.0,
+      "store": "evo",
+      "url": "https://www.evo.com/products/218134-smith-squad-mag-goggles"
+     }
+    ],
+    "part": "Protection"
+   },
+   {
     "cheapest_price": 204.0,
     "key": "sport|Protection|smith|4d|bridge|fit|low|mag|xl",
     "label": "Smith 4d mag xl low bridge fit",
@@ -3800,28 +3784,6 @@
       "price": 137.97,
       "store": "Willis Ski and Board",
       "url": "https://www.willisskiandboard.com/products/dragon-nfx2-bentcheter-goggles"
-     }
-    ],
-    "part": "Protection"
-   },
-   {
-    "cheapest_price": 147.0,
-    "key": "sport|Protection|smith|mag|squad",
-    "label": "Smith squad mag",
-    "offers": [
-     {
-      "link": "https://www.smithoptics.com/products/squad-mag-sale?variant=47767526146286",
-      "name": "Smith Squad MAG - Past Season",
-      "price": 151.8,
-      "store": "Smith",
-      "url": "https://www.smithoptics.com/products/squad-mag-sale"
-     },
-     {
-      "link": "https://www.evo.com/products/218134-smith-squad-mag-goggles?variant=46129104519318",
-      "name": "Smith Squad MAG Goggles",
-      "price": 147.0,
-      "store": "evo",
-      "url": "https://www.evo.com/products/218134-smith-squad-mag-goggles"
      }
     ],
     "part": "Protection"
@@ -4849,47 +4811,15 @@
    }
   ],
   "drops": [],
-  "new_items": [
-   {
-    "at_all_time_low": false,
-    "availability": "In stock",
-    "brand": "K2",
-    "gender": "Women",
-    "image": "https://edge.disstg.commercecloud.salesforce.com/dw/image/v2/BCJK_STG/on/demandware.static/-/Sites-global-master-catalog/default/dw5acce0d0/images/large/1118305_blue_1.jpg?sw=400&sh=400",
-    "name": "K2 Method Women's Ski Boots",
-    "part": "Boots",
-    "price_new": "600.00",
-    "price_old": "1090.91",
-    "store": "The House",
-    "technical_offers": [
-     {
-      "available": true,
-      "compare": 1090.91,
-      "price": 600.0,
-      "specs": {
-       "gender": [
-        "Women"
-       ]
-      },
-      "variant_id": "1118305"
-     }
-    ],
-    "technical_specs": {
-     "gender": [
-      "Women"
-     ]
-    },
-    "url": "https://www.the-house.com/1118305.html"
-   }
-  ],
+  "new_items": [],
   "removed": []
  },
  "failed_keys": [],
  "fingerprints": {
-  "data": "cae002bdea1f78a839d133b59bfd55d58e15edcb46752d00ea2ccc1dcb5da847",
-  "history": "0520c05d3fe85963bbea44d56b25bbdef93f47bee3abe74ae854eff6eb63c0c8"
+  "data": "0d74d34565fb4d52e5e91f3df75f90abe3617302bf8e81c7379734efeba83e2d",
+  "history": "307e6ab1429d443ac77dcbcb1b8697cae10a6dd87e0b9776249a04583661fb8d"
  },
- "generated_at": "2026-12-29T04:09:34+00:00",
+ "generated_at": "2026-12-29T07:20:35+00:00",
  "history": "file",
  "version": 1
 }

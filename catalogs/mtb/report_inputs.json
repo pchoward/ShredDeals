@@ -1,47 +1,175 @@
 {
  "changes": {
-  "Bike Mart_Cockpit": [
+  "Bike Mart_Drivetrain": [
    {
-    "at_all_time_low": true,
-    "delta": 11.0,
     "item": {
      "at_all_time_low": true,
      "availability": "In stock",
-     "brand": "Bontrager",
+     "brand": "Odyssey",
      "discount_source": "compare_at",
-     "image": "https://cdn.shopify.com/s/files/1/0705/8928/4605/files/bontrager-line-dropper-seatpost-cartridge-585442-1.png?v=1761060607",
-     "link": "https://www.bikemart.com/products/line-dropper-seatpost-cartridge?variant=46764334743805",
-     "name": "Bontrager Line Dropper Seatpost Cartridge",
-     "part": "Cockpit",
-     "price_new": "5.93",
-     "price_old": "59.99",
-     "product_type": "",
+     "image": "https://cdn.shopify.com/s/files/1/0705/8928/4605/files/CH9032.jpg?v=1762282102",
+     "images": [
+      "https://cdn.shopify.com/s/files/1/0705/8928/4605/files/CH9032.jpg?v=1762282102",
+      "https://cdn.shopify.com/s/files/1/0705/8928/4605/files/CH9033.jpg?v=1762282102"
+     ],
+     "length": 1.0,
+     "name": "Odyssey Bluebird Chain - Single Speed 1/2\" x 1/8\"",
+     "part": "Drivetrain",
+     "price_new": "36.99",
+     "price_old": "39.99",
+     "product_type": "Chains",
      "store": "Bike Mart",
      "technical_offers": [
       {
        "available": true,
-       "compare": 65.99,
-       "price": 6.93,
+       "compare": 39.99,
+       "price": 36.99,
        "specs": {},
-       "variant_id": 46764334678269
-      },
-      {
-       "available": true,
-       "compare": 59.99,
-       "price": 5.93,
-       "specs": {},
-       "variant_id": 46764334743805
+       "variant_id": 46840926667005
       }
      ],
      "technical_specs": {},
-     "url": "https://www.bikemart.com/products/line-dropper-seatpost-cartridge"
+     "url": "https://www.bikemart.com/products/odyssey-bluebird-chain",
+     "width": 2.0
     },
-    "name": "Bontrager Line Dropper Seatpost Cartridge",
-    "new": "5.93",
-    "old": "16.93",
-    "percent_vs_prior": 65.0,
-    "type": "price_drop",
-    "url": "https://www.bikemart.com/products/line-dropper-seatpost-cartridge"
+    "type": "new"
+   }
+  ],
+  "Bike Mart_Tires": [
+   {
+    "item": {
+     "at_all_time_low": true,
+     "availability": "In stock",
+     "brand": "Schwalbe",
+     "discount_source": "compare_at",
+     "image": "https://cdn.shopify.com/s/files/1/0705/8928/4605/files/TR4961.jpg?v=1762329187",
+     "images": [
+      "https://cdn.shopify.com/s/files/1/0705/8928/4605/files/TR4961.jpg?v=1762329187",
+      "https://cdn.shopify.com/s/files/1/0705/8928/4605/files/TR5823.jpg?v=1762329187"
+     ],
+     "link": "https://www.bikemart.com/products/schwalbe-rapid-rob-tire-26-x-2-1-clincher-wire-black-k-guard-liteskin?variant=46844436283645",
+     "name": "Schwalbe RapidRob Tire - Clincher Wire Black",
+     "part": "Tires",
+     "price_new": "28.83",
+     "price_old": "31.00",
+     "product_type": "Tires",
+     "store": "Bike Mart",
+     "technical_offers": [
+      {
+       "available": true,
+       "compare": 31.0,
+       "price": 28.83,
+       "specs": {
+        "tire_width": [
+         "2.1"
+        ],
+        "wheel_size": [
+         "29"
+        ]
+       },
+       "variant_id": 46844436283645
+      }
+     ],
+     "technical_specs": {
+      "tire_width": [
+       "2.1"
+      ],
+      "wheel_size": [
+       "29"
+      ]
+     },
+     "url": "https://www.bikemart.com/products/schwalbe-rapid-rob-tire-26-x-2-1-clincher-wire-black-k-guard-liteskin"
+    },
+    "type": "new"
+   }
+  ],
+  "Colorado Cyclist_Tires": [
+   {
+    "item": {
+     "at_all_time_low": true,
+     "availability": "In stock",
+     "brand": "Schwalbe",
+     "discount_source": "compare_at",
+     "image": "https://cdn.shopify.com/s/files/1/0761/3592/3952/files/J2727_TR00730.jpg?v=1798354160",
+     "images": [
+      "https://cdn.shopify.com/s/files/1/0761/3592/3952/files/J2727_TR00730.jpg?v=1798354160",
+      "https://cdn.shopify.com/s/files/1/0761/3592/3952/files/J2727_TR00730-01_0d7a5c4e-a5de-403a-8802-4ac9903a0553.jpg?v=1798354160"
+     ],
+     "length": 2.5,
+     "name": "Schwalbe Albert Tire - 29 x 2.50, Tubeless, Folding, Black, Evolution Line, Trail Pro",
+     "part": "Tires",
+     "price_new": "94.86",
+     "price_old": "102.00",
+     "product_type": "Tires",
+     "store": "Colorado Cyclist",
+     "technical_offers": [
+      {
+       "available": true,
+       "compare": 102.0,
+       "price": 94.86,
+       "specs": {
+        "casing": [
+         "Radial"
+        ],
+        "tire_width": [
+         "2.5"
+        ],
+        "tubeless": [
+         "Tubeless ready"
+        ],
+        "wheel_size": [
+         "29"
+        ]
+       },
+       "variant_id": 49895003521264
+      },
+      {
+       "available": true,
+       "compare": 102.0,
+       "price": 94.86,
+       "specs": {
+        "casing": [
+         "Radial"
+        ],
+        "tire_width": [
+         "2.5"
+        ],
+        "tubeless": [
+         "Tubeless ready"
+        ],
+        "wheel_size": [
+         "29"
+        ]
+       },
+       "variant_id": 49895003586800
+      }
+     ],
+     "technical_specs": {
+      "casing": [
+       "Radial"
+      ],
+      "tire_width": [
+       "2.5"
+      ],
+      "tubeless": [
+       "Tubeless ready"
+      ],
+      "wheel_size": [
+       "29"
+      ]
+     },
+     "url": "https://www.coloradocyclist.com/products/schwalbe-albert-tire-29-x-2-50-tubeless-folding-black-evolution-line-trail-pro-addix-soft-radial-e-51",
+     "versions": [
+      {
+       "image": "https://cdn.shopify.com/s/files/1/0761/3592/3952/files/J2727_TR00731_e1cde54f-a44a-4ad2-a361-deb26bcb323d.jpg?v=1798354170",
+       "price_new": "94.86",
+       "price_old": "102.00",
+       "url": "https://www.coloradocyclist.com/products/schwalbe-albert-tire-29-x-2-50-tubeless-folding-black-evolution-line-trail-pro-addix-ultra-soft-radial-e-51"
+      }
+     ],
+     "width": 29.0
+    },
+    "type": "new"
    }
   ]
  },
@@ -4590,59 +4718,174 @@
     "part": "Wheels"
    }
   ],
-  "drops": [
+  "drops": [],
+  "new_items": [
    {
     "at_all_time_low": true,
-    "delta": 11.0,
-    "item": {
-     "at_all_time_low": true,
-     "availability": "In stock",
-     "brand": "Bontrager",
-     "discount_source": "compare_at",
-     "image": "https://cdn.shopify.com/s/files/1/0705/8928/4605/files/bontrager-line-dropper-seatpost-cartridge-585442-1.png?v=1761060607",
-     "link": "https://www.bikemart.com/products/line-dropper-seatpost-cartridge?variant=46764334743805",
-     "name": "Bontrager Line Dropper Seatpost Cartridge",
-     "part": "Cockpit",
-     "price_new": "5.93",
-     "price_old": "59.99",
-     "product_type": "",
-     "store": "Bike Mart",
-     "technical_offers": [
-      {
-       "available": true,
-       "compare": 65.99,
-       "price": 6.93,
-       "specs": {},
-       "variant_id": 46764334678269
+    "availability": "In stock",
+    "brand": "Schwalbe",
+    "discount_source": "compare_at",
+    "image": "https://cdn.shopify.com/s/files/1/0761/3592/3952/files/J2727_TR00730.jpg?v=1798354160",
+    "images": [
+     "https://cdn.shopify.com/s/files/1/0761/3592/3952/files/J2727_TR00730.jpg?v=1798354160",
+     "https://cdn.shopify.com/s/files/1/0761/3592/3952/files/J2727_TR00730-01_0d7a5c4e-a5de-403a-8802-4ac9903a0553.jpg?v=1798354160"
+    ],
+    "length": 2.5,
+    "name": "Schwalbe Albert Tire - 29 x 2.50, Tubeless, Folding, Black, Evolution Line, Trail Pro",
+    "part": "Tires",
+    "price_new": "94.86",
+    "price_old": "102.00",
+    "product_type": "Tires",
+    "store": "Colorado Cyclist",
+    "technical_offers": [
+     {
+      "available": true,
+      "compare": 102.0,
+      "price": 94.86,
+      "specs": {
+       "casing": [
+        "Radial"
+       ],
+       "tire_width": [
+        "2.5"
+       ],
+       "tubeless": [
+        "Tubeless ready"
+       ],
+       "wheel_size": [
+        "29"
+       ]
       },
-      {
-       "available": true,
-       "compare": 59.99,
-       "price": 5.93,
-       "specs": {},
-       "variant_id": 46764334743805
-      }
+      "variant_id": 49895003521264
+     },
+     {
+      "available": true,
+      "compare": 102.0,
+      "price": 94.86,
+      "specs": {
+       "casing": [
+        "Radial"
+       ],
+       "tire_width": [
+        "2.5"
+       ],
+       "tubeless": [
+        "Tubeless ready"
+       ],
+       "wheel_size": [
+        "29"
+       ]
+      },
+      "variant_id": 49895003586800
+     }
+    ],
+    "technical_specs": {
+     "casing": [
+      "Radial"
      ],
-     "technical_specs": {},
-     "url": "https://www.bikemart.com/products/line-dropper-seatpost-cartridge"
+     "tire_width": [
+      "2.5"
+     ],
+     "tubeless": [
+      "Tubeless ready"
+     ],
+     "wheel_size": [
+      "29"
+     ]
     },
-    "name": "Bontrager Line Dropper Seatpost Cartridge",
-    "new": "5.93",
-    "old": "16.93",
-    "percent_vs_prior": 65.0,
-    "type": "price_drop",
-    "url": "https://www.bikemart.com/products/line-dropper-seatpost-cartridge"
+    "url": "https://www.coloradocyclist.com/products/schwalbe-albert-tire-29-x-2-50-tubeless-folding-black-evolution-line-trail-pro-addix-soft-radial-e-51",
+    "versions": [
+     {
+      "image": "https://cdn.shopify.com/s/files/1/0761/3592/3952/files/J2727_TR00731_e1cde54f-a44a-4ad2-a361-deb26bcb323d.jpg?v=1798354170",
+      "price_new": "94.86",
+      "price_old": "102.00",
+      "url": "https://www.coloradocyclist.com/products/schwalbe-albert-tire-29-x-2-50-tubeless-folding-black-evolution-line-trail-pro-addix-ultra-soft-radial-e-51"
+     }
+    ],
+    "width": 29.0
+   },
+   {
+    "at_all_time_low": true,
+    "availability": "In stock",
+    "brand": "Schwalbe",
+    "discount_source": "compare_at",
+    "image": "https://cdn.shopify.com/s/files/1/0705/8928/4605/files/TR4961.jpg?v=1762329187",
+    "images": [
+     "https://cdn.shopify.com/s/files/1/0705/8928/4605/files/TR4961.jpg?v=1762329187",
+     "https://cdn.shopify.com/s/files/1/0705/8928/4605/files/TR5823.jpg?v=1762329187"
+    ],
+    "link": "https://www.bikemart.com/products/schwalbe-rapid-rob-tire-26-x-2-1-clincher-wire-black-k-guard-liteskin?variant=46844436283645",
+    "name": "Schwalbe RapidRob Tire - Clincher Wire Black",
+    "part": "Tires",
+    "price_new": "28.83",
+    "price_old": "31.00",
+    "product_type": "Tires",
+    "store": "Bike Mart",
+    "technical_offers": [
+     {
+      "available": true,
+      "compare": 31.0,
+      "price": 28.83,
+      "specs": {
+       "tire_width": [
+        "2.1"
+       ],
+       "wheel_size": [
+        "29"
+       ]
+      },
+      "variant_id": 46844436283645
+     }
+    ],
+    "technical_specs": {
+     "tire_width": [
+      "2.1"
+     ],
+     "wheel_size": [
+      "29"
+     ]
+    },
+    "url": "https://www.bikemart.com/products/schwalbe-rapid-rob-tire-26-x-2-1-clincher-wire-black-k-guard-liteskin"
+   },
+   {
+    "at_all_time_low": true,
+    "availability": "In stock",
+    "brand": "Odyssey",
+    "discount_source": "compare_at",
+    "image": "https://cdn.shopify.com/s/files/1/0705/8928/4605/files/CH9032.jpg?v=1762282102",
+    "images": [
+     "https://cdn.shopify.com/s/files/1/0705/8928/4605/files/CH9032.jpg?v=1762282102",
+     "https://cdn.shopify.com/s/files/1/0705/8928/4605/files/CH9033.jpg?v=1762282102"
+    ],
+    "length": 1.0,
+    "name": "Odyssey Bluebird Chain - Single Speed 1/2\" x 1/8\"",
+    "part": "Drivetrain",
+    "price_new": "36.99",
+    "price_old": "39.99",
+    "product_type": "Chains",
+    "store": "Bike Mart",
+    "technical_offers": [
+     {
+      "available": true,
+      "compare": 39.99,
+      "price": 36.99,
+      "specs": {},
+      "variant_id": 46840926667005
+     }
+    ],
+    "technical_specs": {},
+    "url": "https://www.bikemart.com/products/odyssey-bluebird-chain",
+    "width": 2.0
    }
   ],
-  "new_items": [],
   "removed": []
  },
  "failed_keys": [],
  "fingerprints": {
-  "data": "b50cdd595fa57265bbda6cd8539395683fc79928327932f3eca33326526f4caf",
-  "history": "f4741929908f60afdc9cd6a68acd7ebb2e6a825451400325785af6623fb67826"
+  "data": "5530719d00b25bc44f40074846dc483d2638863d3bab0bcc6adeace261a52e73",
+  "history": "a6e4335a9338a89f625b3662f4936713f67280f1ff20e0828187c35e8a2ef052"
  },
- "generated_at": "2026-12-29T04:22:04+00:00",
+ "generated_at": "2026-12-29T07:32:40+00:00",
  "history": "file",
  "version": 1
 }

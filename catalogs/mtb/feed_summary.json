@@ -1,5 +1,5 @@
 {
-  "scanned_at": "2026-12-29T04:22:04+00:00",
+  "scanned_at": "2026-12-29T07:32:40+00:00",
   "stores": {
     "45NRTH": {
       "marked_down": 10,
@@ -378,9 +378,9 @@
       "unmapped_types": []
     },
     "Bicycle Warehouse": {
-      "marked_down": 395,
-      "products": 561,
-      "sold_out": 27,
+      "marked_down": 412,
+      "products": 590,
+      "sold_out": 39,
       "unmapped_samples": {
         "Bags": [
           {
@@ -508,6 +508,13 @@
         ],
         "Bikes - Road": [
           {
+            "name": "Specialized S-Works Aethos 2 Di2 (2026)",
+            "pct": 4,
+            "price": "13499.99",
+            "url": "https://bicyclewarehouse.com/products/aethos-s-works-di2-2026",
+            "was": "14000.00"
+          },
+          {
             "name": "Specialized Allez Sport (2025)",
             "pct": 11,
             "price": "1599.99",
@@ -520,13 +527,6 @@
             "price": "6499.99",
             "url": "https://bicyclewarehouse.com/products/aethos-expert-di2-2026",
             "was": "6600.00"
-          },
-          {
-            "name": "Specialized S-Works Crux SRAM RED XPLR (2026)",
-            "pct": 25,
-            "price": "8949.99",
-            "url": "https://bicyclewarehouse.com/products/crux-s-works-2026",
-            "was": "12000.00"
           }
         ],
         "Bundles": [
@@ -830,11 +830,11 @@
             "was": "89.95"
           },
           {
-            "name": "Specialized Men's Legacy Pull-Over Hoodie",
-            "pct": 56,
-            "price": "39.99",
-            "url": "https://bicyclewarehouse.com/products/mens-legacy-pull-over-hoodie",
-            "was": "90.00"
+            "name": "Specialized Men's Legacy Wordmark Zip-Up Hoodie",
+            "pct": 20,
+            "price": "79.99",
+            "url": "https://bicyclewarehouse.com/products/mens-legacy-wordmark-zip-up-hoodie",
+            "was": "100.00"
           }
         ],
         "Tubes": [
@@ -853,11 +853,11 @@
             "was": "11.99"
           },
           {
-            "name": "Kujo 16\" Schrader Valve Bike Tube 35mm - 16\" x 1.75-2.125\"",
-            "pct": 50,
-            "price": "4.95",
-            "url": "https://bicyclewarehouse.com/products/kujo-16-schrader-valve-bike-tube-35mm-16-x-1-75-2-125",
-            "was": "9.99"
+            "name": "Specialized Standard Presta Valve 26\" Bike Tube",
+            "pct": 25,
+            "price": "5.99",
+            "url": "https://bicyclewarehouse.com/products/standard-presta-valve-26-bike-tube",
+            "was": "8.00"
           }
         ],
         "Vest": [
@@ -926,15 +926,15 @@
       "unmapped_types": [
         [
           "Jerseys",
-          81
+          85
         ],
         [
           "Shorts",
-          45
+          46
         ],
         [
           "Bikes - E-Hybrid",
-          29
+          30
         ],
         [
           "Headwear",
@@ -950,7 +950,7 @@
         ],
         [
           "Shoes",
-          14
+          15
         ],
         [
           "Baselayers",
@@ -962,18 +962,18 @@
         ],
         [
           "Bikes - Hybrid",
-          9
+          10
         ],
         [
           "Warmers",
-          7
+          8
         ],
         [
-          "Shoe Covers",
+          "Tubes",
           4
         ],
         [
-          "Sweaters",
+          "Shoe Covers",
           4
         ],
         [
@@ -985,19 +985,19 @@
           4
         ],
         [
+          "Bikes - Road",
+          4
+        ],
+        [
           "Hoodies and Sweatshirts",
           4
         ],
         [
-          "Tubes",
+          "Sweaters",
           3
         ],
         [
           "Bikes - E-Road",
-          3
-        ],
-        [
-          "Bikes - Road",
           3
         ],
         [
@@ -1041,14 +1041,22 @@
           1
         ],
         [
+          "Bells & Horns",
+          1
+        ],
+        [
+          "Eyewear",
+          1
+        ],
+        [
           "Balaclavas",
           1
         ]
       ]
     },
     "Bike Mart": {
-      "marked_down": 1791,
-      "products": 2265,
+      "marked_down": 1794,
+      "products": 2269,
       "sold_out": 39,
       "unmapped_samples": {
         "(none)": [
@@ -1905,9 +1913,9 @@
       ]
     },
     "Cambria": {
-      "marked_down": 1240,
+      "marked_down": 1239,
       "products": 8016,
-      "sold_out": 1943,
+      "sold_out": 1944,
       "unmapped_samples": {
         "BMX Bikes": [
           {
@@ -2249,9 +2257,9 @@
       ]
     },
     "Colorado Cyclist": {
-      "marked_down": 1293,
-      "products": 3435,
-      "sold_out": 221,
+      "marked_down": 1292,
+      "products": 3434,
+      "sold_out": 222,
       "unmapped_samples": {
         "Goggle Parts": [
           {
@@ -2536,9 +2544,9 @@
       ]
     },
     "EVOC": {
-      "marked_down": 42,
+      "marked_down": 44,
       "products": 218,
-      "sold_out": 9,
+      "sold_out": 10,
       "unmapped_samples": {
         "Bags Parts and Accessories": [
           {
@@ -2547,6 +2555,29 @@
             "price": "20.00",
             "url": "https://evocsports.us/products/multi-holster",
             "was": "30.00"
+          }
+        ],
+        "Bike Travel Bags and Cases": [
+          {
+            "name": "EVOC Bike Bag Pro",
+            "pct": 20,
+            "price": "680.00",
+            "url": "https://evocsports.us/products/bike-bag-pro",
+            "was": "850.00"
+          },
+          {
+            "name": "EVOC Road Bike Bag Pro",
+            "pct": 20,
+            "price": "880.00",
+            "url": "https://evocsports.us/products/road-bike-bag-pro",
+            "was": "1100.00"
+          },
+          {
+            "name": "EVOC Mountain Bike Bag Pro",
+            "pct": 20,
+            "price": "800.00",
+            "url": "https://evocsports.us/products/mountain-bike-bag-pro",
+            "was": "1000.00"
           }
         ],
         "Full Finger Gloves": [
@@ -2636,13 +2667,6 @@
         ],
         "Snow Backpacks": [
           {
-            "name": "EVOC Line Pro 20",
-            "pct": 56,
-            "price": "119.99",
-            "url": "https://evocsports.us/products/line-pro-20",
-            "was": "270.00"
-          },
-          {
             "name": "EVOC Line Pro 30",
             "pct": 57,
             "price": "124.99",
@@ -2697,11 +2721,15 @@
           4
         ],
         [
-          "Snow Backpacks",
+          "Bike Travel Bags and Cases",
           3
         ],
         [
           "Full Finger Gloves",
+          2
+        ],
+        [
+          "Snow Backpacks",
           2
         ],
         [
