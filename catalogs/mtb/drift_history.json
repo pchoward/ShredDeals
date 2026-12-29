@@ -20021,50 +20021,51 @@
           "fields": {
             "brand": 1.0,
             "discount_source": 1.0,
-            "frame_material": 0.529,
-            "frame_size": 1.0,
+            "frame_material": 0.5,
+            "frame_size": 0.944,
             "image": 1.0,
-            "link": 0.118,
+            "link": 0.111,
             "power": 1.0,
-            "speed": 0.059,
+            "speed": 0.056,
             "suspension": 1.0,
-            "travel_mm": 0.059,
-            "wheel_size": 0.118,
-            "width": 0.176
+            "travel_mm": 0.056,
+            "wheel_size": 0.111,
+            "width": 0.167
           },
-          "items": 17
+          "items": 18
         },
         "Bike Mart_Brakes": {
           "fields": {
             "brand": 1.0,
-            "discount_source": 0.948,
+            "discount_source": 0.951,
             "image": 1.0,
-            "rotor_mm": 0.181,
-            "width": 0.017
+            "link": 0.008,
+            "rotor_mm": 0.18,
+            "width": 0.016
           },
-          "items": 116
+          "items": 122
         },
         "Bike Mart_Cockpit": {
           "fields": {
             "brand": 1.0,
             "discount_source": 0.996,
             "image": 1.0,
-            "link": 0.024,
-            "versions": 0.036,
-            "width": 0.02
+            "link": 0.031,
+            "versions": 0.035,
+            "width": 0.019
           },
-          "items": 249
+          "items": 257
         },
         "Bike Mart_Drivetrain": {
           "fields": {
             "brand": 1.0,
             "discount_source": 0.972,
             "image": 1.0,
-            "speed": 0.049,
-            "versions": 0.153,
+            "speed": 0.048,
+            "versions": 0.152,
             "width": 0.021
           },
-          "items": 144
+          "items": 145
         },
         "Bike Mart_Forks & Shocks": {
           "fields": {
@@ -20078,29 +20079,29 @@
         "Bike Mart_Pedals": {
           "fields": {
             "brand": 1.0,
-            "discount_source": 0.849,
+            "discount_source": 0.857,
             "image": 1.0,
-            "pedal_material": 0.585,
-            "pedal_thread": 0.623,
-            "pedal_type": 0.943,
-            "width": 0.264
+            "pedal_material": 0.589,
+            "pedal_thread": 0.625,
+            "pedal_type": 0.929,
+            "width": 0.268
           },
-          "items": 53
+          "items": 56
         },
         "Bike Mart_Tires": {
           "fields": {
             "brand": 1.0,
-            "casing": 0.415,
-            "discount_source": 0.992,
+            "casing": 0.413,
+            "discount_source": 0.993,
             "image": 1.0,
-            "link": 0.031,
-            "tire_width": 0.754,
-            "tubeless": 0.488,
+            "link": 0.033,
+            "tire_width": 0.762,
+            "tubeless": 0.487,
             "versions": 0.004,
-            "wheel_size": 0.765,
-            "width": 0.869
+            "wheel_size": 0.773,
+            "width": 0.851
           },
-          "items": 260
+          "items": 269
         },
         "Bike Mart_Wheels": {
           "fields": {
@@ -20121,19 +20122,19 @@
         "Bikes Online_Bikes": {
           "fields": {
             "brand": 1.0,
-            "condition": 0.136,
+            "condition": 0.131,
             "discount_source": 1.0,
-            "frame_material": 0.322,
-            "frame_size": 0.932,
+            "frame_material": 0.311,
+            "frame_size": 0.934,
             "image": 1.0,
-            "link": 0.034,
+            "link": 0.033,
             "power": 1.0,
-            "suspension": 0.051,
-            "versions": 0.034,
-            "wheel_size": 0.186,
-            "width": 0.153
+            "suspension": 0.049,
+            "versions": 0.033,
+            "wheel_size": 0.213,
+            "width": 0.148
           },
-          "items": 59
+          "items": 61
         },
         "Bikes Online_Brakes": {
           "fields": {
@@ -20175,15 +20176,16 @@
           "fields": {
             "brand": 1.0,
             "discount_source": 1.0,
-            "frame_material": 0.55,
-            "frame_size": 0.9,
+            "frame_material": 0.579,
+            "frame_size": 0.895,
             "image": 1.0,
             "power": 1.0,
-            "suspension": 0.35,
-            "travel_mm": 0.3,
-            "wheel_size": 0.2
+            "suspension": 0.368,
+            "travel_mm": 0.316,
+            "versions": 0.053,
+            "wheel_size": 0.211
           },
-          "items": 20
+          "items": 19
         },
         "Bikes Online_Protection": {
           "fields": {
@@ -20194,7 +20196,7 @@
             "discount_source": 1.0,
             "helmet_style": 0.361,
             "image": 1.0,
-            "link": 0.333,
+            "link": 0.306,
             "prot_size": 0.917,
             "protection_sizes": 0.917,
             "protection_type": 0.861,
@@ -20357,32 +20359,33 @@
         "Colorado Cyclist_Tires": {
           "fields": {
             "brand": 1.0,
-            "casing": 0.67,
+            "casing": 0.672,
             "discount_source": 1.0,
             "image": 1.0,
             "tire_width": 1.0,
-            "tubeless": 0.862,
+            "tubeless": 0.86,
             "versions": 0.027,
             "wheel_size": 1.0,
             "width": 1.0
           },
-          "items": 406
+          "items": 408
         },
         "Demon_Protection": {
           "fields": {
             "age": 1.0,
+            "apparel_gender": 0.136,
             "brand": 1.0,
-            "certification": 0.789,
+            "certification": 0.818,
             "discount_source": 1.0,
-            "helmet_style": 0.053,
+            "helmet_style": 0.045,
             "image": 1.0,
-            "prot_size": 0.789,
-            "protection_sizes": 0.789,
+            "prot_size": 0.682,
+            "protection_sizes": 0.682,
             "protection_type": 1.0,
             "protects": 1.0,
-            "rotational": 0.105
+            "rotational": 0.091
           },
-          "items": 19
+          "items": 22
         },
         "EVOC_Packs": {
           "fields": {
@@ -20673,17 +20676,17 @@
         "The Lost Co._Tires": {
           "fields": {
             "brand": 1.0,
-            "casing": 0.678,
+            "casing": 0.68,
             "discount_source": 1.0,
             "image": 1.0,
-            "link": 0.021,
+            "link": 0.02,
             "tire_width": 0.918,
             "tubeless": 0.041,
             "versions": 0.007,
             "wheel_size": 0.918,
-            "width": 0.904
+            "width": 0.905
           },
-          "items": 146
+          "items": 147
         },
         "The Lost Co._Tools & Care": {
           "fields": {
@@ -20874,22 +20877,22 @@
         "evo_Protection": {
           "fields": {
             "age": 1.0,
-            "apparel_gender": 0.228,
-            "brand": 0.959,
-            "certification": 0.065,
+            "apparel_gender": 0.206,
+            "brand": 0.963,
+            "certification": 0.074,
             "discount_source": 1.0,
-            "helmet_style": 0.285,
+            "helmet_style": 0.257,
             "image": 1.0,
-            "link": 0.382,
-            "prot_size": 0.837,
-            "protection_sizes": 0.837,
-            "protection_type": 0.48,
+            "link": 0.353,
+            "prot_size": 0.831,
+            "protection_sizes": 0.831,
+            "protection_type": 0.515,
             "protects": 1.0,
-            "rotational": 0.358,
-            "versions": 0.065,
-            "width": 0.089
+            "rotational": 0.324,
+            "versions": 0.059,
+            "width": 0.081
           },
-          "items": 123
+          "items": 136
         },
         "evo_Tires": {
           "fields": {
@@ -20961,7 +20964,8 @@
       "https://www.universalcycles.com/shopping/product_details.php?id=103423",
       "https://www.universalcycles.com/shopping/product_details.php?id=108420",
       "https://www.universalcycles.com/shopping/product_details.php?id=108275",
-      "https://www.bikemart.com/products/sunlite-nylon-sport-9-16-loose-ball-black-composite-104x97x26mm"
+      "https://www.bikemart.com/products/sunlite-nylon-sport-9-16-loose-ball-black-composite-104x97x26mm",
+      "https://www.bikemart.com/products/origin8-classique-pro-9-16-sealed-cart-black-alloy-70x90x25mm"
     ],
     "protects": [
       "https://www.fanatikbike.com/products/gloworm-universal-helmet-mount",

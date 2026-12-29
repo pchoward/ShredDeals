@@ -1,10 +1,25 @@
 {
-  "checked_at": "2026-12-29T07:43:01+00:00",
+  "checked_at": "2026-12-29T22:13:28+00:00",
   "counts": {
-    "action": 0,
+    "action": 1,
     "watch": 0
   },
   "date": "2026-12-29",
-  "findings": [],
-  "last_scrape": "2026-12-29T07:32:40+00:00"
+  "findings": [
+    {
+      "count": 1,
+      "examples": [
+        {
+          "name": "Origin8 Classique Pro 9/16` Sealed Cart. Black Alloy 70x90x25mm",
+          "part": "Pedals",
+          "store": "Bike Mart"
+        }
+      ],
+      "field": "pedal_type",
+      "kind": "new_unclassified",
+      "label": "pedal type",
+      "level": "action"
+    }
+  ],
+  "last_scrape": "2026-12-29T22:03:13+00:00"
 }
