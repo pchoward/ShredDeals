@@ -42,6 +42,8 @@ sneakers:
 # Only match these lines in a retailer's shoe types. Unlike sneakers above,
 # they never trigger another Zumiez browser query or match description copy.
 skate_footwear:
+  # Geoff Rowley's pro shoes; Tactics' titles leave out "Vans Skate".
+  - Vans Rowley
   - Nike SB
   - New Balance Numeric
   - NB Numeric
