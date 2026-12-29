@@ -42190,14 +42190,14 @@
           }
         },
         "CCS_Decks": {
-          "count": 13,
+          "count": 7,
           "failed": false,
           "diagnostics": {
             "expected_count": 11.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 1.0,
-            "actual_count": 13,
-            "percentage_change": 18.2,
+            "actual_count": 7,
+            "percentage_change": -36.4,
             "reason": "normal_variation"
           }
         },
@@ -42228,26 +42228,26 @@
           }
         },
         "CCS_Trucks": {
-          "count": 3,
+          "count": 0,
           "failed": false,
           "diagnostics": {
             "expected_count": 3.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 0.0,
-            "actual_count": 3,
-            "percentage_change": 0.0,
+            "actual_count": 0,
+            "percentage_change": -100.0,
             "reason": "normal_variation"
           }
         },
         "CCS_Wheels": {
-          "count": 3,
+          "count": 0,
           "failed": false,
           "diagnostics": {
             "expected_count": 4.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 0.0,
-            "actual_count": 3,
-            "percentage_change": -25.0,
+            "actual_count": 0,
+            "percentage_change": -100.0,
             "reason": "normal_variation"
           }
         },
@@ -43638,7 +43638,7 @@
           }
         }
       },
-      "scanned_at": "2026-12-29T11:35:23+00:00",
+      "scanned_at": "2026-12-29T12:50:38+00:00",
       "feeds": {
         "TGM": 25043,
         "Kinetic": 2272,
@@ -43924,15 +43924,7 @@
     },
     "CCS_Decks": {
       "date": "2026-12-29",
-      "count": 13
-    },
-    "CCS_Trucks": {
-      "date": "2026-12-29",
-      "count": 3
-    },
-    "CCS_Wheels": {
-      "date": "2026-12-29",
-      "count": 3
+      "count": 7
     },
     "Meseroll_Wheels": {
       "date": "2026-12-29",
@@ -44247,7 +44239,7 @@
       },
       {
         "date": "2026-12-29",
-        "count": 13
+        "count": 7
       }
     ],
     "CCS_Protection": [
@@ -44421,7 +44413,7 @@
       },
       {
         "date": "2026-12-29",
-        "count": 3
+        "count": 0
       }
     ],
     "CCS_Wheels": [
@@ -44479,7 +44471,7 @@
       },
       {
         "date": "2026-12-29",
-        "count": 3
+        "count": 0
       }
     ],
     "Deathgear_Accessories": [
