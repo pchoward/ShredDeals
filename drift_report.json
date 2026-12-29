@@ -1,19 +1,43 @@
 {
-  "checked_at": "2026-12-28T18:20:43+00:00",
+  "checked_at": "2026-12-29T10:25:39+00:00",
   "counts": {
-    "action": 1,
+    "action": 2,
     "watch": 0
   },
-  "date": "2026-12-28",
+  "date": "2026-12-29",
   "findings": [
     {
       "key": "SkateWarehouse_Trucks",
       "kind": "held",
       "level": "action",
       "reason": "partial_catalog_drop",
-      "runs": 11,
+      "runs": 12,
       "store": "SkateWarehouse"
+    },
+    {
+      "count": 3,
+      "examples": [
+        {
+          "name": "Nike Everyday Cushioned 3 Pack Of Socks - White/Black",
+          "part": "Protection",
+          "store": "CCS"
+        },
+        {
+          "name": "Ace 3 Pack Of Socks - White",
+          "part": "Protection",
+          "store": "CCS"
+        },
+        {
+          "name": "Bonfolk Daily Crew 3 Pack Of Socks - Cloud White",
+          "part": "Protection",
+          "store": "CCS"
+        }
+      ],
+      "field": "protects",
+      "kind": "new_unclassified",
+      "label": "protection type",
+      "level": "action"
     }
   ],
-  "last_scrape": "2026-12-28T17:43:11+00:00"
+  "last_scrape": "2026-12-29T09:51:27+00:00"
 }
