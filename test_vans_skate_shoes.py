@@ -1,6 +1,21 @@
 import unittest
+from unittest import mock
 
 import tracked
+from stores import tactics
+
+# Two tiles from Tactics' shoe sale grid (2026-12-29, pages 8 and 4), whose
+# titles say "Vans Rowley ... Skate Shoes" and never "Vans Skate", plus a
+# casual Vans shoe from the same page.
+TILE = ('<div class="browse-grid-item"><a href="{href}"><img alt="{name}"/></a>'
+        '<span class="browse-grid-item-sale-price">${price}</span>'
+        '<span class="browse-grid-item-discount">({percent}% off)</span></div>')
+ROWLEY_XLT = TILE.format(href="/vans/rowley-xlt-skate-shoes/port-royale-white", price="71.95", percent=40,
+                         name="Vans Rowley XLT Skate Shoes - port royale/white")
+ROWLEY_CLASSIC = TILE.format(href="/vans/rowley-classic-skate-shoes/gum-frost-gray", price="71.95", percent=20,
+                             name="Vans Rowley Classic Skate Shoes - gum frost gray")
+OLD_SKOOL = TILE.format(href="/vans/old-skool-shoes/pop-sunny-yellow", price="59.95", percent=20,
+                        name="Vans Old Skool Shoes - pop sunny yellow")
 
 
 class VansSkateShoes(unittest.TestCase):
@@ -26,6 +41,22 @@ class VansSkateShoes(unittest.TestCase):
     def test_other_vans_and_other_brands_stay_out(self):
         self.assertEqual(self.rule("Vans Classic Slip-On Kids Shoes", "Canvas upper"), "")
         self.assertEqual(self.rule("Nike Air Max 90", "a classic skate shoe look"), "")
+
+    def test_tactics_rowley_tiles_are_kept(self):
+        scraper = tactics.TacticsScraper("Tactics", "https://www.tactics.com/shoes/sale", "Sneakers")
+        with mock.patch.object(tactics, "live_code_percent", return_value=None), \
+                mock.patch.object(tactics, "save_debug_file"):
+            items = scraper.parse(ROWLEY_XLT + ROWLEY_CLASSIC + OLD_SKOOL)
+        self.assertEqual(
+            [(item["name"], item["url"], item["price_new"], item["price_old"]) for item in items],
+            [("Vans Rowley XLT Skate Shoes - port royale/white",
+              "https://www.tactics.com/vans/rowley-xlt-skate-shoes/port-royale-white", "71.95", "119.92"),
+             ("Vans Rowley Classic Skate Shoes - gum frost gray",
+              "https://www.tactics.com/vans/rowley-classic-skate-shoes/gum-frost-gray", "71.95", "89.94")])
+
+    def test_a_rowley_still_has_to_be_an_adult_shoe(self):
+        self.assertEqual(self.rule("Vans Rowley Tee"), "")
+        self.assertEqual(self.rule("Vans Rowley Kids Skate Shoes"), "")
 
 
 if __name__ == "__main__":
