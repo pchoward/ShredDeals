@@ -18,6 +18,8 @@ Rules:
 * Clothing only. Gloves stay under Protection, shoes and boots with gear,
   and helmets, pads and packs where they are. Other sports' clothing
   (moto, snow, baseball) stays out.
+* Shoes stay out, except Tactics' casual shoes, trail shoes, casual boots
+  and slippers on Skate (owner, 2026-12-29; ``sports/tactics_footwear.py``).
 * Filters (they're the site's key differentiator): Type, Gender, and Size,
   counting only sizes still in stock.
 """
@@ -30,7 +32,11 @@ MIN_PERCENT_OFF = 20.0
 # Type values, in the order the filter lists them. Bike shorts first: they
 # started this (owner, 2026-11-29).
 TYPES = ("Shorts", "Liner Shorts", "Bibs", "Jerseys", "Pants", "Jackets", "Vests", "Tees", "Hoodies",
-         "Shirts", "Base Layers", "Socks", "Hats")
+         "Shirts", "Base Layers", "Socks", "Hats", "Casual Shoes", "Trail Shoes", "Casual Boots", "Slippers")
+# The types Tactics' own shoe categories set (sports/tactics_footwear.py). They
+# count for tactics.com only: another store's "Slippers" is not checked.
+STORE_FOOTWEAR = ("Casual Shoes", "Trail Shoes", "Casual Boots", "Slippers")
+_SANDALS = re.compile(r"\b(?:sandals?|slides?|flip\s*flops?)\b", re.I)
 _TYPE_WORDS = (
     ("Liner Shorts", r"\bliner\s*shorts?\b|\b(?:chamois|padded)\s*(?:liner|shorts?|undershorts?)\b|\bliners?\b(?=.*\bshorts?\b)"
                      r"|\bundershorts?\b|\bshorts?\s*liners?\b|\bundergarments?\b|\bunderwear\b|\bboxers?\b|\bbriefs?\b"),
@@ -168,13 +174,23 @@ def variant_size(product, variant):
     return None
 
 
-def rule_reason(sport_id, name, product_type="", price_new=None, price_old=None):
+def store_footwear(url, product_type):
+    """True for a shoe Tactics files under one of ``STORE_FOOTWEAR``."""
+    return (product_type in STORE_FOOTWEAR
+            and re.match(r"https?://(?:www\.)?tactics\.com/", str(url or ""), re.I) is not None)
+
+
+def rule_reason(sport_id, name, product_type="", price_new=None, price_old=None, url=""):
     """None when an apparel listing belongs on ``sport_id``'s Apparel heading, else why not."""
-    other = _OTHER_SPORTS.get(sport_id, _OTHER_SPORTS["mtb"])
-    if other.search(f"{name or ''} {product_type or ''}"):
-        return "another sport's clothing"
-    if kind(name, product_type) is None:
-        return "not clothing we list"
+    if sport_id == "skate" and store_footwear(url, product_type):
+        if _SANDALS.search(str(name or "")):
+            return "sandals"  # left out (owner, 2026-12-29)
+    else:
+        other = _OTHER_SPORTS.get(sport_id, _OTHER_SPORTS["mtb"])
+        if other.search(f"{name or ''} {product_type or ''}"):
+            return "another sport's clothing"
+        if kind(name, product_type) is None:
+            return "not clothing we list"
     try:
         new, old = (float(str(value).replace("$", "").replace(",", "")) for value in (price_new, price_old))
     except (TypeError, ValueError):

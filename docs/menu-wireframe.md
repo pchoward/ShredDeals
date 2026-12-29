@@ -55,6 +55,9 @@ filters. **Change the wireframe first, then the code.**
    Vests, Tees, Hoodies, Shirts, Base layers, Socks, Hats), **Gender** and
    **Size**, counting only sizes still in stock. Gloves stay under Gloves, shoes
    and boots with gear, and other sports' clothing (moto, snow) stays out.
+   Skate's Apparel also holds Tactics' casual shoes, trail shoes, casual
+   boots and slippers as Type values (owner, 2026-12-29:
+   `sports/tactics_footwear.py`); Shoes stays skate shoes.
    Apparel has its own scrape (`catalogs/<sport>/apparel`), merged into the sport's
    page when it is built. Rules: `sports/apparel.py`; stores:
    `sports/apparel_stores.py`. Skate's Type/Gender/Size filters are built
