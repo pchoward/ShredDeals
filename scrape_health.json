@@ -42190,14 +42190,14 @@
           }
         },
         "CCS_Decks": {
-          "count": 7,
+          "count": 13,
           "failed": false,
           "diagnostics": {
             "expected_count": 11.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 1.0,
-            "actual_count": 7,
-            "percentage_change": -36.4,
+            "actual_count": 13,
+            "percentage_change": 18.2,
             "reason": "normal_variation"
           }
         },
@@ -42228,26 +42228,26 @@
           }
         },
         "CCS_Trucks": {
-          "count": 0,
+          "count": 3,
           "failed": false,
           "diagnostics": {
             "expected_count": 3.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 0.0,
-            "actual_count": 0,
-            "percentage_change": -100.0,
+            "actual_count": 3,
+            "percentage_change": 0.0,
             "reason": "normal_variation"
           }
         },
         "CCS_Wheels": {
-          "count": 0,
+          "count": 3,
           "failed": false,
           "diagnostics": {
             "expected_count": 4.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 0.0,
-            "actual_count": 0,
-            "percentage_change": -100.0,
+            "actual_count": 3,
+            "percentage_change": -25.0,
             "reason": "normal_variation"
           }
         },
@@ -43228,14 +43228,14 @@
           }
         },
         "TGM_Decks": {
-          "count": 143,
+          "count": 142,
           "failed": false,
           "diagnostics": {
             "expected_count": 139.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 3.5,
-            "actual_count": 143,
-            "percentage_change": 2.9,
+            "actual_count": 142,
+            "percentage_change": 2.2,
             "reason": "normal_variation"
           }
         },
@@ -43265,14 +43265,14 @@
           }
         },
         "TGM_Sneakers": {
-          "count": 274,
+          "count": 275,
           "failed": false,
           "diagnostics": {
             "expected_count": 279.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 3.0,
-            "actual_count": 274,
-            "percentage_change": -1.8,
+            "actual_count": 275,
+            "percentage_change": -1.4,
             "reason": "normal_variation"
           }
         },
@@ -43638,13 +43638,13 @@
           }
         }
       },
-      "scanned_at": "2026-12-29T12:50:38+00:00",
+      "scanned_at": "2026-12-29T15:45:11+00:00",
       "feeds": {
         "TGM": 25043,
         "Kinetic": 2272,
         "NHS": 1347,
         "Meseroll": 47,
-        "SPoT": 10841,
+        "SPoT": 10843,
         "Exodus": 13906,
         "evo": 4242,
         "Sourceboards": 93,
@@ -43716,7 +43716,7 @@
     },
     "TGM_Decks": {
       "date": "2026-12-29",
-      "count": 143
+      "count": 142
     },
     "TGM_Trucks": {
       "date": "2026-12-29",
@@ -43924,7 +43924,7 @@
     },
     "CCS_Decks": {
       "date": "2026-12-29",
-      "count": 7
+      "count": 13
     },
     "Meseroll_Wheels": {
       "date": "2026-12-29",
@@ -43932,7 +43932,7 @@
     },
     "TGM_Sneakers": {
       "date": "2026-12-29",
-      "count": 274
+      "count": 275
     },
     "G-Form_Protection": {
       "date": "2026-12-29",
@@ -43949,6 +43949,14 @@
     "evo_Packs": {
       "date": "2026-12-27",
       "count": 1
+    },
+    "CCS_Trucks": {
+      "date": "2026-12-29",
+      "count": 3
+    },
+    "CCS_Wheels": {
+      "date": "2026-12-29",
+      "count": 3
     }
   },
   "completeness_baseline": {
@@ -44239,7 +44247,7 @@
       },
       {
         "date": "2026-12-29",
-        "count": 7
+        "count": 13
       }
     ],
     "CCS_Protection": [
@@ -44413,7 +44421,7 @@
       },
       {
         "date": "2026-12-29",
-        "count": 0
+        "count": 3
       }
     ],
     "CCS_Wheels": [
@@ -44471,7 +44479,7 @@
       },
       {
         "date": "2026-12-29",
-        "count": 0
+        "count": 3
       }
     ],
     "Deathgear_Accessories": [
@@ -49213,7 +49221,7 @@
       },
       {
         "date": "2026-12-29",
-        "count": 143
+        "count": 142
       }
     ],
     "TGM_Packs": [
@@ -49387,7 +49395,7 @@
       },
       {
         "date": "2026-12-29",
-        "count": 274
+        "count": 275
       }
     ],
     "TGM_Trucks": [
