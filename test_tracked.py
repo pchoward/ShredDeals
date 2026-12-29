@@ -51,22 +51,6 @@ class TrackedCatalogTests(unittest.TestCase):
                       "Altra Women's Lone Peak 9 Trail Running Shoes", "Etnies Kids Marana Skate Shoes",
                       "Birkenstock Milano Crosstown Slide Sandals", "Saucony Skate Shoes"):
             self.assertFalse(sneaker_rule(title), title)
-        # CONS and adidas Skateboarding models titled without the line's name
-        # (Tactics' shoe sale grid, 2026-12-29). Lifestyle versions stay out.
-        for title in ("Converse AS-1 Pro Skate Shoes - obsidian/wasabi tears/wasabi tears",
-                      "Converse One Star Pro Skate Shoes - black/black/black",
-                      "Converse Fastbreak Pro Low Skate Shoes - (jake johnson) beluga",
-                      "Converse Chuck Taylor All Star Pro High Skate Shoes - (suede) black/black/black",
-                      "Adidas Lucas Premier Skate Shoes - footwear white/crystal white/haze coral",
-                      "Adidas Nora Skate Shoes - core black/footwear white",
-                      "Adidas Tekkira Cup Skate Shoes - carbon/carbon/core black",
-                      "Adidas Superskate Skate Shoes - core black/preloved yellow/off white",
-                      "Adidas Adi Ease Skate Shoes - white/bluebird/gum"):
-            self.assertEqual(sneaker_rule(title), "skate-footwear", title)
-        for title in ("Converse Chuck Taylor All Star Canvas High Top Shoes - red",
-                      "Adidas Campus 00s Shoes - focus olive/shadow olive/gum3",
-                      "Adidas Handball Spezial Shoes - blue/off white/team royal blue"):
-            self.assertFalse(sneaker_rule(title), title)
         # A store type still wins over the title.
         self.assertFalse(sneaker_rule("Lakai Telford Skate Shoes", product_type="Apparel"))
 

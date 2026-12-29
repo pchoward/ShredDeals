@@ -17,6 +17,7 @@ from bs4 import BeautifulSoup
 from filters import deal_evidence_reason, extract_deck_size, normalize_product_name, normalize_url
 from stores.base import Scraper
 from stores.browser import save_debug_file
+from tracked import SKATE_SHOE_TYPE
 
 MAX_SALE_PAGES = 20
 USER_AGENT = (
@@ -181,6 +182,10 @@ def deal_pages(section="skate", fetch=fetch_html):
 class TacticsScraper(Scraper):
     # Parts whose items a deal page's titles can name (not shoes or accessories).
     DEAL_PARTS = ("Decks", "Wheels", "Trucks", "Bearings", "Protection", "Completes")
+    # Tactics' tiles give no product type; a page that is one category sets it.
+    product_type = ""
+    # Tiles another page of this run already read.
+    read_hrefs = frozenset()
 
     def scrape(self):
         pages = collect_sale_pages(self.url)
@@ -244,7 +249,7 @@ class TacticsScraper(Scraper):
                 href = normalize_url(link_el.get("href", ""))
                 if href.startswith("/"):
                     href = "https://www.tactics.com" + href
-                if href in seen or not href:
+                if href in seen or href in self.read_hrefs or not href:
                     continue
                     
                 seen.add(href)
@@ -304,7 +309,7 @@ class TacticsScraper(Scraper):
                     self.full_price_tiles = getattr(self, "full_price_tiles", 0) + 1
                     continue
 
-                if not self._keep(name, href, price_new, price_old):
+                if not self._keep(name, href, price_new, price_old, product_type=self.product_type):
                     continue
 
                 item = {
@@ -317,6 +322,8 @@ class TacticsScraper(Scraper):
                     "store": "Tactics",
                     "discount_source": source,
                 }
+                if self.product_type:
+                    item["product_type"] = self.product_type
                 if self.part == "Decks":
                     item["size"] = extract_deck_size(name)
                 self._finish(item, container, "https://www.tactics.com")
@@ -327,8 +334,45 @@ class TacticsScraper(Scraper):
                 logging.error(f"Error parsing Tactics product: {e}")
                 continue
 
+        self.page_hrefs = seen
         logging.info(f"Parsed {len(products)} Tactics products")
         return products
+
+
+# Shoes (owner, 2026-12-29): "if tactics has it under skate shoes its a skate
+# shoe", and its Slip-Ons "look like skate shoes too". Listings in these
+# categories carry the type that filters.py accepts for Tactics without a
+# line in tracked.yaml.
+SKATE_SHOES_URL = "https://www.tactics.com/skate-shoes/sale"
+SLIP_ONS_URL = "https://www.tactics.com/slip-on-shoes/sale"
+SKATE_SHOE_URLS = (SKATE_SHOES_URL, SLIP_ONS_URL)
+
+
+class TacticsSneakersScraper(TacticsScraper):
+    """Tactics' Skate Shoes and Slip-Ons on sale, then the rest of its shoe
+    sale under the tracked shoe rules. A page that fails fails the part."""
+
+    def __init__(self):
+        super().__init__("Tactics", "https://www.tactics.com/shoes/sale", "Sneakers")
+
+    def scrape(self):
+        pages = []
+        for url in SKATE_SHOE_URLS:
+            category = collect_sale_pages(url)
+            if not category:
+                return None
+            pages.extend(category)
+        products, self.read_hrefs = [], set()
+        self.product_type = SKATE_SHOE_TYPE
+        try:
+            for html in pages:
+                products.extend(self.parse(html))
+                self.read_hrefs |= self.page_hrefs
+        finally:
+            self.product_type = ""
+        logging.info("Tactics Sneakers: %s items across %s Skate Shoes and Slip-Ons pages", len(products), len(pages))
+        rest = super().scrape()
+        return None if rest is None else products + rest
 
 
 class TacticsDealCompletesScraper(TacticsScraper):
@@ -413,7 +457,7 @@ def scrapers():
         TacticsScraper("Tactics", "https://www.tactics.com/skateboard-wheels/sale", "Wheels"),
         TacticsScraper("Tactics", "https://www.tactics.com/skateboard-trucks/sale", "Trucks"),
         TacticsScraper("Tactics", "https://www.tactics.com/skateboard-bearings/sale", "Bearings"),
-        TacticsScraper("Tactics", "https://www.tactics.com/shoes/sale", "Sneakers"),
+        TacticsSneakersScraper(),
         TacticsScraper("Tactics", "https://www.tactics.com/skateboard-accessories/sale", "Accessories"),
         TacticsDealCompletesScraper(),
         TacticsPacksScraper(),

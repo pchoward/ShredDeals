@@ -2,6 +2,7 @@ import unittest
 from unittest import mock
 
 import tracked
+from filters import filter_reason, item_passes_filters
 from stores import tactics
 
 # Two tiles from Tactics' shoe sale grid (2026-12-29, pages 8 and 4), whose
@@ -53,6 +54,45 @@ class VansSkateShoes(unittest.TestCase):
               "https://www.tactics.com/vans/rowley-xlt-skate-shoes/port-royale-white", "71.95", "119.92"),
              ("Vans Rowley Classic Skate Shoes - gum frost gray",
               "https://www.tactics.com/vans/rowley-classic-skate-shoes/gum-frost-gray", "71.95", "89.94")])
+
+    def scrape(self, pages):
+        with mock.patch.object(tactics, "live_code_percent", return_value=None), \
+                mock.patch.object(tactics, "save_debug_file"), \
+                mock.patch.object(tactics, "collect_sale_pages", side_effect=lambda url, **_: pages.get(url)), \
+                mock.patch.object(tactics, "deal_pages", return_value=[]):
+            scraper = tactics.TacticsSneakersScraper()
+            return scraper, scraper.scrape()
+
+    def test_tactics_skate_shoes_category_decides(self):
+        # Owner, 2026-12-29: "if tactics has it under skate shoes its a skate shoe".
+        cruze = TILE.format(href="/vans/cruze-30-skate-shoes/black-white", price="55.95", percent=30,
+                            name="Vans Cruze 3.0 Skate Shoes - black/white")
+        trail = TILE.format(href="/altra/mens-timp-6-trail-running-shoes/tan", price="97.95", percent=50,
+                            name="Altra Men's Timp 6 Trail Running Shoes - tan")
+        full_price = ('<div class="browse-grid-item"><a href="/vans/x"><img alt="Vans Hylane Skate Shoes"/></a>'
+                      '<span class="browse-grid-item-price">$79.95</span></div>')
+        slip_on = TILE.format(href="/vans/classic-slip-on-shoes/true-white", price="32.95", percent=40,
+                              name="Vans Classic Slip-On Shoes - true white")
+        shoes = "https://www.tactics.com/shoes/sale"
+        scraper, items = self.scrape({tactics.SKATE_SHOES_URL: [cruze + OLD_SKOOL + full_price],
+                                      tactics.SLIP_ONS_URL: [slip_on],
+                                      shoes: [cruze + OLD_SKOOL + ROWLEY_XLT + trail]})
+        self.assertEqual([item["name"] for item in items],
+                         ["Vans Cruze 3.0 Skate Shoes - black/white", "Vans Old Skool Shoes - pop sunny yellow",
+                          "Vans Classic Slip-On Shoes - true white", "Vans Rowley XLT Skate Shoes - port royale/white"])
+        self.assertTrue(all(item_passes_filters(item) for item in items), "the page build keeps them too")
+        self.assertEqual(scraper.candidates, 5, "a tile on both pages is counted once")
+        # A failed page fails the part, so yesterday's shoes are kept.
+        whole = {tactics.SKATE_SHOES_URL: [cruze], tactics.SLIP_ONS_URL: [slip_on], shoes: [ROWLEY_XLT]}
+        self.assertEqual(len(self.scrape(whole)[1]), 3)
+        for url in whole:
+            self.assertIsNone(self.scrape({k: v for k, v in whole.items() if k != url})[1], url)
+
+    def test_only_tactics_category_counts(self):
+        name, tactics_url = "Vans Old Skool Shoes", "https://www.tactics.com/vans/x"
+        self.assertIsNone(filter_reason(name, "Sneakers", tactics_url, "59", "85", "", "Skate Shoes"))
+        self.assertTrue(filter_reason(name, "Sneakers", tactics_url, "59", "85"))
+        self.assertTrue(filter_reason(name, "Sneakers", "https://www.zumiez.com/x", "59", "85", "", "Skate Shoes"))
 
     def test_a_rowley_still_has_to_be_an_adult_shoe(self):
         self.assertEqual(self.rule("Vans Rowley Tee"), "")

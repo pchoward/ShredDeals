@@ -138,6 +138,17 @@ def _has(text, phrase):
     return bool(_phrase(phrase).search(text or ""))
 
 
+# Tactics' own Skate Shoes and Slip-Ons categories decide for Tactics (owner, 2026-12-29).
+SKATE_SHOE_TYPE = "Skate Shoes"
+
+
+def store_skate_shoe(url, product_type):
+    """True for a listing Tactics files under Skate Shoes or Slip-Ons. Other stores' types
+    are looser, so they still need a tracked line (``sneaker_rule``)."""
+    return (product_type == SKATE_SHOE_TYPE
+            and re.match(r"https?://(?:www\.)?tactics\.com/", str(url or ""), re.I) is not None)
+
+
 def sneaker_rule(name, description="", catalog=None, *, product_type=""):
     """Id of the sneaker rule that matches, or ``""``."""
     catalog = catalog if catalog is not None else load_tracked()
