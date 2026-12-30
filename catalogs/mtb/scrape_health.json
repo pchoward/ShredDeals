@@ -99922,14 +99922,14 @@
           }
         },
         "Bicycle Warehouse_Bikes": {
-          "count": 25,
+          "count": 26,
           "failed": false,
           "diagnostics": {
             "expected_count": 28.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 0.0,
-            "actual_count": 25,
-            "percentage_change": -10.7,
+            "actual_count": 26,
+            "percentage_change": -7.1,
             "reason": "normal_variation"
           }
         },
@@ -100018,14 +100018,14 @@
           }
         },
         "Bicycle Warehouse_Protection": {
-          "count": 13,
+          "count": 14,
           "failed": false,
           "diagnostics": {
             "expected_count": 15.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 0.0,
-            "actual_count": 13,
-            "percentage_change": -13.3,
+            "actual_count": 14,
+            "percentage_change": -6.7,
             "reason": "normal_variation"
           }
         },
@@ -100091,28 +100091,28 @@
           }
         },
         "Bike Mart_Cockpit": {
-          "count": 264,
+          "count": 265,
           "failed": false,
           "diagnostics": {
             "expected_count": 271.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 7.0,
             "rule_excluded": 1,
-            "actual_count": 264,
-            "percentage_change": -2.6,
+            "actual_count": 265,
+            "percentage_change": -2.2,
             "reason": "normal_variation"
           }
         },
         "Bike Mart_Drivetrain": {
-          "count": 163,
+          "count": 164,
           "failed": false,
           "diagnostics": {
             "expected_count": 159.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 1.0,
             "rule_excluded": 4,
-            "actual_count": 163,
-            "percentage_change": 2.5,
+            "actual_count": 164,
+            "percentage_change": 3.1,
             "reason": "normal_variation"
           }
         },
@@ -100204,15 +100204,15 @@
           }
         },
         "Bike Mart_Wheels": {
-          "count": 223,
+          "count": 224,
           "failed": false,
           "diagnostics": {
             "expected_count": 225.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 1.0,
             "rule_excluded": 1,
-            "actual_count": 223,
-            "percentage_change": -0.9,
+            "actual_count": 224,
+            "percentage_change": -0.4,
             "reason": "normal_variation"
           }
         },
@@ -100620,14 +100620,14 @@
           }
         },
         "Colorado Cyclist_Tires": {
-          "count": 421,
+          "count": 420,
           "failed": false,
           "diagnostics": {
             "expected_count": 421.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 0.0,
-            "actual_count": 421,
-            "percentage_change": 0.0,
+            "actual_count": 420,
+            "percentage_change": -0.2,
             "reason": "normal_variation"
           }
         },
@@ -102989,7 +102989,7 @@
           }
         }
       },
-      "scanned_at": "2026-12-30T06:55:02+00:00",
+      "scanned_at": "2026-12-30T12:42:01+00:00",
       "feeds": {
         "Worldwide Cyclery": 75,
         "Fanatik": 4165,
@@ -103010,8 +103010,8 @@
         "EVOC": 218,
         "45NRTH": 56,
         "The Lost Co.": 947,
-        "Bicycle Warehouse": 560,
-        "Bike Mart": 2285,
+        "Bicycle Warehouse": 564,
+        "Bike Mart": 2286,
         "The Path": 77,
         "Stash Cycles": 4,
         "evo": 5517
@@ -103125,7 +103125,7 @@
     },
     "Colorado Cyclist_Tires": {
       "date": "2026-12-30",
-      "count": 421
+      "count": 420
     },
     "Cambria_Protection": {
       "date": "2026-12-30",
@@ -103269,7 +103269,7 @@
     },
     "Bicycle Warehouse_Bikes": {
       "date": "2026-12-30",
-      "count": 25
+      "count": 26
     },
     "Bicycle Warehouse_Brakes": {
       "date": "2026-12-30",
@@ -103289,7 +103289,7 @@
     },
     "Bicycle Warehouse_Protection": {
       "date": "2026-12-30",
-      "count": 13
+      "count": 14
     },
     "Bicycle Warehouse_Tires": {
       "date": "2026-12-30",
@@ -103309,11 +103309,11 @@
     },
     "Bike Mart_Cockpit": {
       "date": "2026-12-30",
-      "count": 264
+      "count": 265
     },
     "Bike Mart_Drivetrain": {
       "date": "2026-12-30",
-      "count": 163
+      "count": 164
     },
     "Bike Mart_Forks & Shocks": {
       "date": "2026-12-30",
@@ -103337,7 +103337,7 @@
     },
     "Bike Mart_Wheels": {
       "date": "2026-12-30",
-      "count": 223
+      "count": 224
     },
     "EVOC_Packs": {
       "date": "2026-12-30",
@@ -106348,7 +106348,7 @@
       },
       {
         "date": "2026-12-30",
-        "count": 25
+        "count": 26
       }
     ],
     "Bicycle Warehouse_Brakes": [
@@ -106812,7 +106812,7 @@
       },
       {
         "date": "2026-12-30",
-        "count": 13
+        "count": 14
       }
     ],
     "Bicycle Warehouse_Tires": [
@@ -107160,7 +107160,7 @@
       },
       {
         "date": "2026-12-30",
-        "count": 264
+        "count": 265
       }
     ],
     "Bike Mart_Drivetrain": [
@@ -107218,7 +107218,7 @@
       },
       {
         "date": "2026-12-30",
-        "count": 163
+        "count": 164
       }
     ],
     "Bike Mart_Forks & Shocks": [
@@ -107682,7 +107682,7 @@
       },
       {
         "date": "2026-12-30",
-        "count": 223
+        "count": 224
       }
     ],
     "Bikes Online_Bikes": [
@@ -109654,7 +109654,7 @@
       },
       {
         "date": "2026-12-30",
-        "count": 421
+        "count": 420
       }
     ],
     "Colorado Cyclist_Tools & Care": [
