@@ -100066,14 +100066,14 @@
           }
         },
         "Bike Mart_Bikes": {
-          "count": 17,
+          "count": 14,
           "failed": false,
           "diagnostics": {
             "expected_count": 17.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 1.0,
-            "actual_count": 17,
-            "percentage_change": 0.0,
+            "actual_count": 14,
+            "percentage_change": -17.6,
             "reason": "normal_variation"
           }
         },
@@ -100104,15 +100104,15 @@
           }
         },
         "Bike Mart_Drivetrain": {
-          "count": 164,
+          "count": 163,
           "failed": false,
           "diagnostics": {
             "expected_count": 159.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 1.0,
             "rule_excluded": 4,
-            "actual_count": 164,
-            "percentage_change": 3.1,
+            "actual_count": 163,
+            "percentage_change": 2.5,
             "reason": "normal_variation"
           }
         },
@@ -100180,14 +100180,14 @@
           }
         },
         "Bike Mart_Tires": {
-          "count": 257,
+          "count": 258,
           "failed": false,
           "diagnostics": {
             "expected_count": 251.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 3.5,
-            "actual_count": 257,
-            "percentage_change": 2.4,
+            "actual_count": 258,
+            "percentage_change": 2.8,
             "reason": "normal_variation"
           }
         },
@@ -100896,14 +100896,14 @@
           }
         },
         "EVOC_Protection": {
-          "count": 5,
+          "count": 4,
           "failed": false,
           "diagnostics": {
             "expected_count": 5.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 0.0,
-            "actual_count": 5,
-            "percentage_change": 0.0,
+            "actual_count": 4,
+            "percentage_change": -20.0,
             "reason": "normal_variation"
           }
         },
@@ -101996,14 +101996,14 @@
           }
         },
         "The Lost Co._Cockpit": {
-          "count": 116,
+          "count": 117,
           "failed": false,
           "diagnostics": {
             "expected_count": 118.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 1.0,
-            "actual_count": 116,
-            "percentage_change": -1.7,
+            "actual_count": 117,
+            "percentage_change": -0.8,
             "reason": "normal_variation"
           }
         },
@@ -102093,14 +102093,14 @@
           }
         },
         "The Lost Co._Tools & Care": {
-          "count": 71,
+          "count": 70,
           "failed": false,
           "diagnostics": {
             "expected_count": 71.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 0.0,
-            "actual_count": 71,
-            "percentage_change": 0.0,
+            "actual_count": 70,
+            "percentage_change": -1.4,
             "reason": "normal_variation"
           }
         },
@@ -102989,14 +102989,14 @@
           }
         }
       },
-      "scanned_at": "2026-12-30T02:32:03+00:00",
+      "scanned_at": "2026-12-30T06:55:02+00:00",
       "feeds": {
         "Worldwide Cyclery": 75,
         "Fanatik": 4165,
         "Mike's Bikes": 4557,
         "Cambria": 8016,
-        "Bikes Online": 959,
-        "Colorado Cyclist": 3428,
+        "Bikes Online": 963,
+        "Colorado Cyclist": 3426,
         "Troy Lee Designs": 209,
         "Alpinestars": 450,
         "Demon": 214,
@@ -103011,7 +103011,7 @@
         "45NRTH": 56,
         "The Lost Co.": 947,
         "Bicycle Warehouse": 560,
-        "Bike Mart": 2278,
+        "Bike Mart": 2285,
         "The Path": 77,
         "Stash Cycles": 4,
         "evo": 5517
@@ -103301,7 +103301,7 @@
     },
     "Bike Mart_Bikes": {
       "date": "2026-12-30",
-      "count": 17
+      "count": 14
     },
     "Bike Mart_Brakes": {
       "date": "2026-12-30",
@@ -103313,7 +103313,7 @@
     },
     "Bike Mart_Drivetrain": {
       "date": "2026-12-30",
-      "count": 164
+      "count": 163
     },
     "Bike Mart_Forks & Shocks": {
       "date": "2026-12-30",
@@ -103329,7 +103329,7 @@
     },
     "Bike Mart_Tires": {
       "date": "2026-12-30",
-      "count": 257
+      "count": 258
     },
     "Bike Mart_Tools & Care": {
       "date": "2026-12-30",
@@ -103345,7 +103345,7 @@
     },
     "EVOC_Protection": {
       "date": "2026-12-30",
-      "count": 5
+      "count": 4
     },
     "The Lost Co._Brakes": {
       "date": "2026-12-30",
@@ -103353,7 +103353,7 @@
     },
     "The Lost Co._Cockpit": {
       "date": "2026-12-30",
-      "count": 116
+      "count": 117
     },
     "The Lost Co._Drivetrain": {
       "date": "2026-12-30",
@@ -103377,7 +103377,7 @@
     },
     "The Lost Co._Tools & Care": {
       "date": "2026-12-30",
-      "count": 71
+      "count": 70
     },
     "The Lost Co._Wheels": {
       "date": "2026-12-30",
@@ -107044,7 +107044,7 @@
       },
       {
         "date": "2026-12-30",
-        "count": 17
+        "count": 14
       }
     ],
     "Bike Mart_Brakes": [
@@ -107218,7 +107218,7 @@
       },
       {
         "date": "2026-12-30",
-        "count": 164
+        "count": 163
       }
     ],
     "Bike Mart_Forks & Shocks": [
@@ -107566,7 +107566,7 @@
       },
       {
         "date": "2026-12-30",
-        "count": 257
+        "count": 258
       }
     ],
     "Bike Mart_Tools & Care": [
@@ -110988,7 +110988,7 @@
       },
       {
         "date": "2026-12-30",
-        "count": 5
+        "count": 4
       }
     ],
     "EVOC_Tires": [
@@ -115878,7 +115878,7 @@
       },
       {
         "date": "2026-12-30",
-        "count": 116
+        "count": 117
       }
     ],
     "The Lost Co._Drivetrain": [
@@ -116342,7 +116342,7 @@
       },
       {
         "date": "2026-12-30",
-        "count": 71
+        "count": 70
       }
     ],
     "The Lost Co._Wheels": [

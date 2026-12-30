@@ -55648,7 +55648,7 @@
     "observation_count": 44,
     "all_time_low": 119.95,
     "all_time_low_date": "2026-11-17",
-    "stage": "new",
+    "stage": "all_time_low",
     "image": "https://cdn.shopify.com/s/files/1/2993/9672/files/cinema.zx.cassette.wheel.1.black.png?v=1689027649",
     "diameter_mm": 45.0,
     "diameters_mm": [
@@ -55661,6 +55661,14 @@
         "variant_id": "31766978429002",
         "available": true,
         "price": 134.95,
+        "compare_at_price": 169.95
+      },
+      {
+        "diameter_mm": 45.0,
+        "durometers": [],
+        "variant_id": "31766978592842",
+        "available": true,
+        "price": 119.95,
         "compare_at_price": 169.95
       }
     ],
@@ -55708,7 +55716,7 @@
       "2026-12-27": 119.95,
       "2026-12-28": 119.95,
       "2026-12-29": 134.95,
-      "2026-12-30": 134.95
+      "2026-12-30": 119.95
     }
   },
   "https://www.albes.com/products/comp-iii-type-tire": {
@@ -62498,13 +62506,11 @@
     "store": "Albe's BMX",
     "part": "Frames & Forks",
     "first_seen": "2026-11-26",
-    "last_seen": "2026-12-29",
-    "observation_count": 34,
+    "last_seen": "2026-12-30",
+    "observation_count": 35,
     "all_time_low": 59.0,
     "all_time_low_date": "2026-11-26",
     "stage": "all_time_low",
-    "miss_streak": 1,
-    "miss_day": "2026-12-30",
     "image": "https://cdn.shopify.com/s/files/1/2993/9672/files/rant.zero.fork.blk.png?v=1700077564",
     "prices": {
       "2026-11-26": 59.0,
@@ -62540,7 +62546,8 @@
       "2026-12-26": 59.0,
       "2026-12-27": 59.0,
       "2026-12-28": 59.0,
-      "2026-12-29": 59.0
+      "2026-12-29": 59.0,
+      "2026-12-30": 59.0
     }
   },
   "https://www.albes.com/products/rixin-express-bike": {
