@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29",
+ "updated": "2026-12-30",
  "promos": [
   {
    "code": "SAVE20",
@@ -14,7 +14,7 @@
     "snowboard"
    ],
    "first_seen": "2026-12-26",
-   "last_seen": "2026-12-29"
+   "last_seen": "2026-12-30"
   },
   {
    "code": "NEW10",
@@ -29,7 +29,7 @@
    ],
    "source": "email",
    "first_seen": "2026-12-24",
-   "last_seen": "2026-12-29"
+   "last_seen": "2026-12-30"
   },
   {
    "code": "NEW10",
@@ -44,7 +44,7 @@
    ],
    "source": "email",
    "first_seen": "2026-12-24",
-   "last_seen": "2026-12-29"
+   "last_seen": "2026-12-30"
   },
   {
    "code": "WINTER10",
@@ -58,7 +58,7 @@
    ],
    "source": "email",
    "first_seen": "2026-12-27",
-   "last_seen": "2026-12-29"
+   "last_seen": "2026-12-30"
   },
   {
    "code": "XMAS10",
@@ -73,7 +73,7 @@
     "skate"
    ],
    "first_seen": "2026-12-16",
-   "last_seen": "2026-12-29"
+   "last_seen": "2026-12-30"
   },
   {
    "code": "BIG20",
@@ -86,7 +86,28 @@
    ],
    "source": "email",
    "first_seen": "2026-12-26",
-   "last_seen": "2026-12-29"
+   "last_seen": "2026-12-30"
+  },
+  {
+   "code": "",
+   "auto": true,
+   "ends": "",
+   "percent": 15,
+   "tiers": [
+    {
+     "percent": 15,
+     "on": "sale items",
+     "extra": true
+    }
+   ],
+   "store": "NHS",
+   "url": "https://nhsskatedirect.com/",
+   "sports": [
+    "skate"
+   ],
+   "source": "email",
+   "first_seen": "2026-12-30",
+   "last_seen": "2026-12-30"
   },
   {
    "code": "EXTRA15",
@@ -99,7 +120,7 @@
     "skate"
    ],
    "first_seen": "2026-12-26",
-   "last_seen": "2026-12-29"
+   "last_seen": "2026-12-30"
   },
   {
    "code": "ONEOFF",
@@ -113,7 +134,7 @@
     "bmx"
    ],
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-29"
+   "last_seen": "2026-12-30"
   },
   {
    "code": "TIGHTSPOKES",
@@ -127,7 +148,7 @@
     "bmx"
    ],
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-29"
+   "last_seen": "2026-12-30"
   },
   {
    "code": "",
@@ -147,7 +168,28 @@
    ],
    "source": "email",
    "first_seen": "2026-12-19",
-   "last_seen": "2026-12-29"
+   "last_seen": "2026-12-30"
+  },
+  {
+   "code": "",
+   "auto": true,
+   "ends": "",
+   "percent": 25,
+   "tiers": [
+    {
+     "percent": 25,
+     "on": "outerwear",
+     "extra": true
+    }
+   ],
+   "url": "https://www.zumiez.com/",
+   "via": "browser",
+   "store": "Zumiez",
+   "sports": [
+    "skate"
+   ],
+   "first_seen": "2026-12-30",
+   "last_seen": "2026-12-30"
   }
  ]
 }

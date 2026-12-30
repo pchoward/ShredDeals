@@ -1,14 +1,14 @@
 # Promo health
 
-Written by every promo check (`promo-check.yml`, `promo_health.py`). Last check: 2026-12-29.
+Written by every promo check (`promo-check.yml`, `promo_health.py`). Last check: 2026-12-30.
 
 ## Summary
 
-- Offers listed: 10 (5 from store mail).
+- Offers listed: 12 (6 from store mail).
 - Store pages read: 64 of 65.
 - Store page read issues: 1 blocked (distinguished from stores with no active promo).
-- Browser read: 8 read, 4 blocked, 0 failed.
-- Store mail: 198 mails from the last 45 days.
+- Browser read: 9 read, 3 blocked, 0 failed.
+- Store mail: 202 mails from the last 45 days.
 
 ## Offers now
 
@@ -20,10 +20,12 @@ Written by every promo check (`promo-check.yml`, `promo_health.py`). Last check:
 | Colorado Cyclist | 10% off with code WINTER10 | bmx, mtb | mail | 2026-12-27 |
 | Deathgear | 10% off full-price decks with code XMAS10, until Jan 5 | bmx, skate | store page | 2026-12-16 |
 | Endura | 20% off with code BIG20 | mtb | mail | 2026-12-26 |
+| NHS | Extra 15% off sale items, no code needed | skate | mail | 2026-12-30 |
 | NHS | 15% off, orders $75+ with code EXTRA15 | skate | store page | 2026-12-26 |
 | Source BMX US | 10% off bikes with code ONEOFF | bmx | store page | 2026-12-19 |
 | Source BMX US | 10% off wheels with code TIGHTSPOKES | bmx | store page | 2026-12-19 |
 | Universal Cycles | 10% off orders, no code needed, until Jan 1 | mtb | mail | 2026-12-19 |
+| Zumiez | Extra 25% off outerwear, no code needed | skate | store page | 2026-12-30 |
 
 ## Near misses (last 7 days)
 
@@ -41,9 +43,10 @@ Sale wording that gave no offer. Check whether it's a sale the rules miss; sign-
 | Mail 2026-12-26 | Zumiez | Clothing up to 60% off 🖤 | extra 25% |
 | Mail 2026-12-25 | Bicycle Warehouse | Merry Christmas from Bicycle Warehouse! | sitewide |
 | Mail 2026-12-23 | Bicycle Warehouse | Still Need a Gift? 🎄 | sitewide |
-| Mail 2026-12-22 | Christy Sports | Last-Minute Gifts. 10% Bundle Savings! | extra 10% |
 | Browser | Christy Sports | https://www.christysports.com/learn/online-shopping-help/coupons-offers.html | coupon code |
+| Browser | Peter Glenn | https://www.peterglenn.com/ | in cart |
 | Browser | Source BMX US | https://us.sourcebmx.com/ | in cart |
+| Browser | Zumiez | https://www.zumiez.com/ | extra 25% |
 | Store page | 45NRTH | https://www.45nrth.com/ | in cart |
 | Store page | Bern | https://www.bernunlimited.com/ | at checkout |
 | Store page | Bicycle Warehouse | https://bicyclewarehouse.com/ | at checkout |
@@ -70,11 +73,11 @@ Stores that could not be read cleanly over plain HTTP (not counted as zero-promo
 ## Inbox
 
 - Worker intake (Worker `37697aac1768`): confirmation forwarding enabled; drop logging (`0005`) verified; 67 domains, 52 pinned Shopify shop IDs.
-- Received: **3** today, **59** in the last 7 days, **198** in the last 45 days.
-- Processed: **198** mails (13 welcome skipped, 3 confirmation notices, 44 yielded offers, 11 near misses in last 7d).
-- Published & excluded: **5** active email offers listed; 50 expired/stale and 0 welcome codes filtered out.
+- Received: **0** today, **53** in the last 7 days, **202** in the last 45 days.
+- Processed: **202** mails (13 welcome skipped, 3 confirmation notices, 45 yielded offers, 10 near misses in last 7d).
+- Published & excluded: **6** active email offers listed; 50 expired/stale and 0 welcome codes filtered out.
 - Rejected / intake alerts (30d): **3** (unknown_sender: 3).
-- Subscription coverage (66 stores): **28** active (<14d), **1** gone silent (>=14d), **37** never received (0 mails).
+- Subscription coverage (66 stores): **27** active (<14d), **2** gone silent (>=14d), **37** never received (0 mails).
 
 | Store | Last mail | Mails | Last offer | Offers now | Status |
 |---|---|---|---|---|---|
@@ -89,6 +92,7 @@ Stores that could not be read cleanly over plain HTTP (not counted as zero-promo
 | Deathgear | never | 0 | — | 0 | never received |
 | Demon | never | 0 | — | 0 | never received |
 | Empire BMX | never | 0 | — | 0 | never received |
+| evo | 2026-12-16 | 1 | — | 0 | gone silent |
 | EVOC | never | 0 | — | 0 | never received |
 | Exodus | never | 0 | — | 0 | never received |
 | Fasthouse | never | 0 | — | 0 | never received |
@@ -122,24 +126,23 @@ Stores that could not be read cleanly over plain HTTP (not counted as zero-promo
 | Bicycle Warehouse | 2026-12-29 | 3 | — | 0 | active |
 | Bikes Online | 2026-12-26 | 4 | — | 0 | active |
 | Cambria | 2026-12-27 | 11 | 2026-12-27 | 1 | active |
-| CCS | 2026-12-28 | 12 | — | 0 | active |
+| CCS | 2026-12-29 | 13 | — | 0 | active |
 | Christy Sports | 2026-12-28 | 9 | — | 0 | active |
 | Colorado Cyclist | 2026-12-26 | 7 | 2026-12-26 | 2 | active |
 | Competitive Cyclist | 2026-12-28 | 45 | 2026-12-23 | 0 | active |
 | Dan's Comp | 2026-12-19 | 12 | 2026-12-19 | 0 | active |
-| Endura | 2026-12-26 | 3 | 2026-12-26 | 1 | active |
-| evo | 2026-12-16 | 1 | — | 0 | active |
+| Endura | 2026-12-29 | 4 | 2026-12-26 | 1 | active |
 | Fanatik | 2026-12-28 | 6 | — | 0 | active |
 | Haro | 2026-12-18 | 2 | — | 0 | active |
 | Jenson USA | 2026-12-26 | 26 | 2026-12-04 | 0 | active |
 | Kali | 2026-12-24 | 3 | — | 0 | active |
-| NHS | 2026-12-23 | 5 | — | 0 | active |
+| NHS | 2026-12-29 | 6 | 2026-12-29 | 1 | active |
 | SkateWarehouse | 2026-12-29 | 4 | 2026-12-20 | 0 | active |
 | Ski Essentials | 2026-12-18 | 1 | — | 0 | active |
 | Skipro | 2026-12-18 | 1 | — | 0 | active |
 | SoCal | 2026-12-19 | 2 | 2026-12-14 | 0 | active |
 | Source BMX US | 2026-12-28 | 2 | — | 0 | active |
-| SPoT | 2026-12-24 | 4 | — | 0 | active |
+| SPoT | 2026-12-29 | 5 | — | 0 | active |
 | Tactics | 2026-12-26 | 2 | — | 0 | active |
 | TGM | 2026-12-18 | 1 | — | 0 | active |
 | Universal Cycles | 2026-12-18 | 2 | 2026-12-18 | 1 | active |
@@ -162,7 +165,7 @@ Stores that could not be read cleanly over plain HTTP (not counted as zero-promo
 | Competitive Cyclist | blocked | 0 |
 | Dan's Comp | blocked | 0 |
 | Jenson USA | blocked | 0 |
-| Peter Glenn | blocked | 0 |
+| Peter Glenn | ok | 1 |
 | SkateWarehouse | ok | 1 |
 | Source BMX US | ok | 2 |
 | Tactics | ok | 1 |
