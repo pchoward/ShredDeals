@@ -4687,61 +4687,221 @@
         "Fasthouse": 26,
         "Endura": 189
       }
+    },
+    {
+      "date": "2026-12-30",
+      "results": {
+        "7mesh_Apparel": {
+          "count": 162,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 162.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 162,
+            "percentage_change": 0.0,
+            "reason": "normal_variation"
+          }
+        },
+        "Bicycle Warehouse_Apparel": {
+          "count": 167,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 170.5,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.5,
+            "actual_count": 167,
+            "percentage_change": -2.1,
+            "reason": "normal_variation"
+          }
+        },
+        "Bike Mart_Apparel": {
+          "count": 156,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 167.5,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 6.5,
+            "actual_count": 156,
+            "percentage_change": -6.9,
+            "reason": "normal_variation"
+          }
+        },
+        "Colorado Cyclist_Apparel": {
+          "count": 757,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 760.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 1.0,
+            "actual_count": 757,
+            "percentage_change": -0.4,
+            "reason": "normal_variation"
+          }
+        },
+        "Endura_Apparel": {
+          "count": 53,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 53.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 1.0,
+            "actual_count": 53,
+            "percentage_change": 0.0,
+            "reason": "normal_variation"
+          }
+        },
+        "Fanatik_Apparel": {
+          "count": 0,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 0.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 0,
+            "percentage_change": null,
+            "reason": "normal_variation"
+          }
+        },
+        "Fasthouse_Apparel": {
+          "count": 15,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 15.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 15,
+            "percentage_change": 0.0,
+            "reason": "normal_variation"
+          }
+        },
+        "Mike's Bikes_Apparel": {
+          "count": 124,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 123.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 1.0,
+            "actual_count": 124,
+            "percentage_change": 0.8,
+            "reason": "normal_variation"
+          }
+        },
+        "Race Face_Apparel": {
+          "count": 35,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 35.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 35,
+            "percentage_change": 0.0,
+            "reason": "normal_variation"
+          }
+        },
+        "Shredly_Apparel": {
+          "count": 125,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 125.5,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 3.5,
+            "actual_count": 125,
+            "percentage_change": -0.4,
+            "reason": "normal_variation"
+          }
+        },
+        "Troy Lee Designs_Apparel": {
+          "count": 197,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 187.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 197,
+            "percentage_change": 5.3,
+            "reason": "normal_variation"
+          }
+        },
+        "Worldwide Cyclery_Apparel": {
+          "count": 17,
+          "failed": false,
+          "diagnostics": {
+            "expected_count": 17.0,
+            "baseline_samples": 14,
+            "median_absolute_deviation": 0.0,
+            "actual_count": 17,
+            "percentage_change": 0.0,
+            "reason": "normal_variation"
+          }
+        }
+      },
+      "scanned_at": "2026-12-30T20:13:18+00:00",
+      "feeds": {
+        "Troy Lee Designs": 250,
+        "Race Face": 79,
+        "Worldwide Cyclery": 75,
+        "Fanatik": 20,
+        "Mike's Bikes": 163,
+        "Colorado Cyclist": 2201,
+        "Bicycle Warehouse": 555,
+        "Bike Mart": 3638,
+        "Shredly": 174,
+        "7mesh": 225,
+        "Fasthouse": 26,
+        "Endura": 189
+      }
     }
   ],
   "baseline": {
     "Race Face_Apparel": {
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "count": 35
     },
     "Troy Lee Designs_Apparel": {
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "count": 197
     },
     "Worldwide Cyclery_Apparel": {
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "count": 17
     },
     "7mesh_Apparel": {
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "count": 162
     },
     "Bicycle Warehouse_Apparel": {
-      "date": "2026-12-29",
-      "count": 168
+      "date": "2026-12-30",
+      "count": 167
     },
     "Bike Mart_Apparel": {
-      "date": "2026-12-29",
-      "count": 155
+      "date": "2026-12-30",
+      "count": 156
     },
     "Colorado Cyclist_Apparel": {
-      "date": "2026-12-29",
-      "count": 758
+      "date": "2026-12-30",
+      "count": 757
     },
     "Endura_Apparel": {
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "count": 53
     },
     "Fasthouse_Apparel": {
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "count": 15
     },
     "Mike's Bikes_Apparel": {
-      "date": "2026-12-29",
-      "count": 123
+      "date": "2026-12-30",
+      "count": 124
     },
     "Shredly_Apparel": {
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "count": 125
     }
   },
   "completeness_baseline": {
     "7mesh_Apparel": [
       {
-        "date": "2026-12-16",
-        "count": 187
-      },
-      {
         "date": "2026-12-17",
         "count": 189
       },
@@ -4791,15 +4951,15 @@
       },
       {
         "date": "2026-12-29",
+        "count": 162
+      },
+      {
+        "date": "2026-12-30",
         "count": 162
       }
     ],
     "Bicycle Warehouse_Apparel": [
       {
-        "date": "2026-12-16",
-        "count": 172
-      },
-      {
         "date": "2026-12-17",
         "count": 171
       },
@@ -4850,13 +5010,13 @@
       {
         "date": "2026-12-29",
         "count": 168
+      },
+      {
+        "date": "2026-12-30",
+        "count": 167
       }
     ],
     "Bike Mart_Apparel": [
-      {
-        "date": "2026-12-16",
-        "count": 170
-      },
       {
         "date": "2026-12-17",
         "count": 169
@@ -4908,13 +5068,13 @@
       {
         "date": "2026-12-29",
         "count": 155
+      },
+      {
+        "date": "2026-12-30",
+        "count": 156
       }
     ],
     "Colorado Cyclist_Apparel": [
-      {
-        "date": "2026-12-16",
-        "count": 769
-      },
       {
         "date": "2026-12-17",
         "count": 767
@@ -4966,13 +5126,13 @@
       {
         "date": "2026-12-29",
         "count": 758
+      },
+      {
+        "date": "2026-12-30",
+        "count": 757
       }
     ],
     "Endura_Apparel": [
-      {
-        "date": "2026-12-16",
-        "count": 55
-      },
       {
         "date": "2026-12-17",
         "count": 55
@@ -5023,15 +5183,15 @@
       },
       {
         "date": "2026-12-29",
+        "count": 53
+      },
+      {
+        "date": "2026-12-30",
         "count": 53
       }
     ],
     "Fanatik_Apparel": [
       {
-        "date": "2026-12-16",
-        "count": 0
-      },
-      {
         "date": "2026-12-17",
         "count": 0
       },
@@ -5081,15 +5241,15 @@
       },
       {
         "date": "2026-12-29",
+        "count": 0
+      },
+      {
+        "date": "2026-12-30",
         "count": 0
       }
     ],
     "Fasthouse_Apparel": [
       {
-        "date": "2026-12-16",
-        "count": 15
-      },
-      {
         "date": "2026-12-17",
         "count": 15
       },
@@ -5140,13 +5300,13 @@
       {
         "date": "2026-12-29",
         "count": 15
+      },
+      {
+        "date": "2026-12-30",
+        "count": 15
       }
     ],
     "Mike's Bikes_Apparel": [
-      {
-        "date": "2026-12-16",
-        "count": 123
-      },
       {
         "date": "2026-12-17",
         "count": 123
@@ -5198,13 +5358,13 @@
       {
         "date": "2026-12-29",
         "count": 123
+      },
+      {
+        "date": "2026-12-30",
+        "count": 124
       }
     ],
     "Race Face_Apparel": [
-      {
-        "date": "2026-12-16",
-        "count": 35
-      },
       {
         "date": "2026-12-17",
         "count": 35
@@ -5256,13 +5416,13 @@
       {
         "date": "2026-12-29",
         "count": 35
+      },
+      {
+        "date": "2026-12-30",
+        "count": 35
       }
     ],
     "Shredly_Apparel": [
-      {
-        "date": "2026-12-16",
-        "count": 37
-      },
       {
         "date": "2026-12-17",
         "count": 37
@@ -5314,13 +5474,13 @@
       {
         "date": "2026-12-29",
         "count": 125
+      },
+      {
+        "date": "2026-12-30",
+        "count": 125
       }
     ],
     "Troy Lee Designs_Apparel": [
-      {
-        "date": "2026-12-16",
-        "count": 187
-      },
       {
         "date": "2026-12-17",
         "count": 187
@@ -5372,13 +5532,13 @@
       {
         "date": "2026-12-29",
         "count": 197
+      },
+      {
+        "date": "2026-12-30",
+        "count": 197
       }
     ],
     "Worldwide Cyclery_Apparel": [
-      {
-        "date": "2026-12-16",
-        "count": 17
-      },
       {
         "date": "2026-12-17",
         "count": 17
@@ -5429,6 +5589,10 @@
       },
       {
         "date": "2026-12-29",
+        "count": 17
+      },
+      {
+        "date": "2026-12-30",
         "count": 17
       }
     ]
