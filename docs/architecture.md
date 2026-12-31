@@ -199,6 +199,9 @@ silent newsletter stores, dropped mail, browser read). A changed
 The same run logs offers that cover a store's whole site in
 `sitewide_sales.json` (`site_sales.py`), which the "last site-wide sale" lines
 read. Price-cut sales (`sale_events.py`) come from the scrape data instead.
+It also writes `docs/unread-sales.md` (`unread_sales.py`): sale pages the
+stores' homepages link to that no scraper reads, and how many of their
+markdowns we don't list.
 
 ## 5. Worker, alerts and D1
 

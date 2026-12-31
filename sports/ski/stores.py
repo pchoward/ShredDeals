@@ -300,7 +300,8 @@ SKI_SHOPS = (
     # Aspen Ski and Board: "sale" (1,145) and "outlet" (1,276), mostly the same products.
     ski_shop("Aspen Ski and Board", "https://aspenskiandboard.com", "sale", ("outlet",), own_vendor="aspen"),
     # Skipro: one "sale" collection of 6,400+ (ski, snowboard, water sports), 26 pages.
-    ski_shop("Skipro", "https://skipro.com", "sale", own_vendor="skipro", max_pages=40),
+    # Its homepage's "sale-items" holds another 400 ski markdowns (2026-12-31).
+    ski_shop("Skipro", "https://skipro.com", "sale", ("sale-items",), own_vendor="skipro", max_pages=40),
 )
 
 # Ski Essentials: headless Shopify, read from its page data (sports/ski/skiessentials.py).

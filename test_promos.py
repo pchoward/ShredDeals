@@ -335,7 +335,8 @@ class WorkflowTests(unittest.TestCase):
         # at once). Never scraped data: catalogs/ and the root data files stay.
         self.assertEqual(adds, ["git add promos.json",
                                 "if [ -e sitewide_sales.json ]; then git add sitewide_sales.json; fi",
-                                "if [ -e docs/promo-health.md ]; then git add docs/promo-health.md; fi"])
+                                "if [ -e docs/promo-health.md ]; then git add docs/promo-health.md; fi",
+                                "if [ -e docs/unread-sales.md ]; then git add docs/unread-sales.md; fi"])
         deploy = (Path(__file__).parent / ".github/workflows/deploy-pages.yml").read_text(encoding="utf-8")
         self.assertIn('- "Promo codes"', deploy)
         # Store pages are untrusted: the job that reads them holds no secret.

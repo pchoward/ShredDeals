@@ -9,6 +9,8 @@ more stores").
   shop's "Boots" are usually ski boots, so a product counts as snowboard
   gear only when its type or title says snowboard (or splitboard), or it is
   a snowboard-only brand.
+* evo (2026-12-31): read for Skate, Ski and MTB but not here, so its whole
+  snowboard sale was missing (about 400 boards, boots and bindings).
 * Exodus, a skate and snow shop read for Skate, the same way.
 
 robots.txt is checked before every request (stores/shopify.py).
@@ -108,7 +110,7 @@ def details(item, product, type_key):
 # Each shop's general sale collections (the ones its Ski or Skate scrape reads).
 SHOPS = (
     ("Aspen Ski and Board", "https://aspenskiandboard.com", ("sale", "outlet")),
-    ("Skipro", "https://skipro.com", ("sale",)),
+    ("Skipro", "https://skipro.com", ("sale", "sale-items")),  # two sale collections, half shared (2026-12-31)
     ("The Pro Ski and Ride", "https://theproskiandride.com", ("clear-the-gear-sale", "clearance")),
     ("Utah Ski", "https://www.utahskis.com", ("sale",)),
     ("Willis Ski and Board", "https://www.willisskiandboard.com", ("sale", "clearance-sale")),
@@ -124,7 +126,22 @@ def store(name, base, handles):
     return shop
 
 
-STORES = tuple(store(*shop) for shop in SHOPS)
+# evo's own "snowboard-sale" collection is empty; its category collections hold
+# every marked-down board, boot and binding (2026-12-31: all 405 in its "sale"
+# collection, plus 4), as for Ski. They run to 51 pages, mostly "Snowboard &
+# Binding Packages": thousands of board + binding pairings, left out by type.
+EVO_TYPES = ("snowboards", "splitboards", "snowboard boots", "snowboard bindings", "splitboard bindings")
+
+
+def evo():
+    shop = store("evo", "https://www.evo.com", ("snowboards", "snowboard-boots", "snowboard-bindings"))
+    shop.own_vendor = "evo"
+    shop.only_types = frozenset(EVO_TYPES)
+    shop.max_pages = 90
+    return shop
+
+
+STORES = tuple(store(*shop) for shop in SHOPS) + (evo(),)
 
 
 def scrapers():
