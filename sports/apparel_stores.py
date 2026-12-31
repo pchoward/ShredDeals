@@ -37,6 +37,27 @@ def store(name, base, handles, own_vendor="", sport=None, require_tag=""):
     return shop
 
 
+# evo's clothing sales (2026-12-31): about 2,500 pieces, half of them street
+# clothes and surf, wake and gym wear. Each sport takes only the types made for it.
+EVO_SNOW = ("shell jackets", "shell pants", "insulated jackets", "insulated pants", "softshell jackets", "softshell pants",
+            "outerwear vests", "outerwear kits", "one piece suits", "down jackets", "synthetic jackets", "puffies",
+            "midlayer fleece", "midlayer bottoms", "long underwear tops", "long underwear bottoms", "long underwear sets",
+            "long underwear one piece", "beanies", "ski socks", "snowboard socks")
+EVO_BIKE = ("bike shorts", "liner shorts", "bike pants", "bike jackets", "bike bibs", "bike socks", "jerseys")
+
+
+# Its hats, socks and bike clothing aren't in the clothing sales (its bags and
+# accessories sale is empty), so their own collections are read too.
+_EVO_SNOW_SALES = ("mens-clothing-sale", "womens-clothing-sale", "kids-sale", "beanies", "ski-socks", "snowboard-socks")
+_EVO_BIKE_SALES = ("bike-clothing",)
+
+
+def evo(sport, types, handles):
+    shop = store("evo", "https://www.evo.com", handles, own_vendor="evo", sport=sport)
+    shop.only_types = frozenset(types)
+    return shop
+
+
 # Each store's sale collections that hold clothing (store probes, 2026-11-29).
 # A collection that fails to load (a guessed or ended one) is skipped while
 # another of the store's collections works (stores/shopify.py).
@@ -60,6 +81,7 @@ MTB = (
     store("Fasthouse", "https://www.fasthouse.com",
           ("youth-mountain-bike-gear-sale", "mens-mountain-bike-gear-sale")),  # its bike lines, not moto
     store("Endura", "https://www.endurasport.com", ("sale",), require_tag="discipline_Mountain Bike"),
+    evo(sports.MTB, EVO_BIKE, _EVO_BIKE_SALES),
 )
 
 
@@ -112,10 +134,10 @@ GEAR_SHOPS = {
 }
 # Apparel-only collections on top of those.
 EXTRA = {
-    "ski": lambda: (store("Dakine", "https://www.dakine.com", ("sale-snow",), sport=sports.SKI),),
+    "ski": lambda: (store("Dakine", "https://www.dakine.com", ("sale-snow",), sport=sports.SKI), evo(sports.SKI, EVO_SNOW, _EVO_SNOW_SALES)),
     "bmx": lambda: (),
     "skate": lambda: (),
-    "snowboard": lambda: (),
+    "snowboard": lambda: (evo(sports.SNOWBOARD, EVO_SNOW, _EVO_SNOW_SALES),),
 }
 
 
