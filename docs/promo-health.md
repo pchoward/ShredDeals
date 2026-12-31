@@ -7,8 +7,8 @@ Written by every promo check (`promo-check.yml`, `promo_health.py`). Last check:
 - Offers listed: 12 (6 from store mail).
 - Store pages read: 64 of 65.
 - Store page read issues: 1 blocked (distinguished from stores with no active promo).
-- Browser read: 8 read, 4 blocked, 0 failed.
-- Store mail: 207 mails from the last 45 days.
+- Browser read: 9 read, 3 blocked, 0 failed.
+- Store mail: 208 mails from the last 45 days.
 
 ## Offers now
 
@@ -33,6 +33,7 @@ Sale wording that gave no offer. Check whether it's a sale the rules miss; sign-
 
 | Where | Store | What | Sale word |
 |---|---|---|---|
+| Mail 2026-12-31 | Bicycle Warehouse | 2027 starts on two wheels | sitewide |
 | Mail 2026-12-29 | Zumiez | 70% off Accessories 🧢 🕶️ 🎒 | extra 25% |
 | Mail 2026-12-29 | Bicycle Warehouse | Year-End Clearance: Up to 55% off bikes & parts | sitewide |
 | Mail 2026-12-28 | Zumiez | Grab a Package Deal! 📦 | additional 50% |
@@ -43,6 +44,7 @@ Sale wording that gave no offer. Check whether it's a sale the rules miss; sign-
 | Mail 2026-12-26 | Zumiez | Clothing up to 60% off 🖤 | extra 25% |
 | Mail 2026-12-25 | Bicycle Warehouse | Merry Christmas from Bicycle Warehouse! | sitewide |
 | Browser | Christy Sports | https://www.christysports.com/learn/online-shopping-help/coupons-offers.html | coupon code |
+| Browser | Peter Glenn | https://www.peterglenn.com/ | in cart |
 | Browser | Source BMX US | https://us.sourcebmx.com/ | in cart |
 | Browser | Zumiez | https://www.zumiez.com/ | extra 25% |
 | Store page | 45NRTH | https://www.45nrth.com/ | in cart |
@@ -71,8 +73,8 @@ Stores that could not be read cleanly over plain HTTP (not counted as zero-promo
 ## Inbox
 
 - Worker intake (Worker `37697aac1768`): confirmation forwarding enabled; drop logging (`0005`) verified; 67 domains, 52 pinned Shopify shop IDs.
-- Received: **1** today, **49** in the last 7 days, **207** in the last 45 days.
-- Processed: **207** mails (13 welcome skipped, 3 confirmation notices, 46 yielded offers, 9 near misses in last 7d).
+- Received: **2** today, **50** in the last 7 days, **208** in the last 45 days.
+- Processed: **208** mails (13 welcome skipped, 3 confirmation notices, 46 yielded offers, 10 near misses in last 7d).
 - Published & excluded: **6** active email offers listed; 52 expired/stale and 0 welcome codes filtered out.
 - Rejected / intake alerts (30d): **3** (unknown_sender: 3).
 - Subscription coverage (66 stores): **26** active (<14d), **3** gone silent (>=14d), **37** never received (0 mails).
@@ -121,7 +123,7 @@ Stores that could not be read cleanly over plain HTTP (not counted as zero-promo
 | Zeitbike | never | 0 | — | 0 | never received |
 | Albe's BMX | 2026-12-24 | 4 | — | 0 | active |
 | Bern | 2026-12-18 | 1 | — | 0 | active |
-| Bicycle Warehouse | 2026-12-29 | 3 | — | 0 | active |
+| Bicycle Warehouse | 2026-12-31 | 4 | — | 0 | active |
 | Bikes Online | 2026-12-26 | 4 | — | 0 | active |
 | Cambria | 2026-12-27 | 11 | 2026-12-27 | 1 | active |
 | CCS | 2026-12-30 | 14 | — | 0 | active |
@@ -163,7 +165,7 @@ Stores that could not be read cleanly over plain HTTP (not counted as zero-promo
 | Competitive Cyclist | blocked | 0 |
 | Dan's Comp | blocked | 0 |
 | Jenson USA | blocked | 0 |
-| Peter Glenn | blocked | 0 |
+| Peter Glenn | ok | 1 |
 | SkateWarehouse | ok | 1 |
 | Source BMX US | ok | 2 |
 | Tactics | ok | 1 |
