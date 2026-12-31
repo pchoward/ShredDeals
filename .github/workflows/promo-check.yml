@@ -135,6 +135,13 @@ jobs:
           python promos.py
           if git diff --quiet -- promos.json; then echo "changed=false" >> "$GITHUB_OUTPUT"; else echo "changed=true" >> "$GITHUB_OUTPUT"; fi
 
+      # Sales the stores' homepages link to that no scraper reads
+      # (unread_sales.py, owner 2026-12-31). Never holds back the codes.
+      - name: List sale pages we don't read
+        continue-on-error: true
+        timeout-minutes: 8
+        run: python unread_sales.py
+
       - name: Commit and push
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
@@ -145,6 +152,7 @@ jobs:
           # The promo health report (Wave D, D-C4) is committed on its own
           # when nothing else changed.
           if [ -e docs/promo-health.md ]; then git add docs/promo-health.md; fi
+          if [ -e docs/unread-sales.md ]; then git add docs/unread-sales.md; fi
           git diff --quiet --cached && exit 0
           # The built pages, homepage and navigation/ are not committed: the
           # deploy builds them from this data (ci/build_site.py, track 8 step 2).
