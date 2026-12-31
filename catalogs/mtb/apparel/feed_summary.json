@@ -1,10 +1,10 @@
 {
-  "scanned_at": "2026-12-30T20:13:18+00:00",
+  "scanned_at": "2026-12-31T20:31:21+00:00",
   "stores": {
     "7mesh": {
-      "marked_down": 176,
+      "marked_down": 177,
       "products": 225,
-      "sold_out": 46,
+      "sold_out": 45,
       "unmapped_samples": {
         "(none)": [
           {
@@ -326,8 +326,8 @@
           ]
         }
       },
-      "marked_down": 395,
-      "products": 555,
+      "marked_down": 397,
+      "products": 556,
       "sold_out": 26,
       "unmapped_samples": {
         "Bags": [
@@ -433,25 +433,25 @@
         ],
         "Bikes - Full Suspension 29": [
           {
+            "name": "Specialized S-Works Stumpjumper 15 EVO Di2 (2026)",
+            "pct": 16,
+            "price": "9499.99",
+            "url": "https://www.bicyclewarehouse.com/products/stumpjumper-15-evo-comp-alloy-2027",
+            "was": "11300.00"
+          },
+          {
+            "name": "Specialized S-Works Stumpjumper 15 EVO (2026)",
+            "pct": 16,
+            "price": "9499.99",
+            "url": "https://www.bicyclewarehouse.com/products/tumpjumper-15-s-works-di2-2026",
+            "was": "11300.00"
+          },
+          {
             "name": "Specialized Epic 9 Pro",
             "pct": 4,
             "price": "11499.99",
             "url": "https://www.bicyclewarehouse.com/products/epic-9-pro",
             "was": "12000.00"
-          },
-          {
-            "name": "Specialized Epic 9 Expert",
-            "pct": 7,
-            "price": "6999.99",
-            "url": "https://www.bicyclewarehouse.com/products/epic-9-expert",
-            "was": "7500.00"
-          },
-          {
-            "name": "Giant Reign Advanced 2 (2025)",
-            "pct": 11,
-            "price": "3999.99",
-            "url": "https://www.bicyclewarehouse.com/products/reign-advanced-2-2025",
-            "was": "4499.99"
           }
         ],
         "Bikes - Hybrid": [
@@ -898,12 +898,12 @@
           8
         ],
         [
-          "Warmers",
-          7
+          "Bikes - Full Suspension 29",
+          8
         ],
         [
-          "Bikes - Full Suspension 29",
-          6
+          "Warmers",
+          7
         ],
         [
           "Headwear",
@@ -1034,7 +1034,7 @@
     "Bike Mart": {
       "excluded": {
         "0% off (< 20% for apparel)": {
-          "count": 48,
+          "count": 47,
           "samples": [
             {
               "name": "Swiftwick Aspire No Show Socks - Circuit Pewter Small",
@@ -1044,23 +1044,23 @@
               "was": "17.00"
             },
             {
-              "name": "Specialized 2021 Legacy Alpha Jacket Wmn",
-              "pct": 0,
-              "price": "274.99",
-              "url": "https://www.bikemart.com/products/2021-legacy-alpha-jacket-wmn",
-              "was": "275.00"
-            },
-            {
               "name": "Specialized 2021 Trail Short W/Liner Wmn",
               "pct": 0,
               "price": "119.99",
               "url": "https://www.bikemart.com/products/2021-trail-short-w-liner-wmn",
               "was": "120.00"
+            },
+            {
+              "name": "Specialized 2025 Graphic Relaxed Tee Ls",
+              "pct": 0,
+              "price": "54.99",
+              "url": "https://www.bikemart.com/products/2025-graphic-relaxed-tee-ls",
+              "was": "55.00"
             }
           ]
         },
         "10% off (< 20% for apparel)": {
-          "count": 195,
+          "count": 193,
           "samples": [
             {
               "name": "DeFeet Woolie Boolie 4\" D-Logo Socks - Charcoal",
@@ -1112,15 +1112,8 @@
           ]
         },
         "15% off (< 20% for apparel)": {
-          "count": 2,
+          "count": 1,
           "samples": [
-            {
-              "name": "Sockguy Leaves Wool Socks - Blue/Red/Yellow",
-              "pct": 15,
-              "price": "14.35",
-              "url": "https://www.bikemart.com/products/sockguy-leaves-wool-socks-blue-red-yellow",
-              "was": "16.95"
-            },
             {
               "name": "Sockguy Fall Y'all Wool Socks - Gray",
               "pct": 15,
@@ -1259,8 +1252,8 @@
           ]
         }
       },
-      "marked_down": 2871,
-      "products": 3638,
+      "marked_down": 2868,
+      "products": 3603,
       "sold_out": 87,
       "unmapped_samples": {
         "(none)": [
@@ -1472,6 +1465,13 @@
         ],
         "Exclude": [
           {
+            "name": "FOX Shock Pump",
+            "pct": 10,
+            "price": "35.00",
+            "url": "https://www.bikemart.com/products/fox-hp-shock-pump-350-psi",
+            "was": "39.00"
+          },
+          {
             "name": "Specialized Sticky Dots White N/A",
             "pct": 50,
             "price": "18.99",
@@ -1484,13 +1484,6 @@
             "price": "14.99",
             "url": "https://www.bikemart.com/products/specialized-elastic-loop-set-black-n-a",
             "was": "30.00"
-          },
-          {
-            "name": "Specialized 2023 Grizips Grip",
-            "pct": 20,
-            "price": "19.99",
-            "url": "https://www.bikemart.com/products/2023-grizips-grip",
-            "was": "25.00"
           }
         ],
         "Gloves and Liners": [
@@ -1502,21 +1495,28 @@
             "was": "51.99"
           },
           {
-            "name": "Specialized 2024 Bg Sport Gel Glove Lf Wmn",
-            "pct": 60,
-            "price": "11.99",
-            "url": "https://www.bikemart.com/products/2024-bg-sport-gel-glove-lf-wmn",
-            "was": "30.00"
-          },
-          {
             "name": "Trek Solstice XX-Large Black Glove",
             "pct": 91,
             "price": "2.93",
             "url": "https://www.bikemart.com/products/trek-solstice-xx-large-black-glove",
             "was": "32.99"
+          },
+          {
+            "name": "Trek Circuit X-Small Viper Red Glove",
+            "pct": 91,
+            "price": "3.93",
+            "url": "https://www.bikemart.com/products/trek-circuit-x-small-viper-red-glove",
+            "was": "43.99"
           }
         ],
         "Grips": [
+          {
+            "name": "ODI Rogue v2.1 Lock-On Grips",
+            "pct": 10,
+            "price": "28.80",
+            "url": "https://www.bikemart.com/products/odi-rogue-v2-1-lock-on-grips",
+            "was": "32.00"
+          },
           {
             "name": "ODI Reflex v2.1 Lock-On Grips",
             "pct": 10,
@@ -1530,13 +1530,6 @@
             "price": "13.46",
             "url": "https://www.bikemart.com/products/odi-hucker-grips",
             "was": "14.95"
-          },
-          {
-            "name": "ESI Racer's Edge Grips",
-            "pct": 5,
-            "price": "18.99",
-            "url": "https://www.bikemart.com/products/esi-racers-edge-grips",
-            "was": "19.99"
           }
         ],
         "Handlebars": [
@@ -1647,11 +1640,11 @@
             "was": "287.70"
           },
           {
-            "name": "Park Tool PRS-3.3 Deluxe Single Arm Repair Stand",
-            "pct": 26,
-            "price": "698.95",
-            "url": "https://www.bikemart.com/products/park-tool-prs-3-3-deluxe-single-arm-repair-stand",
-            "was": "943.32"
+            "name": "Park Tool PRS-33TT Tool Tray",
+            "pct": 25,
+            "price": "138.92",
+            "url": "https://www.bikemart.com/products/park-tool-prs-33tt-tool-tray",
+            "was": "185.22"
           }
         ],
         "Rims": [
@@ -1679,6 +1672,13 @@
         ],
         "Saddles": [
           {
+            "name": "WTB Koda Saddle - Black Women's",
+            "pct": 3,
+            "price": "62.95",
+            "url": "https://www.bikemart.com/products/wtb-koda-saddle",
+            "was": "64.95"
+          },
+          {
             "name": "Sunlite MX Juvenile Juvenile Steel None White 9x5.5`",
             "pct": 19,
             "price": "19.49",
@@ -1691,13 +1691,6 @@
             "price": "62.95",
             "url": "https://www.bikemart.com/products/wtb-pure-saddle-microfiber-black",
             "was": "64.95"
-          },
-          {
-            "name": "WTB Gravelier Saddle - Black",
-            "pct": 10,
-            "price": "94.95",
-            "url": "https://www.bikemart.com/products/wtb-gravelier-saddle",
-            "was": "104.95"
           }
         ],
         "Seatpost": [
@@ -1785,10 +1778,10 @@
             "was": "49.99"
           },
           {
-            "name": "Origin8 Everland MX/GX 25\u00b0 Stem Gravel/Road Headset",
+            "name": "Origin8 Pro Fit Stem Road/MTB Headset",
             "pct": 9,
             "price": "40.99",
-            "url": "https://www.bikemart.com/products/origin8-everland-mx-gx-25-stem-gravel-road-headset-6",
+            "url": "https://www.bikemart.com/products/origin8-pro-fit-stem-road-mtb-headset-33",
             "was": "44.99"
           }
         ],
@@ -1808,11 +1801,11 @@
             "was": "102.00"
           },
           {
-            "name": "Maxxis Aspen Tire - 29\" Tubeless",
+            "name": "WTB VelociRaptor Comp Tire - 26 x 2.1, Clincher Wire, Black",
             "pct": 9,
-            "price": "83.00",
-            "url": "https://www.bikemart.com/products/maxxis-aspen-tire-29-tubeless",
-            "was": "91.00"
+            "price": "29.95",
+            "url": "https://www.bikemart.com/products/wtb-velociraptor-comp-tire-26-x-2-1-clincher-wire-black",
+            "was": "32.95"
           }
         ],
         "Tube": [
@@ -1842,7 +1835,7 @@
       "unmapped_types": [
         [
           "Tires",
-          345
+          340
         ],
         [
           "Hubs",
@@ -1850,7 +1843,7 @@
         ],
         [
           "Stems",
-          96
+          97
         ],
         [
           "Grips",
@@ -1870,23 +1863,23 @@
         ],
         [
           "Exclude",
-          66
-        ],
-        [
-          "Gloves and Liners",
-          65
+          67
         ],
         [
           "Pedals",
-          59
+          65
+        ],
+        [
+          "Gloves and Liners",
+          62
         ],
         [
           "Tube",
-          57
+          56
         ],
         [
           "Repair Stands",
-          54
+          52
         ],
         [
           "Handlebars",
@@ -1925,12 +1918,12 @@
           30
         ],
         [
-          "Shoe",
-          28
+          "Saddles",
+          29
         ],
         [
-          "Saddles",
-          27
+          "Shoe",
+          28
         ],
         [
           "Bells & horns",
@@ -1945,12 +1938,12 @@
           19
         ],
         [
-          "Tubeless Tape",
+          "Chains",
           19
         ],
         [
-          "Chains",
-          18
+          "Tubeless Tape",
+          19
         ],
         [
           "Rear Derailleurs",
@@ -2021,15 +2014,7 @@
           9
         ],
         [
-          "Hybrid Bike",
-          8
-        ],
-        [
           "Air Compressor Tools",
-          8
-        ],
-        [
-          "Hex Wrench",
           8
         ],
         [
@@ -2041,7 +2026,7 @@
           8
         ],
         [
-          "Front Wheel",
+          "Hybrid Bike",
           7
         ],
         [
@@ -2057,6 +2042,10 @@
           7
         ],
         [
+          "Hex Wrench",
+          7
+        ],
+        [
           "Mirrors",
           7
         ],
@@ -2069,11 +2058,19 @@
           7
         ],
         [
+          "Torx Wrench",
+          6
+        ],
+        [
+          "Front Wheel",
+          6
+        ],
+        [
           "Pliers",
           6
         ],
         [
-          "Lock-On Grips",
+          "Disc Hose and Parts",
           6
         ],
         [
@@ -2089,10 +2086,6 @@
           5
         ],
         [
-          "Torx Wrench",
-          5
-        ],
-        [
           "Degreaser / Cleaner",
           5
         ],
@@ -2101,11 +2094,15 @@
           5
         ],
         [
-          "Road Frameset",
+          "Lock-On Grips",
           5
         ],
         [
-          "Disc Hose and Parts",
+          "Suspension Fork",
+          5
+        ],
+        [
+          "Road Frameset",
           5
         ],
         [
@@ -2173,10 +2170,6 @@
           4
         ],
         [
-          "Suspension Fork",
-          4
-        ],
-        [
           "Single speed conversion",
           4
         ],
@@ -2202,6 +2195,10 @@
         ],
         [
           "Number Plates",
+          3
+        ],
+        [
+          "Disc Brake & Lever",
           3
         ],
         [
@@ -2273,10 +2270,6 @@
           3
         ],
         [
-          "Bells and Horns",
-          2
-        ],
-        [
           "Pedal",
           2
         ],
@@ -2297,7 +2290,7 @@
           2
         ],
         [
-          "Disc Brake Calipers",
+          "Helmets",
           2
         ],
         [
@@ -2337,7 +2330,15 @@
           2
         ],
         [
+          "Dropper Posts",
+          2
+        ],
+        [
           "Wheels",
+          2
+        ],
+        [
+          "Disc Brake Calipers",
           2
         ],
         [
@@ -2350,10 +2351,6 @@
         ],
         [
           "Endurance Road Frameset",
-          2
-        ],
-        [
-          "Disc Brake & Lever",
           2
         ],
         [
@@ -2453,15 +2450,15 @@
           1
         ],
         [
+          "Single-Speed Conversion Kits",
+          1
+        ],
+        [
           "Ebike Light",
           1
         ],
         [
           "Tire & Tube Tools",
-          1
-        ],
-        [
-          "Single-Speed Conversion Kits",
           1
         ],
         [
@@ -2525,6 +2522,14 @@
           1
         ],
         [
+          "Combination Wrenches",
+          1
+        ],
+        [
+          "Frame Pump",
+          1
+        ],
+        [
           "Cycling Shoecovers",
           1
         ],
@@ -2561,6 +2566,10 @@
           1
         ],
         [
+          "Bells and Horns",
+          1
+        ],
+        [
           "Light part",
           1
         ],
@@ -2570,10 +2579,6 @@
         ],
         [
           "Trainers",
-          1
-        ],
-        [
-          "Helmets",
           1
         ],
         [
@@ -2634,10 +2639,6 @@
         ],
         [
           "Baskets and Accessories",
-          1
-        ],
-        [
-          "Dropper Posts",
           1
         ],
         [
@@ -2922,8 +2923,8 @@
           ]
         }
       },
-      "marked_down": 1393,
-      "products": 2201,
+      "marked_down": 1390,
+      "products": 2197,
       "sold_out": 6,
       "unmapped_samples": {
         "Anti-Pollution Masks": [
@@ -3517,11 +3518,11 @@
             "was": "110.00"
           },
           {
-            "name": "MT500 Burner Flat Shoes - Dreich Grey",
-            "pct": 50,
-            "price": "65.00",
-            "url": "https://www.endurasport.com/products/mt500-burner-flat-shoes-dreich-grey-re9503gd",
-            "was": "130.00"
+            "name": "MT500 Burner Clipless Shoes - Dreich Grey",
+            "pct": 40,
+            "price": "84.00",
+            "url": "https://www.endurasport.com/products/mt500-burner-clipless-shoes-dreich-grey-re9501gd",
+            "was": "140.00"
           }
         ]
       },
@@ -3546,8 +3547,8 @@
     },
     "Fanatik": {
       "marked_down": 17,
-      "products": 20,
-      "sold_out": 1,
+      "products": 19,
+      "sold_out": 0,
       "unmapped_samples": {
         "AM/Enduro Bikes": [
           {
@@ -3779,18 +3780,11 @@
           ]
         }
       },
-      "marked_down": 25,
-      "products": 26,
+      "marked_down": 24,
+      "products": 25,
       "sold_out": 1,
       "unmapped_samples": {
         "Gloves": [
-          {
-            "name": "Fasthouse A/C Elrod Air Youth Glove - White",
-            "pct": 38,
-            "price": "20.00",
-            "url": "https://www.fasthouse.com/products/a-c-elrod-air-youth-glove-white",
-            "was": "32.00"
-          },
           {
             "name": "Fasthouse Speed Style Akin Youth Glove - Black/Red",
             "pct": 50,
@@ -3803,7 +3797,7 @@
       "unmapped_types": [
         [
           "Gloves",
-          2
+          1
         ]
       ]
     },
@@ -3834,8 +3828,8 @@
           ]
         }
       },
-      "marked_down": 160,
-      "products": 163,
+      "marked_down": 161,
+      "products": 164,
       "sold_out": 3,
       "unmapped_samples": {
         "APPAREL/BOTTOMS/KNICKERS": [
@@ -4401,39 +4395,39 @@
           ]
         }
       },
-      "marked_down": 162,
+      "marked_down": 161,
       "products": 174,
-      "sold_out": 12,
+      "sold_out": 13,
       "unmapped_samples": {
         "(none)": [
-          {
-            "name": "Shredly Glove : Krisie",
-            "pct": 62,
-            "price": "10.98",
-            "url": "https://shredly.com/products/glove-krisie",
-            "was": "29.00"
-          },
           {
             "name": "Shredly Headband Trio",
             "pct": 50,
             "price": "9.98",
             "url": "https://shredly.com/products/headband-trio-1",
             "was": "20.00"
+          },
+          {
+            "name": "Shredly Glove : Krisie",
+            "pct": 62,
+            "price": "10.98",
+            "url": "https://shredly.com/products/glove-krisie",
+            "was": "29.00"
           }
         ],
         "BT 3/4": [
-          {
-            "name": "Shredly Beyond Tech 3/4 : Abby",
-            "pct": 40,
-            "price": "46.80",
-            "url": "https://shredly.com/products/beyond-tech-3-4-abby",
-            "was": "78.00"
-          },
           {
             "name": "Shredly Beyond Tech 3/4 : Bella II",
             "pct": 40,
             "price": "46.80",
             "url": "https://shredly.com/products/beyond-tech-3-4-bella-ii",
+            "was": "78.00"
+          },
+          {
+            "name": "Shredly Beyond Tech 3/4 : Deep Sea Ombre",
+            "pct": 40,
+            "price": "46.80",
+            "url": "https://shredly.com/products/beyond-tech-3-4-deep-sea-ombre",
             "was": "78.00"
           },
           {
@@ -4446,17 +4440,17 @@
         ],
         "BT Long Sleeve": [
           {
-            "name": "SHREDLY x Marley Blonsky : Beyond Tech Long Sleeve : Citron",
-            "pct": 60,
-            "price": "34.98",
-            "url": "https://shredly.com/products/shredly-x-marley-blonsky-beyond-tech-long-sleeve-citron-1",
-            "was": "88.00"
-          },
-          {
             "name": "Shredly Beyond Tech : Long Sleeve : Noir",
             "pct": 40,
             "price": "52.80",
             "url": "https://shredly.com/products/beyond-tech-long-sleeve-noir",
+            "was": "88.00"
+          },
+          {
+            "name": "SHREDLY x Marley Blonsky : Beyond Tech Long Sleeve : Citron",
+            "pct": 60,
+            "price": "34.98",
+            "url": "https://shredly.com/products/shredly-x-marley-blonsky-beyond-tech-long-sleeve-citron-1",
             "was": "88.00"
           }
         ],
@@ -4478,13 +4472,6 @@
         ],
         "Biker Cham": [
           {
-            "name": "Shredly Biker Cham : Citron",
-            "pct": 60,
-            "price": "42.98",
-            "url": "https://shredly.com/products/biker-cham-citron",
-            "was": "108.00"
-          },
-          {
             "name": "Shredly Biker Cham 2.0 : Deep Sea Green",
             "pct": 40,
             "price": "64.80",
@@ -4497,21 +4484,28 @@
             "price": "42.98",
             "url": "https://shredly.com/products/biker-cham-noir-shimmer",
             "was": "108.00"
+          },
+          {
+            "name": "Shredly Biker Cham : Citron",
+            "pct": 60,
+            "price": "42.98",
+            "url": "https://shredly.com/products/biker-cham-citron",
+            "was": "108.00"
           }
         ],
         "Bralette": [
-          {
-            "name": "Shredly Just Ruffle It Bra : Citron",
-            "pct": 71,
-            "price": "16.98",
-            "url": "https://shredly.com/products/just-ruffle-it-bra-citron",
-            "was": "58.00"
-          },
           {
             "name": "Shredly Just Ruffle It Bra : Nebula Pink Shimmer",
             "pct": 71,
             "price": "16.98",
             "url": "https://shredly.com/products/just-ruffle-it-bra-nebula-pink-shimmer",
+            "was": "58.00"
+          },
+          {
+            "name": "Shredly Just Ruffle It Bra : Citron",
+            "pct": 71,
+            "price": "16.98",
+            "url": "https://shredly.com/products/just-ruffle-it-bra-citron",
             "was": "58.00"
           }
         ],
@@ -4544,17 +4538,17 @@
         ],
         "Leggings": [
           {
-            "name": "Shredly Explorer Legging : Midnight",
-            "pct": 40,
-            "price": "58.80",
-            "url": "https://shredly.com/products/biker-legging-midnight",
-            "was": "98.00"
-          },
-          {
             "name": "Shredly Explorer Legging : Noir Shimmer",
             "pct": 40,
             "price": "58.80",
             "url": "https://shredly.com/products/biker-legging-noir-shimmer",
+            "was": "98.00"
+          },
+          {
+            "name": "Shredly Explorer Legging : Midnight",
+            "pct": 40,
+            "price": "58.80",
+            "url": "https://shredly.com/products/biker-legging-midnight",
             "was": "98.00"
           }
         ],
@@ -4569,13 +4563,6 @@
         ],
         "Mountain Bike Gear Bag": [
           {
-            "name": "Shredly Tote It All Bag : Kaiholo",
-            "pct": 60,
-            "price": "30.98",
-            "url": "https://shredly.com/products/tote-it-all-bag-kaiholo",
-            "was": "78.00"
-          },
-          {
             "name": "Shredly Upcycled Gear Sack : Raya",
             "pct": 25,
             "price": "10.50",
@@ -4588,6 +4575,13 @@
             "price": "10.50",
             "url": "https://shredly.com/products/upcycled-gear-sack-graciela",
             "was": "14.00"
+          },
+          {
+            "name": "Shredly Tote It All Bag : Kaiholo",
+            "pct": 60,
+            "price": "30.98",
+            "url": "https://shredly.com/products/tote-it-all-bag-kaiholo",
+            "was": "78.00"
           }
         ],
         "Scrunchie": [
@@ -4610,24 +4604,24 @@
         ],
         "Trail Romper": [
           {
-            "name": "Shredly Trail Romper : Clay Stars",
-            "pct": 60,
-            "price": "54.98",
-            "url": "https://shredly.com/products/trail-romper-clay-stars",
-            "was": "138.00"
-          },
-          {
-            "name": "Shredly Trail Romper : Galaxy Splatter",
-            "pct": 60,
-            "price": "54.98",
-            "url": "https://shredly.com/products/trail-romper-galaxy-splatter",
-            "was": "138.00"
-          },
-          {
-            "name": "Shredly Trail Romper : Midnight",
+            "name": "Shredly Droptail Trail Romper : Deep Sea Green",
             "pct": 40,
             "price": "82.80",
-            "url": "https://shredly.com/products/trail-romper-midnight",
+            "url": "https://shredly.com/products/trail-romper-deep-sea-green",
+            "was": "138.00"
+          },
+          {
+            "name": "Shredly Droptail Trail Romper : Mimi II",
+            "pct": 40,
+            "price": "82.80",
+            "url": "https://shredly.com/products/trail-romper-mimi-ii",
+            "was": "138.00"
+          },
+          {
+            "name": "Shredly Droptail Trail Romper : Nebula Pink",
+            "pct": 40,
+            "price": "82.80",
+            "url": "https://shredly.com/products/trail-romper-nebula-pink",
             "was": "138.00"
           }
         ],
@@ -4666,7 +4660,7 @@
           3
         ],
         [
-          "Bralette",
+          "Bicycle Gloves",
           2
         ],
         [
@@ -4674,11 +4668,7 @@
           2
         ],
         [
-          "Youth Top",
-          2
-        ],
-        [
-          "(none)",
+          "Bralette",
           2
         ],
         [
@@ -4686,7 +4676,11 @@
           2
         ],
         [
-          "Bicycle Gloves",
+          "(none)",
+          2
+        ],
+        [
+          "Youth Top",
           2
         ],
         [
@@ -4694,7 +4688,11 @@
           1
         ],
         [
-          "Long Sleeve",
+          "Jumpsuit",
+          1
+        ],
+        [
+          "Scrunchie",
           1
         ],
         [
@@ -4702,15 +4700,11 @@
           1
         ],
         [
-          "Jumpsuit",
-          1
-        ],
-        [
           "Hipster Cham",
           1
         ],
         [
-          "Scrunchie",
+          "Long Sleeve",
           1
         ]
       ]
@@ -4972,6 +4966,121 @@
         [
           "Crankset",
           1
+        ]
+      ]
+    },
+    "evo": {
+      "excluded": {
+        "10% off (< 20% for apparel)": {
+          "count": 3,
+          "samples": [
+            {
+              "name": "Arc'teryx Rhoam Hybrid Jacket",
+              "pct": 10,
+              "price": "405.00",
+              "url": "https://www.evo.com/products/282426-arc-teryx-rhoam-hybrid-jacket",
+              "was": "450.00"
+            },
+            {
+              "name": "Arc'teryx Rhoam Pants",
+              "pct": 10,
+              "price": "252.00",
+              "url": "https://www.evo.com/products/282428-arc-teryx-rhoam-pants",
+              "was": "280.00"
+            },
+            {
+              "name": "7Mesh Guardian Apex Pants - Women's",
+              "pct": 10,
+              "price": "358.95",
+              "url": "https://www.evo.com/products/285331-7mesh-guardian-apex-pants-women-s",
+              "was": "400.00"
+            }
+          ]
+        },
+        "another sport's clothing": {
+          "count": 1,
+          "samples": [
+            {
+              "name": "Club Ride Mountain Surf 12\" Shorts",
+              "pct": 43,
+              "price": "50.95",
+              "url": "https://www.evo.com/products/235580-club-ride-mountain-surf-12-shorts",
+              "was": "89.95"
+            }
+          ]
+        },
+        "not clothing we list": {
+          "count": 1,
+          "samples": [
+            {
+              "name": "Santa Cruz Patch Hoodie",
+              "pct": 39,
+              "price": "52.24",
+              "url": "https://www.evo.com/products/260891-santa-cruz-patch-hoodie",
+              "was": "85.00"
+            }
+          ]
+        }
+      },
+      "marked_down": 311,
+      "products": 1444,
+      "sold_out": 769,
+      "unmapped_samples": {
+        "Bike Shoes": [
+          {
+            "name": "Giro Chamber II Bike Shoes",
+            "pct": 67,
+            "price": "49.49",
+            "url": "https://www.evo.com/products/137077-giro-chamber-ii-bike-shoes",
+            "was": "150.00"
+          },
+          {
+            "name": "Five Ten Trailcross XT Shoes",
+            "pct": 40,
+            "price": "96.00",
+            "url": "https://www.evo.com/products/231714-five-ten-trailcross-xt-shoes",
+            "was": "160.00"
+          },
+          {
+            "name": "Specialized 2FO Method Mountain Bike Shoes",
+            "pct": 50,
+            "price": "49.99",
+            "url": "https://www.evo.com/products/253654-specialized-2fo-method-mountain-bike-shoes",
+            "was": "99.99"
+          }
+        ],
+        "Shirts": [
+          {
+            "name": "evo Trail Pocket T-Shirt",
+            "pct": 60,
+            "price": "19.95",
+            "url": "https://www.evo.com/products/258491-evo-trail-pocket-t-shirt",
+            "was": "49.95"
+          },
+          {
+            "name": "Troy Lee Designs Skyline Short-Sleeve Ride Tee",
+            "pct": 40,
+            "price": "31.80",
+            "url": "https://www.evo.com/products/259847-troy-lee-designs-skyline-short-sleeve-ride-tee",
+            "was": "53.00"
+          },
+          {
+            "name": "Wild Rye Graphic Tee - Women's",
+            "pct": 64,
+            "price": "16.20",
+            "url": "https://www.evo.com/products/257232-wild-rye-graphic-tee-women-s",
+            "was": "45.00"
+          }
+        ]
+      },
+      "unmapped_types": [
+        [
+          "Shirts",
+          49
+        ],
+        [
+          "Bike Shoes",
+          36
         ]
       ]
     }
