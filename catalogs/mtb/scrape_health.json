@@ -100546,14 +100546,14 @@
           }
         },
         "Bikes Online_Bikes": {
-          "count": 62,
+          "count": 60,
           "failed": false,
           "diagnostics": {
             "expected_count": 62.5,
             "baseline_samples": 14,
             "median_absolute_deviation": 0.5,
-            "actual_count": 62,
-            "percentage_change": -0.8,
+            "actual_count": 60,
+            "percentage_change": -4.0,
             "reason": "normal_variation"
           }
         },
@@ -100730,15 +100730,15 @@
           }
         },
         "Cambria_Drivetrain": {
-          "count": 223,
+          "count": 222,
           "failed": false,
           "diagnostics": {
             "expected_count": 191.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 2.0,
             "rule_excluded": 40,
-            "actual_count": 223,
-            "percentage_change": 16.8,
+            "actual_count": 222,
+            "percentage_change": 16.2,
             "reason": "normal_variation"
           }
         },
@@ -100936,27 +100936,27 @@
           }
         },
         "Colorado Cyclist_Protection": {
-          "count": 197,
+          "count": 200,
           "failed": false,
           "diagnostics": {
             "expected_count": 199.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 1.0,
             "rule_excluded": 2,
-            "actual_count": 197,
-            "percentage_change": -1.0,
+            "actual_count": 200,
+            "percentage_change": 0.5,
             "reason": "normal_variation"
           }
         },
         "Colorado Cyclist_Tires": {
-          "count": 418,
+          "count": 419,
           "failed": false,
           "diagnostics": {
             "expected_count": 421.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 0.5,
-            "actual_count": 418,
-            "percentage_change": -0.7,
+            "actual_count": 419,
+            "percentage_change": -0.5,
             "reason": "normal_variation"
           }
         },
@@ -103318,14 +103318,14 @@
           }
         }
       },
-      "scanned_at": "2026-12-31T02:20:34+00:00",
+      "scanned_at": "2026-12-31T06:48:48+00:00",
       "feeds": {
         "Worldwide Cyclery": 75,
         "Fanatik": 4165,
         "Mike's Bikes": 4557,
         "Cambria": 8016,
         "Bikes Online": 963,
-        "Colorado Cyclist": 3427,
+        "Colorado Cyclist": 3426,
         "Troy Lee Designs": 209,
         "Alpinestars": 450,
         "Demon": 214,
@@ -103340,7 +103340,7 @@
         "45NRTH": 56,
         "The Lost Co.": 946,
         "Bicycle Warehouse": 558,
-        "Bike Mart": 2277,
+        "Bike Mart": 2279,
         "The Path": 77,
         "Stash Cycles": 4,
         "evo": 5518
@@ -103410,7 +103410,7 @@
     },
     "Bikes Online_Bikes": {
       "date": "2026-12-31",
-      "count": 62
+      "count": 60
     },
     "Bikes Online_Brakes": {
       "date": "2026-12-31",
@@ -103450,11 +103450,11 @@
     },
     "Colorado Cyclist_Protection": {
       "date": "2026-12-31",
-      "count": 197
+      "count": 200
     },
     "Colorado Cyclist_Tires": {
       "date": "2026-12-31",
-      "count": 418
+      "count": 419
     },
     "Cambria_Protection": {
       "date": "2026-12-31",
@@ -103530,7 +103530,7 @@
     },
     "Cambria_Drivetrain": {
       "date": "2026-12-31",
-      "count": 223
+      "count": 222
     },
     "Cambria_Forks & Shocks": {
       "date": "2026-12-31",
@@ -108069,7 +108069,7 @@
       },
       {
         "date": "2026-12-31",
-        "count": 62
+        "count": 60
       }
     ],
     "Bikes Online_Brakes": [
@@ -108939,7 +108939,7 @@
       },
       {
         "date": "2026-12-31",
-        "count": 223
+        "count": 222
       }
     ],
     "Cambria_Forks & Shocks": [
@@ -109925,7 +109925,7 @@
       },
       {
         "date": "2026-12-31",
-        "count": 197
+        "count": 200
       }
     ],
     "Colorado Cyclist_Tires": [
@@ -109983,7 +109983,7 @@
       },
       {
         "date": "2026-12-31",
-        "count": 418
+        "count": 419
       }
     ],
     "Colorado Cyclist_Tools & Care": [
