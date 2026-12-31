@@ -1,91 +1,27 @@
 {
-  "checked_at": "2026-12-30T15:47:30+00:00",
+  "checked_at": "2026-12-31T01:46:22+00:00",
   "counts": {
-    "action": 1,
-    "watch": 9
+    "action": 2,
+    "watch": 0
   },
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "findings": [
     {
       "key": "CCS_Decks",
       "kind": "held",
-      "level": "watch",
+      "level": "action",
       "reason": "empty_catalog_drop",
-      "runs": 1,
+      "runs": 2,
       "store": "CCS"
-    },
-    {
-      "key": "SkateWarehouse_Accessories",
-      "kind": "held",
-      "level": "watch",
-      "reason": "whole_store_empty",
-      "runs": 1,
-      "store": "SkateWarehouse"
-    },
-    {
-      "key": "SkateWarehouse_Bearings",
-      "kind": "held",
-      "level": "watch",
-      "reason": "whole_store_empty",
-      "runs": 1,
-      "store": "SkateWarehouse"
-    },
-    {
-      "key": "SkateWarehouse_Completes",
-      "kind": "held",
-      "level": "watch",
-      "reason": "whole_store_empty",
-      "runs": 1,
-      "store": "SkateWarehouse"
-    },
-    {
-      "key": "SkateWarehouse_Decks",
-      "kind": "held",
-      "level": "watch",
-      "reason": "whole_store_empty",
-      "runs": 1,
-      "store": "SkateWarehouse"
-    },
-    {
-      "key": "SkateWarehouse_Packs",
-      "kind": "held",
-      "level": "watch",
-      "reason": "whole_store_empty",
-      "runs": 1,
-      "store": "SkateWarehouse"
-    },
-    {
-      "key": "SkateWarehouse_Protection",
-      "kind": "held",
-      "level": "watch",
-      "reason": "scrape_failed",
-      "runs": 1,
-      "store": "SkateWarehouse"
-    },
-    {
-      "key": "SkateWarehouse_Sneakers",
-      "kind": "held",
-      "level": "watch",
-      "reason": "whole_store_empty",
-      "runs": 1,
-      "store": "SkateWarehouse"
     },
     {
       "key": "SkateWarehouse_Trucks",
       "kind": "held",
       "level": "action",
-      "reason": "whole_store_empty",
-      "runs": 13,
-      "store": "SkateWarehouse"
-    },
-    {
-      "key": "SkateWarehouse_Wheels",
-      "kind": "held",
-      "level": "watch",
-      "reason": "whole_store_empty",
-      "runs": 1,
+      "reason": "partial_catalog_drop",
+      "runs": 14,
       "store": "SkateWarehouse"
     }
   ],
-  "last_scrape": "2026-12-30T15:03:16+00:00"
+  "last_scrape": "2026-12-31T01:10:29+00:00"
 }

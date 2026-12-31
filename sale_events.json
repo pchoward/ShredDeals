@@ -36,7 +36,7 @@
           "cut_high": 20,
           "cut_low": 14,
           "deals": {
-            "deals": 406,
+            "deals": 391,
             "high": 40,
             "low": 12,
             "max_off": 71,
@@ -50,11 +50,11 @@
             }
           ],
           "kind": "sale",
-          "listings": 120,
+          "listings": 118,
           "moment": "Christmas",
           "start": "2026-12-29",
           "steps": [],
-          "tracked": 354,
+          "tracked": 352,
           "uniform": false
         }
       ]
@@ -124,10 +124,10 @@
           "cut_high": 19,
           "cut_low": 14,
           "deals": {
-            "deals": 97,
-            "high": 35,
+            "deals": 105,
+            "high": 40,
             "low": 25,
-            "max_off": 48,
+            "max_off": 50,
             "uniform": null
           },
           "end": null,
@@ -135,13 +135,23 @@
             {
               "from": "2026-12-23",
               "text": "up to 48% off (most 25-35%)"
+            },
+            {
+              "from": "2026-12-31",
+              "text": "up to 50% off (most 25-40%)"
             }
           ],
           "kind": "sale",
           "listings": 14,
           "moment": "Christmas",
           "start": "2026-12-23",
-          "steps": [],
+          "steps": [
+            {
+              "cut": 17,
+              "from": "2026-12-31",
+              "listings": 20
+            }
+          ],
           "tracked": 84,
           "uniform": false
         }
@@ -302,11 +312,11 @@
           "cut_low": 14,
           "end": "2026-11-20",
           "kind": "sale",
-          "listings": 24,
+          "listings": 21,
           "moment": "",
           "start": null,
           "steps": [],
-          "tracked": 163,
+          "tracked": 160,
           "uniform": false
         },
         {
@@ -319,7 +329,7 @@
           "moment": "Black Friday / Cyber Week",
           "start": "2026-11-26",
           "steps": [],
-          "tracked": 339,
+          "tracked": 336,
           "uniform": false
         },
         {
@@ -407,5 +417,5 @@
       "events": []
     }
   },
-  "updated": "2026-12-30"
+  "updated": "2026-12-31"
 }
