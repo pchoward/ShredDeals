@@ -20,11 +20,11 @@
           "cut_low": 17,
           "end": "2026-12-02",
           "kind": "sale",
-          "listings": 144,
+          "listings": 143,
           "moment": "",
           "start": null,
           "steps": [],
-          "tracked": 189,
+          "tracked": 188,
           "uniform": true
         },
         {
@@ -46,11 +46,11 @@
             }
           ],
           "kind": "sale",
-          "listings": 139,
+          "listings": 138,
           "moment": "",
           "start": "2026-12-04",
           "steps": [],
-          "tracked": 189,
+          "tracked": 188,
           "uniform": true
         }
       ]
@@ -63,7 +63,37 @@
     },
     "Willis Ski and Board": {
       "events": []
+    },
+    "evo": {
+      "events": [
+        {
+          "cut": 10,
+          "cut_high": 19,
+          "cut_low": 9,
+          "deals": {
+            "deals": 984,
+            "high": 55,
+            "low": 40,
+            "max_off": 81,
+            "uniform": null
+          },
+          "end": null,
+          "headlines": [
+            {
+              "from": "2027-01-01",
+              "text": "up to 81% off (most 40-55%)"
+            }
+          ],
+          "kind": "sale",
+          "listings": 368,
+          "moment": "New Year",
+          "start": "2027-01-01",
+          "steps": [],
+          "tracked": 927,
+          "uniform": false
+        }
+      ]
     }
   },
-  "updated": "2026-12-31"
+  "updated": "2027-01-01"
 }

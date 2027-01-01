@@ -67,7 +67,7 @@
             "max_off": 74,
             "uniform": 52
           },
-          "end": null,
+          "end": "2027-01-01",
           "headlines": [
             {
               "from": "2026-12-26",
@@ -86,7 +86,37 @@
     },
     "Worldwide Cyclery": {
       "events": []
+    },
+    "evo": {
+      "events": [
+        {
+          "cut": 19,
+          "cut_high": 19,
+          "cut_low": 10,
+          "deals": {
+            "deals": 207,
+            "high": 59,
+            "low": 40,
+            "max_off": 82,
+            "uniform": null
+          },
+          "end": null,
+          "headlines": [
+            {
+              "from": "2027-01-01",
+              "text": "up to 82% off (most 40-59%)"
+            }
+          ],
+          "kind": "sale",
+          "listings": 113,
+          "moment": "New Year",
+          "start": "2027-01-01",
+          "steps": [],
+          "tracked": 205,
+          "uniform": true
+        }
+      ]
     }
   },
-  "updated": "2026-12-31"
+  "updated": "2027-01-01"
 }
