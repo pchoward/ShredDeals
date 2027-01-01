@@ -95,6 +95,24 @@ class TacticsCodeTests(unittest.TestCase):
         self.assertEqual(promos.describe(found[0]), "20% off with code BFCM26, until Dec 1")
 
 
+
+class Decisions20270101Tests(unittest.TestCase):
+    """Store monitor, 2027-01-01: SkateWarehouse clearance trucks (14 -> 7),
+    Tactics' BMX protection (all full price) and Tactics snowboards (12 -> 3)
+    shrank for good; the guard had held them since mid-December."""
+
+    def test_the_smaller_sales_go_through(self):
+        for key, usual, now in (("SkateWarehouse_Trucks", 14, 7), ("Tactics_Protection", 5, 0),
+                                ("Tactics_Snowboards", 12, 3)):
+            self.assertEqual(health.ACCEPTED_DROPS[key], "2027-01-01")
+            runs = [{"date": f"2026-12-{day:02d}", "results": {key: {"count": usual}}} for day in range(1, 16)]
+            runs += [{"date": f"2026-12-{day:02d}", "results": {key: {"count": 0, "failed": True}}}
+                     for day in range(16, 32)]
+            result = health.assess_run({key: [{}] * now}, [], {"runs": runs}, "2027-01-02")[key]
+            self.assertFalse(result["failed"], key)
+            self.assertEqual(result["count"], now)
+
+
 if __name__ == "__main__":
     unittest.main()
 
@@ -183,7 +201,8 @@ class Decisions20261204Tests(unittest.TestCase):
                 "evo_Poles": (27, 12), "Fanatik_Pedals": (13, 6), "Mike's Bikes_Tools & Care": (53, 22),
                 "The Lost Co._Pedals": (36, 2), "The Lost Co._Wheels": (44, 13)}
         for key, (usual, now) in keys.items():
-            self.assertEqual(health.ACCEPTED_DROPS[key], "2026-12-04")
+            # Tactics_Protection was accepted again on 2027-01-01.
+            self.assertGreaterEqual(health.ACCEPTED_DROPS[key], "2026-12-04")
             runs = [{"date": f"2026-11-{day:02d}", "results": {key: {"count": usual}}} for day in range(15, 31)]
             runs += [{"date": f"2026-12-0{day}", "results": {key: {"count": 0, "failed": True, "suspect": True}}}
                      for day in (2, 3)]

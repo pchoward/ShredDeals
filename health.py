@@ -83,7 +83,7 @@ ACCEPTED_DROPS = {
        for part in ("Bikes", "Frames & Forks", "Steering", "Drivetrain", "Wheels", "Wheel Parts", "Tires",
                     "Seating", "Braking", "Tools & Care", "Protection", "Packs")},
     "Tactics_Trucks": "2026-12-04",
-    "Tactics_Protection": "2026-12-04",
+    "Tactics_Protection": "2027-01-01",  # again 2027-01-01: see below
     "evo_Poles": "2026-12-04",
     "Fanatik_Pedals": "2026-12-04",
     "Mike's Bikes_Tools & Care": "2026-12-04",
@@ -97,6 +97,16 @@ ACCEPTED_DROPS = {
     # run) but shows no product links and no prices; the guard was holding
     # 4 OJ wheels from before.
     "CCS_Wheels": "2026-12-10",
+    # Store monitor, 2027-01-01: three sales shrank for good and the guard held
+    # the old listings for two weeks, each read being complete:
+    # * (Tactics_Protection, above) its BMX protection sale ended again.
+    # * SkateWarehouse's clearance trucks page loads and gives 7 trucks (12
+    #   before filters) every run since 12-18, after 14 through 12-15.
+    # * Tactics' BMX protection sale page shows 41 tiles, all at full price.
+    # * Tactics' snowboard sale reads both pages and gives 3 boards (6 before
+    #   filters), down from 12-14 before 12-20.
+    "SkateWarehouse_Trucks": "2027-01-01",
+    "Tactics_Snowboards": "2027-01-01",
 }
 # A sale that ends is not a broken read (owner, 2026-12-04: "Yes" to letting
 # the guard spot ended sales itself, after three nights of accepting Black
