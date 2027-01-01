@@ -6486,35 +6486,32 @@
       "fill": {
         "CCS_Accessories": {
           "fields": {
-            "image": 1.0
+            "image": 1.0,
+            "retained_since": 1.0
           },
           "items": 30
         },
         "CCS_Completes": {
           "fields": {
             "image": 1.0,
+            "retained_since": 1.0,
             "wheelbase": 0.988
           },
           "items": 165
-        },
-        "CCS_Decks": {
-          "fields": {
-            "image": 1.0,
-            "versions": 0.167
-          },
-          "items": 12
         },
         "CCS_Protection": {
           "fields": {
             "image": 1.0,
             "protection_sizes": 0.579,
-            "protection_type": 1.0
+            "protection_type": 1.0,
+            "retained_since": 1.0
           },
           "items": 19
         },
         "CCS_Sneakers": {
           "fields": {
             "image": 1.0,
+            "retained_since": 1.0,
             "shoe_sizes": 1.0
           },
           "items": 165
@@ -6545,6 +6542,7 @@
           "fields": {
             "discount_source": 1.0,
             "image": 1.0,
+            "retained_since": 1.0,
             "wheelbase": 0.455,
             "width": 1.0,
             "widths": 1.0
@@ -6556,6 +6554,7 @@
             "discount_source": 1.0,
             "image": 1.0,
             "link": 0.007,
+            "retained_since": 1.0,
             "shoe_sizes": 1.0
           },
           "items": 134
@@ -6583,6 +6582,7 @@
           "fields": {
             "discount_source": 1.0,
             "image": 1.0,
+            "retained_since": 1.0,
             "shoe_sizes": 1.0,
             "versions": 0.012
           },
@@ -6591,7 +6591,8 @@
         "NHS_Accessories": {
           "fields": {
             "discount_source": 1.0,
-            "image": 1.0
+            "image": 1.0,
+            "retained_since": 1.0
           },
           "items": 10
         },
@@ -6599,6 +6600,7 @@
           "fields": {
             "discount_source": 1.0,
             "image": 1.0,
+            "retained_since": 1.0,
             "truck_sizes": 1.0
           },
           "items": 12
@@ -6610,6 +6612,7 @@
             "discount_source": 1.0,
             "durometers": 1.0,
             "image": 1.0,
+            "retained_since": 1.0,
             "spec_conflicts": 0.091
           },
           "items": 11
@@ -6618,6 +6621,7 @@
           "fields": {
             "discount_source": 1.0,
             "image": 1.0,
+            "retained_since": 1.0,
             "shoe_sizes": 1.0,
             "width": 0.01
           },
@@ -6642,14 +6646,13 @@
         },
         "SkateWarehouse_Wheels": {
           "fields": {
-            "diameter_mm": 0.667,
-            "diameters_mm": 0.667,
+            "diameter_mm": 0.727,
+            "diameters_mm": 0.727,
             "durometers": 1.0,
             "image": 1.0,
-            "retained_since": 0.083,
-            "versions": 0.25
+            "versions": 0.273
           },
-          "items": 12
+          "items": 11
         },
         "SoCal_Protection": {
           "fields": {
@@ -6663,6 +6666,7 @@
           "fields": {
             "discount_source": 1.0,
             "image": 1.0,
+            "retained_since": 1.0,
             "size": 0.188,
             "spec_conflicts": 0.083,
             "wheelbase": 0.833,
@@ -6676,6 +6680,7 @@
           "fields": {
             "discount_source": 1.0,
             "image": 1.0,
+            "retained_since": 1.0,
             "size": 0.98,
             "wheelbase": 0.804,
             "width": 1.0,
@@ -6687,6 +6692,7 @@
           "fields": {
             "discount_source": 1.0,
             "image": 1.0,
+            "retained_since": 1.0,
             "size": 1.0,
             "spec_conflicts": 0.007,
             "wheelbase": 0.924,
@@ -6699,6 +6705,7 @@
           "fields": {
             "discount_source": 1.0,
             "image": 1.0,
+            "retained_since": 1.0,
             "shoe_sizes": 1.0,
             "width": 0.039
           },
@@ -6708,6 +6715,7 @@
           "fields": {
             "discount_source": 1.0,
             "image": 1.0,
+            "retained_since": 1.0,
             "width": 1.0
           },
           "items": 14
@@ -6718,7 +6726,8 @@
             "diameters_mm": 1.0,
             "discount_source": 1.0,
             "durometers": 1.0,
-            "image": 1.0
+            "image": 1.0,
+            "retained_since": 1.0
           },
           "items": 25
         },
@@ -6737,7 +6746,7 @@
             "image": 1.0,
             "width": 0.024
           },
-          "items": 552
+          "items": 548
         },
         "Triple 8_Protection": {
           "fields": {
@@ -6756,7 +6765,7 @@
             "width": 1.0,
             "widths": 1.0
           },
-          "items": 270
+          "items": 268
         },
         "Zumiez_Packs": {
           "fields": {
@@ -6770,16 +6779,16 @@
         "Zumiez_Sneakers": {
           "fields": {
             "image": 1.0,
-            "stock": 0.972
+            "stock": 1.0
           },
           "items": 36
         },
         "Zumiez_Trucks": {
           "fields": {
             "image": 1.0,
-            "width": 0.386
+            "width": 0.37
           },
-          "items": 44
+          "items": 46
         },
         "Zumiez_Wheels": {
           "fields": {
