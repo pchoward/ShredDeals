@@ -9,6 +9,7 @@ name: Scraper - Apparel
 on:
   schedule:
     - cron: '11 13 * * *'  # a quiet hour: clear of Skate's backups (12:41, 15:47)
+    - cron: '17 22 * * *'  # backup: scrapes only if today's (US Eastern) run failed or the stores refused it
   workflow_dispatch:
 
 concurrency:
@@ -28,17 +29,30 @@ jobs:
         with:
           ref: ${{ github.ref_name }}
 
+      - name: Skip the backup run when today's scrape already succeeded
+        id: gate
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          EVENT_SCHEDULE: ${{ github.event.schedule }}
+          HEALTH_PATHS: >-
+            catalogs/mtb/apparel/scrape_health.json catalogs/ski/apparel/scrape_health.json
+            catalogs/bmx/apparel/scrape_health.json catalogs/skate/apparel/scrape_health.json
+            catalogs/snowboard/apparel/scrape_health.json catalogs/mtb/footwear/scrape_health.json
+        run: python3 schedule.py
+
       - name: Set up Python
+        if: steps.gate.outputs.scrape == 'true'
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
           cache: pip
 
       - name: Install dependencies
+        if: steps.gate.outputs.scrape == 'true'
         run: pip install -r requirements.txt
 
       - name: Restore subscriber watch journals (not published)
-        if: (vars.ALERTS_DELIVERY_ENABLED == '1' || vars.ALERTS_DELIVERY_ENABLED == 'true')
+        if: steps.gate.outputs.scrape == 'true' && (vars.ALERTS_DELIVERY_ENABLED == '1' || vars.ALERTS_DELIVERY_ENABLED == 'true')
         uses: actions/cache/restore@v4
         with:
           path: |
@@ -51,6 +65,7 @@ jobs:
           restore-keys: alerts-apparel-v1-${{ github.ref_name }}-
 
       - name: Scrape apparel
+        if: steps.gate.outputs.scrape == 'true'
         env:
           # Subscriber product watches (alerts_delivery.py; product watches only on these sports,
           # owner 2026-12-07). Off unless ALERTS_DELIVERY_ENABLED is set.
@@ -72,7 +87,7 @@ jobs:
           echo "::endgroup::"
 
       - name: Save subscriber watch journals (not published)
-        if: always() && (vars.ALERTS_DELIVERY_ENABLED == '1' || vars.ALERTS_DELIVERY_ENABLED == 'true') && hashFiles('alerts_state/*/manifest.json') != ''
+        if: always() && steps.gate.outputs.scrape == 'true' && (vars.ALERTS_DELIVERY_ENABLED == '1' || vars.ALERTS_DELIVERY_ENABLED == 'true') && hashFiles('alerts_state/*/manifest.json') != ''
         uses: actions/cache/save@v4
         with:
           path: |
@@ -84,6 +99,7 @@ jobs:
           key: alerts-apparel-v1-${{ github.ref_name }}-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Commit and push
+        if: steps.gate.outputs.scrape == 'true'
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"

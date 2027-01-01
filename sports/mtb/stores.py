@@ -113,9 +113,10 @@ CAMBRIA=shopify.ShopifyStore('Cambria','Cambria Bike','https://cambriabike.com',
                                                    # Dirt Jump tires its tire sale leaves out (1.1, 2026-12-24):
                                                    # Maxxis DTH is typed "BMX Tires", Billy Bonkers is only here.
                                                    'bmx-tires','schwalbe',
-                                                   # Every marked-down product: about 400 gloves, helmets, tires and
-                                                   # parts are in none of the above (sales audit, 2026-12-31).
-                                                   'all-sale-products'),
+                                                   # Gloves, helmets and tires no sale section above holds (sales
+                                                   # audit, 2026-12-31). Its "all-sale-products" has 25,856 items,
+                                                   # past the 60 pages read here (run of 2027-01-01).
+                                                   'mtb-gloves','mtb-helmets','mtb-tires-folding','mtb-tires-wire'),
     types={},brand_of=brands.for_sport(sports.MTB),own_vendor='cambria',
     title_part=title_part,type_part=cambria_part,raw_type_part=True,track_exclusions=True,
     max_pages=60)  # sale-components passed 20 pages on 2 runs (audit 2026-11-10)
@@ -263,8 +264,10 @@ BICYCLE_WAREHOUSE=shopify.ShopifyStore('Bicycle Warehouse','Bicycle Warehouse','
 # listing rules drop road parts. Its accessory deals are mostly tools and gadgets.
 def bike_mart_part(product_type):
     kind=str(product_type or '').strip()
-    # Its accessory deals (2027-01-01): fit pads, stickers, car racks, bottles.
-    if re.search(r'\bhelmet\s+(?:parts?|accessor)|\bracks?\b|\bhydration\b',kind,re.I):return None
+    # Its accessory deals (2027-01-01): fit pads, stickers, car racks, bottles,
+    # trainer parts ("Exercisers"), chain locks, handlebar bags and shoes.
+    if re.search(r'\bhelmet\s+(?:parts?|accessor)|\bracks?\b|\bhydration\b|\bexercis|\btrainers?\b|\blocks?\b(?!-on)'
+                 r'|\bbags?\b|\bstorage\b|\bshoes?\b|\bframe\s+protection\b|\bbatter(?:y|ies)\b',kind,re.I):return None
     if re.search(r'\b(?:bike|frameset)\b',kind,re.I):
         if not re.search(r'mountain',kind,re.I):return None
         return 'Frames' if re.search(r'frameset',kind,re.I) else 'Bikes'

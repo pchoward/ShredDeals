@@ -23,10 +23,15 @@ class BikeMartTests(unittest.TestCase):
         self.assertIn("accessory-deals", " ".join(stores.BIKE_MART.sale_jsons))
         self.assertEqual(self.part("Helmets", "Troy Lee Designs Flowline SE Helmet"), "Protection")
         for kind, title in (("Helmet Accessories", "Bontrager Helmet Fit Pad"), ("Hydration", "Origin8 Klutch Cage"),
-                            ("Auto Racks", "Sunlite Bike Block Fork Mount")):
+                            ("Auto Racks", "Sunlite Bike Block Fork Mount"),
+                            ("Exercisers", "Sunlite F6 Trainer Replacement Parts Brake Block"),
+                            ("Locks", "Sunlite Defender Chain Lock 6mm"), ("Bags", "Specialized Handlebar Rolltop Bag"),
+                            ("Mountain Bike Shoe", "Bontrager Avert Adventure Mountain Bike Shoe"),
+                            ("Chainstay/Frame Protection", "Bontrager Chainstay Protector Long Armor")):
             self.assertIsNone(self.part(kind, title), title)
 
     def test_parts(self):
+        self.assertEqual(self.part("Lock-On Grips", "ODI Rogue Lock-On Grips"), "Cockpit")
         self.assertEqual(self.part("Tires", "Maxxis Aspen Tire - 29\" Tubeless"), "Tires")
         self.assertEqual(self.part("Stems", "Cane Creek GXC Stem"), "Cockpit")
         self.assertEqual(self.part("Pedals", "VP Grind Pedals"), "Pedals")

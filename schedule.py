@@ -5,8 +5,10 @@ The Skate morning cron is ``17 7 * * *`` (3:17 AM EDT) and BMX/Ski/MTB's is
 sometimes not at all, so each workflow also has backup crons. A backup exits
 without scraping or committing when a successful scrape already finished on
 today's US Eastern date. A run counts as successful when the health file has
-a run for that Eastern date and at least one store/part did not fail; with
-several health files (BMX, Ski, MTB) every one must. workflow_dispatch and
+a run for that Eastern date and no more than a third of its store/parts
+failed; with several health files (BMX, Ski, MTB) every one must. Until
+2027-01-01 one store was enough, so when the Shopify stores refused a whole
+Snowboard run (21 of 40), its backup would have called the day done. workflow_dispatch and
 the main crons always scrape.
 """
 
@@ -20,7 +22,9 @@ from health import load_state
 EASTERN = ZoneInfo("America/New_York")
 BACKUP_CRON = "43 9 * * *"
 # Every cron that is not a workflow's main one (scrape.yml, scrape-sports.yml).
-MAIN_CRONS = {"17 7 * * *", "37 21 * * *", "29 5 * * *"}  # + Snowboard (scrape-snowboard.yml)
+MAIN_CRONS = {"17 7 * * *", "37 21 * * *", "29 5 * * *",  # + Snowboard (scrape-snowboard.yml)
+              "11 13 * * *"}  # + Apparel (scrape-apparel.yml)
+MAX_FAILED_SHARE = 1 / 3
 
 
 def _eastern_date(value):
@@ -49,10 +53,9 @@ def _run_succeeded(run):
     results = run.get("results") if isinstance(run, dict) else None
     if not isinstance(results, dict) or not results:
         return False
-    for result in results.values():
-        if isinstance(result, dict) and not result.get("failed"):
-            return True
-    return False
+    parts = [result for result in results.values() if isinstance(result, dict)]
+    failed = sum(1 for result in parts if result.get("failed"))
+    return bool(parts) and failed < len(parts) and failed <= len(parts) * MAX_FAILED_SHARE
 
 
 def _run_eastern_day(run):

@@ -72,11 +72,12 @@ Repository-root extras: `promos.json` (store-wide codes),
 | `scrape.yml` "Scraper - Skate" | `python scraper.py` | 07:17, backups to 18:53 |
 | `scrape-sports.yml` "Scraper - BMX, Ski, MTB" | `scraper.py --sport <id>` each | 21:37, backups 00:19, 03:23 |
 | `scrape-snowboard.yml` | Tactics + snow-shop Shopify sale collections | 05:29, backup 10:51 |
-| `scrape-apparel.yml` | every sport's Apparel section (20% minimum), then the MTB Shoes section | 13:11 |
+| `scrape-apparel.yml` | every sport's Apparel section (20% minimum), then the MTB Shoes section | 13:11, backup 22:17 |
 | `sale-sniffer.yml` | cheap sale signals; starts an extra scrape on a jump | every 2 h |
 | `specialist-check.yml` | MTB specialist-shop coverage report | monthly, 2nd |
 
-A backup run exits early when that day's scrape already succeeded. All of
+A backup run exits early when that day's scrape already succeeded (`schedule.py`:
+no more than a third of its store/parts failed). All of
 these, plus the promo check, share the concurrency group `scrape-<ref>` so
 only one pushes at a time; each commits with `git pull --rebase` and retries.
 
