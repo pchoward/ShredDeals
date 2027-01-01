@@ -221,7 +221,34 @@
       "events": []
     },
     "evo": {
-      "events": []
+      "events": [
+        {
+          "cut": 10,
+          "cut_high": 20,
+          "cut_low": 9,
+          "deals": {
+            "deals": 409,
+            "high": 46,
+            "low": 15,
+            "max_off": 77,
+            "uniform": null
+          },
+          "end": null,
+          "headlines": [
+            {
+              "from": "2027-01-01",
+              "text": "up to 77% off (most 15-46%)"
+            }
+          ],
+          "kind": "sale",
+          "listings": 57,
+          "moment": "New Year",
+          "start": "2027-01-01",
+          "steps": [],
+          "tracked": 405,
+          "uniform": false
+        }
+      ]
     }
   },
   "updated": "2027-01-01"
