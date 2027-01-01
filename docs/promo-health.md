@@ -4,11 +4,11 @@ Written by every promo check (`promo-check.yml`, `promo_health.py`). Last check:
 
 ## Summary
 
-- Offers listed: 12 (6 from store mail).
-- Store pages read: 64 of 65.
+- Offers listed: 13 (6 from store mail).
+- Store pages read: 63 of 64.
 - Store page read issues: 1 blocked (distinguished from stores with no active promo).
 - Browser read: 8 read, 4 blocked, 0 failed.
-- Store mail: 212 mails from the last 45 days.
+- Store mail: 214 mails from the last 45 days.
 
 ## Offers now
 
@@ -22,6 +22,7 @@ Written by every promo check (`promo-check.yml`, `promo_health.py`). Last check:
 | Endura | 20% off with code BIG20 | mtb | mail | 2026-12-26 |
 | NHS | Extra 15% off sale items, no code needed | skate | mail | 2026-12-30 |
 | NHS | 15% off, orders $75+ with code EXTRA15 | skate | store page | 2026-12-26 |
+| Peter Glenn | 20% off with code BURTONSG27, until Jan 9 | ski, snowboard | store page | 2027-01-01 |
 | Source BMX US | 10% off bikes with code ONEOFF | bmx | store page | 2026-12-19 |
 | Source BMX US | 10% off wheels with code TIGHTSPOKES | bmx | store page | 2026-12-19 |
 | Universal Cycles | 10% off orders, no code needed, until Jan 14 | mtb | mail | 2026-12-19 |
@@ -51,7 +52,6 @@ Sale wording that gave no offer. Check whether it's a sale the rules miss; sign-
 | Store page | Bicycle Warehouse | https://bicyclewarehouse.com/ | at checkout |
 | Store page | Cambria | https://cambriabike.com/ | in cart |
 | Store page | EVOC | https://evocsports.us/ | at checkout |
-| Store page | Fanatik | https://www.fanatikbike.com/ | use code |
 | Store page | G-Form | https://www.g-form.com/ | at checkout |
 | Store page | Haro | https://www.harobikes.com/ | in cart |
 | Store page | Kinetic | https://kineticskateboarding.com/ | site wide |
@@ -72,8 +72,8 @@ Stores that could not be read cleanly over plain HTTP (not counted as zero-promo
 ## Inbox
 
 - Worker intake (Worker `37697aac1768`): confirmation forwarding enabled; drop logging (`0005`) verified; 67 domains, 52 pinned Shopify shop IDs.
-- Received: **1** today, **45** in the last 7 days, **212** in the last 45 days.
-- Processed: **212** mails (13 welcome skipped, 3 confirmation notices, 47 yielded offers, 10 near misses in last 7d).
+- Received: **3** today, **47** in the last 7 days, **214** in the last 45 days.
+- Processed: **214** mails (13 welcome skipped, 3 confirmation notices, 47 yielded offers, 10 near misses in last 7d).
 - Published & excluded: **6** active email offers listed; 52 expired/stale and 0 welcome codes filtered out.
 - Rejected / intake alerts (30d): **3** (unknown_sender: 3).
 - Subscription coverage (66 stores): **21** active (<14d), **8** gone silent (>=14d), **37** never received (0 mails).
@@ -134,8 +134,8 @@ Stores that could not be read cleanly over plain HTTP (not counted as zero-promo
 | Colorado Cyclist | 2026-12-30 | 8 | 2026-12-30 | 2 | active |
 | Competitive Cyclist | 2026-12-28 | 45 | 2026-12-23 | 0 | active |
 | Dan's Comp | 2026-12-19 | 12 | 2026-12-19 | 0 | active |
-| Endura | 2026-12-29 | 4 | 2026-12-26 | 1 | active |
-| Fanatik | 2026-12-28 | 6 | — | 0 | active |
+| Endura | 2027-01-01 | 5 | 2026-12-26 | 1 | active |
+| Fanatik | 2027-01-01 | 7 | — | 0 | active |
 | Jenson USA | 2026-12-31 | 28 | 2026-12-04 | 0 | active |
 | Kali | 2026-12-24 | 3 | — | 0 | active |
 | NHS | 2026-12-29 | 6 | 2026-12-29 | 1 | active |
