@@ -1,5 +1,5 @@
 {
-  "scanned_at": "2027-01-01T07:06:23+00:00",
+  "scanned_at": "2027-01-01T07:46:53+00:00",
   "stores": {
     "Aspen Ski and Board": {
       "excluded": {
@@ -802,6 +802,35 @@
         ]
       ]
     },
+    "Bern": {
+      "marked_down": 3,
+      "products": 10,
+      "sold_out": 2,
+      "unmapped_samples": {
+        "Helmets,": [
+          {
+            "name": "Bern FL-1 Pave MIPS Bike Helmet (Barn Deal)",
+            "pct": 30,
+            "price": "69.30",
+            "url": "https://www.bernunlimited.com/products/fl-1-pave",
+            "was": "99.00"
+          },
+          {
+            "name": "Bern Hendrix MIPS Bike Helmet (Barn Deal)",
+            "pct": 20,
+            "price": "79.20",
+            "url": "https://www.bernunlimited.com/products/hendrix-mips-bike-helmet-barn-deal",
+            "was": "99.00"
+          }
+        ]
+      },
+      "unmapped_types": [
+        [
+          "Helmets,",
+          2
+        ]
+      ]
+    },
     "Demon": {
       "marked_down": 40,
       "products": 214,
@@ -1478,6 +1507,1234 @@
         ]
       ]
     },
+    "Gear West": {
+      "excluded": {
+        "0% off (< 5%)": {
+          "count": 13,
+          "samples": [
+            {
+              "name": "Armada AR One 90 MV Ski Boot 2027",
+              "pct": 0,
+              "price": "449.95",
+              "url": "https://www.gearwest.com/products/armada-w26-ar-one-90-mv",
+              "was": "450.00"
+            },
+            {
+              "name": "Salomon Thermobelt Race Blue/Fiery Red/Yellow",
+              "pct": 0,
+              "price": "59.95",
+              "url": "https://www.gearwest.com/products/salomon-thermobelt-race-blue-fiery-red-yellow",
+              "was": "59.99"
+            },
+            {
+              "name": "Swix Q1 Pole",
+              "pct": 0,
+              "price": "299.95",
+              "url": "https://www.gearwest.com/products/swix-w26-quantum-q1-pole",
+              "was": "299.99"
+            }
+          ]
+        },
+        "2% off (< 5%)": {
+          "count": 3,
+          "samples": [
+            {
+              "name": "Salomon Prolink Access Classic Binding",
+              "pct": 2,
+              "price": "79.95",
+              "url": "https://www.gearwest.com/products/salomon-prolink-access-classic-binding",
+              "was": "82.00"
+            },
+            {
+              "name": "Vans Women's Encore OG Snowboard Boot 2027",
+              "pct": 2,
+              "price": "229.99",
+              "url": "https://www.gearwest.com/products/vans-23-w-encore-og",
+              "was": "235.00"
+            },
+            {
+              "name": "Salomon Prolink Pro Classic Binding",
+              "pct": 2,
+              "price": "89.95",
+              "url": "https://www.gearwest.com/products/salomon-bind-prolink-pro-classic",
+              "was": "92.00"
+            }
+          ]
+        },
+        "4% off (< 5%)": {
+          "count": 1,
+          "samples": [
+            {
+              "name": "Nordica Dobermann 5 96 Soft LC Ski Race Boot 2027",
+              "pct": 4,
+              "price": "649.99",
+              "url": "https://www.gearwest.com/products/nordica-w24-dobermann-5-soft-l-c",
+              "was": "675.00"
+            }
+          ]
+        },
+        "bike gear": {
+          "count": 1,
+          "samples": [
+            {
+              "name": "45NRTH Ragnorak Tall Cycling Boot",
+              "pct": 61,
+              "price": "98.66",
+              "url": "https://www.gearwest.com/products/45nrth-ragnarok-tall-boot",
+              "was": "250.00"
+            }
+          ]
+        },
+        "bike helmet": {
+          "count": 5,
+          "samples": [
+            {
+              "name": "Smith Ignite MIPS\u00ae",
+              "pct": 40,
+              "price": "171.66",
+              "url": "https://www.gearwest.com/products/smith-ignite-mips",
+              "was": "285.00"
+            },
+            {
+              "name": "Smith Network MIPS\u00ae",
+              "pct": 36,
+              "price": "124.66",
+              "url": "https://www.gearwest.com/products/smith-network-mips",
+              "was": "195.00"
+            },
+            {
+              "name": "Destroyer EPS Certified Helmet",
+              "pct": 20,
+              "price": "39.99",
+              "url": "https://www.gearwest.com/products/destroyer-eps-helmet",
+              "was": "49.99"
+            }
+          ]
+        },
+        "swim gear": {
+          "count": 1,
+          "samples": [
+            {
+              "name": "FORM Smart Swim 2 Goggles Black",
+              "pct": 29,
+              "price": "199.00",
+              "url": "https://www.gearwest.com/products/form-smart-swim-2-goggles-black",
+              "was": "279.00"
+            }
+          ]
+        }
+      },
+      "marked_down": 1065,
+      "products": 5402,
+      "sold_out": 620,
+      "unmapped_samples": {
+        "ALPINE - SNOWBOARD - Boards": [
+          {
+            "name": "Nitro Ripper Snowboard 2026",
+            "pct": 30,
+            "price": "161.33",
+            "url": "https://www.gearwest.com/products/nitro-w26-ripper",
+            "was": "229.95"
+          },
+          {
+            "name": "Salomon Huck Knife Snowboard 2027",
+            "pct": 3,
+            "price": "579.95",
+            "url": "https://www.gearwest.com/products/salomon-huck-knife-snowboard",
+            "was": "597.95"
+          },
+          {
+            "name": "Ride Zero Snowboard 2026",
+            "pct": 40,
+            "price": "341.66",
+            "url": "https://www.gearwest.com/products/ride-w26-zero",
+            "was": "569.95"
+          }
+        ],
+        "APPAREL - NORDIC APPAREL - WOMENS CLOTHING - Tops": [
+          {
+            "name": "Colturi Women's Pull Wonder Magic Light",
+            "pct": 40,
+            "price": "104.66",
+            "url": "https://www.gearwest.com/products/colturi-w-pull-wonder-magic-light",
+            "was": "174.99"
+          },
+          {
+            "name": "Colturi Women's Alpinstar Shirt",
+            "pct": 40,
+            "price": "50.66",
+            "url": "https://www.gearwest.com/products/colturi-w-alpinstar-shirt",
+            "was": "84.99"
+          },
+          {
+            "name": "Colturi Women's Shiny Tank Top",
+            "pct": 50,
+            "price": "39.66",
+            "url": "https://www.gearwest.com/products/colturi-w-top-shiny",
+            "was": "79.99"
+          }
+        ],
+        "Accessories": [
+          {
+            "name": "Swix Base Cleaner Aerosol 150ml",
+            "pct": 6,
+            "price": "15.99",
+            "url": "https://www.gearwest.com/products/swix-base-cleaner-aerosol-150ml",
+            "was": "16.99"
+          },
+          {
+            "name": "Swix Afterski Kit - 6 glasses",
+            "pct": 5,
+            "price": "79.99",
+            "url": "https://www.gearwest.com/products/swix-afterski-kit-6-glasses",
+            "was": "84.00"
+          },
+          {
+            "name": "POC VPD System Lite Elbow",
+            "pct": 30,
+            "price": "76.66",
+            "url": "https://www.gearwest.com/products/poc-vpd-system-lite-elbow",
+            "was": "109.99"
+          }
+        ],
+        "Baselayers": [
+          {
+            "name": "Kari Traa W Alma Tank",
+            "pct": 51,
+            "price": "29.66",
+            "url": "https://www.gearwest.com/products/kari-traa-women-s-alma-tank",
+            "was": "60.00"
+          },
+          {
+            "name": "Kari Traa Women's Mika Fleece Top",
+            "pct": 40,
+            "price": "41.66",
+            "url": "https://www.gearwest.com/products/kari-traa-w-mika-fleece-top",
+            "was": "70.00"
+          },
+          {
+            "name": "Craft Women's Active Extreme X Zip Baselayer",
+            "pct": 68,
+            "price": "30.33",
+            "url": "https://www.gearwest.com/products/craf-w-active-extreme-x-zip-ls",
+            "was": "94.99"
+          }
+        ],
+        "Default": [
+          {
+            "name": "Salomon Women's X Ultra 4 Mid GTX",
+            "pct": 30,
+            "price": "122.66",
+            "url": "https://www.gearwest.com/products/salomon-w-x-ultra-4-mid-gtx-quar-blk-legblu",
+            "was": "174.99"
+          },
+          {
+            "name": "Swix Roadline RaceX Long Sleeve",
+            "pct": 50,
+            "price": "27.49",
+            "url": "https://www.gearwest.com/products/swix-roadline-racex-long-sleeve",
+            "was": "54.99"
+          },
+          {
+            "name": "Liberty W25 Radian 92",
+            "pct": 50,
+            "price": "374.66",
+            "url": "https://www.gearwest.com/products/liberty-w25-radian-92",
+            "was": "749.99"
+          }
+        ],
+        "Hats": [
+          {
+            "name": "Bontrager Cycling Cap | Adventure Blue",
+            "pct": 30,
+            "price": "24.66",
+            "url": "https://www.gearwest.com/products/bont-cycling-cap-adventure-blu",
+            "was": "34.99"
+          },
+          {
+            "name": "Swix Tradition Hat",
+            "pct": 50,
+            "price": "20.00",
+            "url": "https://www.gearwest.com/products/swix-tradition-hat",
+            "was": "39.99"
+          },
+          {
+            "name": "Gear West Fleece Hat Black",
+            "pct": 60,
+            "price": "10.00",
+            "url": "https://www.gearwest.com/products/gear-18-19-fleece-hat-blk",
+            "was": "24.99"
+          }
+        ],
+        "Jackets": [
+          {
+            "name": "Flylow Women's Freya Jacket",
+            "pct": 50,
+            "price": "199.66",
+            "url": "https://www.gearwest.com/products/flylow-w25-w-freya-jacket",
+            "was": "400.00"
+          },
+          {
+            "name": "Maloja Men's RopiM Mountain Fleece Jacket",
+            "pct": 50,
+            "price": "79.66",
+            "url": "https://www.gearwest.com/products/maloja-ropim-mountain-fleece-jacket",
+            "was": "159.00"
+          },
+          {
+            "name": "We Norwegians Women's Beito Jacket",
+            "pct": 50,
+            "price": "192.66",
+            "url": "https://www.gearwest.com/products/we-norwegians-w-beito-jacket",
+            "was": "385.00"
+          }
+        ],
+        "Jackets & Vests": [
+          {
+            "name": "Brooks Women's Canopy Packable Jacket",
+            "pct": 50,
+            "price": "64.66",
+            "url": "https://www.gearwest.com/products/brooks-w-canopy-packable-jacket",
+            "was": "130.00"
+          },
+          {
+            "name": "Nitro Snbd/ L1 Outerwear L1 Rankin Jacket",
+            "pct": 50,
+            "price": "139.66",
+            "url": "https://www.gearwest.com/products/l1-w26-rankin-jacket",
+            "was": "279.95"
+          },
+          {
+            "name": "Norrona Norr&oslashna Women's Trollveggen Down800 Super Light Jacket",
+            "pct": 40,
+            "price": "167.66",
+            "url": "https://www.gearwest.com/products/norrona-w26-w-trollveggen-down800-sup-lt-jacket",
+            "was": "279.00"
+          }
+        ],
+        "Neutral": [
+          {
+            "name": "Mizuno Wave Men's Rider 29",
+            "pct": 30,
+            "price": "104.66",
+            "url": "https://www.gearwest.com/products/mizuno-wave-rider-29",
+            "was": "150.00"
+          },
+          {
+            "name": "Mizuno Women's Wave Rider 29",
+            "pct": 30,
+            "price": "104.66",
+            "url": "https://www.gearwest.com/products/mizuno-w-wave-rider-29",
+            "was": "150.00"
+          },
+          {
+            "name": "Hoka Women's Bondi 9",
+            "pct": 0,
+            "price": "174.95",
+            "url": "https://www.gearwest.com/products/hoka-w-bondi-9",
+            "was": "175.00"
+          }
+        ],
+        "Pants": [
+          {
+            "name": "Helly Hansen Women's Legendary Insulated Pant in Black",
+            "pct": 50,
+            "price": "102.66",
+            "url": "https://www.gearwest.com/products/helly-hansen-womens-legendary-insulated-pant-in-black",
+            "was": "205.00"
+          },
+          {
+            "name": "Maloja Men's MarcusM Nordic Hybrid Pants",
+            "pct": 50,
+            "price": "104.66",
+            "url": "https://www.gearwest.com/products/maloja-marcusm-nordic-hybrid-pants",
+            "was": "210.00"
+          },
+          {
+            "name": "Obermeyer Women's Bliss Pant",
+            "pct": 50,
+            "price": "114.66",
+            "url": "https://www.gearwest.com/products/obermeyer-w25-w-bliss-pant",
+            "was": "229.00"
+          }
+        ],
+        "Pants & Tights": [
+          {
+            "name": "Brooks Women's Luxe Tight",
+            "pct": 50,
+            "price": "44.66",
+            "url": "https://www.gearwest.com/products/brooks-w-luxe-tight",
+            "was": "90.00"
+          },
+          {
+            "name": "Swix Women's Infinity Softshell Pants",
+            "pct": 41,
+            "price": "70.66",
+            "url": "https://www.gearwest.com/products/swix-w-infinity-ss-pants",
+            "was": "119.99"
+          },
+          {
+            "name": "Castelli Polare 4 Bibtight",
+            "pct": 30,
+            "price": "174.66",
+            "url": "https://www.gearwest.com/products/castelli-polare-4-bibtight",
+            "was": "250.00"
+          }
+        ],
+        "Race": [
+          {
+            "name": "Madshus 2024 Redline Classic Cold",
+            "pct": 50,
+            "price": "384.66",
+            "url": "https://www.gearwest.com/products/madshus-redline-classic-cold",
+            "was": "770.00"
+          },
+          {
+            "name": "Fischer Speedmax 3D Skate C-Special",
+            "pct": 50,
+            "price": "399.66",
+            "url": "https://www.gearwest.com/products/fischer-speedmax-3d-skate-c-special",
+            "was": "799.99"
+          },
+          {
+            "name": "Rossignol X-Ium Skate Premium S2 (2021)",
+            "pct": 50,
+            "price": "399.66",
+            "url": "https://www.gearwest.com/products/rossignol-x-ium-skate-premium-s2-ifp",
+            "was": "799.99"
+          }
+        ],
+        "Road Bikes": [
+          {
+            "name": "Trek Domane AL 5 Gen 4",
+            "pct": 5,
+            "price": "1999.99",
+            "url": "https://www.gearwest.com/products/trek-domane-al-5-gen-4",
+            "was": "2099.99"
+          },
+          {
+            "name": "Cervelo R5 Force AXS",
+            "pct": 20,
+            "price": "8200.66",
+            "url": "https://www.gearwest.com/products/cervelo-r5-force-axs",
+            "was": "10250.00"
+          },
+          {
+            "name": "Cervelo S5 Ultegra Di2",
+            "pct": 15,
+            "price": "8585.66",
+            "url": "https://www.gearwest.com/products/cerv-s5-ultegra-di2",
+            "was": "10100.00"
+          }
+        ],
+        "Running Shoes": [
+          {
+            "name": "Saucony Men's Endorphin Speed 5",
+            "pct": 30,
+            "price": "122.66",
+            "url": "https://www.gearwest.com/products/saucony-endorphin-speed-5",
+            "was": "174.99"
+          },
+          {
+            "name": "Saucony Women's Endorphin Speed 5",
+            "pct": 30,
+            "price": "122.66",
+            "url": "https://www.gearwest.com/products/saucony-w-endorphin-speed-5",
+            "was": "174.99"
+          },
+          {
+            "name": "Mizuno Women's Wave Inspire 22",
+            "pct": 20,
+            "price": "119.66",
+            "url": "https://www.gearwest.com/products/mizuno-w-wave-inspire-22",
+            "was": "149.99"
+          }
+        ],
+        "Shirts": [
+          {
+            "name": "Helly Hansen Men's Isfjord Insulated Shacket",
+            "pct": 50,
+            "price": "79.66",
+            "url": "https://www.gearwest.com/products/helly-w25-isfjord-insulated-shacket",
+            "was": "160.00"
+          },
+          {
+            "name": "Stio Men's Curtis Camp Shirt SS",
+            "pct": 40,
+            "price": "59.66",
+            "url": "https://www.gearwest.com/products/stio-curtis-camp-shirt-ss-1",
+            "was": "99.00"
+          },
+          {
+            "name": "Kari Traa Women's Mija Tee",
+            "pct": 50,
+            "price": "22.66",
+            "url": "https://www.gearwest.com/products/kari-traa-w-mija-tee",
+            "was": "44.99"
+          }
+        ],
+        "Shirts & Tops": [
+          {
+            "name": "Stio Men's Turpin Fleece HZ",
+            "pct": 50,
+            "price": "49.66",
+            "url": "https://www.gearwest.com/products/stio-turpin-fleece-hz",
+            "was": "99.00"
+          },
+          {
+            "name": "Wild Rye Women's Lola Muscle Tank",
+            "pct": 50,
+            "price": "37.66",
+            "url": "https://www.gearwest.com/products/wild-rye-w-lola-muscle-tank",
+            "was": "75.00"
+          },
+          {
+            "name": "Stio Women's Lucent Tank",
+            "pct": 50,
+            "price": "24.66",
+            "url": "https://www.gearwest.com/products/stio-w-lucent-tank",
+            "was": "49.00"
+          }
+        ],
+        "Shirts, Jerseys & Midlayers": [
+          {
+            "name": "Castelli Women's Espresso 2 Jersey",
+            "pct": 30,
+            "price": "111.66",
+            "url": "https://www.gearwest.com/products/castelli-w-espresso-2-jersey",
+            "was": "160.00"
+          },
+          {
+            "name": "Castelli Women's Climber's A/C Jersey",
+            "pct": 30,
+            "price": "108.66",
+            "url": "https://www.gearwest.com/products/castelli-w-climbers-a-c-jersey",
+            "was": "155.00"
+          },
+          {
+            "name": "Castelli Men's Entrata Thermal Jersey",
+            "pct": 30,
+            "price": "90.66",
+            "url": "https://www.gearwest.com/products/castelli-entrata-thermal-jersey",
+            "was": "129.99"
+          }
+        ],
+        "Shorts": [
+          {
+            "name": "Terry Women's Hi Rise Holster Bike Short",
+            "pct": 30,
+            "price": "97.66",
+            "url": "https://www.gearwest.com/products/terry-w-holster-hi-rise-short",
+            "was": "139.95"
+          },
+          {
+            "name": "Stio Men's Vallis Short - 9\"",
+            "pct": 40,
+            "price": "53.66",
+            "url": "https://www.gearwest.com/products/stio-vallis-short",
+            "was": "89.00"
+          },
+          {
+            "name": "Terry Women's Club 5 Cycling Short",
+            "pct": 30,
+            "price": "49.00",
+            "url": "https://www.gearwest.com/products/terry-w-club-5-short",
+            "was": "69.95"
+          }
+        ],
+        "Snowboards": [
+          {
+            "name": "Arbor Terrapin PFD Snowboard 2026",
+            "pct": 40,
+            "price": "329.66",
+            "url": "https://www.gearwest.com/products/arbor-w26-terrapin-pfd-snowboard-152",
+            "was": "549.95"
+          },
+          {
+            "name": "Arbor Danny Kass Park Pro Snowboard 2026",
+            "pct": 40,
+            "price": "329.66",
+            "url": "https://www.gearwest.com/products/arbor-w26-danny-kass-park-pro",
+            "was": "549.95"
+          },
+          {
+            "name": "Nidecker Sensor Pro Snowboard 2025",
+            "pct": 34,
+            "price": "379.97",
+            "url": "https://www.gearwest.com/products/nidecker-w25-sensor-pro",
+            "was": "579.95"
+          }
+        ],
+        "Stability": [
+          {
+            "name": "Hoka Women's Challenger ATR 7",
+            "pct": 30,
+            "price": "101.66",
+            "url": "https://www.gearwest.com/products/hoka-w-challenger-atr-7",
+            "was": "145.00"
+          },
+          {
+            "name": "Hoka Women's Bondi 8",
+            "pct": 30,
+            "price": "115.66",
+            "url": "https://www.gearwest.com/products/hoka-w-bondi-8",
+            "was": "164.99"
+          },
+          {
+            "name": "Craft Women's Nordlite Ultra Shoe",
+            "pct": 50,
+            "price": "79.66",
+            "url": "https://www.gearwest.com/products/craft-w-nordlite-ultra-shoe",
+            "was": "159.99"
+          }
+        ],
+        "Tools": [
+          {
+            "name": "Swix Ceramic Stone Fine",
+            "pct": 10,
+            "price": "35.99",
+            "url": "https://www.gearwest.com/products/swix-ceramic-stone-fine",
+            "was": "39.99"
+          },
+          {
+            "name": "Swix EVO Spare Diamond Disc Extra Fine",
+            "pct": 10,
+            "price": "98.99",
+            "url": "https://www.gearwest.com/products/swix-evo-spare-diamond-disc-extra-fine",
+            "was": "109.99"
+          },
+          {
+            "name": "Park Tool SD-2 #2 Phillips Screwdriver",
+            "pct": 14,
+            "price": "8.99",
+            "url": "https://www.gearwest.com/products/park-tool-sd-2-2-phillips-screwdriver",
+            "was": "10.49"
+          }
+        ],
+        "Tops": [
+          {
+            "name": "Oiselle W Flyout LS",
+            "pct": 50,
+            "price": "47.66",
+            "url": "https://www.gearwest.com/products/oiselle-w-flyout-ls",
+            "was": "96.00"
+          },
+          {
+            "name": "Stio Women's Hylas Tunic LS",
+            "pct": 50,
+            "price": "54.66",
+            "url": "https://www.gearwest.com/products/stio-w-hylas-tunic-ls",
+            "was": "109.00"
+          },
+          {
+            "name": "Kari Traa Women's Sanne Sunshirt",
+            "pct": 50,
+            "price": "39.66",
+            "url": "https://www.gearwest.com/products/kari-traa-w-sanne-sunshirt",
+            "was": "79.99"
+          }
+        ],
+        "Trail & Winter": [
+          {
+            "name": "Hoka Men's Challenger 8",
+            "pct": 0,
+            "price": "154.95",
+            "url": "https://www.gearwest.com/products/hoka-challenger-8",
+            "was": "155.00"
+          },
+          {
+            "name": "Hoka Women's Challenger 8",
+            "pct": 0,
+            "price": "154.95",
+            "url": "https://www.gearwest.com/products/hoka-w-challenger-8",
+            "was": "155.00"
+          },
+          {
+            "name": "Salomon Men's X Ultra 4 Mid GTX",
+            "pct": 30,
+            "price": "122.66",
+            "url": "https://www.gearwest.com/products/salomon-x-ultra-4-mid-gtx-kelp-blk-sfar",
+            "was": "174.99"
+          }
+        ],
+        "Wetsuits": [
+          {
+            "name": "Blue 70 Men's Reaction Fullsuit Wetsuit",
+            "pct": 25,
+            "price": "510.00",
+            "url": "https://www.gearwest.com/products/blue-70-24-reaction-fullsuit",
+            "was": "680.00"
+          },
+          {
+            "name": "BLUE 70 Women's Helix Fullsuit",
+            "pct": 33,
+            "price": "650.00",
+            "url": "https://www.gearwest.com/products/blue-70-w-helix-fullsuit",
+            "was": "975.00"
+          },
+          {
+            "name": "Blue 70 Women's Reaction Sleeveless",
+            "pct": 25,
+            "price": "296.25",
+            "url": "https://www.gearwest.com/products/blue-70-womens-24-reaction-sleeveless",
+            "was": "395.00"
+          }
+        ],
+        "Women's Clothing": [
+          {
+            "name": "Louis Garneau Women's Solano 3 Tights",
+            "pct": 40,
+            "price": "77.66",
+            "url": "https://www.gearwest.com/products/loui-w-solano-tight",
+            "was": "129.99"
+          },
+          {
+            "name": "Cotopaxi Women's Paseo Travel Tank",
+            "pct": 50,
+            "price": "27.66",
+            "url": "https://www.gearwest.com/products/coto-w-paseo-travel-tank",
+            "was": "55.00"
+          },
+          {
+            "name": "Loius Garneau Louis Garneau Women's Element Pants",
+            "pct": 30,
+            "price": "97.66",
+            "url": "https://www.gearwest.com/products/loui-w-element-pants",
+            "was": "139.99"
+          }
+        ]
+      },
+      "unmapped_types": [
+        [
+          "Neutral",
+          69
+        ],
+        [
+          "Race",
+          39
+        ],
+        [
+          "ALPINE - SNOWBOARD - Boards",
+          30
+        ],
+        [
+          "Baselayers",
+          26
+        ],
+        [
+          "Jackets & Vests",
+          23
+        ],
+        [
+          "Trail & Winter",
+          20
+        ],
+        [
+          "Shorts",
+          19
+        ],
+        [
+          "Hats",
+          13
+        ],
+        [
+          "Pants",
+          11
+        ],
+        [
+          "Road Bikes",
+          11
+        ],
+        [
+          "Women's Clothing",
+          10
+        ],
+        [
+          "Shirts",
+          9
+        ],
+        [
+          "Shirts & Tops",
+          9
+        ],
+        [
+          "Snowboards",
+          7
+        ],
+        [
+          "Wetsuits",
+          7
+        ],
+        [
+          "Stability",
+          7
+        ],
+        [
+          "Default",
+          6
+        ],
+        [
+          "APPAREL - NORDIC APPAREL - WOMENS CLOTHING - Tops",
+          6
+        ],
+        [
+          "Pants & Tights",
+          6
+        ],
+        [
+          "Running Shoes",
+          6
+        ],
+        [
+          "Tools",
+          6
+        ],
+        [
+          "Accessories",
+          6
+        ],
+        [
+          "Jackets",
+          6
+        ],
+        [
+          "Tops",
+          5
+        ],
+        [
+          "Shirts, Jerseys & Midlayers",
+          5
+        ],
+        [
+          "Shoes",
+          4
+        ],
+        [
+          "Gloves & Mittens",
+          4
+        ],
+        [
+          "Gloves",
+          4
+        ],
+        [
+          "Running Shorts",
+          4
+        ],
+        [
+          "Indoor Trainers",
+          4
+        ],
+        [
+          "Road Cycling Shoes",
+          4
+        ],
+        [
+          "Offroad Cycling Shoes",
+          4
+        ],
+        [
+          "Performance",
+          4
+        ],
+        [
+          "Performance/Race",
+          4
+        ],
+        [
+          "Nordic Ski Pants & Tights",
+          4
+        ],
+        [
+          "Sweaters & Midlayers",
+          4
+        ],
+        [
+          "Structure Tools",
+          3
+        ],
+        [
+          "Hybrid Bikes",
+          3
+        ],
+        [
+          "Vests",
+          3
+        ],
+        [
+          "Road Bike Shoes",
+          3
+        ],
+        [
+          "Socks",
+          3
+        ],
+        [
+          "Touring",
+          3
+        ],
+        [
+          "Wheels, Ferrules & Accessories",
+          3
+        ],
+        [
+          "Pedals and Cleats",
+          3
+        ],
+        [
+          "Nordic Training Pants",
+          3
+        ],
+        [
+          "Triathlon Shoes",
+          3
+        ],
+        [
+          "Tires",
+          3
+        ],
+        [
+          "APPAREL - ALPINE APPAREL - WOMENS APPAREL - Jackets & Vests",
+          2
+        ],
+        [
+          "APPAREL - ALPINE APPAREL - WOMENS APPAREL - Tops",
+          2
+        ],
+        [
+          "APPAREL - BIKE APPAREL - WOMENS APPAREL - JERSEYS",
+          2
+        ],
+        [
+          "APPAREL - BIKE APPAREL - WOMENS APPAREL - SHORTS & SKIRTS",
+          2
+        ],
+        [
+          "APPAREL - BIKE APPAREL - WOMENS APPAREL - TOPS",
+          2
+        ],
+        [
+          "Shorts & Skirts",
+          2
+        ],
+        [
+          "Running Tops",
+          2
+        ],
+        [
+          "Race Gravel Bikes",
+          2
+        ],
+        [
+          "Wax Service",
+          2
+        ],
+        [
+          "Ski Packages",
+          2
+        ],
+        [
+          "ALPINE - SNOWBOARD - Bindings",
+          2
+        ],
+        [
+          "Bras",
+          2
+        ],
+        [
+          "Saddles",
+          2
+        ],
+        [
+          "E-Bikes",
+          2
+        ],
+        [
+          "Overboots",
+          2
+        ],
+        [
+          "ALPINE - SNOWBOARD - Accessories",
+          2
+        ],
+        [
+          "Running Shirts & Singlets",
+          2
+        ],
+        [
+          "Liquid & Easy Apply",
+          2
+        ],
+        [
+          "Tools & Benches",
+          2
+        ],
+        [
+          "Bike & Tri",
+          2
+        ],
+        [
+          "Men's Shoes",
+          2
+        ],
+        [
+          "Car Racks",
+          2
+        ],
+        [
+          "Gravel Bikes",
+          2
+        ],
+        [
+          "Fitness/Performance",
+          2
+        ],
+        [
+          "Eyewear",
+          1
+        ],
+        [
+          "APPAREL - NORDIC APPAREL - HATS - Winter Hats",
+          1
+        ],
+        [
+          "BIKE - BIKE ACCESSORIES - CAR RACKS & TRAINERS - CAR RACKS",
+          1
+        ],
+        [
+          "APPAREL - NORDIC APPAREL - WOMENS CLOTHING - Jackets & Vests",
+          1
+        ],
+        [
+          "APPAREL - NORDIC APPAREL - WOMENS CLOTHING - Pants & Tights",
+          1
+        ],
+        [
+          "NORDIC - XC SKIS - Skate Skis",
+          1
+        ],
+        [
+          "NORDIC - XC SKI BOOTS - Skate",
+          1
+        ],
+        [
+          "Klister & Liquid Grip",
+          1
+        ],
+        [
+          "APPAREL - NORDIC APPAREL - MENS CLOTHING - Pants & Tights",
+          1
+        ],
+        [
+          "BIKE - SWIM & TRIATHLON - SWIM EQUIPMENT",
+          1
+        ],
+        [
+          "BIKE - BIKE ACCESSORIES - HELMETS - ADULT",
+          1
+        ],
+        [
+          "APPAREL - BIKE APPAREL - MENS APPAREL - JERSEYS",
+          1
+        ],
+        [
+          "APPAREL - ALPINE APPAREL - WOMENS APPAREL - Baselayers",
+          1
+        ],
+        [
+          "APPAREL - NORDIC APPAREL - MENS CLOTHING - Shorts",
+          1
+        ],
+        [
+          "APPAREL - BIKE APPAREL - MENS APPAREL - TOPS",
+          1
+        ],
+        [
+          "BIKE - BIKES - YOUTH",
+          1
+        ],
+        [
+          "BIKE - BIKE ACCESSORIES - ACCESSORIES - PEDALS & CLEATS",
+          1
+        ],
+        [
+          "BIKE - SWIM & TRIATHLON - WETSUITS",
+          1
+        ],
+        [
+          "APPAREL - ALPINE APPAREL - MENS APPAREL - Jackets & Vests",
+          1
+        ],
+        [
+          "APPAREL - NORDIC APPAREL - WOMENS CLOTHING - Shorts & Skirts",
+          1
+        ],
+        [
+          "APPAREL - BIKE APPAREL - HATS & WARMERS",
+          1
+        ],
+        [
+          "APPAREL - ALPINE APPAREL - KIDS APPAREL - Pants & Tights",
+          1
+        ],
+        [
+          "Trail Shoes",
+          1
+        ],
+        [
+          "Pole Parts",
+          1
+        ],
+        [
+          "Balaclavas",
+          1
+        ],
+        [
+          "Hard Kick Wax",
+          1
+        ],
+        [
+          "Wax Brushes",
+          1
+        ],
+        [
+          "Race Bindings",
+          1
+        ],
+        [
+          "Fat Bikes",
+          1
+        ],
+        [
+          "Mountain Bikes",
+          1
+        ],
+        [
+          "Hardtail Mountain Bikes",
+          1
+        ],
+        [
+          "Dresses",
+          1
+        ],
+        [
+          "Pants, Tights & Shorts",
+          1
+        ],
+        [
+          "Skateboards & Longboards",
+          1
+        ],
+        [
+          "Wax & Base Prep",
+          1
+        ],
+        [
+          "Hydrocarbon",
+          1
+        ],
+        [
+          "Irons",
+          1
+        ],
+        [
+          "Mountain Bike Tires",
+          1
+        ],
+        [
+          "Apparel",
+          1
+        ],
+        [
+          "Track Spikes",
+          1
+        ],
+        [
+          "Spikes & Flats",
+          1
+        ],
+        [
+          "Drivetrain",
+          1
+        ],
+        [
+          "Fluor Free Glide Wax",
+          1
+        ],
+        [
+          "Fat Bike Tires",
+          1
+        ],
+        [
+          "(none)",
+          1
+        ],
+        [
+          "Fitness",
+          1
+        ],
+        [
+          "Road",
+          1
+        ],
+        [
+          "Recreational",
+          1
+        ],
+        [
+          "Outerwear",
+          1
+        ],
+        [
+          "Hydration",
+          1
+        ],
+        [
+          "Electronics",
+          1
+        ],
+        [
+          "Men",
+          1
+        ],
+        [
+          "Triathlon Bikes",
+          1
+        ],
+        [
+          "Men's Clothing",
+          1
+        ],
+        [
+          "Headbands",
+          1
+        ],
+        [
+          "24\" Bikes",
+          1
+        ],
+        [
+          "Lights",
+          1
+        ],
+        [
+          "Sweaters",
+          1
+        ],
+        [
+          "Coats & Jackets",
+          1
+        ],
+        [
+          "Racing Flats",
+          1
+        ],
+        [
+          "Tights & Leggings",
+          1
+        ]
+      ]
+    },
     "Pro-Tec": {
       "marked_down": 17,
       "products": 132,
@@ -1621,7 +2878,7 @@
       ]
     },
     "Schneiders": {
-      "marked_down": 85,
+      "marked_down": 84,
       "products": 139,
       "sold_out": 1,
       "unmapped_samples": {
@@ -1652,7 +2909,7 @@
       "unmapped_types": [
         [
           "(none)",
-          83
+          82
         ]
       ]
     },
@@ -3780,6 +5037,955 @@
         ],
         [
           "Tuning",
+          1
+        ]
+      ]
+    },
+    "Triple 8": {
+      "excluded": {
+        "bike gear": {
+          "count": 1,
+          "samples": [
+            {
+              "name": "Triple 8 Bike Bumsaver Padded Shorts",
+              "pct": 70,
+              "price": "17.99",
+              "url": "https://www.triple8.com/products/bike-bumsaver-padded-shorts",
+              "was": "59.99"
+            }
+          ]
+        }
+      },
+      "marked_down": 22,
+      "products": 46,
+      "sold_out": 1,
+      "unmapped_samples": {
+        "(none)": [
+          {
+            "name": "Triple 8 Reversible Soft Knee Pads - Barbie Patin Signature Edition",
+            "pct": 70,
+            "price": "13.79",
+            "url": "https://www.triple8.com/products/reversible-soft-knee-pads-barbie-patin-signature-edition",
+            "was": "45.99"
+          },
+          {
+            "name": "Triple 8 Reversible Soft Elbow Pads - Barbie Patin Signature Edition",
+            "pct": 70,
+            "price": "10.19",
+            "url": "https://www.triple8.com/products/reversible-soft-elbow-pads-barbie-patin-signature-edition",
+            "was": "33.99"
+          },
+          {
+            "name": "Triple 8 Sock Shinguards - Barbie Patin Signature Edition",
+            "pct": 70,
+            "price": "17.09",
+            "url": "https://www.triple8.com/products/sock-shinguards-barbie-patin-signature-edition-purple-stripe",
+            "was": "56.99"
+          }
+        ],
+        "Helmets": [
+          {
+            "name": "Triple 8 The Certified Sweatsaver Helmet with Visor",
+            "pct": 70,
+            "price": "29.99",
+            "url": "https://www.triple8.com/products/the-certified-sweatsaver-helmet-with-visor-black-glitter",
+            "was": "99.99"
+          },
+          {
+            "name": "Triple 8 The Certified Sweatsaver Helmet with Visor",
+            "pct": 70,
+            "price": "29.99",
+            "url": "https://www.triple8.com/products/the-certified-sweatsaver-helmet-with-visor-silver-glitter",
+            "was": "99.99"
+          },
+          {
+            "name": "Triple 8 The Certified Sweatsaver Helmet with Visor",
+            "pct": 70,
+            "price": "29.99",
+            "url": "https://www.triple8.com/products/the-certified-sweatsaver-helmet-with-visor-gold-glitter",
+            "was": "99.99"
+          }
+        ]
+      },
+      "unmapped_types": [
+        [
+          "(none)",
+          10
+        ],
+        [
+          "Helmets",
+          9
+        ]
+      ]
+    },
+    "Utah Ski": {
+      "marked_down": 494,
+      "products": 498,
+      "sold_out": 4,
+      "unmapped_samples": {
+        "A B W": [
+          {
+            "name": "Terramar Cloud Nine Womens Tight 2024",
+            "pct": 50,
+            "price": "22.50",
+            "url": "https://www.utahskis.com/products/terramar-cloud-nine-womens-tight-2024",
+            "was": "45.00"
+          },
+          {
+            "name": "Under Armour Train Cold Weather Womens Leggings 2024",
+            "pct": 50,
+            "price": "30.00",
+            "url": "https://www.utahskis.com/products/under-armour-train-cold-weather-womens-leggings-2024",
+            "was": "60.00"
+          },
+          {
+            "name": "Roxy Daybreak Womens Base Layer Bottom 2022",
+            "pct": 50,
+            "price": "29.98",
+            "url": "https://www.utahskis.com/products/roxy-w-daybreak-bottom-21-22",
+            "was": "59.95"
+          }
+        ],
+        "A G M": [
+          {
+            "name": "686 GORE-TEX Linear Glove 2025",
+            "pct": 40,
+            "price": "41.97",
+            "url": "https://www.utahskis.com/products/686-gore-tex-linear-glove-2025",
+            "was": "69.95"
+          },
+          {
+            "name": "Deathgrip Gloves Zombie Long Cut Glove 2025",
+            "pct": 40,
+            "price": "83.40",
+            "url": "https://www.utahskis.com/products/deathgrip-gloves-zombie-long-cut-glove-2025",
+            "was": "139.00"
+          },
+          {
+            "name": "Dakine Mens Titan GTX Gloves 2026",
+            "pct": 40,
+            "price": "56.40",
+            "url": "https://www.utahskis.com/products/dakine-mens-titan-gtx-gloves-2026",
+            "was": "94.00"
+          }
+        ],
+        "A G W": [
+          {
+            "name": "686 Gore-Tex Smarty 3-In-1 Womens Gauntlet Glove 2025",
+            "pct": 40,
+            "price": "53.97",
+            "url": "https://www.utahskis.com/products/686-gore-tex-smarty-3-in-1-gauntlet-womens-glove-2025",
+            "was": "89.95"
+          },
+          {
+            "name": "Dakine Womens Sequoia Gore-Tex Glove 2026",
+            "pct": 40,
+            "price": "48.00",
+            "url": "https://www.utahskis.com/products/dakine-womens-sequoia-gore-tex-glove-2026",
+            "was": "80.00"
+          },
+          {
+            "name": "686 Gore-Tex Linear Womens Glove 2025",
+            "pct": 40,
+            "price": "41.97",
+            "url": "https://www.utahskis.com/products/686-w-gore-tex-linear-glove-2025",
+            "was": "69.95"
+          }
+        ],
+        "A H N": [
+          {
+            "name": "Roxy Blizzard Womens Collar 2025",
+            "pct": 40,
+            "price": "25.77",
+            "url": "https://www.utahskis.com/products/roxy-blizzard-womens-collar-2025",
+            "was": "42.95"
+          },
+          {
+            "name": "Roxy Winter Chunky Collar 2025",
+            "pct": 40,
+            "price": "25.77",
+            "url": "https://www.utahskis.com/products/roxy-winter-chunky-collar-2025",
+            "was": "42.95"
+          },
+          {
+            "name": "Roxy Winter Womens Collar 2024",
+            "pct": 40,
+            "price": "25.77",
+            "url": "https://www.utahskis.com/products/roxy-winter-womens-collar-2024",
+            "was": "42.95"
+          }
+        ],
+        "A M M": [
+          {
+            "name": "Dakine Mens Titan Gore-Tex Mitts 2025",
+            "pct": 40,
+            "price": "48.00",
+            "url": "https://www.utahskis.com/products/dakine-mens-titan-gore-tex-mitts-2026",
+            "was": "80.00"
+          },
+          {
+            "name": "Dakine Nova Mitt 2025",
+            "pct": 40,
+            "price": "30.00",
+            "url": "https://www.utahskis.com/products/dakine-nova-mitt-2026",
+            "was": "50.00"
+          },
+          {
+            "name": "Dakine Fillmore Trigger Mitt 2023",
+            "pct": 40,
+            "price": "45.00",
+            "url": "https://www.utahskis.com/products/dakine-fillmore-trigger-mitt-2023",
+            "was": "75.00"
+          }
+        ],
+        "A M T": [
+          {
+            "name": "Dakine Toddler Scrambler Mitts 2025",
+            "pct": 40,
+            "price": "18.00",
+            "url": "https://www.utahskis.com/products/dakine-toddler-scrambler-mitts-2026",
+            "was": "30.00"
+          },
+          {
+            "name": "Dakine Toddler Brat Mitts 2025",
+            "pct": 40,
+            "price": "18.00",
+            "url": "https://www.utahskis.com/products/dakine-toddler-brat-mitts-2026",
+            "was": "30.00"
+          },
+          {
+            "name": "Dakine Toddler Scrambler Mitt 2025",
+            "pct": 40,
+            "price": "21.00",
+            "url": "https://www.utahskis.com/products/dakine-toddler-scrambler-mitt-2025",
+            "was": "35.00"
+          }
+        ],
+        "A M W": [
+          {
+            "name": "Dakine Womens Sequoia Gore-Tex Mitt 2025",
+            "pct": 40,
+            "price": "48.00",
+            "url": "https://www.utahskis.com/products/dakine-womens-sequoia-gore-tex-mitt-2026",
+            "was": "80.00"
+          },
+          {
+            "name": "Dakine Galaxy GORE-TEX Womens Mitt 2024",
+            "pct": 40,
+            "price": "66.00",
+            "url": "https://www.utahskis.com/products/dakine-galaxy-gore-tex-womens-mitt-2024",
+            "was": "110.00"
+          },
+          {
+            "name": "Swany Libby Womens Mitt 2024",
+            "pct": 40,
+            "price": "63.00",
+            "url": "https://www.utahskis.com/products/swany-libby-womens-mitt-2024",
+            "was": "105.00"
+          }
+        ],
+        "A X J": [
+          {
+            "name": "Smartwool Ski Light Cushion Kids OTC Socks 2026",
+            "pct": 30,
+            "price": "14.00",
+            "url": "https://www.utahskis.com/products/smartwool-ski-light-cushion-kids-over-the-calf-socks-2026",
+            "was": "20.00"
+          },
+          {
+            "name": "Smartwool Wintersport Full Cushion Stripe Over The Calf Kids Socks 2024",
+            "pct": 30,
+            "price": "14.00",
+            "url": "https://www.utahskis.com/products/smartwool-wintersport-full-cushion-stripe-over-the-calf-kids-socks-2024",
+            "was": "20.00"
+          },
+          {
+            "name": "Roxy Frosty Girls Socks 2024",
+            "pct": 40,
+            "price": "11.97",
+            "url": "https://www.utahskis.com/products/roxy-frosty-girls-socks-2024",
+            "was": "19.95"
+          }
+        ],
+        "A X W": [
+          {
+            "name": "Roxy Misty Womens Socks 2024",
+            "pct": 40,
+            "price": "14.97",
+            "url": "https://www.utahskis.com/products/roxy-misty-womens-socks-2024",
+            "was": "24.95"
+          },
+          {
+            "name": "Smartwool Ski Full Cushion Snowpocalypse Pattern Over The Calf Womens Socks 2024",
+            "pct": 30,
+            "price": "20.30",
+            "url": "https://www.utahskis.com/products/smartwool-ski-full-cushion-snowpocalypse-pattern-over-the-calf-womens-socks-2024",
+            "was": "29.00"
+          },
+          {
+            "name": "Smartwool Womens Ski Targeted Cushion Pattern OTC Socks 2026",
+            "pct": 30,
+            "price": "21.00",
+            "url": "https://www.utahskis.com/products/smartwool-womens-ski-targeted-cushion-pattern-otc-socks-2026",
+            "was": "30.00"
+          }
+        ],
+        "C B M": [
+          {
+            "name": "Armada Sumpter 2L Mens Bib 2026",
+            "pct": 30,
+            "price": "188.97",
+            "url": "https://www.utahskis.com/products/armada-sumpter-2l-mens-bib-2026",
+            "was": "269.95"
+          },
+          {
+            "name": "Dakine Mens Beacon Bib 2026",
+            "pct": 40,
+            "price": "239.40",
+            "url": "https://www.utahskis.com/products/dakine-mens-beacon-bib-2026",
+            "was": "399.00"
+          },
+          {
+            "name": "Obermeyer Mens Perseus Bib Pants 2026",
+            "pct": 40,
+            "price": "203.40",
+            "url": "https://www.utahskis.com/products/obermeyer-mens-perseus-bib-pants-2026",
+            "was": "339.00"
+          }
+        ],
+        "C B W": [
+          {
+            "name": "The North Face Freedom Womens Bib Pant 2024",
+            "pct": 40,
+            "price": "150.00",
+            "url": "https://www.utahskis.com/products/the-north-face-freedom-womens-bib-pant-2024",
+            "was": "250.00"
+          },
+          {
+            "name": "The North Face Womens Freedom Bib 2026",
+            "pct": 40,
+            "price": "132.00",
+            "url": "https://www.utahskis.com/products/the-north-face-womens-freedom-bib-2026",
+            "was": "220.00"
+          },
+          {
+            "name": "686 Womens Black Magic Insulated Bib 2026",
+            "pct": 30,
+            "price": "199.47",
+            "url": "https://www.utahskis.com/products/686-womens-black-magic-insulated-bib-2026",
+            "was": "284.95"
+          }
+        ],
+        "C F M": [
+          {
+            "name": "The North Face Highball Mens Fleece 2025",
+            "pct": 50,
+            "price": "95.00",
+            "url": "https://www.utahskis.com/products/the-north-face-highball-mens-fleece-2025",
+            "was": "190.00"
+          },
+          {
+            "name": "The North Face Tagen 1/4 Zip Fleece 2022",
+            "pct": 50,
+            "price": "74.50",
+            "url": "https://www.utahskis.com/products/the-north-face-mens-tagen-1-4-zip-fleece-21-22",
+            "was": "149.00"
+          },
+          {
+            "name": "Armada Kenlem Mens Fleece Popover 2026",
+            "pct": 30,
+            "price": "104.97",
+            "url": "https://www.utahskis.com/products/armada-kenlem-mens-fleece-popover-2026",
+            "was": "149.95"
+          }
+        ],
+        "C F W": [
+          {
+            "name": "The North Face Tagen 1/4 Zip Womens Fleece 2022",
+            "pct": 50,
+            "price": "74.50",
+            "url": "https://www.utahskis.com/products/the-north-face-womens-tagen-1-4-zip-21-22",
+            "was": "149.00"
+          },
+          {
+            "name": "Kuhl Prism Womens Fleece Half Zip 2023",
+            "pct": 50,
+            "price": "69.50",
+            "url": "https://www.utahskis.com/products/kuhl-prism-womens-fleece-half-zip-22-23",
+            "was": "139.00"
+          },
+          {
+            "name": "FW Root Pillow Womens Fleece 2022",
+            "pct": 60,
+            "price": "79.98",
+            "url": "https://www.utahskis.com/products/fw-womens-root-pillow-fleece-21-22",
+            "was": "199.95"
+          }
+        ],
+        "C J M": [
+          {
+            "name": "The North Face Freedom Mens Insulated Jacket 2026",
+            "pct": 30,
+            "price": "224.00",
+            "url": "https://www.utahskis.com/products/the-north-face-freedom-mens-insulated-jacket-2026",
+            "was": "320.00"
+          },
+          {
+            "name": "The North Face Clement Triclimate Jacket 2024",
+            "pct": 50,
+            "price": "182.50",
+            "url": "https://www.utahskis.com/products/the-north-face-clement-triclimate-jacket-2024",
+            "was": "365.00"
+          },
+          {
+            "name": "The North Face Freedom Stretch Jacket 2024",
+            "pct": 50,
+            "price": "150.00",
+            "url": "https://www.utahskis.com/products/the-north-face-freedom-stretch-jacket-2024",
+            "was": "300.00"
+          }
+        ],
+        "C J W": [
+          {
+            "name": "The North Face Freedom Womens Insulated Jacket 2026",
+            "pct": 30,
+            "price": "224.00",
+            "url": "https://www.utahskis.com/products/the-north-face-freedom-womens-insulated-jacket-2026",
+            "was": "320.00"
+          },
+          {
+            "name": "The North Face Thermoball Snow Triclimate Womens Jacket 2026",
+            "pct": 30,
+            "price": "280.00",
+            "url": "https://www.utahskis.com/products/the-north-face-thermoball-snow-triclimate-womens-jacket-2026",
+            "was": "400.00"
+          },
+          {
+            "name": "Burton Womens Ak Upshift Gore-Tex 2L Jaket 2026",
+            "pct": 30,
+            "price": "339.47",
+            "url": "https://www.utahskis.com/products/burton-womens-ak-upshift-gore-tex-2l-jaket-2026",
+            "was": "484.95"
+          }
+        ],
+        "C P J": [
+          {
+            "name": "Roxy Backyard Girls Pant 2022",
+            "pct": 50,
+            "price": "49.98",
+            "url": "https://www.utahskis.com/products/roxy-girls-backyard-pant-21-22",
+            "was": "99.95"
+          },
+          {
+            "name": "Spyder Olympia Girls Pant 2023",
+            "pct": 50,
+            "price": "69.50",
+            "url": "https://www.utahskis.com/products/spyder-olympia-girls-pant-22-23",
+            "was": "139.00"
+          },
+          {
+            "name": "Spyder Olympia Girls Pant 2024",
+            "pct": 50,
+            "price": "74.50",
+            "url": "https://www.utahskis.com/products/spyder-olympia-girls-pant-2024",
+            "was": "149.00"
+          }
+        ],
+        "C P M": [
+          {
+            "name": "The North Face Freedom Pant 2024",
+            "pct": 40,
+            "price": "120.00",
+            "url": "https://www.utahskis.com/products/the-north-face-freedom-pant-2024",
+            "was": "200.00"
+          },
+          {
+            "name": "The North Face Mens Freedom Pants 2026",
+            "pct": 40,
+            "price": "102.00",
+            "url": "https://www.utahskis.com/products/the-north-face-mens-freedom-pants-2026",
+            "was": "170.00"
+          },
+          {
+            "name": "The North Face Freedom Pant 2022",
+            "pct": 50,
+            "price": "74.50",
+            "url": "https://www.utahskis.com/products/the-north-face-mens-freedom-pant-21-22",
+            "was": "149.00"
+          }
+        ],
+        "C P W": [
+          {
+            "name": "The North Face Freedom Insulated Womens Pant 2024",
+            "pct": 50,
+            "price": "110.00",
+            "url": "https://www.utahskis.com/products/the-north-face-freedom-insulated-womens-pant-2024",
+            "was": "220.00"
+          },
+          {
+            "name": "Spyder Winner GORE-TEX Womens Pant 2022",
+            "pct": 50,
+            "price": "139.50",
+            "url": "https://www.utahskis.com/products/spyder-womens-winner-gore-tex-pant-21-22",
+            "was": "279.00"
+          },
+          {
+            "name": "The North Face Lenado Womens Pant 2025",
+            "pct": 50,
+            "price": "125.00",
+            "url": "https://www.utahskis.com/products/the-north-face-lenado-womens-pant-2025",
+            "was": "250.00"
+          }
+        ],
+        "C W M": [
+          {
+            "name": "The North Face Evolution Half Dome Mens Hoodie 2026",
+            "pct": 30,
+            "price": "45.50",
+            "url": "https://www.utahskis.com/products/the-north-face-evolution-half-dome-mens-hoodie-2026",
+            "was": "65.00"
+          },
+          {
+            "name": "Burton Mens Oak Pullover Crew 2026",
+            "pct": 30,
+            "price": "48.97",
+            "url": "https://www.utahskis.com/products/burton-mens-oak-pullover-crew-2026",
+            "was": "69.95"
+          },
+          {
+            "name": "686 Mens Bonded Fleece Hoody 2026",
+            "pct": 30,
+            "price": "69.97",
+            "url": "https://www.utahskis.com/products/686-mens-bonded-fleece-hoody-2026",
+            "was": "99.95"
+          }
+        ],
+        "C W W": [
+          {
+            "name": "686 Womens Bonded Fleece Pullover Hoody 2026",
+            "pct": 30,
+            "price": "69.97",
+            "url": "https://www.utahskis.com/products/686-womens-bonded-fleece-pullover-hoody-2026",
+            "was": "99.95"
+          },
+          {
+            "name": "Armada Carmi Womens Hoodie 2026",
+            "pct": 30,
+            "price": "69.97",
+            "url": "https://www.utahskis.com/products/armada-carmi-womens-hoodie-2026",
+            "was": "99.95"
+          },
+          {
+            "name": "FW Catalyst Womens Fleece Hoodie 2022",
+            "pct": 60,
+            "price": "55.98",
+            "url": "https://www.utahskis.com/products/fw-womens-catalyst-fleece-hoodie-21-22",
+            "was": "139.95"
+          }
+        ],
+        "H B W": [
+          {
+            "name": "Burton Hideaway Womens Snowboard 2026",
+            "pct": 35,
+            "price": "305.47",
+            "url": "https://www.utahskis.com/products/burton-hideaway-womens-snowboard-2025",
+            "was": "469.95"
+          },
+          {
+            "name": "Nidecker Cheat Code Womens Snowboard 2026",
+            "pct": 40,
+            "price": "257.97",
+            "url": "https://www.utahskis.com/products/nidecker-cheat-code-womens-snowboard-2026",
+            "was": "429.95"
+          },
+          {
+            "name": "Arbor Swoon Decon Womens Snowboard 2026",
+            "pct": 36,
+            "price": "289.97",
+            "url": "https://www.utahskis.com/products/arbor-swoon-decon-womens-snowboard-2026",
+            "was": "449.95"
+          }
+        ],
+        "H D M": [
+          {
+            "name": "Arbor Spruce Mens Snowboard Bindings 2026",
+            "pct": 30,
+            "price": "139.97",
+            "url": "https://www.utahskis.com/products/arbor-spruce-snowboard-bindings-2026",
+            "was": "199.95"
+          },
+          {
+            "name": "Burton Step On Reflex Mens Snowboard Bindings 2026",
+            "pct": 35,
+            "price": "214.47",
+            "url": "https://www.utahskis.com/products/burton-step-on-reflex-mens-snowboard-bindings-2026",
+            "was": "329.95"
+          },
+          {
+            "name": "K2 Formula Mens Snowboard Bindings 2026",
+            "pct": 40,
+            "price": "167.97",
+            "url": "https://www.utahskis.com/products/k2-formula-mens-snowboard-bindings-2026",
+            "was": "279.95"
+          }
+        ],
+        "H D W": [
+          {
+            "name": "Arbor Acacia Womens Snowboard Bindings 2026",
+            "pct": 30,
+            "price": "139.97",
+            "url": "https://www.utahskis.com/products/arbor-acacia-snowboard-bindings-2026",
+            "was": "199.95"
+          },
+          {
+            "name": "K2 Cassette Womens Snowboard Bindings 2026",
+            "pct": 40,
+            "price": "125.97",
+            "url": "https://www.utahskis.com/products/k2-cassette-womens-snowboard-bindings-2026",
+            "was": "209.95"
+          },
+          {
+            "name": "Arbor Sequoia Womens Snowboard Bindings 2025",
+            "pct": 40,
+            "price": "149.97",
+            "url": "https://www.utahskis.com/products/arbor-sequoia-2025",
+            "was": "249.99"
+          }
+        ],
+        "H T M": [
+          {
+            "name": "Burton Highshot Step On Snowboard Boots 2026",
+            "pct": 35,
+            "price": "259.97",
+            "url": "https://www.utahskis.com/products/burton-highshot-step-on-snowboard-boots-2026",
+            "was": "399.95"
+          },
+          {
+            "name": "Salomon Faction BOA Snowboard Boot 2026",
+            "pct": 40,
+            "price": "167.97",
+            "url": "https://www.utahskis.com/products/0195751435536-0195751435543-0195751435567-0195751435598-0195751435604-0195751435611-black-category-snowboard-boots-collection-snowboard-flex-soft-gender-mens-hardgoods-l47242700-men-sbboot-season-2026-skill-level-beginner-skill-level-intermediate-snowboar",
+            "was": "279.95"
+          },
+          {
+            "name": "Salomon Launch Mens BOA Snowboard Boots 2026",
+            "pct": 40,
+            "price": "227.97",
+            "url": "https://www.utahskis.com/products/0195751657778-0195751657792-0195751657839-0195751657846-0195751657860-0195751657884-black-hardgoods-l47403000-men-sbboot-season-2026-snowboard-boots-lacing-type-boa-skill-level-beginner-skill-level-intermediateflex-medium-snowboard-boots-wide-no-gender-me",
+            "was": "379.95"
+          }
+        ],
+        "H T W": [
+          {
+            "name": "Ride Hera Womens Snowboard Boots 2026",
+            "pct": 40,
+            "price": "227.97",
+            "url": "https://www.utahskis.com/products/ride-hera-womens-snowboard-boots-2026",
+            "was": "379.95"
+          },
+          {
+            "name": "Salomon Pearl BOA Womens Snowboard Boots 2026",
+            "pct": 40,
+            "price": "167.97",
+            "url": "https://www.utahskis.com/products/0195751014052-0195751014076-0195751014090-0195751014113-0195751014137-black-category-snowboard-boots-collection-snowboard-flex-soft-hardgoods-l41703900-sbboot-season-2026-skill-level-beginner-skill-level-intermediate-snowboard-boots-best-use-all-mountain",
+            "was": "279.95"
+          },
+          {
+            "name": "Burton Limelight BOA Womens Snowboard Boots 2026",
+            "pct": 35,
+            "price": "246.97",
+            "url": "https://www.utahskis.com/products/burton-limelight-boa-womens-snowboard-boots-2026",
+            "was": "379.95"
+          }
+        ]
+      },
+      "unmapped_types": [
+        [
+          "C P W",
+          41
+        ],
+        [
+          "C J W",
+          31
+        ],
+        [
+          "C J M",
+          21
+        ],
+        [
+          "C P M",
+          19
+        ],
+        [
+          "A G M",
+          16
+        ],
+        [
+          "A G W",
+          12
+        ],
+        [
+          "C F W",
+          11
+        ],
+        [
+          "C B W",
+          9
+        ],
+        [
+          "A M W",
+          9
+        ],
+        [
+          "A M M",
+          9
+        ],
+        [
+          "A B W",
+          8
+        ],
+        [
+          "A X W",
+          7
+        ],
+        [
+          "C F M",
+          7
+        ],
+        [
+          "C B M",
+          7
+        ],
+        [
+          "A H N",
+          7
+        ],
+        [
+          "C W W",
+          7
+        ],
+        [
+          "C P J",
+          6
+        ],
+        [
+          "H T M",
+          6
+        ],
+        [
+          "C W M",
+          6
+        ],
+        [
+          "H B W",
+          6
+        ],
+        [
+          "H T W",
+          6
+        ],
+        [
+          "A M T",
+          6
+        ],
+        [
+          "A X J",
+          5
+        ],
+        [
+          "H D M",
+          5
+        ],
+        [
+          "H D W",
+          5
+        ],
+        [
+          "C K M",
+          5
+        ],
+        [
+          "H H M",
+          4
+        ],
+        [
+          "A X M",
+          4
+        ],
+        [
+          "C J G",
+          4
+        ],
+        [
+          "A T W",
+          4
+        ],
+        [
+          "H M W",
+          4
+        ],
+        [
+          "C P B",
+          4
+        ],
+        [
+          "C E W",
+          4
+        ],
+        [
+          "A G L",
+          3
+        ],
+        [
+          "A G J",
+          3
+        ],
+        [
+          "A M J",
+          3
+        ],
+        [
+          "A B M",
+          3
+        ],
+        [
+          "H M B",
+          2
+        ],
+        [
+          "C J J",
+          2
+        ],
+        [
+          "H B M",
+          2
+        ],
+        [
+          "C P G",
+          2
+        ],
+        [
+          "C O W",
+          2
+        ],
+        [
+          "C C W",
+          2
+        ],
+        [
+          "H O M",
+          2
+        ],
+        [
+          "E G A",
+          2
+        ],
+        [
+          "C O M",
+          2
+        ],
+        [
+          "A T M",
+          2
+        ],
+        [
+          "H T J",
+          2
+        ],
+        [
+          "H M P",
+          2
+        ],
+        [
+          "C J T",
+          2
+        ],
+        [
+          "C E M",
+          2
+        ],
+        [
+          "A X H",
+          1
+        ],
+        [
+          "H H W",
+          1
+        ],
+        [
+          "C C M",
+          1
+        ],
+        [
+          "C B G",
+          1
+        ],
+        [
+          "E G J",
+          1
+        ],
+        [
+          "C B J",
+          1
+        ],
+        [
+          "A T J",
+          1
+        ],
+        [
+          "A C W",
+          1
+        ],
+        [
+          "C B T",
+          1
+        ],
+        [
+          "C J B",
+          1
+        ],
+        [
+          "A X A",
+          1
+        ],
+        [
+          "H D J",
+          1
+        ],
+        [
+          "H M -",
+          1
+        ],
+        [
+          "A B J",
+          1
+        ],
+        [
+          "C R W",
+          1
+        ],
+        [
+          "C V W",
+          1
+        ],
+        [
+          "C P T",
+          1
+        ],
+        [
+          "C S W",
+          1
+        ],
+        [
+          "C V M",
+          1
+        ],
+        [
+          "C P C",
+          1
+        ],
+        [
+          "C P F",
           1
         ]
       ]

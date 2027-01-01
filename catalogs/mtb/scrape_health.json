@@ -100600,26 +100600,26 @@
           }
         },
         "Bicycle Warehouse_Cockpit": {
-          "count": 6,
+          "count": 4,
           "failed": false,
           "diagnostics": {
             "expected_count": 5.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 0.0,
-            "actual_count": 6,
-            "percentage_change": 20.0,
+            "actual_count": 4,
+            "percentage_change": -20.0,
             "reason": "normal_variation"
           }
         },
         "Bicycle Warehouse_Drivetrain": {
-          "count": 2,
+          "count": 1,
           "failed": false,
           "diagnostics": {
             "expected_count": 1.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 0.0,
-            "actual_count": 2,
-            "percentage_change": 100.0,
+            "actual_count": 1,
+            "percentage_change": 0.0,
             "reason": "normal_variation"
           }
         },
@@ -103643,7 +103643,7 @@
           }
         }
       },
-      "scanned_at": "2027-01-01T07:20:02+00:00",
+      "scanned_at": "2027-01-01T08:01:07+00:00",
       "feeds": {
         "Worldwide Cyclery": 75,
         "Fanatik": 4165,
@@ -103664,8 +103664,8 @@
         "EVOC": 218,
         "45NRTH": 56,
         "The Lost Co.": 946,
-        "Bicycle Warehouse": 587,
-        "Bike Mart": 3382,
+        "Bicycle Warehouse": 562,
+        "Bike Mart": 3381,
         "The Path": 77,
         "Stash Cycles": 4,
         "evo": 5518
@@ -103931,7 +103931,7 @@
     },
     "Bicycle Warehouse_Cockpit": {
       "date": "2027-01-01",
-      "count": 6
+      "count": 4
     },
     "Bicycle Warehouse_Frames": {
       "date": "2027-01-01",
@@ -104083,7 +104083,7 @@
     },
     "Bicycle Warehouse_Drivetrain": {
       "date": "2027-01-01",
-      "count": 2
+      "count": 1
     },
     "Mike's Bikes_Brakes": {
       "date": "2027-01-01",
@@ -107126,7 +107126,7 @@
       },
       {
         "date": "2027-01-01",
-        "count": 6
+        "count": 4
       }
     ],
     "Bicycle Warehouse_Drivetrain": [
@@ -107184,7 +107184,7 @@
       },
       {
         "date": "2027-01-01",
-        "count": 2
+        "count": 1
       }
     ],
     "Bicycle Warehouse_Forks & Shocks": [
