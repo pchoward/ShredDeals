@@ -156,6 +156,8 @@ class CCSScraper(Scraper):
 
 
 class CCSDecksScraper(CCSScraper):
+    """The old rendered-grid reader (kept for its tests); scrapers() reads decks from the feed."""
+
     def __init__(self):
         super().__init__("CCS", "https://shop.ccs.com/collections/clearance/skateboard-deck", "Decks")
 
@@ -406,10 +408,32 @@ def products_from_html(html):
     return products
 
 
+# Decks, wheels and trucks (store monitor, 2027-01-01): the rendered
+# /collections/clearance/skateboard-* grids stopped filtering and their cards
+# lost the price classes, so since 12-30 all 838 clearance cards parsed to
+# nothing. They come from the clearance feed now, like the other parts.
+_HARDGOODS = {
+    "Decks": re.compile(r"\bdecks?\b", re.IGNORECASE),
+    "Wheels": re.compile(r"\bwheels?\b", re.IGNORECASE),
+    "Trucks": re.compile(r"\btrucks?\b", re.IGNORECASE),
+}
+_NOT_HARDGOODS = re.compile(r"\bcomplete|\bgrip\b|\btrucker\b|\bbag\b|\bwax\b|\bbushings?\b|\bhardware\b|"
+                            r"\brails?\b|\bwall\b|\bdisplay\b|\bbearings?\b|\bstickers?\b", re.IGNORECASE)
+
+
+def _hardgoods_match(title, kind, part):
+    word = _HARDGOODS[part]
+    if kind:
+        return bool(word.search(kind)) and not _NOT_HARDGOODS.search(kind)
+    return bool(word.search(title)) and not _NOT_HARDGOODS.search(title)
+
+
 def _catalog_match(product, part):
     title = product.get("title") or ""
     kind = str(product.get("product_type") or "").strip()
     description = _plain(product.get("body_html") or "")
+    if part in _HARDGOODS:
+        return _hardgoods_match(title, kind, part)
     if part == "Bearings":
         if kind.casefold() == "bearings":
             return True
@@ -433,7 +457,7 @@ def _catalog_match(product, part):
 
 
 class CCSCatalogScraper(Scraper):
-    """Bearings, sneakers, accessories, protection and completes from the clearance products.json feed."""
+    """Every CCS part from the clearance products.json feed."""
 
     def __init__(self, part):
         super().__init__("CCS", CLEARANCE_JSON, part)
@@ -490,6 +514,8 @@ class CCSCatalogScraper(Scraper):
                 item["image"] = images[0]["src"]
                 item["images"] = [photo["src"] for photo in images if isinstance(photo, dict) and photo.get("src")]
             set_wheelbase(item, description)
+            if self.part == "Decks":
+                item["size"] = extract_deck_size(title)
             if self.part == "Protection":
                 set_protection_fields(item, title, product_type, sale)
             if self.part == "Sneakers" and _stock_known(variants):
@@ -519,9 +545,9 @@ def set_protection_fields(item, title, product_type, variants):
 
 def scrapers():
     return [
-        CCSDecksScraper(),
-        CCSScraper("CCS", "https://shop.ccs.com/collections/clearance/skateboard-wheels", "Wheels"),
-        CCSScraper("CCS", "https://shop.ccs.com/collections/clearance/skateboard-trucks", "Trucks"),
+        CCSCatalogScraper("Decks"),
+        CCSCatalogScraper("Wheels"),
+        CCSCatalogScraper("Trucks"),
         CCSCatalogScraper("Bearings"),
         CCSCatalogScraper("Sneakers"),
         CCSCatalogScraper("Accessories"),
