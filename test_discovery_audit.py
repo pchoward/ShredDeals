@@ -25,7 +25,9 @@ class DiscoveryAuditTests(unittest.TestCase):
         keyed = {(r['store'], r['category']): r for r in rows}
         self.assertEqual(keyed['CCS', 'Protection']['page_size'], 250)
         self.assertEqual({r['store'] for r in rows}, {'Zumiez', 'CCS', 'Tactics', 'SkateWarehouse'})
-        self.assertEqual(keyed['CCS', 'Decks']['max_pages_per_entry'], 1)
+        # Decks read the clearance feed since 2027-01-01, like every CCS part.
+        self.assertEqual(keyed['CCS', 'Decks']['max_pages_per_entry'], 30)
+        self.assertEqual(keyed['CCS', 'Decks']['page_size'], 250)
         self.assertEqual(keyed['CCS', 'Sneakers']['page_size'], 250)
         self.assertIn('fails the feed', keyed['CCS', 'Sneakers']['limit_behavior'])
         self.assertIn('tracked.yaml', keyed['Zumiez', 'Sneakers']['runtime_note'])
