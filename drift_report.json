@@ -1,11 +1,19 @@
 {
-  "checked_at": "2027-01-01T16:16:00+00:00",
+  "checked_at": "2027-01-01T18:10:02+00:00",
   "counts": {
     "action": 1,
-    "watch": 66
+    "watch": 70
   },
   "date": "2027-01-01",
   "findings": [
+    {
+      "key": "187 Killer Pads_Protection",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "187 Killer Pads"
+    },
     {
       "key": "CCS_Accessories",
       "kind": "held",
@@ -34,7 +42,7 @@
       "key": "CCS_Decks",
       "kind": "held",
       "level": "action",
-      "reason": "whole_store_empty",
+      "reason": "empty_catalog_drop",
       "runs": 3,
       "store": "CCS"
     },
@@ -55,20 +63,12 @@
       "store": "CCS"
     },
     {
-      "key": "CCS_Trucks",
+      "key": "Demon_Protection",
       "kind": "held",
       "level": "watch",
-      "reason": "whole_store_empty",
+      "reason": "scrape_failed",
       "runs": 1,
-      "store": "CCS"
-    },
-    {
-      "key": "CCS_Wheels",
-      "kind": "held",
-      "level": "watch",
-      "reason": "whole_store_empty",
-      "runs": 1,
-      "store": "CCS"
+      "store": "Demon"
     },
     {
       "key": "Exodus_Accessories",
@@ -141,6 +141,14 @@
       "reason": "scrape_failed",
       "runs": 1,
       "store": "Exodus"
+    },
+    {
+      "key": "G-Form_Protection",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "G-Form"
     },
     {
       "key": "Kinetic_Accessories",
@@ -327,6 +335,14 @@
       "store": "NHS"
     },
     {
+      "key": "Pro-Tec_Protection",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "Pro-Tec"
+    },
+    {
       "key": "SPoT_Accessories",
       "kind": "held",
       "level": "watch",
@@ -402,7 +418,7 @@
       "key": "Sourceboards_Accessories",
       "kind": "held",
       "level": "watch",
-      "reason": "whole_store_empty",
+      "reason": "scrape_failed",
       "runs": 1,
       "store": "Sourceboards"
     },
@@ -434,7 +450,7 @@
       "key": "Sourceboards_Packs",
       "kind": "held",
       "level": "watch",
-      "reason": "whole_store_empty",
+      "reason": "scrape_failed",
       "runs": 1,
       "store": "Sourceboards"
     },
@@ -442,7 +458,7 @@
       "key": "Sourceboards_Protection",
       "kind": "held",
       "level": "watch",
-      "reason": "whole_store_empty",
+      "reason": "scrape_failed",
       "runs": 1,
       "store": "Sourceboards"
     },
@@ -541,7 +557,23 @@
       "reason": "scrape_failed",
       "runs": 1,
       "store": "TGM"
+    },
+    {
+      "key": "Triple 8_Protection",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "Triple 8"
+    },
+    {
+      "key": "Zeitbike_Protection",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "Zeitbike"
     }
   ],
-  "last_scrape": "2027-01-01T15:47:35+00:00"
+  "last_scrape": "2027-01-01T17:41:35+00:00"
 }
