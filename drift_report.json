@@ -1,27 +1,19 @@
 {
-  "checked_at": "2026-12-31T15:50:02+00:00",
+  "checked_at": "2027-01-01T00:20:00+00:00",
   "counts": {
-    "action": 2,
+    "action": 1,
     "watch": 0
   },
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "findings": [
-    {
-      "key": "CCS_Decks",
-      "kind": "held",
-      "level": "action",
-      "reason": "empty_catalog_drop",
-      "runs": 2,
-      "store": "CCS"
-    },
     {
       "key": "SkateWarehouse_Trucks",
       "kind": "held",
       "level": "action",
       "reason": "partial_catalog_drop",
-      "runs": 14,
+      "runs": 15,
       "store": "SkateWarehouse"
     }
   ],
-  "last_scrape": "2026-12-31T15:15:24+00:00"
+  "last_scrape": "2026-12-31T23:46:25+00:00"
 }
