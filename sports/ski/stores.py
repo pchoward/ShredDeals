@@ -4,6 +4,7 @@ collections (store probe, 2026-11-01: 229 skis, 145 marked down; 228 boots,
 Skis"; anything not recognised is read from the title's words.
 """
 
+import logging
 import re
 
 import sports
@@ -11,6 +12,8 @@ from sports import brands, offers
 from sports.bmx.specs import category_for_title
 from sports.ski import evo, specs
 from stores import shopify
+
+logger = logging.getLogger("sports.ski.stores")
 
 PARTS = sports.SKI.parts
 
@@ -281,22 +284,25 @@ def ski_shop_title_part(title):
     return part
 
 
-def ski_shop(name, base, collection, more=(), own_vendor="", max_pages=shopify.MAX_PAGES):
+def ski_shop(name, base, collection, more=(), own_vendor="", max_pages=shopify.MAX_PAGES, whole_site=False):
     # No type (or "NA"): the title decides, as for Gear West.
     return shopify.ShopifyStore(name, name, base, collection=collection, more_collections=more,
                                 types={"": shopify.BY_TITLE, "na": shopify.BY_TITLE}, title_part=ski_shop_title_part,
                                 type_part=ski_shop_part, brand_of=brands.for_sport(sports.SKI),
                                 own_vendor=own_vendor or name.casefold(), details=details,
-                                track_exclusions=True, max_pages=max_pages)
+                                track_exclusions=True, max_pages=max_pages, whole_site=whole_site)
 
 
 SKI_SHOPS = (
     # Willis: "sale" (737) and "clearance-sale" (402); about 300 ski items marked down.
-    ski_shop("Willis Ski and Board", "https://www.willisskiandboard.com", "sale", ("clearance-sale",), own_vendor="willis"),
+    # Whole catalog too (10 pages): 205 ski markdowns are in neither (sales audit, 2026-12-31).
+    ski_shop("Willis Ski and Board", "https://www.willisskiandboard.com", "sale", ("clearance-sale",), own_vendor="willis",
+             whole_site=True),
     # The Pro Ski and Ride: its Clear the Gear sale lists 1,171 but serves 200 to
-    # products.json; its clearance adds 71.
+    # products.json; its clearance adds 71. Whole catalog too (4 pages): 161 ski
+    # markdowns are in neither (sales audit, 2026-12-31).
     ski_shop("The Pro Ski and Ride", "https://theproskiandride.com", "clear-the-gear-sale", ("clearance",),
-             own_vendor="the pro"),
+             own_vendor="the pro", whole_site=True),
     # Aspen Ski and Board: "sale" (1,145) and "outlet" (1,276), mostly the same products.
     ski_shop("Aspen Ski and Board", "https://aspenskiandboard.com", "sale", ("outlet",), own_vendor="aspen"),
     # Skipro: one "sale" collection of 6,400+ (ski, snowboard, water sports), 26 pages.
@@ -330,7 +336,11 @@ def scrapers():
                          for scraper in shopify.scrapers_for(store, back_protectors.PARTS)]
     # SkatePro was dropped 2026-11-26 (owner: it turned us away for 8+ runs).
     # Peter Glenn added 2026-12-05 (owner: "yes add it").
-    return shopify_scrapers + the_house.scrapers() + christy.scrapers() + peterglenn.scrapers("ski")
+    if the_house.ENABLED:
+        shopify_scrapers += the_house.scrapers()
+    else:
+        logger.warning("The House disabled: %s", the_house.DISABLED_REASON)
+    return shopify_scrapers + christy.scrapers() + peterglenn.scrapers("ski")
 
 
 def preview(store=GEAR_WEST):

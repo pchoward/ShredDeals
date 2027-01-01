@@ -34,7 +34,20 @@ COLLECTIONS = ("sale-alpine-skis", "sale-alpine-ski-boots", "sale-alpine-ski-bin
                # Back protectors and race armor (owner, 2026-12-18: none of its
                # POC, Shred or Leki vests were listed). Not a sale collection:
                # only its marked-down pieces are kept, as everywhere.
-               "accessories-body-armor")
+               "accessories-body-armor",
+               # Past the first 48 (sales audit, 2026-12-31): a big sale is read
+               # in slices, so its skis come from each brand's page and its
+               # other sale lists. About 250 more marked-down pieces.
+               "price-drop-alpine-skis", "sale-killer-deals-under-400", "outlet-specials-skis",
+               "outlet-specials-ski-boots", "sale-packages", "clearance", "sale-accessories-poles",
+               "men-alpine-ski-boots", "women-alpine-ski-boots", "junior-alpine-ski-boots", "race-ski-boots",
+               *(f"{brand}-skis" for brand in (
+                   "armada", "atomic", "black-crows", "blizzard", "dps", "dynastar", "elan", "faction", "fischer", "head",
+                   "k2", "kastle", "liberty", "line", "nordica", "rossignol", "salomon", "scott", "stockli", "volkl")))
+# Snowboard's own sale lists, each under 48 (2027-01-01), then the mixed one.
+SNOWBOARD_COLLECTIONS = ("sale-snowboards", "sale-snowboard-bindings", "sale-snowboard-boots",
+                         "sale-snowboard-killer-deals", "outlet-specials-snowboards",
+                         "outlet-specials-snowboard-bindings", "sale-snowboard")
 PAGE_DELAY = 2.0
 
 _PATH_PARTS = ((r">\s*ski\b", "Skis"), (r">\s*boot\b", "Boots"), (r">\s*binding", "Bindings"),
@@ -137,17 +150,17 @@ def read_collection(handle, fetch=_fetch_text):
     return [to_product(node) for node in turbo_stream.find(tree, "productType") if "variants" in node]
 
 
-def load_products(fetch=_fetch_text, sleep=time.sleep):
-    """Both collections, each product once; None when the main one fails."""
+def load_products(fetch=_fetch_text, sleep=time.sleep, collections=COLLECTIONS):
+    """Every collection, each product once; None when the main one fails."""
     merged, seen = [], set()
-    for index, handle in enumerate(COLLECTIONS):
+    for index, handle in enumerate(collections):
         if index:
             sleep(PAGE_DELAY)
         products = read_collection(handle, fetch)
         if products is None:
             if index == 0:
                 return None
-            logger.warning("Ski Essentials: could not read %s; using %s", handle, COLLECTIONS[0])
+            logger.warning("Ski Essentials: could not read %s; using the others", handle)
             continue
         for product in products:
             if product.get("id") not in seen:

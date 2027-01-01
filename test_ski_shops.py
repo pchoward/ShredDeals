@@ -36,6 +36,17 @@ class SkiShopTests(unittest.TestCase):
             self.assertIn(name, names)
         self.assertEqual(stores.SKI_SHOPS[3].max_pages, 40)
 
+    def test_small_catalogs_are_read_whole(self):
+        """Sales audit, 2026-12-31: 366 ski markdowns at Willis and The Pro Ski
+        and Ride were in none of their sale collections."""
+        from sports import apparel_stores
+        from sports.snowboard import stores as snowboard
+        whole = {"Willis Ski and Board", "The Pro Ski and Ride"}
+        self.assertEqual({s.store for s in stores.SKI_SHOPS if s.whole_site}, whole)
+        self.assertEqual({s.store for s in snowboard.STORES if s.whole_site}, whole | {"Gear West"})
+        self.assertEqual({s.store for s in apparel_stores.stores_for("ski") if s.whole_site}, whole)
+        self.assertEqual({s.store for s in apparel_stores.stores_for("mtb") if s.whole_site}, {"Fanatik"})
+
 
 if __name__ == "__main__":
     unittest.main()

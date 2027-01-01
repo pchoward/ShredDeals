@@ -43,6 +43,10 @@ _NOT_PACK = re.compile(
     r"\breplacement\b|\bpatch(?:es)?\b|\bsocks?\b|\bshirts?\b|\btees?\b|\bhoodies?\b|\bbeanies?\b|" + JUNK,
     re.I)
 
+# A shop's "Hydration" type holds bottles, cages and drink mixes too (Bike Mart
+# and Cambria sale sections, 2027-01-01). A pack sold with a bottle says "pack".
+_BOTTLE = re.compile(r"\b(?:bottles?|cages?|drink\s+mix|hydration\s+mix|valves?|(?:1\d|2\d|3\d)\s*oz)\b", re.I)
+
 # Words that make a pack Ski-only: avalanche safety packs.
 _SKI_ONLY = re.compile(r"\bavalanche\b|\bavy\b|\bairbag\b|\balpride\b|\bjet\s*force\b|\bavabag\b", re.I)
 
@@ -91,6 +95,8 @@ def is_pack(title, product_type="", tags=()):
         return False
     if _PACK.search(title):
         return True
+    if _BOTTLE.search(title):
+        return False
     if isinstance(tags, str):
         tags = tags.split(",")
     labels = [kind] + [str(tag) for tag in tags or ()]

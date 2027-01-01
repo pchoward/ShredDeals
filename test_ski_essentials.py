@@ -78,6 +78,24 @@ class SkiEssentialsTests(unittest.TestCase):
     def test_failed_first_collection_fails_the_store(self):
         self.assertIsNone(skiessentials.load_products(fetch=lambda url: None, sleep=lambda _: None))
 
+    def test_snowboard_sale(self):
+        """Its own sale lists, for Snowboard (2027-01-01): board types are paths,
+        and a board sold with bindings isn't a binding."""
+        from sports.snowboard import stores as snowboard
+        shop = next(s for s in snowboard.STORES if s.store == "Ski Essentials")
+        part = lambda kind, title: shopify.part_for(shop, kind, title)
+        self.assertEqual(part("Snowboard > Board > Flat", "2026 Jones Stratos"), "Snowboards")
+        self.assertEqual(part("Snowboard > Binding", "2025 K2 Cassette Snowboard Bindings"), "Bindings")
+        self.assertEqual(part("Snowboard > Boot > Boa", "2025 Ride Sage Women's Snowboard Boots"), "Boots")
+        self.assertIsNone(part("Snowboard > Binding", "2026 Arbor Mantra Women's Snowboard with K2 Cassette Bindings"))
+        self.assertIsNone(part("Alpine Ski > Ski > Alpine > Flat", "2026 Atomic Bent 100 Skis"))
+        gear_west = next(s for s in snowboard.STORES if s.store == "Gear West")
+        self.assertEqual(shopify.part_for(gear_west, "ALPINE - SNOWBOARD - Boards", "Jones Stratos 2026"), "Snowboards")
+        asked = []
+        skiessentials.load_products(fetch=lambda url: asked.append(url) or page([BOOT]), sleep=lambda _: None,
+                                    collections=skiessentials.SNOWBOARD_COLLECTIONS)
+        self.assertEqual(len(asked), len(skiessentials.SNOWBOARD_COLLECTIONS))
+
     def test_registered(self):
         self.assertIn(stores.SKI_ESSENTIALS, stores.STORES)
 

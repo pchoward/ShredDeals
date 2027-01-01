@@ -26,11 +26,11 @@ def apparel_title(title):
     return PART if apparel.kind(title) else None
 
 
-def store(name, base, handles, own_vendor="", sport=None, require_tag=""):
+def store(name, base, handles, own_vendor="", sport=None, require_tag="", whole_site=False):
     shop = shopify.ShopifyStore(name, name, base, collection=handles[0], more_collections=tuple(handles[1:]),
                                 types={}, brand_of=brands.for_sport(sport or sports.MTB), own_vendor=own_vendor,
                                 title_part=apparel_title, type_part=apparel_title, unknown_by_title=True,
-                                track_exclusions=True)
+                                track_exclusions=True, whole_site=whole_site)
     # A brand that sells road and mountain lines under names that don't say
     # which (Endura's "FS260", "Pro SL"): only products it tags for the sport.
     shop.require_tag = require_tag
@@ -69,7 +69,8 @@ MTB = (
           ("troys-garage-bike-sale", "sale-bike-womens", "sale-bike-youth")),  # jerseys, shorts, pants
     store("Race Face", "https://www.raceface.com", ("outlet-sale", "fall-sale", "sale", "on-sale", "clearance-week")),
     store("Worldwide Cyclery", "https://www.worldwidecyclery.com", ("deals", "fire-sale"), own_vendor="worldwide"),
-    store("Fanatik", "https://www.fanatikbike.com", ("fanatik-outlet",), own_vendor="fanatik"),
+    store("Fanatik", "https://www.fanatikbike.com", ("fanatik-outlet",), own_vendor="fanatik",
+          whole_site=True),  # 39 marked-down pieces sit outside its outlet (sales audit, 2026-12-31)
     # Bike shops' clothing sales; road and gravel clothing is left out by the rules.
     store("Mike's Bikes", "https://www.mikesbikes.com", ("clearance-and-sale-apparel",)),
     store("Colorado Cyclist", "https://www.coloradocyclist.com", ("sale-apparel",)),
@@ -115,7 +116,8 @@ def from_gear(sport_id, names):
         if not handles:  # gear-only sections, or a whole-catalog reader
             logger.info("%s apparel: %s has no general sale collection to reuse", sport_id, name)
             continue
-        found.append(store(shop.store, shop.base, handles, own_vendor=shop.own_vendor, sport=sport))
+        found.append(store(shop.store, shop.base, handles, own_vendor=shop.own_vendor, sport=sport,
+                           whole_site=name in WHOLE_CATALOG))
     return tuple(found)
 
 
@@ -132,6 +134,9 @@ GEAR_SHOPS = {
     "skate": ("SPoT", "Exodus", "Kinetic", "Sourceboards", "NHS"),  # NHS: Santa Cruz, Indy tees and hoodies
     "snowboard": ("Aspen Ski and Board", "Skipro", "The Pro Ski and Ride", "Utah Ski", "Willis Ski and Board", "Exodus"),
 }
+# Small catalogs whose markdowns sit outside the sale collections (sales audit,
+# 2026-12-31): read whole, as their gear scrapes do.
+WHOLE_CATALOG = frozenset(("The Pro Ski and Ride", "Willis Ski and Board"))
 # Apparel-only collections on top of those.
 EXTRA = {
     "ski": lambda: (store("Dakine", "https://www.dakine.com", ("sale-snow",), sport=sports.SKI), evo(sports.SKI, EVO_SNOW, _EVO_SNOW_SALES)),
@@ -193,6 +198,8 @@ def scrapers_for(sport_id):
     if sport_id in ("ski", "snowboard"):  # Peter Glenn's sale pages (owner, 2026-12-05)
         from sports import peterglenn
         found += peterglenn.apparel_scrapers(sport_id)
+        from sports.ski import christy  # Christy's clearance snow clothing (sales audit, 2026-12-31)
+        found += christy.apparel_scrapers(sport_id)
     return found
 
 

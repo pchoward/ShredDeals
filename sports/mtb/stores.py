@@ -112,7 +112,10 @@ CAMBRIA=shopify.ShopifyStore('Cambria','Cambria Bike','https://cambriabike.com',
                                                    'body-armor','goggles','neck-braces',
                                                    # Dirt Jump tires its tire sale leaves out (1.1, 2026-12-24):
                                                    # Maxxis DTH is typed "BMX Tires", Billy Bonkers is only here.
-                                                   'bmx-tires','schwalbe'),
+                                                   'bmx-tires','schwalbe',
+                                                   # Every marked-down product: about 400 gloves, helmets, tires and
+                                                   # parts are in none of the above (sales audit, 2026-12-31).
+                                                   'all-sale-products'),
     types={},brand_of=brands.for_sport(sports.MTB),own_vendor='cambria',
     title_part=title_part,type_part=cambria_part,raw_type_part=True,track_exclusions=True,
     max_pages=60)  # sale-components passed 20 pages on 2 runs (audit 2026-11-10)
@@ -257,16 +260,21 @@ BICYCLE_WAREHOUSE=shopify.ShopifyStore('Bicycle Warehouse','Bicycle Warehouse','
 # "Hardtail Mountain Bike", "Full Suspension Mountain Frameset", "Hybrid
 # Bike"): only mountain ones count. Its parts sale (~2,100) is typed plainly
 # ("Tires", "Hubs", "Stems"); the shared title rules sort it and the MTB
-# listing rules drop road parts. Its accessory deals are tools and gadgets.
+# listing rules drop road parts. Its accessory deals are mostly tools and gadgets.
 def bike_mart_part(product_type):
     kind=str(product_type or '').strip()
+    # Its accessory deals (2027-01-01): fit pads, stickers, car racks, bottles.
+    if re.search(r'\bhelmet\s+(?:parts?|accessor)|\bracks?\b|\bhydration\b',kind,re.I):return None
     if re.search(r'\b(?:bike|frameset)\b',kind,re.I):
         if not re.search(r'mountain',kind,re.I):return None
         return 'Frames' if re.search(r'frameset',kind,re.I) else 'Bikes'
     if not kind or _BW_CLOTHING.search(kind):return shopify.BY_TITLE if not kind else None
     return title_part(kind) or shopify.BY_TITLE
 BIKE_MART=shopify.ShopifyStore('Bike Mart','Bike Mart','https://www.bikemart.com',
-    collection='bike-deals',more_collections=('parts-deals',),
+    collection='bike-deals',
+    # accessory-deals and apparel-deals hold helmets, packs, gloves and small
+    # parts the parts sale leaves out (sales audit, 2026-12-31).
+    more_collections=('parts-deals','accessory-deals','apparel-deals'),
     types={},brand_of=brands.for_sport(sports.MTB),own_vendor='bike mart',
     title_part=title_part,type_part=bike_mart_part,raw_type_part=True,track_exclusions=True)
 

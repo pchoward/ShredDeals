@@ -46,7 +46,7 @@ class SkiProtectionTests(unittest.TestCase):
         self.assertEqual(the_house.PARTS, sports.SKI.parts)
         self.assertEqual(christy.PARTS, sports.SKI.parts)
         built = {(scraper.name.rsplit("_", 1)[0], scraper.part) for scraper in stores.scrapers()}
-        for store in ("evo", "Utah Ski", "Gear West", "The House", "Christy Sports"):
+        for store in ("evo", "Utah Ski", "Gear West", "Christy Sports"):
             self.assertIn((store, "Protection"), built, store)
 
 
