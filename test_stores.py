@@ -214,7 +214,9 @@ class BackupGateTests(unittest.TestCase):
     def test_backup_skips_only_after_a_successful_eastern_day(self):
         now = datetime.datetime(2026, 10, 2, 9, 43, tzinfo=datetime.timezone.utc)
         path = self._health(
-            {"Zumiez_Decks": {"count": 11, "failed": False}, "CCS_Decks": {"count": 0, "failed": True}},
+            # One store down among several still counts (at most a third, 2027-01-01).
+            {"Zumiez_Decks": {"count": 11, "failed": False}, "Zumiez_Trucks": {"count": 9, "failed": False},
+             "CCS_Decks": {"count": 0, "failed": True}},
             "2026-10-02T07:20:00+00:00",
         )
         self.assertTrue(already_succeeded_today(path, now=now))

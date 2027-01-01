@@ -45,7 +45,7 @@ _NOT_PACK = re.compile(
 
 # A shop's "Hydration" type holds bottles, cages and drink mixes too (Bike Mart
 # and Cambria sale sections, 2027-01-01). A pack sold with a bottle says "pack".
-_BOTTLE = re.compile(r"\b(?:bottles?|cages?|drink\s+mix|hydration\s+mix|valves?|(?:1\d|2\d|3\d)\s*oz)\b", re.I)
+_BOTTLE = re.compile(r"\b(?:bottles?|cages?|drink\s+mix|hydration\s+mix|valves?|(?:cup|drink)\s*holders?|(?:1\d|2\d|3\d)\s*oz)\b", re.I)
 
 # Words that make a pack Ski-only: avalanche safety packs.
 _SKI_ONLY = re.compile(r"\bavalanche\b|\bavy\b|\bairbag\b|\balpride\b|\bjet\s*force\b|\bavabag\b", re.I)

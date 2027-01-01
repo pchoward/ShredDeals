@@ -22,7 +22,8 @@ class PackTests(unittest.TestCase):
         self.assertTrue(packs.is_pack("BCA Float 32", "Airbags"))
         # Bike shops' "Hydration" type holds bottles, cages and drink mixes too (2027-01-01).
         for name in ("Origin8 Alloy Klutch Cage Standard", "Skratch Labs Sport Hydration Mix - Oranges",
-                     "Osprey Hydraulics Bite Valve Cover", "Origin8 Insulated Pro-Surge+ Clear/Black 20oz"):
+                     "Osprey Hydraulics Bite Valve Cover", "Pure cycles Coldie Cup Holder",
+                     "Origin8 Insulated Pro-Surge+ Clear/Black 20oz"):
             self.assertFalse(packs.is_pack(name, "Hydration"), name)
         self.assertTrue(packs.is_pack("CamelBak M.U.L.E. 12 100oz", "Hydration"))
         self.assertTrue(packs.is_pack("Dakine Hot Laps 5L Hip Pack with Bottle", "Hydration"))
