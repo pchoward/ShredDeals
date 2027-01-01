@@ -203,6 +203,13 @@ It also writes `docs/unread-sales.md` (`unread_sales.py`): sale pages the
 stores' homepages link to that no scraper reads, and how many of their
 markdowns we don't list.
 
+`sale-completeness.yml` runs once a day on its own lock (`sale_completeness.py`,
+2027-01-01). It reads each Shopify store's whole catalog, or its widest sale
+collection where the catalog is too big, puts every markdown through every
+sport's rules and compares the result with the saved listings. Items missing at
+two checks in a row count as missed. It commits `docs/sale-completeness.md` and
+its memory, `sale_completeness.json`, and changes nothing on the site.
+
 ## 5. Worker, alerts and D1
 
 `worker/` is the Cloudflare Worker `skatedeals-alerts`, deployed by hand with
