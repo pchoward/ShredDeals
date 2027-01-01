@@ -56,10 +56,45 @@ class ChristyTests(unittest.TestCase):
             asked.append(url)
             return pages.get(int(url.split("start=")[1]))
 
-        self.assertEqual(len(christy.load(fetch=fetch, sleep=waits.append)), 14)
+        self.assertEqual(len(christy.load("snowboard", fetch=fetch, sleep=waits.append)), 14)
         self.assertEqual(len(asked), 3)
         self.assertTrue(all(wait >= christy.PAGE_DELAY for wait in waits))
         self.assertIsNone(christy.load(fetch=lambda url: None, sleep=waits.append))
+
+    def test_every_section_is_read_and_an_ended_one_is_skipped(self):
+        """The same items in two sections are listed once and end neither early;
+        a category the store dropped doesn't fail the others."""
+        def fetch(url):
+            if "goggles" in url:
+                return None
+            start = int(url.split("start=")[1])
+            return {0: PAGE, 24: tile("50", "Giro Helmet", "200.00", "100.00") if "helmets" in url else ""}.get(start, "")
+
+        found = christy.load("ski", fetch=fetch, sleep=lambda _: None)
+        self.assertEqual(len(found), 8)
+        self.assertEqual(found[-1]["section"], "accessories/helmets")
+
+    def test_robots_is_checked(self):
+        from urllib import robotparser
+        rules = robotparser.RobotFileParser()
+        rules.parse(["User-agent: *", "Disallow: /sale/"])
+        self.assertIsNone(christy.load(fetch=lambda url: self.fail("requested"), sleep=lambda _: None, policy=(rules, 0)))
+
+    def test_snowboard_and_clothing(self):
+        page = "".join([tile("21", "Ride Peace Seeker Snowboard Mens", "500.00", "300.00"),
+                        tile("22", "Union Force Snowboard Bindings", "300.00", "200.00"),
+                        tile("23", "Obermeyer Foundation Jacket Mens", "319.00", "223.97"),
+                        tile("24", "Spyder Thin Discount Pants Womens", "100.00", "90.00")])
+        with sports.SNOWBOARD.active():
+            names = {s.part: [i["name"] for i in s.parse(page)] for s in christy.snowboard_scrapers()}
+        self.assertEqual(names, {"Snowboards": ["Ride Peace Seeker Snowboard Mens"],
+                                 "Bindings": ["Union Force Snowboard Bindings"], "Boots": []})
+        with sports.get("ski-apparel").active():
+            clothes = christy.apparel_scrapers("ski")[0].parse(page)
+        self.assertEqual([i["name"] for i in clothes], ["Obermeyer Foundation Jacket Mens"], "20% off or more")
+        self.assertEqual(clothes[0]["technical_specs"], {"apparel_type": ["Jackets"], "apparel_gender": ["Men's"]})
+        self.assertFalse(christy.snow_clothing({"section": "accessories/hats-and-beanies", "name": "Kavu Trucker Hat"}))
+        self.assertTrue(christy.snow_clothing({"section": "accessories/socks", "name": "Eurosock Ski Zone Socks"}))
 
     def test_christy_is_a_ski_store(self):
         self.assertIn("Christy Sports", {scraper.name for scraper in sports.SKI.build_scrapers()})

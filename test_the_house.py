@@ -63,8 +63,10 @@ class TheHouseTests(unittest.TestCase):
         self.assertEqual(the_house.part_for({"category": "snowboard", "subcategory": "helmets", "name": "Smith Helmet"}), "Helmets")
         self.assertIsNone(the_house.part_for(dict(equipment, name="Ski Wax Kit")))
 
-    def test_the_house_is_a_ski_store(self):
-        self.assertIn("The House", {scraper.name for scraper in sports.SKI.build_scrapers()})
+    def test_the_house_is_off(self):
+        # Its robots.txt disallows the search pages this reader opens (2026-12-31).
+        self.assertFalse(the_house.ENABLED)
+        self.assertNotIn("The House", {scraper.name for scraper in sports.SKI.build_scrapers()})
 
 
 if __name__ == "__main__":

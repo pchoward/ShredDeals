@@ -19,6 +19,13 @@ class BikeMartTests(unittest.TestCase):
         for kind in ("Hybrid Bike", "Endurance Road Bike", "Gravel Road Bike", "Road Frameset", "12-Inch Kids Bike"):
             self.assertIsNone(self.part(kind), kind)
 
+    def test_accessory_deals(self):
+        self.assertIn("accessory-deals", " ".join(stores.BIKE_MART.sale_jsons))
+        self.assertEqual(self.part("Helmets", "Troy Lee Designs Flowline SE Helmet"), "Protection")
+        for kind, title in (("Helmet Accessories", "Bontrager Helmet Fit Pad"), ("Hydration", "Origin8 Klutch Cage"),
+                            ("Auto Racks", "Sunlite Bike Block Fork Mount")):
+            self.assertIsNone(self.part(kind, title), title)
+
     def test_parts(self):
         self.assertEqual(self.part("Tires", "Maxxis Aspen Tire - 29\" Tubeless"), "Tires")
         self.assertEqual(self.part("Stems", "Cane Creek GXC Stem"), "Cockpit")

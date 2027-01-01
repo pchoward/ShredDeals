@@ -1,6 +1,11 @@
 """The House (the-house.com, Salesforce Commerce): on-sale ski hardgoods.
 
-Its "on sale now" search pages are allowed by robots.txt and render each
+Off since 2027-01-01 (``ENABLED``): its robots.txt now disallows search pages
+and their ``start=``/``sz=`` links, which is all this reader opens. Its category
+pages are allowed but show no regular price, so nothing there proves a
+markdown. Turn it back on only if robots.txt allows the search pages again.
+
+Its "on sale now" search pages render each
 product tile with structured data (``data-gtmdata``: name, id, price, brand,
 category, subcategory, stock, percentOff), so no visual markup is scraped.
 Pages are read one at a time, a couple of seconds apart, and shared by every
@@ -21,6 +26,9 @@ import urllib.request
 from stores.base import Scraper
 
 logger = logging.getLogger("stores.the_house")
+
+ENABLED = False
+DISABLED_REASON = "its robots.txt disallows the sale search pages (2026-12-31)"
 
 BASE = "https://www.the-house.com"
 SEARCH = BASE + "/search?pmid=on-sale-now&start={start}&sz={size}"

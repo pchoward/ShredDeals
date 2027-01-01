@@ -1,0 +1,56 @@
+name: Sale completeness
+
+# Is every marked-down item our rules accept on the site? (sale_completeness.py,
+# owner 2027-01-01.) Once a day each Shopify store's catalog is read, robots.txt
+# respected, and compared with the saved listings. Commits
+# docs/sale-completeness.md, which the store monitor reads, and its own memory.
+# Changes nothing on the site and notifies no one.
+on:
+  schedule:
+    - cron: '23 16 * * *'
+  workflow_dispatch:
+
+# Not the scrapes' lock: GitHub keeps one waiting run per lock, so this check
+# could cancel a waiting scrape. It writes only its own two files.
+concurrency:
+  group: sale-completeness
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Compare what's on sale with what we list
+        run: python sale_completeness.py
+
+      - name: Commit and push
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add docs/sale-completeness.md sale_completeness.json
+          git diff --quiet --cached && exit 0
+          git commit -m "Update sale completeness $(date +'%Y-%m-%d %H:%M')"
+          for attempt in 1 2 3 4; do
+            git pull --rebase origin main && git push && break
+            git rebase --abort 2>/dev/null || true
+            if [ "$attempt" = 4 ]; then exit 1; fi
+            sleep $((attempt * 5))
+          done
