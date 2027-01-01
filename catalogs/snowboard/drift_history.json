@@ -1,242 +1,5 @@
 {
   "days": {
-    "2026-12-10": {
-      "fill": {
-        "Aspen Ski and Board_Bindings": {
-          "fields": {
-            "binding_size": 0.925,
-            "binding_type": 1.0,
-            "brand": 1.0,
-            "gender": 0.825,
-            "image": 1.0
-          },
-          "items": 40
-        },
-        "Aspen Ski and Board_Boots": {
-          "fields": {
-            "boot_size": 1.0,
-            "brand": 1.0,
-            "gender": 1.0,
-            "image": 1.0,
-            "lacing": 0.647,
-            "versions": 0.029,
-            "width": 0.029
-          },
-          "items": 34
-        },
-        "Exodus_Snowboards": {
-          "fields": {
-            "board_size": 0.545,
-            "board_width": 0.182,
-            "brand": 1.0,
-            "gender": 0.545,
-            "image": 1.0
-          },
-          "items": 11
-        },
-        "Peter Glenn_Bindings": {
-          "fields": {
-            "binding_type": 1.0,
-            "brand": 1.0,
-            "gender": 1.0,
-            "image": 1.0
-          },
-          "items": 14
-        },
-        "Peter Glenn_Boots": {
-          "fields": {
-            "brand": 1.0,
-            "gender": 1.0,
-            "image": 1.0,
-            "lacing": 0.957
-          },
-          "items": 23
-        },
-        "Peter Glenn_Helmets": {
-          "fields": {
-            "age": 1.0,
-            "brand": 1.0,
-            "gender": 1.0,
-            "image": 1.0,
-            "protects": 1.0,
-            "rotational": 0.833
-          },
-          "items": 24
-        },
-        "Peter Glenn_Protection": {
-          "fields": {
-            "age": 0.727,
-            "brand": 1.0,
-            "gender": 1.0,
-            "goggle_fit": 0.068,
-            "goggle_lens": 0.023,
-            "goggle_size": 0.136,
-            "image": 1.0,
-            "protects": 0.727,
-            "versions": 0.023
-          },
-          "items": 44
-        },
-        "Peter Glenn_Snowboards": {
-          "fields": {
-            "board_width": 0.15,
-            "brand": 1.0,
-            "gender": 1.0,
-            "image": 1.0,
-            "profile": 0.15
-          },
-          "items": 20
-        },
-        "Skipro_Bindings": {
-          "fields": {
-            "binding_size": 0.957,
-            "binding_type": 1.0,
-            "brand": 1.0,
-            "gender": 0.671,
-            "image": 1.0
-          },
-          "items": 70
-        },
-        "Skipro_Boots": {
-          "fields": {
-            "boot_size": 1.0,
-            "brand": 1.0,
-            "gender": 0.797,
-            "image": 1.0,
-            "lacing": 0.58
-          },
-          "items": 69
-        },
-        "Skipro_Snowboards": {
-          "fields": {
-            "ability": 0.243,
-            "board_size": 0.919,
-            "board_width": 0.108,
-            "brand": 1.0,
-            "gender": 0.446,
-            "image": 1.0,
-            "profile": 0.068,
-            "ride_style": 0.351,
-            "shape": 0.216,
-            "width": 0.014
-          },
-          "items": 74
-        },
-        "Tactics_Boots": {
-          "fields": {
-            "brand": 1.0,
-            "flex": 1.0,
-            "gender": 0.479,
-            "image": 1.0,
-            "lacing": 1.0,
-            "ride_style": 1.0
-          },
-          "items": 48
-        },
-        "Tactics_Protection": {
-          "fields": {
-            "age": 0.595,
-            "brand": 0.514,
-            "gender": 0.027,
-            "goggle_fit": 0.054,
-            "goggle_lens": 0.297,
-            "goggle_size": 0.027,
-            "helmet_style": 0.027,
-            "image": 1.0,
-            "protects": 0.595,
-            "width": 0.189
-          },
-          "items": 37
-        },
-        "Tactics_Snowboards": {
-          "fields": {
-            "ability": 0.083,
-            "board_size": 1.0,
-            "board_width": 1.0,
-            "brand": 0.75,
-            "flex": 1.0,
-            "gender": 0.333,
-            "image": 1.0,
-            "profile": 1.0,
-            "ride_style": 1.0,
-            "shape": 1.0
-          },
-          "items": 12
-        },
-        "The Pro Ski and Ride_Boots": {
-          "fields": {
-            "boot_size": 0.909,
-            "brand": 1.0,
-            "gender": 0.818,
-            "image": 1.0,
-            "lacing": 0.273
-          },
-          "items": 11
-        },
-        "Utah Ski_Bindings": {
-          "fields": {
-            "binding_size": 1.0,
-            "binding_type": 1.0,
-            "brand": 1.0,
-            "flex": 0.909,
-            "gender": 1.0,
-            "image": 1.0,
-            "ride_style": 1.0
-          },
-          "items": 11
-        },
-        "Utah Ski_Boots": {
-          "fields": {
-            "boot_size": 0.684,
-            "brand": 1.0,
-            "flex": 0.842,
-            "gender": 1.0,
-            "image": 1.0,
-            "lacing": 0.789,
-            "ride_style": 0.789
-          },
-          "items": 19
-        },
-        "Utah Ski_Snowboards": {
-          "fields": {
-            "ability": 0.857,
-            "board_size": 1.0,
-            "board_width": 0.929,
-            "brand": 1.0,
-            "flex": 0.786,
-            "gender": 1.0,
-            "image": 1.0,
-            "profile": 0.857,
-            "ride_style": 0.857,
-            "shape": 0.857
-          },
-          "items": 14
-        },
-        "Willis Ski and Board_Bindings": {
-          "fields": {
-            "binding_size": 0.5,
-            "binding_type": 1.0,
-            "brand": 1.0,
-            "gender": 1.0,
-            "image": 1.0,
-            "ride_style": 0.056,
-            "versions": 0.056
-          },
-          "items": 18
-        },
-        "Willis Ski and Board_Boots": {
-          "fields": {
-            "boot_size": 0.9,
-            "brand": 1.0,
-            "gender": 1.0,
-            "image": 1.0,
-            "lacing": 0.6,
-            "versions": 0.1
-          },
-          "items": 10
-        }
-      }
-    },
     "2026-12-11": {
       "fill": {
         "Aspen Ski and Board_Bindings": {
@@ -5012,6 +4775,312 @@
           "items": 13
         }
       }
+    },
+    "2027-01-01": {
+      "fill": {
+        "Aspen Ski and Board_Bindings": {
+          "fields": {
+            "binding_size": 0.9,
+            "binding_type": 1.0,
+            "brand": 1.0,
+            "discount_source": 1.0,
+            "gender": 0.8,
+            "image": 1.0,
+            "retained_since": 1.0
+          },
+          "items": 30
+        },
+        "Aspen Ski and Board_Boots": {
+          "fields": {
+            "boot_size": 1.0,
+            "brand": 1.0,
+            "discount_source": 1.0,
+            "gender": 1.0,
+            "image": 1.0,
+            "lacing": 0.667,
+            "retained_since": 1.0
+          },
+          "items": 27
+        },
+        "Christy Sports_Bindings": {
+          "fields": {
+            "binding_type": 1.0,
+            "brand": 1.0,
+            "gender": 0.957,
+            "image": 1.0,
+            "versions": 0.087
+          },
+          "items": 23
+        },
+        "Christy Sports_Boots": {
+          "fields": {
+            "brand": 1.0,
+            "gender": 0.909,
+            "image": 1.0,
+            "lacing": 0.273,
+            "versions": 0.091
+          },
+          "items": 33
+        },
+        "Christy Sports_Snowboards": {
+          "fields": {
+            "ability": 0.034,
+            "board_width": 0.069,
+            "brand": 1.0,
+            "gender": 0.828,
+            "image": 1.0,
+            "shape": 0.069
+          },
+          "items": 29
+        },
+        "Exodus_Snowboards": {
+          "fields": {
+            "board_size": 0.583,
+            "board_width": 0.167,
+            "brand": 1.0,
+            "discount_source": 1.0,
+            "gender": 0.583,
+            "image": 1.0,
+            "retained_since": 1.0
+          },
+          "items": 12
+        },
+        "Peter Glenn_Boots": {
+          "fields": {
+            "brand": 1.0,
+            "gender": 1.0,
+            "image": 1.0,
+            "lacing": 0.947
+          },
+          "items": 19
+        },
+        "Peter Glenn_Helmets": {
+          "fields": {
+            "age": 1.0,
+            "brand": 1.0,
+            "gender": 1.0,
+            "image": 1.0,
+            "protects": 1.0,
+            "rotational": 0.833
+          },
+          "items": 24
+        },
+        "Peter Glenn_Protection": {
+          "fields": {
+            "age": 0.667,
+            "brand": 1.0,
+            "gender": 1.0,
+            "goggle_fit": 0.051,
+            "goggle_lens": 0.026,
+            "goggle_size": 0.128,
+            "image": 1.0,
+            "protects": 0.667,
+            "versions": 0.026
+          },
+          "items": 39
+        },
+        "Peter Glenn_Snowboards": {
+          "fields": {
+            "board_width": 0.143,
+            "brand": 1.0,
+            "gender": 1.0,
+            "image": 1.0,
+            "profile": 0.071
+          },
+          "items": 14
+        },
+        "Ski Essentials_Bindings": {
+          "fields": {
+            "binding_size": 1.0,
+            "binding_type": 1.0,
+            "brand": 1.0,
+            "discount_source": 1.0,
+            "gender": 1.0,
+            "image": 1.0
+          },
+          "items": 22
+        },
+        "Ski Essentials_Boots": {
+          "fields": {
+            "boot_size": 1.0,
+            "brand": 1.0,
+            "discount_source": 1.0,
+            "gender": 1.0,
+            "image": 1.0,
+            "lacing": 1.0
+          },
+          "items": 14
+        },
+        "Ski Essentials_Snowboards": {
+          "fields": {
+            "ability": 0.964,
+            "board_size": 1.0,
+            "board_width": 0.429,
+            "brand": 1.0,
+            "discount_source": 1.0,
+            "flex": 0.5,
+            "gender": 1.0,
+            "image": 1.0,
+            "profile": 1.0,
+            "ride_style": 0.929,
+            "shape": 1.0
+          },
+          "items": 28
+        },
+        "Skipro_Bindings": {
+          "fields": {
+            "binding_size": 0.954,
+            "binding_type": 1.0,
+            "brand": 1.0,
+            "discount_source": 1.0,
+            "gender": 0.692,
+            "image": 1.0,
+            "link": 0.015,
+            "retained_since": 1.0
+          },
+          "items": 65
+        },
+        "Skipro_Boots": {
+          "fields": {
+            "boot_size": 1.0,
+            "brand": 1.0,
+            "discount_source": 1.0,
+            "gender": 0.822,
+            "image": 1.0,
+            "lacing": 0.603,
+            "link": 0.014,
+            "retained_since": 1.0
+          },
+          "items": 73
+        },
+        "Skipro_Snowboards": {
+          "fields": {
+            "ability": 0.197,
+            "board_size": 0.921,
+            "board_width": 0.092,
+            "brand": 1.0,
+            "discount_source": 1.0,
+            "gender": 0.434,
+            "image": 1.0,
+            "profile": 0.105,
+            "retained_since": 1.0,
+            "ride_style": 0.289,
+            "shape": 0.197
+          },
+          "items": 76
+        },
+        "Tactics_Boots": {
+          "fields": {
+            "brand": 1.0,
+            "discount_source": 1.0,
+            "flex": 1.0,
+            "gender": 0.75,
+            "image": 1.0,
+            "lacing": 1.0,
+            "ride_style": 1.0
+          },
+          "items": 20
+        },
+        "Tactics_Protection": {
+          "fields": {
+            "age": 0.364,
+            "brand": 0.545,
+            "discount_source": 1.0,
+            "gender": 0.036,
+            "goggle_fit": 0.036,
+            "goggle_lens": 0.255,
+            "goggle_size": 0.145,
+            "helmet_style": 0.055,
+            "image": 1.0,
+            "protects": 0.364,
+            "rotational": 0.055,
+            "width": 0.036
+          },
+          "items": 55
+        },
+        "Utah Ski_Bindings": {
+          "fields": {
+            "binding_size": 1.0,
+            "binding_type": 1.0,
+            "brand": 1.0,
+            "discount_source": 1.0,
+            "flex": 0.9,
+            "gender": 1.0,
+            "image": 1.0,
+            "retained_since": 1.0,
+            "ride_style": 1.0
+          },
+          "items": 10
+        },
+        "Utah Ski_Boots": {
+          "fields": {
+            "boot_size": 0.6,
+            "brand": 1.0,
+            "discount_source": 1.0,
+            "flex": 0.8,
+            "gender": 1.0,
+            "image": 1.0,
+            "lacing": 0.933,
+            "retained_since": 1.0,
+            "ride_style": 0.733
+          },
+          "items": 15
+        },
+        "Willis Ski and Board_Bindings": {
+          "fields": {
+            "binding_size": 0.615,
+            "binding_type": 1.0,
+            "brand": 1.0,
+            "discount_source": 1.0,
+            "gender": 1.0,
+            "image": 1.0,
+            "retained_since": 1.0
+          },
+          "items": 13
+        },
+        "evo_Bindings": {
+          "fields": {
+            "binding_size": 1.0,
+            "binding_type": 1.0,
+            "brand": 1.0,
+            "discount_source": 1.0,
+            "gender": 0.372,
+            "image": 1.0,
+            "link": 0.218
+          },
+          "items": 78
+        },
+        "evo_Boots": {
+          "fields": {
+            "boot_size": 1.0,
+            "brand": 1.0,
+            "discount_source": 1.0,
+            "gender": 0.57,
+            "image": 1.0,
+            "lacing": 0.5,
+            "link": 0.289,
+            "versions": 0.014
+          },
+          "items": 142
+        },
+        "evo_Snowboards": {
+          "fields": {
+            "ability": 0.043,
+            "board_size": 0.989,
+            "board_width": 0.166,
+            "brand": 1.0,
+            "discount_source": 1.0,
+            "gender": 0.332,
+            "image": 1.0,
+            "link": 0.043,
+            "profile": 0.128,
+            "ride_style": 0.032,
+            "shape": 0.016,
+            "width": 0.005
+          },
+          "items": 187
+        }
+      }
     }
   },
   "unclassified_seen": {},
@@ -5126,6 +5195,12 @@
       "Wheels",
       "Youth Pants",
       "Youth Tops"
+    ],
+    "Ski Essentials": [
+      "Snowboard > Board > Directional > Package",
+      "Snowboard > Board > Killer Deal",
+      "Snowboard > Board > Twin > Killer Deal",
+      "Snowboard > Board > Twin > Package"
     ],
     "Skipro": [
       "(none)",
@@ -5338,6 +5413,9 @@
       "Womens Skis",
       "Womens Sportswear",
       "Womens Underwear"
+    ],
+    "evo": [
+      "Snowboard Boots"
     ]
   }
 }

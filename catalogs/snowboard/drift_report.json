@@ -1,19 +1,193 @@
 {
-  "checked_at": "2026-12-31T13:27:57+00:00",
+  "checked_at": "2027-01-01T13:59:38+00:00",
   "counts": {
     "action": 1,
-    "watch": 0
+    "watch": 22
   },
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "findings": [
     {
-      "key": "Tactics_Snowboards",
+      "key": "Aspen Ski and Board_Bindings",
       "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "Aspen Ski and Board"
+    },
+    {
+      "key": "Aspen Ski and Board_Boots",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "Aspen Ski and Board"
+    },
+    {
+      "key": "Aspen Ski and Board_Snowboards",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "Aspen Ski and Board"
+    },
+    {
+      "key": "Exodus_Bindings",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "Exodus"
+    },
+    {
+      "key": "Exodus_Boots",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "Exodus"
+    },
+    {
+      "key": "Exodus_Snowboards",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "Exodus"
+    },
+    {
+      "key": "Gear West_Bindings",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "Gear West"
+    },
+    {
+      "key": "Gear West_Boots",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "Gear West"
+    },
+    {
+      "key": "Gear West_Snowboards",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "Gear West"
+    },
+    {
+      "key": "Skipro_Bindings",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "Skipro"
+    },
+    {
+      "key": "Skipro_Boots",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "Skipro"
+    },
+    {
+      "key": "Skipro_Snowboards",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "Skipro"
+    },
+    {
+      "key": "The Pro Ski and Ride_Bindings",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "The Pro Ski and Ride"
+    },
+    {
+      "key": "The Pro Ski and Ride_Boots",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "The Pro Ski and Ride"
+    },
+    {
+      "key": "The Pro Ski and Ride_Snowboards",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "The Pro Ski and Ride"
+    },
+    {
+      "key": "Utah Ski_Bindings",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "Utah Ski"
+    },
+    {
+      "key": "Utah Ski_Boots",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "Utah Ski"
+    },
+    {
+      "key": "Utah Ski_Snowboards",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "Utah Ski"
+    },
+    {
+      "key": "Willis Ski and Board_Bindings",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "Willis Ski and Board"
+    },
+    {
+      "key": "Willis Ski and Board_Boots",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "Willis Ski and Board"
+    },
+    {
+      "key": "Willis Ski and Board_Snowboards",
+      "kind": "held",
+      "level": "watch",
+      "reason": "scrape_failed",
+      "runs": 1,
+      "store": "Willis Ski and Board"
+    },
+    {
+      "count": 10,
+      "kind": "new_unmapped",
       "level": "action",
-      "reason": "partial_catalog_drop",
-      "runs": 11,
-      "store": "Tactics"
+      "product_type": "Snowboard > Board > Killer Deal",
+      "store": "Ski Essentials"
+    },
+    {
+      "count": 6,
+      "kind": "new_unmapped",
+      "level": "watch",
+      "product_type": "Snowboard Boots",
+      "store": "evo"
     }
   ],
-  "last_scrape": "2026-12-31T13:24:27+00:00"
+  "last_scrape": "2027-01-01T13:54:04+00:00"
 }
