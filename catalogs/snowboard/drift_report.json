@@ -1,8 +1,8 @@
 {
-  "checked_at": "2027-01-01T13:59:38+00:00",
+  "checked_at": "2027-01-01T18:40:36+00:00",
   "counts": {
-    "action": 1,
-    "watch": 22
+    "action": 0,
+    "watch": 21
   },
   "date": "2027-01-01",
   "findings": [
@@ -173,21 +173,7 @@
       "reason": "scrape_failed",
       "runs": 1,
       "store": "Willis Ski and Board"
-    },
-    {
-      "count": 10,
-      "kind": "new_unmapped",
-      "level": "action",
-      "product_type": "Snowboard > Board > Killer Deal",
-      "store": "Ski Essentials"
-    },
-    {
-      "count": 6,
-      "kind": "new_unmapped",
-      "level": "watch",
-      "product_type": "Snowboard Boots",
-      "store": "evo"
     }
   ],
-  "last_scrape": "2027-01-01T13:54:04+00:00"
+  "last_scrape": "2027-01-01T18:34:52+00:00"
 }

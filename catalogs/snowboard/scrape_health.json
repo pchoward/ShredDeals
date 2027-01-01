@@ -10163,14 +10163,14 @@
           }
         },
         "Peter Glenn_Boots": {
-          "count": 19,
+          "count": 20,
           "failed": false,
           "diagnostics": {
             "expected_count": 19.0,
             "baseline_samples": 14,
             "median_absolute_deviation": 0.0,
-            "actual_count": 19,
-            "percentage_change": 0.0,
+            "actual_count": 20,
+            "percentage_change": 5.3,
             "reason": "normal_variation"
           }
         },
@@ -10319,13 +10319,13 @@
           }
         },
         "Tactics_Protection": {
-          "count": 55,
+          "count": 54,
           "failed": false,
           "diagnostics": {
             "expected_count": null,
             "baseline_samples": 0,
             "median_absolute_deviation": null,
-            "actual_count": 55,
+            "actual_count": 54,
             "percentage_change": null,
             "reason": "insufficient_history"
           }
@@ -10451,13 +10451,13 @@
           }
         },
         "evo_Bindings": {
-          "count": 78,
+          "count": 76,
           "failed": false,
           "diagnostics": {
             "expected_count": null,
             "baseline_samples": 0,
             "median_absolute_deviation": null,
-            "actual_count": 78,
+            "actual_count": 76,
             "percentage_change": null,
             "reason": "insufficient_history"
           }
@@ -10475,19 +10475,19 @@
           }
         },
         "evo_Snowboards": {
-          "count": 187,
+          "count": 184,
           "failed": false,
           "diagnostics": {
             "expected_count": null,
             "baseline_samples": 0,
             "median_absolute_deviation": null,
-            "actual_count": 187,
+            "actual_count": 184,
             "percentage_change": null,
             "reason": "insufficient_history"
           }
         }
       },
-      "scanned_at": "2027-01-01T13:54:04+00:00",
+      "scanned_at": "2027-01-01T18:34:52+00:00",
       "feeds": {
         "evo": 19710,
         "Ski Essentials": 82
@@ -10541,7 +10541,7 @@
     },
     "Tactics_Protection": {
       "date": "2027-01-01",
-      "count": 55
+      "count": 54
     },
     "Tactics_Snowboards": {
       "date": "2027-01-01",
@@ -10589,7 +10589,7 @@
     },
     "Peter Glenn_Boots": {
       "date": "2027-01-01",
-      "count": 19
+      "count": 20
     },
     "Peter Glenn_Helmets": {
       "date": "2027-01-01",
@@ -10633,7 +10633,7 @@
     },
     "evo_Bindings": {
       "date": "2027-01-01",
-      "count": 78
+      "count": 76
     },
     "evo_Boots": {
       "date": "2027-01-01",
@@ -10641,7 +10641,7 @@
     },
     "evo_Snowboards": {
       "date": "2027-01-01",
-      "count": 187
+      "count": 184
     }
   },
   "completeness_baseline": {
@@ -11124,7 +11124,7 @@
       },
       {
         "date": "2027-01-01",
-        "count": 19
+        "count": 20
       }
     ],
     "Peter Glenn_Helmets": [
@@ -11670,7 +11670,7 @@
     "Tactics_Protection": [
       {
         "date": "2027-01-01",
-        "count": 55
+        "count": 54
       }
     ],
     "Tactics_Snowboards": [
@@ -12204,7 +12204,7 @@
     "evo_Bindings": [
       {
         "date": "2027-01-01",
-        "count": 78
+        "count": 76
       }
     ],
     "evo_Boots": [
@@ -12216,7 +12216,7 @@
     "evo_Snowboards": [
       {
         "date": "2027-01-01",
-        "count": 187
+        "count": 184
       }
     ]
   }
