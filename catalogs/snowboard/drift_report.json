@@ -1,179 +1,596 @@
 {
-  "checked_at": "2027-01-01T18:40:36+00:00",
+  "checked_at": "2027-01-02T12:41:46+00:00",
   "counts": {
-    "action": 0,
-    "watch": 21
+    "action": 24,
+    "watch": 59
   },
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "findings": [
     {
-      "key": "Aspen Ski and Board_Bindings",
-      "kind": "held",
+      "change": "rise",
+      "count": 497,
+      "kind": "volume",
       "level": "watch",
-      "reason": "scrape_failed",
-      "runs": 1,
-      "store": "Aspen Ski and Board"
-    },
-    {
-      "key": "Aspen Ski and Board_Boots",
-      "kind": "held",
-      "level": "watch",
-      "reason": "scrape_failed",
-      "runs": 1,
-      "store": "Aspen Ski and Board"
-    },
-    {
-      "key": "Aspen Ski and Board_Snowboards",
-      "kind": "held",
-      "level": "watch",
-      "reason": "scrape_failed",
-      "runs": 1,
-      "store": "Aspen Ski and Board"
-    },
-    {
-      "key": "Exodus_Bindings",
-      "kind": "held",
-      "level": "watch",
-      "reason": "scrape_failed",
-      "runs": 1,
-      "store": "Exodus"
-    },
-    {
-      "key": "Exodus_Boots",
-      "kind": "held",
-      "level": "watch",
-      "reason": "scrape_failed",
-      "runs": 1,
-      "store": "Exodus"
-    },
-    {
-      "key": "Exodus_Snowboards",
-      "kind": "held",
-      "level": "watch",
-      "reason": "scrape_failed",
-      "runs": 1,
-      "store": "Exodus"
-    },
-    {
-      "key": "Gear West_Bindings",
-      "kind": "held",
-      "level": "watch",
-      "reason": "scrape_failed",
-      "runs": 1,
-      "store": "Gear West"
-    },
-    {
-      "key": "Gear West_Boots",
-      "kind": "held",
-      "level": "watch",
-      "reason": "scrape_failed",
-      "runs": 1,
-      "store": "Gear West"
-    },
-    {
-      "key": "Gear West_Snowboards",
-      "kind": "held",
-      "level": "watch",
-      "reason": "scrape_failed",
-      "runs": 1,
-      "store": "Gear West"
-    },
-    {
-      "key": "Skipro_Bindings",
-      "kind": "held",
-      "level": "watch",
-      "reason": "scrape_failed",
-      "runs": 1,
+      "median": 217.0,
       "store": "Skipro"
     },
     {
-      "key": "Skipro_Boots",
-      "kind": "held",
+      "count": 69,
+      "kind": "new_unmapped",
+      "level": "action",
+      "product_type": "Neutral",
+      "store": "Gear West"
+    },
+    {
+      "count": 67,
+      "kind": "new_unmapped",
+      "level": "action",
+      "product_type": "Boots",
+      "store": "Gear West"
+    },
+    {
+      "count": 65,
+      "kind": "new_unmapped",
+      "level": "action",
+      "product_type": "Race",
+      "store": "Gear West"
+    },
+    {
+      "count": 42,
+      "kind": "new_unmapped",
+      "level": "action",
+      "product_type": "Skis",
+      "store": "Gear West"
+    },
+    {
+      "count": 31,
+      "kind": "new_unmapped",
+      "level": "action",
+      "product_type": "ALPINE - ALPINE BOOTS - Men's Boots",
+      "store": "Gear West"
+    },
+    {
+      "count": 28,
+      "kind": "new_unmapped",
+      "level": "action",
+      "product_type": "ALPINE - ALPINE BOOTS - Wmn's Boots",
+      "store": "Gear West"
+    },
+    {
+      "count": 27,
+      "kind": "new_unmapped",
+      "level": "action",
+      "product_type": "ALPINE - ALPINE SKIS - Men's Skis",
+      "store": "Gear West"
+    },
+    {
+      "count": 27,
+      "kind": "new_unmapped",
+      "level": "action",
+      "product_type": "Baselayers",
+      "store": "Gear West"
+    },
+    {
+      "count": 24,
+      "kind": "new_unmapped",
+      "level": "action",
+      "product_type": "Jackets & Vests",
+      "store": "Gear West"
+    },
+    {
+      "count": 20,
+      "kind": "new_unmapped",
+      "level": "action",
+      "product_type": "ALPINE - ALPINE BOOTS - Race Boots",
+      "store": "Gear West"
+    },
+    {
+      "count": 20,
+      "kind": "new_unmapped",
+      "level": "action",
+      "product_type": "ALPINE - ALPINE SKIS - Wmn's Skis",
+      "store": "Gear West"
+    },
+    {
+      "count": 20,
+      "kind": "new_unmapped",
+      "level": "action",
+      "product_type": "Trail & Winter",
+      "store": "Gear West"
+    },
+    {
+      "count": 19,
+      "kind": "new_unmapped",
+      "level": "action",
+      "product_type": "Shorts",
+      "store": "Gear West"
+    },
+    {
+      "count": 14,
+      "kind": "new_unmapped",
+      "level": "action",
+      "product_type": "ALPINE - BINDINGS - Alpine Bindings",
+      "store": "Gear West"
+    },
+    {
+      "count": 14,
+      "kind": "new_unmapped",
+      "level": "action",
+      "product_type": "ALPINE - ALPINE SKIS - Race Skis",
+      "store": "Gear West"
+    },
+    {
+      "count": 13,
+      "kind": "new_unmapped",
+      "level": "action",
+      "product_type": "Pants",
+      "store": "Gear West"
+    },
+    {
+      "count": 13,
+      "kind": "new_unmapped",
+      "level": "action",
+      "product_type": "Hats",
+      "store": "Gear West"
+    },
+    {
+      "count": 13,
+      "kind": "new_unmapped",
+      "level": "action",
+      "product_type": "Bindings",
+      "store": "Gear West"
+    },
+    {
+      "count": 11,
+      "kind": "new_unmapped",
+      "level": "action",
+      "product_type": "ALPINE - BINDINGS - Race Bindings",
+      "store": "Gear West"
+    },
+    {
+      "count": 11,
+      "kind": "new_unmapped",
+      "level": "action",
+      "product_type": "ALPINE - ALPINE SKIS - Kids Skis",
+      "store": "Gear West"
+    },
+    {
+      "count": 11,
+      "kind": "new_unmapped",
+      "level": "action",
+      "product_type": "Road Bikes",
+      "store": "Gear West"
+    },
+    {
+      "count": 10,
+      "kind": "new_unmapped",
+      "level": "action",
+      "product_type": "Helmets",
+      "store": "Gear West"
+    },
+    {
+      "count": 10,
+      "kind": "new_unmapped",
+      "level": "action",
+      "product_type": "Touring",
+      "store": "Gear West"
+    },
+    {
+      "count": 10,
+      "kind": "new_unmapped",
+      "level": "action",
+      "product_type": "Women's Clothing",
+      "store": "Gear West"
+    },
+    {
+      "count": 9,
+      "kind": "new_unmapped",
       "level": "watch",
-      "reason": "scrape_failed",
-      "runs": 1,
+      "product_type": "Shirts",
+      "store": "Gear West"
+    },
+    {
+      "count": 9,
+      "kind": "new_unmapped",
+      "level": "watch",
+      "product_type": "Shirts & Tops",
+      "store": "Gear West"
+    },
+    {
+      "count": 9,
+      "kind": "new_unmapped",
+      "level": "watch",
+      "product_type": "Performance",
+      "store": "Gear West"
+    },
+    {
+      "count": 9,
+      "kind": "new_unmapped",
+      "level": "watch",
+      "product_type": "Performance/Race",
+      "store": "Gear West"
+    },
+    {
+      "count": 8,
+      "kind": "new_unmapped",
+      "level": "watch",
+      "product_type": "ALPINE - ALPINE SKIS - Park Skis",
+      "store": "Gear West"
+    },
+    {
+      "count": 8,
+      "kind": "new_unmapped",
+      "level": "watch",
+      "product_type": "Recreational",
+      "store": "Gear West"
+    },
+    {
+      "count": 8,
+      "kind": "new_unmapped",
+      "level": "watch",
+      "product_type": "Eyewear",
+      "store": "Gear West"
+    },
+    {
+      "count": 7,
+      "kind": "new_unmapped",
+      "level": "watch",
+      "product_type": "Default",
+      "store": "Gear West"
+    },
+    {
+      "count": 7,
+      "kind": "new_unmapped",
+      "level": "watch",
+      "product_type": "Touring Boots",
+      "store": "Gear West"
+    },
+    {
+      "count": 7,
+      "kind": "new_unmapped",
+      "level": "watch",
+      "product_type": "Accessories",
+      "store": "Gear West"
+    },
+    {
+      "count": 7,
+      "kind": "new_unmapped",
+      "level": "watch",
+      "product_type": "Stone Grinds",
+      "store": "Gear West"
+    },
+    {
+      "count": 7,
+      "kind": "new_unmapped",
+      "level": "watch",
+      "product_type": "Wetsuits",
+      "store": "Gear West"
+    },
+    {
+      "count": 7,
+      "kind": "new_unmapped",
+      "level": "watch",
+      "product_type": "Fitness/Performance",
+      "store": "Gear West"
+    },
+    {
+      "count": 7,
+      "kind": "new_unmapped",
+      "level": "watch",
+      "product_type": "Fitness",
+      "store": "Gear West"
+    },
+    {
+      "count": 7,
+      "kind": "new_unmapped",
+      "level": "watch",
+      "product_type": "Stability",
+      "store": "Gear West"
+    },
+    {
+      "count": 6,
+      "kind": "new_unmapped",
+      "level": "watch",
+      "product_type": "APPAREL - NORDIC APPAREL - WOMENS CLOTHING - Tops",
+      "store": "Gear West"
+    },
+    {
+      "count": 6,
+      "kind": "new_unmapped",
+      "level": "watch",
+      "product_type": "Shoes",
+      "store": "Gear West"
+    },
+    {
+      "count": 6,
+      "kind": "new_unmapped",
+      "level": "watch",
+      "product_type": "Pants & Tights",
+      "store": "Gear West"
+    },
+    {
+      "count": 6,
+      "kind": "new_unmapped",
+      "level": "watch",
+      "product_type": "Running Shoes",
+      "store": "Gear West"
+    },
+    {
+      "count": 6,
+      "kind": "new_unmapped",
+      "level": "watch",
+      "product_type": "Poles",
+      "store": "Gear West"
+    },
+    {
+      "count": 6,
+      "kind": "new_unmapped",
+      "level": "watch",
+      "product_type": "Park Boots",
+      "store": "Gear West"
+    },
+    {
+      "count": 6,
+      "kind": "new_unmapped",
+      "level": "watch",
+      "product_type": "Tools",
+      "store": "Gear West"
+    },
+    {
+      "count": 6,
+      "kind": "new_unmapped",
+      "level": "watch",
+      "product_type": "Race & Performance",
+      "store": "Gear West"
+    },
+    {
+      "count": 6,
+      "kind": "new_unmapped",
+      "level": "watch",
+      "product_type": "Jackets",
+      "store": "Gear West"
+    },
+    {
+      "count": 5,
+      "kind": "new_unmapped",
+      "level": "watch",
+      "product_type": "Ski Packages",
+      "store": "Gear West"
+    },
+    {
+      "count": 5,
+      "kind": "new_unmapped",
+      "level": "watch",
+      "product_type": "Tops",
+      "store": "Gear West"
+    },
+    {
+      "count": 5,
+      "kind": "new_unmapped",
+      "level": "watch",
+      "product_type": "Shirts, Jerseys & Midlayers",
+      "store": "Gear West"
+    },
+    {
+      "count": 5,
+      "kind": "new_unmapped",
+      "level": "watch",
+      "product_type": "Prolink",
+      "store": "Gear West"
+    },
+    {
+      "count": 5,
+      "kind": "new_unmapped",
+      "level": "watch",
+      "product_type": "All Mountain Boots",
+      "store": "Gear West"
+    },
+    {
+      "count": 4,
+      "kind": "new_unmapped",
+      "level": "watch",
+      "product_type": "Race Boots",
+      "store": "Gear West"
+    },
+    {
+      "count": 4,
+      "kind": "new_unmapped",
+      "level": "watch",
+      "product_type": "Gloves & Mittens",
+      "store": "Gear West"
+    },
+    {
+      "count": 4,
+      "kind": "new_unmapped",
+      "level": "watch",
+      "product_type": "Gloves",
+      "store": "Gear West"
+    },
+    {
+      "count": 4,
+      "kind": "new_unmapped",
+      "level": "watch",
+      "product_type": "Running Shorts",
+      "store": "Gear West"
+    },
+    {
+      "count": 4,
+      "kind": "new_unmapped",
+      "level": "watch",
+      "product_type": "Wheels, Ferrules & Accessories",
+      "store": "Gear West"
+    },
+    {
+      "count": 4,
+      "kind": "new_unmapped",
+      "level": "watch",
+      "product_type": "Indoor Trainers",
+      "store": "Gear West"
+    },
+    {
+      "count": 4,
+      "kind": "new_unmapped",
+      "level": "watch",
+      "product_type": "Road Cycling Shoes",
+      "store": "Gear West"
+    },
+    {
+      "count": 4,
+      "kind": "new_unmapped",
+      "level": "watch",
+      "product_type": "Offroad Cycling Shoes",
+      "store": "Gear West"
+    },
+    {
+      "count": 4,
+      "kind": "new_unmapped",
+      "level": "watch",
+      "product_type": "Nordic Ski Pants & Tights",
+      "store": "Gear West"
+    },
+    {
+      "count": 4,
+      "kind": "new_unmapped",
+      "level": "watch",
+      "product_type": "Sweaters & Midlayers",
+      "store": "Gear West"
+    },
+    {
+      "count": 3,
+      "kind": "new_unmapped",
+      "level": "watch",
+      "product_type": "ALPINE - ALPINE BOOTS - Park Boots",
+      "store": "Gear West"
+    },
+    {
+      "count": 3,
+      "kind": "new_unmapped",
+      "level": "watch",
+      "product_type": "ALPINE - HELMETS & GOGGLES - Goggles - Adult Goggles",
+      "store": "Gear West"
+    },
+    {
+      "count": 3,
+      "kind": "new_unmapped",
+      "level": "watch",
+      "product_type": "Goggles",
+      "store": "Gear West"
+    },
+    {
+      "count": 3,
+      "kind": "new_unmapped",
+      "level": "watch",
+      "product_type": "Structure Tools",
+      "store": "Gear West"
+    },
+    {
+      "count": 3,
+      "kind": "new_unmapped",
+      "level": "watch",
+      "product_type": "Hybrid Bikes",
+      "store": "Gear West"
+    },
+    {
+      "count": 3,
+      "kind": "new_unmapped",
+      "level": "watch",
+      "product_type": "Skate",
+      "store": "Gear West"
+    },
+    {
+      "count": 3,
+      "kind": "new_unmapped",
+      "level": "watch",
+      "product_type": "Vests",
+      "store": "Gear West"
+    },
+    {
+      "count": 3,
+      "kind": "new_unmapped",
+      "level": "watch",
+      "product_type": "Road Bike Shoes",
+      "store": "Gear West"
+    },
+    {
+      "count": 3,
+      "kind": "new_unmapped",
+      "level": "watch",
+      "product_type": "Socks",
+      "store": "Gear West"
+    },
+    {
+      "count": 3,
+      "kind": "new_unmapped",
+      "level": "watch",
+      "product_type": "Pedals and Cleats",
+      "store": "Gear West"
+    },
+    {
+      "count": 3,
+      "kind": "new_unmapped",
+      "level": "watch",
+      "product_type": "Nordic Training Pants",
+      "store": "Gear West"
+    },
+    {
+      "count": 3,
+      "kind": "new_unmapped",
+      "level": "watch",
+      "product_type": "Triathlon Shoes",
+      "store": "Gear West"
+    },
+    {
+      "count": 3,
+      "kind": "new_unmapped",
+      "level": "watch",
+      "product_type": "Tires",
+      "store": "Gear West"
+    },
+    {
+      "count": 3,
+      "kind": "new_unmapped",
+      "level": "watch",
+      "product_type": "Kids",
+      "store": "Gear West"
+    },
+    {
+      "count": 3,
+      "kind": "new_unmapped",
+      "level": "watch",
+      "product_type": "Snowboard Boots",
       "store": "Skipro"
     },
     {
-      "key": "Skipro_Snowboards",
-      "kind": "held",
+      "count": 7,
+      "kind": "new_unmapped",
       "level": "watch",
-      "reason": "scrape_failed",
-      "runs": 1,
-      "store": "Skipro"
+      "product_type": "Mens Boots",
+      "store": "Willis Ski and Board"
     },
     {
-      "key": "The Pro Ski and Ride_Bindings",
-      "kind": "held",
+      "count": 5,
+      "kind": "new_unmapped",
       "level": "watch",
-      "reason": "scrape_failed",
-      "runs": 1,
-      "store": "The Pro Ski and Ride"
+      "product_type": "Womens Boots",
+      "store": "Willis Ski and Board"
     },
     {
-      "key": "The Pro Ski and Ride_Boots",
-      "kind": "held",
+      "count": 3,
+      "kind": "new_unmapped",
       "level": "watch",
-      "reason": "scrape_failed",
-      "runs": 1,
-      "store": "The Pro Ski and Ride"
+      "product_type": "Belts",
+      "store": "Willis Ski and Board"
     },
     {
-      "key": "The Pro Ski and Ride_Snowboards",
-      "kind": "held",
-      "level": "watch",
-      "reason": "scrape_failed",
-      "runs": 1,
-      "store": "The Pro Ski and Ride"
-    },
-    {
-      "key": "Utah Ski_Bindings",
-      "kind": "held",
-      "level": "watch",
-      "reason": "scrape_failed",
-      "runs": 1,
-      "store": "Utah Ski"
-    },
-    {
-      "key": "Utah Ski_Boots",
-      "kind": "held",
-      "level": "watch",
-      "reason": "scrape_failed",
-      "runs": 1,
-      "store": "Utah Ski"
-    },
-    {
-      "key": "Utah Ski_Snowboards",
-      "kind": "held",
-      "level": "watch",
-      "reason": "scrape_failed",
-      "runs": 1,
-      "store": "Utah Ski"
-    },
-    {
+      "field": "binding_size",
+      "items": 33,
       "key": "Willis Ski and Board_Bindings",
-      "kind": "held",
+      "kind": "fill",
       "level": "watch",
-      "reason": "scrape_failed",
-      "runs": 1,
-      "store": "Willis Ski and Board"
-    },
-    {
-      "key": "Willis Ski and Board_Boots",
-      "kind": "held",
-      "level": "watch",
-      "reason": "scrape_failed",
-      "runs": 1,
-      "store": "Willis Ski and Board"
-    },
-    {
-      "key": "Willis Ski and Board_Snowboards",
-      "kind": "held",
-      "level": "watch",
-      "reason": "scrape_failed",
-      "runs": 1,
+      "median": 0.615,
+      "share": 0.303,
       "store": "Willis Ski and Board"
     }
   ],
-  "last_scrape": "2027-01-01T18:34:52+00:00"
+  "last_scrape": "2027-01-02T12:34:15+00:00"
 }
