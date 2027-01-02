@@ -1,14 +1,14 @@
 # Promo health
 
-Written by every promo check (`promo-check.yml`, `promo_health.py`). Last check: 2027-01-01.
+Written by every promo check (`promo-check.yml`, `promo_health.py`). Last check: 2027-01-02.
 
 ## Summary
 
-- Offers listed: 13 (6 from store mail).
+- Offers listed: 14 (7 from store mail).
 - Store pages read: 63 of 64.
 - Store page read issues: 1 blocked (distinguished from stores with no active promo).
-- Browser read: 8 read, 4 blocked, 0 failed.
-- Store mail: 214 mails from the last 45 days.
+- Browser read: 9 read, 3 blocked, 0 failed.
+- Store mail: 216 mails from the last 45 days.
 
 ## Offers now
 
@@ -20,6 +20,7 @@ Written by every promo check (`promo-check.yml`, `promo_health.py`). Last check:
 | Colorado Cyclist | 10% off bikes with code WINTER10 | bmx, mtb | mail | 2026-12-27 |
 | Deathgear | 10% off full-price decks with code XMAS10, until Jan 5 | bmx, skate | store page | 2026-12-16 |
 | Endura | 20% off with code BIG20 | mtb | mail | 2026-12-26 |
+| Jenson USA | 20% off eligible items with code INSIDER, until Jan 11 | mtb | mail | 2027-01-02 |
 | NHS | Extra 15% off sale items, no code needed | skate | mail | 2026-12-30 |
 | NHS | 15% off, orders $75+ with code EXTRA15 | skate | store page | 2026-12-26 |
 | Peter Glenn | 20% off with code BURTONSG27, until Jan 9 | ski, snowboard | store page | 2027-01-01 |
@@ -43,8 +44,8 @@ Sale wording that gave no offer. Check whether it's a sale the rules miss; sign-
 | Mail 2026-12-27 | Zumiez | Extra 25% off 🤝 Fave Brands | extra 25% |
 | Mail 2026-12-26 | Zumiez | ❤️ Holiday Clearance is Here! | extra 25% |
 | Mail 2026-12-26 | Zumiez | Clothing up to 60% off 🖤 | extra 25% |
-| Mail 2026-12-25 | Bicycle Warehouse | Merry Christmas from Bicycle Warehouse! | sitewide |
 | Browser | Christy Sports | https://www.christysports.com/learn/online-shopping-help/coupons-offers.html | coupon code |
+| Browser | Peter Glenn | https://www.peterglenn.com/ | in cart |
 | Browser | Source BMX US | https://us.sourcebmx.com/ | in cart |
 | Browser | Zumiez | https://www.zumiez.com/ | extra 25% |
 | Store page | 45NRTH | https://www.45nrth.com/ | in cart |
@@ -72,11 +73,11 @@ Stores that could not be read cleanly over plain HTTP (not counted as zero-promo
 ## Inbox
 
 - Worker intake (Worker `37697aac1768`): confirmation forwarding enabled; drop logging (`0005`) verified; 67 domains, 52 pinned Shopify shop IDs.
-- Received: **3** today, **47** in the last 7 days, **214** in the last 45 days.
-- Processed: **214** mails (13 welcome skipped, 3 confirmation notices, 47 yielded offers, 10 near misses in last 7d).
-- Published & excluded: **6** active email offers listed; 52 expired/stale and 0 welcome codes filtered out.
+- Received: **1** today, **42** in the last 7 days, **216** in the last 45 days.
+- Processed: **216** mails (13 welcome skipped, 3 confirmation notices, 48 yielded offers, 9 near misses in last 7d).
+- Published & excluded: **7** active email offers listed; 54 expired/stale and 0 welcome codes filtered out.
 - Rejected / intake alerts (30d): **3** (unknown_sender: 3).
-- Subscription coverage (66 stores): **21** active (<14d), **8** gone silent (>=14d), **37** never received (0 mails).
+- Subscription coverage (66 stores): **19** active (<14d), **10** gone silent (>=14d), **37** never received (0 mails).
 
 | Store | Last mail | Mails | Last offer | Offers now | Status |
 |---|---|---|---|---|---|
@@ -90,6 +91,7 @@ Stores that could not be read cleanly over plain HTTP (not counted as zero-promo
 | Bike Mart | never | 0 | — | 0 | never received |
 | Circuit BMX | never | 0 | — | 0 | never received |
 | Dakine | never | 0 | — | 0 | never received |
+| Dan's Comp | 2026-12-19 | 12 | 2026-12-19 | 0 | gone silent |
 | Deathgear | never | 0 | — | 0 | never received |
 | Demon | never | 0 | — | 0 | never received |
 | Empire BMX | never | 0 | — | 0 | never received |
@@ -112,6 +114,7 @@ Stores that could not be read cleanly over plain HTTP (not counted as zero-promo
 | Ski Essentials | 2026-12-18 | 1 | — | 0 | gone silent |
 | Skipro | 2026-12-18 | 1 | — | 0 | gone silent |
 | Smith | never | 0 | — | 0 | never received |
+| SoCal | 2026-12-19 | 2 | 2026-12-14 | 0 | gone silent |
 | Sourceboards | never | 0 | — | 0 | never received |
 | Sparky's Brands | never | 0 | — | 0 | never received |
 | TGM | 2026-12-18 | 1 | — | 0 | gone silent |
@@ -127,20 +130,18 @@ Stores that could not be read cleanly over plain HTTP (not counted as zero-promo
 | Zeitbike | never | 0 | — | 0 | never received |
 | Albe's BMX | 2026-12-24 | 4 | — | 0 | active |
 | Bicycle Warehouse | 2026-12-31 | 4 | — | 0 | active |
-| Bikes Online | 2026-12-26 | 4 | — | 0 | active |
+| Bikes Online | 2027-01-02 | 5 | — | 0 | active |
 | Cambria | 2026-12-27 | 11 | 2026-12-27 | 1 | active |
 | CCS | 2026-12-31 | 15 | — | 0 | active |
 | Christy Sports | 2026-12-30 | 10 | — | 0 | active |
 | Colorado Cyclist | 2026-12-30 | 8 | 2026-12-30 | 2 | active |
 | Competitive Cyclist | 2026-12-28 | 45 | 2026-12-23 | 0 | active |
-| Dan's Comp | 2026-12-19 | 12 | 2026-12-19 | 0 | active |
 | Endura | 2027-01-01 | 5 | 2026-12-26 | 1 | active |
 | Fanatik | 2027-01-01 | 7 | — | 0 | active |
-| Jenson USA | 2026-12-31 | 28 | 2026-12-04 | 0 | active |
+| Jenson USA | 2027-01-01 | 29 | 2027-01-01 | 1 | active |
 | Kali | 2026-12-24 | 3 | — | 0 | active |
 | NHS | 2026-12-29 | 6 | 2026-12-29 | 1 | active |
 | SkateWarehouse | 2026-12-31 | 5 | 2026-12-20 | 0 | active |
-| SoCal | 2026-12-19 | 2 | 2026-12-14 | 0 | active |
 | Source BMX US | 2026-12-28 | 2 | — | 0 | active |
 | SPoT | 2026-12-31 | 6 | — | 0 | active |
 | Tactics | 2026-12-26 | 2 | — | 0 | active |
@@ -164,7 +165,7 @@ Stores that could not be read cleanly over plain HTTP (not counted as zero-promo
 | Competitive Cyclist | blocked | 0 |
 | Dan's Comp | blocked | 0 |
 | Jenson USA | blocked | 0 |
-| Peter Glenn | blocked | 0 |
+| Peter Glenn | ok | 1 |
 | SkateWarehouse | ok | 1 |
 | Source BMX US | ok | 2 |
 | Tactics | ok | 1 |
