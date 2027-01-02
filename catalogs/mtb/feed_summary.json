@@ -1,5 +1,5 @@
 {
-  "scanned_at": "2027-01-01T08:01:07+00:00",
+  "scanned_at": "2027-01-02T02:36:19+00:00",
   "stores": {
     "45NRTH": {
       "marked_down": 9,
@@ -378,8 +378,8 @@
       "unmapped_types": []
     },
     "Bicycle Warehouse": {
-      "marked_down": 397,
-      "products": 562,
+      "marked_down": 393,
+      "products": 558,
       "sold_out": 27,
       "unmapped_samples": {
         "Bags": [
@@ -614,11 +614,11 @@
             "was": "50.00"
           },
           {
-            "name": "Specialized Thermal Balaclava",
-            "pct": 57,
+            "name": "Specialized Thermal Cycling Headband",
+            "pct": 50,
             "price": "14.99",
-            "url": "https://bicyclewarehouse.com/products/specialized-thermal-cycling-balaclava",
-            "was": "35.00"
+            "url": "https://bicyclewarehouse.com/products/thermal-headband",
+            "was": "30.00"
           }
         ],
         "Hoodies and Sweatshirts": [
@@ -926,7 +926,7 @@
       "unmapped_types": [
         [
           "Jerseys",
-          81
+          80
         ],
         [
           "Shorts",
@@ -934,7 +934,7 @@
         ],
         [
           "Bikes - E-Hybrid",
-          30
+          29
         ],
         [
           "Headwear",
@@ -1047,9 +1047,9 @@
       ]
     },
     "Bike Mart": {
-      "marked_down": 2699,
-      "products": 3381,
-      "sold_out": 83,
+      "marked_down": 2689,
+      "products": 3370,
+      "sold_out": 79,
       "unmapped_samples": {
         "(none)": [
           {
@@ -1233,6 +1233,29 @@
             "price": "8549.99",
             "url": "https://www.bikemart.com/products/2026-turbo-creo-2-expert-electric-road-bike",
             "was": "9499.99"
+          }
+        ],
+        "Exclude": [
+          {
+            "name": "Specialized 2023 Vado 5.0 St",
+            "pct": 0,
+            "price": "4999.99",
+            "url": "https://www.bikemart.com/products/2023-vado-5-0-st",
+            "was": "5000.00"
+          },
+          {
+            "name": "2023 Specialized Vado Sl 5.0 Eq Brushed Aluminum / Black Reflective Xl",
+            "pct": 30,
+            "price": "3674.99",
+            "url": "https://www.bikemart.com/products/2023-specialized-vado-sl-5-0-eq-bike-brushed-aluminum-black-reflective-xl",
+            "was": "5250.00"
+          },
+          {
+            "name": "Specialized Sticky Dots White N/A",
+            "pct": 50,
+            "price": "18.99",
+            "url": "https://www.bikemart.com/products/specialized-sticky-dots-fit-tool-white-one-size",
+            "was": "38.00"
           }
         ],
         "Freehubs": [
@@ -1451,17 +1474,17 @@
             "was": "22.99"
           },
           {
+            "name": "Sunlite Quick-Lock Key/Chain Lock 4mm 2.4`/73.15cm Key Blk",
+            "pct": 13,
+            "price": "19.99",
+            "url": "https://www.bikemart.com/products/sunlite-quick-lock-key-chain-lock-4mm-2-4-73-15cm-key-blk",
+            "was": "22.99"
+          },
+          {
             "name": "Sunlite EZ-ZIP Combo 5mm 1`10`/56cm Combo Blk",
             "pct": 13,
             "price": "20.99",
             "url": "https://www.bikemart.com/products/sunlite-ez-zip-combo-5mm-1-10-56cm-combo-blk",
-            "was": "23.99"
-          },
-          {
-            "name": "Sunlite Defender D3 Coil Cable 8mm 6`/183cm Cable only Blk",
-            "pct": 13,
-            "price": "20.99",
-            "url": "https://www.bikemart.com/products/sunlite-defender-d3-coil-cable-8mm-6-183cm-cable-only-blk",
             "was": "23.99"
           }
         ],
@@ -1602,29 +1625,6 @@
             "url": "https://www.bikemart.com/products/sunlite-moped-scooter-surry-wheelchair-14x2-50-sv-32mm-45d-smooth-removable-0-9mm",
             "was": "20.29"
           }
-        ],
-        "Tubeless Accessories": [
-          {
-            "name": "Origin8 Tubeless Alloy Presta Valve Tubeless Valve 70mm Single AL6061 Black 43mm - 57mm",
-            "pct": 10,
-            "price": "27.99",
-            "url": "https://www.bikemart.com/products/origin8-tubeless-alloy-presta-valve-tubeless-valve-70mm-single-al6061-black-43mm-57mm",
-            "was": "30.99"
-          },
-          {
-            "name": "Origin8 Tubeless Alloy Presta Valve Tubeless Valve 44mm Single AL6061 Black 23mm - 31mm",
-            "pct": 10,
-            "price": "22.59",
-            "url": "https://www.bikemart.com/products/origin8-tubeless-alloy-presta-valve-tubeless-valve-44mm-single-al6061-black-23mm-31mm",
-            "was": "24.99"
-          },
-          {
-            "name": "Origin8 Hi-Flo Presta Valve Converters Valve Core Pair Black",
-            "pct": 8,
-            "price": "22.99",
-            "url": "https://www.bikemart.com/products/origin8-hi-flo-presta-valve-converters-valve-core-pair-black",
-            "was": "24.99"
-          }
         ]
       },
       "unmapped_types": [
@@ -1649,12 +1649,12 @@
           41
         ],
         [
-          "(none)",
-          39
+          "Shorts and Pants",
+          40
         ],
         [
-          "Shorts and Pants",
-          38
+          "(none)",
+          36
         ],
         [
           "Shoe",
@@ -1670,7 +1670,7 @@
         ],
         [
           "Hydration",
-          18
+          19
         ],
         [
           "Jerseys",
@@ -1710,7 +1710,7 @@
         ],
         [
           "Locks",
-          6
+          7
         ],
         [
           "Cycling Baselayer",
@@ -1718,6 +1718,10 @@
         ],
         [
           "Electric Road Bike",
+          5
+        ],
+        [
+          "Exclude",
           5
         ],
         [
@@ -1729,19 +1733,19 @@
           5
         ],
         [
-          "Exclude",
-          4
-        ],
-        [
           "Performance Road Frameset",
           4
         ],
         [
-          "Endurance Road Bike",
+          "Tubeless Valves",
           4
         ],
         [
-          "Tubeless Valves",
+          "Storage",
+          4
+        ],
+        [
+          "Exercisers",
           4
         ],
         [
@@ -1789,10 +1793,6 @@
           3
         ],
         [
-          "Storage",
-          3
-        ],
-        [
           "Bike Trailer Accessories",
           3
         ],
@@ -1821,15 +1821,11 @@
           3
         ],
         [
-          "Helmet Accessories",
-          3
-        ],
-        [
           "Electric Bike",
           2
         ],
         [
-          "Endurance Road Frameset",
+          "Endurance Road Bike",
           2
         ],
         [
@@ -1845,7 +1841,15 @@
           2
         ],
         [
+          "Water Bottle Cage Parts",
+          2
+        ],
+        [
           "Bottle",
+          2
+        ],
+        [
+          "Bells and Horns",
           2
         ],
         [
@@ -1865,10 +1869,6 @@
           2
         ],
         [
-          "Exercisers",
-          2
-        ],
-        [
           "Ratchets and Bits",
           2
         ],
@@ -1882,6 +1882,10 @@
         ],
         [
           "Jackets",
+          2
+        ],
+        [
+          "Helmet Accessories",
           2
         ],
         [
@@ -1953,11 +1957,7 @@
           1
         ],
         [
-          "Panniers",
-          1
-        ],
-        [
-          "Water Bottle Cage Parts",
+          "Lock part",
           1
         ],
         [
@@ -1970,10 +1970,6 @@
         ],
         [
           "Bike rack",
-          1
-        ],
-        [
-          "Bells and Horns",
           1
         ],
         [
@@ -2083,9 +2079,9 @@
       ]
     },
     "Bikes Online": {
-      "marked_down": 498,
+      "marked_down": 496,
       "products": 963,
-      "sold_out": 115,
+      "sold_out": 117,
       "unmapped_samples": {
         "Accessories": [
           {
@@ -2204,7 +2200,7 @@
         ],
         [
           "Accessories",
-          38
+          37
         ],
         [
           "Scooters",
@@ -2213,9 +2209,9 @@
       ]
     },
     "Cambria": {
-      "marked_down": 1226,
-      "products": 8015,
-      "sold_out": 1957,
+      "marked_down": 1656,
+      "products": 11786,
+      "sold_out": 4151,
       "unmapped_samples": {
         "BMX Bikes": [
           {
@@ -2557,8 +2553,8 @@
       ]
     },
     "Colorado Cyclist": {
-      "marked_down": 1299,
-      "products": 2920,
+      "marked_down": 1298,
+      "products": 2919,
       "sold_out": 24,
       "unmapped_samples": {
         "Goggle Parts": [
@@ -2680,7 +2676,7 @@
       "unmapped_types": [
         [
           "Tires",
-          511
+          510
         ],
         [
           "Helmet Parts",
@@ -4551,10 +4547,6 @@
           2
         ],
         [
-          "BIKES AND FRAMES/BIKES - ACTIVE/COMFORT/TREADWELL",
-          2
-        ],
-        [
           "BIKES AND FRAMES/BIKES - ACTIVE/COMFORT/ADVENTURE",
           2
         ],
@@ -4584,6 +4576,10 @@
         ],
         [
           "ACCESSORIES/CARGO ACCESSORIES",
+          2
+        ],
+        [
+          "BIKES AND FRAMES/BIKES - ACTIVE/COMFORT/TREADWELL",
           2
         ],
         [
@@ -5071,9 +5067,9 @@
       "unmapped_types": []
     },
     "The Lost Co.": {
-      "marked_down": 710,
+      "marked_down": 709,
       "products": 946,
-      "sold_out": 234,
+      "sold_out": 235,
       "unmapped_samples": {
         "Bearings": [
           {
@@ -5288,29 +5284,29 @@
       ]
     },
     "Troy Lee Designs": {
-      "marked_down": 209,
-      "products": 209,
+      "marked_down": 192,
+      "products": 192,
       "sold_out": 0,
       "unmapped_samples": {
         "JERSEYS": [
           {
             "name": "Troy Lee Designs Skyline Short Sleeve Jersey Solid Heather Dark Gray",
-            "pct": 52,
-            "price": "28.80",
+            "pct": 40,
+            "price": "36.00",
             "url": "https://www.troyleedesigns.com/products/sp21-skyline-solid-jersey-heather-dark-gray",
             "was": "60.00"
           },
           {
             "name": "Troy Lee Designs Ruckus 3/4 Jersey Arc Black",
-            "pct": 52,
-            "price": "33.59",
+            "pct": 40,
+            "price": "41.99",
             "url": "https://www.troyleedesigns.com/products/sp22-ruckus-arc-3-4-jersey-black",
             "was": "69.99"
           },
           {
             "name": "Troy Lee Designs Flowline SS Jersey Solid Black",
-            "pct": 52,
-            "price": "26.39",
+            "pct": 40,
+            "price": "32.99",
             "url": "https://www.troyleedesigns.com/products/sp21-flowline-ss-solid-jersey-black",
             "was": "54.99"
           }
@@ -5318,22 +5314,22 @@
         "PANTS": [
           {
             "name": "Troy Lee Designs Youth Sprint Pant Solid Red",
-            "pct": 52,
-            "price": "47.99",
+            "pct": 40,
+            "price": "59.99",
             "url": "https://www.troyleedesigns.com/products/sp22-youth-sprint-pant-solid-red",
             "was": "99.99"
           },
           {
             "name": "Troy Lee Designs Womens Luxe Pant Wild Cat White",
-            "pct": 52,
-            "price": "62.39",
+            "pct": 40,
+            "price": "77.99",
             "url": "https://www.troyleedesigns.com/products/sp22-womens-luxe-wild-cat-pant-white",
             "was": "129.99"
           },
           {
             "name": "Troy Lee Designs Youth Sprint Pant Jet Fuel Golden",
-            "pct": 52,
-            "price": "45.60",
+            "pct": 40,
+            "price": "57.00",
             "url": "https://www.troyleedesigns.com/products/sp22-youth-sprint-pant-jet-fuel-golden",
             "was": "95.00"
           }
@@ -5341,22 +5337,22 @@
         "SHORTS": [
           {
             "name": "Troy Lee Designs Flowline Short W/Liner Solid Black",
-            "pct": 52,
-            "price": "47.99",
+            "pct": 40,
+            "price": "59.99",
             "url": "https://www.troyleedesigns.com/products/sp21-flowline-solid-shorts-w-liner-black",
             "was": "99.99"
           },
           {
             "name": "Troy Lee Designs Skyline Short W/Liner Solid Black",
-            "pct": 52,
-            "price": "57.12",
+            "pct": 40,
+            "price": "71.40",
             "url": "https://www.troyleedesigns.com/products/su21-skyline-solid-shorts-w-liner-black",
             "was": "119.00"
           },
           {
             "name": "Troy Lee Designs Skyline Air Short W/Liner Solid Black",
-            "pct": 52,
-            "price": "61.92",
+            "pct": 40,
+            "price": "77.40",
             "url": "https://www.troyleedesigns.com/products/sp21-tld-skyline-air-solid-shorts-w-liner-black",
             "was": "129.00"
           }
@@ -5364,22 +5360,22 @@
         "TECHNICAL SOFT GOODS": [
           {
             "name": "Troy Lee Designs Oversender Overall Mono Black",
-            "pct": 52,
-            "price": "62.40",
+            "pct": 40,
+            "price": "78.00",
             "url": "https://www.troyleedesigns.com/products/sp23-oversender-overall-mono-black",
             "was": "130.00"
           },
           {
             "name": "Troy Lee Designs Crestline Jacket Mono Copper",
-            "pct": 52,
-            "price": "96.00",
+            "pct": 40,
+            "price": "120.00",
             "url": "https://www.troyleedesigns.com/products/fa23-crestline-jacket-mono-copper",
             "was": "200.00"
           },
           {
             "name": "Troy Lee Designs Grind Flannel Yd Plaid Mist",
-            "pct": 52,
-            "price": "56.16",
+            "pct": 40,
+            "price": "70.20",
             "url": "https://www.troyleedesigns.com/products/fa24-grind-flannel-yd-plaid-mist",
             "was": "117.00"
           }
@@ -5388,15 +5384,15 @@
       "unmapped_types": [
         [
           "JERSEYS",
-          109
+          99
         ],
         [
           "SHORTS",
-          53
+          51
         ],
         [
           "PANTS",
-          14
+          12
         ],
         [
           "TECHNICAL SOFT GOODS",

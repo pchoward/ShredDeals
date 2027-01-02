@@ -194,7 +194,7 @@
             "max_off": 60,
             "uniform": 52
           },
-          "end": null,
+          "end": "2027-01-02",
           "headlines": [
             {
               "from": "2026-12-26",
@@ -227,8 +227,8 @@
           "cut_high": 20,
           "cut_low": 9,
           "deals": {
-            "deals": 409,
-            "high": 46,
+            "deals": 404,
+            "high": 45,
             "low": 15,
             "max_off": 77,
             "uniform": null
@@ -238,6 +238,10 @@
             {
               "from": "2027-01-01",
               "text": "up to 77% off (most 15-46%)"
+            },
+            {
+              "from": "2027-01-02",
+              "text": "up to 77% off (most 15-45%)"
             }
           ],
           "kind": "sale",
@@ -251,5 +255,5 @@
       ]
     }
   },
-  "updated": "2027-01-01"
+  "updated": "2027-01-02"
 }
