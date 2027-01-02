@@ -113,6 +113,22 @@ class Decisions20270101Tests(unittest.TestCase):
             self.assertEqual(result["count"], now)
 
 
+
+class TheHouseDisabled20270101Tests(unittest.TestCase):
+    """The House was switched off on 2026-12-31 (robots.txt); its Ski listings
+    ending is known, so no nightly volume alert."""
+
+    def test_no_volume_alert_for_a_store_switched_off(self):
+        import drift
+        from sports.ski import the_house
+        self.assertFalse(the_house.ENABLED)
+        self.assertEqual(health.ACCEPTED_DROPS["The House_Skis"], "2027-01-01")
+        runs = [{"date": f"2026-12-{day:02d}", "results": {"The House_Skis": {"count": 66},
+                                                           "Other_Skis": {"count": 40}}} for day in range(20, 32)]
+        runs.append({"date": "2027-01-01", "results": {"Other_Skis": {"count": 40}}})
+        self.assertEqual([f for f in drift.volume({"runs": runs}) if f["store"] == "The House"], [])
+
+
 if __name__ == "__main__":
     unittest.main()
 
