@@ -107,6 +107,11 @@ ACCEPTED_DROPS = {
     #   filters), down from 12-14 before 12-20.
     "SkateWarehouse_Trucks": "2027-01-01",
     "Tactics_Snowboards": "2027-01-01",
+    # The House was switched off on 2026-12-31 (its robots.txt disallows the
+    # sale search pages; sports/ski/the_house.py). Its Ski listings end on
+    # purpose, so the nightly "0 listings" volume alert is known.
+    **{f"The House_{part}": "2027-01-01"
+       for part in ("Skis", "Boots", "Bindings", "Poles", "Helmets", "Protection", "Packs")},
 }
 # A sale that ends is not a broken read (owner, 2026-12-04: "Yes" to letting
 # the guard spot ended sales itself, after three nights of accepting Black
