@@ -1,19 +1,21 @@
 {
-  "checked_at": "2027-01-01T21:00:55+00:00",
+  "checked_at": "2027-01-02T00:27:19+00:00",
   "counts": {
     "action": 1,
     "watch": 0
   },
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "findings": [
     {
+      "field": "retained_since",
+      "items": 12,
       "key": "CCS_Decks",
-      "kind": "held",
+      "kind": "fill",
       "level": "action",
-      "reason": "empty_catalog_drop",
-      "runs": 3,
+      "median": 0.5,
+      "share": 0,
       "store": "CCS"
     }
   ],
-  "last_scrape": "2027-01-01T20:26:29+00:00"
+  "last_scrape": "2027-01-01T23:54:01+00:00"
 }
