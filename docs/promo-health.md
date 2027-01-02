@@ -5,7 +5,7 @@ Written by every promo check (`promo-check.yml`, `promo_health.py`). Last check:
 ## Summary
 
 - Offers listed: 14 (7 from store mail).
-- Store pages read: 63 of 64.
+- Store pages read: 64 of 64.
 - Store page read issues: 1 blocked (distinguished from stores with no active promo).
 - Browser read: 9 read, 3 blocked, 0 failed.
 - Store mail: 216 mails from the last 45 days.
@@ -45,7 +45,6 @@ Sale wording that gave no offer. Check whether it's a sale the rules miss; sign-
 | Mail 2026-12-26 | Zumiez | ❤️ Holiday Clearance is Here! | extra 25% |
 | Mail 2026-12-26 | Zumiez | Clothing up to 60% off 🖤 | extra 25% |
 | Browser | Christy Sports | https://www.christysports.com/learn/online-shopping-help/coupons-offers.html | coupon code |
-| Browser | Peter Glenn | https://www.peterglenn.com/ | in cart |
 | Browser | Source BMX US | https://us.sourcebmx.com/ | in cart |
 | Browser | Zumiez | https://www.zumiez.com/ | extra 25% |
 | Store page | 45NRTH | https://www.45nrth.com/ | in cart |
@@ -163,9 +162,9 @@ Stores that could not be read cleanly over plain HTTP (not counted as zero-promo
 | CCS | ok | 1 |
 | Christy Sports | ok | 2 |
 | Competitive Cyclist | blocked | 0 |
-| Dan's Comp | blocked | 0 |
+| Dan's Comp | ok | 1 |
 | Jenson USA | blocked | 0 |
-| Peter Glenn | ok | 1 |
+| Peter Glenn | blocked | 0 |
 | SkateWarehouse | ok | 1 |
 | Source BMX US | ok | 2 |
 | Tactics | ok | 1 |
